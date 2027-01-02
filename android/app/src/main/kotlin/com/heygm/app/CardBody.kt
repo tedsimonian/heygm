@@ -71,7 +71,7 @@ import kotlin.math.abs
  * which could feed it a false place; a false place only moves the card's own scroller.
  *
  * With `covering`, the view is the cover of one of the body's parts, such as the architecture map (the iPhone's Card
- * diagram cover, INF-3881): the same body again, with no choices or draft, its part opened at `covering` and its frame
+ * diagram cover): the same body again, with no choices or draft, its part opened at `covering` and its frame
  * filling the view.
  *
  * The body's own script reads live what its open card declared (`PhoneCardReads`), asking `session` on a read's channel
@@ -103,9 +103,9 @@ class CardBody(
         fun draft(text: String)
         fun link(uri: Uri)
         fun notice(words: String)
-        /** A picture, diagram, recording or proof log the captain pressed, as the page described it. */
+        /** A picture, diagram, recording or proof log the person pressed, as the page described it. */
         fun present(presentation: JsonElement)
-        /** A sound clip the captain pressed Listen on, a minted clip's name this card's body names. */
+        /** A sound clip the person pressed Listen on, a minted clip's name this card's body names. */
         fun sound(clip: JsonElement)
         /** In a card, a part pressed to open live in its cover, where it stands; in a cover, where its part stands now. */
         fun expand(place: PhoneCardPlace)
@@ -125,9 +125,9 @@ class CardBody(
         fun stopped() {}
         /** The page is ready to hear how the card's notes stand. */
         fun ready() {}
-        /** A part, or words selected in it, the captain picked to note, and where it sits in the body, in dp. */
+        /** A part, or words selected in it, the person picked to note, and where it sits in the body, in dp. */
         fun annotate(note: JsonElement, box: NoteBox) {}
-        /** The frame read a pick the captain did not ask for, so how the notes stand is told again. */
+        /** The frame read a pick the person did not ask for, so how the notes stand is told again. */
         fun annotationIdle() {}
         /** Escape in the body turned Point at off. */
         fun pointExit() {}
@@ -172,14 +172,14 @@ class CardBody(
     var front = false
     /** A cover's last place, handed back before the page could mount (a body drawn again after a turn), for the mount to pass on. */
     private var handedBack: PhoneCardPlace? = null
-    /** The card takes notes and shows, so the selection's menu offers Annotate (INF-3296's phone piece). */
+    /** The card takes notes and shows, so the selection's menu offers Annotate (an earlier task's phone piece). */
     var annotates = false
     /** The selection's menu whose Annotate was pressed, which closes once the frame has read the words it was offered for. */
     private var annotating: ActionMode? = null
     private val reveals = mutableMapOf<Int, CompletableDeferred<NoteReveal>>()
     private var revealSeq = 0
 
-    /** What came in from the shared card's links, as `inf:card-link-input:card` answered, handed to each mount again. */
+    /** What came in from the shared card's links, as `gm:card-link-input:card` answered, handed to each mount again. */
     private var voteInput: JsonElement? = null
 
     /** The last height the page said it drew at, so the log names each new height once. */
@@ -210,7 +210,7 @@ class CardBody(
     }
 
     /**
-     * INF-804's watchdog, as the iPhone's (docs/android.md, "Home"). WebView runs the body's frame on its page's renderer
+     * An earlier task's watchdog, as the iPhone's (docs/android.md, "Home"). WebView runs the body's frame on its page's renderer
      * thread, so a body whose script loops stops its page answering too, and the ping's callback never comes.
      */
     private fun look() {
@@ -401,7 +401,7 @@ class CardBody(
     /**
      * How the card's notes stand, for the frame to light: Point at, the queued notes and the one being written. The notes
      * go whole to the card's own page, which hands the frame their targets and never a comment; `clear` drops the words
-     * selected in the body, as a text note just queued leaves none behind (INF-3746).
+     * selected in the body, as a text note just queued leaves none behind.
      */
     fun annotate(mode: Boolean, queued: List<JsonElement>, current: JsonElement?, clear: Boolean = false) {
         if (closed || covering != null || !ready) return

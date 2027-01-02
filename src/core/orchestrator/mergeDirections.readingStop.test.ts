@@ -1,8 +1,8 @@
 import type { DecisionAnswer } from "@shared/decisions";
 import { englishOf } from "@shared/i18n/said";
 import { expect, it } from "vitest";
-import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { fakeHelper, setup } from "../../../tests/helpers/studioHarness";
 import type { ComputerCopiesSide } from "../computers/copies";
 import { nativeServing } from "../decisions/decisionModel";
 import type { MergeDirection } from "../decisions/mergeQuestion";
@@ -13,14 +13,14 @@ import { MergeDirections, unreadableDirectionLine } from "./mergeDirections";
 
 const HEAD = "5d41402abc4b2a76b9719d911017c592ae0b7d21";
 
-// INF-15759: a direction whose words were kept as unsure stopped every merge
+// A direction whose words were kept as unsure stopped every merge
 // under it with no word to the person, and the ledger kept no model answer,
 // so an abstention could not be told from a merge the reading stopped.
 const testsOnly: MergeDirection = {
   id: "d-meter-tests",
   text: "In meter, a pull request that only adds or repairs tests merges on its own once all checks pass.",
   revision: 1,
-  origin: "captain-turn",
+  origin: "person-turn",
   heard: { from: "turn" },
   scope: "meter",
 };
@@ -29,7 +29,7 @@ const docsOnly: MergeDirection = {
   id: "d-meter-docs",
   text: "In meter, a pull request that only edits docs merges on its own once all checks pass.",
   revision: 1,
-  origin: "captain-turn",
+  origin: "person-turn",
   heard: { from: "turn" },
   scope: "meter",
 };
@@ -39,7 +39,7 @@ function offering(
   reading: (direction: string) => Pick<DecisionAnswer, "value" | "outcome">,
   mergeValue: string,
 ) {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   const project = seedProject(h.db, {
     id: "meter",
     name: "meter",
@@ -142,7 +142,7 @@ it("names the direction whose unclear reading stopped a merge answer, tells the 
   expect(unreadable).toEqual(["d-meter-tests"]);
 });
 
-// INF-15890's review, the captain's choice: a direction the decision model
+// A review, the person's choice: a direction the decision model
 // abstained on reads as unsure for that offer only, so a merge under a
 // direction it reads stands.
 it("merges under a readable direction while another direction cannot be read", async () => {
@@ -161,7 +161,7 @@ it("merges under a readable direction while another direction cannot be read", a
   expect(unreadable).toEqual(["d-meter-docs"]);
 });
 
-// INF-15890's review: a direction the answer did not name was said to cover
+// A review: a direction the answer did not name was said to cover
 // the merge when only its missing reading stopped it.
 it("names a direction with no reading the answer did not name without saying it covers the merge", async () => {
   const { offer } = offering(

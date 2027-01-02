@@ -14,8 +14,8 @@ import { TaskService } from "../tasks/taskService";
 import { watchHomeBrowserPolicy } from "./homeBrowsers";
 import { createHomeBrowserStores } from "./homeTaskBrowsers";
 
-// The captain's answer to this change's review, "also apply the home's rules
-// on computers that run its work" (docs/managed-policy.md, "The crew's
+// The person's answer to this change's review, "also apply the home's rules
+// on computers that run its work" (docs/managed-policy.md, "The studio's
 // browser"): the home answers its own browser keys to a computer that runs
 // its work, and tells it each time they change.
 
@@ -63,7 +63,7 @@ describe("the home's answer to a computer that runs its work", () => {
       paths: {
         webSignInsDir: join(dir, "web-sign-ins"),
         privateSitesFile: join(dir, "private-sites.json"),
-        crewmatesDir: join(dir, "crewmates"),
+        helpersDir: join(dir, "helpers"),
       } as never,
       tasks: {
         get: () => undefined,
@@ -95,7 +95,7 @@ describe("the home's answer to a computer that runs its work", () => {
       } as never,
       {} as never,
     );
-    const answer = await requests.answer("work", "inf:work:browser-policy", { task: "t1" });
+    const answer = await requests.answer("work", "gm:work:browser-policy", { task: "t1" });
     expect(answer).toEqual({ installedOnly: false, rules: RULES });
     stores?.closeAll();
   });

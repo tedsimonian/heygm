@@ -17,9 +17,9 @@ import {
 } from "./mergeAuthorization";
 
 /**
- * The rule (INF-14504, where a kept merge stopped on a repair declared to
+ * The rule (where a kept merge stopped on a repair declared to
  * 3d902d52db although the branch head was that commit): whatever length a
- * crewmate writes a repair's commit ids at, from git's shortest abbreviation
+ * helper writes a repair's commit ids at, from git's shortest abbreviation
  * of four hex digits to the whole id, in lower or upper case, the kept
  * approval then covers the whole id of each commit it named, which is what
  * the merge compares with the branch head it reads.
@@ -44,10 +44,10 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 /** One identity and date for every commit, so each has the same id on every run. */
 const IDENTITY = {
-  GIT_AUTHOR_NAME: "Ada Crew",
+  GIT_AUTHOR_NAME: "Ada Studio",
   GIT_AUTHOR_EMAIL: "ada@example.com",
   GIT_AUTHOR_DATE: "1767225600 +0000",
-  GIT_COMMITTER_NAME: "Ada Crew",
+  GIT_COMMITTER_NAME: "Ada Studio",
   GIT_COMMITTER_EMAIL: "ada@example.com",
   GIT_COMMITTER_DATE: "1767225600 +0000",
 };
@@ -89,7 +89,7 @@ function authorization(approvedHead: string): MergeAuthorization {
     version: 1,
     id: "approval-own",
     generation: 1,
-    issuer: "captain",
+    issuer: "person",
     at: 1,
     card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
     target: {

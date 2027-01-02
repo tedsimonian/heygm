@@ -8,9 +8,9 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-13579: a person on Windows pressed Claude on the welcome screen and it
+ * A person on Windows pressed Claude on the welcome screen and it
  * said "Connecting Claude" for hours, with nothing to press and no words.
- * The captain's ask: "we should not get stuck... if anything, we need to
+ * The person's ask: "we should not get stuck... if anything, we need to
  * show clear errors". While the home has sent no step of the sign-in, the
  * screen offers Cancel at once, and the step that says Claude is opening
  * offers Cancel too, by click and by keyboard (docs/keyboard.md).
@@ -36,9 +36,9 @@ test("Connecting a subscription that sends no step offers Cancel, and the openin
   // The home that never answers: the add stays out, as it did on that PC.
   const bridge = fakeBridge({
     ...freshHome(),
-    "inf:auth:providers": [CLAUDE],
-    "inf:accounts:add": () => new Promise(() => {}),
-    "inf:auth:cancel": { ok: true },
+    "gm:auth:providers": [CLAUDE],
+    "gm:accounts:add": () => new Promise(() => {}),
+    "gm:auth:cancel": { ok: true },
   });
   await openSize();
   await openWindow(bridge);
@@ -51,17 +51,17 @@ test("Connecting a subscription that sends no step offers Cancel, and the openin
   await userEvent.click(button(gate, m.accountsConnectCancel()));
   await gone("[data-connecting]");
   await shown('[data-gate-main="sign-in"]');
-  expect(bridge.requests("inf:auth:cancel")).toHaveLength(1);
+  expect(bridge.requests("gm:auth:cancel")).toHaveLength(1);
   expect(gate.querySelector('[role="alert"]')).toBeNull();
 
   // Section: pressed again, the home says Claude is opening; that step offers
   // Cancel, and Enter on it ends the sign-in.
   await userEvent.click(await shown('[data-gate-main="sign-in"]'));
   await shown("[data-connecting]");
-  bridge.push("inf:auth:notice", OPENING);
+  bridge.push("gm:auth:notice", OPENING);
   const step = await shown('[data-sign-in-notice="progress"]');
   expect(step.textContent).toContain(OPENING.message);
   button(step, m.accountsConnectCancel()).focus();
   await userEvent.keyboard("{Enter}");
-  expect(bridge.requests("inf:auth:cancel")).toHaveLength(2);
+  expect(bridge.requests("gm:auth:cancel")).toHaveLength(2);
 });

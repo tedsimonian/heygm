@@ -1,10 +1,10 @@
-import { MIN_FIT } from "../crew/sceneFrame";
+import { MIN_FIT } from "../studio/sceneFrame";
 import { see, UNIT } from "./camera";
 import { nameWideIn, type Peer, peerReach, planPeers } from "./peers";
 
 // Where every part of the table lies, in world units (./camera.ts): worked out
 // from the list of work areas and how many cartridges each place holds, so the
-// table grows with the crew and takes any number of areas. The GM's console is
+// table grows with the studio and takes any number of areas. The GM's console is
 // the middle of it: one row of areas stands behind the console and one in
 // front, the trays for resting cartridges left and right of it while anyone
 // rests, and the other computers round the table (./peers.ts). Letters keep

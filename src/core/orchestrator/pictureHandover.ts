@@ -1,19 +1,19 @@
 import type { AttachmentRef } from "@shared/attachments";
 import { attachmentPath } from "../attachments";
 import type { MessageFile } from "../overflow";
-import type { CrewMachines } from "../placed/crewMachines";
+import type { StudioMachines } from "../placed/studioMachines";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { sha256OfFile } from "../tasks/handoverFiles";
 import type { HandedFile, HandedPicture, MissingFile } from "./handedPictures";
 
 /**
- * The one split of a message's pictures for a crewmate (`docs/task-capture.md`,
+ * The one split of a message's pictures for a helper (`docs/task-capture.md`,
  * "Pictures stay with the task"): `ridingAndMore` gives the first `TURN_IMAGES_MAX`
  * to ride with the words, and each one past them is delivered into the task's
  * hand-over folder on the computer it runs on and named there by its path. A steer
- * delivers its extras through `handOverMore` after it is recorded (`CrewSteer.steerInternal`);
- * a crewmate's brief splits the same way and also delivers a copy of each riding
- * picture it read (`CrewBrief.briefPictures`).
+ * delivers its extras through `handOverMore` after it is recorded (`StudioSteer.steerInternal`);
+ * a helper's brief splits the same way and also delivers a copy of each riding
+ * picture it read (`StudioBrief.briefPictures`).
  */
 
 /** What the split reads of the task's computer. */
@@ -30,7 +30,7 @@ export type PictureHandoverHost = {
  */
 export function handoverHost(
   machine: string,
-  machines: CrewMachines | undefined,
+  machines: StudioMachines | undefined,
   deliver: PictureHandoverHost["deliver"],
 ): PictureHandoverHost {
   return {

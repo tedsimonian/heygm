@@ -12,7 +12,6 @@ import { TURN_IMAGE_MAX_BYTES } from "../../src/shared/cards";
 import { FILE_WORDS } from "../../src/shared/composer";
 import { UI_SIZES, type UiSize } from "../../src/shared/preferences";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { HAS_APP_MENU } from "./desktop";
 import { cardBody, cardBodyElement, panelBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -45,6 +44,7 @@ import {
   showCard,
   shownEntry,
 } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { MAC_ONLY_TAG } from "./tags";
 import { pressWindowKey } from "./windowKeys";
 
@@ -183,25 +183,25 @@ for (const size of UI_SIZES) {
   });
 }
 
-/** The feed line one size change Firstmate makes leaves. */
-function firstmateSizeLine(page: Page, size: UiSize) {
+/** The feed line one size change GM makes leaves. */
+function gmSizeLine(page: Page, size: UiSize) {
   return feedLineOf(page, {
     type: "personalized",
-    actor: "firstmate",
+    actor: "gm",
     text: ACTIONS["window-size"].done({ size }),
   });
 }
 
 /**
- * The one line a run of the captain's size steps leaves, ending at `size`
+ * The one line a run of the person's size steps leaves, ending at `size`
  * from wherever the run began (docs/orchestrator-contract.md, "Settled runs").
  */
-function captainSizeLine(page: Page, size: UiSize): Locator {
+function personSizeLine(page: Page, size: UiSize): Locator {
   return UI_SIZES.filter((from) => from !== size)
     .map((from) =>
       feedLineOf(page, {
         type: "personalized",
-        actor: "captain",
+        actor: "person",
         text: ACTIONS["window-size"].settled?.({ size: from }, { size }) ?? "",
       }),
     )
@@ -220,7 +220,7 @@ test("shortcuts, menu, picker and restart share the saved size", {
       .poll(() => page.evaluate(() => window.heygm.settings.getPreferences()))
       .toMatchObject({ appearance: { size: 110 } });
     // Each step is the catalog's window-size change, so its run's line says where it went.
-    await expect(captainSizeLine(page, 110)).toBeVisible();
+    await expect(personSizeLine(page, 110)).toBeVisible();
     await expect
       .poll(() =>
         page
@@ -248,7 +248,7 @@ test("shortcuts, menu, picker and restart share the saved size", {
     await expect
       .poll(() => page.evaluate(() => window.heygm.settings.getPreferences()))
       .toMatchObject({ appearance: { size: 125 } });
-    await expect(captainSizeLine(page, 125)).toBeVisible();
+    await expect(personSizeLine(page, 125)).toBeVisible();
     await expect
       .poll(() =>
         page
@@ -268,7 +268,7 @@ test("shortcuts, menu, picker and restart share the saved size", {
     await page.getByRole("radio", { name: "150%", exact: true }).check();
     await expect.poll(() => zoomFactor(app)).toBe(1.5);
     await page.keyboard.press("Escape");
-    await expect(captainSizeLine(page, 150)).toBeVisible();
+    await expect(personSizeLine(page, 150)).toBeVisible();
   } finally {
     await launched.close();
   }
@@ -282,7 +282,7 @@ test("shortcuts, menu, picker and restart share the saved size", {
       .toMatchObject({ appearance: { size: 125 } });
     await pressWindowKey(app, "0", ["meta"]);
     await expect.poll(() => zoomFactor(app)).toBe(1);
-    await expect(captainSizeLine(page, 100)).toBeVisible();
+    await expect(personSizeLine(page, 100)).toBeVisible();
     await writeFile(
       test.info().outputPath("restart-shortcuts.json"),
       JSON.stringify(await page.evaluate(() => window.heygm.settings.getPreferences()), null, 2),
@@ -292,7 +292,7 @@ test("shortcuts, menu, picker and restart share the saved size", {
   }
 });
 
-test("Firstmate changes the saved size when asked, with one trail and no card", async () => {
+test("GM changes the saved size when asked, with one trail and no card", async () => {
   const launched = await launchApp({
     scenarios: [everyCardKind, cardWidths],
     withMockProvider: true,
@@ -305,9 +305,9 @@ test("Firstmate changes the saved size when asked, with one trail and no card", 
     );
     await input.press("Enter");
     await expect.poll(() => zoomFactor(app)).toBe(1.25);
-    await expect(firstmateSizeLine(page, 125)).toBeVisible();
-    await waitForFirstmateIdle(page);
-    await capture(launched, "firstmate-125.png");
+    await expect(gmSizeLine(page, 125)).toBeVisible();
+    await waitForGmIdle(page);
+    await capture(launched, "gm-125.png");
     await expect(page.locator("[data-card-layer]")).toHaveCount(0);
     const board = await page.evaluate(() => window.heygm.tasks.board());
     expect(
@@ -331,7 +331,7 @@ async function chooseSize(page: Page, size: UiSize) {
   await page.keyboard.press("Escape");
 }
 
-/** The card-kinds crewmate's decision. */
+/** The card-kinds helper's decision. */
 const DECISION_TITLE = MOCK_CHOICE_CARD_TITLE;
 
 /**
@@ -1317,7 +1317,7 @@ test("a header-only rail keeps the create-panel invitation at its top, in reach"
   // item and the scheduled prompt dock Tasks and Automation on the right.
   for (let n = 1; n <= 3; n += 1) {
     seedTask(tasks, { id: `done${n}`, title: `Finished work ${n}`, status: "completed" });
-    tasks.close(`done${n}`, { status: "done", reason: "merged", actor: "captain" });
+    tasks.close(`done${n}`, { status: "done", reason: "merged", actor: "person" });
   }
   seedTask(tasks, { id: "t1", title: "Backlog item", status: "queued", startPolicy: "on-request" });
   new Scheduler({

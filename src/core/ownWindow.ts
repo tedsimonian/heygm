@@ -12,19 +12,19 @@ import type { HostPanelShot, RecoveryNoPicker, RecoveryPaths } from "./host";
 import type { FreshAuthentication } from "./secrets/approvals";
 import type { SecretClipboard } from "./secrets/clipboard";
 
-/** The window photographs a panel for its first mate (`window-panel-capture.md`). */
+/** The window photographs a panel for its GM (`window-panel-capture.md`). */
 const WINDOW_PANEL_CAPTURE = contractChange("window-panel-capture");
-/** The window chooses Secrets recovery files for its first mate (`window-secret-recovery.md`). */
+/** The window chooses Secrets recovery files for its GM (`window-secret-recovery.md`). */
 const WINDOW_SECRET_RECOVERY = contractChange("window-secret-recovery");
 /** The window writes Copy value with its own clipboard writer (`window-secret-copy.md`). */
 const WINDOW_SECRET_COPY = contractChange("window-secret-copy");
 /** The window a Windows confirmation belongs to (`window-confirmation-owner.md`). */
 const WINDOW_CONFIRMATION_OWNER = contractChange("window-confirmation-owner");
-/** The window checks for updates and changes the channel for its first mate (`home-update-check.md`). */
+/** The window checks for updates and changes the channel for its GM (`home-update-check.md`). */
 const WINDOW_UPDATE_CHECK = contractChange(HOME_UPDATE_CHECKS);
 
 /**
- * How long the first mate waits for the window's answer to one panel
+ * How long the GM waits for the window's answer to one panel
  * picture: a physical limit. The window bounds each picture itself at 20 s
  * and says which step never answered (`CAPTURE_WAIT_MS`,
  * src/main/host/panelCaptureWait.ts), so this ends only a window that never
@@ -55,8 +55,8 @@ type Waiting = {
 };
 
 /**
- * This computer's window, as a first mate a command started reaches it
- * (docs/run.md, "The window opened beside it"). That first mate has no
+ * This computer's window, as a GM a command started reaches it
+ * (docs/run.md, "The window opened beside it"). That GM has no
  * desktop: what only a program in the person's own session can do, it asks
  * of the window opened beside it, over the window's own connection, and
  * the window answers from its own program. With no window open there is
@@ -159,7 +159,7 @@ export class OwnWindow {
       { kind: "capture-panel", ...input },
       {
         ms: PANEL_CAPTURE_ANSWER_MS,
-        // i18n-exempt: served to the crewmate's capture_panel result.
+        // i18n-exempt: served to the helper's capture_panel result.
         words: `HeyGM's window on this computer gave no answer within ${PANEL_CAPTURE_ANSWER_MS / 1000} seconds`,
       },
       signal,
@@ -197,7 +197,7 @@ export class OwnWindow {
   }
 
   /**
-   * Copy value's writer for a first mate a command started (docs/secrets.md,
+   * Copy value's writer for a GM a command started (docs/secrets.md,
    * "Copying a value"): on Linux the command draws on a hidden display of
    * its own (src/main/ownDisplay.ts), whose clipboard no desktop app reads,
    * so the window opened beside it writes the value with its own writer.
@@ -243,7 +243,7 @@ export class OwnWindow {
   }
 
   /**
-   * The person's own confirmation for a first mate a command started
+   * The person's own confirmation for a GM a command started
    * (docs/secrets.md, "Trusted approvals"): this program has no window, so on
    * a Windows PC its prompt belongs to the window opened beside it, which is
    * asked anew for each prompt. With no window open, or one from before it

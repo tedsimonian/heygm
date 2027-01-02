@@ -4,7 +4,7 @@
 // goes on while the GM's own turn does.
 //
 // It reads the shell's derived inputs (listening from voice or typing, busy
-// from the firstmate_state event), so it can never drift from the store: the
+// from the gm_state event), so it can never drift from the store: the
 // one anticipation, submit showing work before busy confirms it, ends after
 // a bounded grace.
 //
@@ -12,8 +12,8 @@
 
 import { isReplyEmote, type ReplyEmote } from "@shared/emotes";
 
-export type FirstmateBaseState = "idle" | "listening" | "working";
-export type FirstmateEmote =
+export type GmBaseState = "idle" | "listening" | "working";
+export type GmEmote =
   | "greet"
   | "celebrate"
   | "ponder"
@@ -21,9 +21,9 @@ export type FirstmateEmote =
   | "fidget"
   // The short answers that carry no card.
   | ReplyEmote;
-export type FirstmateState = FirstmateBaseState | FirstmateEmote;
+export type GmState = GmBaseState | GmEmote;
 
-export const EMOTE_DURATION_MS: Record<FirstmateEmote, number> = {
+export const EMOTE_DURATION_MS: Record<GmEmote, number> = {
   greet: 2100,
   celebrate: 2300,
   ponder: 2800,
@@ -40,10 +40,10 @@ export const EMOTE_DURATION_MS: Record<FirstmateEmote, number> = {
  * the busy signal before inputs reconcile it back. */
 const SUBMIT_GRACE_MS = 1500;
 
-const isEmote = (s: FirstmateState): s is FirstmateEmote => Object.hasOwn(EMOTE_DURATION_MS, s);
+const isEmote = (s: GmState): s is GmEmote => Object.hasOwn(EMOTE_DURATION_MS, s);
 
 export type MachineSnapshot = {
-  state: FirstmateState;
+  state: GmState;
   busy: boolean;
   /** The GM is shortening its conversation, carried for the face only. */
   folding: boolean;
@@ -53,12 +53,12 @@ export type MachineInputs = {
   listening: boolean;
   busy: boolean;
   folding?: boolean;
-  /** Cards cover the first mate: idle fidgets wait, and a card coming up drops a held stage-cleared fidget. */
+  /** Cards cover the GM: idle fidgets wait, and a card coming up drops a held stage-cleared fidget. */
   hidden?: boolean;
 };
 
-export class FirstmateMachine {
-  private state: FirstmateState = "idle";
+export class GmMachine {
+  private state: GmState = "idle";
   private listening = false;
   private busy = false;
   private folding = false;
@@ -67,10 +67,10 @@ export class FirstmateMachine {
   /** When the idle fidget delay counts from: entering idle, or the cards leaving. */
   private fidgetFrom: number;
   private hidden = false;
-  /** The captain's press cleared the stage while another emote played: the fidget it plays next. */
+  /** The person's press cleared the stage while another emote played: the fidget it plays next. */
   private pendingClearFidget = false;
   private submitGraceUntil = 0;
-  /** A reply emote asked for during the Firstmate's own turn, held for its end. */
+  /** A reply emote asked for during the GM's own turn, held for its end. */
   private pendingReply: ReplyEmote | null = null;
 
   constructor(
@@ -86,7 +86,7 @@ export class FirstmateMachine {
     return 9000 + this.random() * 7000;
   }
 
-  private go(to: FirstmateState, now: number): void {
+  private go(to: GmState, now: number): void {
     this.state = to;
     this.enteredAt = now;
     if (to === "idle") {
@@ -95,7 +95,7 @@ export class FirstmateMachine {
     }
   }
 
-  stateNow(): FirstmateState {
+  stateNow(): GmState {
     return this.state;
   }
 
@@ -111,14 +111,14 @@ export class FirstmateMachine {
     const busyFell = !inputs.busy && this.busy;
     this.busy = inputs.busy;
     // The turn ended: a held reply plays now or not at all. Attention on the
-    // character, or another emote still playing, drops it - the captain has
+    // character, or another emote still playing, drops it - the person has
     // moved on, and an emote never interrupts another.
     const reply = busyFell ? this.pendingReply : null;
     if (busyFell) this.pendingReply = null;
     // Folding is a look over working, never a state.
     this.folding = inputs.folding ?? false;
     this.listening = inputs.listening;
-    // Cards covering the first mate pause its idle fidgets; the next one
+    // Cards covering the GM pause its idle fidgets; the next one
     // counts from when they leave. A card coming up, or attention, drops a
     // held stage-cleared fidget.
     const hidden = inputs.hidden ?? false;
@@ -173,12 +173,12 @@ export class FirstmateMachine {
    * One-shot emotes fire from idle or working only; listening holds them off
    * and an emote never interrupts another.
    *
-   * A reply emote answers the captain, so it lands with the answer: asked
-   * for while the Firstmate's own turn runs, it is held and plays as that
+   * A reply emote answers the person, so it lands with the answer: asked
+   * for while the GM's own turn runs, it is held and plays as that
    * turn ends (setInputs), whatever state the character is in meanwhile.
    * One per turn - the first asked for; another is refused.
    */
-  requestEmote(name: FirstmateEmote, now: number): boolean {
+  requestEmote(name: GmEmote, now: number): boolean {
     if (this.busy && isReplyEmote(name)) {
       if (this.pendingReply !== null) return this.pendingReply === name;
       this.pendingReply = name;
@@ -190,7 +190,7 @@ export class FirstmateMachine {
   }
 
   /**
-   * The captain's own press took the last card off the stage: one fidget.
+   * The person's own press took the last card off the stage: one fidget.
    * Attention wins, so nothing plays while listening; another
    * emote playing finishes first and the fidget follows it, unless attention
    * or a card coming up drops it meanwhile.

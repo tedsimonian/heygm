@@ -8,7 +8,7 @@ import { SecretField, type SecretFieldHandle } from "../design";
  * keep a secret"): host chrome between HeyGM's own ask card's body and
  * its buttons, one write-only field per secret the Save secret button names
  * (`secretKeepFields`), each under its secret's name with its place and the
- * version it replaces, at the body's measure (INF-5516's plan). The values
+ * version it replaces, at the body's measure (a plan). The values
  * stay in these inputs alone, never in a store, a card answer or the body's
  * frame, until Save reads them (`readSecretValues`) and sends them with the
  * button's one-time pass. Tab reaches each field; Enter moves to the next
@@ -149,7 +149,7 @@ type SecretFieldsReader = {
 /** The drawn ask fields, by card id: only Save reads them. */
 const readers = new Map<string, SecretFieldsReader>();
 
-/** What the captain typed into a card's ask fields, read now; undefined where none are drawn. */
+/** What the person typed into a card's ask fields, read now; undefined where none are drawn. */
 export function readSecretValues(cardId: string): { field: string; value: string }[] | undefined {
   return readers.get(cardId)?.read();
 }

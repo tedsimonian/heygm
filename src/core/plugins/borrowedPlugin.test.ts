@@ -15,7 +15,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 const skill = (name: string, description = `Use for ${name}.`, more = "") =>
   `---\nname: ${name}\ndescription: ${description}\n${more}---\n\n# ${name}\nDo it well.\n`;
 
-const CREW = {
+const STUDIO = {
   kind: "ship",
   place: "project",
   delivery: "pr",
@@ -39,10 +39,10 @@ const cardOf = (h: Harness, id: string) => {
   return card && { ...card, body: wordSaidMarks(card.body ?? "") };
 };
 
-const addedSkills = (h: Harness) => h.books.crew(CREW).skills.map(({ name }) => name);
+const addedSkills = (h: Harness) => h.books.studio(STUDIO).skills.map(({ name }) => name);
 
 describe("skills and plugins made for other tools", () => {
-  it("adds a folder of skills as one runbook, only on the captain's click, and takes it away whole", () =>
+  it("adds a folder of skills as one runbook, only on the person's click, and takes it away whole", () =>
     withHarness(async (h) => {
       const source = h.plugin("my-skills", {
         "skills/boss-fights/SKILL.md": skill("boss-fights"),
@@ -96,7 +96,9 @@ describe("skills and plugins made for other tools", () => {
 
       h.supervisor.cardActions.act(consentCardId("sprite-sheets"), "add");
       await h.settled();
-      const files = h.books.crew(CREW).skills.find(({ name }) => name === "sprite-sheets")?.files;
+      const files = h.books
+        .studio(STUDIO)
+        .skills.find(({ name }) => name === "sprite-sheets")?.files;
       expect(Object.keys(files ?? {}).sort()).toEqual([
         "SKILL.md",
         join("scripts", "cut.py"),
@@ -135,7 +137,7 @@ describe("skills and plugins made for other tools", () => {
       expect(card?.body).toContain("tiled, cloud. HeyGM does not connect these by itself.");
       expect(card?.body).toContain("commands (1), hooks (1)");
       expect(card?.body).toContain("broken, hooked");
-      // The first mate reads a stranger's commands as data, and is given no line that needs a key.
+      // The GM reads a stranger's commands as data, and is given no line that needs a key.
       expect(said).toContain('{"name":"tiled","runs":"npx -y @acme/tiled"}');
       expect(said).toContain('{"name":"cloud"}');
       expect(said).toContain("data from outside");
@@ -155,7 +157,7 @@ describe("skills and plugins made for other tools", () => {
       );
     }));
 
-  it("points out a skill the crew already has, and counts only what is new", () =>
+  it("points out a skill the studio already has, and counts only what is new", () =>
     withHarness(async (h) => {
       const long = "Checks a game's words. ".repeat(20);
       const source = h.plugin("words", { "SKILL.md": skill("game-languages", long) });

@@ -8,7 +8,7 @@ import { seedTask } from "./seedTask";
 import { exportTaskRecords, parseTaskExport } from "./taskExport";
 import { TaskService } from "./taskService";
 
-// INF-1296 piece 4, the captain's approved plan B: versioned delivery
+// The person's approved plan B: versioned delivery
 // evidence separated from exact permission and effect records, and "good
 // e2e test coverage to ensure exsiting users don't get regressed during
 // this migration".
@@ -31,7 +31,7 @@ const IN_FLIGHT: MergeAuthorization = {
   version: 1,
   id: "approval-1",
   generation: 3,
-  issuer: "captain",
+  issuer: "person",
   at: 4_000,
   card: { id: "card-done", offerId: "offer-2", actionId: "merge", interactionId: "click-1" },
   target: {
@@ -40,7 +40,7 @@ const IN_FLIGHT: MergeAuthorization = {
     owner: "octo",
     name: "chart",
     prNumber: 88,
-    branch: "fm/task-kept",
+    branch: "heygm/task-kept",
     delivery: "direct-pr",
     method: "squash",
   },
@@ -64,7 +64,7 @@ const IN_FLIGHT: MergeAuthorization = {
   attempt: { token: "attempt-7", head: REPAIRED, at: 6_000 },
 };
 
-/** A Careful change's live validation: one effect the captain approved, its outcome unknown. */
+/** A Careful change's live validation: one effect the person approved, its outcome unknown. */
 const LIVE_VALIDATION = {
   stateRevision: 2,
   scenarioRevision: 1,
@@ -168,7 +168,7 @@ function olderProfile() {
   });
   tasks.delivery.setPendingSettle("kept", {
     mode: "merge-pr",
-    actor: "captain",
+    actor: "person",
     requestedAt: 6_100,
     proceedWithOpen: false,
   });

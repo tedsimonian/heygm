@@ -6,7 +6,7 @@ import { balanceShards, REACH_TIMINGS_FILE, readShardTimings } from "../scripts/
 import { timingsFromReports } from "../scripts/shard-timings.ts";
 import TimeBalancedSequencer from "./helpers/timeBalancedSequencer.ts";
 
-// INF-2674, the captain: "split main's unit tests into groups by measured
+// The person: "split main's unit tests into groups by measured
 // time instead of by file name". The fixture is the committed record of
 // measured times, the one the unit groups are balanced by.
 const timings = readShardTimings();
@@ -30,7 +30,7 @@ describe("balanceShards", () => {
     expect(balanceShards(files.toReversed(), 3, timings)).toEqual(balanceShards(files, 3, timings));
   });
 
-  // INF-2987: a group whose job has other work takes fewer files.
+  // A group whose job has other work takes fewer files.
   it("gives a group with a head start that much less time", () => {
     const headStart = Math.max(...Object.values(timings)) * 2;
     const groups = balanceShards(files, 3, timings, [headStart]);
@@ -66,13 +66,13 @@ describe("timingsFromReports", () => {
     expect(result).toEqual({ "tests/shard-balance.test.ts": 9 });
   });
 
-  // INF-5493: main's Linux test groups check out the repository in a folder
+  // Main's Linux test groups check out the repository in a folder
   // nested inside the machine's own checkout, so a report downloaded from one
   // names each file by that path, on this computer or under the branch
   // check's own checkout alike; the record names it from this repository's
   // root, and drops a file the repository no longer has.
   it("names a downloaded report's files from the repository root", () => {
-    const checkout = "/home/runner/work/heygm/heygm/Application Support/firstmate";
+    const checkout = "/home/runner/work/heygm/heygm/Application Support/gm";
     const result = timingsFromReports([
       {
         testResults: [
@@ -85,7 +85,7 @@ describe("timingsFromReports", () => {
   });
 });
 
-// INF-9365's velocity review, the captain's pick "Split the browser tests into
+// An earlier task's velocity review, the person's pick "Split the browser tests into
 // three jobs beside the others": the three groups split the browser files by
 // their measured times, so no group runs far past the others. The fixture is
 // the committed record's browser files.

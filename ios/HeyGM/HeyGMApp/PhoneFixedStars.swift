@@ -1,19 +1,19 @@
 import Foundation
 
-/// Fixed stars (INF-3634), as the desktop places them (src/renderer/src/character/crew/fixedStars.ts): a crewmate whose
+/// Fixed stars, as the desktop places them (src/renderer/src/character/studio/fixedStars.ts): a helper whose
 /// task the Tasks list shows under Pinned leaves its orbit for a fixed place in the sky - a loose zigzag grown both ways
 /// from the upper-left diagonal, then the lower right, the upper right and the lower left - joined by a hairline in pin
 /// order within each corner. The numbers come from the desktop owner through PhoneSceneData.generated.json; the places
 /// are in desktop scene pixels, which the scene draws at its ring scale.
 enum PhoneFixedStars {
-    /// One occupied orbit as the stars see it: its plane and the radius its idle crew sit at.
+    /// One occupied orbit as the stars see it: its plane and the radius its idle studio sit at.
     struct Orbit: Equatable { let plane: Int; let radius: Double }
     /// The places for `count` stars in pin order, and index pairs of the neighbours joined within one corner.
     struct Places { var points: [CGPoint] = []; var joins: [(Int, Int)] = [] }
 
     static var tuning: CharacterCatalog.FixedStars { CharacterCatalog.shared.fixedStars }
 
-    /// The occupied orbits of a computer's crew, as the desktop's orbit hands them to the stars: each orbit with crew,
+    /// The occupied orbits of a computer's studio, as the desktop's orbit hands them to the stars: each orbit with studio,
     /// at its desktop radius lifted by the idle offset. A star keeps its orbit membership, so `counts` holds it too.
     static func orbits(counts: [Int]) -> [Orbit] {
         let lift = 1 + CharacterCatalog.shared.orbit["idleOffset"]!
@@ -31,7 +31,7 @@ enum PhoneFixedStars {
         return radius * b / hypot(b * cos(d), radius * sin(d))
     }
 
-    /// The constellation's places for `count` stars over `orbits`, in desktop scene pixels from the first mate's
+    /// The constellation's places for `count` stars over `orbits`, in desktop scene pixels from the GM's
     /// center (screen axes, y down): the desktop's `skyPlaces`, step for step.
     static func places(_ count: Int, orbits: [Orbit]) -> Places {
         guard count > 0 else { return Places() }
@@ -99,7 +99,7 @@ enum PhoneFixedStars {
     static func twinkle(seed: Double, now: Double, settled: Bool) -> Double {
         settled ? 0 : tuning.twinkle * sin(now * tuning.twinkleRate + seed * 11)
     }
-    /// A crewmate's own steady seed, 0..<1, from its task id: the desktop draws one at random when it spawns, and the
+    /// A helper's own steady seed, 0..<1, from its task id: the desktop draws one at random when it spawns, and the
     /// phone has none, so this keeps each star's breath its own across launches.
     static func seed(_ id: String) -> Double {
         var hash: UInt32 = 2_166_136_261

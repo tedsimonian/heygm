@@ -13,7 +13,7 @@ import { answerStack, SHOWN_ENTRY, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-17260: "In every language, the desktop crew summary's and task
+ * "In every language, the desktop studio summary's and task
  * record's row labels show whole and never run into the value beside them."
  * A column sized for the English PROGRESS draws the German FORTSCHRITT and
  * the French AVANCEMENT over the value's first letters. A column wide enough
@@ -40,8 +40,8 @@ const RECORD_LABELS = [
 ];
 const ASKED_LABELS = [m.cardRecordGoal, m.uiTaskFactsProject, m.recordFactTags];
 const SUMMARY_LABELS = [
-  m.crewSummaryParts,
-  m.crewSummaryRunning,
+  m.studioSummaryParts,
+  m.studioSummaryRunning,
   m.uiTaskFactsTask,
   m.uiTaskFactsProject,
   m.recordFactTags,
@@ -92,7 +92,7 @@ test("every row label shows whole beside its value, in the record and the summar
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
   // A wait's time ends in the computer's zone, which outside English can have a key's shape, such as GMT-8, and names no task.
-  bridge.answer("inf:tasks:keys", (keys) => {
+  bridge.answer("gm:tasks:keys", (keys) => {
     if (keys.some((key) => !key.startsWith("GMT-"))) throw new NoAnswer();
     return [];
   });
@@ -120,7 +120,7 @@ test("every row label shows whole beside its value, in the record and the summar
     );
     const goal = await shown(`${SHOWN_ENTRY} [data-advanced-shown="asked"] [data-record-goal]`);
     await stageAtRest();
-    const facts = parent.closest(".fm-task-facts");
+    const facts = parent.closest(".gm-task-facts");
     expect(facts && labelsOf(facts)).toEqual(RECORD_LABELS.map((label) => label()));
     read(`${tag} record`, facts);
     const asked = goal.closest("[data-task-facts]");
@@ -136,7 +136,7 @@ test("every row label shows whole beside its value, in the record and the summar
       `${SHOWN_ENTRY} [data-task-record="north"] [data-record-fact="parent"] [data-task-key-part="number"]`,
     );
     await stageAtRest();
-    const finished = key.closest(".fm-task-facts");
+    const finished = key.closest(".gm-task-facts");
     expect(finished?.querySelector('[data-record-row="delivered"]')).not.toBeNull();
     read(`${tag} finished record`, finished);
     read(`${tag} what the finished part was asked`, pulls.closest("[data-task-facts]"));
@@ -144,10 +144,10 @@ test("every row label shows whole beside its value, in the record and the summar
     // The part's record names its program, and resting on that key opens the program's summary.
     await userEvent.hover(key);
     const plan = await shown(
-      '[data-key-summary]:not([aria-hidden]) [data-crew-summary="chart"] [data-task-fact="plan"]',
+      '[data-key-summary]:not([aria-hidden]) [data-studio-summary="chart"] [data-task-fact="plan"]',
     );
     await afterNextFrame();
-    const summary = plan.closest("[data-crew-summary]");
+    const summary = plan.closest("[data-studio-summary]");
     expect(summary && labelsOf(summary)).toEqual(SUMMARY_LABELS.map((label) => label()));
     read(`${tag} summary`, summary);
     // The summary alone: the record's values wrap, and its part rows reach past its edge for their hover tint.

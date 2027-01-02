@@ -4,7 +4,7 @@ import { formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
 import { staySchema } from "./workStay.ts";
 
-/** INF-1621: the caller declares a hold, never an estimate made by the app. */
+/** The caller declares a hold, never an estimate made by the app. */
 export const loadDemandSchema = z.object({
   cpu: z.number().finite().positive(),
   memoryBytes: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
@@ -99,15 +99,15 @@ export const loadRunSchema = z.object({
   overAsk: loadOverAskSchema.optional(),
 });
 export type LoadRun = z.infer<typeof loadRunSchema>;
-const crewBytesSchema = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+const studioBytesSchema = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
 /**
- * The kernel held a task's programs at the crew's memory ceiling, or stopped
+ * The kernel held a task's programs at the studio's memory ceiling, or stopped
  * one of them, on a Linux computer whose systemd groups task programs
- * (`docs/helper.md`, "Task programs in groups of their own"; `load-crew-memory.md`),
+ * (`docs/work-mode.md`, "Task programs in groups of their own"; `load-studio-memory.md`),
  * or Windows refused one more memory there (`docs/windows.md`, "Task programs
- * under one memory ceiling"; `load-crew-refused.md`).
+ * under one memory ceiling"; `load-studio-refused.md`).
  */
-export const crewMemoryEventSchema = z.object({
+export const studioMemoryEventSchema = z.object({
   /** Unique to this event on the computer that saw it, across its restarts. */
   id: z.string().min(1).max(64),
   taskId: z.string().min(1),
@@ -120,12 +120,12 @@ export const crewMemoryEventSchema = z.object({
   /** The command or program the app started for the task, capped; absent when none could be named. */
   program: z.string().max(200).optional(),
   /** The stopped program's last measured memory, or the held task's programs' memory together. */
-  memoryBytes: crewBytesSchema,
-  ceilingBytes: crewBytesSchema,
+  memoryBytes: studioBytesSchema,
+  ceilingBytes: studioBytesSchema,
   /** Milliseconds since that computer saw it, on its own clock. */
-  agoMs: crewBytesSchema,
+  agoMs: studioBytesSchema,
 });
-export type CrewMemoryEvent = z.infer<typeof crewMemoryEventSchema>;
+export type StudioMemoryEvent = z.infer<typeof studioMemoryEventSchema>;
 /**
  * A Mac's app stopped a program it had started for opening a device the person allowed
  * for HeyGM alone (`docs/macos-privacy.md`, `load-capture-stops.md`).
@@ -140,7 +140,7 @@ export const captureStopSchema = z.object({
   /** The program's file name, without its folder. */
   program: z.string().max(200),
   /** Milliseconds since that computer stopped it, on its own clock. */
-  agoMs: crewBytesSchema,
+  agoMs: studioBytesSchema,
 });
 export type CaptureStop = z.infer<typeof captureStopSchema>;
 /**
@@ -153,12 +153,12 @@ export type LoadStopped = NonNullable<LoadSnapshot["stopped"]>;
 export const loadSnapshotSchema = z.object({
   runs: z.array(loadRunSchema),
   /**
-   * Where the computer holds task programs under the crew's memory ceiling:
+   * Where the computer holds task programs under the studio's memory ceiling:
    * the ceiling and what its kernel did there in the last ten minutes. Absent
    * elsewhere and from an older computer.
    */
-  crew: z
-    .object({ ceilingBytes: crewBytesSchema, events: z.array(crewMemoryEventSchema).max(200) })
+  studio: z
+    .object({ ceilingBytes: studioBytesSchema, events: z.array(studioMemoryEventSchema).max(200) })
     .optional(),
   /** The programs this Mac's app stopped for opening a device in the last ten minutes; absent when none, and from an older computer. */
   captureStops: z.array(captureStopSchema).max(50).optional(),
@@ -290,7 +290,7 @@ export const loadPlaceSchema = z.object({
 export type LoadPlace = z.infer<typeof loadPlaceSchema>;
 
 export { LOAD_COMMAND } from "./loadCommand.ts";
-export const LOAD_ORDER = "inf:computer:load";
+export const LOAD_ORDER = "gm:computer:load";
 /**
  * The authenticated home carries only overrides already recorded on its tasks,
  * the tasks whose move off that computer waits (`load-moving.md`), and the

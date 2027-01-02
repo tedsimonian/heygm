@@ -2,7 +2,7 @@ import type { Scenario } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
- * The first mate reads an upgraded task's relationships by key (INF-1296
+ * The GM reads an upgraded task's relationships by key (an earlier task
  * piece 2): asked with `UPGRADED_RELATIONSHIPS_PROMPT`, a task's key and the
  * fields to read, comma-separated, it pages each field one tool call at a
  * time, in the order asked, and then answers. The journey reads what each
@@ -17,8 +17,8 @@ export function relationshipsAsk(key: string, fields: readonly string[]): string
 
 export const upgradedRelationshipsRead: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (!isFirstmate || !wantsStream || !latestUserTail.includes(UPGRADED_RELATIONSHIPS_PROMPT)) {
+  ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (!isGm || !wantsStream || !latestUserTail.includes(UPGRADED_RELATIONSHIPS_PROMPT)) {
       return undefined;
     }
     const asked = latestUserTail.match(/relationships: ([A-Za-z0-9]+-[0-9]+) fields ([a-z_,]+)/);

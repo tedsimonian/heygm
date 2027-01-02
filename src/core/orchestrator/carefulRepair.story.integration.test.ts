@@ -20,8 +20,8 @@ vi.mock("../utilityQos", async (importOriginal) =>
 it.each(["historical proof", "checks that name the record", "a check that asked for it"] as const)(
   "refreshes a kept repair only when its saved proof matches the project's rule: %s",
   async (requirement) => {
-    // INF-10745: an earlier review can be cited but cannot attest the repaired version.
-    // INF-11397: a project whose check files only name the record (as this
+    // An earlier review can be cited but cannot attest the repaired version.
+    // A project whose check files only name the record (as this
     // project's own Careful review check does) still refreshes the repair
     // without a review; only a check that asked this story for it holds.
     const at = await saved();
@@ -68,7 +68,7 @@ it.each(["historical proof", "checks that name the record", "a check that asked 
       presentationRevision: 1,
       at: 20,
     };
-    at.tasks.updateFields(id, { policies: { rigor: "reviewed" } }, "firstmate");
+    at.tasks.updateFields(id, { policies: { rigor: "reviewed" } }, "gm");
     seedDelivery(at.tasks, id, {
       prBase: "main",
       reviewSha: original,

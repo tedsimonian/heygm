@@ -4,11 +4,10 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { renderBriefKnowledge } from "../../src/core/knowledge/context";
 import { renderDirections } from "../../src/core/knowledge/directions";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { type MockProviderServer, SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -24,19 +23,20 @@ import {
   MOCK_KNOWLEDGE_CONCEPT,
   MOCK_KNOWLEDGE_FINDING,
 } from "./scenarios/knowledgeRecord";
+import { waitForGmIdle } from "./studio";
 
 /**
- * Knowledge (docs/knowledge.md) through the real app, its real crewmate
- * tools and its real database: what one crewmate records - a concept and a
+ * Knowledge (docs/knowledge.md) through the real app, its real helper
+ * tools and its real database: what one helper records - a concept and a
  * finding citing a file in its working copy - outlives its task and a
- * restart, and the next crewmate, asking in other words, is offered it in
+ * restart, and the next helper, asking in other words, is offered it in
  * its brief, follows it to the finding and reads the kept evidence. And
- * where knowledge is on, a fact the captain states goes to knowledge, not
+ * where knowledge is on, a fact the person states goes to knowledge, not
  * notes. The scripted model proves what reaches each session and what is
  * kept, not that a model reasons well with it.
  */
 
-/** Where a run keeps what the journey saw, when asked (the crewmate's evidence folder). */
+/** Where a run keeps what the journey saw, when asked (the helper's evidence folder). */
 const evidence = process.env.HEYGM_KNOWLEDGE_EVIDENCE;
 
 function keep(name: string, value: unknown): void {
@@ -77,14 +77,14 @@ function harborRepo(): string {
   return dir;
 }
 
-/** Every message the scripted crewmates were sent whose words carry `marker`. */
-function crewmateMessages(bodies: readonly string[], marker: string): string[] {
+/** Every message the scripted helpers were sent whose words carry `marker`. */
+function helperMessages(bodies: readonly string[], marker: string): string[] {
   return bodies
-    .filter((body) => !body.includes(FIRSTMATE_PERSONA) && body.includes(marker))
+    .filter((body) => !body.includes(GM_PERSONA) && body.includes(marker))
     .flatMap((body) => providerMessages(body).map((message) => message.text));
 }
 
-test("what one crewmate records outlives its task and a restart, and the next finds it in other words", async () => {
+test("what one helper records outlives its task and a restart, and the next finds it in other words", async () => {
   const repoDir = harborRepo();
   // The journey owns the scripted model, so it outlives the first app.
   const mockProvider = await startMockProvider({ scenarios: [knowledgeRecord, knowledgeFact] });
@@ -99,7 +99,7 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
   const first = await launchApp({ reuseMockProvider: mockProvider });
   const { userDataDir, homeDir } = first;
 
-  // Recording: the first crewmate on harbor records a concept and a finding.
+  // Recording: the first helper on harbor records a concept and a finding.
   const { repo } = await first.page.evaluate(
     (path) => window.heygm.repos.setup({ kind: "adopt", path }),
     repoDir,
@@ -108,11 +108,11 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
   const directionText = "Review Harbor changes before final delivery.";
   const privateText = "Keep this private user direction out of project work.";
   const directionWords = "Keep these two standing directions.";
-  mockProvider.scriptFirstmateTurn(
+  mockProvider.scriptGmTurn(
     served({
       kind: "user",
-      origin: "captain",
-      body: renderWake(captainTurn(directionWords, false)),
+      origin: "person",
+      body: renderWake(personTurn(directionWords, false)),
     }),
     [
       {
@@ -127,7 +127,7 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
         name: "app_change",
         args: {
           action: "direction",
-          value: { op: "add", id: "private-rule", scope: "captain", text: privateText },
+          value: { op: "add", id: "private-rule", scope: "person", text: privateText },
           evidence: directionWords,
         },
       },
@@ -137,32 +137,32 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
       },
     ],
   );
-  await askFirstmate(first.page, directionWords);
+  await askGm(first.page, directionWords);
   const input = promptInput(first.page);
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${KNOWLEDGE_RECORD_PROMPT_MARKER}`);
   await input.press("Enter");
   const recorder = await taskKey(first.page, KNOWLEDGE_RECORD_PROMPT_MARKER);
   await expect(reportLine(first.page, recorder)).toBeVisible({ timeout: 60_000 });
-  await waitForFirstmateIdle(first.page);
+  await waitForGmIdle(first.page);
 
   // Its task closes - discarded, its working copy gone - and the app restarts.
   const recorderId = readSavedData(
     userDataDir,
     (db) => db.prepare("SELECT id FROM tasks WHERE key = ?").pluck().get(recorder) as string,
   );
-  const initialCrew = crewmateMessages(
+  const initialStudio = helperMessages(
     mockProvider.requestBodies(),
     KNOWLEDGE_RECORD_PROMPT_MARKER,
   );
-  expect(initialCrew.join("\n")).toContain(directionText);
-  expect(initialCrew.join("\n")).not.toContain(privateText);
+  expect(initialStudio.join("\n")).toContain(directionText);
+  expect(initialStudio.join("\n")).not.toContain(privateText);
   const revisedText = "Read Harbor changes and their verification before final delivery.";
   const steerWords = "Update Harbor's direction.";
   const steering = "Continue with the current Harbor direction.";
   const start = mockProvider.requestBodies().length;
-  mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(steerWords, false)) }),
+  mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(steerWords, false)) }),
     [
       {
         name: "app_change",
@@ -181,40 +181,40 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
       },
     ],
   );
-  await askFirstmate(first.page, steerWords);
+  await askGm(first.page, steerWords);
   const updated = await first.page.evaluate(() =>
     window.heygm.plugins.read("knowledge.direction", { id: "harbor-review" }),
   );
   expect(updated.state === "ready" && updated.direction.text).toBe(revisedText);
   const continueWords = "Ask Harbor's helper to continue.";
-  mockProvider.scriptFirstmateTurn(
+  mockProvider.scriptGmTurn(
     served({
       kind: "user",
-      origin: "captain",
-      body: renderWake(captainTurn(continueWords, false)),
+      origin: "person",
+      body: renderWake(personTurn(continueWords, false)),
     }),
     [
-      { name: "steer_crewmate", args: { task_id: recorderId, message: steering } },
+      { name: "steer_helper", args: { task_id: recorderId, message: steering } },
       {
         name: "emit_card",
         args: { title: "Helper continued", body: "<p>The helper is continuing.</p>" },
       },
     ],
   );
-  await askFirstmate(first.page, continueWords);
-  const currentCrewTurn = () =>
-    crewmateMessages(mockProvider.requestBodies().slice(start), steering).find(
+  await askGm(first.page, continueWords);
+  const currentStudioTurn = () =>
+    helperMessages(mockProvider.requestBodies().slice(start), steering).find(
       (text) => text.includes(steering) && text.includes(DIRECTIONS_HEADER),
     );
-  await expect.poll(currentCrewTurn).toContain(revisedText);
-  expect(currentCrewTurn()).not.toContain(privateText);
-  expect(currentCrewTurn()).not.toContain(directionText);
+  await expect.poll(currentStudioTurn).toContain(revisedText);
+  expect(currentStudioTurn()).not.toContain(privateText);
+  expect(currentStudioTurn()).not.toContain(directionText);
   await expect
-    .poll(() => first.page.evaluate(() => window.heygm.crew.counts()))
+    .poll(() => first.page.evaluate(() => window.heygm.studio.counts()))
     .toMatchObject({ idle: 1, working: 0 });
-  keep("direction-fresh-and-resumed-crew.json", {
-    initial: initialCrew,
-    resumed: currentCrewTurn(),
+  keep("direction-fresh-and-resumed-studio.json", {
+    initial: initialStudio,
+    resumed: currentStudioTurn(),
   });
   await first.page.evaluate((id) => window.heygm.task.delete(id), recorderId);
   await first.close();
@@ -232,14 +232,14 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
   expect(kept.entries).toEqual([
     {
       kind: "concept",
-      scope: "captain",
+      scope: "person",
       author: `task:${recorderId}`,
       lifecycle: "active",
       lane: "reference",
     },
     {
       kind: "finding",
-      scope: "captain",
+      scope: "person",
       author: `task:${recorderId}`,
       lifecycle: "active",
       lane: "reference",
@@ -256,14 +256,14 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
     published: MOCK_KNOWLEDGE_ARTICLE.published,
   });
   expect(
-    crewmateMessages(mockProvider.requestBodies(), KNOWLEDGE_RECORD_PROMPT_MARKER).some((text) =>
+    helperMessages(mockProvider.requestBodies(), KNOWLEDGE_RECORD_PROMPT_MARKER).some((text) =>
       text.includes("already saved"),
     ),
   ).toBe(true);
 
-  // Reuse: after the restart, a crewmate asked in other words finds the
+  // Reuse: after the restart, a helper asked in other words finds the
   // concept by searching - its brief lists no saved entry, only how much is
-  // saved (INF-4008) - follows it to the finding and reads the evidence.
+  // saved - follows it to the finding and reads the evidence.
   const second = await launchApp({ userDataDir, homeDir, reuseMockProvider: mockProvider });
   try {
     const again = promptInput(second.page);
@@ -272,11 +272,11 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
     await again.press("Enter");
     const reader = await taskKey(second.page, KNOWLEDGE_REUSE_PROMPT_MARKER);
     await expect(reportLine(second.page, reader)).toBeVisible({ timeout: 60_000 });
-    await waitForFirstmateIdle(second.page);
+    await waitForGmIdle(second.page);
   } finally {
     await second.close();
   }
-  const seen = crewmateMessages(mockProvider.requestBodies(), KNOWLEDGE_REUSE_PROMPT_MARKER);
+  const seen = helperMessages(mockProvider.requestBodies(), KNOWLEDGE_REUSE_PROMPT_MARKER);
   const countLine = renderBriefKnowledge({
     state: "held",
     counts: { personal: 0, sources: 1, findings: 1 },
@@ -290,7 +290,7 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
   const found = seen.find((text) => text.includes(`concept "${MOCK_KNOWLEDGE_CONCEPT.title}"`));
   expect(found).toBeDefined();
   expect(found).not.toBe(brief);
-  // The finding as the crewmate read it: what it says, and the saved link.
+  // The finding as the helper read it: what it says, and the saved link.
   // Kept text is requested separately by source id.
   const read = seen.find(
     (text) =>
@@ -316,7 +316,7 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
   expect(observed.lifecycle).toBe("active");
   expect(Object.values(observed.sources)).toEqual(["kept"]);
   keep("knowledge-journey-brief.txt", brief);
-  keep("knowledge-journey-crewmate-messages.txt", seen.join("\n\n----- next message -----\n\n"));
+  keep("knowledge-journey-helper-messages.txt", seen.join("\n\n----- next message -----\n\n"));
   keep("knowledge-journey-rows.json", {
     entries: kept.entries,
     sources: kept.sources,
@@ -328,7 +328,7 @@ async function journey(repoDir: string, mockProvider: MockProviderServer): Promi
   expect(brief).not.toContain(MOCK_KNOWLEDGE_FINDING.statement);
 }
 
-test("a fact the captain states goes to knowledge, not notes, where knowledge is on", async () => {
+test("a fact the person states goes to knowledge, not notes, where knowledge is on", async () => {
   const launched = await launchApp({
     withMockProvider: true,
     scenarios: [knowledgeRecord, knowledgeFact],
@@ -351,7 +351,7 @@ test("a fact the captain states goes to knowledge, not notes, where knowledge is
         { timeout: 30_000 },
       )
       .toBe(true);
-    await waitForFirstmateIdle(launched.page);
+    await waitForGmIdle(launched.page);
   } finally {
     await launched.close();
   }
@@ -363,5 +363,5 @@ test("a fact the captain states goes to knowledge, not notes, where knowledge is
     readKnowledgeData(launched.userDataDir, (db) =>
       db.prepare("SELECT kind, scope, author FROM entries").all(),
     ),
-  ).toEqual([{ kind: "concept", scope: "captain", author: "firstmate" }]);
+  ).toEqual([{ kind: "concept", scope: "person", author: "gm" }]);
 });

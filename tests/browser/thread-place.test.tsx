@@ -9,17 +9,17 @@ import { inShown } from "./stack";
 import { openWindow } from "./window";
 
 /**
- * A card's thread keeps the captain's place (INF-3124, direction B). The
- * captain: "interacting with a thread on a card: currently, it auto scroll
+ * A card's thread keeps the person's place. The
+ * person: "interacting with a thread on a card: currently, it auto scroll
  * down to the latest message update at the bottom. That disrupts my flow...
  * Ideally: it doesn't auto scroll to the latest. Optional: there is a UI
  * floating component indicating there are new messages." Read above the
- * foot, nothing but the captain moves the list, and the jump down counts
+ * foot, nothing but the person moves the list, and the jump down counts
  * what arrives below; at the foot it follows, opening a reply taller than
  * the list at its first line.
  */
 
-const CARD_ID = "fm-thread-card";
+const CARD_ID = "gm-thread-card";
 const TITLE = "Two ways to phrase the welcome";
 const ANSWER =
   "Here is a longer answer so the thread grows past its height. " +
@@ -30,7 +30,7 @@ const TALL_ANSWER = Array.from({ length: 12 }, () => ANSWER).join("\n\n");
 /** A macrotask later: what the core sends next reaches the window in a render of its own. */
 const later = () => new Promise<void>((resolve) => setTimeout(resolve));
 
-/** The first mate's card with a thread past its height, at its foot. */
+/** The GM's card with a thread past its height, at its foot. */
 async function filledThread(): Promise<{
   bridge: FakeBridge;
   say: (who: CardMessage["who"], text: string) => Promise<void>;
@@ -41,18 +41,18 @@ async function filledThread(): Promise<{
   const thread = (): CardThread => ({ cardId: CARD_ID, messages: [...messages] });
   const add = (who: CardMessage["who"], text: string) =>
     messages.push({ id: messages.length + 1, cardId: CARD_ID, who, text, at: Date.now() });
-  // The core records the captain's reply and answers with the thread; the
-  // first mate's answer comes a push later.
-  bridge.answer("inf:cards:reply", (_cardId, reply) => {
-    add("captain", typeof reply === "string" ? reply : (reply.text ?? ""));
+  // The core records the person's reply and answers with the thread; the
+  // GM's answer comes a push later.
+  bridge.answer("gm:cards:reply", (_cardId, reply) => {
+    add("person", typeof reply === "string" ? reply : (reply.text ?? ""));
     void (async () => {
       await later();
-      add("firstmate", ANSWER);
-      bridge.push("inf:cards:thread", thread());
+      add("gm", ANSWER);
+      bridge.push("gm:cards:thread", thread());
     })();
     return thread();
   });
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await page.viewport(1280, 800);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -62,7 +62,7 @@ async function filledThread(): Promise<{
     await userEvent.fill(field, `fill the thread ${count}`);
     await userEvent.click(page.getByRole("button", { name: m.cardChat(), exact: true }));
     await expect
-      .poll(() => list().querySelectorAll('[data-thread-message="firstmate"]').length)
+      .poll(() => list().querySelectorAll('[data-thread-message="gm"]').length)
       .toBe(count);
   }
   expect(list().scrollHeight > list().clientHeight, "the thread is past its height").toBe(true);
@@ -71,11 +71,11 @@ async function filledThread(): Promise<{
     bridge,
     say: async (who, text) => {
       add(who, text);
-      bridge.push("inf:cards:thread", thread());
+      bridge.push("gm:cards:thread", thread());
       await later();
     },
     busy: async (busy) => {
-      bridge.push("inf:event", { type: "firstmate_state", busy });
+      bridge.push("gm:event", { type: "gm_state", busy });
       await later();
     },
   };
@@ -90,7 +90,7 @@ const jump = () =>
   document.querySelector<HTMLButtonElement>("[data-card-thread] [data-thread-jump]");
 /**
  * Whether a scroll of the list has ended at its foot since the call, as a
- * jump's smooth scroll does. The captain scrolls back up only once it has:
+ * jump's smooth scroll does. The person scrolls back up only once it has:
  * the browser drops a smooth scroll started within a frame of an instant
  * scroll that cut another smooth scroll short, even in its last pixel, so a
  * jump pressed then would leave the list at its start.
@@ -112,7 +112,7 @@ const endsAtFoot = () => {
  * nothing, yet cancels a smooth scroll still in flight and that scroll's
  * `scrollend`: on a busy computer a jump's last frame came right after the
  * one that brought the list within the follow's slack, the follow wrote the
- * foot there, and the jump never ended at its foot (INF-14969).
+ * foot there, and the jump never ended at its foot.
  */
 const writesAtFoot = () => {
   const node = list();
@@ -142,7 +142,7 @@ const topInList = async (id: number) => {
 
 test("a thread holds the place read above, counts what arrives below, and follows at its foot", async () => {
   const { bridge, say, busy } = await filledThread();
-  // The captain scrolls back to the start: the jump down shows its plain arrow.
+  // The person scrolls back to the start: the jump down shows its plain arrow.
   list().scrollTop = 0;
   await expect.poll(() => jump()?.textContent).toBe(threadJumpWords(0));
 
@@ -154,8 +154,8 @@ test("a thread holds the place read above, counts what arrives below, and follow
   expect(list().scrollTop).toBe(0);
   expect(jump()?.textContent).toBe(threadJumpWords(0));
 
-  // The first mate's line and the app's arrive below: the list stays, and they are counted.
-  await say("firstmate", "One more thing about the chips.");
+  // The GM's line and the app's arrive below: the list stays, and they are counted.
+  await say("gm", "One more thing about the chips.");
   await expect.poll(() => jump()?.textContent).toBe(threadJumpWords(1));
   await say("host", "revised: Two ways to phrase the welcome");
   await expect.poll(() => jump()?.textContent).toBe(threadJumpWords(2));
@@ -184,7 +184,7 @@ test("a thread holds the place read above, counts what arrives below, and follow
   await expect.poll(pressed).toBe(true);
   list().scrollTop = 0;
   await expect.poll(() => jump()?.textContent).toBe(threadJumpWords(0));
-  bridge.push("inf:keyboard:command", { command: "cards.thread-new" });
+  bridge.push("gm:keyboard:command", { command: "cards.thread-new" });
   await expect.poll(atFoot).toBe(true);
   await expect.poll(jump).toBeNull();
 
@@ -198,19 +198,17 @@ test("a thread holds the place read above, counts what arrives below, and follow
   await expect.poll(jump).toBeNull();
 
   // At its foot the thread follows the author's turn and a short line.
-  await expect
-    .poll(() => list().querySelectorAll('[data-thread-message="firstmate"]').length)
-    .toBe(6);
+  await expect.poll(() => list().querySelectorAll('[data-thread-message="gm"]').length).toBe(6);
   await busy(true);
   await expect.poll(() => list().querySelector("[data-thread-working]")).not.toBeNull();
   await expect.poll(atFoot).toBe(true);
-  await say("firstmate", "A short line.");
+  await say("gm", "A short line.");
   await expect.poll(atFoot).toBe(true);
   expect(jump()).toBeNull();
 
   // A reply taller than the list opens with its first line at the top, and holds there.
   const tall = 14;
-  await say("firstmate", TALL_ANSWER);
+  await say("gm", TALL_ANSWER);
   await expect.poll(async () => Math.abs((await topInList(tall)) - 4) <= 2).toBe(true);
   const held = list().scrollTop;
   await busy(false);

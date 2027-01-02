@@ -36,31 +36,31 @@ const build = (state: DataCenterStatus["state"]): DataCenterStatus[] => [
 ];
 
 /**
- * INF-5186's approved Bitbucket plan, piece 7, for the captain's "adding
+ * An earlier task's approved Bitbucket plan, piece 7, for the person's "adding
  * bitbucket as another forge integration just like github and gitlab,
- * reaching parity as much as possible": batches of the captain's own reach
+ * reaching parity as much as possible": batches of the person's own reach
  * Bitbucket Data Center as they do Bitbucket Cloud. A batch of one is one
  * pull request under the change's title; every batch keeps one commit per
  * change, with the server's rebase merge (`rebase-no-ff`) where the
- * repository allows it (INF-7343's approved plan, the captain's pick "Keep
+ * repository allows it (an approved plan, the person's pick "Keep
  * the batch's commit as written, for every one-change batch"). A batch whose build failed holds, and Try
  * again in Settings, by keys, combines it again on the same pull request.
  * Data Center has no merge queue, so the merge is sent once the new
  * version's build passes.
  *
- * Real git supplies three crewmates' commits and the app's own combine and
+ * Real git supplies three helpers' commits and the app's own combine and
  * push; a disposable Data Center server (`./bitbucketDataCenterStub.ts`)
  * serves the project with every merge strategy enabled, a passed build on
  * each pushed branch, the pull requests the app opens and their builds, and
  * records each merge, writing it to main as the server does: a squash
  * commit, or the batch's commits rebased onto main under a merge commit.
- * The crewmates' moves are scripted (`scenarios/ownBatch.ts`). One journey:
+ * The helpers' moves are scripted (`scenarios/ownBatch.ts`). One journey:
  * its sections share the project and each needs the batch before it.
  * Completion signals are the server's own records: the pull requests
  * opened, the merges made, main's commits and each task's close. Requires
  * desktop Electron and local git; no real sign-in or shared pull request.
  */
-test("approved changes of a Bitbucket Data Center project merge in batches of the captain's own: one rebased, two rebased as their own commits after Try again by keys", async () => {
+test("approved changes of a Bitbucket Data Center project merge in batches of the person's own: one rebased, two rebased as their own commits after Try again by keys", async () => {
   test.setTimeout(5 * 60_000);
   const userDataDir = scratchDir("heygm-data-center-batches-");
   const repoDir = join(userDataDir, "field-notes");
@@ -148,7 +148,7 @@ test("approved changes of a Bitbucket Data Center project merge in batches of th
     const cardTitles = async () =>
       (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title);
 
-    // Three crewmates each commit a change, save its story and put up its merge card.
+    // Three helpers each commit a change, save its story and put up its merge card.
     const input = promptInput(page);
     await input.fill(ownBatchPrompt("field-notes", changes));
     await input.press("Enter");

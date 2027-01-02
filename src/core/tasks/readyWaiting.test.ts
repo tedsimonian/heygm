@@ -1,5 +1,5 @@
 import { type Card, isReadyDecision } from "@shared/cards";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { nowGroupOf, nowGroupsOf, taskStatusWord } from "@shared/nowPanel";
 import { recordBarOf } from "@shared/recordBar";
 import {
@@ -38,8 +38,8 @@ function setup() {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, strict: true, now: () => 1000 });
   const cardStore = new CardStore(db);
-  const events: FmEvent[] = [];
-  const eventListeners = new Set<(event: FmEvent) => void>();
+  const events: GmEvent[] = [];
+  const eventListeners = new Set<(event: GmEvent) => void>();
   const pushes = new Map<string, Set<(value: unknown) => void>>();
   const localListeners = new Set<() => void>();
   const delivery: { channel: string; value: unknown }[] = [];
@@ -56,16 +56,16 @@ function setup() {
       now: () => 1000,
       tasks,
       cardStore,
-      syncCaptainGate: () => {},
+      syncPersonGate: () => {},
       closeAnsweredTask: () => false,
       settleFacts: () => undefined,
       followupNotice: () => undefined,
-      broadcastCrewCounts: () => {},
+      broadcastStudioCounts: () => {},
       broadcastEvent: () => {},
       presentationChanged: () => tasks.invalidatePresentation(),
       broadcastCards: (snapshot) => {
         if (!paused) localCards = snapshot;
-        emit("inf:cards", snapshot);
+        emit("gm:cards", snapshot);
         if (!paused) for (const listener of localListeners) listener();
       },
     });
@@ -202,8 +202,8 @@ describe("ready decisions and saved answers are the waiting facts", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
-  // INF-2794: putting the answer aside keeps it open; only its Done ends it.
-  it("INF-1879: a saved answer stays in waiting rows and project counts after it is put aside and restart", async () => {
+  // Putting the answer aside keeps it open; only its Done ends it.
+  it("a saved answer stays in waiting rows and project counts after it is put aside and restart", async () => {
     const h = setup();
     try {
       h.tasks.create({
@@ -216,11 +216,11 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       h.tasks.starts.dispatch("answer", {
         workspace: { repoDir: "r", worktreeDir: "w", branch: "b" },
         accountId: null,
-        assignee: "crew",
+        assignee: "studio",
       });
       h.tasks.turns.setActivity("answer", "idle");
       h.subscribe("answer");
-      const id = h.cards.emitCrewmateCard(
+      const id = h.cards.emitHelperCard(
         "answer",
         {
           title: "The launch window is ready",
@@ -230,7 +230,7 @@ describe("ready decisions and saved answers are the waiting facts", () => {
         },
         "route",
       );
-      h.cards.closeOut({ kind: "crewmate", taskId: "answer" }, "report");
+      h.cards.closeOut({ kind: "helper", taskId: "answer" }, "report");
       await h.flush();
       h.cards.dismiss(required(h.cards.shown(id)));
       await h.flush();
@@ -261,7 +261,7 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       h.tasks.starts.dispatch("t", {
         workspace: { repoDir: "r", worktreeDir: "w", branch: "b" },
         accountId: null,
-        assignee: "crew",
+        assignee: "studio",
       });
       h.tasks.turns.setActivity("t", "idle");
       h.tasks.turns.recordReport("t", {
@@ -271,10 +271,10 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       h.subscribe("t");
       await h.flush();
       h.assertWaiting("t", null);
-      const id = h.cards.emitCrewmateCard("t", decision, "route");
+      const id = h.cards.emitHelperCard("t", decision, "route");
       await h.flush();
       h.assertWaiting("t", null);
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "report");
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "report");
       await h.flush();
       h.assertWaiting("t", id);
       // Local reply masking cannot let the declaration resurrect waiting.
@@ -282,12 +282,12 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       expect(h.boards.at(-1)?.projects[0]?.counts.waitingOnYou).toBe(0);
       expect(nowGroupOf(required(h.details.at(-1)))).toBe("working");
       h.local(h.cards.snapshot());
-      // INF-1879: a real choice, not the minimize corner, closes the ready decision.
-      h.cards.resolve(required(h.cards.shown(id)), "go", "go", undefined, "captain");
+      // A real choice, not the minimize corner, closes the ready decision.
+      h.cards.resolve(required(h.cards.shown(id)), "go", "go", undefined, "person");
       await h.flush();
       h.assertWaiting("t", null);
       expect(h.protocol.detail("t").outcomeSummary).toBe("The session cannot open a pull request.");
-      expect(h.tasks.get("t")?.delivery?.captainWait?.reason).toBe("A required tool is missing.");
+      expect(h.tasks.get("t")?.delivery?.personWait?.reason).toBe("A required tool is missing.");
       h.restart();
       await h.flush();
       h.assertWaiting("t", null);
@@ -301,38 +301,38 @@ describe("ready decisions and saved answers are the waiting facts", () => {
     try {
       h.tasks.create({ id: "t", title: "Route", prompt: "p", repoId: null });
       h.subscribe("t");
-      const id = h.cards.emitCrewmateCard("t", decision, "route");
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "report");
+      const id = h.cards.emitHelperCard("t", decision, "route");
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "report");
       await h.flush();
       h.assertWaiting("t", id);
       const ready = h.protocol.board();
       h.pauseTransport(true);
-      const first = h.cards.addMessage(id, "captain", "Why this choice?");
+      const first = h.cards.addMessage(id, "person", "Why this choice?");
       await h.flush();
-      h.cards.replyFromCrewmate("t", {
+      h.cards.replyFromHelper("t", {
         cardId: id,
         text: "This is the safer choice.",
         answersMessage: first.id,
       });
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "idle");
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "idle");
       await h.flush();
       h.pauseTransport(false);
-      const second = h.cards.addMessage(id, "captain", "Why this choice?");
+      const second = h.cards.addMessage(id, "person", "Why this choice?");
       await h.flush();
       h.assertWaiting("t", null);
       expect(h.boards.at(-1)?.seq).toBe(h.protocol.board().seq);
-      const delta = h.delivery.findLast((entry) => entry.channel === "inf:tasks:delta")
+      const delta = h.delivery.findLast((entry) => entry.channel === "gm:tasks:delta")
         ?.value as TaskBoardDelta;
       expect(delta.baseSeq).toBeGreaterThan(ready.seq);
-      h.transport("inf:tasks", ready);
+      h.transport("gm:tasks", ready);
       expect(h.boards.at(-1)?.seq).toBe(h.protocol.board().seq);
       h.assertWaiting("t", null);
-      h.cards.replyFromCrewmate("t", {
+      h.cards.replyFromHelper("t", {
         cardId: id,
         text: "This is the safer choice.",
         answersMessage: second.id,
       });
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "idle");
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "idle");
       await h.flush();
       h.assertWaiting("t", id);
     } finally {
@@ -348,10 +348,10 @@ describe("ready decisions and saved answers are the waiting facts", () => {
         title: "Choose a route",
         prompt: "p",
         repoId: null,
-        gate: { kind: "captain", ref: "operational-hold" },
+        gate: { kind: "person", ref: "operational-hold" },
       });
       h.subscribe("t");
-      const id = h.cards.emitCrewmateCard("t", decision, "route");
+      const id = h.cards.emitHelperCard("t", decision, "route");
       await h.flush();
       h.assertWaiting("t", null);
       expect(h.protocol.detail("t").flags).toMatchObject({
@@ -361,7 +361,7 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       });
       const before = h.tasks.get("t");
       const timeline = h.tasks.timeline("t");
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "report");
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "report");
       await h.flush();
       h.assertWaiting("t", id);
       // Immediate local reply hide: stale board/delta data cannot resurrect it.
@@ -371,13 +371,13 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       // A refused reply restores the same projection without writing a task.
       h.local(h.cards.snapshot());
       expect(h.boards.at(-1)?.tasks[0]?.waitingCardId).toBe(id);
-      const why = h.cards.addMessage(id, "captain", "Why?");
-      h.cards.replyFromCrewmate("t", { cardId: id, text: "Checking." });
+      const why = h.cards.addMessage(id, "person", "Why?");
+      h.cards.replyFromHelper("t", { cardId: id, text: "Checking." });
       await h.flush();
       h.assertWaiting("t", null);
-      // INF-1623: a revision made while answering carries its own answer,
-      // which names the captain's message.
-      h.cards.emitCrewmateCard(
+      // A revision made while answering carries its own answer,
+      // which names the person's message.
+      h.cards.emitHelperCard(
         "t",
         {
           ...decision,
@@ -390,31 +390,31 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       );
       await h.flush();
       h.assertWaiting("t", null);
-      // INF-926: a report mid-turn does not bring back a card the captain
-      // already had, on any reader; the crewmate's turn end does.
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "report");
+      // A report mid-turn does not bring back a card the person
+      // already had, on any reader; the helper's turn end does.
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "report");
       await h.flush();
       h.assertWaiting("t", null);
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "idle");
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "idle");
       await h.flush();
       h.assertWaiting("t", id);
       const seq = h.tasks.boardSeq();
       const records = h.tasks.list();
       const events = h.events.length;
       const afterReportTimeline = h.tasks.timeline("t");
-      const again = h.cards.addMessage(id, "captain", "Why this choice?");
+      const again = h.cards.addMessage(id, "person", "Why this choice?");
       await h.flush();
       h.assertWaiting("t", null);
       expect(h.tasks.boardSeq()).toBeGreaterThan(seq);
       expect(h.tasks.list()).toEqual(records);
       expect(h.tasks.timeline("t")).toEqual(afterReportTimeline);
       expect(h.events).toHaveLength(events);
-      h.cards.replyFromCrewmate("t", {
+      h.cards.replyFromHelper("t", {
         cardId: id,
         text: "This is the safer choice.",
         answersMessage: again.id,
       });
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "idle");
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "idle");
       await h.flush();
       h.assertWaiting("t", id);
       expect(h.tasks.get("t")?.gate).toEqual(before?.gate);
@@ -426,9 +426,9 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       let latest: Card[] = [];
       let base: TaskBoard | null = null;
       for (const pushed of h.delivery) {
-        if (pushed.channel === "inf:cards") latest = pushed.value as Card[];
-        if (pushed.channel === "inf:tasks") base = pushed.value as TaskBoard;
-        else if (pushed.channel === "inf:tasks:delta")
+        if (pushed.channel === "gm:cards") latest = pushed.value as Card[];
+        if (pushed.channel === "gm:tasks") base = pushed.value as TaskBoard;
+        else if (pushed.channel === "gm:tasks:delta")
           base = applyTaskBoardDelta(required(base), pushed.value as TaskBoardDelta);
         else continue;
         expect(base).not.toBeNull();
@@ -452,20 +452,20 @@ describe("ready decisions and saved answers are the waiting facts", () => {
     try {
       h.tasks.create({ id: "t", title: "Route", prompt: "p", repoId: null });
       h.subscribe("t");
-      const id = h.cards.emitCrewmateCard("t", decision, "route");
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "idle");
+      const id = h.cards.emitHelperCard("t", decision, "route");
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "idle");
       await h.flush();
       h.assertWaiting("t", id);
-      h.cards.emitCrewmateCard("t", { ...decision, id, actions: [] }, "route");
+      h.cards.emitHelperCard("t", { ...decision, id, actions: [] }, "route");
       await h.flush();
       h.assertWaiting("t", id);
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "idle");
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "idle");
       await h.flush();
       h.assertWaiting("t", null);
-      h.cards.emitCrewmateCard("t", { ...decision, id }, "route");
+      h.cards.emitHelperCard("t", { ...decision, id }, "route");
       await h.flush();
       h.assertWaiting("t", null);
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "idle");
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "idle");
       await h.flush();
       h.assertWaiting("t", id);
     } finally {
@@ -494,11 +494,11 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       h.tasks.starts.dispatch("s", {
         workspace: { repoDir: "r", worktreeDir: "w", branch: "b" },
         accountId: null,
-        assignee: "crew",
+        assignee: "studio",
       });
       h.tasks.turns.setActivity("s", "running");
-      const id = h.cards.addFirstmateCard({ ...decision, taskId: "t" });
-      const hidden = h.cards.emitCrewmateCard("t", { ...decision, id: "hidden" }, "route");
+      const id = h.cards.addGmCard({ ...decision, taskId: "t" });
+      const hidden = h.cards.emitHelperCard("t", { ...decision, id: "hidden" }, "route");
       h.subscribe("t");
       await h.flush();
       h.assertWaiting("t", id);
@@ -509,16 +509,16 @@ describe("ready decisions and saved answers are the waiting facts", () => {
         ["s", "working"],
         ["t", "waiting"],
       ]);
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "report");
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "report");
       await h.flush();
       // Same priority/time: stage order is stable, not insertion guesses in a store.
       expect(h.protocol.detail("t").waitingCardId).toBe(
         h.cards.snapshot().find(isReadyDecision)?.id,
       );
-      h.cards.addMessage(id, "captain", "Why this choice?");
+      h.cards.addMessage(id, "person", "Why this choice?");
       await h.flush();
       h.assertWaiting("t", hidden);
-      h.cards.close(hidden, { kind: "crewmate", taskId: "t" });
+      h.cards.close(hidden, { kind: "helper", taskId: "t" });
       await h.flush();
       h.assertWaiting("t", null);
     } finally {
@@ -526,37 +526,37 @@ describe("ready decisions and saved answers are the waiting facts", () => {
     }
   });
 
-  it("gate-backed Firstmate and host decisions obey readiness; notes/holds/dead edges/closed rows do not wait", async () => {
+  it("gate-backed GM and host decisions obey readiness; notes/holds/dead edges/closed rows do not wait", async () => {
     const h = setup();
     try {
-      const id = h.cards.addFirstmateCard(decision);
+      const id = h.cards.addGmCard(decision);
       h.tasks.create({
         id: "t",
         kind: "decision",
         title: "Route",
         prompt: "p",
         repoId: null,
-        gate: { kind: "captain", ref: id },
+        gate: { kind: "person", ref: id },
       });
       h.subscribe("t");
       await h.flush();
       h.assertWaiting("t", id);
-      const explain = h.cards.addMessage(id, "captain", "Explain");
+      const explain = h.cards.addMessage(id, "person", "Explain");
       await h.flush();
       h.assertWaiting("t", null);
-      // Closing words name no message: the captain's question still waits
-      // (the captain's "Only a line that says it answers it").
-      h.cards.recordFirstmateThreadAnswer(id, "Looking into it.");
-      h.cards.closeOut({ kind: "firstmate" }, "turn-end");
+      // Closing words name no message: the person's question still waits
+      // (the person's "Only a line that says it answers it").
+      h.cards.recordGmThreadAnswer(id, "Looking into it.");
+      h.cards.closeOut({ kind: "gm" }, "turn-end");
       await h.flush();
       h.assertWaiting("t", null);
-      h.cards.addFirstmateCard({ ...decision, id, reply: "Answer", answersMessage: explain.id });
+      h.cards.addGmCard({ ...decision, id, reply: "Answer", answersMessage: explain.id });
       await h.flush();
       h.assertWaiting("t", null);
-      h.cards.closeOut({ kind: "firstmate" }, "turn-end");
+      h.cards.closeOut({ kind: "gm" }, "turn-end");
       await h.flush();
       h.assertWaiting("t", id);
-      h.cards.addFirstmateCard({ ...decision, id, actions: [] });
+      h.cards.addGmCard({ ...decision, id, actions: [] });
       await h.flush();
       h.assertWaiting("t", null);
       h.cards.hostCards.raiseHostCard({
@@ -573,14 +573,14 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       h.assertWaiting("t", null);
       h.tasks.create({ id: "dead", title: "Dead", prompt: "p", repoId: null });
       h.tasks.graph.link("dead", "t", "blocks", "host");
-      h.tasks.close("dead", { status: "dropped", reason: "cancelled", actor: "captain" });
+      h.tasks.close("dead", { status: "dropped", reason: "cancelled", actor: "person" });
       await h.flush();
       h.assertWaiting("t", null);
       expect(h.protocol.detail("t").flags.needsYou).toBe(true);
-      h.cards.addFirstmateCard({ ...decision, id });
+      h.cards.addGmCard({ ...decision, id });
       await h.flush();
       h.assertWaiting("t", id);
-      h.tasks.close("t", { status: "done", reason: "answered", actor: "captain" });
+      h.tasks.close("t", { status: "done", reason: "answered", actor: "person" });
       await h.flush();
       h.assertWaiting("t", null);
     } finally {
@@ -588,7 +588,7 @@ describe("ready decisions and saved answers are the waiting facts", () => {
     }
   });
 
-  it("INF-1293 keeps a put-aside reply with its author across board, detail and project counts until the choice is ready again", async () => {
+  it("HGM-1293 keeps a put-aside reply with its author across board, detail and project counts until the choice is ready again", async () => {
     const h = setup();
     try {
       h.tasks.create({
@@ -600,23 +600,23 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       h.tasks.starts.dispatch("t", {
         workspace: { repoDir: "r", worktreeDir: "w", branch: "b" },
         accountId: null,
-        assignee: "crew",
+        assignee: "studio",
       });
       h.tasks.turns.setActivity("t", "idle");
       h.subscribe("t");
-      const id = h.cards.emitCrewmateCard("t", decision, "route");
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "idle");
+      const id = h.cards.emitHelperCard("t", decision, "route");
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "idle");
       h.cards.setMinimized(id, true);
       await h.flush();
       h.assertWaiting("t", id);
-      const asked = h.cards.addMessage(id, "captain", "Why is this route safer?");
+      const asked = h.cards.addMessage(id, "person", "Why is this route safer?");
       await h.flush();
       h.assertWaiting("t", null);
       expect(h.cards.shown(id)).toMatchObject({ minimized: true, awaiting: "answer" });
       // The turn is now running; answering alone cannot make the decision
       // ready before its author's turn ends.
       h.tasks.turns.setActivity("t", "running");
-      h.cards.replyFromCrewmate("t", {
+      h.cards.replyFromHelper("t", {
         cardId: id,
         text: "This route avoids the closed road.",
         answersMessage: asked.id,
@@ -624,7 +624,7 @@ describe("ready decisions and saved answers are the waiting facts", () => {
       await h.flush();
       h.assertWaiting("t", null);
       h.tasks.turns.setActivity("t", "idle");
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "idle");
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "idle");
       await h.flush();
       h.assertWaiting("t", id);
       // CardService releases the put-aside lifecycle when the answer is ready.
@@ -639,30 +639,30 @@ describe("ready decisions and saved answers are the waiting facts", () => {
     try {
       h.tasks.create({ id: "t", title: "Route", prompt: "p", repoId: null });
       h.subscribe("t");
-      const id = h.cards.emitCrewmateCard("t", decision, "route");
+      const id = h.cards.emitHelperCard("t", decision, "route");
       await h.flush();
       h.assertWaiting("t", null);
       h.restart();
       await h.flush();
       h.assertWaiting("t", id);
-      const why = h.cards.addMessage(id, "captain", "Why?");
+      const why = h.cards.addMessage(id, "person", "Why?");
       h.restart();
       await h.flush();
       h.assertWaiting("t", null);
-      h.cards.replyFromCrewmate("t", { cardId: id, text: "Answer", answersMessage: why.id });
+      h.cards.replyFromHelper("t", { cardId: id, text: "Answer", answersMessage: why.id });
       h.restart();
       await h.flush();
       h.assertWaiting("t", id);
       const lifecycle = h.cards.shown(id)?.lifecycleId;
-      // INF-1879: use the author's withdrawal to exercise a genuinely closed lifecycle.
-      h.cards.close(id, { kind: "crewmate", taskId: "t" }, "The earlier route is obsolete.");
+      // Use the author's withdrawal to exercise a genuinely closed lifecycle.
+      h.cards.close(id, { kind: "helper", taskId: "t" }, "The earlier route is obsolete.");
       await h.flush();
       h.assertWaiting("t", null);
-      h.cards.emitCrewmateCard("t", { ...decision, id }, "route");
+      h.cards.emitHelperCard("t", { ...decision, id }, "route");
       await h.flush();
       h.assertWaiting("t", null);
       expect(h.cards.shown(id)?.lifecycleId).not.toBe(lifecycle);
-      h.cards.closeOut({ kind: "crewmate", taskId: "t" }, "idle");
+      h.cards.closeOut({ kind: "helper", taskId: "t" }, "idle");
       await h.flush();
       h.assertWaiting("t", id);
       h.cards.retireTaskCards("t", "settled");

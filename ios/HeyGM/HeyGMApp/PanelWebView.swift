@@ -4,7 +4,7 @@ import Observation
 import SwiftUI
 @preconcurrency import WebKit
 
-/// INF-3830 piece 2: one of the captain's panels, drawn on the phone (docs/ios.md, "Panels"). A separate, nonpersistent
+/// One of the person's panels, drawn on the phone (docs/ios.md, "Panels"). A separate, nonpersistent
 /// web process holds a trusted parent page (`PanelHost.generated.js`, built from ios/HeyGM/CardRuntime/panelHost.ts),
 /// which frames the panel's own code in a sandboxed frame at its own host. Native code serves that frame only the
 /// panel's own files and the library they were built for, each pinned in its import map, and passes the parent page's
@@ -49,7 +49,7 @@ import SwiftUI
     private let appFiles: (String, String) async throws(PhonePanelFailure) -> PhonePanelFiles
     private let mount = (0..<16).map { _ in String("0123456789abcdef".randomElement()!) }.joined()
     private var view: WKWebView?
-    /// INF-1208's direction C: a field in the page holds the software keyboard, so a foldable's pages bring the panel
+    /// A field in the page holds the software keyboard, so a foldable's pages bring the panel
     /// above the fold while it types (`phonePanelField`).
     private(set) var typing = false
     private var assets: PanelAssets?
@@ -66,7 +66,7 @@ import SwiftUI
     private var active = false
     /// The presses of its header buttons that ask the panel, counted per button.
     private var asks: [String: Int] = [:]
-    /// INF-2820 piece 2: the phone's project focus, which a page that reads the board hears as `view.focusedProjectId`.
+    /// The phone's project focus, which a page that reads the board hears as `view.focusedProjectId`.
     private var focusedProjectId: String?
     /// What a stop of its page comes to: drawn afresh now or once it shows, or Retry.
     private var stops = PhonePanelStops()
@@ -75,7 +75,7 @@ import SwiftUI
     /// The granted settings its page was mounted with (`PhonePanel.grantedChanges`): a page holds them in its frame's
     /// config, so a change of grant mounts it again; nil before its first load.
     private var granted: [String]?
-    /// The captain's tap in its page went to the computer as the panel's press, so a page sends it once; a send that
+    /// The person's tap in its page went to the computer as the panel's press, so a page sends it once; a send that
     /// failed, as one out of reach does, lets the next tap send it again.
     private var pressSent = false
 
@@ -94,7 +94,7 @@ import SwiftUI
         self.colorTheme = colorTheme
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .nonPersistent()
-        // A panel the captain has pressed in before may start sound on its page with no tap, as the desktop hands such a
+        // A panel the person has pressed in before may start sound on its page with no tap, as the desktop hands such a
         // panel's frame the window's press (docs/live-prototype-security.md, "Sound"). WebKit reads the rule only as the
         // view is made, so a press counts from the panel's next page on, and the page tapped keeps its own rule.
         configuration.mediaTypesRequiringUserActionForPlayback = panel.playsUntapped(card: card != nil) ? [] : .all
@@ -104,7 +104,7 @@ import SwiftUI
         // Through a weak proxy: WebKit keeps its handler, so the host itself would keep its own page alive after the column lets it go.
         configuration.userContentController.addScriptMessageHandler(PanelHostHandler(self), contentWorld: .page, name: "panelHost")
         if card != nil {
-            // INF-6926: a card's text box is revealed in the card's own scroller, with a margin under the whole box.
+            // A card's text box is revealed in the card's own scroller, with a margin under the whole box.
             configuration.userContentController.addUserScript(CardFocus.script)
             configuration.userContentController.add(CardFocusReader(), contentWorld: CardFocus.world, name: CardFocus.handler)
         }
@@ -120,7 +120,7 @@ import SwiftUI
         view.scrollView.contentInsetAdjustmentBehavior = .never
         view.scrollView.minimumZoomScale = 1; view.scrollView.maximumZoomScale = 1
         view.accessibilityIdentifier = card.map { "panel-card-body-\(panel.id)-\($0.id)" } ?? "panel-body-\(panel.id)"
-        // INF-1337: the column's scroller moves this whole view with the finger, which the page cannot tell.
+        // The column's scroller moves this whole view with the finger, which the page cannot tell.
         view.addGestureRecognizer(PressMoveWatch(moved: { [weak self] in self?.pressMoved() }, tapped: { [weak self] in self?.tapped() }))
         self.view = view
         stops.made()
@@ -259,8 +259,8 @@ import SwiftUI
         view?.evaluateJavaScript("window.phonePanel?.pressMoved()", completionHandler: nil)
     }
 
-    /// The captain tapped the panel's page: the panel's first tap goes to the computer, which keeps it as the panel's
-    /// press (`inf:plugins:pressed`) and serves it on the panel's entry, so its later pages are drawn with sound.
+    /// The person tapped the panel's page: the panel's first tap goes to the computer, which keeps it as the panel's
+    /// press (`gm:plugins:pressed`) and serves it on the panel's entry, so its later pages are drawn with sound.
     private func tapped() {
         guard stand == .drawn, !pressSent, panel.sendsPress(card: card != nil, kept: session.keepsPanelPresses) else { return }
         pressSent = true
@@ -382,9 +382,9 @@ import SwiftUI
     }
 
     /// The channels the parent page may ask on: what the panel reads and does, never the files, the list, the status
-    /// mark's buttons or the captain's press, which native code asks for itself.
+    /// mark's buttons or the person's press, which native code asks for itself.
     private static let pageAsks = Set(PhonePanelRequest.allCases).subtracting([
-        .pluginsFiles, .pluginsLibrary, .pluginsRetry, .pluginsUpdate, .pluginsAllow, .pluginsAskAgain, .pluginsAskFirstmate, .pluginsPersonalList,
+        .pluginsFiles, .pluginsLibrary, .pluginsRetry, .pluginsUpdate, .pluginsAllow, .pluginsAskAgain, .pluginsAskGm, .pluginsPersonalList,
         .shellPreferences, .pluginsAppPanels, .pluginsAppPanelFiles, .pluginsKeptFile, .pluginsPressed,
     ])
 
@@ -430,7 +430,7 @@ import SwiftUI
         case "point":
             replyHandler(onPoint?(payload) ?? false, nil)
         case "files":
-            // The page asks only after the captain's own tap; native code reads the file, so no byte reaches the page.
+            // The page asks only after the person's own tap; native code reads the file, so no byte reaches the page.
             guard payload["op"].text == "show", let id = payload["id"].text, panel.filesSource == "yours", panel.server != nil else {
                 replyHandler(false, nil); return
             }

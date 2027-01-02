@@ -1,4 +1,4 @@
-/** INF-64's test home: real core and mock provider, all files and keys in a disposable HOME. */
+/** An earlier task's test home: real core and mock provider, all files and keys in a disposable HOME. */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { scratchDir } from "../tests/helpers/scratchDirs.ts";

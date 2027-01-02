@@ -82,7 +82,7 @@
   "remoteLoginNothingChangedThere": "そちらでは何も変わっていません。",
   "remoteLoginNothingChangedThereAskAgain": "そちらでは何も変わっていません。もう一度頼んでください。",
   "remoteLoginNothingThere": "{device} には、削除するGMのものは何もありませんでした。",
-  "remoteLoginOtherFirstMateNext": "そのGMから削除してから、もう一度頼んでください。",
+  "remoteLoginOtherGmNext": "そのGMから削除してから、もう一度頼んでください。",
   "remoteLoginOtherSystem": "HeyGM は {address} のシステムでは動きません。",
   "remoteLoginOtherSystemNext": "Mac と、x64 または ARM64 チップの Linux コンピューターで作業を実行します。そちらでは何も変わっていません。",
   "remoteLoginOutOfReach": "{name} と連絡がつかないため、{computer} は今はアップデートできません。",

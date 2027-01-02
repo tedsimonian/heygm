@@ -10,7 +10,7 @@ const TITLE = "The phone check passed every card part on the iPhone";
 
 const PARTS = [
   ["cards-revised-scroll", "testRevisedCardScrollsToItsChoices", "3 min 20 s"],
-  ["cards-form", "testCardFormAnswersReachTheCrew", "2 min 41 s"],
+  ["cards-form", "testCardFormAnswersReachTheStudio", "2 min 41 s"],
   ["cards-top-bar", "testTopBarStaysOverTheCardBody", "1 min 58 s"],
 ];
 const VERSION = "4c7e2a91d05b3f68e1a9c2d7b4f0e6a3c8d1b5f2";

@@ -116,16 +116,16 @@ export function shareHeaders(options: SharePageOptions): string {
 /** Writes the page's addresses into its pages, where they read them. */
 function addresses(options: SharePageOptions): Plugin {
   const values: Record<string, string> = {
-    INF_PAGE_ORIGIN: options.pageOrigin,
-    INF_SERVICE: options.service,
-    INF_FRAME_ORIGIN: options.frameOrigin,
-    INF_TURNSTILE_SCRIPT: options.turnstileScript,
-    INF_TURNSTILE_SITE: options.turnstileSite,
+    HEYGM_PAGE_ORIGIN: options.pageOrigin,
+    HEYGM_SERVICE: options.service,
+    HEYGM_FRAME_ORIGIN: options.frameOrigin,
+    HEYGM_TURNSTILE_SCRIPT: options.turnstileScript,
+    HEYGM_TURNSTILE_SITE: options.turnstileSite,
   };
   return {
     name: "share-page-addresses",
     transformIndexHtml(html) {
-      return html.replace(/%(INF_[A-Z_]+)%/g, (whole, name: string) => {
+      return html.replace(/%(HEYGM_[A-Z_]+)%/g, (whole, name: string) => {
         const value = values[name];
         if (value === undefined) throw new Error(`The share page names ${whole}, which the build does not fill`);
         return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");

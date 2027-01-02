@@ -45,7 +45,7 @@ import org.robolectric.shadows.ShadowSystemClock
 import java.time.Duration
 
 /**
- * Swipe to decide on Android (INF-10381's part android-swipe, docs/android.md "Swipe to decide"), on the iPhone kit's own
+ * Swipe to decide on Android (an earlier task's part android-swipe, docs/android.md "Swipe to decide"), on the iPhone kit's own
  * Home fixture: "Chart the northern entrance" with Publish the chart as its main choice and Hold it beside it.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -170,7 +170,7 @@ class CardDeckTest : PhoneScreenFixture() {
     }
 
     /**
-     * The task's "the menu", with the iPhone's INF-11143 rule (docs/ios.md, "Swipe to decide"): a card arriving while a
+     * The task's "the menu", with the iPhone's an earlier task rule (docs/ios.md, "Swipe to decide"): a card arriving while a
      * throw's menu is open never takes the place of the card drawn underneath at the throw, which comes up once a row is
      * picked. The arrival lands right after the thrown card, where the deck's next card would otherwise be read from.
      */
@@ -192,7 +192,7 @@ class CardDeckTest : PhoneScreenFixture() {
         compose.onNodeWithTag("card-c-plan").performTouchInput { down(center); repeat(12) { moveBy(Offset(-60f, 0f)) }; up() }
         compose.onNodeWithTag("swipe-menu-row-defer").assertExists()
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(listOf(plan, pilot, chart, buoys)))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(listOf(plan, pilot, chart, buoys)))
         until { computer.answer(JsonArray(listOf(plan, pilot, chart, buoys))); session.cards.value.any { it.id == "c-pilot" } }
         // The menu's rows wake 300 ms after it opens by the system's clock, which the test's frame clock does not move.
         ShadowSystemClock.advanceBy(Duration.ofMillis(PhoneSwipeDecideMotion.MENU_WAKE_MS + 100))
@@ -231,7 +231,7 @@ class CardDeckTest : PhoneScreenFixture() {
         compose.onNodeWithTag("card-c-buoys").assertExists()
         computer.frame("t" to "result", "id" to act["id"].whole, "ok" to true, "value" to null)
         val revised = listOf(plan("offer-plan-2", "<p>Critique: not run.</p>"), buoys)
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(revised))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(revised))
         until { computer.answer(JsonArray(revised)); session.cards.value.firstOrNull { it.id == "c-plan" }?.offerId == "offer-plan-2" }
         compose.waitForIdle()
         // The returned plan arrives under the shown card, as any arrival does, so the person turns the deck to it.
@@ -260,7 +260,7 @@ class CardDeckTest : PhoneScreenFixture() {
         val computer = StandInComputer()
         val session = inReach(computer, cards = JsonArray(listOf(chart, buoys)), appearance = swipeOn())
         val stack = listOf(chart, plan, buoys)
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(stack))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(stack))
         until { computer.answer(JsonArray(stack)); session.cards.value.map { it.id } == listOf("c-chart", "c-plan", "c-buoys") }
         compose.waitForIdle()
         val ctrlShift = KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON or KeyEvent.META_SHIFT_ON or KeyEvent.META_SHIFT_LEFT_ON

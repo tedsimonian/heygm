@@ -22,7 +22,7 @@ import {
 import { ANDROID_SETTINGS_SCRIPT } from "../scripts/generate-phone-settings.ts";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 
-// The approved Android plan (INF-10335), part android-ci: the Android check's
+// The approved Android plan, part android-ci: the Android check's
 // emulator journeys are chosen by the parts a change reaches and dealt into
 // jobs of about 10 recorded minutes, and the swept batch runs the Android
 // JVM tests and pictures when a member changes android/ or a phone generator.
@@ -72,7 +72,7 @@ describe("which Android journeys a change reaches", () => {
     ).toEqual([]);
   });
 
-  // INF-13694: the weak-link part is a kit test, not a journey, and its edit must still run it.
+  // The weak-link part is a kit test, not a journey, and its edit must still run it.
   it("reaches a kit part through its own JVM test and the app's code, not through another JVM test", () => {
     const kit: AndroidPartRow[] = [
       ...parts,
@@ -116,7 +116,7 @@ const ancestors = (name: string | undefined): string[] => {
   return parent ? [parent, ...ancestors(parent)] : [];
 };
 
-// INF-14162: TalkTasksJourney extends TalkJourney, but its row did not own that helper, so a change that broke the part
+// TalkTasksJourney extends TalkJourney, but its row did not own that helper, so a change that broke the part
 // through the helper passed its own Android check. FoldJourney and CardsSwipeJourney were left out the same way.
 describe("a change to a shared Android journey helper", () => {
   it.each([...new Set(parents.values())])(
@@ -131,7 +131,7 @@ describe("a change to a shared Android journey helper", () => {
   );
 });
 
-// INF-16910: no part owned the Settings words bundle, so a regenerated one, mostly desktop code it pulls in, ran every
+// No part owned the Settings words bundle, so a regenerated one, mostly desktop code it pulls in, ran every
 // journey on six shapes, though only a journey that opens Settings on a joined computer runs it.
 describe("a change to the Settings words bundle", () => {
   const helpers = (part: AndroidPartRow) => ancestors(part.test.split(".").at(-1));
@@ -193,7 +193,7 @@ describe("a change to the Settings words bundle", () => {
   });
 });
 
-// The Phase 2 gate (INF-11636): its journey sends through HeyGM's live relay, so only a request naming it runs it.
+// The Phase 2 gate: its journey sends through HeyGM's live relay, so only a request naming it runs it.
 describe("the live-relay Android part", () => {
   const live: AndroidPartRow[] = [
     ...parts,

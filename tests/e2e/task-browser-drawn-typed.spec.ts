@@ -11,18 +11,18 @@ import { launchApp } from "./launch";
 import { closeSite } from "./taskBrowser";
 
 /**
- * Once the captain has held a browser, no picture is taken of a page that
- * draws typed text the crewmate did not type, or a key as text, whether or
+ * Once the person has held a browser, no picture is taken of a page that
+ * draws typed text the helper did not type, or a key as text, whether or
  * not screen readers can see it, and a page that keeps either from people's
  * sight is still photographed (docs/task-browser.md, "A signed-in page"), for
  * every pairing of a kind of field or key and a way it is placed
- * (`drawnCases`). INF-17774: a card number in a field hidden from screen
- * readers was photographed; INF-17778: so was a key. The engine alone decides what its tree lists, so it draws
+ * (`drawnCases`). A card number in a field hidden from screen
+ * readers was photographed; an earlier task: so was a key. The engine alone decides what its tree lists, so it draws
  * every case here; the refusals' words are `taskBrowsers.drawnTyped.test.ts`'s and
  * `taskBrowsers.drawnKeys.test.ts`'s.
  */
 
-test("no picture shows what was typed, or a key, on a page the captain handed back, however the page places it", async ({
+test("no picture shows what was typed, or a key, on a page the person handed back, however the page places it", async ({
   browserName,
 }, info) => {
   void browserName;
@@ -74,24 +74,24 @@ test("no picture shows what was typed, or a key, on a page the captain handed ba
           evidenceDir: () => input.dir,
         });
         try {
-          const crewmate = browsers.forTask("drawn");
+          const helper = browsers.forTask("drawn");
           // Opening the other site's name first lets a page here show a frame from it.
-          await crewmate.navigate({ url: `http://localhost:${input.port}/none` });
-          await crewmate.navigate({ url: `http://127.0.0.1:${input.port}/none` });
+          await helper.navigate({ url: `http://localhost:${input.port}/none` });
+          await helper.navigate({ url: `http://127.0.0.1:${input.port}/none` });
           const handle = { session: browsers.session, generation: 1 };
           const held = await browsers.takeControl("drawn", handle);
           const returned = await browsers.returnControl("drawn", handle);
           if (!held.ok || !returned.ok) throw new Error("the page was not held and handed back");
           const read = [];
           for (const [at, types] of input.types.entries()) {
-            await crewmate.navigate({ url: `http://127.0.0.1:${input.port}/${at}` });
+            await helper.navigate({ url: `http://127.0.0.1:${input.port}/${at}` });
             if (types) {
-              const { text } = await crewmate.inspect({ full: true });
+              const { text } = await helper.inspect({ full: true });
               const ref = /textbox "Name" \[(g\d+:e\d+)\]/.exec(text)?.[1];
               if (!ref) throw new Error(`the page lists no Name field: ${text}`);
-              await crewmate.act({ action: "type", ref, text: types });
+              await helper.act({ action: "type", ref, text: types });
             }
-            const shot = await crewmate.capture({ reason: "the task needs the page" });
+            const shot = await helper.capture({ reason: "the task needs the page" });
             read.push({ photographed: shot.image !== undefined, text: shot.text });
           }
           return read;

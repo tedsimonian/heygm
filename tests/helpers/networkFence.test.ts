@@ -10,7 +10,7 @@ import { chromiumLaunchOptions } from "./browserChromiumTemp";
 import { CHROMIUM_HOST_RULES, fenceEnv, LIVE_LANES, unfenced } from "./closedRun";
 
 /**
- * INF-16544: a test run answers only this computer. The cases are the
+ * A test run answers only this computer. The cases are the
  * services the app asks with a made-up sign-in (the rows of the deleted
  * tests/e2e-provider-addresses.bounded.test.ts, each provider's own host),
  * and the starters list and managed policy two journey workers asked for
@@ -114,7 +114,7 @@ describe("the network fence", () => {
     },
   );
 
-  // INF-16544: src/core/pi/bedrockConnection.integration.test.ts reaches its stand-in by a name its
+  // Src/core/pi/bedrockConnection.integration.test.ts reaches its stand-in by a name its
   // own resolver answers, so a name goes through its lookup and only an answer outside is refused.
   it.each([
     ["127.0.0.1", { ok: "hello" }],
@@ -146,7 +146,7 @@ describe("the network fence", () => {
     expect(run.stderr).toMatch(/127\.0\.0\.1 port 9|proxy/i);
   });
 
-  // INF-16183: the task browser's fake airline is served at aurora.localhost. Chromium on
+  // The task browser's fake airline is served at aurora.localhost. Chromium on
   // Linux reads the run's dead `all_proxy` and on a Mac does not, so another name fails at
   // the proxy on one and at the resolver on the other.
   it("lets Chromium open this computer's *.localhost pages and no other name", async () => {
@@ -176,7 +176,7 @@ describe("the network fence", () => {
     expect(fenceEnv({ [lane]: "1" })).toEqual({});
   });
 
-  // INF-16809: Homebrew's style cops, the one test that names a reach, fetch gems through curl.
+  // Homebrew's style cops, the one test that names a reach, fetch gems through curl.
   it("gives a test that names a reach its environment as the person's own was", () => {
     const own = {
       PATH: "/usr/bin",

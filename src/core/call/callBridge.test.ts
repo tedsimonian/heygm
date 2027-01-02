@@ -4,14 +4,14 @@ import { CallBridge, type WorkResult } from "./callBridge";
 
 /**
  * The call's bridge rule (docs/live-voice.md, "The bridge"; the approved
- * plan: "first mate answers every request since its last reply"): every work
+ * plan: "GM answers every request since its last reply"): every work
  * request the voice sends gets exactly one result; a reply beside a message
  * answers every still-open request whose message opened no later, and none
  * opened after it; each batch of results speaks exactly one, its newest.
  *
  * A bounded check: every sequence of up to 5 events over two spoken
  * requests, one typed message, replies beside each message, a failed turn,
- * a slow request and one that never reached the first mate, run on the real bridge.
+ * a slow request and one that never reached the GM, run on the real bridge.
  */
 
 type Event =

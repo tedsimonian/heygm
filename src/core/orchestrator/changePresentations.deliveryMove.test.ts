@@ -4,8 +4,8 @@ import type { Forge } from "../forge";
 import { presentationMarkdownText } from "../forge/presentation";
 import { stageChangePresentation } from "../pi/changePresentation";
 
-// INF-12624: a story kept for the task's own local merge, once a first mate
-// or the captain moves the task's delivery to a pull request.
+// A story kept for the task's own local merge, once a GM
+// or the person moves the task's delivery to a pull request.
 describe("a local story once the task's delivery moves where the project lives", () => {
   const restage = (at: Awaited<ReturnType<typeof arrange>>) =>
     stageChangePresentation(at.draft, { taskId: TASK, worktree: at.worktree, dir: at.media });

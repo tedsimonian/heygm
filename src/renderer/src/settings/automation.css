@@ -1,38 +1,38 @@
 /* Settings, Automatic jobs (AutomationTab.tsx): a list of jobs, or one job's page. */
-.fm-jobs {
+.gm-jobs {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   max-width: 760px;
 }
-.fm-jobs-head {
+.gm-jobs-head {
   display: flex;
   align-items: center;
   gap: var(--space-4);
 }
-.fm-jobs-head p {
+.gm-jobs-head p {
   flex: 1;
   margin: 0;
   color: var(--fg-2);
   font-size: var(--text-base);
   line-height: var(--leading-body);
 }
-.fm-jobs-list {
+.gm-jobs-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.fm-jobs-list > li {
+.gm-jobs-list > li {
   display: flex;
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-2) 0;
   border-top: 1px solid var(--line-1);
 }
-.fm-jobs-list > li:last-child {
+.gm-jobs-list > li:last-child {
   border-bottom: 1px solid var(--line-1);
 }
-.fm-job {
+.gm-job {
   display: grid;
   flex: 1;
   gap: 2px;
@@ -47,34 +47,34 @@
   overflow-wrap: anywhere;
   cursor: pointer;
 }
-.fm-job:hover {
+.gm-job:hover {
   background: var(--bg-3);
 }
-.fm-job b {
+.gm-job b {
   font-size: var(--text-base);
   font-weight: 600;
 }
-.fm-job small {
+.gm-job small {
   color: var(--fg-3);
   font-size: var(--text-sm);
 }
-.fm-job small[data-unsaved] {
+.gm-job small[data-unsaved] {
   color: var(--fg-1);
 }
-.fm-job small[data-bad] {
+.gm-job small[data-bad] {
   color: var(--danger);
 }
-.fm-jobs-none {
+.gm-jobs-none {
   margin: 0;
   color: var(--fg-2);
 }
 /* The page's few questions come first; the rest waits here. */
-.fm-job-more > summary {
+.gm-job-more > summary {
   width: fit-content;
   color: var(--fg-2);
   cursor: pointer;
 }
-.fm-job-more-body {
+.gm-job-more-body {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);

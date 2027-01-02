@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { CalendarEvent } from "./googleMcpStandIn";
 
 /**
- * INF-786: the stand-in Google's calendars, which its Calendar MCP server
+ * The stand-in Google's calendars, which its Calendar MCP server
  * (`googleMcpStandIn.ts`) reads and writes. All data stays in the isolated
  * Google stand-in, never a real account.
  */

@@ -11,11 +11,11 @@ import { RESTART_PLACES_FILE } from "./loadRestartPlaces";
 import { type ProcessReading, processesFromPs } from "./processResources";
 import { SCHEDULER_FILE, SchedulerSwitches } from "./schedulerSwitches";
 
-// The captain's ask (INF-16387's approved plan, part scheduler-switch): with a computer's
+// The person's ask (an approved plan, part scheduler-switch): with a computer's
 // System resource scheduler off, its line admits every claim at its first claim and runs no
 // capacity, pressure, disk-floor or too-big check, keeping the run's id and record.
 
-// Recorded Mac rows: a crewmate's wrapper (parent 4210) leading each run's group.
+// Recorded Mac rows: a helper's wrapper (parent 4210) leading each run's group.
 const leader = (pid: number): ProcessReading[] =>
   processesFromPs(`  ${pid - 1}  4210  4210 0:00.02  2800 Tue Nov  3 21:25:10 2026
 ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
@@ -108,9 +108,9 @@ describe("a line whose scheduler is off", () => {
   });
 });
 
-// The captain's update answer (existing: off-unless-busy): "Off at the update, except a
+// The person's update answer (existing: off-unless-busy): "Off at the update, except a
 // computer whose line holds runs then", read from the line's own saved files at first open.
-describe("the update rule on the first mate's computer", () => {
+describe("the update rule on the GM's computer", () => {
   const firstOpen = (folder: string) =>
     SchedulerSwitches.open({
       path: join(folder, SCHEDULER_FILE),

@@ -186,7 +186,7 @@ function PlainQuestion({
         own={ownId ? own : (value.retry ?? "")}
         onOwn={ownId ? say : (text) => pick({ retry: text })}
       />
-      <div className="fm-game-foot">
+      <div className="gm-game-foot">
         <Button type="button" variant="secondary" size="lg" onClick={() => void leave(-1)}>
           {m.gameBack()}
         </Button>
@@ -198,7 +198,7 @@ function PlainQuestion({
         >
           {m.gameAskHelp()}
         </Button>
-        <span className="fm-game-grow" />
+        <span className="gm-game-grow" />
         {!answered && (
           <Button
             type="button"
@@ -242,10 +242,10 @@ export function QuestionHead({
 }) {
   return (
     <>
-      <h1 ref={heading} tabIndex={-1} className="fm-game-title">
+      <h1 ref={heading} tabIndex={-1} className="gm-game-title">
         {title}
       </h1>
-      {why && <p className="fm-game-why">{why}</p>}
+      {why && <p className="gm-game-why">{why}</p>}
     </>
   );
 }
@@ -304,7 +304,7 @@ function StoryFirst({ game, done }: { game: GameView; done: boolean }) {
   if (done || !tellsStory(game.journey.answers)) return null;
   return (
     <>
-      <p className="fm-game-note">{m.gameStoryWhy()}</p>
+      <p className="gm-game-note">{m.gameStoryWhy()}</p>
       <div>
         <Button
           type="button"
@@ -354,20 +354,20 @@ function More({
   return (
     <>
       <div role="status" aria-live="polite">
-        {thinking === key && <p className="fm-game-small">{m.gameFreshThinking()}</p>}
+        {thinking === key && <p className="gm-game-small">{m.gameFreshThinking()}</p>}
         {missed && (
-          <p className="fm-game-error" data-game-missed="">
+          <p className="gm-game-error" data-game-missed="">
             {missed}
           </p>
         )}
       </div>
       {fresh && (
         <fieldset
-          className="fm-game-options"
+          className="gm-game-options"
           data-columns={fresh.some((choice) => choice.picture) ? 4 : 2}
           data-game-fresh=""
         >
-          <legend className="fm-game-small">{m.gameFreshTitle()}</legend>
+          <legend className="gm-game-small">{m.gameFreshTitle()}</legend>
           {fresh.map((choice, at) => (
             <Option
               key={choice.title}
@@ -378,7 +378,7 @@ function More({
               picture={
                 choice.picture && (
                   <img
-                    className="fm-game-fresh-picture"
+                    className="gm-game-fresh-picture"
                     src={`data:image/svg+xml,${encodeURIComponent(choice.picture)}`}
                     alt=""
                   />
@@ -475,10 +475,10 @@ function Body({ question, game, value, onReady }: BodyProps) {
             onPick={(ids) => one("platforms", ids)}
           />
           {value.platforms?.includes("android") && (
-            <p className="fm-game-note">{m.gameAndroidNote()}</p>
+            <p className="gm-game-note">{m.gameAndroidNote()}</p>
           )}
           {value.platforms?.includes("console") && (
-            <p className="fm-game-note">{m.gameConsoleNote()}</p>
+            <p className="gm-game-note">{m.gameConsoleNote()}</p>
           )}
         </>
       );
@@ -523,7 +523,7 @@ function Body({ question, game, value, onReady }: BodyProps) {
             onPick={(ids) => one("features", ids)}
           />
           {value.features?.includes("multiplayer") && isBeginner(value) && (
-            <p className="fm-game-note">{m.gameMultiplayerNote()}</p>
+            <p className="gm-game-note">{m.gameMultiplayerNote()}</p>
           )}
         </>
       );
@@ -750,7 +750,7 @@ type OptionProps = {
 /** A native radio or checkbox drawn as a tile, so its keys and its words work as they do anywhere. */
 function Option({ type, name, id, checked, picked, picture, onChange, children }: OptionProps) {
   return (
-    <label className="fm-game-option" data-picture={picture ? "" : undefined}>
+    <label className="gm-game-option" data-picture={picture ? "" : undefined}>
       <input
         type={type}
         name={name}
@@ -760,8 +760,8 @@ function Option({ type, name, id, checked, picked, picture, onChange, children }
         onChange={onChange}
       />
       {picture}
-      <span className="fm-game-option-words">{children}</span>
-      {picked && <span className="fm-game-pick">{m.gameMyPick()}</span>}
+      <span className="gm-game-option-words">{children}</span>
+      {picked && <span className="gm-game-pick">{m.gameMyPick()}</span>}
     </label>
   );
 }
@@ -787,7 +787,7 @@ function Choices<T extends string>({
   onPick: (id: T) => void;
 }) {
   return (
-    <fieldset className="fm-game-options" data-columns={picture ? 4 : columns}>
+    <fieldset className="gm-game-options" data-columns={picture ? 4 : columns}>
       {options.map((id) => (
         <Option
           key={id}
@@ -827,8 +827,8 @@ function Many<T extends string>({
   const picked = value ?? [];
   return (
     <>
-      <p className="fm-game-small">{m.gamePickMany()}</p>
-      <fieldset className="fm-game-options" data-columns={columns}>
+      <p className="gm-game-small">{m.gamePickMany()}</p>
+      <fieldset className="gm-game-options" data-columns={columns}>
         {options.map((id) => (
           <Option
             key={id}
@@ -873,7 +873,7 @@ function GameLanguages({
   const [first] = picked;
   return (
     <>
-      <fieldset className="fm-game-options" data-columns={4}>
+      <fieldset className="gm-game-options" data-columns={4}>
         {[...GAME_LANGUAGES, ...extra].map((tag) => (
           <Option
             key={tag}
@@ -900,11 +900,11 @@ function GameLanguages({
           {m.gameNotSure()}
         </Option>
       </fieldset>
-      <div className="fm-game-row">
+      <div className="gm-game-row">
         <label htmlFor={id}>{m.gameSpeaksMore()}</label>
         <select
           id={id}
-          className="fm-game-select"
+          className="gm-game-select"
           value=""
           data-game-more-languages=""
           onChange={(event) => onPick([...picked, event.target.value])}
@@ -920,7 +920,7 @@ function GameLanguages({
         </select>
       </div>
       {first && (
-        <p className="fm-game-note" role="status">
+        <p className="gm-game-note" role="status">
           {m.gameSpeaksFirst({ language: ownLanguageName(first) })}
         </p>
       )}
@@ -949,9 +949,9 @@ function Levels({
   };
   return (
     <>
-      <div className="fm-game-levels">
+      <div className="gm-game-levels">
         {SKILLS.map((skill) => (
-          <fieldset key={skill} className="fm-game-level">
+          <fieldset key={skill} className="gm-game-level">
             <legend>{SKILL_WORDS[skill]()}</legend>
             {SKILL_LEVELS.map((level) => (
               <label key={level}>
@@ -986,11 +986,11 @@ function AddedFiles({ game }: { game: GameView }) {
   const { pictures } = game.journey;
   if (!pictures.length) return null;
   return (
-    <ul className="fm-game-files">
+    <ul className="gm-game-files">
       {pictures.map((picture) => (
         <li key={picture.file} data-game-file={picture.file}>
           <span>{picture.file}</span>
-          <span className="fm-game-small">
+          <span className="gm-game-small">
             {picture.mine ? m.gamePictureMine() : m.gamePictureOther()}
           </span>
         </li>
@@ -1011,10 +1011,10 @@ function OwnArt({ game }: { game: GameView }) {
   };
   return (
     <>
-      <p className="fm-game-note">{m.gameArtistHaveWhy()}</p>
+      <p className="gm-game-note">{m.gameArtistHaveWhy()}</p>
       {/* A folder on another computer cannot be picked from this one. */}
       {view ? (
-        <p className="fm-game-small">{m.gameArtistHaveOther()}</p>
+        <p className="gm-game-small">{m.gameArtistHaveOther()}</p>
       ) : (
         <div>
           <Button
@@ -1058,7 +1058,7 @@ function Written({
   }
   return (
     <>
-      <label htmlFor={id} className="fm-game-hidden">
+      <label htmlFor={id} className="gm-game-hidden">
         {WRITTEN[question].title()}
       </label>
       <TextBox
@@ -1092,7 +1092,7 @@ function Pitch({
   const [text, setText] = useTyped(answerBox(game, "pitch"), game.journey.answers.pitch ?? "");
   return (
     <>
-      <label htmlFor={id} className="fm-game-hidden">
+      <label htmlFor={id} className="gm-game-hidden">
         {m.gamePitchTitle()}
       </label>
       <IdeaBox
@@ -1121,9 +1121,9 @@ function Pictures({ game }: { game: GameView }) {
     <>
       <AddedFiles game={game} />
       {view ? (
-        <p className="fm-game-note">{m.gamePicturesElsewhere()}</p>
+        <p className="gm-game-note">{m.gamePicturesElsewhere()}</p>
       ) : (
-        <div className="fm-game-row">
+        <div className="gm-game-row">
           <Button
             type="button"
             variant="secondary"

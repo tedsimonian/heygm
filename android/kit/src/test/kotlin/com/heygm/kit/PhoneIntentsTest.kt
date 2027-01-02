@@ -99,7 +99,7 @@ class PhoneIntentsTest {
     // The iPhone kit's task rows for the start, ending and stop cases: one task as the board and its record read it.
     private fun row(status: String, activity: String?, moves: Map<String, Boolean>? = null, more: Map<String, Any?> = emptyMap()): JsonElement =
         json(mapOf(
-            "id" to "t-buoys", "key" to "INF-13", "projectId" to "proj-harbour", "parentId" to null, "kind" to "work",
+            "id" to "t-buoys", "key" to "HGM-13", "projectId" to "proj-harbour", "parentId" to null, "kind" to "work",
             "title" to "Count the buoys", "status" to status, "createdAt" to 1_793_000_000_000, "startPolicy" to "when-ready",
             "blockedBy" to emptyList<String>(), "waitingCardId" to null,
         ) + listOfNotNull(activity?.let { "activity" to it }, moves?.let { "moves" to it.mapValues { (_, ok) -> mapOf("ok" to ok) } }) + more)
@@ -126,8 +126,8 @@ class PhoneIntentsTest {
     @Test fun aStartLeavesTheWaitLineOutAsTheHostDoes() {
         EnglishWords.use()
         val queued = PhoneTask.read(row("open", null, mapOf("start-task" to true),
-            mapOf("queueWait" to mapOf("line" to "Waiting for a free crewmate", "since" to 1_793_000_060_000))))
-        assertEquals("Waiting for a free crewmate", queued.queueWait?.line?.substringBefore(" · "))
+            mapOf("queueWait" to mapOf("line" to "Waiting for a free helper", "since" to 1_793_000_060_000))))
+        assertEquals("Waiting for a free helper", queued.queueWait?.line?.substringBefore(" · "))
         val shown = PhoneIntentFold.task(queued, ledger(listOf(PhoneIntent.Kind.Start("t-buoys", "start-task"))).intents)
         assertEquals("preparing", shown.startAttempt?.phase)
         assertEquals(null, shown.queueWait)
@@ -151,32 +151,32 @@ class PhoneIntentsTest {
         assertTrue(ledger.intents.isEmpty())
     }
 
-    // The iPhone kit's transcript for the steer cases: the brief, then the captain's sent lines.
-    private fun crew(sent: List<String>, task: String = "t-buoys"): PhoneCrew = PhoneCrew.read(json(mapOf(
+    // The iPhone kit's transcript for the steer cases: the brief, then the person's sent lines.
+    private fun studio(sent: List<String>, task: String = "t-buoys"): PhoneStudio = PhoneStudio.read(json(mapOf(
         "taskId" to task, "earlier" to 0,
         "lines" to listOf(mapOf("id" to "brief", "kind" to "brief", "text" to "Count the buoys.")) +
-            sent.mapIndexed { at, words -> mapOf("id" to "line-$at", "kind" to "sent", "from" to "captain", "text" to words) },
+            sent.mapIndexed { at, words -> mapOf("id" to "line-$at", "kind" to "sent", "from" to "person", "text" to words) },
     )))
 
     /**
-     * The iPhone's INF-2553 on Android (INF-11932): a steer shows at the end of its own task's transcript as the
-     * captain's sent line, marked sending and counted among their steers, until the transcript carries it.
+     * The iPhone's an earlier task on Android: a steer shows at the end of its own task's transcript as the
+     * person's sent line, marked sending and counted among their steers, until the transcript carries it.
      */
     @Test fun aSteerShowsAsSentUntilTheTranscriptCarriesIt() {
         val words = "Count the ones by the breakwater first."
-        val held = crew(listOf(words))
-        val ledger = ledger(listOf(PhoneIntent.Kind.Steer("t-buoys", words, PhoneIntentLedger.captainSteers(held))))
-        val shown = PhoneIntentFold.crew(held, ledger.intents)
+        val held = studio(listOf(words))
+        val ledger = ledger(listOf(PhoneIntent.Kind.Steer("t-buoys", words, PhoneIntentLedger.personSteers(held))))
+        val shown = PhoneIntentFold.studio(held, ledger.intents)
         assertEquals(listOf(false, false, true), shown.lines.map { it.sending })
-        assertEquals(Triple("sent", "captain", words), shown.lines.last().let { Triple(it.kind, it.from, it.words) })
-        assertEquals(2, PhoneIntentLedger.captainSteers(shown))
-        val other = crew(listOf(words), task = "t-chart")
-        assertEquals(other, PhoneIntentFold.crew(other, ledger.intents))
-        assertTrue(ledger.saw(PhoneSnapshot.Crew(held), welcome = 1).isEmpty())
+        assertEquals(Triple("sent", "person", words), shown.lines.last().let { Triple(it.kind, it.from, it.words) })
+        assertEquals(2, PhoneIntentLedger.personSteers(shown))
+        val other = studio(listOf(words), task = "t-chart")
+        assertEquals(other, PhoneIntentFold.studio(other, ledger.intents))
+        assertTrue(ledger.saw(PhoneSnapshot.Studio(held), welcome = 1).isEmpty())
         assertEquals(1, ledger.intents.size)
-        val carried = crew(listOf(words, words))
-        ledger.saw(PhoneSnapshot.Crew(carried), welcome = 1)
+        val carried = studio(listOf(words, words))
+        ledger.saw(PhoneSnapshot.Studio(carried), welcome = 1)
         assertTrue(ledger.intents.isEmpty())
-        assertEquals(carried, PhoneIntentFold.crew(carried, ledger.intents))
+        assertEquals(carried, PhoneIntentFold.studio(carried, ledger.intents))
     }
 }

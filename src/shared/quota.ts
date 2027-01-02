@@ -85,7 +85,7 @@ export const quotaWindowViewSchema = z.object({
 export type QuotaWindowView = z.infer<typeof quotaWindowViewSchema>;
 
 /**
- * What the provider says about paying past the plan allowance (INF-4104
+ * What the provider says about paying past the plan allowance (an earlier task
  * piece 1, docs/quota.md "Credits past the allowance"): Claude's extra
  * usage, ChatGPT's Codex credits, Copilot's paid premium requests. A fact
  * beside the windows, never a window: it never bounds or raises a plan
@@ -117,7 +117,7 @@ export type QuotaCreditsView = z.infer<typeof quotaCreditsViewSchema>;
  * allowance the provider keeps on the account until they are used or
  * expire, read from ChatGPT's Codex usage reading
  * (`rate_limit_reset_credits`). A fact beside the windows, never a window:
- * HeyGM uses one only on the captain's Use a saved reset, through Codex
+ * HeyGM uses one only on the person's Use a saved reset, through Codex
  * (docs/codex-client.md), and routing reads nothing from it.
  * - `available` how many the account holds,
  * - `applicable` how many would take effect right now; absent is unknown.
@@ -147,7 +147,7 @@ export function savedResetsNow(
 
 /**
  * The quota providers whose accounts offer the Keep going on credits switch
- * (INF-4104 piece 2, docs/quota.md "Keep going on credits"): Claude's extra
+ * (docs/quota.md "Keep going on credits"): Claude's extra
  * usage and ChatGPT's Codex credits. Copilot waits until its refusal can be
  * read.
  */
@@ -172,7 +172,7 @@ export function creditsOfferOf(
  * Whether an account answers on credits once its allowance is spent: its
  * Keep going on credits switch is on, and the provider has not said the
  * credits are off or spent. Unknown is never off. The one predicate routing,
- * the account pick, the first mate's pause and the quota gate read.
+ * the account pick, the GM's pause and the quota gate read.
  */
 export function answersOnCredits(
   row: Pick<QuotaProviderView, "provider" | "keepGoingOnCredits" | "credits"> | undefined,
@@ -279,7 +279,7 @@ export type QuotaProviderView = z.infer<typeof quotaProviderViewSchema>;
  * as "Keychain" - that word is machinery; the person's word is "saved
  * passwords", and the credential inside is "your sign-in" (the vocabulary).
  *
- * Captain decision D-3 / Option B (2026-09-09): a declined or failed value
+ * Person decision D-3 / Option B (2026-09-09): a declined or failed value
  * read is a visible, retryable meter failure, never a process-lifetime poison.
  */
 export const KEYCHAIN_VALUE_FAILURES = [
@@ -330,7 +330,7 @@ const UNREADABLE_THERE = "Your sign-in there couldn't be read. HeyGM tries again
 
 /**
  * The same failures on a computer that runs work, drawn at the home in that
- * computer's group (docs/helper.md, "Its own sign-ins"). That computer never
+ * computer's group (docs/work-mode.md, "Its own sign-ins"). That computer never
  * lets macOS ask - nobody may be at its screen to answer - so there is no
  * Retry and no Always Allow to choose: each says why the allowance is not
  * read there, and the computer reads again on its own clock.
@@ -452,7 +452,7 @@ export const catalogModelViewSchema = z.object({
   spendPriority: z.number().optional(),
   /**
    * Whether every window bounding this scope is projected, at its observed
-   * burn, to last until its reset (INF-898): true lasts, false runs out
+   * burn, to last until its reset: true lasts, false runs out
    * first (or is spent). Absent means the runway is unknown.
    */
   lastsThroughReset: z.boolean().optional(),
@@ -513,8 +513,8 @@ export const QUOTA_TO_PI_PROVIDER: Readonly<Record<string, string>> = {
  * The provider id a served model carries for one the allowance catalog or a
  * pin names (`claude` is `anthropic-claude`, `codex` is `openai-codex`,
  * `grok` is `xai`, `copilot` is `github-copilot`); any other id, a served one included, is its own. A place
- * that forgets this drops every Claude, Codex and Grok model without a word
- * (FI3-1783), so the translation lives here alone.
+ * that forgets this drops every Claude, Codex and Grok model without a word,
+ * so the translation lives here alone.
  */
 export function servedProviderOf(provider: string): string {
   return isAllowanceProvider(provider) ? (QUOTA_TO_PI_PROVIDER[provider] ?? provider) : provider;
@@ -543,7 +543,7 @@ export function servedModelKey(model: { provider: string; id: string }): `${stri
 }
 
 /**
- * Restore, as Settings → Intelligence and the first mate's model-pins restore
+ * Restore, as Settings → Intelligence and the GM's model-pins restore
  * write it: the saved (dormant) pins go back after the current ones, each
  * once, and nothing stays saved.
  */

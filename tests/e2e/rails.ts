@@ -1,5 +1,5 @@
 import { expect, type FrameLocator, type Locator, type Page } from "@playwright/test";
-import type { FmEvent } from "../../src/shared/events";
+import type { GmEvent } from "../../src/shared/events";
 import { feedLineFrom } from "../../src/shared/feed";
 import type { NowGroup } from "../../src/shared/nowPanel";
 import { type RecordBar, recordBarOf } from "../../src/shared/recordBar";
@@ -9,11 +9,11 @@ import type { TaskFactId } from "../../src/shared/taskFacts";
 import { taskStatusLabel, taskStatusOf } from "../../src/shared/taskPresentation";
 import type { TaskEventKind } from "../../src/shared/tasks";
 import { recordAttentionWaits, taskWaitStatus, taskWaitText } from "../../src/shared/taskWaits";
-import { nextFrame } from "./crew";
 import { drawnFrame, frameElement, railFrame } from "./frames";
 import { takeTurn } from "./inputQueue";
 import { slidePointer } from "./layout";
 import { SHOWN_ENTRY } from "./stack";
+import { nextFrame } from "./studio";
 
 /**
  * The rails' built-in panels (docs/ui-plugins.md, "The app's own panels
@@ -136,7 +136,7 @@ export function nowRow(page: Page, key: string): Locator {
 
 /**
  * Finds and presses the currently drawn Tasks row in one frame read, without
- * changing focus. INF-2537 / run 41733606005: a row moving to Working can be
+ * changing focus. An earlier task / run 41733606005: a row moving to Working can be
  * replaced between resolving a row handle and clicking it. The root stays
  * drawn; querying and clicking its row together cannot press the old handle.
  * `within` names a part of the row to press instead of the row as a whole,
@@ -157,13 +157,13 @@ export function pressDrawnRow(page: Page, key: string, within?: string): Promise
 }
 
 /**
- * Presses a Tasks row as the captain's click does: the click gives the
+ * Presses a Tasks row as the person's click does: the click gives the
  * panel's page the window's focus - opening a task counts only from his own
  * click or key in it (`point.openTask`) - and lands on the row. The press is
  * dispatched in the page itself, since Chromium hands a hidden window's
  * native click to a sandboxed frame unreliably. The page finds the row and
  * presses it in one go: a row that moves to another group is drawn anew
- * there (a queued task's row moves to Working once its crewmate begins),
+ * there (a queued task's row moves to Working once its helper begins),
  * and a press on the row as it was drawn before lands on nothing.
  *
  * A card that folds the side panels puts them out of sight and out of
@@ -219,7 +219,7 @@ export async function rowAtRest(page: Page, key: string): Promise<void> {
 /**
  * Rests the pointer on a Tasks row once the list under it has stopped
  * moving. It rests on the row's left part: a row's controls, its Start and
- * its pin (INF-3127), show over its right end while the pointer is on the
+ * its pin, show over its right end while the pointer is on the
  * row, and on a narrow panel they reach past its middle.
  */
 export async function restOnRow(page: Page, key: string): Promise<void> {
@@ -256,7 +256,7 @@ export async function atRest(page: Page, target: Locator): Promise<void> {
  * `data-frame-drawn` arrive in one render), moving every header below it
  * down the rail. A press aimed at a header waits here before it reads where
  * the header is, or it can go down where the header was, on the body of
- * the panel above it (INF-2839, alpha run 42213366693: a drag that never
+ * the panel above it (alpha run 42213366693: a drag that never
  * picked its panel up). While the rails are folded no panel on them draws,
  * and none is there to press.
  */
@@ -304,9 +304,9 @@ export async function slideOnStill(
 
 /**
  * Brings a task key into view as it is drawn now. A record draws every key
- * it linked anew with each push (FI3-1279), and an opening record's reads
+ * it linked anew with each push, and an opening record's reads
  * arrive one after another; a scroll holds the key it found until that key
- * is still, and refuses once it is drawn anew (FI3-1303). The scroll then
+ * is still, and refuses once it is drawn anew. The scroll then
  * goes to the key drawn in its place; any other refusal stands.
  */
 async function keyIntoView(key: Locator): Promise<void> {
@@ -349,7 +349,7 @@ async function keyReachable(key: Locator): Promise<void> {
 
 /**
  * Rests the pointer on a task key link the window or a panel drew
- * (FI3-1271) once it is in view, within the pointer's reach and still: a
+ * once it is in view, within the pointer's reach and still: a
  * scroll that carries a key lets its summary go, so the key is brought into
  * view before the pointer lands, never by the landing. The pointer only
  * moves there, and it is Chromium's routed pointer (`slidePointer`,
@@ -395,10 +395,10 @@ export async function restOnFramedKey(
 export const POINT_SUMMARY = "data-point-summary";
 
 /**
- * The crew summary a task a panel rests on opens - a Tasks row beside the
- * panel, a task board tile beside its card (FI3-565 piece 3; a panel's
+ * The studio summary a task a panel rests on opens - a Tasks row beside the
+ * panel, a task board tile beside its card (a panel's
  * `point.peekTask`) - in the window rather than the frame; the summary
- * inside is the same `[data-crew-summary]` a crewmate opens.
+ * inside is the same `[data-studio-summary]` a helper opens.
  */
 export function rowSummary(page: Page): Locator {
   return page.locator(`[${POINT_SUMMARY}]`);
@@ -406,7 +406,7 @@ export function rowSummary(page: Page): Locator {
 
 /** The actual summary panel, excluding the full-window tie drawing around it. */
 export function rowSummaryBody(page: Page): Locator {
-  return rowSummary(page).locator("[data-crew-summary]");
+  return rowSummary(page).locator("[data-studio-summary]");
 }
 
 /**
@@ -445,7 +445,7 @@ export function dockSummaryParts(page: Page, dock: DockId): Promise<string[]> {
 
 /**
  * The same summary a task key in a card body opens beside its card while
- * the pointer rests on the key (FI3-594), in the window.
+ * the pointer rests on the key, in the window.
  */
 export function keySummary(page: Page): Locator {
   return page.locator("[data-key-summary]");
@@ -457,7 +457,7 @@ export function keySummary(page: Page): Locator {
  * the whole key, holding its two links (`framedKeyPart`).
  */
 export function linkedTaskKeys(scope: FrameLocator | Locator): Locator {
-  return scope.locator("[data-inf-key]");
+  return scope.locator("[data-gm-key]");
 }
 
 /**
@@ -466,11 +466,11 @@ export function linkedTaskKeys(scope: FrameLocator | Locator): Locator {
  * task's. Each is a Tab stop of its own.
  */
 export function framedKeyPart(key: Locator, part: "project" | "number"): Locator {
-  return key.locator(`a[data-inf-task][data-inf-key-part="${part}"]`);
+  return key.locator(`a[data-gm-task][data-gm-key-part="${part}"]`);
 }
 
 /**
- * The task keys the window or a panel drew as links (FI3-1271): a thread
+ * The task keys the window or a panel drew as links: a thread
  * line, a card's title, the record's Now line, an Activity line, a Settings
  * row - in the window, in one part of it, or in a panel's frame.
  */
@@ -579,8 +579,8 @@ export async function openCardRest(page: Page): Promise<FrameLocator> {
 
 /**
  * The shown record's body has drawn. The stage keeps a record unseen until
- * its own facts are loaded and this frame has drawn (INF-510); a frame that
- * has not drawn when the stage's hold ends appears without it (FI3-948), and
+ * its own facts are loaded and this frame has drawn; a frame that
+ * has not drawn when the stage's hold ends appears without it, and
  * the frame then grows the card. The card holds still only once a press is
  * down, so a press aimed at the record's controls in that gap can go down
  * beside the control. A journey waits here inside the open, not at the
@@ -606,7 +606,7 @@ export async function expectRecordBody(page: Page): Promise<void> {
 }
 
 /**
- * INF-1629: Chromium paints no body frame until it is scrolled into view, and
+ * Chromium paints no body frame until it is scrolled into view, and
  * the live Use row can place it below the record's viewport. Keep an already
  * drawn record's reading position; bring only an undrawn body into view.
  */
@@ -616,7 +616,7 @@ async function scrollToUndrawnBody(element: Locator): Promise<void> {
 }
 
 /**
- * INF-100: after a record section opens, wait for the host to size its
+ * After a record section opens, wait for the host to size its
  * unbounded frame before native Tab decides what to scroll into view.
  * Inner visibility alone precedes that cross-frame height acknowledgment.
  */
@@ -646,8 +646,8 @@ export function recordFrameScroll(page: Page): Promise<number> {
 }
 
 /**
- * The facts the Info tab's window-drawn rows carry above its body frame
- * (INF-2261): what the task is part of, waits on and holds up, and its parts.
+ * The facts the Info tab's window-drawn rows carry above its body frame:
+ * what the task is part of, waits on and holds up, and its parts.
  */
 const RECORD_ROW_FACTS: readonly RecordFact[] = ["parent", "blocked-by", "blocks", "children"];
 
@@ -663,17 +663,17 @@ export function recordFact(page: Page, fact: RecordFact): Locator {
 }
 
 /**
- * The record's attention sentence (INF-2261): what is wrong or what the task
+ * The record's attention sentence: what is wrong or what the task
  * waits on, at the top of the Info tab, drawn by the window.
  */
 export function recordAttention(page: Page): Locator {
   return recordCard(page).locator("[data-record-attention]");
 }
 
-/** One of the record's own tabs (INF-2261): Info, Timeline, Cards, Files or Activity. */
+/** One of the record's own tabs: Info, Timeline, Cards, Files or Activity. */
 export type RecordView = "info" | "timeline" | "cards" | "files" | "activity";
 
-export function recordTab(page: Page, view: RecordView | "crewmate"): Locator {
+export function recordTab(page: Page, view: RecordView | "helper"): Locator {
   return recordCard(page).locator(`[data-task-tab="${view}"]`);
 }
 
@@ -703,7 +703,7 @@ export async function openRecord(page: Page, key: string, id: string): Promise<v
 }
 
 /**
- * Opens the More row that ends the record's Info tab (INF-2261): the
+ * Opens the More row that ends the record's Info tab: the
  * remaining facts, Knowledge used and live validation.
  */
 export async function openRecordMore(page: Page): Promise<void> {
@@ -723,14 +723,14 @@ export async function openRecordDetails(page: Page): Promise<Locator> {
 }
 
 /**
- * One shared task fact (FI3-565 piece 2) on a surface that shows a task -
- * the crew summary or the task record - by its identity, never its label.
+ * One shared task fact on a surface that shows a task -
+ * the studio summary or the task record - by its identity, never its label.
  */
 export function taskFact(scope: Locator, fact: TaskFactId): Locator {
   return scope.locator(`[data-task-fact="${fact}"]`);
 }
 
-/** The Checks value, excluding the recorded watch schedules and finished age beside it (INF-2359). */
+/** The Checks value, excluding the recorded watch schedules and finished age beside it. */
 export function taskCheckWords(scope: Locator): Locator {
   return taskFact(scope, "checks").locator("[data-task-fact-checks]");
 }
@@ -776,7 +776,7 @@ export function recordDrawings(page: Page, taskId: string): Locator {
 }
 
 /**
- * The shown record's action bar (FI3-565 piece 4; FI3-948 layout B): the end
+ * The shown record's action bar (an earlier task layout B): the end
  * slot at its left edge and the next slot at its right, each holding at most
  * one button, and between them the confirm sentence while Drop task asks.
  */
@@ -812,7 +812,7 @@ async function shownBar(page: Page) {
  * shared `recordBarOf`: Drop task when the task can be ended, the next step
  * (Start disabled while blocked), and no bar on closed work or on a row with
  * no button. The task and the bar are read together until they agree, so a
- * crewmate that moves on mid-read does not race the check. Returns the
+ * helper that moves on mid-read does not race the check. Returns the
  * reading.
  */
 export async function expectRecordBar(page: Page): Promise<RecordBar | null> {
@@ -859,7 +859,7 @@ export function newestFeedLine(page: Page): Locator {
  * The feed row a task-less event writes, by the words `feedLineFrom` gives
  * it - the feed's own composition, never re-typed.
  */
-export function feedLineOf(page: Page, event: FmEvent): Locator {
+export function feedLineOf(page: Page, event: GmEvent): Locator {
   const line = feedLineFrom(event);
   if (!line) throw new Error(`A ${event.type} event writes no feed line`);
   return feedLine(page, line.text);
@@ -888,7 +888,7 @@ export async function taskKey(page: Page, title: string): Promise<string> {
  * holds every one; each title names one task, as `taskKey`'s does. Each try
  * reads the board once for all of them, so a spec waiting on many tasks at
  * once asks the app for one board per try, not one per title: on a large
- * record each board read is a copy the main thread makes (INF-3453).
+ * record each board read is a copy the main thread makes.
  */
 export async function taskKeys(page: Page, titles: readonly string[]): Promise<string[]> {
   let keys: (string | null)[] = [];
@@ -945,10 +945,10 @@ export function statusLine(page: Page, key: string): Locator {
 }
 
 /**
- * A task's own notes - a settle's one line (the captain's click, then what
- * became of it) or a card the captain closed - found by what they are and
+ * A task's own notes - a settle's one line (the person's click, then what
+ * became of it) or a card the person closed - found by what they are and
  * whose they are, never by their words: those are their writers', which
- * their unit tests own (INF-1845).
+ * their unit tests own.
  */
 export function noteLines(page: Page, key: string): Locator {
   return taskLine(page, key, "note");
@@ -982,9 +982,9 @@ export async function expectRecordTaskStatus(page: Page): Promise<void> {
   const id = await pane.getAttribute("data-task-record");
   if (!id) throw new Error("No shown task record");
   const task = await page.evaluate((id) => window.heygm.tasks.detail(id), id);
-  // INF-2362: the record moves owned waits to its attention box, unlike a list row.
+  // The record moves owned waits to its attention box, unlike a list row.
   const waited = taskWaitStatus(task, taskStatusOf(task), Date.now());
-  // INF-3362: why a start could not begin moves from the mark to the bar, beside Try again.
+  // Why a start could not begin moves from the mark to the bar, beside Try again.
   const reading = task.startNotice ? { ...waited, reason: "" } : waited;
   if (task.startNotice) {
     await expect(pane.locator("[data-record-start-notice]")).toContainText(task.startNotice.reason);

@@ -4,22 +4,22 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { fakeHost } from "../../tests/helpers/bootedCore";
-import { helperHomeFixture, join_, person } from "../../tests/helpers/helperHome";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
-import type { Conversations } from "./helper/conversations";
-import { startHelper } from "./helper/run";
+import { join_, person, workModeHomeFixture } from "../../tests/helpers/workModeHome";
 import { startCore } from "./index";
 import { NOT_THE_TASKS } from "./placed/groupOwners";
 import type { LoadLine } from "./placed/loadLine";
 import type { ShellGroups } from "./placed/shellGroups";
 import { seedTask } from "./tasks/seedTask";
+import type { Conversations } from "./workMode/conversations";
+import { startWorkMode } from "./workMode/run";
 
 // The ask: the heavy-run line refuses a process group the asking task does not own
 // (docs/heavy-runs.md, "Whose group it is"). Each computer's own line reads that from the shells
-// it keeps for its crew, so this checks both started apps, the home and a computer that runs work.
+// it keeps for its studio, so this checks both started apps, the home and a computer that runs work.
 // Fixture: a real program this test starts in a process group of its own, and the system's own
 // process table. Nothing asks for a stop here; the test ends its own program.
-const { home, runs } = helperHomeFixture();
+const { home, runs } = workModeHomeFixture();
 const programs: ChildProcess[] = [];
 afterEach(async () => {
   for (const program of programs.splice(0)) {
@@ -52,7 +52,7 @@ async function takesOnlyItsOwn(line: LoadLine, shells: Pick<ShellGroups, "add">,
   expect(line.taskIds()).toEqual([taskId]);
 }
 
-// Windows starts no process groups: there `jobStop.integration.test.ts` runs a crewmate's own
+// Windows starts no process groups: there `jobStop.integration.test.ts` runs a helper's own
 // shell and its run through the same rule.
 describe.skipIf(process.platform === "win32")("whose runs a started app's line takes", () => {
   it("takes at the home only a program in a shell it keeps for the asking task", async () => {
@@ -79,7 +79,7 @@ describe.skipIf(process.platform === "win32")("whose runs a started app's line t
     // A conversation an earlier run left here, so the conversations load at start.
     mkdirSync(join(dataDir, "tasks", "t-left"), { recursive: true });
     let given: { line: LoadLine | undefined; shells: ShellGroups | undefined } | undefined;
-    const started = startHelper({
+    const started = startWorkMode({
       dataDir,
       say: () => {},
       retryMs: [20],

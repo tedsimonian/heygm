@@ -4,8 +4,8 @@ import { claimLink } from "@core/devices/dial";
 import { HomeLink } from "@core/devices/homeLink";
 import { JoinedHome } from "@core/devices/joinedHome";
 import { DevicePairing } from "@core/devices/pairing";
-import type { AgentRunEnd, KickOutcome, RestartOutcome } from "@core/helper/runAgent";
 import type { Core } from "@core/index";
+import type { AgentRunEnd, KickOutcome, RestartOutcome } from "@core/workMode/runAgent";
 import type { Card } from "@shared/cards";
 import { DEFAULT_SAVED_KEYMAP, type SavedKeymap } from "@shared/keymap";
 import { DEFAULT_SHELL_PREFERENCES, type ShellPreferences } from "@shared/preferences";
@@ -19,7 +19,7 @@ import { scratchDir } from "./scratchDirs";
 import { type otherMac, ownCore, ownUpdates, stops } from "./shellStandIns";
 
 /**
- * The stand-ins for the window opened beside a command's first mate
+ * The stand-ins for the window opened beside a command's GM
  * (docs/run.md; src/main/shell.beside.test.ts): the shell against a
  * stand-in core served on the command's local door, a stand-in for the
  * command's records and starter, and this program's own presence. Each
@@ -42,10 +42,10 @@ export const stopped = (
   lastStop: { ...of, stoppedAt: new Date().toISOString(), reason, exitCode, lines: [] },
 });
 
-/** The command's first mate in another program: a stand-in core served on its local door. */
+/** The command's GM in another program: a stand-in core served on its local door. */
 export function commandRun() {
   const run = ownCore();
-  /** What that first mate keeps, and what this computer's window told it. */
+  /** What that GM keeps, and what this computer's window told it. */
   const there = {
     look: {
       ...DEFAULT_SHELL_PREFERENCES,
@@ -64,44 +64,44 @@ export function commandRun() {
   };
   run.dispatch.mockImplementation((async (channel: string, args: unknown[]) => {
     switch (channel) {
-      case "inf:shell:preferences":
+      case "gm:shell:preferences":
         return there.look;
-      case "inf:settings:appearance:set":
+      case "gm:settings:appearance:set":
         there.look = { ...there.look, appearance: args[0] as ShellPreferences["appearance"] };
-        run.core.events.emit("inf:shell:preferences", there.look);
+        run.core.events.emit("gm:shell:preferences", there.look);
         return there.look.appearance;
-      case "inf:settings:keys:get":
+      case "gm:settings:keys:get":
         return { saved: there.keys, unreadable: false };
-      case "inf:settings:keys:set":
+      case "gm:settings:keys:set":
         there.keys = args[0] as SavedKeymap;
         return { ok: true };
-      case "inf:presence:get":
+      case "gm:presence:get":
         return { startAtLogin: false, showInDock: there.showInDock };
-      case "inf:settings:dictation:get":
+      case "gm:settings:dictation:get":
         return { enabled: there.dictation, key: "AltRight" };
-      case "inf:settings:dictation:set":
+      case "gm:settings:dictation:set":
         there.dictation = (args[0] as { enabled: boolean }).enabled;
         return { enabled: there.dictation, key: "AltRight" };
-      case "inf:own-window:here":
+      case "gm:own-window:here":
         there.here += 1;
         return { ok: true };
-      case "inf:own-window:focused":
+      case "gm:own-window:focused":
         there.focused += 1;
         return { ok: true };
-      case "inf:own-window:answer":
+      case "gm:own-window:answer":
         there.answers.push(args);
         return { ok: true };
-      case "inf:own-window:secret-copy": {
+      case "gm:own-window:secret-copy": {
         const value = there.secretCopies.get(args[0] as string);
         if (value === undefined) throw new Error("No copy waits for this window.");
         there.secretCopies.delete(args[0] as string);
         return { value: Buffer.from(value, "utf8").toString("base64") };
       }
-      case "inf:cards:list":
+      case "gm:cards:list":
         return there.cards;
-      case "inf:settings:notifications:get":
+      case "gm:settings:notifications:get":
         return true;
-      case "inf:update:hold":
+      case "gm:update:hold":
         there.holds.push(args[0]);
         return { saved: true, work: { state: "resuming", tasks: ["Fix the flaky test"] } };
       default:
@@ -117,7 +117,7 @@ export function commandRun() {
   /**
    * Opens the command's door, naming the run it stands for, as a command does: the joined run
    * unless another is given, and none for a door from before doors named their run; `changes`
-   * stands in the contract changes of a first mate from another build.
+   * stands in the contract changes of a GM from another build.
    */
   const open = (doorRun: OwnedRun | null = JOINED, changes?: readonly string[]) => {
     connection = startConnection({
@@ -147,12 +147,12 @@ export function commandRun() {
   };
 }
 
-/** A command whose first mate welcomes the window and never answers its first ask. */
+/** A command whose GM welcomes the window and never answers its first ask. */
 export function silentRun() {
   const command = commandRun();
   const answer = command.run.dispatch.getMockImplementation();
   command.run.dispatch.mockImplementation(((channel: string, args: unknown[]) =>
-    channel === "inf:own-window:here"
+    channel === "gm:own-window:here"
       ? new Promise(() => {})
       : answer?.(channel as never, args as never)) as never);
   // How it answers once it does, as a program started again in its place would.
@@ -191,7 +191,7 @@ export function besideShell(
     presence?: PresenceWatch;
     /** A Mac starter's direct start of an ended run (`kickRunAgent`); none by default. */
     kick?: () => Promise<KickOutcome>;
-    /** How the window's links to other kept first mates are made; real links by default. */
+    /** How the window's links to other kept GMs are made; real links by default. */
     view?: ShellOptions["view"];
     policy?: ShellOptions["policy"];
   } = {},
@@ -253,7 +253,7 @@ export function besideShell(
     openPage,
     beside: {
       door: doorDir,
-      crewmatesDir: "/run/crewmates",
+      helpersDir: "/run/helpers",
       look: new JoinedHome(join(scratchDir("heygm-shell-beside-"), "look"), () => {}),
       status: () => command.records,
       startEntry: () => command.entry,
@@ -348,7 +348,7 @@ export function besideShell(
      */
     start: async () => {
       await made.start();
-      await made.dispatch("inf:conversation:state", []).catch(() => {});
+      await made.dispatch("gm:conversation:state", []).catch(() => {});
     },
     startCore,
     relaunch,

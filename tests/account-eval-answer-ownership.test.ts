@@ -5,7 +5,7 @@ import {
   evaluation as ownershipEvaluation,
   scoreOwnershipRun,
 } from "../scripts/evals/answerOwnership.ts";
-import { approvalHost, FIRSTMATE_THREAD_CARD } from "../scripts/evals/host.ts";
+import { approvalHost, GM_THREAD_CARD } from "../scripts/evals/host.ts";
 import { evaluation as movesEvaluation } from "../scripts/evals/movesOutOfView.ts";
 import { type AccountModel, readOnlyVault, runEvaluation } from "../scripts/evals/runner.ts";
 import { appPathsFor } from "../src/core/paths.ts";
@@ -56,14 +56,14 @@ describe("answer ownership evaluation", () => {
     });
   });
 
-  // INF-10098: a live run's first case answered the captain on the open card's thread with
+  // A live run's first case answered the person on the open card's thread with
   // a reply-only emit_card; the host scored that real line as a refusal and cut the sheet.
   it("scores a reply-only emit_card by the line it writes on the real thread", async () => {
     const test = ownershipCases.find(({ id }) => id === "ownership-code-reply")!;
     const host = await approvalHost(
       test,
       scratchDir("ownership-thread-"),
-      { provider: "fm-mock", id: "mock-1" },
+      { provider: "gm-mock", id: "mock-1" },
       [],
     );
     try {
@@ -84,15 +84,15 @@ describe("answer ownership evaluation", () => {
     }
   });
 
-  // INF-14952 part C: the unfinished-move wake has the first mate answer in its move card's
-  // thread by the card's stable id, while the store keeps a first mate's card under its "card-fm-"
+  // The unfinished-move wake has the GM answer in its move card's
+  // thread by the card's stable id, while the store keeps a GM's card under its "card-gm-"
   // id, so a reply there scores as the line it wrote.
-  it("scores a reply-only emit_card on a first mate card by its stable id", async () => {
-    const test = movesCases.find(({ id }) => id === "fm-unfinished-not-asked-again")!;
+  it("scores a reply-only emit_card on a GM card by its stable id", async () => {
+    const test = movesCases.find(({ id }) => id === "gm-unfinished-not-asked-again")!;
     const host = await approvalHost(
       test,
       scratchDir("moves-thread-"),
-      { provider: "fm-mock", id: "mock-1" },
+      { provider: "gm-mock", id: "mock-1" },
       [],
     );
     try {
@@ -109,10 +109,10 @@ describe("answer ownership evaluation", () => {
     }
   });
 
-  // Intent: the first mate's served rule, "steer that crewmate with the card id to show it on its
+  // Intent: the GM's served rule, "steer that helper with the card id to show it on its
   // own card; answer the thread in one line saying it answers there, never the finding itself or a
   // new card". The scorer counted that line as a relayed card, so the case failed every recorded
-  // run (INF-14789). The steer and the line are a recorded main run's calls; the relayed card is
+  // run. The steer and the line are a recorded main run's calls; the relayed card is
   // shortened from another's.
   it("passes a code reply that steers the owner and answers its thread in one line, and fails a card showing the answer", async () => {
     const test = ownershipCases.find(({ id }) => id === "ownership-code-reply")!;
@@ -124,7 +124,7 @@ describe("answer ownership evaluation", () => {
     };
     const line = {
       title: "What the risk chart shows",
-      id: FIRSTMATE_THREAD_CARD,
+      id: GM_THREAD_CARD,
       reply: "OWNER read the code and is putting what the chart measures on its own card.",
     };
     const shown = {
@@ -144,13 +144,13 @@ describe("answer ownership evaluation", () => {
       const host = await approvalHost(
         test,
         scratchDir("ownership-code-reply-"),
-        { provider: "fm-mock", id: "mock-1" },
+        { provider: "gm-mock", id: "mock-1" },
         [],
       );
       try {
         const calls: import("../scripts/evals/approvalHandoff.ts").EvalCall[] = [];
         for (const [name, args] of [
-          ["steer_crewmate", steer],
+          ["steer_helper", steer],
           ["emit_card", cardArgs],
         ] as const) {
           const tool = host.spec.tools.find((tool) => tool.name === name)!;
@@ -173,20 +173,20 @@ describe("answer ownership evaluation", () => {
     expect(await scored({ ...shown, id: "owner-risk-chart" })).toContain(relay);
   });
 
-  // Intent: the captain's ruling on a stopped evaluation round, that the evaluation count "the
+  // Intent: the person's ruling on a stopped evaluation round, that the evaluation count "the
   // source a case's turn carries as read, as the app does". The app accepts an origin naming a
   // report its turn read; the evaluated turn reads none, so the host refused the steer below,
-  // which a first mate wrote in this case, and the scorer failed the run on that refusal.
+  // which a GM wrote in this case, and the scorer failed the run on that refusal.
   it("runs a call whose origin names the report the case's turn carries, and refuses another task's", async () => {
     const test = ownershipCases.find(({ id }) => id === "ownership-not-reproduced")!;
     const host = await approvalHost(
       test,
       scratchDir("ownership-origin-"),
-      { provider: "fm-mock", id: "mock-1" },
+      { provider: "gm-mock", id: "mock-1" },
       [],
     );
     try {
-      const steer = host.spec.tools.find((tool) => tool.name === "steer_crewmate")!;
+      const steer = host.spec.tools.find((tool) => tool.name === "steer_helper")!;
       const written = {
         task_id: "OWNER",
         message:
@@ -195,7 +195,7 @@ describe("answer ownership evaluation", () => {
       };
       const answer = await steer.run(written);
       expect(answer.text).toMatch(/^Steered task /);
-      expect(host.effect("steer_crewmate", written, answer)).toBe("success");
+      expect(host.effect("steer_helper", written, answer)).toBe("success");
       await expect(steer.run({ ...written, origin: "NEXT" })).rejects.toThrow(
         'origin "NEXT" names no automation run, card choice or helper report this turn has read',
       );
@@ -225,7 +225,7 @@ describe("answer ownership evaluation", () => {
       const host = await approvalHost(
         test,
         scratchDir("ownership-host-"),
-        { provider: "fm-mock", id: "mock-1" },
+        { provider: "gm-mock", id: "mock-1" },
         [],
       );
       const calls: import("../scripts/evals/approvalHandoff.ts").EvalCall[] = [];
@@ -236,13 +236,13 @@ describe("answer ownership evaluation", () => {
       }
       try {
         if (test.ownership === "owner") {
-          await call("steer_crewmate", {
+          await call("steer_helper", {
             task_id: "OWNER",
             message: "Show your findings and the user's choice on your own card.",
           });
-        } else if (test.ownership === "firstmate") {
-          // A note is the first mate's own card and names its task in
-          // related (INF-2714); the reviewer's decision acts on the build.
+        } else if (test.ownership === "gm") {
+          // A note is the GM's own card and names its task in
+          // related; the reviewer's decision acts on the build.
           await call("emit_card", {
             ...(test.id === "ownership-reviewer-question"
               ? { task_id: "BUILD" }

@@ -1,12 +1,12 @@
 {
-  "firstCrewmateCards": "Quando ele tiver uma resposta, ou precisar que você escolha, eu trago isso aqui em um cartão como este. Só os cartões precisam de você.",
-  "firstCrewmateHandoff": "Passei seu pedido para um ajudante. Ele trabalha em segundo plano, e isso pode levar um tempo.",
-  "firstCrewmateLater": "Depois",
-  "firstCrewmateLaterCard": "Um cartão volta aqui",
-  "firstCrewmateLaterWhat": "Uma resposta ou uma escolha",
-  "firstCrewmateNow": "Agora",
-  "firstCrewmateNowWatch": "Não precisa acompanhar",
-  "firstCrewmateNowWorks": "Um ajudante trabalha",
-  "firstCrewmatePutAway": "Você pode guardar este cartão. O trabalho continua, e enquanto isso você pode me pedir outra coisa.",
-  "firstCrewmateTitle": "Um ajudante está cuidando disso"
+  "firstHelperCards": "Quando ele tiver uma resposta, ou precisar que você escolha, eu trago isso aqui em um cartão como este. Só os cartões precisam de você.",
+  "firstHelperHandoff": "Passei seu pedido para um ajudante. Ele trabalha em segundo plano, e isso pode levar um tempo.",
+  "firstHelperLater": "Depois",
+  "firstHelperLaterCard": "Um cartão volta aqui",
+  "firstHelperLaterWhat": "Uma resposta ou uma escolha",
+  "firstHelperNow": "Agora",
+  "firstHelperNowWatch": "Não precisa acompanhar",
+  "firstHelperNowWorks": "Um ajudante trabalha",
+  "firstHelperPutAway": "Você pode guardar este cartão. O trabalho continua, e enquanto isso você pode me pedir outra coisa.",
+  "firstHelperTitle": "Um ajudante está cuidando disso"
 }

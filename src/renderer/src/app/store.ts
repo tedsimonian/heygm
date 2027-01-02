@@ -1,22 +1,22 @@
 import type { StripPage } from "@shared/conversation";
 import type { DeviceArrival } from "@shared/deviceArrival";
 import type { ThisMac } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
-import type { FirstMatesView, ShowFirstMateRefusal } from "@shared/firstMates";
-import type { CrewWord, FirstRunView } from "@shared/firstRun";
+import type { GmEvent } from "@shared/events";
+import type { FirstRunView, StudioWord } from "@shared/firstRun";
+import type { GmsView, ShowGmRefusal } from "@shared/gms";
 import type { LastRound, LastTurn } from "@shared/lastTurn";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import type { TaskBoard } from "@shared/tasks";
 import { create, type StoreApi } from "zustand";
-import {
-  applyCrewDependencies,
-  applyCrewEvent,
-  crewRoster,
-  reconcileCrew,
-  seedCrew,
-} from "../character/crew/crewSignal";
 import { requestCharacterEmote } from "../character/emoteSignal";
 import { stageNow } from "../character/stageClock";
+import {
+  applyStudioDependencies,
+  applyStudioEvent,
+  reconcileStudio,
+  seedStudio,
+  studioRoster,
+} from "../character/studio/studioSignal";
 import { changesOff, changesOffWords, isView, linkCameBack } from "../devices/viewWords";
 import {
   beginPointing,
@@ -35,8 +35,8 @@ import { type CardSlice, cardSlice } from "./cardActions";
 import { startCardDrafts } from "./cardDrafts";
 import { readCardsAgain } from "./cardsReadAgain";
 import { type ComposerSlice, composerSlice, mainInputHeld, mainSendWaits } from "./composer";
-import { keepWordsByFirstMate } from "./firstMateWords";
 import { followPolicy } from "./followPolicy";
+import { keepWordsByGm } from "./gmWords";
 import { keepReplies, mirrorReplyDrafts } from "./keptReplies";
 import { followOverlayLending } from "./lendDraft";
 import { conversationFocus, projectFocus } from "./projectFocus";
@@ -52,11 +52,11 @@ import { type VoiceSlice, voiceSlice } from "./voice";
  * Shell state on real orchestrator data, composed of one slice per owner:
  * the look (./appearance.ts), the card stack (./stackActions.ts over the
  * pure ./stack.ts), the main message (./composer.ts), hold-to-talk
- * (./voice.ts) and what the captain does on a card (./cardActions.ts).
+ * (./voice.ts) and what the person does on a card (./cardActions.ts).
  * This file keeps the window's own state, its boot, its reconnect and the
- * core's events. Any stack entry claims the Working layout; Firstmate
- * mid-turn is `firstmateBusy`; crew work never heats the character (a
- * working crewmate shows only on its own cartridge).
+ * core's events. Any stack entry claims the Working layout; GM
+ * mid-turn is `gmBusy`; studio work never heats the character (a
+ * working helper shows only on its own cartridge).
  */
 /**
  * `game` is the path from an idea to a finished game (docs/game-path.md); `story`
@@ -75,12 +75,12 @@ type ShellCore = {
   readyCardId: string | null;
   /** This window is the card overlay and its outer entrance has not finished. */
   cardOverlayArriving: boolean;
-  /** The Firstmate agent is mid-turn: the character thinks while no entry is on the stack. */
-  firstmateBusy: boolean;
-  /** The Firstmate agent is shortening its conversation: its face shows it thinking. */
-  firstmateFolding: boolean;
+  /** The GM agent is mid-turn: the character thinks while no entry is on the stack. */
+  gmBusy: boolean;
+  /** The GM agent is shortening its conversation: its face shows it thinking. */
+  gmFolding: boolean;
   /** Active work-task activity, keyed for card-thread indicators. */
-  crewActivity: Record<string, import("@shared/tasks").TaskView["activity"]>;
+  studioActivity: Record<string, import("@shared/tasks").TaskView["activity"]>;
   /** Keyboard settings is recording a key: the window's keys run nothing (docs/keyboard.md). */
   recordingKeys: boolean;
   /**
@@ -104,10 +104,10 @@ type ShellCore = {
   firstRunAsked: boolean;
   /**
    * The last turn above the input (./LastTurn, docs/composer.md "The last
-   * turn"): the captain's newest message and the Firstmate's reply line,
+   * turn"): the person's newest message and the GM's reply line,
    * with the round before it (`previous`).
    * Read from the core as the window opens; `user_turn` and
-   * `firstmate_reply` keep it after that.
+   * `gm_reply` keep it after that.
    */
   lastTurn: LastTurn | null;
   /** The messages this window saw sent, so a new one enters as a new pair. */
@@ -115,11 +115,11 @@ type ShellCore = {
   /** Replies this window saw, so a repeated line still starts a fresh fade. */
   lastTurnReplySeq: number;
   /**
-   * The Firstmate's words so far beside the message `askId` names, while the
-   * turn that read it runs (`firstmate_writing`); the reply line replaces
+   * The GM's words so far beside the message `askId` names, while the
+   * turn that read it runs (`gm_writing`); the reply line replaces
    * them, and the busy signal falling or a new message clears them.
    */
-  firstmateWriting: { askId: string; text: string } | null;
+  gmWriting: { askId: string; text: string } | null;
   /**
    * The conversation's newest rounds for the strip (./strip, docs/composer.md
    * "The last turn"), with the `lastTurnSeq` it was read at; null until read
@@ -174,7 +174,7 @@ type ShellCore = {
   /**
    * The computer whose accounts Settings -> Intelligence shows on its tab
    * strip (`HOME_GROUP` or a computer's id), kept while Settings stays open;
-   * null shows the first mate's computer.
+   * null shows the GM's computer.
    */
   subscriptionsComputer: string | null;
   /**
@@ -184,8 +184,8 @@ type ShellCore = {
   pendingForgeSignIn: string | null;
   /**
    * What Settings -> Devices does on arrival from a card (docs/devices.md,
-   * "Asking the first mate"): make a link, remove a device, add a Mac at an
-   * address, or update Firstmate on one added that way.
+   * "Asking the GM"): make a link, remove a device, add a Mac at an
+   * address, or update GM on one added that way.
    */
   pendingDeviceArrival: DeviceArrival | null;
   /**
@@ -196,8 +196,8 @@ type ShellCore = {
   /** A computer's own sign-in where projects live that Settings -> Projects starts on arrival. */
   pendingDeviceForgeSignIn: { deviceId: string; host: string } | null;
   /**
-   * What this app is on its Mac (docs/view.md): the one holding Firstmate,
-   * or one controlling Firstmate on another Mac, with how well it hears it.
+   * What this app is on its Mac (docs/view.md): the one holding GM,
+   * or one controlling GM on another Mac, with how well it hears it.
    * null until read. While changes are off there, nothing is sent.
    */
   thisMac: ThisMac | null;
@@ -211,38 +211,38 @@ type ShellCore = {
    */
   rereadThrough: number;
   /**
-   * Whether Settings -> Devices is offered here (`inf:devices:shown`,
+   * Whether Settings -> Devices is offered here (`gm:devices:shown`,
    * docs/devices.md): its commands are listed only then. False until read;
-   * a computer that controls the first mate reads it from that computer.
+   * a computer that controls the GM reads it from that computer.
    */
   devicesShown: boolean;
   browserDisabled: boolean;
   /**
-   * The first mates this computer keeps and which one the window shows
-   * (docs/view.md, "Several first mates"); null until read. The top line is
+   * The GMs this computer keeps and which one the window shows
+   * (docs/view.md, "Several GMs"); null until read. The top line is
    * their switcher while more than one is kept.
    */
-  firstMates: FirstMatesView | null;
+  gms: GmsView | null;
   /** The switcher's menu is open, from a press on the top line or its key. */
-  firstMatesOpen: boolean;
+  gmsOpen: boolean;
   /**
-   * The kept first mate whose row in Settings -> Devices opens with its Take
-   * over question asked, picked in the switcher (`FirstMateRow.takeOver`);
+   * The kept GM whose row in Settings -> Devices opens with its Take
+   * over question asked, picked in the switcher (`GmRow.takeOver`);
    * the row clears it as it asks.
    */
-  firstMateTakeOver: string | null;
+  gmTakeOver: string | null;
   /**
-   * The first mate a switch to it was just refused for, with why, which its
+   * The GM a switch to it was just refused for, with why, which its
    * item in the switcher and its row in Settings -> Devices say until the
-   * next switch or the menu closes (`showFirstMate`).
+   * next switch or the menu closes (`showGm`).
    */
-  firstMateRefused: { id: string; refused: ShowFirstMateRefusal } | null;
+  gmRefused: { id: string; refused: ShowGmRefusal } | null;
   /**
-   * Whether the first mate's computer keeps protected storage
-   * (`inf:secrets:shown`, docs/secrets.md): without it, Settings -> Secrets
+   * Whether the GM's computer keeps protected storage
+   * (`gm:secrets:shown`, docs/secrets.md): without it, Settings -> Secrets
    * holds only Signed-in sites (`secretsSitesOnly`) or is not offered, and
    * Move from another tool is not listed. False until read; on a Mac that
-   * controls another, the first mate's computer answers it.
+   * controls another, the GM's computer answers it.
    */
   secretsShown: boolean;
   /**
@@ -252,13 +252,13 @@ type ShellCore = {
    */
   secretsSitesOnly: boolean;
   /**
-   * Whether no crewmate's use that needs a new approval can be allowed here (`secretsCrewOff`,
+   * Whether no helper's use that needs a new approval can be allowed here (`secretsStudioOff`,
    * docs/secrets.md, "On a computer that cannot confirm you"), as
-   * `inf:secrets:shown` answers it: Move from another tool's command is off.
+   * `gm:secrets:shown` answers it: Move from another tool's command is off.
    */
-  secretsCrewOff: boolean;
+  secretsStudioOff: boolean;
   /**
-   * Whether calls with the first mate are offered here (`inf:call:shown`,
+   * Whether calls with the GM are offered here (`gm:call:shown`,
    * docs/live-voice.md, "Where calls are offered"). False until read.
    */
   callsShown: boolean;
@@ -272,15 +272,15 @@ type ShellCore = {
   init: () => void;
   /** Re-read the first-launch state from the core (after an account change). */
   loadFirstRun: () => Promise<void>;
-  /** The captain's first turn just left: the first-run hint is over. */
+  /** The person's first turn just left: the first-run hint is over. */
   markFirstTurn: () => void;
   /** Read the last turn from the core; a message seen sent meanwhile is newer and wins. */
   loadLastTurn: () => Promise<void>;
-  /** Ask the home whether the first mate works now; a push heard meanwhile is newer. */
-  loadFirstmateBusy: () => Promise<void>;
+  /** Ask the home whether the GM works now; a push heard meanwhile is newer. */
+  loadGmBusy: () => Promise<void>;
   /** Read the strip's page of the conversation again; a message sent meanwhile reads it once more. */
   loadStripPage: () => Promise<void>;
-  noteCrewWord: (word: CrewWord) => void;
+  noteStudioWord: (word: StudioWord) => void;
   setView: (view: ShellView) => void;
   /** Command search is open over the window (docs/keyboard.md). */
   commandSearchOpen: boolean;
@@ -299,7 +299,7 @@ type ShellCore = {
   clearPendingForgeSignIn: () => void;
   clearPendingDeviceArrival: () => void;
   clearPendingDeviceForgeSignIn: () => void;
-  applyEvent: (event: FmEvent) => void;
+  applyEvent: (event: GmEvent) => void;
 };
 
 export type ShellState = ShellCore &
@@ -315,15 +315,15 @@ export type ShellGet = StoreApi<ShellState>["getState"];
 /** Reads the notes the app showed; unanswered, the last known stay. */
 function readReleaseNotes(round = new ReadRound()): Promise<void> {
   return round
-    .ask("inf:release-notes:list", [], () => window.heygm.releaseNotes.list())
+    .ask("gm:release-notes:list", [], () => window.heygm.releaseNotes.list())
     .then((releaseNotes) => useShellStore.setState({ releaseNotes }))
     .catch(() => {});
 }
 
-/** Whether Settings -> Devices is offered (`inf:devices:shown`); unanswered, the last known stays. */
+/** Whether Settings -> Devices is offered (`gm:devices:shown`); unanswered, the last known stays. */
 function readDevicesShown(round = new ReadRound()): Promise<void> {
   return round
-    .ask("inf:devices:shown", [], () => window.heygm.devices.shown())
+    .ask("gm:devices:shown", [], () => window.heygm.devices.shown())
     .then(({ shown }) => useShellStore.setState({ devicesShown: shown }))
     .catch(() => {});
 }
@@ -338,12 +338,12 @@ function readSecretsShown(round = new ReadRound()): Promise<void> {
   clearTimeout(lockCheck);
   const read = ++secretsRead;
   return readSecretsOffer(round)
-    .then(({ shown, crewOff, sitesOnly, restartLock }) => {
+    .then(({ shown, studioOff, sitesOnly, restartLock }) => {
       // An earlier read must not bring the card back after an unlock or reconnect.
       if (read !== secretsRead) return;
       useShellStore.setState({
         secretsShown: shown,
-        secretsCrewOff: crewOff,
+        secretsStudioOff: studioOff,
         secretsSitesOnly: sitesOnly,
       });
       useShellStore.getState().showRestartLock(restartLock);
@@ -356,10 +356,10 @@ function readSecretsShown(round = new ReadRound()): Promise<void> {
     });
 }
 
-/** Whether calls are offered (`inf:call:shown`); unanswered, the last known stays. */
+/** Whether calls are offered (`gm:call:shown`); unanswered, the last known stays. */
 function readCallsShown(round = new ReadRound()): Promise<void> {
   return round
-    .ask("inf:call:shown", [], () => window.heygm.voice.callShown())
+    .ask("gm:call:shown", [], () => window.heygm.voice.callShown())
     .then(({ shown }) => useShellStore.setState({ callsShown: shown }))
     .catch(() => {});
 }
@@ -398,15 +398,15 @@ windowReads.follow((round, reload) => {
 function readBoard(round?: ReadRound): Promise<void> {
   // The stage has no use for closed rows.
   return readBoardWithoutClosed(round)
-    .then(seatCrew)
+    .then(seatStudio)
     .catch(() => {});
 }
 
-function seatCrew(board: TaskBoard): void {
-  seedCrew(crewRoster(), board.tasks, stageNow());
-  reconcileCrew(crewRoster(), board, stageNow());
+function seatStudio(board: TaskBoard): void {
+  seedStudio(studioRoster(), board.tasks, stageNow());
+  reconcileStudio(studioRoster(), board, stageNow());
   useShellStore.setState({
-    crewActivity: Object.fromEntries(
+    studioActivity: Object.fromEntries(
       board.tasks
         .filter((task) => task.kind === "work" && task.status === "active")
         .map((task) => [task.id, task.activity]),
@@ -421,8 +421,8 @@ function seatCrew(board: TaskBoard): void {
 let firstRunReads = 0;
 let firstRunApplied = 0;
 
-/** The first mate's state pushes heard, so an answer read before one never overwrites it. */
-let firstmateStatesHeard = 0;
+/** The GM's state pushes heard, so an answer read before one never overwrites it. */
+let gmStatesHeard = 0;
 
 /** The newest round as the older one once a new message is sent: everything but its own older round. */
 function olderRound({ previous: _previous, ...round }: LastTurn): LastRound {
@@ -438,9 +438,9 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   view: "home",
   readyCardId: null,
   cardOverlayArriving: false,
-  firstmateBusy: false,
-  firstmateFolding: false,
-  crewActivity: {},
+  gmBusy: false,
+  gmFolding: false,
+  studioActivity: {},
   recordingKeys: false,
   releaseNotes: null,
   firstRun: null,
@@ -449,7 +449,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   lastTurn: null,
   lastTurnSeq: 0,
   lastTurnReplySeq: 0,
-  firstmateWriting: null,
+  gmWriting: null,
   stripPage: null,
   initialized: false,
   cardsSnapshotLoaded: false,
@@ -470,20 +470,20 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   rereadThrough: -1,
   devicesShown: false,
   browserDisabled: false,
-  firstMates: null,
-  firstMatesOpen: false,
-  firstMateTakeOver: null,
-  firstMateRefused: null,
+  gms: null,
+  gmsOpen: false,
+  gmTakeOver: null,
+  gmRefused: null,
   secretsShown: false,
   secretsSitesOnly: false,
   callsShown: false,
-  secretsCrewOff: false,
+  secretsStudioOff: false,
   applyThisMac: (thisMac) => {
     const before = get().thisMac;
     set({ thisMac });
     // The window's own first reads cover what the first answer counts.
     if (get().rereadThrough < 0 && isView(thisMac)) set({ rereadThrough: thisMac.caughtUp });
-    // A window whose control is off shows nothing of the first mate, command
+    // A window whose control is off shows nothing of the GM, command
     // search and its Settings included (docs/view.md, "A computer that cannot
     // control"): it forgets the cards it kept and leaves Settings, and reads
     // the cards again once control is back.
@@ -528,14 +528,14 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     for (const cardId of Object.keys(get().threads))
       reads.push(askThread(get, cardId, () => window.heygm.cards.thread(cardId)).catch(() => {}));
     // A turn that began or ended while this Mac was away said so to nobody here.
-    set({ firstmateFolding: false, firstmateWriting: null });
-    reads.push(get().loadFirstmateBusy(), get().loadFirstRun(), get().loadLastTurn());
+    set({ gmFolding: false, gmWriting: null });
+    reads.push(get().loadGmBusy(), get().loadFirstRun(), get().loadLastTurn());
     await Promise.allSettled(reads);
   },
   init: () => {
     if (get().initialized) return;
     set({ initialized: true });
-    // What this app is: the one holding Firstmate, or a view of another Mac.
+    // What this app is: the one holding GM, or a view of another Mac.
     window.heygm.devices.onThisMac((thisMac) => get().applyThisMac(thisMac));
     void window.heygm.devices
       .thisMac()
@@ -543,16 +543,16 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         if (!get().thisMac) get().applyThisMac(thisMac);
       })
       .catch(() => {});
-    // The first mates this computer keeps, whole after every change and check.
-    window.heygm.devices.onFirstMates((firstMates) => set({ firstMates }));
+    // The GMs this computer keeps, whole after every change and check.
+    window.heygm.devices.onGms((gms) => set({ gms }));
     void window.heygm.devices
-      .firstMates()
-      .then((firstMates) => {
-        if (!get().firstMates) set({ firstMates });
+      .gms()
+      .then((gms) => {
+        if (!get().gms) set({ gms });
       })
       .catch(() => {});
     // Asked once: a build offers Devices or not for as long as it runs. A
-    // view asks that first mate, so an ask refused while it is away is asked
+    // view asks that GM, so an ask refused while it is away is asked
     // again when it comes back in reach (applyThisMac).
     readDevicesShown();
     // The first status read also covers a lock already present at startup.
@@ -566,9 +566,9 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     window.heygm.cards.onThread((thread) => get().applyThread(thread.cardId, thread.messages));
     // Each open card's unsent draft follows every window (./cardDrafts.ts).
     startCardDrafts(get, set, useShellStore.subscribe);
-    // The message box's message stays with the first mate it was typed for, and outlives
-    // a close (./firstMateWords.ts), as every reply's pastes, files and pictures do (./keptReplies.ts).
-    keepWordsByFirstMate(get, set, useShellStore.subscribe);
+    // The message box's message stays with the GM it was typed for, and outlives
+    // a close (./gmWords.ts), as every reply's pastes, files and pictures do (./keptReplies.ts).
+    keepWordsByGm(get, set, useShellStore.subscribe);
     keepReplies(get, set, useShellStore.subscribe);
     // The card overlay's message box borrows the main message and gives it back (./lendDraft.ts).
     followOverlayLending(get, set);
@@ -584,18 +584,18 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     }))
       .then((read) => (read ? openNotifiedCard(get) : undefined))
       .catch(() => {});
-    // The crew's roster at boot (a side channel, never shell state) is
+    // The studio's roster at boot (a side channel, never shell state) is
     // the first board the stage holds. A new or cleared wait, and a task's
     // parts and their links, arrive on the sequenced board, not on
     // task_changed, and so does a record erased with no close of its own,
-    // such as a failed start's (INF-2371). The stage reads the board the
+    // such as a failed start's. The stage reads the board the
     // Tasks panel reads, which folds the core's deltas and reads again on a
     // gap, so every board change moves the stage too.
     followStageBoard(appReadExecutor(), {
-      seat: seatCrew,
+      seat: seatStudio,
       move: (board) => {
-        applyCrewDependencies(crewRoster(), board.tasks);
-        reconcileCrew(crewRoster(), board, stageNow());
+        applyStudioDependencies(studioRoster(), board.tasks);
+        reconcileStudio(studioRoster(), board, stageNow());
       },
     });
     // The activity feed is not shell state: its rail panel reads it from
@@ -623,7 +623,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     // push, which follows each account change (docs/first-launch.md).
     void get().loadFirstRun();
     void get().loadLastTurn();
-    void get().loadFirstmateBusy();
+    void get().loadGmBusy();
     window.heygm.quota.onSnapshot(() => {
       void get().loadFirstRun();
     });
@@ -631,7 +631,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
       void get().loadFirstRun();
     });
     window.heygm.voice.onProgress((progress) => {
-      // A panel or the first mate can start the download outside this page.
+      // A panel or the GM can start the download outside this page.
       if (progress.fraction === 1) set({ voiceModelReady: true });
       const notice = get().voiceNotice;
       if (notice?.kind === "download") {
@@ -675,15 +675,15 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         ? { firstRun: { ...s.firstRun, firstTurnAt: Date.now() } }
         : {},
     ),
-  loadFirstmateBusy: async () => {
-    const heard = firstmateStatesHeard;
+  loadGmBusy: async () => {
+    const heard = gmStatesHeard;
     let busy = false;
     try {
       ({ busy } = await window.heygm.conversation.state());
     } catch {
       // Out of reach, or an older home: rest, since no push may ever say a turn ended.
     }
-    if (heard === firstmateStatesHeard) set({ firstmateBusy: busy });
+    if (heard === gmStatesHeard) set({ gmBusy: busy });
   },
   loadLastTurn: async () => {
     const seq = get().lastTurnSeq;
@@ -711,12 +711,12 @@ export const useShellStore = create<ShellState>()((set, get) => ({
       set({ stripPage: null });
     }
   },
-  noteCrewWord: (word) => {
+  noteStudioWord: (word) => {
     const key = word === "working" ? "workingWordAt" : "idleWordAt";
     // Taught on the stage at once, so the word never shows again while the core writes it.
     set((s) => (s.firstRun ? { firstRun: { ...s.firstRun, [key]: Date.now() } } : {}));
     void window.heygm.app
-      .noteCrewWord(word)
+      .noteStudioWord(word)
       .then((firstRun) => set({ firstRun }))
       .catch(() => {});
   },
@@ -741,11 +741,11 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   clearPendingDeviceArrival: () => set({ pendingDeviceArrival: null }),
   clearPendingDeviceForgeSignIn: () => set({ pendingDeviceForgeSignIn: null }),
   applyEvent: (event) => {
-    // The shared show-card door (inf:cards:show-past): Firstmate's pointing
+    // The shared show-card door (gm:cards:show-past): GM's pointing
     // and the shell's own gestures open the same held past-card entry.
     if (event.type === "past_card_shown") get().openPastCard(event.cardId);
     if (event.type === "open_card_shown") get().focusCard(event.cardId);
-    // The first mate's show-task and show-settings point as a panel's
+    // The GM's show-task and show-settings point as a panel's
     // `point.openRecord` and `point.openSettings` do (docs/primitives/app-actions.md).
     if (event.type === "task_record_shown") {
       beginPointing();
@@ -761,7 +761,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         if (offered && newest()) set(settingsPlaceState(place));
       });
     }
-    // Fleet moments the character reacts to (captain-approved emote set),
+    // Fleet moments the character reacts to (person-approved emote set),
     // keyed on the record since task-system P5: work landing or merging is
     // the rare success worth a celebrate; a task failing for good, or a
     // failed turn, earns a brief confusion. Only a status TRANSITION fires
@@ -776,9 +776,9 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         (reason === "landed" ||
           reason === "merged" ||
           reason === "released" ||
-          // An answer task delivered (Task B): the captain resolved its card
+          // An answer task delivered (Task B): the person resolved its card
           // and the row closed done/answered. Keyed on the event's kind, so a
-          // question row the Firstmate answered does not celebrate.
+          // question row the GM answered does not celebrate.
           (reason === "answered" && event.kind === "work"))
       ) {
         requestCharacterEmote("celebrate");
@@ -786,20 +786,20 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         requestCharacterEmote("confused");
       }
     }
-    // The record states the third of the captain's crewmates that finished
+    // The record states the third of the person's helpers that finished
     // (the create-your-own-panel slot, docs/first-launch.md): until it does,
     // a task closing done is the moment to read it again.
     if (
       event.type === "task_changed" &&
       event.status === "done" &&
       event.from !== "done" &&
-      get().firstRun?.thirdCrewmateDoneAt === undefined
+      get().firstRun?.thirdHelperDoneAt === undefined
     )
       void get().loadFirstRun();
     if (event.type === "turn_failed") requestCharacterEmote("confused");
     // An emote's words reach the window only as a turn's reply line, which
-    // the core chooses and sends (`firstmate_reply`).
-    if (event.type === "firstmate_emote") requestCharacterEmote(event.emote);
+    // the core chooses and sends (`gm_reply`).
+    if (event.type === "gm_emote") requestCharacterEmote(event.emote);
     // The last turn above the input (./LastTurn): a message sent starts a
     // new round, the newest becomes the older one, and the turn that read
     // it fills in the reply line.
@@ -819,16 +819,15 @@ export const useShellStore = create<ShellState>()((set, get) => ({
           previous: s.lastTurn ? olderRound(s.lastTurn) : null,
         },
         lastTurnSeq: s.lastTurnSeq + 1,
-        firstmateWriting: null,
+        gmWriting: null,
       }));
       // A call's request may finish and replace the newest message, which
       // then no longer shows (docs/live-voice.md, "The bridge"); the
       // receipt does not say so, and the core's read does.
       if (event.spoken) void get().loadLastTurn();
     }
-    if (event.type === "firstmate_writing")
-      set({ firstmateWriting: { askId: event.askId, text: event.text } });
-    if (event.type === "firstmate_reply") {
+    if (event.type === "gm_writing") set({ gmWriting: { askId: event.askId, text: event.text } });
+    if (event.type === "gm_reply") {
       const reply = {
         text: event.text,
         ...(event.problem ? { problem: true } : {}),
@@ -850,35 +849,35 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         return {
           lastTurn: { ...turn, reply },
           lastTurnReplySeq: s.lastTurnReplySeq + 1,
-          firstmateWriting: null,
+          gmWriting: null,
         };
       });
     }
-    // The crew stage follows the same stream: spawns, activity, packets,
-    // closes (character/crew/crewSignal.ts) - a side channel like the emotes.
-    applyCrewEvent(crewRoster(), event, stageNow());
+    // The studio stage follows the same stream: spawns, activity, packets,
+    // closes (character/studio/studioSignal.ts) - a side channel like the emotes.
+    applyStudioEvent(studioRoster(), event, stageNow());
     if (event.type === "task_changed" && event.kind === "work") {
       set((s) => ({
-        crewActivity:
+        studioActivity:
           event.status === "active"
-            ? { ...s.crewActivity, [event.taskId]: event.activity }
-            : withoutKey(s.crewActivity, event.taskId),
+            ? { ...s.studioActivity, [event.taskId]: event.activity }
+            : withoutKey(s.studioActivity, event.taskId),
       }));
     }
-    if (event.type === "firstmate_state") {
-      firstmateStatesHeard += 1;
+    if (event.type === "gm_state") {
+      gmStatesHeard += 1;
       const folding = event.folding === true;
       set({
-        firstmateBusy: event.busy,
-        ...(event.busy ? {} : { firstmateWriting: null }),
-        firstmateFolding: folding,
+        gmBusy: event.busy,
+        ...(event.busy ? {} : { gmWriting: null }),
+        gmFolding: folding,
       });
     }
   },
 }));
 
 // A card's picks outlive a restart: the saved copy follows every reading and
-// every retirement the shell makes (./savedCardAnswers.ts, INF-2710).
+// every retirement the shell makes (./savedCardAnswers.ts).
 useShellStore.subscribe((state, previous) =>
   mirrorCardAnswers(state.cardAnswers, previous.cardAnswers),
 );
@@ -890,14 +889,14 @@ useShellStore.subscribe((state, previous) =>
   mirrorReviewModelPicks(state.reviewModelPicks, previous.reviewModelPicks),
 );
 
-// A card's landed sign-in lives only while Settings stays open (INF-8749):
+// A card's landed sign-in lives only while Settings stays open:
 // one left for a computer that never reported starts nothing on a later visit.
 useShellStore.subscribe((state, previous) => {
   if (previous.view === "settings" && state.view !== "settings" && state.accountArrival)
     useShellStore.setState({ accountArrival: null });
 });
 
-// Settings opens on the first mate's computer's accounts; the pick lasts while it stays open.
+// Settings opens on the GM's computer's accounts; the pick lasts while it stays open.
 useShellStore.subscribe((state, previous) => {
   if (previous.view === "settings" && state.view !== "settings" && state.subscriptionsComputer)
     useShellStore.setState({ subscriptionsComputer: null });

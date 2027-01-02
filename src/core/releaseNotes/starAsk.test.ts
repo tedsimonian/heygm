@@ -5,7 +5,7 @@ import { SettingsStore } from "../storage/settingsStore";
 import { recordStarPageOpened, type StarAskFacts, starAskDue } from "./starAsk";
 
 /**
- * The star ask's rules, as the captain chose them on INF-6429: after three
+ * The star ask's rules, as the person chose them on an earlier task: after three
  * finished tasks, at most three times, 30 or more days apart, and never
  * again once the github.com sign-in shows a star or the page was opened.
  */
@@ -16,7 +16,7 @@ const NOW = Date.UTC(2026, 10, 23, 18);
 const due = (facts: Partial<Omit<StarAskFacts, "ask">> & { ask?: Partial<StarAskRecord> } = {}) =>
   starAskDue({
     listsChanges: true,
-    thirdCrewmateDoneAt: NOW - 10 * DAY,
+    thirdHelperDoneAt: NOW - 10 * DAY,
     githubSignedIn: false,
     now: NOW,
     ...facts,
@@ -24,13 +24,13 @@ const due = (facts: Partial<Omit<StarAskFacts, "ask">> & { ask?: Partial<StarAsk
   });
 
 describe("whether a note carries the ask", () => {
-  it("does for a person whose crew finished three tasks and who was never asked", () => {
+  it("does for a person whose studio finished three tasks and who was never asked", () => {
     expect(due()).toBe(true);
   });
 
-  it("does not on a note that lists no changes, or before the crew's third finished task", () => {
+  it("does not on a note that lists no changes, or before the studio's third finished task", () => {
     expect(due({ listsChanges: false })).toBe(false);
-    expect(due({ thirdCrewmateDoneAt: undefined })).toBe(false);
+    expect(due({ thirdHelperDoneAt: undefined })).toBe(false);
   });
 
   it("waits 30 days after the last ask, and stops after three", () => {

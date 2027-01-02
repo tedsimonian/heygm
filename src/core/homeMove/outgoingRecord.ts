@@ -276,7 +276,7 @@ export class OutgoingRecord {
 
   /**
    * A large file's clone, where the disk can clone, copied where not, so a
-   * file the first mate or the connection still writes cannot change between
+   * file the GM or the connection still writes cannot change between
    * its size, its pieces and its hash; gone once it crossed.
    */
   private async cloneOf(

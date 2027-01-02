@@ -1,5 +1,5 @@
 // A person's own ambient music styles (docs/ambient-music.md, "Your own
-// styles"): a style the first mate writes from someone's words, as settings
+// styles"): a style the GM writes from someone's words, as settings
 // for the app's own instruments, never code. The window reads it into the
 // engine's own style (src/renderer/src/ambient/own.ts) and balances its
 // loudness against the shipped styles; this module is the format, its
@@ -23,7 +23,7 @@ export const OWN_KEYS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "
 export const OWN_SCALES = ["lydian", "major", "mixolydian", "dorian", "minor", "phrygian"] as const;
 /** The pad's timbres. */
 export const OWN_PADS = ["ice", "strings", "reed", "horns", "choir", "drone"] as const;
-/** The layers whose loudness follows the crew, as the engine names them. */
+/** The layers whose loudness follows the studio, as the engine names them. */
 export const OWN_LAYERS = [
   "pad",
   "keys",
@@ -150,7 +150,7 @@ const pitch = z
 
 const when = z
   .strictObject({
-    levels: z.array(level).optional().describe("Plays only at these crew levels"),
+    levels: z.array(level).optional().describe("Plays only at these studio levels"),
     layer: layer.optional().describe("Plays only while this layer sounds"),
     playing: layer.optional().describe("Plays only while this layer is in the level's mix"),
     bar: z.enum(["even", "odd"]).optional().describe("The bar's place in its chord"),
@@ -294,7 +294,7 @@ const part = z.discriminatedUnion("part", [
             .optional(),
         })
         .optional()
-        .describe("Another form at a crew level"),
+        .describe("Another form at a studio level"),
       when: when.optional(),
     })
     .describe("A melody of remembered motifs that repeat and vary, like a song"),
@@ -497,7 +497,7 @@ export function findOwnStyle(
 
 /** What a name no saved style has answers: the saved styles' names, to name one of them. */
 export function noOwnStyle(nameOrId: string, saved: readonly SavedOwnStyle[]): string {
-  // i18n-exempt: served to the first mate in English
+  // i18n-exempt: served to the GM in English
   return `No own style ${nameOrId}. Saved: ${saved.map((own) => own.name).join(", ") || "none"}.`;
 }
 
@@ -560,7 +560,7 @@ function partNotes(p: OwnPart, steps: number): number {
 
 /**
  * Every fault that would keep a checked style from playing as written, in
- * words the first mate can act on; none means it plays. The schema has
+ * words the GM can act on; none means it plays. The schema has
  * already held each value to its range.
  */
 export function ownStyleFaults(style: OwnStyle): string[] {
@@ -570,26 +570,26 @@ export function ownStyleFaults(style: OwnStyle): string[] {
     for (const field of REQUIRED_ALONE)
       if (style[field] === undefined)
         faults.push(
-          // i18n-exempt: a fault served to the first mate in English
+          // i18n-exempt: a fault served to the GM in English
           `${field} is missing: a style that starts from no shipped style (like) gives it.`,
         );
   const group = [style.chords, style.start, style.next, style.cadence];
   if (group.some((x) => x !== undefined) && group.some((x) => x === undefined))
-    // i18n-exempt: a fault served to the first mate in English
+    // i18n-exempt: a fault served to the GM in English
     faults.push("chords, start, next and cadence go together: give all four or none.");
   if (style.chords) {
     const names = new Set(style.chords.map((c) => c.name));
-    // i18n-exempt: a fault served to the first mate in English
+    // i18n-exempt: a fault served to the GM in English
     if (names.size !== style.chords.length) faults.push("Two chords share a name.");
     const known = (n: string, where: string) => {
       if (!names.has(n))
-        // i18n-exempt: a fault served to the first mate in English
+        // i18n-exempt: a fault served to the GM in English
         faults.push(`${where} names the chord ${n}, which chords does not define.`);
     };
     if (style.start) known(style.start, "start");
     for (const c of style.chords)
       if (!style.next?.[c.name]?.length)
-        // i18n-exempt: a fault served to the first mate in English
+        // i18n-exempt: a fault served to the GM in English
         faults.push(`next gives no way on from the chord ${c.name}.`);
     for (const [from, to] of Object.entries(style.next ?? {})) {
       known(from, "next");
@@ -599,13 +599,13 @@ export function ownStyleFaults(style: OwnStyle): string[] {
   }
   if (style.hands) {
     const { lo, hi, center, start } = style.hands;
-    // i18n-exempt: a fault served to the first mate in English
+    // i18n-exempt: a fault served to the GM in English
     if (lo + 12 > hi) faults.push("hands needs at least an octave from lo to hi.");
     if (center[0] > center[1] || center[0] < lo || center[1] > hi)
-      // i18n-exempt: a fault served to the first mate in English
+      // i18n-exempt: a fault served to the GM in English
       faults.push("hands.center must sit inside lo to hi, low first.");
     if (start.some((note) => note < lo || note > hi))
-      // i18n-exempt: a fault served to the first mate in English
+      // i18n-exempt: a fault served to the GM in English
       faults.push("hands.start must sit inside lo to hi.");
   }
   if (style.voices)
@@ -613,20 +613,20 @@ export function ownStyleFaults(style: OwnStyle): string[] {
       const presets: readonly string[] = OWN_INSTRUMENTS[v.instrument];
       if (v.preset !== undefined && !presets.includes(v.preset))
         faults.push(
-          // i18n-exempt: a fault served to the first mate in English
+          // i18n-exempt: a fault served to the GM in English
           `The voice ${voice} names the preset ${v.preset}, which ${v.instrument} lacks; it has ${presets.join(", ")}.`,
         );
     }
   // The voices the parts play: the style's own, or the shipped style's.
   const voices = new Set(style.voices ? Object.keys(style.voices) : (base?.voices ?? []));
-  // i18n-exempt: a fault served to the first mate in English
+  // i18n-exempt: a fault served to the GM in English
   for (const cue of ["chime", "spark"])
     if (!voices.has(cue)) faults.push(`voices needs ${cue}, which plays a cue on the cue bus.`);
   if (style.voices && !style.parts && base) {
     const missing = base.voices.filter((v) => !voices.has(v));
     if (missing.length > 0)
       faults.push(
-        // i18n-exempt: a fault served to the first mate in English
+        // i18n-exempt: a fault served to the GM in English
         `The parts taken from ${style.like} play ${missing.join(", ")}: define those voices, or write parts of your own.`,
       );
   }
@@ -640,23 +640,23 @@ export function ownStyleFaults(style: OwnStyle): string[] {
       const where = `parts[${i}] (${p.part})`;
       const voice = p.part === "tune" ? p.tune.voice : p.voice;
       if (!voices.has(voice))
-        // i18n-exempt: a fault served to the first mate in English
+        // i18n-exempt: a fault served to the GM in English
         faults.push(`${where} plays the voice ${voice}, which voices does not define.`);
       if (p.part === "tune") {
         if (p.tune.harmVoice && !voices.has(p.tune.harmVoice))
-          // i18n-exempt: a fault served to the first mate in English
+          // i18n-exempt: a fault served to the GM in English
           faults.push(`${where} harmonizes on ${p.tune.harmVoice}, which voices does not define.`);
         if (p.tune.share && !tunes.has(p.tune.share))
-          // i18n-exempt: a fault served to the first mate in English
+          // i18n-exempt: a fault served to the GM in English
           faults.push(`${where} shares motifs with ${p.tune.share}, which is no tune's id.`);
         if (p.tune.lo !== undefined && p.tune.hi !== undefined && p.tune.lo > p.tune.hi)
-          // i18n-exempt: a fault served to the first mate in English
+          // i18n-exempt: a fault served to the GM in English
           faults.push(`${where} has lo above hi.`);
         if (p.tune.rhythms.some((r) => r.some(([s]) => s >= steps)))
-          // i18n-exempt: a fault served to the first mate in English
+          // i18n-exempt: a fault served to the GM in English
           faults.push(`${where} has a rhythm step past the bar's last, ${steps - 1}.`);
       }
-      // i18n-exempt: a fault served to the first mate in English
+      // i18n-exempt: a fault served to the GM in English
       if (p.part === "pings" && p.lo > p.hi) faults.push(`${where} has lo above hi.`);
       const used =
         p.part === "steps"
@@ -668,20 +668,20 @@ export function ownStyleFaults(style: OwnStyle): string[] {
               : [];
       if (used.some((s) => s >= steps))
         faults.push(
-          // i18n-exempt: a fault served to the first mate in English
+          // i18n-exempt: a fault served to the GM in English
           `${where} plays a step past the bar's last, ${steps - 1} (${beats} beats of ${grid}).`,
         );
       notes += partNotes(p, steps);
     });
     if (notes > OWN_STYLE_NOTES_MAX)
       faults.push(
-        // i18n-exempt: a fault served to the first mate in English
+        // i18n-exempt: a fault served to the GM in English
         `The parts ask for up to ${notes} notes a bar; keep it to ${OWN_STYLE_NOTES_MAX}, as calm music needs far fewer.`,
       );
   }
   if (JSON.stringify(style).length > OWN_STYLE_CHARS_MAX)
     faults.push(
-      // i18n-exempt: a fault served to the first mate in English
+      // i18n-exempt: a fault served to the GM in English
       `The style is longer than ${OWN_STYLE_CHARS_MAX} characters; say it in fewer parts.`,
     );
   return faults;

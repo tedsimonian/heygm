@@ -9,7 +9,7 @@ import type { AddressInfo } from "node:net";
 /**
  * The Anthropic Messages dialect a stub API speaks: the server-sent events
  * of one streamed reply, as the e2e mock provider (`tests/e2e/mockProvider.ts`)
- * and the Claude seat's integration test (`claudeFirstmateSession.integration.test.ts`)
+ * and the Claude seat's integration test (`claudeGmSession.integration.test.ts`)
  * both answer Claude's client with them, and the local stub API that speaks
  * it to a Claude client or to Pi (`startStubApi`).
  */

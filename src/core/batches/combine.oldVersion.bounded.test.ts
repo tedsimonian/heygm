@@ -118,7 +118,7 @@ class World {
     } = {},
   ) {
     const { work } = this.at;
-    run(work, "checkout", "--quiet", "-B", "fm/task-legend", on);
+    run(work, "checkout", "--quiet", "-B", "heygm/task-legend", on);
     for (const version of [more.merging ?? []].flat())
       run(work, "merge", ...(more.keeping ? ["-Xours"] : []), "-m", "wip: update", version);
     const now = run(work, "show", `HEAD:${LABELS}`);
@@ -132,10 +132,10 @@ class World {
       write(work, path, text);
     run(work, "add", "-A");
     run(work, "commit", "-m", "wip: legend, again");
-    run(work, "push", "--force", "origin", "HEAD:refs/heads/fm/task-legend");
+    run(work, "push", "--force", "origin", "HEAD:refs/heads/heygm/task-legend");
     const again: BatchChange = {
       taskId: "task-legend",
-      branch: "fm/task-legend",
+      branch: "heygm/task-legend",
       head: run(work, "rev-parse", "HEAD"),
       title: "feat(chart): add a legend with a key",
       body: "",
@@ -155,7 +155,7 @@ class World {
       title: "feat(chart): add the axis with its ticks",
       files: { "src/ticks.ts": "ticks\n" },
       from: on,
-      author: "Grace Crew",
+      author: "Grace Studio",
       approvedAt: 9,
     });
     run(work, "config", "user.email", "ada@meter.dev");
@@ -164,7 +164,7 @@ class World {
   }
 
   /**
-   * Why the waiting line's try would have the legend's crewmate told to rebuild, if it would. The
+   * Why the waiting line's try would have the legend's helper told to rebuild, if it would. The
    * try is made only while a batch is open that no change left since it was combined.
    */
   async tried(practice = false): Promise<string[]> {
@@ -441,7 +441,7 @@ describe("a change approved on a version its batch has left", () => {
     expect(at.files(result.head)).toEqual(holding(at, [], true));
   });
 
-  // A crewmate may merge the batch's newer version into a branch built on its older one. `left` is
+  // A helper may merge the batch's newer version into a branch built on its older one. `left` is
   // when a change leaves the batch, against the two versions being made: the export one, or the
   // change's own earlier version.
   it.each([
@@ -475,7 +475,7 @@ describe("a change approved on a version its batch has left", () => {
   );
 
   // A declared fix loses the mark its change had as rebuilt on a batch, and only what its
-  // crewmate was told still names the practice version it was rebuilt on.
+  // helper was told still names the practice version it was rebuilt on.
   it.each([
     { held: "the version under it", later: false },
     { held: "a later version", later: true },
@@ -593,7 +593,7 @@ describe("a change approved on a version its batch has left", () => {
 });
 
 describe("a change built on another task's version, and on a version its batch has left", () => {
-  const stack = { after: "task-axis", base: "fm/task-axis" };
+  const stack = { after: "task-axis", base: "heygm/task-axis" };
 
   const cases = (["its first version", "one built on the older batch version"] as const).flatMap(
     (parent) =>
@@ -641,7 +641,7 @@ describe("a change built on another task's version, and on a version its batch h
         });
         if (!why)
           expect(result.members.at(-1)?.credit, where).toEqual({
-            author: { name: "Ada Crew", email: "ada@meter.dev" },
+            author: { name: "Ada Studio", email: "ada@meter.dev" },
             coAuthors: [],
           });
       }

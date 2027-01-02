@@ -15,10 +15,10 @@ const { values } = parseArgs({
     "user-data": { type: "string" },
     live: { type: "boolean", default: false },
     "approved-hash": { type: "string" },
-    "claude-crew-turn": { type: "boolean", default: false },
-    "firstmate-account": { type: "string" },
-    "firstmate-provider": { type: "string" },
-    "firstmate-model": { type: "string" },
+    "claude-studio-turn": { type: "boolean", default: false },
+    "gm-account": { type: "string" },
+    "gm-provider": { type: "string" },
+    "gm-model": { type: "string" },
     "builder-account": { type: "string" },
     "builder-provider": { type: "string" },
     "builder-model": { type: "string" },
@@ -33,18 +33,18 @@ if (values.help) {
     Prepare only the named module cases in a fresh output folder.
   --resume-provider-failures PRIOR_DIR
     On a fresh sheet, include only module cases whose prior trial ended in provider failure.
-  --firstmate-account ID --firstmate-provider PROVIDER --firstmate-model MODEL
-    Omit all three to read only the two Firstmate settings rows.
+  --gm-account ID --gm-provider PROVIDER --gm-model MODEL
+    Omit all three to read only the two GM settings rows.
   --builder-account ID --builder-provider PROVIDER --builder-model MODEL
   --arm tools|commands
-    How the crew reaches the app's tools: as typed tools, or as task commands with the switch on.
+    How the studio reaches the app's tools: as typed tools, or as task commands with the switch on.
     The arm is part of the run sheet.
   --live --approved-hash HASH
-    Only after the captain approves that exact sheet. Never permission to merge.
-  --claude-crew-turn
-    Run from a Claude crewmate's own shell and hold the turn until the run exits.
-    The runner refuses to start, or stops, when it is not under that crewmate's client.
-    Each Claude role names the account that crewmate runs on; its sessions open in that account's folder.
+    Only after the person approves that exact sheet. Never permission to merge.
+  --claude-studio-turn
+    Run from a Claude helper's own shell and hold the turn until the run exits.
+    The runner refuses to start, or stops, when it is not under that helper's client.
+    Each Claude role names the account that helper runs on; its sessions open in that account's folder.
 Review responses.json independently, then use approval-handoff.ts --responses.`);
 } else {
   const runner = await openModuleRunner();
@@ -54,7 +54,7 @@ Review responses.json independently, then use approval-handoff.ts --responses.`)
       join(REPO_ROOT, "src/core/hostEnv.ts"),
     );
     const userData = resolve(values["user-data"] ?? defaultUserDataDir());
-    const ref = (role: "firstmate" | "builder") => {
+    const ref = (role: "gm" | "builder") => {
       const accountId = values[`${role}-account`];
       const provider = values[`${role}-provider`];
       const model = values[`${role}-model`];
@@ -129,11 +129,11 @@ Review responses.json independently, then use approval-handoff.ts --responses.`)
         out: resolve(values.out),
         version,
         sourceHash: version,
-        roles: module.accountModels(userData, ref("firstmate"), ref("builder")),
+        roles: module.accountModels(userData, ref("gm"), ref("builder")),
         userData,
         live: values.live,
         approvedHash: values["approved-hash"],
-        claudeCrewTurn: values["claude-crew-turn"],
+        claudeStudioTurn: values["claude-studio-turn"],
         arm,
       },
       { module: evaluation },
@@ -145,7 +145,7 @@ Review responses.json independently, then use approval-handoff.ts --responses.`)
   } catch {
     // Never print a provider's exception: it can contain headers or credentials.
     console.error(
-      "Evaluation refused or stopped. Check explicit model/account fields, the approved hash, the Claude crewmate's client and the account it runs on, a comparison manifest's Claude client and its version, and clean version. No automatic retry.",
+      "Evaluation refused or stopped. Check explicit model/account fields, the approved hash, the Claude helper's client and the account it runs on, a comparison manifest's Claude client and its version, and clean version. No automatic retry.",
     );
     process.exitCode = 2;
   } finally {

@@ -15,25 +15,25 @@ const shell = (command: string): ScenarioAnswer => ({
 });
 
 /**
- * INF-1109: the actual supervisor grants the command, the task asks once and
+ * The actual supervisor grants the command, the task asks once and
  * ends its turn while waiting, and the durable completion wake resumes it.
  * Only model choices stand in here; no command grant, approval or wake is injected.
- * With `release` (INF-7106), the crewmate answers the wake that says its run
+ * With `release`, the helper answers the wake that says its run
  * started by creating that file, which the running program waits for.
  */
 export function protectedSecretUse(cwd: string, reference: string, release?: string): Scenario {
   return () => {
     let requested = false;
-    return ({ body, isFirstmate, wantsStream, latestUserTail }) => {
+    return ({ body, isGm, wantsStream, latestUserTail }) => {
       if (!wantsStream) return undefined;
       const { user, results } = sinceLastUser(body);
-      if (isFirstmate) {
+      if (isGm) {
         if (!user.includes("[user]") || !user.includes(PROTECTED_USE_PROMPT)) return undefined;
         return results.length === 0
           ? {
               calls: [
                 {
-                  name: "spawn_crewmate",
+                  name: "spawn_helper",
                   args: {
                     title: PROTECTED_USE_TITLE,
                     goal: PROTECTED_USE_GOAL,
@@ -58,7 +58,7 @@ export function protectedSecretUse(cwd: string, reference: string, release?: str
           .trimStart()
           .match(/^([\w-]+): completed\./)?.[1];
         if (!request) return { text: "The receipt could not be read." };
-        // INF-1109: a delayed inject's kept answer consumes the next command
+        // A delayed inject's kept answer consumes the next command
         // without running status. Read status after consuming that receipt;
         // inspect only the latest result so the earlier receipt cannot loop.
         if (!calledTool(latestUserTail, "bash") || /^earlier: inject$/m.test(results.at(-1) ?? ""))

@@ -4,10 +4,10 @@ import type { Lookup } from "./graphIndex";
 
 /**
  * Each view's `partsStatus` read from the views of its parts among these
- * (INF-6805's plan, piece 2): a part's own status word is read only once its
+ * (a plan, piece 2): a part's own status word is read only once its
  * own parts are settled, so a parent of a parent follows its deepest work.
- * A finished part passes up the open work under it in its place (INF-13436's
- * plan, the captain's answer "the mark reads the same work as the bar"), so
+ * A finished part passes up the open work under it in its place (an earlier task's
+ * plan, the person's answer "the mark reads the same work as the bar"), so
  * a plan answered with its builds filed under it still lends them to its
  * parent. A part the views leave out is not counted. Answers the views whose
  * `partsStatus` moved, each a new object; every other view keeps its
@@ -39,7 +39,7 @@ export function settlePartsAmong(
  * passes it up, through the same walk: down each line from a finished part,
  * the nearest open task, through finished parts of their own. The record's
  * parts sentence counts these beside the open parts, so it names the work
- * its status word reads (INF-13436's plan; the captain's answer "Count the
+ * its status word reads (a plan; the person's answer "Count the
  * work under finished parts in the sentence too"). A task the views leave
  * out is not counted.
  */

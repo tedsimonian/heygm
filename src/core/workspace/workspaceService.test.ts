@@ -185,19 +185,19 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
     expect(stub.calls()).toEqual([]);
   });
 
-  it("lists every fm/task-* branch with the task id it names, and nothing else", async () => {
+  it("lists every heygm/task-* branch with the task id it names, and nothing else", async () => {
     const { paths, workspace } = await service();
     await workspace.createTaskWorktree("aaaa1111");
     await workspace.createTaskWorktree("bbbb2222");
     await git(paths.defaultWorkspaceDir, ["branch", "feature/other"]);
     expect(await workspace.listTaskBranches(paths.defaultWorkspaceDir)).toEqual([
-      { branch: "fm/task-aaaa1111", taskId: "aaaa1111" },
-      { branch: "fm/task-bbbb2222", taskId: "bbbb2222" },
+      { branch: "heygm/task-aaaa1111", taskId: "aaaa1111" },
+      { branch: "heygm/task-bbbb2222", taskId: "bbbb2222" },
     ]);
     expect(await workspace.listTaskBranches(join(paths.userData, "not-a-repo"))).toEqual([]);
   });
 
-  // INF-4195's plan: a task's branch takes the name its record holds, and
+  // A plan: a task's branch takes the name its record holds, and
   // cleanup still tells the app's branches apart from the person's own.
   it("knows a task branch of any name by its mark, through a rename and until it is deleted", async () => {
     const { paths, workspace } = await service();
@@ -228,7 +228,7 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
   });
 });
 
-describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
+describe("a new task's branch name (HGM-4195's plan, piece 2)", () => {
   const ID = "4ab0c9d1";
   /** Names as the start does, reading the repository's branches and the other tasks' saved ones. */
   const named = (repoDir: string, stem: string, saved: string[] = []) =>
@@ -244,7 +244,7 @@ describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
     const repo = paths.defaultWorkspaceDir;
     const task = {
       id: ID,
-      key: "INF-4200",
+      key: "HGM-4200",
       title: "Build branch names from the naming runbook's words",
     };
     expect(
@@ -264,7 +264,7 @@ describe("a new task's branch name (INF-4195's plan, piece 2)", () => {
     );
     // A title with no Latin letters or digits takes the task's key.
     expect(await named(repo, taskBranchStem({ ...task, title: "修复登录超时" }))).toBe(
-      "heygm/inf-4200-4ab0",
+      "heygm/hgm-4200-4ab0",
     );
   });
 
@@ -419,7 +419,7 @@ describe("WorkspaceService", () => {
     expect((await git(repo, ["log", "--oneline"])).split("\n")).toHaveLength(1);
   });
 
-  // INF-3060's starts run behind the first mate's answer, so two spawns in a
+  // An earlier task's starts run behind the GM's answer, so two spawns in a
   // fresh default workspace start at once; before they shared one creation,
   // the second git init failed on the first one's locked config.
   it("makes the default repo once when two starts ask for it at once", async () => {
@@ -432,7 +432,7 @@ describe("WorkspaceService", () => {
     expect((await git(first, ["log", "--oneline"])).split("\n")).toHaveLength(1);
   });
 
-  // INF-3307 audit: "A half-made default repository stops every task with no project from
+  // An earlier task audit: "A half-made default repository stops every task with no project from
   // starting". A launch stopped between the default repository's `git init` and its first
   // commit leaves a `.git` with no commit; every later start must still find a usable one.
   it("finishes a default repo a stopped launch left with no first commit, and starts a task in it", async () => {
@@ -442,7 +442,7 @@ describe("WorkspaceService", () => {
     await git(repo, ["init", "--initial-branch=main"]);
     writeFileSync(join(repo, "README.md"), "# HeyGM workspace\n");
     const ws = await workspace.createTaskWorktree("cccc3333");
-    expect(await git(ws.cwd, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe("fm/task-cccc3333");
+    expect(await git(ws.cwd, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe("heygm/task-cccc3333");
     expect(await git(repo, ["log", "--oneline"])).toContain("initialize default workspace");
     expect(await workspace.ensureDefaultRepo()).toBe(repo);
     expect((await git(repo, ["log", "--oneline"])).split("\n")).toHaveLength(1);
@@ -453,9 +453,9 @@ describe("WorkspaceService", () => {
     const a = await workspace.createTaskWorktree("aaaa1111");
     const b = await workspace.createTaskWorktree("bbbb2222");
     expect(a.cwd).toBe(join(paths.worktreesDir, "aaaa1111"));
-    expect(a.branch).toBe("fm/task-aaaa1111");
-    expect(await git(a.cwd, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe("fm/task-aaaa1111");
-    expect(await git(b.cwd, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe("fm/task-bbbb2222");
+    expect(a.branch).toBe("heygm/task-aaaa1111");
+    expect(await git(a.cwd, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe("heygm/task-aaaa1111");
+    expect(await git(b.cwd, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe("heygm/task-bbbb2222");
     const list = await git(paths.defaultWorkspaceDir, ["worktree", "list"]);
     expect(list).toContain("aaaa1111");
     expect(list).toContain("bbbb2222");
@@ -463,13 +463,13 @@ describe("WorkspaceService", () => {
 
   it("answers a task branch's head, and null for a branch that is gone", async () => {
     // The reviewed tier reads the builder's branch BEFORE any PR exists
-    // (captain ruling, 2026-09-19): this is the head the review brief
+    // (person ruling, 2026-09-19): this is the head the review brief
     // names and the per-head round counter keys on.
     const { workspace } = await service();
     const ws = await workspace.createTaskWorktree("cccc3333");
     const head = await workspace.branchHead(ws.repoDir, ws.branch);
     expect(head).toBe(await git(ws.cwd, ["rev-parse", "HEAD"]));
-    expect(await workspace.branchHead(ws.repoDir, "fm/task-never-was")).toBeNull();
+    expect(await workspace.branchHead(ws.repoDir, "heygm/task-never-was")).toBeNull();
   });
 
   it("lists every committed changed path at the review head, including spaces and leading whitespace", async () => {
@@ -500,7 +500,7 @@ describe("WorkspaceService", () => {
     ]);
   });
 
-  // INF-11899's plan, part b: a reviewer that read an earlier head is handed the commits and
+  // A plan, part b: a reviewer that read an earlier head is handed the commits and
   // paths since it, and a rewritten branch is said as rewritten.
   it("reads the commits and paths since an earlier head, and a rewritten branch as no ancestor", async () => {
     const { workspace } = await service();
@@ -547,7 +547,7 @@ describe("WorkspaceService", () => {
   });
 
   it("keeps one change reading across a pure update, and not across an edited conflict or an indentation change", async () => {
-    // INF-148, the captain's words: a passed review should not start over
+    // The person's words: a passed review should not start over
     // only because main moved, when the change itself is the same.
     const { workspace } = await service();
     const repo = await workspace.ensureDefaultRepo();
@@ -606,7 +606,7 @@ describe("WorkspaceService", () => {
     expect(await workspace.reviewChangeReading(repo, edited)).not.toBe(reviewedReading);
   });
 
-  // INF-4517 piece 3 and the independent review's findings on it: a part built on an earlier
+  // An earlier task and the independent review's findings on it: a part built on an earlier
   // part's approved version reads its own difference from there while its version builds on
   // it, even after the earlier part merged as a squash commit, and from the default branch
   // once it took that branch in.
@@ -648,8 +648,8 @@ describe("WorkspaceService", () => {
     expect(await workspace.reviewChangedFiles(repo, updated, approved)).toEqual(["panel.ts"]);
   });
 
-  it("counts the lines the whole offered change adds and deletes: every commit, a rename's edit alone, no binary lines, and no reading for a commit it cannot see (INF-820)", async () => {
-    // INF-820, the captain's words: "add line added/deleted stats to merge
+  it("counts the lines the whole offered change adds and deletes: every commit, a rename's edit alone, no binary lines, and no reading for a commit it cannot see", async () => {
+    // The person's words: "add line added/deleted stats to merge
     // completion card". The card's Lines cell shows this reading.
     const { workspace } = await service();
     const repo = await workspace.ensureDefaultRepo();
@@ -695,7 +695,7 @@ describe("WorkspaceService", () => {
       added: 16,
       deleted: 9,
     });
-    // INF-4517 piece 3: a part built on another part's approved version counts only its own
+    // A part built on another part's approved version counts only its own
     // difference against that version, as its review reads it.
     expect(await workspace.changeLines(repo, second, first)).toEqual({
       base: first,
@@ -779,7 +779,7 @@ describe("WorkspaceService", () => {
     expect(acquired?.source).toBe("new");
     expect(second).toEqual(tree);
     expect(existsSync(join(first.cwd, "keep.txt"))).toBe(true);
-    expect(await git(first.cwd, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe("fm/task-dddd4444");
+    expect(await git(first.cwd, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe("heygm/task-dddd4444");
   });
 
   it("checks out an existing leftover branch without failing add -b", async () => {
@@ -788,18 +788,22 @@ describe("WorkspaceService", () => {
     await git(first.repoDir, ["worktree", "remove", first.cwd]);
     expect(existsSync(first.cwd)).toBe(false);
     expect(
-      await git(paths.defaultWorkspaceDir, ["branch", "--list", "fm/task-eeee5555"]),
-    ).toContain("fm/task-eeee5555");
+      await git(paths.defaultWorkspaceDir, ["branch", "--list", "heygm/task-eeee5555"]),
+    ).toContain("heygm/task-eeee5555");
     const second = await workspace.createTaskWorktree("eeee5555");
-    expect(second.branch).toBe("fm/task-eeee5555");
-    expect(await git(second.cwd, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe("fm/task-eeee5555");
+    expect(second.branch).toBe("heygm/task-eeee5555");
+    expect(await git(second.cwd, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe(
+      "heygm/task-eeee5555",
+    );
   });
 
   it("replaces a stale empty worktree path left by a failed add", async () => {
     const { paths, workspace } = await service();
     mkdirSync(join(paths.worktreesDir, "ffff6666"), { recursive: true });
     const created = await workspace.createTaskWorktree("ffff6666");
-    expect(await git(created.cwd, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe("fm/task-ffff6666");
+    expect(await git(created.cwd, ["rev-parse", "--abbrev-ref", "HEAD"])).toBe(
+      "heygm/task-ffff6666",
+    );
   });
 });
 
@@ -883,7 +887,7 @@ describe("worktree deletion off the settle path (character-jank scout)", () => {
       .removeTaskWorktree({
         taskId: "cdcd8888",
         cwd: paths.defaultWorkspaceDir,
-        branch: "fm/task-cdcd8888",
+        branch: "heygm/task-cdcd8888",
         repoDir: paths.defaultWorkspaceDir,
       })
       .catch(() => {});
@@ -953,7 +957,7 @@ describe("taskWorkStatus (P1: what a discard would destroy)", () => {
     expect(await workspace.taskWorkStatus(task)).toEqual({ dirty: false, unlandedCommits: 0 });
   });
 
-  // INF-3169 piece 2: a done close naming a commit reads whether it is on the main branch.
+  // A done close naming a commit reads whether it is on the main branch.
   it("reads a commit as on the main branch once it merged there, remotely too, and null for one it cannot find", async () => {
     const { paths, workspace } = await serviceWithRemote();
     const task = await workspace.createTaskWorktree("onmain1");
@@ -1095,15 +1099,15 @@ describe("retireTaskWorktree (always clean, work saved first)", () => {
     expect(await workspace.workspaceAt("orph1111")).toEqual({
       taskId: "orph1111",
       cwd: task.cwd,
-      branch: "fm/task-orph1111",
+      branch: "heygm/task-orph1111",
       repoDir: realpathSync(paths.defaultWorkspaceDir),
     });
     expect(workspace.listWorktreeDirs()).toEqual(["orph1111"]);
   });
 });
 
-// INF-3060 finding 6: a leftover task branch's card deletes it on the
-// captain's click, the branch's commits saved first; one still checked out
+// A leftover task branch's card deletes it on the
+// person's click, the branch's commits saved first; one still checked out
 // stays and says why.
 describe("retireTaskBranch (a leftover branch, work saved first)", () => {
   it("saves a leftover branch's unlanded commit on the kept ref, then deletes the branch", async () => {
@@ -1125,8 +1129,8 @@ describe("retireTaskBranch (a leftover branch, work saved first)", () => {
     expect(await git(repo, ["merge-base", "--is-ancestor", tip, keptRefFor("left1111")])).toBe("");
   });
 
-  // INF-4195's plan: start-up cleanup finds a leftover branch named from a
-  // task by its mark, as it finds an fm/task-* one by its name.
+  // A plan: start-up cleanup finds a leftover branch named from a
+  // task by its mark, as it finds an heygm/task-* one by its name.
   it("finds and retires a leftover heygm/ branch by its mark, its work saved first", async () => {
     const { workspace, paths } = await service();
     const repo = paths.defaultWorkspaceDir;
@@ -1201,9 +1205,9 @@ it("skips fast-forward reads and hands back in-folder conflicts even without mer
   );
 });
 
-// INF-14971: each land names the commits it brought onto the default
+// Each land names the commits it brought onto the default
 // branch, from where that branch stood to where it left it, so a project
-// file change the captain's click landed counts as the captain's merge.
+// file change the person's click landed counts as the person's merge.
 describe("landTaskWork (forge-agnostic local landing)", () => {
   it("fast-forwards a clean branch and reports the mode and the commits it brought", async () => {
     const { workspace } = await service();
@@ -1422,7 +1426,7 @@ describe("landTaskWork (forge-agnostic local landing)", () => {
     expect(await git(task.repoDir, ["status", "--porcelain"])).toBe("M README.md");
   });
 
-  // INF-7250's finding 4: a local merge goes into the default branch the task
+  // A local merge goes into the default branch the task
   // started from, whichever branch the folder is on, and leaves the folder's
   // files alone.
   describe("with the folder on another branch", () => {

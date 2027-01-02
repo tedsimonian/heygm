@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { runAlone } from "../../tests/helpers/runAlone";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 
-// INF-16213 read that four more threads call unref() before adding their
+// An earlier task read that four more threads call unref() before adding their
 // first "message" listener, which in Node refs the worker again, as
 // b13bdf4e98 fixed for the storage threads: run alone, each kept its plain
 // Node process alive after its last answer until it was killed. A process
@@ -82,7 +82,7 @@ clearInterval(hold);
 console.log(JSON.stringify({ cases, wrong }));`;
 }
 
-/** One event's line as `PlacedTasks.keepEvents` writes it, as `src/core/helper/outboxWriter.test.ts` has it. */
+/** One event's line as `PlacedTasks.keepEvents` writes it, as `src/core/workMode/outboxWriter.test.ts` has it. */
 const EVENT = `${JSON.stringify({ seq: 1, at: 1_796_000_000_001, event: { type: "turn_end", taskId: "t" } })}\n`;
 
 describe("a plain Node process that used a worker thread", () => {
@@ -90,9 +90,9 @@ describe("a plain Node process that used a worker thread", () => {
     const userData = scratchDir("heygm-look-thread-end-");
     const database = "SQLite format 3\0";
     const transcript = '{"line":1}\n';
-    mkdirSync(join(userData, "crewmates", "t1"), { recursive: true });
-    writeFileSync(join(userData, "firstmate.db"), database);
-    writeFileSync(join(userData, "crewmates", "t1", "transcript.jsonl"), transcript);
+    mkdirSync(join(userData, "helpers", "t1"), { recursive: true });
+    writeFileSync(join(userData, "gm.db"), database);
+    writeFileSync(join(userData, "helpers", "t1", "transcript.jsonl"), transcript);
     const ran = runAlone(
       "src/core/standby/lookThread.ts",
       `const looks = new thread.LookThread(thread.recordPlaces(${JSON.stringify(userData)}, null), () => {});
@@ -109,7 +109,7 @@ console.log(JSON.stringify({ files: await looks.list([]), bytes: await looks.byt
     // The helper's own work holds its process while the writer writes, as
     // its link and timers do; once that work lets go, the writer holds none.
     const ran = runAlone(
-      "src/core/helper/outboxWriter.ts",
+      "src/core/workMode/outboxWriter.ts",
       `const held = setInterval(() => {}, 60_000);
 const writer = thread.outboxThread(
   (news) => {
@@ -130,7 +130,7 @@ writer.send({ kind: "append", id: 1, file: ${JSON.stringify(file)}, lines: ${JSO
   it("ends on its own once the outbox writer's close drained what was asked", async () => {
     const file = join(scratchDir("heygm-outbox-thread-close-"), "outbox.jsonl");
     const ran = runAlone(
-      "src/core/helper/outboxWriter.ts",
+      "src/core/workMode/outboxWriter.ts",
       `const writer = thread.outboxThread(() => {}, (why) => console.log(why));
 writer.send({ kind: "append", id: 1, file: ${JSON.stringify(file)}, lines: ${JSON.stringify(EVENT)}, through: 1 });
 await writer.close();
@@ -176,7 +176,7 @@ console.log(JSON.stringify((await next.takeEarlier()).map((summary) => [summary.
   it("ends on its own once the kept volume thread answered a round", async () => {
     const home = scratchDir("heygm-disk-volume-end-");
     // A round waits 150 ms for a worker that may start slower on a busy
-    // runner (`diskWatch.integration.test.ts`, INF-8438), so the folder is
+    // runner (`diskWatch.integration.test.ts`), so the folder is
     // placed through the discovery seam with the probe's own reading, awaited
     // while the script's own interval holds the process, and the kept
     // thread's rounds are polled until one delivers its answer, late or not.
@@ -203,9 +203,9 @@ show(kept);`,
 describe("a worker thread's hold on its process, in every order of up to two asks", () => {
   it("is kept by the record's thread exactly while an order is unanswered", async () => {
     const userData = scratchDir("heygm-look-thread-hold-");
-    mkdirSync(join(userData, "crewmates", "t1"), { recursive: true });
-    writeFileSync(join(userData, "firstmate.db"), "SQLite format 3\0");
-    writeFileSync(join(userData, "crewmates", "t1", "transcript.jsonl"), '{"line":1}\n');
+    mkdirSync(join(userData, "helpers", "t1"), { recursive: true });
+    writeFileSync(join(userData, "gm.db"), "SQLite format 3\0");
+    writeFileSync(join(userData, "helpers", "t1", "transcript.jsonl"), '{"line":1}\n');
     const ran = runAlone(
       "src/core/standby/lookThread.ts",
       everyOrderOfTwoAsks(

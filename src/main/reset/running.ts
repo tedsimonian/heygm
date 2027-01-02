@@ -4,9 +4,9 @@ import type { ResetAnswer } from "@shared/reset";
 /**
  * Reset HeyGM, once the person confirmed it in Settings → General
  * (docs/reset.md, "Before it quits"). The system confirms the person at
- * this computer; then the first mate undoes what its own
+ * this computer; then the GM undoes what its own
  * side set up elsewhere; this program clears what only it reaches; the mark
- * beside the folder asks the next start to wipe it; the first mate stops,
+ * beside the folder asks the next start to wipe it; the GM stops,
  * every program still holding a file or working folder in the folder ends,
  * and the app starts again. Nothing here deletes the folder, which this start
  * still holds: the next start does, before anything opens it.
@@ -18,12 +18,12 @@ export type RunningResetSeams = {
    */
   confirm: () => Promise<boolean>;
   /**
-   * On a computer that controls another's first mate, asks that computer to
+   * On a computer that controls another's GM, asks that computer to
    * reset itself once the person here confirmed; false when it did not
    * answer, and nothing changes here either.
    */
   askHome?: () => Promise<boolean>;
-  /** The first mate's own undoing (`inf:app:reset-prepare`). */
+  /** The GM's own undoing (`gm:app:reset-prepare`). */
   prepare: () => Promise<unknown>;
   /**
    * What this program clears outside the folder now, by kind: true once
@@ -34,8 +34,8 @@ export type RunningResetSeams = {
   atStart: readonly ResetOutsideKind[];
   /** Where the folder is, whose mark the next start finds beside it. */
   dataDir: string;
-  /** Stops the first mate this window runs or opened beside, and lets go of what starts it. */
-  stopFirstMate: () => Promise<unknown>;
+  /** Stops the GM this window runs or opened beside, and lets go of what starts it. */
+  stopGm: () => Promise<unknown>;
   /** Ends every program of this account still holding a file or working folder in the folder (./leftovers.ts). */
   endLeftovers: () => Promise<unknown>;
   /** Starts the app again and quits this one. */
@@ -44,9 +44,9 @@ export type RunningResetSeams = {
   within: <T>(work: Promise<T>, ms: number) => Promise<T | "timed-out">;
 };
 
-/** How long the first mate's undoing may take before the reset goes on without it. */
+/** How long the GM's undoing may take before the reset goes on without it. */
 export const RESET_PREPARE_MS = 120_000;
-/** How long the first mate may take to stop. */
+/** How long the GM may take to stop. */
 export const RESET_STOP_MS = 30_000;
 /** How long ending the leftover programs may take: their own wait, then an end request and a kill. */
 export const RESET_LEFTOVERS_MS = 45_000;
@@ -57,7 +57,7 @@ export async function runReset(seams: RunningResetSeams): Promise<ResetAnswer> {
   await seams.within(seams.prepare(), RESET_PREPARE_MS).catch(() => undefined);
   const clears = Object.entries(seams.clear ?? {}) as [ResetOutsideKind, () => Promise<boolean>][];
   // Written before anything that can end this program - a clearer that stops
-  // the run it is in, the first mate's stop hanging, a crash - naming every
+  // the run it is in, the GM's stop hanging, a crash - naming every
   // kind still to clear, so the next start wipes the folder and clears them.
   writeResetMark(
     seams.dataDir,
@@ -69,7 +69,7 @@ export async function runReset(seams: RunningResetSeams): Promise<ResetAnswer> {
     if (!cleared) left.add(kind);
   }
   writeResetMark(seams.dataDir, askedResetMark([...left]));
-  await seams.within(seams.stopFirstMate(), RESET_STOP_MS).catch(() => undefined);
+  await seams.within(seams.stopGm(), RESET_STOP_MS).catch(() => undefined);
   await seams.within(seams.endLeftovers(), RESET_LEFTOVERS_MS).catch(() => undefined);
   await seams.restart();
   return { outcome: "restarting" };

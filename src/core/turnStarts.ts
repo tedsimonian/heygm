@@ -12,7 +12,7 @@ export type TurnStartsOptions = {
 
 /**
  * Starts work in the order it was asked for, at most `sliceMs` of it in one
- * turn of the main thread; the rest starts in the turns after (INF-15658).
+ * turn of the main thread; the rest starts in the turns after.
  * A pass that asks for much at once so never holds the window for all of
  * it, and lone work still starts at once.
  *

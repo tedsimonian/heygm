@@ -85,7 +85,7 @@
   "remoteLoginNothingChangedThere": "Tam se nic nezměnilo.",
   "remoteLoginNothingChangedThereAskAgain": "Tam se nic nezměnilo. Zeptejte se znovu.",
   "remoteLoginNothingThere": "Na počítači {device} nebylo nic od vašeho GM, co by šlo odebrat.",
-  "remoteLoginOtherFirstMateNext": "Odeberte ho u onoho GM a pak se zeptejte znovu.",
+  "remoteLoginOtherGmNext": "Odeberte ho u onoho GM a pak se zeptejte znovu.",
   "remoteLoginOtherSystem": "HeyGM nemůže běžet v systému na adrese {address}.",
   "remoteLoginOtherSystemNext": "Spouští práci na Macích a na počítačích s Linuxem s čipem x64 nebo ARM64. Tam se nic nezměnilo.",
   "remoteLoginOutOfReach": "Počítač {name} je mimo dosah, takže ho {computer} teď nemůže aktualizovat.",

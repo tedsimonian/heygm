@@ -8,16 +8,16 @@ import {
   failsOnMainSentence,
 } from "./checkVerdicts";
 
-// INF-1915 fix 1: the host states its own fact under a failed check that the
+// The host states its own fact under a failed check that the
 // default branch's newest run fails too, in the open, from the recorded
-// evidence alone; the crew's verdict stays the crew's.
+// evidence alone; the studio's verdict stays the studio's.
 describe("checkVerdicts", () => {
   /**
    * A row's open line: the verdict first, carrying the fact each window
    * words it from, then the check's name in mono.
    */
   const row = (verdict: string, check: string) =>
-    `<span class="inf-check-v" data-inf-said="[^"]+">${verdict}</span> <span class="inf-mono inf-check-name">${check}</span>`;
+    `<span class="gm-check-v" data-gm-said="[^"]+">${verdict}</span> <span class="gm-mono gm-check-name">${check}</span>`;
   const rowPattern = (verdict: string, check: string) => new RegExp(row(verdict, check));
   const headSha = "a".repeat(40);
   const mainSha = "b".repeat(40);
@@ -45,7 +45,7 @@ describe("checkVerdicts", () => {
     expect(html).toMatch(rowPattern(CHECK_FAILS_ON_MAIN_WORDS, "unit-tests"));
     expect(html).toMatch(
       new RegExp(
-        `<p class="inf-check-outside" data-check-outside="unit-tests" data-inf-said="[^"]+">${failsOnMainSentence({ sha: mainSha, at: now - 5 * 60_000 }, now)}</p>`,
+        `<p class="gm-check-outside" data-check-outside="unit-tests" data-gm-said="[^"]+">${failsOnMainSentence({ sha: mainSha, at: now - 5 * 60_000 }, now)}</p>`,
       ),
     );
     expect(failsOnMainSentence({ sha: mainSha, at: now - 5 * 60_000 }, now)).toBe(
@@ -57,7 +57,7 @@ describe("checkVerdicts", () => {
     expect(html.match(/data-check-outside=/g)).toHaveLength(1);
   });
 
-  it("keeps the crew's verdict as the summary and the host's fact under it", () => {
+  it("keeps the studio's verdict as the summary and the host's fact under it", () => {
     const delivery = reading(["unit-tests"], ["unit-tests"]);
     delivery.ciRepair.diagnoses.push({
       headSha,
@@ -89,7 +89,7 @@ describe("checkVerdicts", () => {
     expect(checkVerdicts(green, now)).toBe("");
   });
 
-  // INF-3208: the crewmate's diagnosis words apply to the pull request's
+  // The helper's diagnosis words apply to the pull request's
   // own checks; the queue status says the queue's own words under the
   // strip's Batch check state instead.
   it("lists no row for the batch check, diagnosed or not, beside an own check's row", () => {
@@ -108,7 +108,7 @@ describe("checkVerdicts", () => {
     expect(checkVerdicts(reading([BATCH_CHECK], []), now)).toBe("");
   });
 
-  // The captain's answer on INF-3709's plan, "earlier failures: hidden": a
+  // The person's answer on a plan, "earlier failures: hidden": a
   // check recorded failed at this version that the newest reading no longer
   // shows failing is left out of the merge card.
   describe("a failure the newest reading no longer shows", () => {

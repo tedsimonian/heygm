@@ -83,7 +83,7 @@ export class TaskLinkWrites {
   /**
    * A typed edge. A `blocks` edge holds the waiter's start until the
    * blocker is done and its close until the blocker closes, whoever writes
-   * it (INF-3167). `holdsMerge` records that the caller promised the hold,
+   * it. `holdsMerge` records that the caller promised the hold,
    * as a `blocks_me` filing does; it is kept as history and no reader
    * branches on it. Idempotent; a repeat that promises the hold sets the
    * mark and never clears one.
@@ -101,9 +101,9 @@ export class TaskLinkWrites {
   }
 
   /**
-   * The waits a crewmate's report names (INF-1428): one `blocks` link from
+   * The waits a helper's report names: one `blocks` link from
    * each task to the waiting one, holding its start and its merge until
-   * that work closes (INF-3167), all in one write - a cycle any of them
+   * that work closes, all in one write - a cycle any of them
    * would close refuses them all. Returns the tasks newly linked.
    */
   linkWaits(waiterId: string, blockerIds: readonly string[], actor: TaskEventActor): string[] {
@@ -118,7 +118,7 @@ export class TaskLinkWrites {
     const at = this.writer.now();
     const run = this.writer.write(() => {
       const edgeRemoved = this.writer.links.delete(fromId, toId, type);
-      // INF-1137: baseline waits live on the delivery record, not in links.
+      // Baseline waits live on the delivery record, not in links.
       // Remove the standing reference too, keeping the diagnosis and failed
       // readings intact. One removal clears both representations of a wait.
       const record = this.writer.mustGet(toId);
@@ -197,7 +197,7 @@ export class TaskLinkWrites {
   }
 
   /**
-   * A replaced-by link carries the live waits with the work (INF-1826): each
+   * A replaced-by link carries the live waits with the work: each
    * live task waiting on `fromId` now waits on `toId`, and each wait of
    * `fromId`'s own on live work becomes `toId`'s, keeping its merge mark and
    * when it began. A link between the two ends and the host's own delivery
@@ -227,7 +227,7 @@ export class TaskLinkWrites {
   }
 
   /**
-   * A shipped slice's after-merge step carries one wait on (INF-3846 piece
+   * A shipped slice's after-merge step carries one wait on (an earlier task piece
    * 4): `waiterId`'s wait on `fromId` becomes a wait on `carrierId`, the task
    * that does the rest of the work, keeping its merge mark and when it began,
    * and the waiter's timeline records the move as `moveWaits` does. False,

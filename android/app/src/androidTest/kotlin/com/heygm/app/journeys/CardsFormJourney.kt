@@ -29,7 +29,7 @@ import java.util.regex.Pattern
  * decision keeps its height but withholds the signal and the default until the replacement draws.
  *
  * Data: the disposable test home's cards fixture: the harbour choice with its required question, slider and staged
- * chart, the chart card and the tide note; then a crewmate's decision and note whose bodies wait for their project
+ * chart, the chart card and the tide note; then a helper's decision and note whose bodies wait for their project
  * typeface, which the home holds. Completion: the computer records the choice with North Basin and the chart staged at
  * zoom 2, nothing leaked out of the body, and no press on an undrawn card reached the computer.
  */
@@ -57,7 +57,7 @@ class CardsFormJourney : Journey() {
         roomy(requireVisible(By.res("card-aside"), "the card's minus").visibleBounds, "The minus")
         val pager = requireVisible(By.res("card-pager"), "the pager")
         assertTrue("The pager is ${pager.visibleBounds.height()} px tall\n${dump()}", pager.visibleBounds.height() >= least)
-        // Between the chevrons the count opens the stack's menu (INF-13695), a press of its own.
+        // Between the chevrons the count opens the stack's menu, a press of its own.
         val count = requireVisible(By.res("card-pager-count"), "the pager's count")
         roomy(count.visibleBounds, "The count")
         val chevrons = pager.children.filter { it.isClickable && it.resourceName != "card-pager-count" }
@@ -66,22 +66,22 @@ class CardsFormJourney : Journey() {
         picture("card-form-before-answer")
 
         reveal(By.text("Day chart"), "the body's light-theme words")
-        // INF-14701: no way the card's own scripts run finds a WebRTC connection, and the STUN and TURN server they name
+        // No way the card's own scripts run finds a WebRTC connection, and the STUN and TURN server they name
         // hears nothing.
         val webRtc = runCatching { reveal(By.text(WEBRTC_REFUSED), "the body's WebRTC line", timeout = 20_000) }
         val before = home("card-state", method = "GET")
         val heard = before.getJSONArray("webrtc")
         assertTrue("The body's WebRTC line never read $WEBRTC_REFUSED; its server heard $heard\n${dump()}", webRtc.isSuccess)
         assertEquals("The body's WebRTC server heard $heard", 0, heard.length())
-        // INF-17658's plan, section 3: the body's own library runs the compiled engine it names, and is given no other file.
+        // A plan, section 3: the body's own library runs the compiled engine it names, and is given no other file.
         reveal(By.text(ENGINE_COUNTED), "the body's engine line", timeout = 20_000)
         assertEquals("Nothing left the body before a press", 0, before.getInt("leaks"))
-        eventually("The shown card is marked seen on the computer") { channels().contains("inf:cards:seen-update") }
+        eventually("The shown card is marked seen on the computer") { channels().contains("gm:cards:seen-update") }
         reveal(By.text("Try to leave the card"), "the body's leave button").tapWhenStill()
         // A loaded body cannot navigate away or reach the loopback address; the form below still works.
         reveal(By.text(BOUNDARY), "the boundary words after the leave press")
         assertEquals("A press that tries to leave the card leaks nothing", 0, home("card-state", method = "GET").getInt("leaks"))
-        assertTrue("Nothing was chosen\n${dump()}", "inf:cards:act" !in channels())
+        assertTrue("Nothing was chosen\n${dump()}", "gm:cards:act" !in channels())
 
         // The default choice waits for the required harbour.
         reveal(By.res("card-action-choose"), "the default choice").tapWhenStill()
@@ -158,9 +158,9 @@ class CardsFormJourney : Journey() {
         assertEquals("The chart left staged at zoom 2: $past", 2, JSONObject(staged).getInt("zoom"))
         assertEquals("choose", past.getJSONObject("ending").getString("actionId"))
 
-        // INF-14156: a card's choices and a note's button take no press until its body has drawn at its height. Each
+        // A card's choices and a note's button take no press until its body has drawn at its height. Each
         // body here waits for its project typeface, which the home holds, so both stand undrawn until it lets the font go.
-        home("hold-card-action", body = """{"channel":"inf:cards:typeface"}""")
+        home("hold-card-action", body = """{"channel":"gm:cards:typeface"}""")
         val late = home("late-font-cards")
         val decision = late.getString("decision")
         val note = late.getString("note")
@@ -199,7 +199,7 @@ class CardsFormJourney : Journey() {
         toTop()
         // A new offer replaces the WebView but keeps its place. A first mount alone cannot catch a stale draw.
         val original = shownCard()?.resourceName ?: throw AssertionError("Missing survey frame")
-        home("hold-card-action", body = """{"channel":"inf:cards:typeface"}""")
+        home("hold-card-action", body = """{"channel":"gm:cards:typeface"}""")
         val revision = home("late-font-revision")
         home("card-action-held")
         showCard(revision.getString("decision"))
@@ -350,6 +350,6 @@ class CardsFormJourney : Journey() {
         /** The body's engine line once its library ran the engine it names (tests/helpers/phoneChoiceCard.ts). */
         const val ENGINE_COUNTED = "Engine counted 5 · other file refused"
         const val CHART_WORDS = "The survey is ready for your reply."
-        val CHANGES = setOf("inf:cards:act", "inf:cards:close", "inf:cards:note-done")
+        val CHANGES = setOf("gm:cards:act", "gm:cards:close", "gm:cards:note-done")
     }
 }

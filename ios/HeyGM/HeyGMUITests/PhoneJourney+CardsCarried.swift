@@ -2,15 +2,15 @@ import XCTest
 
 /// The cards-carried part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-5608, the captain: "right now, in a card thread, attachments and queued annotations cannot be sent along with
+    /// The person: "right now, in a card thread, attachments and queued annotations cannot be sent along with
     /// an action button click. it seems they can only be sent as a pure reply. can we allow sending these queued stuff
-    /// along with an action button click?", its approved plan's piece 2 for the phone, and INF-5487: a choice on the
-    /// phone dropped the photos and notes in its field. Data: a first mate card on the disposable test home with a
+    /// along with an action button click?", its approved plan's piece 2 for the phone, and an earlier task: a choice on the
+    /// phone dropped the photos and notes in its field. Data: a GM card on the disposable test home with a
     /// paragraph and two choices, a note queued on that paragraph with a comment, and a library photo. Completion: the
-    /// footer names what goes with the choice, one tap on a choice takes the card away, the first mate's turn reads the
+    /// footer names what goes with the choice, one tap on a choice takes the card away, the GM's turn reads the
     /// choice with the note's comment and the photo's attached line and carries the photo as an image, the card's record
     /// keeps the note and the photo by name, and the card opened again as a past card shows both above its buttons, the
-    /// photo small and read from its kept copy (INF-7521's approved plan, part 3). A
+    /// photo small and read from its kept copy (an approved plan, part 3). A
     /// computer whose welcome leaves `choice-attachments` out holds every choice while a photo waits, with the Mac's words.
     func testCardChoiceCarries() async throws {
         try await launchJoined()
@@ -65,7 +65,7 @@ extension PhoneJourney {
         focusForPhoneTyping(message, in: app)
         let later = "Ask about the chart later"
         message.typeText(later)
-        XCTAssertEqual(message.value as? String, later, "The words go where the captain typed them\n\(app.debugDescription)")
+        XCTAssertEqual(message.value as? String, later, "The words go where the person typed them\n\(app.debugDescription)")
         XCTAssertFalse(app.navigationBars[phoneWaitingPhotosTitle].exists, "Typing opens no photo")
         try await dismissKeyboardForProbe()
         // The footer names what goes with whichever choice is pressed, in the Mac's words, and the choices stay lit.
@@ -79,10 +79,10 @@ extension PhoneJourney {
         try await appearances("0-photo-and-note-go-with-the-choice", showing: line)
         tapOnPhone(hold)
         XCTAssertTrue(cardHeading(title).waitForAbsence(timeout: 10), app.debugDescription)
-        // The first mate's turn read the choice with the note and the photo; the record kept both with the choice.
+        // The GM's turn read the choice with the note and the photo; the record kept both with the choice.
         let heard = try await home("carried-heard")
         XCTAssertEqual(heard["chosen"] as? String, "hold")
-        let turn = try XCTUnwrap(heard["turn"] as? String, "No first mate turn read the choice: \(heard)")
+        let turn = try XCTUnwrap(heard["turn"] as? String, "No GM turn read the choice: \(heard)")
         XCTAssertTrue(turn.contains(said), "The turn does not read the note's comment: \(turn)")
         XCTAssertTrue(turn.contains("[attached: 1 picture"), "The turn does not name the photo: \(turn)")
         XCTAssertEqual(heard["turnImage"] as? Bool, true, "The photo did not ride the turn as an image")

@@ -40,7 +40,7 @@ const SHIPPED_STYLE_SAID = {
 } satisfies Record<AmbientStyle, SaidPart>;
 
 /**
- * The music's value as its Activity line reads it: the value the first mate
+ * The music's value as its Activity line reads it: the value the GM
  * reads, with an own style's saved name, which that value leaves out.
  */
 export function ambientMusicTrailValue(value: Record<string, unknown>, current: unknown) {
@@ -84,8 +84,8 @@ export const ambientLines = {
     ],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "gm:settings:appearance:set",
+    current: "gm:settings:appearance:get",
     value: z.strictObject({
       on: z.boolean(),
       volume: ambientVolumeSchema.optional(),
@@ -125,8 +125,8 @@ export const ambientLines = {
     fields: ["styles"],
     area: "appearance",
     tier: "asked",
-    change: "inf:settings:own-list:set",
-    current: "inf:settings:own-list:get",
+    change: "gm:settings:own-list:set",
+    current: "gm:settings:own-list:get",
     value: z.strictObject({
       save: ownStyleSchema
         .optional()

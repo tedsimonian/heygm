@@ -152,7 +152,7 @@ describe("how a game connects", () => {
             { name: "Comet", next: "Bolt", tuner: 7 },
             { name: "Bolt", next: "Bolt" },
           ],
-          crew: [{ id: 7, name: "Ada", car: "Comet" }],
+          studio: [{ id: 7, name: "Ada", car: "Comet" }],
         },
       },
       {
@@ -160,7 +160,7 @@ describe("how a game connects", () => {
         component: "Tabs",
         tabs: [
           { title: "The cup", child: "cup" },
-          { title: "People", child: "crew" },
+          { title: "People", child: "studio" },
         ],
       },
       {
@@ -170,18 +170,18 @@ describe("how a game connects", () => {
         fields: [pick("tire", "Tires", "/race/tires")],
       },
       {
-        id: "crew",
+        id: "studio",
         component: "Column",
         children: ["cars", "people"],
       },
       {
         ...cards("/race/bestCars", [
           pick("next", "Upgrade", "/race/bestCars"),
-          pick("tuner", "Tuner", "/race/crew"),
+          pick("tuner", "Tuner", "/race/studio"),
         ]),
         id: "cars",
       },
-      { ...cards("/race/crew", [pick("car", "Car", "/race/bestCars")]), id: "people" },
+      { ...cards("/race/studio", [pick("car", "Car", "/race/bestCars")]), id: "people" },
     );
     const found = connectionsOf([race]);
     expect(named(found)).toEqual([
@@ -191,7 +191,7 @@ describe("how a game connects", () => {
       ["Ada", "Car", "Comet"],
     ]);
     // Every list stands in one place, though the cars and the people lead to each other.
-    expect(titles(found).flat().sort()).toEqual(["Best cars", "Crew", "The cup", "Tires"]);
+    expect(titles(found).flat().sort()).toEqual(["Best cars", "Studio", "The cup", "Tires"]);
     expect(found.look).toEqual([]);
   });
 

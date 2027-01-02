@@ -7,8 +7,8 @@ import { CardService } from "./cardService";
 import { requiredActionCard } from "./requiredActionCard";
 
 /**
- * Every card the app itself raises about a task names that task (INF-358;
- * the captain's "the task key is added to all decision cards about a
+ * Every card the app itself raises about a task names that task (an earlier task;
+ * the person's "the task key is added to all decision cards about a
  * task, so it's not inconsistent"): the card's head draws the task's key
  * from `taskId`, so a host card that knows its task sets it, and one about
  * no task leaves it out. The stall card's is pinned where the idle ladder
@@ -37,7 +37,7 @@ describe("the app's own cards about a task", () => {
         ],
         generation: 1,
         state: "ready",
-        cardId: "card-fm-required-action-op1",
+        cardId: "card-gm-required-action-op1",
         presentedGeneration: 1,
         activatedAt: 1,
       },
@@ -52,11 +52,11 @@ describe("the app's own cards about a task", () => {
       now: () => 1000,
       tasks,
       cardStore: new CardStore(db),
-      syncCaptainGate: () => {},
+      syncPersonGate: () => {},
       closeAnsweredTask: () => false,
       settleFacts: () => undefined,
       followupNotice: () => undefined,
-      broadcastCrewCounts: () => {},
+      broadcastStudioCounts: () => {},
       broadcastEvent: () => {},
       broadcastCards: (stack) => pushes.push(stack),
       broadcastThread: () => {},

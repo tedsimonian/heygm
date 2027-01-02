@@ -109,7 +109,7 @@ function telemetryFor(options: {
     computer: options.computer,
     policy: options.policy ?? (() => UNMANAGED),
     lastRunEndedUnexpectedly: options.lastRunEndedUnexpectedly ?? false,
-    roleOf: (owner) => (owner === "firstmate" ? "firstmate" : "crewmate"),
+    roleOf: (owner) => (owner === "gm" ? "gm" : "helper"),
     workKindOf: (owner) => (options.computer === "home" && owner === "task-1" ? "fix" : null),
     taskKeyOf: (owner) => (options.computer === "home" && owner === "task-1" ? "ACME-12" : null),
     names: NAMES[options.computer],
@@ -178,10 +178,10 @@ describe("errors to an organization's managed collector", () => {
     const pi = fakeSessionFactory("pi");
     const factories = telemetry.factories({ pi });
     await telemetry.start();
-    const crewmate = await factories.pi.open(
+    const helper = await factories.pi.open(
       spec("task-1", { provider: "openai-codex", id: "gpt-5.5" }),
     );
-    const firstmate = await factories.pi.open(spec("firstmate", { provider: "xai", id: "grok-4" }));
+    const gm = await factories.pi.open(spec("gm", { provider: "xai", id: "grok-4" }));
     pi.sessions[0]?.emit({
       type: "turn_failed",
       taskId: "task-1",
@@ -189,7 +189,7 @@ describe("errors to an organization's managed collector", () => {
     });
     pi.sessions[1]?.emit({
       type: "turn_failed",
-      taskId: "firstmate",
+      taskId: "gm",
       error: `500: the provider broke. ${"x".repeat(2000)}`,
     });
     telemetry.heard({
@@ -204,8 +204,8 @@ describe("errors to an organization's managed collector", () => {
     // The app ends each task command's utility process itself once it answers.
     telemetry.processGone({ type: "Utility", reason: "killed", name: "Node Utility Process" });
     await telemetry.flush();
-    void crewmate;
-    void firstmate;
+    void helper;
+    void gm;
 
     const errors = errorsOf(org.arrived);
     expect(errors.map((e) => [e["error.source"], e["error.kind"]]).sort()).toEqual(
@@ -223,7 +223,7 @@ describe("errors to an organization's managed collector", () => {
       "heygm.computer": "home",
       "host.name": "design-mac",
       "user.name": "ada",
-      "heygm.role": "crewmate",
+      "heygm.role": "helper",
       "heygm.task.id": "task-1",
       "heygm.task.key": "ACME-12",
       "heygm.work_kind": "fix",
@@ -234,7 +234,7 @@ describe("errors to an organization's managed collector", () => {
     expect(signedOut?.message).toContain("401 Unauthorized");
     const broke = errors.find((e) => e["error.kind"] === "provider_error");
     expect(broke).toMatchObject({
-      "heygm.role": "firstmate",
+      "heygm.role": "gm",
       "heygm.harness": "pi",
       provider: "xai",
       model: "grok-4",
@@ -599,7 +599,7 @@ describe("a computer that runs work", () => {
         "error.kind": "provider_error",
         "heygm.computer": "work",
         "host.name": "build-pc-7",
-        "heygm.role": "crewmate",
+        "heygm.role": "helper",
         "heygm.task.id": "task-1",
         provider: "openai-codex",
       }),
@@ -646,7 +646,7 @@ describe("a company setup in the person's own Claude Code settings", () => {
       refreshManaged: () => company.refresh(),
       policy: () => BROWSER_OFF,
       lastRunEndedUnexpectedly: true,
-      roleOf: () => "crewmate",
+      roleOf: () => "helper",
       workKindOf: () => null,
       taskKeyOf: () => null,
       log: () => {},

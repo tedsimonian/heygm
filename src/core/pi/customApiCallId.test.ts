@@ -20,11 +20,11 @@ import type { CustomApiTransport } from "./customApiTransport";
 
 /**
  * Outside issues #665 and #1781: a server's tool call id is its own text. The
- * connection check, a crewmate's turn and a saved conversation accept it and
+ * connection check, a helper's turn and a saved conversation accept it and
  * send it back unchanged, whatever its length or punctuation.
  */
 
-const TOKEN = "FIRSTMATE_CUSTOM_API_OK";
+const TOKEN = "GM_CUSTOM_API_OK";
 const PROTOCOLS = ["openai-completions", "openai-responses", "anthropic-messages"] as const;
 const letters = (count: number) =>
   "abcdefghijklmnopqrstuvwxyz".repeat(count / 26 + 1).slice(0, count);
@@ -44,13 +44,12 @@ function anthropic(write: (response: ServerResponse) => void): string {
 
 function callReply(protocol: CustomApiProtocol, id: string): string {
   const args = { text: TOKEN };
-  if (protocol === "openai-completions")
-    return customChatCall("firstmate_echo", JSON.stringify(args), id);
+  if (protocol === "openai-completions") return customChatCall("gm_echo", JSON.stringify(args), id);
   if (protocol === "openai-responses")
-    return customResponsesCall("firstmate_echo", JSON.stringify(args), id);
+    return customResponsesCall("gm_echo", JSON.stringify(args), id);
   return anthropic((response) => {
     beginAnthropicStream(response, 9, 1);
-    writeAnthropicToolUse(response, 0, { id, name: "firstmate_echo", args });
+    writeAnthropicToolUse(response, 0, { id, name: "gm_echo", args });
     finishAnthropicStream(response, "tool_use", 9);
   });
 }
@@ -136,7 +135,7 @@ async function callAndAnswer(protocol: CustomApiProtocol, id: string) {
     systemPrompt: "Synthetic instructions.",
     tools: [
       {
-        name: "firstmate_echo",
+        name: "gm_echo",
         description: "Echo.",
         parameters: Type.Object({ text: Type.String() }),
       },

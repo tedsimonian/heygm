@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   buildUpdateTarget,
-  FIRSTMATE_TAP,
+  GM_TAP,
   HEYGM_TAP,
   parseUpdateTargets,
   readUpdateChannelMarker,
@@ -24,7 +24,7 @@ function target(version: string, sha = "a"): UpdateTarget {
 }
 
 function dataRootWith(marker: string | null): string {
-  const dir = scratchDir("fm-update-channel-");
+  const dir = scratchDir("gm-update-channel-");
   if (marker !== null) writeFileSync(join(dir, UPDATE_CHANNEL_MARKER), marker);
   return dir;
 }
@@ -59,10 +59,10 @@ describe("the installed subscription", () => {
     }
   });
 
-  // INF-1913: an explicit tap/cask lets Homebrew trust an older installation's
+  // An explicit tap/cask lets Homebrew trust an older installation's
   // selected cask, without trusting the rest of either public tap.
   it("names each channel's own tap and cask in its upgrade command", () => {
-    for (const tap of [HEYGM_TAP, FIRSTMATE_TAP]) {
+    for (const tap of [HEYGM_TAP, GM_TAP]) {
       for (const channel of ["stable", "alpha"] as const) {
         expect(upgradeCommandFor(channel, tap)).toBe(
           `brew update && brew upgrade --cask ${tap.tap}/${tap.caskTokens[channel]}`,
@@ -167,7 +167,7 @@ describe("the published update targets", () => {
 
 describe("the channel marker an install writes", () => {
   it("reads the channel of a marker that says it came through the old cask", () => {
-    const dir = scratchDir("fm-channel-old-cask-");
+    const dir = scratchDir("gm-channel-old-cask-");
     writeFileSync(
       join(dir, UPDATE_CHANNEL_MARKER),
       `${JSON.stringify({ schemaVersion: 1, channel: "alpha", cameThroughOldCask: true })}\n`,

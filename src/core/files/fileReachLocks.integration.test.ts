@@ -56,9 +56,9 @@ describe("the files command beside the app's own record", () => {
 
     // Each file arrived whole, the record through its backup with every note.
     expect(result.copied.map(({ name, database }) => ({ name, database }))).toEqual([
-      { name: "firstmate.db", database: true },
-      { name: "firstmate.db-wal", database: false },
-      { name: "firstmate.db-shm", database: false },
+      { name: "gm.db", database: true },
+      { name: "gm.db-wal", database: false },
+      { name: "gm.db-shm", database: false },
     ]);
     for (const copy of result.copied) expect(sha256Of(copy.file)).toBe(copy.sha256);
     const [record] = result.copied;
@@ -73,7 +73,7 @@ describe("the files command beside the app's own record", () => {
     expect(result.read.n).toBe(ROWS);
 
     // What the app wrote after the copy is in its record.
-    const after = new Database(join(folder, "firstmate.db"), { readonly: true });
+    const after = new Database(join(folder, "gm.db"), { readonly: true });
     expect(after.prepare("SELECT COUNT(*) AS n FROM notes").get()).toEqual({ n: ROWS + 1 });
     after.close();
   }, 10_000);

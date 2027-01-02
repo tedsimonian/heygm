@@ -1,5 +1,5 @@
 import type { Card } from "@shared/cards";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { CorePushChannel, PushPayload } from "@shared/ipc";
 import type { TaskBoard, TaskBoardDelta } from "@shared/tasks";
 import { type Mock, vi } from "vitest";
@@ -48,7 +48,7 @@ export type TaskProtocolFixture = {
   protocol: TaskProtocol;
   cards: Card[];
   snapshot: Mock<() => Card[]>;
-  events: FmEvent[];
+  events: GmEvent[];
   changes: TaskChange[];
   boards: () => TaskBoard[];
   deltas: () => TaskBoardDelta[];
@@ -102,7 +102,7 @@ export function taskProtocolFixture(
   const activity = new ActivityStore(db, () => now);
   const cards: Card[] = [];
   const snapshot = vi.fn(() => cards);
-  const events: FmEvent[] = [];
+  const events: GmEvent[] = [];
   const pushes: { channel: CorePushChannel; payload: unknown }[] = [];
   const changes: TaskChange[] = [];
   tasks.onChange((change) => changes.push(change));
@@ -142,7 +142,7 @@ export function taskProtocolFixture(
       pushes.push({ channel, payload });
     },
   });
-  /** The board a protocol that kept nothing builds from the same record and cards (INF-2078). */
+  /** The board a protocol that kept nothing builds from the same record and cards. */
   const fresh = () => {
     const other = new TaskProtocol({
       ...protocolOptions,
@@ -156,14 +156,14 @@ export function taskProtocolFixture(
     }
   };
   const boards = () =>
-    pushes.filter((push) => push.channel === "inf:tasks").map((push) => push.payload as TaskBoard);
+    pushes.filter((push) => push.channel === "gm:tasks").map((push) => push.payload as TaskBoard);
   const deltas = () =>
     pushes
-      .filter((push) => push.channel === "inf:tasks:delta")
+      .filter((push) => push.channel === "gm:tasks:delta")
       .map((push) => push.payload as TaskBoardDelta);
   const carried = () =>
     pushes
-      .filter((push) => push.channel === "inf:tasks" || push.channel === "inf:tasks:delta")
+      .filter((push) => push.channel === "gm:tasks" || push.channel === "gm:tasks:delta")
       .map((push) => ({ channel: push.channel, payload: push.payload }));
   const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
   return {

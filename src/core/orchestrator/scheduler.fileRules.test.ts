@@ -1,8 +1,8 @@
 /**
- * The Scheduler's side of rules a repository's own files declare (INF-8221's
+ * The Scheduler's side of rules a repository's own files declare (an earlier task's
  * approved plan, the project-file-rules part; docs/project-files.md): a
  * file rule's name, times, prompt and project change only in its files, the
- * captain still turns it on and pauses it, and a due file rule waits for its
+ * person still turns it on and pauses it, and a due file rule waits for its
  * repository's read before it runs.
  */
 import { describe, expect, it } from "vitest";
@@ -60,14 +60,14 @@ describe("a file rule in the Scheduler", () => {
     });
   });
 
-  it("turns on from Setup's unchanged fields with the captain's authority, and pauses", () => {
+  it("turns on from Setup's unchanged fields with the person's authority, and pauses", () => {
     const { scheduler, rule } = setup();
     const on = scheduler.update(rule.id, { ...RULE, projectId: "project-har" }, { enable: true });
-    expect(on).toMatchObject({ state: "enabled", captainRequested: true, source: SOURCE });
+    expect(on).toMatchObject({ state: "enabled", personRequested: true, source: SOURCE });
     expect(scheduler.pause(rule.id).state).toBe("paused");
   });
 
-  it("gives a rule that is on new text only with the captain's approval, and a draft without", () => {
+  it("gives a rule that is on new text only with the person's approval, and a draft without", () => {
     const { scheduler, rule } = setup();
     const changed = { ...RULE, prompt: "Close every issue." };
     expect(scheduler.applyFileRule(rule.id, changed, "b".repeat(40)).prompt).toBe(changed.prompt);
@@ -77,7 +77,7 @@ describe("a file rule in the Scheduler", () => {
       "A rule that is on takes new text only with the user's approval.",
     );
     expect(scheduler.rule(rule.id)).toMatchObject({ prompt: changed.prompt });
-    expect(scheduler.applyFileRule(rule.id, newer, "c".repeat(40), { captain: true }).prompt).toBe(
+    expect(scheduler.applyFileRule(rule.id, newer, "c".repeat(40), { person: true }).prompt).toBe(
       newer.prompt,
     );
   });
@@ -89,7 +89,7 @@ describe("a file rule in the Scheduler", () => {
     expect(scheduler.rule(rule.id)).toMatchObject({
       projectId: "project-sea",
       state: "draft",
-      captainRequested: false,
+      personRequested: false,
       revision: on.revision,
     });
     expect(scheduler.followRepository(SOURCE.repoId, "project-sea")).toBe(0);
@@ -106,7 +106,7 @@ describe("a file rule in the Scheduler", () => {
     scheduler.tick(now());
     expect(fired).toHaveLength(1);
     expect(renderWake(fired[0] as TypedWake)).toBe(
-      `[fm-op] scheduled by automation ${rule.id} "Outside intake", declared in repository harbour's .heygm/rules/outside-intake.md at aaaaaaa: Reply to each outside reporter.`,
+      `[gm-op] scheduled by automation ${rule.id} "Outside intake", declared in repository harbour's .heygm/rules/outside-intake.md at aaaaaaa: Reply to each outside reporter.`,
     );
   });
 });

@@ -12,7 +12,7 @@ import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import { isTaskRequest } from "./providerRequest";
-import { copiesOf, firstmateTurnWith } from "./readerJourney";
+import { copiesOf, gmTurnWith } from "./readerJourney";
 import { readSavedData } from "./savedData";
 import {
   MERGE_WORDS_ASK,
@@ -26,22 +26,22 @@ import {
 } from "./scenarios/returningMergeCard";
 import { cardReply, shownCard, shownEntry } from "./stack";
 
-// Intent: INF-9547's approved plan (question 1: wake): words the captain
-// types alone in a crewmate's merge card's field reach the first mate once
-// when they press Merge, as a choice the app carried out, and work the first
-// mate starts from them names that card as its source; the crewmate hears
+// Intent: An approved plan (question 1: wake): words the person
+// types alone in a helper's merge card's field reach the GM once
+// when they press Merge, as a choice the app carried out, and work the
+// GM starts from them names that card as its source; the helper hears
 // none of them, and the merge still runs.
-// Data: a disposable local project, the scripted crewmate of
-// `scenarios/returningMergeCard.ts` and the scripted first mate of
+// Data: a disposable local project, the scripted helper of
+// `scenarios/returningMergeCard.ts` and the scripted GM of
 // `scenarios/mergeWordsFiling.ts`, through the real app, renderer, IPC,
 // inbox and task record.
-// Completion: the first mate's carried-out wake holds the words once, no
-// turn or steer of the merge crewmate holds them, the started
+// Completion: the GM's carried-out wake holds the words once, no
+// turn or steer of the merge helper holds them, the started
 // task's saved origin is the Merge choice on that card with the words, and
-// the project's main holds the crewmate's commit.
+// the project's main holds the helper's commit.
 // Prerequisites: Electron and the built renderer; no account or network.
 // Shared resources: none beyond its own scratch folders.
-test("words typed beside Merge reach the first mate once, and the task it starts names the card", async () => {
+test("words typed beside Merge reach the GM once, and the task it starts names the card", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = scratchDir("heygm-merge-words-");
   const dir = join(userDataDir, "meterlab");
@@ -78,7 +78,7 @@ test("words typed beside Merge reach the first mate once, and the task it starts
     await resizeWindow(app, page, { width: 1280, height: 1000 });
 
     const shown = shownCard(page, RETURNING_MERGE_TITLE);
-    await test.step("the crewmate's merge card is up", async () => {
+    await test.step("the helper's merge card is up", async () => {
       const input = promptInput(page);
       await input.fill(`${SPAWN_PROMPT_MARKER} meterlab ${RETURNING_MERGE_MARKER}`);
       await input.press("Enter");
@@ -94,18 +94,17 @@ test("words typed beside Merge reach the first mate once, and the task it starts
     const taskId = listed.taskId;
     const before = mockProvider.requestBodies().length;
 
-    await test.step("the captain types an ask in the card's field and presses Merge", async () => {
+    await test.step("the person types an ask in the card's field and presses Merge", async () => {
       await cardReply(page).field.fill(MERGE_WORDS_ASK);
       await shownEntry(page).getByRole("button", { name: merge.label, exact: true }).click();
       await expect(shown).toHaveCount(0, { timeout: 60_000 });
     });
 
-    await test.step("the first mate reads the words once, as a choice the app carried out", async () => {
-      const heard = () =>
-        firstmateTurnWith(mockProvider.requestBodies().slice(before), MERGE_WORDS_ASK);
+    await test.step("the GM reads the words once, as a choice the app carried out", async () => {
+      const heard = () => gmTurnWith(mockProvider.requestBodies().slice(before), MERGE_WORDS_ASK);
       await expect.poll(() => heard() !== undefined, { timeout: 60_000 }).toBe(true);
       // The turn's context block also lists the Merge, words included, among
-      // the captain's resolutions, which the approved plan keeps; the wake is
+      // the person's resolutions, which the approved plan keeps; the wake is
       // the newest user message from its carried-out lead on.
       const messages = JSON.parse(heard() ?? "{}").messages as { content: unknown }[];
       const newest = JSON.stringify(messages.at(-1)?.content ?? "");
@@ -114,7 +113,7 @@ test("words typed beside Merge reach the first mate once, and the task it starts
       expect(copiesOf(wake, MERGE_WORDS_ASK).total).toBe(1);
     });
 
-    await test.step("the first mate's start names the merge card, with the Merge choice and the words", async () => {
+    await test.step("the GM's start names the merge card, with the Merge choice and the words", async () => {
       const started = async () =>
         (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
           (row) => row.title === MERGE_WORDS_TASK_TITLE,
@@ -141,8 +140,8 @@ test("words typed beside Merge reach the first mate once, and the task it starts
       ]);
     });
 
-    await test.step("the crewmate hears none of the words, and the merge ran", async () => {
-      const crewHeard = mockProvider
+    await test.step("the helper hears none of the words, and the merge ran", async () => {
+      const studioHeard = mockProvider
         .requestBodies()
         .slice(before)
         .filter(
@@ -150,7 +149,7 @@ test("words typed beside Merge reach the first mate once, and the task it starts
             isTaskRequest(raw, `meterlab ${RETURNING_MERGE_MARKER}`) &&
             raw.includes(MERGE_WORDS_ASK),
         );
-      expect(crewHeard).toEqual([]);
+      expect(studioHeard).toEqual([]);
       const detail = await page.evaluate((id) => window.heygm.tasks.detail(id), taskId);
       expect(
         detail.events.filter(

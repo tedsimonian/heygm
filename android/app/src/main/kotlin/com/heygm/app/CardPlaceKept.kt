@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
  * Keeps a Home card's place with its page's saved state (`PhoneCardScroll`; docs/android.md, "Home"). A turn of the phone
  * and a new look make the window again, and the pager makes again a card it let go; the page made again lays its card out
  * before the body draws, and after a turn at another width, so the scroll the scroller restored alone is cut to a card
- * that is not yet as tall as it will be, and lands on another part of it (INF-13708).
+ * that is not yet as tall as it will be, and lands on another part of it.
  *
  * A page made again follows its kept place instead as its layout comes in, the body's drawing included, until the card
  * moves by a scroll of its own, a person's drag, a step to a question or a note, or a field takes the focus. While it

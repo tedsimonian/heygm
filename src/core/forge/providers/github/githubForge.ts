@@ -65,7 +65,7 @@ import { GitHubWorkflows } from "./workflows";
  * program's sign-in - is ever read.
  *
  * Reads checks and workflow identity as GitHub reports them.
- * Readiness, supersession and repair settlement are crew declarations.
+ * Readiness, supersession and repair settlement are studio declarations.
  */
 
 export { githubUploadOrigin };
@@ -74,7 +74,7 @@ export const GITHUB_API_URL = "https://api.github.com";
 const GITHUB_DEFAULT_PER_PAGE = 30;
 /**
  * GitHub's forward cursor. Its issue listing's next link names `after` with a
- * `page` it ignores: INF-16131's read of `page=48&per_page=1` beside an
+ * `page` it ignores: An earlier task's read of `page=48&per_page=1` beside an
  * `after` answered the issue right after that cursor. `before` stays a page
  * placed by number, since notifications take it as a time beside `page`.
  */
@@ -596,7 +596,7 @@ export class GitHubForge implements Forge {
   /**
    * The Git database read answers only an exact full id: the commit reads
    * `checks` uses resolve a longer id to the commit its first 40 characters
-   * name (INF-1184). GitHub answers 404 for a repository the sign-in cannot
+   * name. GitHub answers 404 for a repository the sign-in cannot
    * see as well, so a 404 means no such commit only once the repository reads.
    */
   async holdsCommit(sha: string): Promise<boolean> {
@@ -737,7 +737,7 @@ export class GitHubForge implements Forge {
     // asks GitHub how it ended (`mergeTaskFailed`).
     const uuid = reading?.details?.uuid;
     return unconfirmedMerge(
-      // i18n-exempt: served to the crewmate in the merge answer, stays English
+      // i18n-exempt: served to the helper in the merge answer, stays English
       `${this.place} had not finished merging ${this.label(change)} when the app stopped reading`,
       uuid ? mergeTaskOf(number, uuid) : undefined,
     );
@@ -895,7 +895,7 @@ export class GitHubForge implements Forge {
           !(caught instanceof ForgeAllowanceSpent)
         )
           return unconfirmedMerge(
-            // i18n-exempt: served to the crewmate in the merge answer, stays English
+            // i18n-exempt: served to the helper in the merge answer, stays English
             `${this.place} took the merge and its result could not be read: ${caught.message}`,
             mergeTaskOf(number, uuid),
           );

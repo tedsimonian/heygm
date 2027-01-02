@@ -5,7 +5,7 @@ import UIKit
 /// The stage pager's UIKit controls: the count's menu button and the page chords.
 
 /// The count, in the stage's mono words and the app's text color, as SwiftUI's menu drew it, opening the menu of the
-/// stack's cards on a tap. INF-2095 and INF-4536: the count is a UIKit button whose menu is set only when the stack's
+/// stack's cards on a tap. The count is a UIKit button whose menu is set only when the stack's
 /// cards change. SwiftUI's own menu kept the open UIKit menu in step with the views around it: an update of those views,
 /// such as the one a just-arrived card's notice clearing brought, could rebuild the open menu with its content not run
 /// again, and a rebuild inside a quick tap lost the pick and left the menu open. A change to the stack itself still
@@ -77,7 +77,7 @@ struct PhoneCardPagerButton: UIViewRepresentable {
     }
 }
 
-/// INF-1753: Shift-Command-[ and Shift-Command-] page the stage, as `cards.previous` and `cards.next` do on the Mac,
+/// Shift-Command-[ and Shift-Command-] page the stage, as `cards.previous` and `cards.next` do on the Mac,
 /// and like them never repeat while held. A page turn builds the next card's web view, which on a busy iPad held the
 /// main thread past UIKit's key repeat delay, so a SwiftUI shortcut turned a second page before the key-up arrived.
 /// The chords are UIKit key commands that never repeat (iOS 26 and later), kept on the window's root view controller
@@ -85,9 +85,9 @@ struct PhoneCardPagerButton: UIViewRepresentable {
 struct PhonePagerKeys: UIViewRepresentable {
     let previous: (() -> Void)?
     let next: (() -> Void)?
-    /// INF-4541: Option-Shift-Command-] shows the next new card, as the Mac's `cards.next-new` does.
+    /// Option-Shift-Command-] shows the next new card, as the Mac's `cards.next-new` does.
     var fresh: (() -> Void)? = nil
-    /// INF-9611: Command-Z presses Undo while a thrown choice is held.
+    /// Command-Z presses Undo while a thrown choice is held.
     var undo: (() -> Void)? = nil
 
     func makeUIView(context: Context) -> Anchor { Anchor() }

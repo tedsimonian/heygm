@@ -1,5 +1,5 @@
 /**
- * INF-7974's reproduction, re-typed to the captain's pick for every update
+ * An earlier task's reproduction, re-typed to the person's pick for every update
  * (wait 2 minutes, then cut what still runs): an update's save waits for a
  * task whose running call - a check watch on a conflicted branch - never
  * ends. At 2 minutes the save cuts that turn, keeps the lane row that
@@ -9,33 +9,33 @@
 import { UPDATE_SAVE_LIMIT_MS } from "@shared/workUpdate";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import type { BrowserViewer } from "../browser/browserViews";
-import { createUpdateHold, crewWorkHeldThere } from "../update/updateHold";
-import { type CrewWorkForUpdate, createUpdateSaving } from "../update/updateWork";
-import { QUIT_SETTLE_MS } from "./crewRuntime";
+import { createUpdateHold, studioWorkHeldThere } from "../update/updateHold";
+import { createUpdateSaving, type StudioWorkForUpdate } from "../update/updateWork";
+import { QUIT_SETTLE_MS } from "./studioRuntime";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const WATCHER = "Watch the pull request's checks";
 const MINUTE = 60_000;
 
 /**
- * A crewmate whose running call never finishes, stopping safely as Pi's and
+ * A helper whose running call never finishes, stopping safely as Pi's and
  * Claude's sessions do; a cut (`abort`) ends its turn, as a quit does, unless
  * its call outlives the abort (`outlivesAbort`), as a tool that takes none does.
  */
-function watchingCrewmate(outlivesAbort = false) {
-  const crewmate = fakeCrewmate();
+function watchingHelper(outlivesAbort = false) {
+  const helper = fakeHelper();
   let cut = () => {};
-  crewmate.stopSafely = (stop) =>
+  helper.stopSafely = (stop) =>
     new Promise((resolve) => {
-      if (!crewmate.isStreaming()) {
+      if (!helper.isStreaming()) {
         resolve("stopped");
         return;
       }
@@ -43,21 +43,21 @@ function watchingCrewmate(outlivesAbort = false) {
       stop?.signal?.addEventListener("abort", () => resolve("withdrawn"), { once: true });
       cut = () => {
         resolve("stopped");
-        crewmate.finishPrompt();
+        helper.finishPrompt();
       };
     });
-  const abort = crewmate.abort;
-  crewmate.abort = async (failure?: string) => {
+  const abort = helper.abort;
+  helper.abort = async (failure?: string) => {
     await abort(failure);
     if (!outlivesAbort) cut();
   };
-  return crewmate;
+  return helper;
 }
 
 async function watcherAndIdleTask(outlivesAbort = false) {
-  const watcher = watchingCrewmate(outlivesAbort);
-  const notes = fakeCrewmate();
-  const h = setup(watcher, { crewmates: [notes] });
+  const watcher = watchingHelper(outlivesAbort);
+  const notes = fakeHelper();
+  const h = setup(watcher, { helpers: [notes] });
   const watching = await h.supervisor.intake.commission({
     title: WATCHER,
     intent: intentOf("watch the checks"),
@@ -72,8 +72,8 @@ async function watcherAndIdleTask(outlivesAbort = false) {
   notes.finishPrompt();
   await tick();
   expect(notes.promptCalls).toHaveLength(1);
-  // The crew's work for an update, wired as services.ts wires it.
-  const work: CrewWorkForUpdate = {
+  // The studio's work for an update, wired as services.ts wires it.
+  const work: StudioWorkForUpdate = {
     save: (options) => h.supervisor.updates.saveForUpdate(options),
     release: () => h.supervisor.updates.releaseUpdate(),
     resuming: () => h.supervisor.updates.resumingAfterUpdate(),
@@ -97,8 +97,8 @@ describe("an update whose save waits on a call that never ends", () => {
     });
     await tick();
     expect(saving.status()?.tasks).toEqual([WATCHER]);
-    // The captain writes to the idle task while the update saves: it waits.
-    expect(await h.supervisor.steer.steerCrewmate(idle.taskId, "Add the new keys", "captain")).toBe(
+    // The person writes to the idle task while the update saves: it waits.
+    expect(await h.supervisor.steer.steerHelper(idle.taskId, "Add the new keys", "person")).toBe(
       "recorded-held",
     );
 
@@ -118,7 +118,7 @@ describe("an update whose save waits on a call that never ends", () => {
     await h.supervisor.disposeAll();
   });
 
-  // Review INF-8024's rule, kept for the limit's cut: a cut call that
+  // Review an earlier task's rule, kept for the limit's cut: a cut call that
   // outlives its abort holds the update only as a quit would (`QUIT_SETTLE_MS`).
   it("goes on within the quit's settle time past the limit when the cut call outlives its abort", async () => {
     const { h, watcher, saving, resumedRows } = await watcherAndIdleTask(true);
@@ -139,16 +139,16 @@ describe("an update whose save waits on a call that never ends", () => {
     await h.supervisor.disposeAll();
   });
 
-  // On a Mac whose first mate a command started, the window that installs
-  // the update asks the first mate's hold, as app.ts and dispatcher.ts wire
-  // them: the first mate counts the limit, and its cut answers the window.
-  it("cuts the turn at the limit through the first mate's hold, and the window's update goes on", async () => {
+  // On a Mac whose GM a command started, the window that installs
+  // the update asks the GM's hold, as app.ts and dispatcher.ts wire
+  // them: the GM counts the limit, and its cut answers the window.
+  it("cuts the turn at the limit through the GM's hold, and the window's update goes on", async () => {
     const { h, watcher, work, resumedRows } = await watcherAndIdleTask();
     const hold = createUpdateHold(work, vi.fn());
     const viewer: BrowserViewer = { show: () => {}, onGone: () => {} };
     const windowSaving = createUpdateSaving(
-      // The window reads its first mate's status on a real interval: these tests fake only timeouts.
-      crewWorkHeldThere((step) => hold(viewer, step), 5),
+      // The window reads its GM's status on a real interval: these tests fake only timeouts.
+      studioWorkHeldThere((step) => hold(viewer, step), 5),
     );
     let settled: boolean | undefined;
     void windowSaving.save().then((saved) => {

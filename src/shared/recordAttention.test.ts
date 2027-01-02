@@ -1,4 +1,4 @@
-// The task record's attention sentence and closed line (INF-2261: "A
+// The task record's attention sentence and closed line ("A
 // failure, an interruption, a hold or a wait keeps its sentence at the top of
 // the body, above the goal"). These moved from the record's frame to the
 // window with the Info tab; each case is the frame test it was ported from.
@@ -102,7 +102,7 @@ describe("the record's attention sentence", () => {
     ).toBeNull();
   });
 
-  // INF-9988 part 6: a lane the app stopped under twice reads that it stopped
+  // A lane the app stopped under twice reads that it stopped
   // unexpectedly twice during its turn, never a bare interruption.
   it("says the app stopped twice under a held turn, though that stop left it interrupted", () => {
     expect(
@@ -177,7 +177,7 @@ describe("the record's attention sentence", () => {
     ).toBe("Waiting on DEMO-38");
   });
 
-  // INF-6805: "there's no way to see children parts, and \"waiting for start\" is also misleading" -
+  // "there's no way to see children parts, and \"waiting for start\" is also misleading" -
   // a parent with open parts says what its parts wait on, never a Start of its own.
   it("says what a parent's open parts wait on, with the most pressing first", () => {
     const parent = {
@@ -246,7 +246,7 @@ describe("the record's attention sentence", () => {
       expect(say(task({ ...runs, ...parts }))?.title).toBe("Its 2 parts do the work");
   });
 
-  // INF-13436's review, the captain's answer "Count the work under finished parts in the sentence
+  // A review, the person's answer "Count the work under finished parts in the sentence
   // too": the sentence names the work the status word reads, a build under an answered plan included.
   it("counts the open work under a parent's finished parts beside its open parts", () => {
     const parent = { status: "open", activity: null, startPolicy: "on-request" } as const;
@@ -277,7 +277,7 @@ describe("the record's attention sentence", () => {
     expect(of([plan, backlog], [])?.title).toBe("Its last part waits for your Start");
   });
 
-  // INF-6805's plan, piece 2: "The order is Waiting on you, Interrupted, Working, Starting, Idle,
+  // A plan, piece 2: "The order is Waiting on you, Interrupted, Working, Starting, Idle,
   // Queued, Backlog", for a parent that never runs.
   it("gives a parent that never runs its open parts' most pressing status", () => {
     const parent = task({
@@ -308,7 +308,7 @@ describe("the record's attention sentence", () => {
       expect(partsStatusOf(own, [waiting])).toBeUndefined();
   });
 
-  // INF-6805 plan, run_facts "hidden": a parent that never runs itself leaves
+  // An earlier task plan, run_facts "hidden": a parent that never runs itself leaves
   // out Now, Delivery, Runs on and Use; one that runs keeps them.
   it("counts only an unstarted on-request parent as one that never runs itself", () => {
     const parent = {
@@ -336,7 +336,7 @@ describe("the record's attention sentence", () => {
       say(
         task({
           activity: "idle",
-          captainWait: true,
+          personWait: true,
           outcomeSummary: "The session cannot open a pull request: a required tool is missing.",
           flags: { blocked: false, held: false, needsYou: true, ready: false },
         }),
@@ -347,19 +347,19 @@ describe("the record's attention sentence", () => {
     });
   });
 
-  it("does not ask the captain while checks continue, and never fabricates a missing reason", () => {
+  it("does not ask the person while checks continue, and never fabricates a missing reason", () => {
     expect(
       say(
         task({
           activity: "idle",
-          captainWait: true,
+          personWait: true,
           workPosture: { state: "active", reason: "checks" },
           flags: { blocked: false, held: true, needsYou: true, ready: false },
           outcomeSummary: "An older blocker.",
         }),
       ),
     ).toBeNull();
-    expect(say(task({ activity: "idle", captainWait: true, outcomeSummary: null }))?.guidance).toBe(
+    expect(say(task({ activity: "idle", personWait: true, outcomeSummary: null }))?.guidance).toBe(
       "No reason has been reported yet.",
     );
     expect(
@@ -430,7 +430,7 @@ describe("the record's attention sentence", () => {
     expect(waiting?.title).toContain("start time was due");
   });
 
-  // INF-13309's finding 3: the bar's Could not start notice says a failed start's reason, and that it
+  // The bar's Could not start notice says a failed start's reason, and that it
   // starts again by itself, so the attention sentence says neither its wait line nor Waiting for Start.
   it("leaves a failed start's wait line and Waiting for Start to the bar's notice", () => {
     const queueWait = {
@@ -459,7 +459,7 @@ describe("the record's attention sentence", () => {
     );
   });
 
-  // INF-5578 finding 4: the tile named where a line of waits stops while the
+  // The tile named where a line of waits stops while the
   // record named only the task waited on; the record says the same as the tile.
 
   it("names where a lone task wait's line stops, keeping when the wait was recorded", () => {
@@ -527,10 +527,10 @@ describe("a closed task's line", () => {
     });
   });
 
-  // INF-3169's plan, piece 3: a close as done on the captain's word says so
+  // A plan, piece 3: a close as done on the person's word says so
   // once, in its lead; the saved note keeps the host's own words for readers
   // that do not read onWord (the phone's closed line).
-  it("says a close on the captain's word in its lead, once", () => {
+  it("says a close on the person's word in its lead, once", () => {
     const closed = (note: string) =>
       recordClosedLineOf(
         task({
@@ -556,14 +556,14 @@ describe("a closed task's line", () => {
           status: "dropped",
           closedReason: "cancelled",
           closedAt: now - 3_600_000,
-          closing: { at: now - 3_600_000, note: "Duplicate of FI3-125." },
+          closing: { at: now - 3_600_000, note: "Duplicate of PI3-125." },
         }),
       ),
     ).toEqual({
       lead: "Dropped ",
       at: now - 3_600_000,
       change: null,
-      tail: ": Duplicate of FI3-125.",
+      tail: ": Duplicate of PI3-125.",
     });
   });
 });

@@ -84,14 +84,14 @@ describeSessionContract({
     const stub = writeMockClaudeClient(home, {
       turns: { baseUrl: api.url, credential: "subscription", maxRetries: 0 },
     });
-    const homeDir = join(home, "firstmate", "home");
+    const homeDir = join(home, "gm", "home");
     mkdirSync(homeDir, { recursive: true });
-    const claudeDir = join(home, "firstmate", "claude");
+    const claudeDir = join(home, "gm", "claude");
     // The boxed client keeps its config (and would keep its transcripts) in HOME/.claude.
     const configDir = join(home, ".claude");
     const env = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
     const first = api.requests.length;
-    // One store per record dir, as production keeps: the seat's, and a crewmate's.
+    // One store per record dir, as production keeps: the seat's, and a helper's.
     const records = new Map<string, SessionRecordStore>();
     const recordsIn = (dir: string): SessionRecordStore => {
       let kept = records.get(dir);
@@ -114,9 +114,9 @@ describeSessionContract({
       model: { provider: CLAUDE_MODEL_PROVIDER, id: MODEL },
       homeDir,
       paths: {
-        firstmateHomeDir: homeDir,
-        firstmateSessionsDir: join(home, "firstmate", "sessions"),
-        firstmateClaudeDir: claudeDir,
+        gmHomeDir: homeDir,
+        gmSessionsDir: join(home, "gm", "sessions"),
+        gmClaudeDir: claudeDir,
       },
       answer: (reply) => api.answer(stubReply(reply)),
       reached: async () => {

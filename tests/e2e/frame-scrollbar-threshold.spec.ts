@@ -28,7 +28,7 @@ const PANEL_SCROLLER = '[data-side-panel="resize-probe"] [data-side-panel-body]'
 const PANEL_ID = "resize-probe";
 const PANEL = `[data-side-panel="${PANEL_ID}"]`;
 
-/** FI3-247: real text/disclosures, not a drawing injected into a record that only renders text. */
+/** Real text/disclosures, not a drawing injected into a record that only renders text. */
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
 test("the task record stops resizing on both sides of a classic scrollbar threshold, and reads to its end", async ({}, testInfo) => {
   const userDataDir = scratchDir("heygm-record-threshold-");
@@ -68,7 +68,7 @@ test("the task record stops resizing on both sides of a classic scrollbar thresh
     await expect(pane).toHaveCSS("opacity", "1");
     await openRecordMore(page);
     await frame.locator("body").evaluate(() => document.fonts.ready);
-    // INF-1605 adds a dated wait above this goal. Establish the real content's fit,
+    // An earlier task adds a dated wait above this goal. Establish the real content's fit,
     // rather than assuming the old fixture height still fits, before crossing its threshold.
     const overflow = await settled(page, () =>
       scroller.evaluate((el) => el.scrollHeight - el.clientHeight),

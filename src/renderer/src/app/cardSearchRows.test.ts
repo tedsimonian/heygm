@@ -8,7 +8,7 @@ function decision(id: string, title: string, createdAt: number, fields: Partial<
     id,
     title,
     createdAt,
-    author: "crewmate",
+    author: "helper",
     meta: "Release checklist",
     status: "ready",
     priority: 50,
@@ -33,8 +33,8 @@ const shell: CardSearchState = {
   thisMac: null,
 };
 
-// INF-7877 part 3: card words come from the title, project, task key, or author.
-// SCR-2872 (the captain's ask to bring up a card "even when I don't write the title
+// Card words come from the title, project, task key, or author.
+// SCR-2872 (the person's ask to bring up a card "even when I don't write the title
 // exactly"): any typed word lists a card, the task's title is searched too, and cards
 // holding more of the words come first.
 it("lists cards holding any typed word, those holding more first, across title, task, project, key and author", () => {
@@ -58,7 +58,7 @@ it("lists cards holding any typed word, those holding more first, across title, 
   expect(cardSearchRows(shell, "checklist", facts)).toEqual([]);
 });
 
-// INF-7877 part 3: pager order, newest put aside, then held by project focus.
+// Pager order, newest put aside, then held by project focus.
 it("lists stack cards before put-aside and held cards, with one state each", () => {
   expect(
     cardSearchRows(shell, "", () => ({})).map(({ cardId, context }) => [cardId, context]),
@@ -71,7 +71,7 @@ it("lists stack cards before put-aside and held cards, with one state each", () 
   ]);
 });
 
-// INF-7877 part 3: a view with changes off may read a put-aside row, not restore it.
+// A view with changes off may read a put-aside row, not restore it.
 it("explains why a put-aside card cannot return in a read-only view", () => {
   const remote: CardSearchState = {
     ...shell,
@@ -92,11 +92,11 @@ it("explains why a put-aside card cannot return in a read-only view", () => {
   expect(cardSearchRows(remote, "pricing", () => ({}))[0]?.refusal).toBeNull();
 });
 
-// INF-7877 part 3: search lists open cards, not the ended entries the stack still shows.
+// Search lists open cards, not the ended entries the stack still shows.
 it("omits a visible card that its author ended", () => {
   const ended = decision("ended", "Review the retired installer", 1, {
     ended: {
-      by: "crewmate",
+      by: "helper",
       at: 2,
       line: "Its helper ended this card. Nothing on it waits on you.",
     },
@@ -136,30 +136,30 @@ it("lists a row inside an automation card after it, bringing the automation card
 });
 
 // SCR-2872: a card waiting off the stack is listed last, saying where it waits; only a
-// crewmate's card held for its close-out comes forward, through the bring forward request.
+// helper's card held for its close-out comes forward, through the bring forward request.
 it("lists cards waiting off the stack with where each waits", () => {
-  const waiting = (id: string, createdAt: number, author: Card["author"] = "crewmate") =>
+  const waiting = (id: string, createdAt: number, author: Card["author"] = "helper") =>
     decision(id, `Review the ${id} wait`, createdAt, { awaiting: "answer", author });
   const cards = [
     waiting("merge", 10),
     waiting("answer", 11),
-    waiting("crew-close", 12),
-    waiting("mate-close", 13, "firstmate"),
+    waiting("studio-close", 12),
+    waiting("gm-close", 13, "gm"),
   ];
   const placed: CardPlaces = {
     places: [
       { id: "merge", place: { place: "waiting", wait: { for: "merge" } } },
       { id: "answer", place: { place: "waiting", wait: { for: "answer" } } },
       {
-        id: "crew-close",
+        id: "studio-close",
         place: {
           place: "waiting",
-          wait: { for: "close-out", writer: { kind: "crewmate", taskId: "t" } },
+          wait: { for: "close-out", writer: { kind: "helper", taskId: "t" } },
         },
       },
       {
-        id: "mate-close",
-        place: { place: "waiting", wait: { for: "close-out", writer: { kind: "firstmate" } } },
+        id: "gm-close",
+        place: { place: "waiting", wait: { for: "close-out", writer: { kind: "gm" } } },
       },
     ],
     rows: [],
@@ -168,15 +168,15 @@ it("lists cards waiting off the stack with where each waits", () => {
   expect(
     rows.map(({ cardId, context, refusal, release }) => [cardId, context, refusal, release]),
   ).toEqual([
-    ["mate-close", "Waiting", "Comes back when the GM's turn ends", false],
-    ["crew-close", "Waiting", null, true],
+    ["gm-close", "Waiting", "Comes back when the GM's turn ends", false],
+    ["studio-close", "Waiting", null, true],
     ["answer", "Waiting", "Comes back when its author answers", false],
     ["merge", "Waiting", "Comes back when its change merges", false],
   ]);
   expect(cardSearchRows({ ...shell, cards }, "wait", () => ({}))).toEqual([]);
 });
 
-// INF-16580, the captain's "dismiss the plan card and let it come back when critique is done";
+// The person's "dismiss the plan card and let it come back when critique is done";
 // its plan: opening the card early from command search shows it with its running line.
 it("lists a plan card away for its critique after the stack's cards, and no other card held off it", () => {
   const away = decision("plan", "Plan: post the tide board each morning", 6, {

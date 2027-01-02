@@ -35,298 +35,298 @@ const REASONING_SAVE = {
   prefix: "",
 } as const;
 
-// Only requests whose caught rejection is shown directly to the captain.
+// Only requests whose caught rejection is shown directly to the person.
 // Other channels retain their existing error contract.
 export const REQUEST_COPY = {
-  "inf:update:channel": UPDATE_CHANNEL,
-  // The first mate's computer's channel, changed from a window that controls it.
-  "inf:home-update:channel": UPDATE_CHANNEL,
-  "inf:models:speed:set": {
+  "gm:update:channel": UPDATE_CHANNEL,
+  // The GM's computer's channel, changed from a window that controls it.
+  "gm:home-update:channel": UPDATE_CHANNEL,
+  "gm:models:speed:set": {
     fallback: "Could not save the helpers' speed. Please try again.",
     prefix: "",
   },
-  "inf:models:reasoning:set": REASONING_SAVE,
+  "gm:models:reasoning:set": REASONING_SAVE,
   // Persistent is a reasoning choice too, saved on its own channel.
-  "inf:models:reasoning:persistent:set": REASONING_SAVE,
-  "inf:automation:save": {
+  "gm:models:reasoning:persistent:set": REASONING_SAVE,
+  "gm:automation:save": {
     fallback: "Could not save this automation. Please try again.",
     prefix: "",
   },
-  "inf:automation:notes-save": {
+  "gm:automation:notes-save": {
     fallback: "Could not save these notes. Please try again.",
     prefix: "",
   },
-  "inf:automation:apply": { fallback: m.projectFilesApplyFailed(), prefix: "" },
-  "inf:automation:state": {
+  "gm:automation:apply": { fallback: m.projectFilesApplyFailed(), prefix: "" },
+  "gm:automation:state": {
     fallback: "Could not change this automation. Please try again.",
     prefix: "",
   },
-  "inf:game:open": { fallback: m.gameLoadFailed(), prefix: "" },
-  "inf:game:start": { fallback: m.gameStartFailed(), prefix: "" },
-  "inf:game:change": { fallback: m.gameSaveFailed(), prefix: "" },
-  "inf:game:memory": { fallback: m.gameMemoryUnreadable(), prefix: "" },
-  "inf:game:remember": { fallback: m.gameSaveFailed(), prefix: "" },
-  "inf:game:notebook": { fallback: m.gameDecisionsUnreadable(), prefix: "" },
-  "inf:game:decide": { fallback: m.gameDecisionFailed(), prefix: "" },
-  "inf:game:first-version": { fallback: m.gameStartFailed(), prefix: "" },
-  "inf:game:small-change": { fallback: m.gameStartFailed(), prefix: "" },
-  "inf:game:fix-note": { fallback: m.gameStartFailed(), prefix: "" },
-  "inf:game:round-answer": { fallback: m.gameStartFailed(), prefix: "" },
-  "inf:game:mail": { fallback: m.gameMailUnreadable(), prefix: "" },
-  "inf:game:mail-save": { fallback: m.gameSaveFailed(), prefix: "" },
-  "inf:game:mail-gather": { fallback: m.gameMailSortFailed(), prefix: "" },
-  "inf:game:play": { fallback: m.gamePlayFailed(), prefix: "" },
-  "inf:game:fresh-choices": { fallback: m.gameFreshFailed(), prefix: "" },
-  "inf:game:look": { fallback: m.gameLookFailed(), prefix: "" },
-  "inf:game:look-art": { fallback: m.gameLookFailed(), prefix: "" },
-  "inf:game:add-picture": { fallback: m.gamePictureFailed(), prefix: "" },
-  "inf:game:editors": { fallback: m.editorLoadFailed(), prefix: "" },
-  "inf:game:editor": { fallback: m.editorLoadFailed(), prefix: "" },
-  "inf:game:editor-save": { fallback: m.editorSaveFailed(), prefix: "" },
-  "inf:repos:remove": { fallback: "Could not remove this project. Please try again.", prefix: "" },
-  "inf:repos:move": { fallback: "Could not move this repository. Please try again.", prefix: "" },
-  "inf:repos:configure": PROJECT_CHANGE,
-  "inf:repos:apply-file-settings": { fallback: m.projectFilesApplyFailed(), prefix: "" },
-  "inf:repos:batch-answer": {
+  "gm:game:open": { fallback: m.gameLoadFailed(), prefix: "" },
+  "gm:game:start": { fallback: m.gameStartFailed(), prefix: "" },
+  "gm:game:change": { fallback: m.gameSaveFailed(), prefix: "" },
+  "gm:game:memory": { fallback: m.gameMemoryUnreadable(), prefix: "" },
+  "gm:game:remember": { fallback: m.gameSaveFailed(), prefix: "" },
+  "gm:game:notebook": { fallback: m.gameDecisionsUnreadable(), prefix: "" },
+  "gm:game:decide": { fallback: m.gameDecisionFailed(), prefix: "" },
+  "gm:game:first-version": { fallback: m.gameStartFailed(), prefix: "" },
+  "gm:game:small-change": { fallback: m.gameStartFailed(), prefix: "" },
+  "gm:game:fix-note": { fallback: m.gameStartFailed(), prefix: "" },
+  "gm:game:round-answer": { fallback: m.gameStartFailed(), prefix: "" },
+  "gm:game:mail": { fallback: m.gameMailUnreadable(), prefix: "" },
+  "gm:game:mail-save": { fallback: m.gameSaveFailed(), prefix: "" },
+  "gm:game:mail-gather": { fallback: m.gameMailSortFailed(), prefix: "" },
+  "gm:game:play": { fallback: m.gamePlayFailed(), prefix: "" },
+  "gm:game:fresh-choices": { fallback: m.gameFreshFailed(), prefix: "" },
+  "gm:game:look": { fallback: m.gameLookFailed(), prefix: "" },
+  "gm:game:look-art": { fallback: m.gameLookFailed(), prefix: "" },
+  "gm:game:add-picture": { fallback: m.gamePictureFailed(), prefix: "" },
+  "gm:game:editors": { fallback: m.editorLoadFailed(), prefix: "" },
+  "gm:game:editor": { fallback: m.editorLoadFailed(), prefix: "" },
+  "gm:game:editor-save": { fallback: m.editorSaveFailed(), prefix: "" },
+  "gm:repos:remove": { fallback: "Could not remove this project. Please try again.", prefix: "" },
+  "gm:repos:move": { fallback: "Could not move this repository. Please try again.", prefix: "" },
+  "gm:repos:configure": PROJECT_CHANGE,
+  "gm:repos:apply-file-settings": { fallback: m.projectFilesApplyFailed(), prefix: "" },
+  "gm:repos:batch-answer": {
     fallback: "Could not answer this held batch. Please try again.",
     prefix: "Could not answer this held batch: ",
   },
-  "inf:repos:setup": { fallback: "Could not add this project. Please try again.", prefix: "" },
-  "inf:projects:rename": PROJECT_CHANGE,
-  "inf:projects:tags": PROJECT_CHANGE,
-  "inf:forges:projects-listed": {
+  "gm:repos:setup": { fallback: "Could not add this project. Please try again.", prefix: "" },
+  "gm:projects:rename": PROJECT_CHANGE,
+  "gm:projects:tags": PROJECT_CHANGE,
+  "gm:forges:projects-listed": {
     fallback: "Could not read your repos. Please try again.",
     prefix: "",
   },
-  "inf:accounts:custom:review": {
+  "gm:accounts:custom:review": {
     fallback: "Could not review this server address. Please try again.",
     prefix: "Could not review this server address: ",
   },
   // Fetch from server and Save show the refusal itself, such as a computer out of reach.
-  "inf:accounts:custom:address": { fallback: m.accountsCustomApiFetchFailed(), prefix: "" },
-  "inf:accounts:custom:connect": {
+  "gm:accounts:custom:address": { fallback: m.accountsCustomApiFetchFailed(), prefix: "" },
+  "gm:accounts:custom:connect": {
     fallback: "Could not reach this server. Please try again.",
     prefix: "Could not reach this server: ",
   },
-  "inf:accounts:custom:prepare": {
+  "gm:accounts:custom:prepare": {
     fallback: "Could not prepare this connection.",
     prefix: "Could not prepare this connection: ",
   },
-  "inf:accounts:custom:check": {
+  "gm:accounts:custom:check": {
     fallback: "Could not check this model.",
     prefix: "Could not check this model: ",
   },
-  "inf:accounts:custom:discover": {
+  "gm:accounts:custom:discover": {
     fallback: "Could not read this server's model list. You can enter models manually.",
     prefix: "Could not read this server's model list: ",
   },
-  "inf:accounts:custom:save": {
+  "gm:accounts:custom:save": {
     fallback: "Could not save this connection.",
     prefix: "Could not save this connection: ",
   },
-  "inf:accounts:custom:recheck": {
+  "gm:accounts:custom:recheck": {
     fallback: "Could not check this connection. Please try again.",
     prefix: "Could not check this connection: ",
   },
-  "inf:cards:act": { fallback: "Could not use this choice. Please try again.", prefix: "" },
-  "inf:cards:reply": { fallback: "Could not send this reply. Please try again.", prefix: "" },
-  // The Crewmate tab words a failure with no reason itself, in the window's language.
-  "inf:task:steer": { fallback: "", prefix: "" },
+  "gm:cards:act": { fallback: "Could not use this choice. Please try again.", prefix: "" },
+  "gm:cards:reply": { fallback: "Could not send this reply. Please try again.", prefix: "" },
+  // The Helper tab words a failure with no reason itself, in the window's language.
+  "gm:task:steer": { fallback: "", prefix: "" },
   // The task browser's address field words a failure with no reason itself.
-  "inf:browser:input": { fallback: "", prefix: "" },
+  "gm:browser:input": { fallback: "", prefix: "" },
   // Check for new models words a failure with no reason itself, under its row.
-  "inf:models:check": { fallback: "", prefix: "" },
-  "inf:cards:save-file": { fallback: "Could not save this file. Please try again.", prefix: "" },
-  "inf:cards:save-files": SAVE_FILES,
-  "inf:cards:save-task-files": SAVE_FILES,
-  "inf:quota:refresh": {
+  "gm:models:check": { fallback: "", prefix: "" },
+  "gm:cards:save-file": { fallback: "Could not save this file. Please try again.", prefix: "" },
+  "gm:cards:save-files": SAVE_FILES,
+  "gm:cards:save-task-files": SAVE_FILES,
+  "gm:quota:refresh": {
     fallback: "Could not refresh your plan's allowance. Please try again.",
     prefix: "Could not refresh your plan's allowance: ",
   },
-  "inf:models:slots": {
+  "gm:models:slots": {
     fallback: "Could not load models. Please try again.",
     prefix: "Could not load models: ",
   },
-  "inf:accounts:add": {
+  "gm:accounts:add": {
     fallback: "Could not add this account. Please try again.",
     prefix: "Could not add this account: ",
   },
-  "inf:accounts:sign-in": {
+  "gm:accounts:sign-in": {
     fallback: SIGN_IN_FALLBACK,
     prefix: "Could not sign in to this account: ",
   },
   // Every refusal of a saved reset is already a whole sentence in the
   // person's language; only an empty one falls back to the sign-in's words.
-  "inf:accounts:use-saved-reset": { fallback: SIGN_IN_FALLBACK, prefix: "" },
-  "inf:accounts:use-saved-resets": { fallback: SIGN_IN_FALLBACK, prefix: "" },
-  "inf:settings:routing:set": {
+  "gm:accounts:use-saved-reset": { fallback: SIGN_IN_FALLBACK, prefix: "" },
+  "gm:accounts:use-saved-resets": { fallback: SIGN_IN_FALLBACK, prefix: "" },
+  "gm:settings:routing:set": {
     fallback: "Could not save routing. Please try again.",
     prefix: "Could not save routing: ",
   },
-  "inf:settings:firstmate-account:set": {
+  "gm:settings:gm-account:set": {
     fallback: "Could not change your GM's account. Please try again.",
     prefix: "Could not change your GM's account: ",
   },
-  "inf:devices:invite": { fallback: "Could not make a link. Please try again.", prefix: "" },
-  "inf:devices:remove": { fallback: "Could not remove this device. Please try again.", prefix: "" },
-  "inf:devices:rename": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:devices:set-hours": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:devices:add": {
+  "gm:devices:invite": { fallback: "Could not make a link. Please try again.", prefix: "" },
+  "gm:devices:remove": { fallback: "Could not remove this device. Please try again.", prefix: "" },
+  "gm:devices:rename": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "gm:devices:set-hours": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "gm:devices:add": {
     fallback: `Could not add this ${COMPUTER.one}. Please try again.`,
     prefix: "",
   },
-  "inf:devices:try-again": { fallback: "Could not try again. Please try again.", prefix: "" },
-  "inf:devices:change-address": {
+  "gm:devices:try-again": { fallback: "Could not try again. Please try again.", prefix: "" },
+  "gm:devices:change-address": {
     fallback: `Could not change where this ${COMPUTER.one} is reached. Please try again.`,
     prefix: "",
   },
-  "inf:devices:update": {
+  "gm:devices:update": {
     fallback: `Could not update HeyGM on this ${COMPUTER.one}. Please try again.`,
     prefix: "",
   },
-  "inf:devices:runs-on": {
+  "gm:devices:runs-on": {
     fallback: "Could not change where this project runs. Please try again.",
     prefix: "",
   },
-  "inf:devices:added-address:remove": {
+  "gm:devices:added-address:remove": {
     fallback: m.settingsDevicesAddedRemoveFailed(),
     prefix: "",
   },
-  "inf:devices:reach-at": { fallback: m.settingsControllingReachFailed(), prefix: "" },
-  "inf:devices:address:set": {
+  "gm:devices:reach-at": { fallback: m.settingsControllingReachFailed(), prefix: "" },
+  "gm:devices:address:set": {
     fallback: `Could not change where devices find ${HOME.the}. Please try again.`,
     prefix: "",
   },
-  "inf:repos:folder:set": {
+  "gm:repos:folder:set": {
     fallback: "Could not change where new projects go. Please try again.",
     prefix: "",
   },
-  "inf:settings:firstmate-model:set": {
+  "gm:settings:gm-model:set": {
     fallback: "Could not change your GM's model. Please try again.",
     prefix: "Could not change your GM's model: ",
   },
-  "inf:settings:appearance:set": APPEARANCE_SAVE,
+  "gm:settings:appearance:set": APPEARANCE_SAVE,
   // Remove in Settings saves the look the same way.
-  "inf:settings:own-list:remove": APPEARANCE_SAVE,
-  "inf:settings:panels:set": {
+  "gm:settings:own-list:remove": APPEARANCE_SAVE,
+  "gm:settings:panels:set": {
     fallback: "Could not change your panels. Please try again.",
     prefix: "Could not change your panels: ",
   },
-  "inf:settings:sharing:set": {
+  "gm:settings:sharing:set": {
     fallback: "Could not change sharing. Please try again.",
     prefix: "Could not change sharing: ",
   },
-  "inf:settings:sharing:viewed": {
+  "gm:settings:sharing:viewed": {
     fallback: "Could not save your answer. Please try again.",
     prefix: "Could not save your answer: ",
   },
-  "inf:settings:sharing:ask": {
+  "gm:settings:sharing:ask": {
     fallback: "Could not save your answer. Please try again.",
     prefix: "Could not save your answer: ",
   },
-  "inf:accounts:list": {
+  "gm:accounts:list": {
     fallback: "Could not read your accounts. Please try again.",
     prefix: "Could not read your accounts: ",
   },
-  "inf:accounts:rename": {
+  "gm:accounts:rename": {
     fallback: "Could not rename this account. Please try again.",
     prefix: "Could not rename this account: ",
   },
-  "inf:accounts:pin": {
+  "gm:accounts:pin": {
     fallback: "Could not change which account your helpers prefer. Please try again.",
     prefix: "Could not change which account your helpers prefer: ",
   },
-  "inf:accounts:keep-going": {
+  "gm:accounts:keep-going": {
     fallback: "Could not change whether this account keeps going on credits. Please try again.",
     prefix: "Could not change whether this account keeps going on credits: ",
   },
-  "inf:accounts:allowance-reader": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:accounts:allowance-reader-check": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:accounts:budget": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:accounts:use-on": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:accounts:set-enabled": {
+  "gm:accounts:allowance-reader": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "gm:accounts:allowance-reader-check": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "gm:accounts:budget": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "gm:accounts:use-on": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "gm:accounts:set-enabled": {
     fallback: "Could not pause or resume this account. Please try again.",
     prefix: "Could not pause or resume this account: ",
   },
-  "inf:accounts:remove": {
+  "gm:accounts:remove": {
     fallback: "Could not disconnect this account. Please try again.",
     prefix: "Could not disconnect this account: ",
   },
-  "inf:settings:dictation:set": {
+  "gm:settings:dictation:set": {
     fallback: "Could not save dictation. Please try again.",
     prefix: "Could not save dictation: ",
   },
-  "inf:settings:runbooks:set": {
+  "gm:settings:runbooks:set": {
     fallback: "Could not save this runbook. Please try again.",
     prefix: "",
   },
-  "inf:settings:runbooks:apply": { fallback: m.projectFilesApplyFailed(), prefix: "" },
-  "inf:settings:project-panels:set": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:settings:project-panels:apply": { fallback: m.projectFilesApplyFailed(), prefix: "" },
-  "inf:settings:runbooks:add": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:settings:runbooks:remove": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:settings:personal-resources:set": {
+  "gm:settings:runbooks:apply": { fallback: m.projectFilesApplyFailed(), prefix: "" },
+  "gm:settings:project-panels:set": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "gm:settings:project-panels:apply": { fallback: m.projectFilesApplyFailed(), prefix: "" },
+  "gm:settings:runbooks:add": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "gm:settings:runbooks:remove": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "gm:settings:personal-resources:set": {
     fallback: "Could not save your instructions and skills setting. Please try again.",
     prefix: "",
   },
-  "inf:settings:cost-limit:set": {
+  "gm:settings:cost-limit:set": {
     fallback: "Could not save the cost limit. Please try again.",
     prefix: "",
   },
-  "inf:settings:notifications:set": {
+  "gm:settings:notifications:set": {
     fallback: "Could not save notifications. Please try again.",
     prefix: "Could not save notifications: ",
   },
-  "inf:presence:set": {
+  "gm:presence:set": {
     fallback: "Could not save start-at-login and dock settings. Please try again.",
     prefix: "Could not save start-at-login and dock settings: ",
   },
-  "inf:models:slots:set": {
+  "gm:models:slots:set": {
     fallback: "Could not save model slots. Please try again.",
     prefix: "Could not save model slots: ",
   },
-  "inf:models:slots:reset": {
+  "gm:models:slots:reset": {
     fallback: "Could not reset model slots. Please try again.",
     prefix: "Could not reset model slots: ",
   },
-  "inf:settings:decisions:set": {
+  "gm:settings:decisions:set": {
     fallback: "Could not save the decision model. Please try again.",
     prefix: "Could not save the decision model: ",
   },
-  "inf:decisions:key:set": {
+  "gm:decisions:key:set": {
     fallback: "Could not save the decision model key. Please try again.",
     prefix: "Could not save the decision model key: ",
   },
-  "inf:decisions:key:remove": {
+  "gm:decisions:key:remove": {
     fallback: "Could not remove the decision model key. Please try again.",
     prefix: "Could not remove the decision model key: ",
   },
-  "inf:decisions:use:set": {
+  "gm:decisions:use:set": {
     fallback: "Could not switch the decision model use. Please try again.",
     prefix: "Could not switch the decision model use: ",
   },
-  "inf:retention:purge": {
+  "gm:retention:purge": {
     fallback: "Purge did not complete. Please try again.",
     prefix: "Purge did not complete: ",
   },
-  "inf:retention:delete-outside": {
+  "gm:retention:delete-outside": {
     fallback: "Could not delete it. Please try again.",
     prefix: "Could not delete it: ",
   },
-  "inf:retention:kept-files:set": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:retention:kept-files:remove": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:app:open-kept-files": { fallback: m.settingsRunbooksOpenFailed(), prefix: "" },
-  "inf:keyboard:save": {
+  "gm:retention:kept-files:set": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "gm:retention:kept-files:remove": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "gm:app:open-kept-files": { fallback: m.settingsRunbooksOpenFailed(), prefix: "" },
+  "gm:keyboard:save": {
     fallback: "Could not save these keys. Please try again.",
     prefix: "Could not save these keys: ",
   },
   // The binding's own words already say why the server could not connect.
-  "inf:integrations:add": { fallback: "Could not add this server. Please try again.", prefix: "" },
-  "inf:integrations:configure": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:integrations:sign-in": INTEGRATION_SIGN_IN,
-  "inf:integrations:other-account": INTEGRATION_SIGN_IN,
-  "inf:integrations:sign-in-again": INTEGRATION_SIGN_IN,
-  "inf:integrations:discord": INTEGRATION_SIGN_IN,
+  "gm:integrations:add": { fallback: "Could not add this server. Please try again.", prefix: "" },
+  "gm:integrations:configure": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "gm:integrations:sign-in": INTEGRATION_SIGN_IN,
+  "gm:integrations:other-account": INTEGRATION_SIGN_IN,
+  "gm:integrations:sign-in-again": INTEGRATION_SIGN_IN,
+  "gm:integrations:discord": INTEGRATION_SIGN_IN,
 } as const;
 
 type ReadableRequestChannel = keyof typeof REQUEST_COPY;

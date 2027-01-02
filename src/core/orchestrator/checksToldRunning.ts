@@ -13,7 +13,7 @@ function facts(items: Checked["items"]): Checked["items"] {
   return items.filter((item) => item.name !== BATCH_CHECK || item.state !== "pending");
 }
 
-/** What the crewmate knows once told that the checks of `reading` still run. */
+/** What the helper knows once told that the checks of `reading` still run. */
 export function toldRunningAt(
   reading: Checked,
   watch: Pick<ChecksToldRunning, "since" | "at" | "over">,
@@ -32,7 +32,7 @@ export function toldRunningAt(
 }
 
 /**
- * Whether a reading holds nothing the crewmate was not told at the end of
+ * Whether a reading holds nothing the helper was not told at the end of
  * the version's watch: no check that is new and none whose result changed.
  * A check leaving its CI's queue is still only running. Two checks may share
  * a name, so each told check answers for one read.

@@ -41,7 +41,7 @@ export function headersOnlyRoom(
   return { folded, hidden };
 }
 
-/** INF-609: fold the middle, then reserve one More header for those that cannot fit. */
+/** Fold the middle, then reserve one More header for those that cannot fit. */
 export function railRoom(
   panels: readonly RailRoomPanel[],
   height: number,

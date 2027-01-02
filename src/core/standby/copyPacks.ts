@@ -34,11 +34,11 @@ export class FileUnread extends Error {
 /**
  * Sends the files a copy lacks for a full copy (docs/devices.md, "A full
  * copy"), as a move sends its record: small files many to an order with
- * `inf:standby:pack`, each with its size and SHA-256, a larger one in
+ * `gm:standby:pack`, each with its size and SHA-256, a larger one in
  * pieces, the bytes compressed, and up to `HOME_MOVE_ORDERS_IN_FLIGHT`
  * orders on their way at once. A copy whose version lacks
  * `standby-copy-packs` takes each file as its own blob with
- * `inf:standby:piece`, still several files on their way at once.
+ * `gm:standby:piece`, still several files on their way at once.
  *
  * Each file's size, hash and `known` become those of the bytes that
  * crossed, read once: a small file from one read, a larger one from its
@@ -64,7 +64,7 @@ export class CopySender {
       dir: string;
       /** A file the copy now holds as a blob. */
       crossed: (file: CopyFile) => void;
-      /** The copy was stopped, such as by Can run your first mate turned off there. */
+      /** The copy was stopped, such as by Can run your GM turned off there. */
       stopped: () => boolean;
     },
   ) {}

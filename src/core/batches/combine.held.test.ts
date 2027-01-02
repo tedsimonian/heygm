@@ -40,7 +40,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 vi.setConfig({ testTimeout: 10_000 });
 
 describe("a held batch's fix built on the version that held", () => {
-  // Intent: the captain's approved plan to stop changes bouncing between batches, piece 3:
+  // Intent: the person's approved plan to stop changes bouncing between batches, piece 3:
   // a declared fix can change lines a batch member added or changed, so a repair fixes a
   // collision forward instead of sending a correct change back. The collision is the one a
   // repair met: one change adds a column, another adds the generated page that lists the

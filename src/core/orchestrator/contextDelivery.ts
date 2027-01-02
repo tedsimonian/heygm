@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
 
 /**
- * What one model context has read of the first mate's saved facts
- * (INF-1712, docs/orchestrator-contract.md "What a context carries"): a
+ * What one model context has read of the GM's saved facts
+ * (docs/orchestrator-contract.md "What a context carries"): a
  * context's first input carries every section whole, and each later input
  * carries only the sections, rows and fields that changed since the model
- * read them, with the ones gone named as removed (INF-16819: a changed row
+ * read them, with the ones gone named as removed (a changed row
  * carries its id fields and its changed fields, never itself whole again).
  *
  * The model's view advances only on the backend's read witness
@@ -17,7 +17,7 @@ import { createHash } from "node:crypto";
  * conversation, its transcript as the model read it, keeps the view
  * (`attach`): what that conversation read is still in it.
  *
- * After a fold that complete input is compact (INF-16820): a row that names a
+ * After a fold that complete input is compact: a row that names a
  * `line` goes as that line, in a section of its own, and comes whole the
  * first time what decides it changes. Every other section goes whole, as a
  * new conversation gets it.
@@ -103,13 +103,13 @@ type Offer = {
 const OFFERS_KEPT = 32;
 
 // A complete context says once how a later one reads, so the per-turn "changes" line stays a
-// word (INF-10098); every context after a fold or a restart is complete again. Field-level
-// changes (INF-16819, part 3 of INF-16813's plan): a changed row carries only what changed.
+// word; every context after a fold or a restart is complete again. Field-level
+// changes (part 3 of a plan): a changed row carries only what changed.
 const DELIVERY_LATER =
-  "A later context with delivery changes carries only what changed since the last context you read: a section, row or field not listed there is unchanged. A changed row carries its id fields and only its fields that changed, each replacing that field of the row you hold; a field given as an empty string is now empty; a row you have not read since this complete context comes whole. A time inside a crew row (reported_at, the since-times in line_wait and job, the time in check_back) is as of when that field's words last changed or the row came whole; crew_status reads it now. quota is sent again when an account's state changes, such as running out, coming back, a held reading or a reader offer; its percentages in between are as of when it was sent, and app_state with action refresh-usage reads current usage. removed names row ids no longer current; removed_sections names sections now empty.";
+  "A later context with delivery changes carries only what changed since the last context you read: a section, row or field not listed there is unchanged. A changed row carries its id fields and only its fields that changed, each replacing that field of the row you hold; a field given as an empty string is now empty; a row you have not read since this complete context comes whole. A time inside a studio row (reported_at, the since-times in line_wait and job, the time in check_back) is as of when that field's words last changed or the row came whole; studio_status reads it now. quota is sent again when an account's state changes, such as running out, coming back, a held reading or a reader offer; its percentages in between are as of when it was sent, and app_state with action refresh-usage reads current usage. removed names row ids no longer current; removed_sections names sections now empty.";
 export const DELIVERY_COMPLETE = `complete: every saved section as it stands now; a section not listed is empty. ${DELIVERY_LATER}`;
-// After a fold (INF-16820, part 4 of the same plan): the sections of lines are named here, once.
-export const DELIVERY_COMPACT = `complete, compact after a fold: every saved section as it stands now; a section not listed is empty. crew_lines, open_card_lines and open_ask_lines hold, one line each, the rows of crew, open_cards and open_asks not listed there. project_scopes gives each project's delivery, autonomy and rigor beside its scope, in place of its row in repos. A task in crew_lines is idle, or in the backlog where its waits_on begins so; a wait on its open card lasts only while a decision card listed names that task, and a wait in the heavy-run line is its own heavy run, not started yet. An open card waits on the user unless its state says who else. Words in a line are cut short: read a card or message whole with open_work by card or ask, a project with app_state with action project-settings, and a task as crew_lines_note says. Whole rows beside lines, and the rows of project_scopes and directions, share one set of fields: an empty one is one the row does not have. A row you hold as a line comes whole, once, the first time it changes, and that row takes the line's place; until then the line stands. removed under crew, repos, open_cards or open_asks takes away a line with that id or key too. ${DELIVERY_LATER}`;
+// After a fold (part 4 of the same plan): the sections of lines are named here, once.
+export const DELIVERY_COMPACT = `complete, compact after a fold: every saved section as it stands now; a section not listed is empty. studio_lines, open_card_lines and open_ask_lines hold, one line each, the rows of studio, open_cards and open_asks not listed there. project_scopes gives each project's delivery, autonomy and rigor beside its scope, in place of its row in repos. A task in studio_lines is idle, or in the backlog where its waits_on begins so; a wait on its open card lasts only while a decision card listed names that task, and a wait in the heavy-run line is its own heavy run, not started yet. An open card waits on the user unless its state says who else. Words in a line are cut short: read a card or message whole with open_work by card or ask, a project with app_state with action project-settings, and a task as studio_lines_note says. Whole rows beside lines, and the rows of project_scopes and directions, share one set of fields: an empty one is one the row does not have. A row you hold as a line comes whole, once, the first time it changes, and that row takes the line's place; until then the line stands. removed under studio, repos, open_cards or open_asks takes away a line with that id or key too. ${DELIVERY_LATER}`;
 export const DELIVERY_CHANGES = "changes";
 
 export class ContextDelivery {

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { keptRecoveryWaySchema, recoveryWay, recoveryWaySchema, waitStall } from "./recovery";
 
-// INF-1540's approved B/C: classify facts, not the words "blocked" or "wait".
+// An earlier task's approved B/C: classify facts, not the words "blocked" or "wait".
 describe("recovery facts", () => {
   const wait = {
-    owner: "INF-1539",
+    owner: "HGM-1539",
     end: "The fresh task starts on the inherited branch",
     observation: "The host fix is merged but absent from the installed app",
     cheapestWay: "Start the takeover with branch_from",
@@ -14,9 +14,9 @@ describe("recovery facts", () => {
     expect(waitStall({ ...wait, end: undefined })?.kind).toBe("wait-without-end");
     expect(waitStall(wait)).toBeUndefined();
     expect(waitStall(wait, wait)?.kind).toBe("repeated-wait");
-    expect(waitStall({ ...wait, observation: "INF-1539 started" }, wait)).toBeUndefined();
+    expect(waitStall({ ...wait, observation: "HGM-1539 started" }, wait)).toBeUndefined();
   });
-  it("marks moves from their hold basis, keeping sign-in captain-owned", () => {
+  it("marks moves from their hold basis, keeping sign-in person-owned", () => {
     const move = {
       action: "Take the named way",
       approach: "workaround" as const,
@@ -40,7 +40,7 @@ describe("recovery facts", () => {
       needsConsent: true,
     });
   });
-  it("INF-1554 F7: passing a hold and choosing a stronger model stay captain-owned regardless of basis", () => {
+  it("HGM-1554 F7: passing a hold and choosing a stronger model stay person-owned regardless of basis", () => {
     for (const approach of ["pass-hold", "stronger-model", undefined] as const) {
       for (const hold of ["waits", "checks", "escalation", "sign-in"] as const) {
         expect(
@@ -56,9 +56,9 @@ describe("recovery facts", () => {
     }
   });
 
-  // Source: R6 of INF-1644, "rejects legitimate reports across the supported boundary".
-  it("reads a hold or approach this build does not know as the captain's, never as a refusal", () => {
-    // INF-1688 retired the repair limit; a same-major build from before it can still name it.
+  // Source: R6 of an earlier task, "rejects legitimate reports across the supported boundary".
+  it("reads a hold or approach this build does not know as the person's, never as a refusal", () => {
+    // An earlier task retired the repair limit; a same-major build from before it can still name it.
     const way = {
       action: "Push one more repair",
       approach: "workaround",

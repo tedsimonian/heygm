@@ -1,5 +1,5 @@
 // Intent: Your devices shows a computer on the Tailscale app as on Tailscale, from
-// the private-network address it reports to the first mate's computer (docs/devices.md,
+// the private-network address it reports to the GM's computer (docs/devices.md,
 // "Who is on Tailscale").
 import type { NetworkInterfaceInfo } from "node:os";
 import { COMPUTER_PRIVATE_NETWORK_CHANGE, type TailscaleStatus } from "@shared/tailscale";
@@ -37,7 +37,7 @@ describe("holdsPrivateNetwork", () => {
 });
 
 describe("tailscaleReport", () => {
-  it("adds the private network only for a first mate's computer that lists the change", () => {
+  it("adds the private network only for a GM's computer that lists the change", () => {
     expect(tailscaleReport(OFF, [COMPUTER_PRIVATE_NETWORK_CHANGE], () => true)).toEqual([
       OFF,
       { privateNetwork: true },

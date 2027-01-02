@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createWindowsSecretClipboard, type WindowsClipboardCalls } from "./windowsSecretClipboard";
 
-// Intent: INF-6315's approved plan - Copy value puts the value on this
+// Intent: An approved plan - Copy value puts the value on this
 // computer's clipboard with the formats that keep it out of clipboard history
 // and off the cloud clipboard, never leaves the text without them, and clears
 // it after its time only while the clipboard still holds it

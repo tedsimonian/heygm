@@ -3,10 +3,10 @@ import * as m from "./i18n/messages.generated.ts";
 import { type Said, saidSchema } from "./i18n/said.ts";
 
 /**
- * The delivery facts a done close records (INF-3169's plan, piece 2;
+ * The delivery facts a done close records (a plan, piece 2;
  * docs/task-record.md, "One close as done"): each fact the close could
  * read about where the work went, marked as checked by the app, as stated
- * by the first mate, or as unread when the app could not read it. A fact
+ * by the GM, or as unread when the app could not read it. A fact
  * the app cannot read is recorded as unread and never stops the close.
  */
 export type DeliveryFactBasis = "checked" | "stated" | "unread";
@@ -24,7 +24,7 @@ export type DeliveryFactKind =
   | "answer"
   /** The open parts that stay planned. */
   | "parts"
-  /** A release or result the first mate named. */
+  /** A release or result the GM named. */
   | "evidence";
 
 export type DeliveryFact = {
@@ -63,7 +63,7 @@ export function deliveryFactsOf(data: Record<string, unknown> | undefined): Deli
 }
 
 /**
- * A delivery fact as the task record shows it (INF-3169's plan, piece 3):
+ * A delivery fact as the task record shows it (a plan, piece 3):
  * its English, the fact that English was worded from, and how the app knows
  * it. The kind stays on the close event.
  */

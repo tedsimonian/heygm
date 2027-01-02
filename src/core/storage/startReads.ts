@@ -52,7 +52,7 @@ export type StartReads = {
  * shows since `boardSince`. Each finds its rows' pages in the system's file
  * cache then, also after the computer restarts, when it holds none of them.
  * Without this, the sweep held the main thread 0.6 s on a record of 1,600
- * live tasks then, and one turn of the board's read 0.5 s (INF-17647).
+ * live tasks then, and one turn of the board's read 0.5 s.
  */
 export function startReadsAhead(db: AppDatabase, boardSince: number): StartReads {
   const thread = sqliteThread();

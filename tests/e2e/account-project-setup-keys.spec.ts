@@ -39,7 +39,7 @@ async function launchWithClaude(existing: readonly (typeof logins)[number][] = [
   });
 }
 
-test("INF-8793: the next account asks once, with All projects selected and a keyboard checklist", async () => {
+test("the next account asks once, with All projects selected and a keyboard checklist", async () => {
   const launched = await launchWithClaude();
   try {
     const { page } = launched;
@@ -58,7 +58,7 @@ test("INF-8793: the next account asks once, with All projects selected and a key
     await pressKey(chip, "Enter");
     await expect(list.locator("[data-account-row]")).toHaveCount(2);
     const added = list.locator("[data-account-row]").nth(1);
-    // INF-10309: the question names the new account and sits in its row's
+    // The question names the new account and sits in its row's
     // block, its legend starting where the row's name does.
     const label = await added
       .locator("[data-account-name]")
@@ -129,7 +129,7 @@ test("INF-8793: the next account asks once, with All projects selected and a key
   }
 });
 
-test("INF-8793: Add project asks only about limited accounts, with no permission preselected", async () => {
+test("Add project asks only about limited accounts, with no permission preselected", async () => {
   const launched = await launchWithClaude(logins);
   try {
     const { page } = launched;

@@ -1,7 +1,7 @@
 import type { EventSeam } from "../eventSeam";
 import type { HostCapabilities } from "../host";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
-import type { FirstmateAgent } from "../orchestrator/firstmateAgent";
+import type { GmAgent } from "../orchestrator/gmAgent";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import type { AppDatabase } from "../storage/db";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskService } from "../tasks/taskService";
@@ -19,8 +19,8 @@ export function startHomeObserve({
   tasks,
   settings,
   repos,
-  firstmate,
-  crewmateTranscript,
+  gm,
+  helperTranscript,
   supervisor,
   eventSeam,
 }: {
@@ -29,11 +29,11 @@ export function startHomeObserve({
   tasks: TaskService;
   settings: SettingsStore;
   repos: RepoRegistry;
-  firstmate: Pick<FirstmateAgent, "isBusy" | "modelRef" | "sessionFile">;
-  crewmateTranscript: NonNullable<
-    ConstructorParameters<typeof ObserveService>[0]["crewmateTranscript"]
+  gm: Pick<GmAgent, "isBusy" | "modelRef" | "sessionFile">;
+  helperTranscript: NonNullable<
+    ConstructorParameters<typeof ObserveService>[0]["helperTranscript"]
   >;
-  supervisor: Pick<CrewSupervisor, "cards">;
+  supervisor: Pick<StudioSupervisor, "cards">;
   eventSeam: Pick<EventSeam, "attachObserve">;
 }): ObserveService {
   const observe = new ObserveService({
@@ -47,11 +47,11 @@ export function startHomeObserve({
     settings,
     repos,
     liveStatus: () => ({
-      firstmateBusy: firstmate.isBusy(),
-      firstmateModel: firstmate.modelRef(),
-      firstmateSessionFile: firstmate.sessionFile(),
+      gmBusy: gm.isBusy(),
+      gmModel: gm.modelRef(),
+      gmSessionFile: gm.sessionFile(),
     }),
-    crewmateTranscript,
+    helperTranscript,
     cardThreads: (sessionId) => supervisor.cards.observeThreads(sessionId),
   });
   eventSeam.attachObserve((event) => observe.onEvent(event));

@@ -28,7 +28,7 @@ export function activateAddedOneActive(
 
 /**
  * Clears the active pin when a one-active provider's active account is paused,
- * leaving none active until the captain chooses one. A provider that keeps one
+ * leaving none active until the person chooses one. A provider that keeps one
  * account (`keepsOneAccount`) offers no choice, so resuming its account makes
  * it active again.
  */

@@ -3,13 +3,13 @@ import { join } from "node:path";
 import { BATCH_CHECK } from "@shared/batches";
 import { inLanguage } from "@shared/i18n/current";
 import { englishOf, wordedLine } from "@shared/i18n/said";
-import { CREWMATE_TAB_VIA } from "@shared/provenance";
+import { HELPER_TAB_VIA } from "@shared/provenance";
 import { DROP_BEFORE_START, DROPPED_BEFORE_START_ACTIVITY } from "@shared/recordDrop";
 import { type TaskActivityLine, type TaskEventView, taskEventKindSchema } from "@shared/tasks";
-import { CAPTAIN_COMMAND, THROUGH_THE_COMMAND, THROUGH_THE_VOICE } from "@shared/through";
+import { PERSON_COMMAND, THROUGH_THE_COMMAND, THROUGH_THE_VOICE } from "@shared/through";
 import { describe, expect, it } from "vitest";
-import { CREWMATE_TAB_STEER_LEAD } from "../orchestrator/captainWakes";
-import { crewmateRenewedNote } from "../orchestrator/crewSession";
+import { HELPER_TAB_STEER_LEAD } from "../orchestrator/personWakes";
+import { helperRenewedNote } from "../orchestrator/studioSession";
 import { renderWake, replyWordsSpan, type TypedWake } from "../orchestrator/wakes";
 import {
   ACTIVITY_PLACES,
@@ -39,28 +39,28 @@ const folds = (events: TaskEventView[]) =>
   ]);
 
 describe("the record's condensed activity", () => {
-  it("keeps check facts without a separate current verdict while leaving old event data intact (INF-1555 F12)", () => {
+  it("keeps check facts without a separate current verdict while leaving old event data intact (HGM-1555 F12)", () => {
     const checks = {
       headSha: "pr604-version",
       absenceDeclared: false,
       items: [{ name: "unit-tests", state: "failure" }],
     };
     const events = [
-      event("ci", "CI red", { ci: "red", checks, crewVerdict: "ready" }),
-      event("ci", "CI red", { ci: "red", checks, crewVerdict: "red" }),
+      event("ci", "CI red", { ci: "red", checks, studioVerdict: "ready" }),
+      event("ci", "CI red", { ci: "red", checks, studioVerdict: "red" }),
     ];
     expect(read(events)).toEqual([["ci", "Checks: failed."]]);
-    expect(events.map((event) => event.data?.crewVerdict)).toEqual(["ready", "red"]);
+    expect(events.map((event) => event.data?.studioVerdict)).toEqual(["ready", "red"]);
   });
 
-  it("folds host chores and non-terminal status under the row they led to, keeping what the crew and the captain said", () => {
+  it("folds host chores and non-terminal status under the row they led to, keeping what the studio and the person said", () => {
     const events = [
       event("note", "a warm working copy was reused"),
       event("briefed", "Complete pinned scope with long card and report history"),
-      event("note", "left a note for the user", null, "crewmate"),
+      event("note", "left a note for the user", null, "helper"),
       event("status", "starting", { gate: null }),
       event("status", "held until the reset", { gate: { kind: "quota-reset" } }),
-      event("ask", "how is it going?", null, "captain"),
+      event("ask", "how is it going?", null, "person"),
       event("status", "dropped - not needed", { status: "dropped", reason: "cancelled" }),
     ];
     expect(read(events)).toEqual([
@@ -82,7 +82,7 @@ describe("the record's condensed activity", () => {
         event("status", "Waiting: openrouter/meter-1, the model named for this task.", {
           said: fact,
         }),
-        event("ask", "how is it going?", null, "captain"),
+        event("ask", "how is it going?", null, "person"),
       ],
       label,
     );
@@ -108,7 +108,7 @@ describe("the record's condensed activity", () => {
     ]);
   });
 
-  it("reads a reply the captain typed under a card as the captain's words and the card's title", () => {
+  it("reads a reply the person typed under a card as the person's words and the card's title", () => {
     const reply: TypedWake = {
       facts: {
         kind: "thread-reply",
@@ -117,7 +117,7 @@ describe("the record's condensed activity", () => {
       },
     };
     const text = renderWake(reply);
-    const steer = (data: Record<string, unknown>) => event("steered", text, data, "captain");
+    const steer = (data: Record<string, unknown>) => event("steered", text, data, "person");
     const words = replyWordsSpan(reply);
     expect(words).toBeDefined();
     const titles = (cardId: string) =>
@@ -142,37 +142,37 @@ describe("the record's condensed activity", () => {
     expect(replyWordsSpan("Rebase on main first.")).toBeUndefined();
   });
 
-  it("reads a line the captain typed in the Crewmate tab as his own words", () => {
+  it("reads a line the person typed in the Helper tab as his own words", () => {
     const typed: TypedWake = {
-      facts: { kind: "crewmate-tab-line", words: "keep the toggle reachable with Tab" },
+      facts: { kind: "helper-tab-line", words: "keep the toggle reachable with Tab" },
     };
     const text = renderWake(typed);
     const words = replyWordsSpan(typed);
-    // The crewmate is told it was typed in the tab, then his words verbatim.
-    expect(text.startsWith(CREWMATE_TAB_STEER_LEAD)).toBe(true);
+    // The helper is told it was typed in the tab, then his words verbatim.
+    expect(text.startsWith(HELPER_TAB_STEER_LEAD)).toBe(true);
     expect(words && text.slice(words.from, words.to)).toBe("keep the toggle reachable with Tab");
     expect(
       condenseActivity(
-        [event("steered", text, { via: CREWMATE_TAB_VIA, cardId: null, words }, "captain")],
+        [event("steered", text, { via: HELPER_TAB_VIA, cardId: null, words }, "person")],
         label,
       ).map((row) => row.text),
     ).toEqual(["You told the random guy: keep the toggle reachable with Tab"]);
   });
 
-  it("names the panel a move came from, when a panel made it on the captain's click (FI3-1014 piece 4)", () => {
+  it("names the panel a move came from, when a panel made it on the person's click", () => {
     expect(
       read([
         event(
           "note",
           "You queued this task. It starts by itself when nothing holds it.",
           { startPolicy: "when-ready", via: "task-card", panel: "Task desk" },
-          "captain",
+          "person",
         ),
         event(
           "note",
           "You moved this task back to the backlog. It waits for your word.",
           { startPolicy: "on-request", via: "task-card" },
-          "captain",
+          "person",
         ),
       ]),
     ).toEqual([
@@ -184,7 +184,7 @@ describe("the record's condensed activity", () => {
     ]);
   });
 
-  it("says a move to another model by the models' names, and why when the backend moved it (FI3-967)", () => {
+  it("says a move to another model by the models' names, and why when the backend moved it", () => {
     const named = (model: string) =>
       ({
         "anthropic-claude/claude-opus-5-5": "Claude Opus 5.5",
@@ -211,14 +211,14 @@ describe("the record's condensed activity", () => {
     ]);
   });
 
-  it("reads a captain drop of unstarted work as who closed it, from the typed fact", () => {
+  it("reads a person drop of unstarted work as who closed it, from the typed fact", () => {
     expect(
       read([
         event(
           "status",
           "dropped - No longer wanted",
           { status: "dropped", reason: "cancelled", [DROP_BEFORE_START]: true },
-          "captain",
+          "person",
         ),
       ]),
     ).toEqual([["status", DROPPED_BEFORE_START_ACTIVITY]]);
@@ -226,8 +226,8 @@ describe("the record's condensed activity", () => {
 
   it("reads historical check results and folds repeats without reviving an allowance", () => {
     const events = [
-      event("pr_opened", "Pushed the branch fm/task-ab12 to origin", {
-        changeLabel: "fm/task-ab12",
+      event("pr_opened", "Pushed the branch heygm/task-ab12 to origin", {
+        changeLabel: "heygm/task-ab12",
       }),
       event("ci", "CI red", { ci: "red", ciRounds: 1 }),
       event("ci", "CI red", { ci: "red", ciRounds: 1 }),
@@ -236,14 +236,14 @@ describe("the record's condensed activity", () => {
       event("ci", "CI red", { ci: "red", ciRounds: 2 }),
     ];
     expect(read(events)).toEqual([
-      ["pr_opened", "Pushed the branch fm/task-ab12."],
-      ["ci", "The checks failed on branch fm/task-ab12, recorded round 1."],
-      ["ci", "The checks are running on branch fm/task-ab12."],
-      ["ci", "The checks failed on branch fm/task-ab12, recorded round 2."],
+      ["pr_opened", "Pushed the branch heygm/task-ab12."],
+      ["ci", "The checks failed on branch heygm/task-ab12, recorded round 1."],
+      ["ci", "The checks are running on branch heygm/task-ab12."],
+      ["ci", "The checks failed on branch heygm/task-ab12, recorded round 2."],
     ]);
     expect(folds(events)[2]?.[1]).toEqual([
-      "The checks failed on branch fm/task-ab12, recorded round 1.",
-      "The checks failed on branch fm/task-ab12.",
+      "The checks failed on branch heygm/task-ab12, recorded round 1.",
+      "The checks failed on branch heygm/task-ab12.",
     ]);
   });
 
@@ -265,10 +265,10 @@ describe("the record's condensed activity", () => {
     const events = [
       event("dispatched", "helper 3 started", { assignee: "helper 3", model: null }),
       event("note", "dependencies installed", { news: false }),
-      event("progress", "Tests pass; writing it up.", null, "crewmate"),
-      event("report", "Intent\nFix it.\nWhat changed\nFixed the search. More.", {}, "crewmate"),
-      event("progress", "Rebased.", null, "crewmate"),
-      event("report", "Rebased and green.", { summary: "Rebased; green again." }, "crewmate"),
+      event("progress", "Tests pass; writing it up.", null, "helper"),
+      event("report", "Intent\nFix it.\nWhat changed\nFixed the search. More.", {}, "helper"),
+      event("progress", "Rebased.", null, "helper"),
+      event("report", "Rebased and green.", { summary: "Rebased; green again." }, "helper"),
     ];
     expect(read(events)).toEqual([
       ["dispatched", "The random guy started."],
@@ -283,12 +283,12 @@ describe("the record's condensed activity", () => {
     ]);
   });
 
-  it("folds what the crewmate did under the row it led to, and what it did since under the newest row", () => {
+  it("folds what the helper did under the row it led to, and what it did since under the newest row", () => {
     const events = [
       event("dispatched", "helper 3 started", { assignee: "helper 3" }),
-      event("progress", "The journey opens the panel too early.", null, "crewmate"),
-      event("progress", "Passes alone; running it three times.", null, "crewmate"),
-      event("report", "It passed three runs.", { summary: "It passed three runs." }, "crewmate"),
+      event("progress", "The journey opens the panel too early.", null, "helper"),
+      event("progress", "Passes alone; running it three times.", null, "helper"),
+      event("report", "It passed three runs.", { summary: "It passed three runs." }, "helper"),
     ];
     const [dispatched, found, rerun, report] = events.map((each) => each.at) as [
       number,
@@ -333,15 +333,15 @@ describe("the record's condensed activity", () => {
     const events = [
       event("pr_opened", "opened #965", { prNumber: 965, changeLabel: "#965", prUrl: page }),
       event("ci", "CI red", { ci: "red" }),
-      event("progress", "Fixed the lint the checks found on #965.", null, "crewmate"),
-      event("progress", "Read #9650 and #977 for context.", null, "crewmate"),
+      event("progress", "Fixed the lint the checks found on #965.", null, "helper"),
+      event("progress", "Read #9650 and #977 for context.", null, "helper"),
       event("merged", `Merged #965 on GitHub. ${page}`, { status: "done", reason: "merged" }),
     ];
     const waitedOn = {
       ...event("merged", "merged", { prNumber: 977 }),
       from: {
         id: "other",
-        key: "FI3-9",
+        key: "PI3-9",
         change: "#977",
         changeUrl: "https://github.com/o/r/pull/977",
       },
@@ -362,27 +362,27 @@ describe("the record's condensed activity", () => {
       // The host's receipt names the pull request once, linked, not its address.
       ["Merged pull request #965.", "pull request #965", page],
       [
-        "FI3-9, which this task waits for, merged pull request #977.",
+        "PI3-9, which this task waits for, merged pull request #977.",
         "pull request #977",
         "https://github.com/o/r/pull/977",
       ],
     ]);
   });
 
-  // INF-3676: a computer that controls the first mate names the first mate's computer where
-  // the record's own words say this computer, and leaves the captain's and a crewmate's alone.
-  it("marks the lines in the first mate's computer's own words, never the captain's or a crewmate's", () => {
+  // A computer that controls the GM names the GM's computer where
+  // the record's own words say this computer, and leaves the person's and a helper's alone.
+  it("marks the lines in the GM's computer's own words, never the person's or a helper's", () => {
     const events = [
       event("note", "a warm working copy on this computer was reused", { news: false }),
       event("note", "No sign-in for harbour.example is saved on this computer.", { news: true }),
-      event("progress", "Checked the soundings on this computer.", null, "crewmate"),
-      event("ask", "Keep it on this computer.", null, "captain"),
-      event("note", "Moved it back to this computer.", { news: true }, "firstmate"),
+      event("progress", "Checked the soundings on this computer.", null, "helper"),
+      event("ask", "Keep it on this computer.", null, "person"),
+      event("note", "Moved it back to this computer.", { news: true }, "gm"),
       event("steered", "Carry on with the soundings.", null, "supervisor"),
     ];
     const unblocked = {
       ...event("status", "done", { status: "done", reason: "merged" }),
-      from: { id: "other", key: "FI3-9" },
+      from: { id: "other", key: "PI3-9" },
       relation: "blocker" as const,
     };
     const marked = (line: TaskActivityLine) => [line.text, line.saidHere === true];
@@ -401,7 +401,7 @@ describe("the record's condensed activity", () => {
       ["Keep it on this computer.", false, []],
       ["Moved it back to this computer.", true, []],
       ["Carry on with the soundings.", true, []],
-      ["FI3-9, which this task waits for, closed.", true, []],
+      ["PI3-9, which this task waits for, closed.", true, []],
     ]);
   });
 
@@ -409,23 +409,23 @@ describe("the record's condensed activity", () => {
     for (const data of [
       { prNumber: 12, changeLabel: "#12" },
       { prNumber: 12, changeLabel: "#12", prUrl: "http://example.test/pull/12" },
-      { changeLabel: "fm/task-ab12" },
+      { changeLabel: "heygm/task-ab12" },
     ]) {
       const rows = condenseActivity([event("pr_opened", "opened", data)], label);
       expect(rows.map((row) => row.change)).toEqual([undefined]);
     }
   });
 
-  it("folds what the crewmate did only under the task's own rows, never under another task's", () => {
+  it("folds what the helper did only under the task's own rows, never under another task's", () => {
     const events = [
       event("dispatched", "helper 3 started", { assignee: "helper 3" }),
-      event("progress", "Reading the log.", null, "crewmate"),
+      event("progress", "Reading the log.", null, "helper"),
     ];
     const [started, reading] = events.map((each) => each.at) as [number, number];
     const blocker = {
       ...event("merged", "merged", { prNumber: 9 }),
       at: started + 10,
-      from: { id: "other", key: "FI3-9" },
+      from: { id: "other", key: "PI3-9" },
       relation: "blocker" as const,
     };
     const rows = condenseActivity(events, label, {
@@ -442,7 +442,7 @@ describe("the record's condensed activity", () => {
     ]);
   });
 
-  // INF-15848, after outside issue #2119: a project whose repository uses
+  // After outside issue #2119: a project whose repository uses
   // SHA-256 names its commits with 64 hex digits, and the record names a
   // reviewed version of one by its first seven, as it does a SHA-1 commit.
   it("names a SHA-256 project's reviewed version by its first seven digits", () => {
@@ -484,28 +484,28 @@ describe("the record's condensed activity", () => {
       TaskEventView["actor"],
     ][] = [];
     for (const kind of taskEventKindSchema.options) {
-      shapes.push([kind, null, "host"], [kind, null, "crewmate"]);
+      shapes.push([kind, null, "host"], [kind, null, "helper"]);
     }
     shapes.push(
       ["note", { news: true }, "host"],
-      ["note", { news: false }, "crewmate"],
+      ["note", { news: false }, "helper"],
       ["note", { servedModel: "openai/gpt-6-sol" }, "host"],
       ["status", { status: "done" }, "host"],
-      ["status", { status: "dropped", [DROP_BEFORE_START]: true }, "captain"],
+      ["status", { status: "dropped", [DROP_BEFORE_START]: true }, "person"],
       ["ci", { ci: "green" }, "host"],
       ["ci", { ci: "green" }, "host"],
       ["ci", { ci: "no-pr" }, "host"],
-      ["progress", null, "crewmate"],
-      ["report", { summary: "Done." }, "crewmate"],
-      ["steered", { words: { from: 0, to: 3 }, cardId: "c" }, "captain"],
-      ["pr_opened", { prNumber: 4 }, "crewmate"],
+      ["progress", null, "helper"],
+      ["report", { summary: "Done." }, "helper"],
+      ["steered", { words: { from: 0, to: 3 }, cardId: "c" }, "person"],
+      ["pr_opened", { prNumber: 4 }, "helper"],
     );
     const minor = shapes.filter(([kind, data]) => ACTIVITY_PLACES[kind] === "folded" && !data);
     const rest = shapes.filter((shape) => !minor.includes(shape));
     const orders = [shapes, [...shapes].reverse(), [...minor, ...rest], minor];
     for (const order of orders) {
       const events = order.map(([kind, data, actor]) => event(kind, `${kind} text`, data, actor));
-      // What the crewmate did: before each event, at some, and after the last.
+      // What the helper did: before each event, at some, and after the last.
       const actions = events.flatMap(({ at }, index) => [
         { at: at - 500, text: `action ${index} before` },
         ...(index % 3 === 0 ? [{ at, text: `action ${index} at` }] : []),
@@ -538,8 +538,8 @@ describe("the record's condensed activity", () => {
 /** French typography's no-break space, inside « » and before a colon. */
 const NBSP = " ";
 
-// Intent: INF-15271's goal - a task record's Activity tab shows its own event
-// lines, such as created "..." and crewmate started., in the window's
+// Intent: An earlier task's goal - a task record's Activity tab shows its own event
+// lines, such as created "..." and helper started., in the window's
 // language, while agents' reads keep English. Each line the reader words
 // itself carries a fact whose English is the line agents read.
 describe("the record's own event lines in the window's language", () => {
@@ -568,7 +568,7 @@ describe("the record's own event lines in the window's language", () => {
       );
       return row && [row.text, inLanguage("de", () => wordedLine(row))];
     };
-    const told = { via: CREWMATE_TAB_VIA, words: { from: 0, to: 6 } };
+    const told = { via: HELPER_TAB_VIA, words: { from: 0, to: 6 } };
     expect(say("art", "dispatched", {}, "started")).toEqual([
       "The art guy started.",
       "Der Grafik-Typ hat gestartet.",
@@ -588,7 +588,7 @@ describe("the record's own event lines in the window's language", () => {
 
   // Saved-line contract: walk the published kinds, including a note from the real restart writer.
   it("keeps every event kind factual, verbatim or evidence, and words each producer in the reader's language", () => {
-    const line = crewmateRenewedNote({ from: "old", changed: ["instructions"] });
+    const line = helperRenewedNote({ from: "old", changed: ["instructions"] });
     expect(line).toEqual({
       text: "It moved to a new conversation, because the global instructions and skills its earlier one started with changed. The earlier one is kept.",
       said: { m: "taskRecordRenewedPersonal" },
@@ -604,11 +604,11 @@ describe("the record's own event lines in the window's language", () => {
       ask: ["Check the practice release", null],
       answered: ["Use the full checklist.", null],
       briefed: ["Check both computers.", null],
-      dispatched: ["started", "recordStartedCrewmateNamed"],
+      dispatched: ["started", "recordStartedHelperNamed"],
       steered: [
         "Check Linux too.",
-        "recordToldCrewmateNamed",
-        { via: CREWMATE_TAB_VIA, words: { from: 0, to: "Check Linux too.".length } },
+        "recordToldHelperNamed",
+        { via: HELPER_TAB_VIA, words: { from: 0, to: "Check Linux too.".length } },
       ],
       progress: ["Checked the Linux build.", null],
       report: ["Both builds passed.", null],
@@ -620,8 +620,8 @@ describe("the record's own event lines in the window's language", () => {
         "recordClosedBeforeStart",
         { status: "dropped", [DROP_BEFORE_START]: true },
       ],
-      linked: ["Waits on INF-12", null],
-      unlinked: ["No longer waits on INF-12", null],
+      linked: ["Waits on HGM-12", null],
+      unlinked: ["No longer waits on HGM-12", null],
       moved: ["Moved to the Mac", null],
       pr_opened: ["PR #612", "recordOpenedPullRequest", { prNumber: 612, changeLabel: "#612" }],
       ci: ["Checks passed.", "recordChecksPassed", { ci: "green" }],
@@ -635,12 +635,12 @@ describe("the record's own event lines in the window's language", () => {
       escalated: ["The build needs a choice.", null],
       review: ["No findings.", null],
       cap_reset: ["The allowance reset.", null],
-      replied: ["Both passed.", "recordCrewmateRepliedUntitledNamed"],
+      replied: ["Both passed.", "recordHelperRepliedUntitledNamed"],
     };
     for (const kind of taskEventKindSchema.options) {
       const [text, message, data] = fixtures[kind];
       const lines = condenseActivity(
-        [event(kind, text, data, kind === "status" || kind === "steered" ? "captain" : "crewmate")],
+        [event(kind, text, data, kind === "status" || kind === "steered" ? "person" : "helper")],
         named,
       );
       if (kind === "briefed" || kind === "decided") {
@@ -656,7 +656,7 @@ describe("the record's own event lines in the window's language", () => {
     }
     {
       const tab: TypedWake = {
-        facts: { kind: "crewmate-tab-line", words: "Check the Linux build too." },
+        facts: { kind: "helper-tab-line", words: "Check the Linux build too." },
       };
       const reply: TypedWake = {
         facts: {
@@ -669,7 +669,7 @@ describe("the record's own event lines in the window's language", () => {
       const rows = condenseActivity(
         [
           event("created", 'created "Check the practice release on both computers"', {
-            key: "INF-12",
+            key: "HGM-12",
             kind: "work",
             status: "queued",
           }),
@@ -681,8 +681,8 @@ describe("the record's own event lines in the window's language", () => {
           event(
             "steered",
             renderWake(tab),
-            { via: CREWMATE_TAB_VIA, cardId: null, words: replyWordsSpan(tab) },
-            "captain",
+            { via: HELPER_TAB_VIA, cardId: null, words: replyWordsSpan(tab) },
+            "person",
           ),
           event("note", "Moved from Opus 5.5 to Sonnet 5.5", {
             servedModel: "anthropic/claude-sonnet-5-5",
@@ -692,15 +692,15 @@ describe("the record's own event lines in the window's language", () => {
             "steered",
             renderWake(reply),
             { via: "thread", cardId: "card-7", words: replyWordsSpan(reply) },
-            "captain",
+            "person",
           ),
           event(
             "replied",
             "The flush is faster by a minute on the Mac.",
             { cardId: "card-7" },
-            "crewmate",
+            "helper",
           ),
-          event("replied", "Merge the flush first.", {}, "firstmate"),
+          event("replied", "Merge the flush first.", {}, "gm"),
           event("pr_opened", `PR #612 ${page}`, {
             prNumber: 612,
             changeLabel: "#612",
@@ -739,16 +739,16 @@ describe("the record's own event lines in the window's language", () => {
               [DROP_BEFORE_START]: true,
               through: THROUGH_THE_COMMAND,
             },
-            "captain",
+            "person",
           ),
         ],
         named,
       );
       expect(rows.map((row) => row.text)).toEqual([
-        `${DROPPED_BEFORE_START_ACTIVITY} From ${CAPTAIN_COMMAND}.`,
+        `${DROPPED_BEFORE_START_ACTIVITY} From ${PERSON_COMMAND}.`,
       ]);
       expect(french(rows)).toEqual([
-        `Vous avez fermé cette tâche avant son démarrage. Depuis ${CAPTAIN_COMMAND}.`,
+        `Vous avez fermé cette tâche avant son démarrage. Depuis ${PERSON_COMMAND}.`,
       ]);
     }
     {
@@ -769,7 +769,7 @@ describe("the record's own event lines in the window's language", () => {
             words: replyWordsSpan(reply),
             through: THROUGH_THE_VOICE,
           },
-          "captain",
+          "person",
         );
       };
       const rows = condenseActivity(
@@ -791,7 +791,7 @@ describe("the record's own event lines in the window's language", () => {
     }
   });
 
-  // INF-15287: the checks lines read in the window's language too, a
+  // The checks lines read in the window's language too, a
   // reading's tally included, while the line agents read stays English in a
   // home that speaks another language.
   const check = (name: string, state: string, more: Record<string, boolean> = {}) => ({
@@ -871,8 +871,8 @@ describe("the record's own event lines in the window's language", () => {
   it("words every state a reading counts on a branch, what kept it from being whole, and a reading of one check", () => {
     const branch = condenseActivity(
       [
-        event("pr_opened", "Pushed the branch fm/task-ab12 to origin", {
-          changeLabel: "fm/task-ab12",
+        event("pr_opened", "Pushed the branch heygm/task-ab12 to origin", {
+          changeLabel: "heygm/task-ab12",
         }),
         event("ci", "CI red", {
           ci: "red",
@@ -905,12 +905,12 @@ describe("the record's own event lines in the window's language", () => {
       named,
     );
     expect(branch.map((row) => row.text)).toEqual([
-      "Pushed the branch fm/task-ab12.",
-      "Checks: 1 passed · 1 failed · 1 error · 1 cancelled · 1 timed out · 2 needs a decision · 1 did not start · 1 out of date · 1 skipped · 1 neutral · 1 running · 1 required, not reported · 2 waiting to be started · 1 allowed to fail · cannot read all checks: rate limited on branch fm/task-ab12.",
+      "Pushed the branch heygm/task-ab12.",
+      "Checks: 1 passed · 1 failed · 1 error · 1 cancelled · 1 timed out · 2 needs a decision · 1 did not start · 1 out of date · 1 skipped · 1 neutral · 1 running · 1 required, not reported · 2 waiting to be started · 1 allowed to fail · cannot read all checks: rate limited on branch heygm/task-ab12.",
     ]);
     expect(branch.map((row) => inLanguage("de", () => wordedLine(row)))).toEqual([
-      "Branch fm/task-ab12 gepusht.",
-      "Überprüfungen bei Branch fm/task-ab12: 1 erfolgreich · 1 fehlgeschlagen · 1 Fehler · 1 abgebrochen · 1 Zeit überschritten · 2 brauchen eine Entscheidung · 1 nicht gestartet · 1 veraltet · 1 übersprungen · 1 neutral · 1 laufend · 1 erforderlich, nicht gemeldet · 2 warten auf Start · 1 Fehlschlag erlaubt · nicht alle Überprüfungen lesbar: rate limited.",
+      "Branch heygm/task-ab12 gepusht.",
+      "Überprüfungen bei Branch heygm/task-ab12: 1 erfolgreich · 1 fehlgeschlagen · 1 Fehler · 1 abgebrochen · 1 Zeit überschritten · 2 brauchen eine Entscheidung · 1 nicht gestartet · 1 veraltet · 1 übersprungen · 1 neutral · 1 laufend · 1 erforderlich, nicht gemeldet · 2 warten auf Start · 1 Fehlschlag erlaubt · nicht alle Überprüfungen lesbar: rate limited.",
     ]);
     const alone = condenseActivity(
       [
@@ -932,13 +932,13 @@ describe("the record's own event lines in the window's language", () => {
     ]);
   });
 
-  // INF-16391: a check its CI has not started reads as waiting in its CI's
+  // A check its CI has not started reads as waiting in its CI's
   // queue on the checks line, in the window's language too.
   it("words checks waiting in their CI's queue apart from running ones", () => {
     const rows = condenseActivity(
       [
-        event("pr_opened", "Pushed the branch fm/task-ab12 to origin", {
-          changeLabel: "fm/task-ab12",
+        event("pr_opened", "Pushed the branch heygm/task-ab12 to origin", {
+          changeLabel: "heygm/task-ab12",
         }),
         event("ci", "CI pending", {
           ci: "pending",
@@ -965,18 +965,18 @@ describe("the record's own event lines in the window's language", () => {
       named,
     );
     expect(rows.map((row) => row.text)).toEqual([
-      "Pushed the branch fm/task-ab12.",
-      "Checks: 1 passed · 2 waiting in its CI's queue · 1 running on branch fm/task-ab12.",
-      "Checks: waiting in its CI's queue on branch fm/task-ab12.",
+      "Pushed the branch heygm/task-ab12.",
+      "Checks: 1 passed · 2 waiting in its CI's queue · 1 running on branch heygm/task-ab12.",
+      "Checks: waiting in its CI's queue on branch heygm/task-ab12.",
     ]);
     expect(rows.map((row) => inLanguage("de", () => wordedLine(row)))).toEqual([
-      "Branch fm/task-ab12 gepusht.",
-      "Überprüfungen bei Branch fm/task-ab12: 1 erfolgreich · 2 warten in der Warteschlange seiner CI · 1 laufend.",
-      "Überprüfungen bei Branch fm/task-ab12: wartet in der Warteschlange seiner CI.",
+      "Branch heygm/task-ab12 gepusht.",
+      "Überprüfungen bei Branch heygm/task-ab12: 1 erfolgreich · 2 warten in der Warteschlange seiner CI · 1 laufend.",
+      "Überprüfungen bei Branch heygm/task-ab12: wartet in der Warteschlange seiner CI.",
     ]);
   });
 
-  // INF-16315's goal: a reading's counts read grammatically for every count in
+  // An earlier task's goal: a reading's counts read grammatically for every count in
   // Polish and Russian, and agree with the feminine word for a check in French,
   // Spanish and Portuguese (Brazil). The counts pick each language's forms:
   // Polish 1, 2-4 and 22 apart from 5, 12 and 21; Russian 1 and 21 apart from
@@ -1074,7 +1074,7 @@ describe("the record's own event lines in the window's language", () => {
   });
 });
 
-describe("another task's lines in the window's language (INF-15288)", () => {
+describe("another task's lines in the window's language", () => {
   /** Another task's event as the record reads it, saved before lines saved facts. */
   const from = (
     view: TaskEventView,
@@ -1086,8 +1086,8 @@ describe("another task's lines in the window's language (INF-15288)", () => {
   it("words what happened to a linked task from its typed facts, and keeps a line it knows nothing of", () => {
     const concerned = [
       from(
-        event("linked", 'waits for "Check the practice release" (INF-12)', { type: "blocks" }),
-        "INF-9",
+        event("linked", 'waits for "Check the practice release" (HGM-12)', { type: "blocks" }),
+        "HGM-9",
         "waiter",
       ),
       from(
@@ -1095,49 +1095,49 @@ describe("another task's lines in the window's language (INF-15288)", () => {
           status: "dropped",
           reason: "cancelled",
         }),
-        "INF-14",
+        "HGM-14",
         "part",
       ),
       from(
         event("status", "superseded", { status: "dropped", reason: "superseded", replacedBy: "r" }),
-        "INF-3",
+        "HGM-3",
         "replaced",
       ),
       from(
         event("merged", "merged", { status: "done", reason: "merged" }),
-        "INF-6",
+        "HGM-6",
         "replacement",
         {
-          from: { id: "r", key: "INF-6", change: "#977" },
-          via: "INF-3",
+          from: { id: "r", key: "HGM-6", change: "#977" },
+          via: "HGM-3",
         },
       ),
-      from(event("note", "could not merge", { refused: "INF-12" }), "INF-9", "waiter"),
-      from(event("escalated", "moved to a stronger model", null), "INF-14", "part"),
+      from(event("note", "could not merge", { refused: "HGM-12" }), "HGM-9", "waiter"),
+      from(event("escalated", "moved to a stronger model", null), "HGM-14", "part"),
     ];
     const rows = condenseActivity([], label, {
       concerned,
-      keyOf: (id) => (id === "r" ? "INF-6" : undefined),
+      keyOf: (id) => (id === "r" ? "HGM-6" : undefined),
     });
     expect(rows.map((row) => row.text)).toEqual([
-      "INF-9 waits for this task.",
-      "INF-14, a part of this task, was dropped: The release moved to next week.",
-      "INF-3, which this task replaced, was dropped: INF-6 replaces it.",
-      "INF-6, which replaced INF-3, merged pull request #977.",
-      "INF-9, which waits for this task, could not merge.",
-      "INF-14: moved to a stronger model",
+      "HGM-9 waits for this task.",
+      "HGM-14, a part of this task, was dropped: The release moved to next week.",
+      "HGM-3, which this task replaced, was dropped: HGM-6 replaces it.",
+      "HGM-6, which replaced HGM-3, merged pull request #977.",
+      "HGM-9, which waits for this task, could not merge.",
+      "HGM-14: moved to a stronger model",
     ]);
     expect(rows.map((row) => row.said && englishOf(row.said))).toEqual([
       ...rows.slice(0, 5).map((row) => row.text),
       undefined,
     ]);
     expect(inLanguage("fr", () => rows.map((row) => wordedLine(row)))).toEqual([
-      "INF-9 attend cette tâche.",
-      `INF-14, une partie de cette tâche, a été écartée${NBSP}: The release moved to next week.`,
-      `INF-3, que cette tâche a remplacée, a été écartée${NBSP}: INF-6 la remplace.`,
-      "INF-6, qui a remplacé INF-3, a fusionné la demande de tirage #977.",
-      "INF-9, qui attend cette tâche, n’a pas pu être fusionnée.",
-      "INF-14: moved to a stronger model",
+      "HGM-9 attend cette tâche.",
+      `HGM-14, une partie de cette tâche, a été écartée${NBSP}: The release moved to next week.`,
+      `HGM-3, que cette tâche a remplacée, a été écartée${NBSP}: HGM-6 la remplace.`,
+      "HGM-6, qui a remplacé HGM-3, a fusionné la demande de tirage #977.",
+      "HGM-9, qui attend cette tâche, n’a pas pu être fusionnée.",
+      "HGM-14: moved to a stronger model",
     ]);
   });
 });

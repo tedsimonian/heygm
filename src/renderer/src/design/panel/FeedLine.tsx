@@ -2,7 +2,7 @@ import type React from "react";
 
 /**
  * The line's kind color, in the feed's language: neutral is the quiet
- * default, `you` is the captain's own violet, and ok/warn/danger are real
+ * default, `you` is the person's own violet, and ok/warn/danger are real
  * state (never decoration).
  */
 export type FeedLineTone = "neutral" | "info" | "ok" | "warn" | "danger" | "you";
@@ -25,7 +25,7 @@ const toneColors: Record<FeedLineTone, string> = {
   ok: "var(--ok)",
   warn: "var(--warn)",
   danger: "var(--danger)",
-  you: "var(--captain)",
+  you: "var(--person)",
 };
 
 /**

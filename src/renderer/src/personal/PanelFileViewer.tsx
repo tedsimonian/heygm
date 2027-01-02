@@ -7,7 +7,7 @@ import { giveFocusBack } from "../plugins/frames/frameFocus";
 /**
  * A file a panel's server kept, shown in the app's own viewer
  * (docs/personal-panels.md, "Files a panel shows"): a page of the panel asks
- * with `props.files.show(id)`, which opens it here only from the captain's
+ * with `props.files.show(id)`, which opens it here only from the person's
  * own click or key in that page (`framePanelActions`). The panel's frame
  * never loads the file: the viewer reads it through the core, from that
  * panel's own kept files alone. The view opens before anything shows, so a
@@ -50,7 +50,7 @@ export async function showPanelFile(
 
 /**
  * Closes the shown file, if any. A window whose control goes off shows none
- * of the first mate's files (docs/view.md, "A computer that cannot control").
+ * of the GM's files (docs/view.md, "A computer that cannot control").
  */
 export function closePanelFile(): void {
   if (showing) set(null);

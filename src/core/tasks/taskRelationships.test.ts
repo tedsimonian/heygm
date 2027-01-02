@@ -7,7 +7,7 @@ import { TaskGraphRefusal } from "./taskGraph";
 import { TASK_RELATIONSHIP_RULES, type TaskRelationshipKind } from "./taskRelationships";
 import { TaskService } from "./taskService";
 
-// INF-1296 piece 2, the captain's approved plan B: parent, dependencies,
+// The person's approved plan B: parent, dependencies,
 // basis, branch source and retry provenance behind one checked relationship
 // contract, each kind keeping its own rule, and "good e2e test coverage to
 // ensure exsiting users don't get regressed during this migration".
@@ -42,7 +42,7 @@ describe("the relationship contract", () => {
         });
       else {
         seedTask(tasks, { id, title: kind, status: "queued" });
-        tasks.graph.link(named.id, id, kind, "firstmate");
+        tasks.graph.link(named.id, id, kind, "gm");
       }
       return tasks.graph.listReady().some((record) => record.id === id);
     };
@@ -69,14 +69,14 @@ describe("the relationship contract", () => {
       status: "queued",
       shape: { kind: "fix" },
     });
-    tasks.updateFields(step.id, { basis: a.key }, "firstmate");
-    tasks.updateFields(step.id, { basis: b.key }, "firstmate");
+    tasks.updateFields(step.id, { basis: a.key }, "gm");
+    tasks.updateFields(step.id, { basis: b.key }, "gm");
     const bases = tasks.archive
       .recordedReferences(step.id)
       .filter((reference) => reference.kind === "basis");
     expect(bases).toMatchObject([{ ref: b.key }]);
     expect(bases.map((reference) => tasks.graph.referenceTarget(reference)?.id)).toEqual([b.id]);
-    expect(() => tasks.updateFields(step.id, { basis: step.key }, "firstmate")).toThrow(
+    expect(() => tasks.updateFields(step.id, { basis: step.key }, "gm")).toThrow(
       "A task cannot be its own basis.",
     );
     // A branch source is in the same project, and names a task.
@@ -100,7 +100,7 @@ describe("the relationship contract", () => {
     ).toThrow('Unknown escalate_from "SCR-999"');
     expect(tasks.get("across")).toBeUndefined();
     expect(tasks.get("nowhere")).toBeUndefined();
-    tasks.updateFields(step.id, { basis: "" }, "firstmate");
+    tasks.updateFields(step.id, { basis: "" }, "gm");
     expect(tasks.get(step.id)?.shape).toEqual({ kind: "fix" });
     expect(tasks.archive.recordedReferences(step.id)).toEqual([]);
   });
@@ -287,7 +287,7 @@ describe("the migration of an older release's relationships", () => {
       prompt: "p",
       repoId: null,
       shape: { kind: "implement", basis: plan.key },
-      actor: "captain",
+      actor: "person",
     });
     const lines = exportTaskRecords(tasks, 1);
     const build = JSON.parse(lines.find((line) => line.includes('"id":"build"')) ?? "{}");
@@ -298,7 +298,7 @@ describe("the migration of an older release's relationships", () => {
         kind: "basis",
         ref: plan.key,
         targetId: plan.id,
-        actor: "captain",
+        actor: "person",
         recordedAt: expect.any(Number),
       },
     ]);

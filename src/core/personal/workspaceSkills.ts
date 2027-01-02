@@ -9,14 +9,14 @@ import { renderAppToolMentions } from "../axi/appToolWords";
  * The app-owned skills in the personal workspace (talk-to-personalize Step
  * 3, docs/personal-panels.md).
  *
- * The crewmate that personalizes the app discovers `.claude/skills/` in the
- * workspace it works in, exactly as a crewmate working on the app discovers
+ * The helper that personalizes the app discovers `.claude/skills/` in the
+ * workspace it works in, exactly as a helper working on the app discovers
  * the repo's. Two kinds of skill land there:
  *
  * - `heygm-design`, the app's OWN design skill, copied from the
  *   self-source tree. Not a summary of it, and not a second copy maintained
- *   by hand: the same files, so the crewmate personalizing the app follows
- *   the same rules as the crewmate building it, and a change to the design
+ *   by hand: the same files, so the helper personalizing the app follows
+ *   the same rules as the helper building it, and a change to the design
  *   system reaches both at once.
  * - the authoring skills (`resources/personal-workspace/skills/`): how to
  *   write a panel, and one per data source.

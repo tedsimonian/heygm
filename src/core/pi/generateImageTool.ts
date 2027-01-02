@@ -1,10 +1,10 @@
 import { Type } from "typebox";
 import { MAX_REFERENCES } from "../image/pictureFiles";
-import { callWithSignal, crewmateTool, stringEnum } from "../session/tools";
+import { callWithSignal, helperTool, stringEnum } from "../session/tools";
 import { IMAGE_BACKGROUNDS, IMAGE_SIZES } from "./codexImage";
 
 /**
- * A crewmate's picture tool (INF-11689's and INF-12002's approved plans;
+ * A helper's picture tool (an earlier task's and an approved plans;
  * docs/image-generation.md): one picture through the person's Codex plan
  * or Grok subscription, written as a new PNG or JPEG in the working copy or
  * task folder. Served only while an account here may make pictures and its
@@ -13,8 +13,8 @@ import { IMAGE_BACKGROUNDS, IMAGE_SIZES } from "./codexImage";
  */
 export const GENERATE_IMAGE_TOOL_NAME = "generate_image";
 
-// i18n-exempt: a tool definition served to the crewmate's model
-export const GENERATE_IMAGE_TOOL = crewmateTool({
+// i18n-exempt: a tool definition served to the helper's model
+export const GENERATE_IMAGE_TOOL = helperTool({
   name: GENERATE_IMAGE_TOOL_NAME,
   label: "Make a picture",
   description: `Make one picture through the person's Codex plan (OpenAI) or Grok subscription (xAI) and save it as a new PNG or JPEG; Grok makes only opaque JPEGs. Only the prompt and the references you name leave your conversation, to that service. For a change, call again with the picture as a reference and a new path.`,

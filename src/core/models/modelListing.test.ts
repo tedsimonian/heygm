@@ -109,7 +109,7 @@ describe("what a live check fails on", () => {
     }
   });
 
-  // GPT-6.2 Sol and Astra (OpenAI, 2026-11-17): the captain chose to let
+  // GPT-6.2 Sol and Astra (OpenAI, 2026-11-17): the person chose to let
   // pi.dev's overlay bring them and keep the starting levels. The served ids
   // are pi.dev's Codex list read that day plus the two GPT-6.2 ids a Pro
   // account's own Codex list named, which is what the overlay serves once
@@ -143,7 +143,7 @@ describe("what a live check fails on", () => {
     expect(Object.keys(held).sort()).toEqual(["gpt-6-astra", "gpt-6.1-sol"]);
   });
 
-  // INF-3678: pi.dev's overlay began serving claude-fable-5.2 for Copilot
+  // pi.dev's overlay began serving claude-fable-5.2 for Copilot
   // and the live probe failed a merge batch on the 5.1 starter. These are
   // Copilot's ids as that overlay served them.
   it("holds Copilot's Fable 5.1 starter back from the overlay's Fable 5.2 with its reason", () => {
@@ -252,9 +252,9 @@ describe("what a live check fails on", () => {
   });
 
   // The models HeyGM serves from a Google AI plan's Antigravity offer
-  // (INF-8670, with Orchestrators hidden per INF-9508); the three Gemini 4
-  // starters follow the captain's words on INF-9032, and the Claude models
-  // list in no level (captain, #982: "default assignments from antigravity
+  // (with Orchestrators hidden per an earlier task); the three Gemini 4
+  // starters follow the person's words on an earlier task, and the Claude models
+  // list in no level (person, #982: "default assignments from antigravity
   // should be just the gemini models").
   it("passes Antigravity's offer with its Gemini 4 starters and lists its Claude rows", () => {
     const served = [

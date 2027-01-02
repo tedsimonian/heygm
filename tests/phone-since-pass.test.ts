@@ -10,7 +10,7 @@ import {
 } from "../scripts/affected-phone";
 import { AFFECTED_REQUEST_TITLE, lastPass, type PhoneRun } from "../scripts/phone-last-pass";
 
-// Fix 4 of the daily velocity review, the captain's "After a pass, let a phone request find its last pass itself and
+// Fix 4 of the daily velocity review, the person's "After a pass, let a phone request find its last pass itself and
 // compare words and test edits only since that pass".
 
 // The phone's message lines a diff adds or removes, by the message each names.
@@ -112,7 +112,7 @@ describe("a phone request finding its last pass", () => {
 });
 
 describe("a phone request after a pass whose change no longer edits a test file", () => {
-  // Fix 6 of the Dec 5 daily velocity review, the captain's "Stop a phone request after a pass from repeating every
+  // Fix 6 of the Dec 5 daily velocity review, the person's "Stop a phone request after a pass from repeating every
   // part when a changed UI test file is missing from its test diff", restoring docs/testing.md's "checks only the
   // parts the change's own edits since that version reach". Request 47457320437 checked 3e85a1bc against its pass at
   // 39e76c91. Between them the branch was rebuilt on a batch version that already carried its edits to the cards-form
@@ -120,7 +120,7 @@ describe("a phone request after a pass whose change no longer edits a test file"
   // fixture keeps the test diff that request read, both files' diffs from the pass to now as git read them (empty: the
   // files are as they passed), and the test files it read at 3e85a1bc.
   const fixture = JSON.parse(
-    readFileSync("tests/fixtures/phone-changes/inf-9365-since-pass.json", "utf8"),
+    readFileSync("tests/fixtures/phone-changes/hgm-9365-since-pass.json", "utf8"),
   ) as { testDiff: string; passDiffs: Record<string, string>; testFiles: Record<string, string> };
   const tests = "ios/HeyGM/HeyGMUITests/";
   const form = `${tests}PhoneJourney+CardsForm.swift`;
@@ -197,7 +197,7 @@ describe("an edit git draws from another line after the branch was brought up to
   // fixture keeps both of git's diffs whole and, of the file on each side, the entry with the ones beside it.
   type Version = { edit: string } & EditSides;
   const { lastPass, now } = JSON.parse(
-    readFileSync("tests/fixtures/phone-changes/inf-17263-redrawn.json", "utf8"),
+    readFileSync("tests/fixtures/phone-changes/hgm-17263-redrawn.json", "utf8"),
   ) as { lastPass: Version; now: Version };
 
   it("counts no file whose edit is the one that passed", () => {

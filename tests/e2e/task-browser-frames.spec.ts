@@ -3,14 +3,14 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import type { CrewmateBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
+import type { HelperBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { measured } from "./perf";
 import { closeSite } from "./taskBrowser";
 
 /**
- * A crewmate's browser on a page whose form sits in a frame from another
+ * A helper's browser on a page whose form sits in a frame from another
  * site (docs/task-browser.md, "Frames" and "A passkey request"): the shop's
  * page is served by `localhost`, its payment frame by `127.0.0.1`, two
  * sites, so the browser runs the frame apart from the page, as a payment
@@ -18,7 +18,7 @@ import { closeSite } from "./taskBrowser";
  */
 
 const shop = (framePort: number) =>
-  // biome-ignore lint/plugin/e2e-frame-door: the site's own frame is this journey's subject, read by the crewmate's browser, never by the spec.
+  // biome-ignore lint/plugin/e2e-frame-door: the site's own frame is this journey's subject, read by the helper's browser, never by the spec.
   `<!doctype html><title>Shop</title>
 <style>body{font:18px sans-serif;padding:20px}iframe{width:520px;height:300px;border:2px solid #888}</style>
 <h1>Checkout</h1><p id="focus">waiting</p>
@@ -56,7 +56,7 @@ document.getElementById('passkey').addEventListener('click', () => {
 // This journey drives the real core delegate and Electron host inside the
 // hermetic launcher; the small bundle is test-only, as in
 // task-browser-actions.spec.ts.
-test("a crewmate fills a form in a frame from another site, and a passkey request ends at once", async ({
+test("a helper fills a form in a frame from another site, and a passkey request ends at once", async ({
   browserName,
 }, info) => {
   void browserName;
@@ -108,7 +108,7 @@ test("a crewmate fills a form in a frame from another site, and a passkey reques
       },
       { bundle, dir },
     );
-    const call = async (method: keyof CrewmateBrowser, input: unknown = {}) => {
+    const call = async (method: keyof HelperBrowser, input: unknown = {}) => {
       const result = await launched.app.evaluate(
         async (_electron, args) => {
           const probe = (globalThis as typeof globalThis & { __framesProbe: TaskBrowsers })
@@ -131,7 +131,7 @@ test("a crewmate fills a form in a frame from another site, and a passkey reques
       if (!found) throw new Error(`No ref for ${name}: ${outline}`);
       return found;
     };
-    // The crewmate opens the frame's site first, so the page may load it as a frame.
+    // The helper opens the frame's site first, so the page may load it as a frame.
     await call("navigate", { url: frameUrl });
     await call("navigate", { url: shopUrl });
     // The frame's document reads under a line naming its site, its controls with refs.
@@ -163,7 +163,7 @@ test("a crewmate fills a form in a frame from another site, and a passkey reques
       })
       .toContain("Sent for Ada Lovelace");
     // A passkey request inside the frame ends before a second has passed on
-    // the frame's own clock, as not allowed, and the crewmate is told.
+    // the frame's own clock, as not allowed, and the helper is told.
     await call("act", { action: "click", ref: ref("Sign in with a passkey") });
     await expect
       .poll(async () => {
@@ -180,9 +180,9 @@ test("a crewmate fills a form in a frame from another site, and a passkey reques
     await call("close");
   } finally {
     writeFileSync(info.outputPath("frames-transcript.txt"), transcript.join("\n\n"));
-    if (process.env.FM_FRAMES_EVIDENCE)
+    if (process.env.GM_FRAMES_EVIDENCE)
       writeFileSync(
-        join(process.env.FM_FRAMES_EVIDENCE, "frames-transcript.txt"),
+        join(process.env.GM_FRAMES_EVIDENCE, "frames-transcript.txt"),
         transcript.join("\n\n"),
       );
     await launched.app.evaluate(() =>

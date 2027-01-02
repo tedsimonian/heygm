@@ -11,8 +11,8 @@ export type CustomTokenConnection = {
 /**
  * One computer's enabled custom connections that connect with a token
  * command and have no allowance reader yet, from its account rows and its
- * custom connections as it holds or reports them: what the first mate's
- * allowance line lists beside Claude Code access so the first mate can
+ * custom connections as it holds or reports them: what the GM's
+ * allowance line lists beside Claude Code access so the GM can
  * offer a reader (docs/quota.md, "Offering a reader"), by one rule on every
  * computer.
  */

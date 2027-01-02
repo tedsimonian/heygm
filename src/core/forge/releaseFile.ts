@@ -2,7 +2,7 @@ import { lstatSync, realpathSync } from "node:fs";
 import { basename, join, relative, sep } from "node:path";
 
 /**
- * A release file a crewmate names on `github_write` (`docs/forge.md`, "Release
+ * A release file a helper names on `github_write` (`docs/forge.md`, "Release
  * files"). The path is relative to the task's working copy. A link anywhere
  * on the way is refused, and so is anything that is not a regular file.
  * The byte cap is GitHub's own release-asset limit, which also covers this
@@ -64,7 +64,7 @@ export type LocatedReleaseFile = {
 
 /**
  * The regular file `path` names inside the working copy, or why it cannot
- * be sent. `path` is the crewmate's, relative to the working copy.
+ * be sent. `path` is the helper's, relative to the working copy.
  */
 export function releaseFileIn(
   folder: string | null | undefined,

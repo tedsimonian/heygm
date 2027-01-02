@@ -16,7 +16,7 @@ import type { ReworkVerdict } from "./reworkHold";
 
 /**
  * What asks a held card to reach the stage: its writer's close-out, a
- * recheck after a record change or the tick, or the captain showing it.
+ * recheck after a record change or the tick, or the person showing it.
  */
 type ReleaseAsk = "close-out" | "recheck" | "shown";
 
@@ -26,14 +26,14 @@ export type CardReleaseOps = {
   scheduleBroadcast(): void;
   flushBroadcast(): void;
   saveCard(card: Card): void;
-  /** Whether the card holds an answer from the Firstmate or the crewmate (`CardThreads`). */
-  firstmateAnswers(card: Card): boolean;
-  crewmateAnswers(card: Card, taskId: string): boolean;
+  /** Whether the card holds an answer from the GM or the helper (`CardThreads`). */
+  gmAnswers(card: Card): boolean;
+  helperAnswers(card: Card, taskId: string): boolean;
 };
 
 /**
  * When a card reaches the stage (docs/card-threads.md "When a card reaches
- * the stage"): an author's close-out releases what it held, a captain's
+ * the stage"): an author's close-out releases what it held, a person's
  * reply holds a card until its answer, and a reworked merge card waits for
  * its new version's checks. `CardService` composes it over the same open
  * cards, stage and evidence.
@@ -52,12 +52,12 @@ export class CardRelease {
 
   /**
    * An author closed out (docs/card-threads.md "When a card reaches the
-   * stage"): a crewmate's `report` or its idle, the Firstmate's turn end.
+   * stage"): a helper's `report` or its idle, the GM's turn end.
    * Each of its cards that waited on it reaches the stage - one off it comes
    * up, one on it redraws with the newer write, one put aside that its author
-   * wrote on comes back - unless the captain's reply or a rework holds it.
-   * A report releases only a crewmate's new cards: one the captain already
-   * had on the stage waits for its turn's end, to come back once (INF-926).
+   * wrote on comes back - unless the person's reply or a rework holds it.
+   * A report releases only a helper's new cards: one the person already
+   * had on the stage waits for its turn's end, to come back once.
    */
   closeOut(author: CardAuthorRef, reason: CloseOut): void {
     let moved = false;
@@ -65,9 +65,9 @@ export class CardRelease {
     const key = authorKey(author);
     for (const card of [...this.cards.values()]) {
       const mine =
-        author.kind === "firstmate"
-          ? this.ops.firstmateAnswers(card)
-          : this.ops.crewmateAnswers(card, author.taskId);
+        author.kind === "gm"
+          ? this.ops.gmAnswers(card)
+          : this.ops.helperAnswers(card, author.taskId);
       // Someone else's held write - a revision, or an answer it named -
       // moves the stage with its own writer's turn end, never with an
       // unrelated turn of the card's author (docs/card-threads.md, "Shared
@@ -86,13 +86,13 @@ export class CardRelease {
   }
 
   /**
-   * A crewmate's task left (`retireTaskCards`): what it wrote on other
+   * A helper's task left (`retireTaskCards`): what it wrote on other
    * cards reaches the stage now, as its turn's end would have released it.
    * A cancelled, failed or settled turn ends with no close-out of its own,
-   * and the card's author can never release it (INF-3307's audit, row 2).
+   * and the card's author can never release it (an earlier task's audit, row 2).
    */
   writerLeft(taskId: string): void {
-    const writer = authorKey({ kind: "crewmate", taskId });
+    const writer = authorKey({ kind: "helper", taskId });
     const released: string[] = [];
     for (const id of this.stage.heldBy(writer)) {
       const card = this.cards.get(id);
@@ -129,12 +129,12 @@ export class CardRelease {
     const answer =
       card.lifecycleId !== undefined &&
       this.host.cardStore.unreleasedAnswer(card.id, card.lifecycleId);
-    // The captain put the card aside while its author's newer write - a
+    // The person put the card aside while its author's newer write - a
     // revision or an answer - waited here, so he never saw it: it comes
-    // back with it, the same as a write on a card already aside (INF-1472).
+    // back with it, the same as a write on a card already aside.
     const written = wrote || shown !== undefined || answer;
     // A write that asks what the stage last showed, with no line since,
-    // leaves it where the captain put it (INF-11335).
+    // leaves it where the person put it.
     const quiet =
       !answer &&
       card.lifecycleId !== undefined &&
@@ -145,7 +145,7 @@ export class CardRelease {
       card = back;
     }
     if (card.awaiting === "close-out") {
-      // A reworked merge card held for its checks stays as the captain left it (INF-6241).
+      // A reworked merge card held for its checks stays as the person left it.
       const showed = this.release(card, reason, ask);
       if (!showed && aside) this.ops.saveCard({ ...card, minimized: true });
       const { forChecks, forCritique } = this.stage.of(card);
@@ -171,9 +171,9 @@ export class CardRelease {
     return true;
   }
 
-  /** A crewmate's card revised on the stage: Recommend defaults' untouched picks follow it. */
+  /** A helper's card revised on the stage: Recommend defaults' untouched picks follow it. */
   private recommendAgain(card: Card): void {
-    if (card.author === "crewmate") this.host.recommendAgain?.(card);
+    if (card.author === "helper") this.host.recommendAgain?.(card);
   }
 
   private broadcastReleased(released: readonly string[]): void {
@@ -181,7 +181,7 @@ export class CardRelease {
     for (const id of released) this.host.broadcastThread?.(this.ops.thread(id));
   }
 
-  /** Whether the stage has shown the captain this lifecycle of a card. */
+  /** Whether the stage has shown the person this lifecycle of a card. */
   private reachedStage(card: Card): boolean {
     return (
       card.lifecycleId !== undefined &&
@@ -190,27 +190,27 @@ export class CardRelease {
   }
 
   /**
-   * A card off the stage reaches it. A crewmate's card records the moment
+   * A card off the stage reaches it. A helper's card records the moment
    * and the close-out that released it on its task's timeline: its first
    * arrival is the `card_raised` it always was, and a return after the
-   * captain's reply says so, so the replay can count a late return.
+   * person's reply says so, so the replay can count a late return.
    */
   release(card: Card, reason: CloseOut, ask: ReleaseAsk = "close-out"): boolean {
-    // A story note waits for its task's merge, not its author (INF-2533):
+    // A story note waits for its task's merge, not its author:
     // `releaseMerged` shows it once a settle merged it.
     if (card.awaiting === "close-out" && this.host.holdsUntilMerge?.(card)) {
       this.stage.hold(card, { forMerge: true });
       return false;
     }
     // A reworked merge card waits for its new version's checks, not its
-    // author (INF-6241): `recheckHeld` returns it once nothing holds it.
+    // author: `recheckHeld` returns it once nothing holds it.
     const verdict = card.awaiting === "close-out" ? this.host.reworkHold?.(card) : undefined;
     if (verdict) {
       this.holdRework(card, verdict);
       return false;
     }
     // A plan card sent away for its critique waits for it, not its author;
-    // the captain showing it brings it now (docs/delivery-rigor.md,
+    // the person showing it brings it now (docs/delivery-rigor.md,
     // "Critiquing a plan").
     if (
       card.awaiting === "close-out" &&
@@ -237,45 +237,45 @@ export class CardRelease {
     // record sees it back. After the stage lets go: the record write
     // rechecks held cards.
     this.host.critiqueBack?.(shown);
-    if (card.author !== "crewmate" || !card.taskId) return true;
-    // A plan card back from its critique is the captain's to answer, as
+    if (card.author !== "helper" || !card.taskId) return true;
+    // A plan card back from its critique is the person's to answer, as
     // one back after a reply is: never a first arrival Decide automatically takes.
     const returned =
       critiqued === true ||
-      this.host.cardStore.messages(card.id).some((message) => message.who === "captain");
+      this.host.cardStore.messages(card.id).some((message) => message.who === "person");
     this.host.tasks.capture.recordCardRaised(card.taskId, {
       cardId: card.id,
       kind: cardWord(card),
       title: card.title,
-      actor: "crewmate",
+      actor: "helper",
       closeOut: reason,
       ...(returned ? { returned } : {}),
       ...(before ? { heldFor: before } : {}),
     });
     // Only a first arrival in a running app is chosen: a card back after the
-    // captain's reply is theirs to answer, whatever the setting, and a card
+    // person's reply is theirs to answer, whatever the setting, and a card
     // released at boot reaches the stage before the supervisor
-    // that would resolve it exists and its crewmate's process is gone
+    // that would resolve it exists and its helper's process is gone
     // (docs/fleet.md, "Decision cards").
     if (!returned && reason !== "restart") this.host.chooseAutomatically?.(shown);
     return true;
   }
 
   /**
-   * A card was shown (`show-card`): a crewmate's write that waits for its
+   * A card was shown (`show-card`): a helper's write that waits for its
    * close-out reaches the stage now, run as the per-card idle close-out so
    * its revision lines reach the thread too. That is a new card held off the
-   * stage (INF-8284: a crewmate that raises a card mid-turn may not close out
-   * for a long time), or a crewmate's edit of a card already on the stage
-   * that the stage still draws at its earlier version (the captain's choice
-   * on INF-8285's review, so a mid-turn step revised in place shows). A
+   * stage (a helper that raises a card mid-turn may not close out
+   * for a long time), or a helper's edit of a card already on the stage
+   * that the stage still draws at its earlier version (the person's choice
+   * on a review, so a mid-turn step revised in place shows). A
    * story note still waits for its merge. A card on the stage in a wait of
-   * its own - one the captain replied under, a reworked merge card among
-   * them - keeps waiting for its crewmate's turn end (INF-926, INF-797).
+   * its own - one the person replied under, a reworked merge card among
+   * them - keeps waiting for its helper's turn end.
    */
   shown(cardId: string): void {
     const card = this.cards.get(cardId);
-    if (card?.author !== "crewmate") return;
+    if (card?.author !== "helper") return;
     const held = onStage(card)
       ? card.awaiting === undefined && this.stage.of(card).shown !== undefined
       : card.awaiting === "close-out";
@@ -290,7 +290,7 @@ export class CardRelease {
     this.stage.hold(card, { forChecks: hold });
     // The note says the card waits for its new version's checks: a reply
     // answered with no push, or a push with no checks to run, returns once
-    // the crewmate's work ends, unnoted.
+    // the helper's work ends, unnoted.
     if (checking && card.taskId && !this.reworkNoted(card.taskId, card))
       this.host.tasks.note(card.taskId, said("taskNoteReworkHeld", { title: card.title }), {
         news: false,
@@ -305,9 +305,9 @@ export class CardRelease {
   }
 
   /**
-   * Return each reworked merge card nothing holds any longer (INF-6241):
+   * Return each reworked merge card nothing holds any longer:
    * after a record change, a read, or the tick, with no author turn needed.
-   * A card whose captain replied again waits for that answer first.
+   * A card whose person replied again waits for that answer first.
    */
   recheckHeld(reason: CloseOut = "idle"): void {
     const released: string[] = [];
@@ -334,11 +334,11 @@ export class CardRelease {
 
   /**
    * Whether a merge card of the task waits on its change's version: under
-   * a captain's reply, or held for its new version's checks (INF-6241).
+   * a person's reply, or held for its new version's checks.
    */
   awaitsVersion(taskId: string): boolean {
     for (const card of this.cards.values()) {
-      if (card.taskId !== taskId || card.author !== "crewmate") continue;
+      if (card.taskId !== taskId || card.author !== "helper") continue;
       if (this.stage.of(card).forChecks) return true;
       if (card.awaiting === "answer" && card.actions.some((action) => mergeEffectOf(action)))
         return true;
@@ -347,7 +347,7 @@ export class CardRelease {
   }
 
   /**
-   * Hold a card, waiting on `awaiting`. A captain's reply (`answer`) never
+   * Hold a card, waiting on `awaiting`. A person's reply (`answer`) never
    * moves the card: it stays shown, stamped `sentBackAt`, until close-out
    * (docs/card-threads.md). The write runs in the caller's transaction; the
    * stack moves once it committed (`applyHold`).

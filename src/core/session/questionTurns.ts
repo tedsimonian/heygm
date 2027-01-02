@@ -1,6 +1,6 @@
 import type { CutOff } from "@shared/authFailure";
 import { isCustomApiProvider } from "@shared/customApi";
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import { backendForProvider } from "@shared/providers";
 import type { ModelsCatalogView, Slot } from "@shared/quota";
 import type { ModelRuntime } from "../pi/types";
@@ -17,7 +17,7 @@ export const QUESTION_TIMEOUT_MS = 15_000;
 export type QuestionUsage = {
   accountId?: string;
   model?: { provider: string; id: string };
-  usage: FmUsage;
+  usage: GmUsage;
   /** A request no accounting reader had a record for, kept for Observe alone (`observed` on turn_end). */
   observed?: true;
 };
@@ -37,7 +37,7 @@ export type QuestionTurn = (
 export type QuestionPinState = "ready" | "fallback" | "held";
 
 export type QuestionTurnsOptions = {
-  /** A neutral cwd for the stateless session (the firstmate home). */
+  /** A neutral cwd for the stateless session (the gm home). */
   homeDir: string;
   /**
    * The routable pool, already narrowed to the slotted pool by the caller,
@@ -342,7 +342,7 @@ export class QuestionTurns {
 
   /**
    * Whether the model's backend has a factory to answer on. Antigravity's
-   * runs crewmates only, so it never answers a question
+   * runs helpers only, so it never answers a question
    * (docs/antigravity-client.md).
    */
   private answers(model: { provider: string }): boolean {

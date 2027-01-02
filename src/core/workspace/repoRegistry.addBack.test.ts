@@ -117,7 +117,7 @@ describe("RepoRegistry adding back a removed project", () => {
     ).toMatchObject({ name: "field-notes-2" });
   });
 
-  it("links the folder in place when the captain picks it in the projects folder", async () => {
+  it("links the folder in place when the person picks it in the projects folder", async () => {
     const registry = registryOn();
     const origin = await remote();
     const first = await registry.setup({ kind: "clone", origin });

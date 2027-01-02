@@ -9,9 +9,9 @@ import { builtAppDir } from "./launch";
 import { pressKey } from "./windowKeys";
 
 /**
- * The MacBook Pro the first mate moves from. Every computer that joins it
+ * The MacBook Pro the GM moves from. Every computer that joins it
  * stands in for another Mac, so Mac mini reads as a computer of its own, as
- * in the captain's MacBook to Mac mini move, never as another user here.
+ * in the person's MacBook to Mac mini move, never as another user here.
  */
 export const MACBOOK = {
   HEYGM_DEVICE_NAME: "MacBook Pro",

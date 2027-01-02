@@ -2,7 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { creditsOfferCardId } from "../../src/core/orchestrator/hostCards";
 import * as m from "../../src/shared/i18n/messages.generated";
 import type { CatalogModelView } from "../../src/shared/quota";
-import { CLAUDE_CREW_ACCOUNT, FIRSTMATE_MODEL_KEY, launchClaudeCrew } from "./claudeCrew";
+import { CLAUDE_STUDIO_ACCOUNT, GM_MODEL_KEY, launchClaudeStudio } from "./claudeStudio";
 import { leaveSettings } from "./handoverCards";
 import type { LaunchedApp } from "./launch";
 import { promptInput } from "./prompt";
@@ -12,11 +12,11 @@ import { claudeStarter } from "./starters";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * Keep going on credits (INF-4104 piece 2, docs/quota.md "Keep going on
- * credits"): the crew's Claude account has used up its session allowance,
+ * Keep going on credits (docs/quota.md "Keep going on
+ * credits"): the studio's Claude account has used up its session allowance,
  * and Claude says extra usage is on. With the account's switch off, a hard
  * task drops to the weaker level and the app offers, once, to keep going on
- * credits; the captain turns the switch on from the account's row menu by
+ * credits; the person turns the switch on from the account's row menu by
  * keys, the offer goes, and the next hard task stays at the high level on
  * Claude.
  */
@@ -49,9 +49,9 @@ async function startHardTask(page: Page, title: string): Promise<void> {
   await pressKey(input, "Enter");
 }
 
-/** Whether the crew's offer to keep going on credits is up: the list holds only the cards that are up. */
+/** Whether the studio's offer to keep going on credits is up: the list holds only the cards that are up. */
 async function offerShown(page: Page): Promise<boolean> {
-  const id = creditsOfferCardId(CLAUDE_CREW_ACCOUNT);
+  const id = creditsOfferCardId(CLAUDE_STUDIO_ACCOUNT);
   const cards = await page.evaluate(() => window.heygm.cards.list());
   return cards.some((card) => card.id === id);
 }
@@ -60,7 +60,7 @@ test("a spent Claude allowance with extra usage keeps a hard task at its level o
   test.setTimeout(3 * 60_000);
   let launched: LaunchedApp | undefined;
   try {
-    launched = await launchClaudeCrew({
+    launched = await launchClaudeStudio({
       catalog: SPENT_CATALOG,
       allowance: { percentRemaining: 0, credits: { state: "available", usedPercent: 12 } },
       scenarios: [hardTask],
@@ -68,19 +68,17 @@ test("a spent Claude allowance with extra usage keeps a hard task at its level o
     const { page } = launched;
 
     await startHardTask(page, FIRST_TITLE);
-    await expect
-      .poll(() => modelOf(page, FIRST_TITLE), { timeout: 60_000 })
-      .toBe(FIRSTMATE_MODEL_KEY);
+    await expect.poll(() => modelOf(page, FIRST_TITLE), { timeout: 60_000 }).toBe(GM_MODEL_KEY);
     await expect.poll(() => offerShown(page), { timeout: 30_000 }).toBe(true);
 
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await openSettingsPlace(page, "accounts");
-    const row = page.locator(`[data-account-row="${CLAUDE_CREW_ACCOUNT}"]`);
+    const row = page.locator(`[data-account-row="${CLAUDE_STUDIO_ACCOUNT}"]`);
     const kebab = row.getByRole("button", { name: /actions$/ });
     await pressKey(kebab, "Enter");
     const item = page.locator('[data-menu-item="keep-going"]');
     await expect(item).toHaveText(new RegExp(m.settingsSubscriptionsMenuKeepGoing()));
-    // The menu opens on Prefer for crew work; Use on is next, then the switch.
+    // The menu opens on Prefer for studio work; Use on is next, then the switch.
     await expect(page.locator('[data-menu-item="prefer"]')).toBeFocused();
     await page.keyboard.press("ArrowDown");
     await expect(page.locator('[data-menu-item="use-on"]')).toBeFocused();
@@ -91,7 +89,7 @@ test("a spent Claude allowance with extra usage keeps a hard task at its level o
       .poll(
         async () =>
           (await page.evaluate(() => window.heygm.accounts.list())).find(
-            (account) => account.id === CLAUDE_CREW_ACCOUNT,
+            (account) => account.id === CLAUDE_STUDIO_ACCOUNT,
           )?.keepGoingOnCredits,
       )
       .toBe(true);

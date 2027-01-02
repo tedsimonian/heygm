@@ -2,15 +2,15 @@ import XCTest
 
 /// The languages part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// The approved plan for the phone's languages (INF-3675, piece 4): the phone speaks a catalog language iOS picks
+    /// The approved plan for the phone's languages: the phone speaks a catalog language iOS picks
     /// for it, right to left in Arabic, and Settings → Appearance's Language row names it and opens iOS Settings.
-    /// INF-4241 keeps Arabic (right to left) and Japanese (another script) of the catalog languages: that every
+    /// An earlier task keeps Arabic (right to left) and Japanese (another script) of the catalog languages: that every
     /// catalog language ships its string files, word for word with the catalog and listed in Info.plist, is
     /// `generate-messages.ts --check`'s and tests/generate-messages.test.ts's ("write every catalog language's string files").
-    /// INF-5005, the captain's answer to its review ("Translate the move card"): a move card the home saved in English
+    /// The person's answer to its review ("Translate the move card"): a move card the home saved in English
     /// reads its title, body and both buttons in the phone's language, live and after it was answered.
-    /// INF-16933's goal: a panel's own words, and those of the cards its code draws, read in the phone's language, as
-    /// card bodies do. INF-16922's goal: the app's own panel is named by its title in the phone's language. INF-16928's
+    /// An earlier task's goal: a panel's own words, and those of the cards its code draws, read in the phone's language, as
+    /// card bodies do. An earlier task's goal: the app's own panel is named by its title in the phone's language. An earlier task's
     /// goal: the button in that panel's header is named, and the card it puts up titled, in that language too.
     /// Data: the disposable home's join note, a move card its real projects wrote, a batched project whose change waits
     /// in line, which opens the app's own Batches panel (`panel-batches-seed`), the catalog's title and words for that panel, the
@@ -123,7 +123,7 @@ extension PhoneJourney {
         }
         picture("language-pseudo-appearance")
 
-        // The row by keys, on the Appearance page the pseudo-language opened (INF-4241 dropped a relaunch in English
+        // The row by keys, on the Appearance page the pseudo-language opened (an earlier task dropped a relaunch in English
         // for it): Theme holds focus as Appearance opens, the down arrow moves to Language and Return opens it.
         // As PhoneKeys owns, Xcode emits the physical Return for LF, not CR.
         waitForSteadyTarget(phoneThemeTiles)
@@ -133,7 +133,7 @@ extension PhoneJourney {
         XCTAssertTrue(settings.wait(for: .runningForeground, timeout: 20), "Return on Language opens iOS Settings")
         app.activate()
 
-        // INF-7986's plan draws when each part starts as a chart mirrored right to left: in Arabic a part's title
+        // A plan draws when each part starts as a chart mirrored right to left: in Arabic a part's title
         // leads its row from the right, its bar running toward the left.
         try await relaunch(["-AppleLanguages", "(ar)", "-AppleLocale", "ar"])
         let plan = try await home("plan-careful-card")

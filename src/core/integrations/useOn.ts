@@ -7,7 +7,7 @@ import { type IntegrationListen, IntegrationRefusal } from "./serviceTypes";
 import type { IntegrationSettingsStore, SavedUseOn } from "./store";
 
 /**
- * Use on for a connection (docs/integrations.md, "Use on"; INF-14501's
+ * Use on for a connection (docs/integrations.md, "Use on"; an earlier task's
  * approved plan, part 4): the projects whose work may reach it, kept by
  * connection id in `use-on.json`, as its pause and action switches are, so a
  * new command or sign-in on the same row keeps its limit. Absent is All projects, as on every
@@ -18,8 +18,8 @@ import type { IntegrationSettingsStore, SavedUseOn } from "./store";
 
 /**
  * Who a caller is for Use on: a task's project, null for work tied to no
- * project (the first mate's own seat, a task with no row), and `panel` for a
- * panel, which reaches only what the captain allowed on its own card
+ * project (the GM's own seat, a task with no row), and `panel` for a
+ * panel, which reaches only what the person allowed on its own card
  * (docs/personal-panels.md) and keeps that Allow.
  */
 export type UseOnCaller = string | null | "panel";
@@ -50,13 +50,13 @@ export function callerForUseOn(
   projectOf: ((taskId: string) => string | null) | undefined,
 ): UseOnCaller {
   if (caller.kind === "panel") return "panel";
-  if (caller.kind === "firstmate") return null;
+  if (caller.kind === "gm") return null;
   return projectOf?.(caller.taskId) ?? null;
 }
 
 /**
  * The refusal a call outside the connection's Use on gets, naming the
- * setting and where the captain changes it, before any rule or yes is read.
+ * setting and where the person changes it, before any rule or yes is read.
  */
 export function refusalUnderUseOn(
   name: string,
@@ -64,7 +64,7 @@ export function refusalUnderUseOn(
   unread: boolean,
 ): IntegrationAnswer {
   return {
-    // i18n-exempt: words served to the first mate and the crew, which stay English
+    // i18n-exempt: words served to the GM and the studio, which stay English
     text: unread
       ? `Not run: the app could not read which projects may use ${name}, so it serves no work until the user sets its Use on again in Settings → Games and tools.`
       : caller === null
@@ -75,12 +75,12 @@ export function refusalUnderUseOn(
 }
 
 /**
- * The roster's words on a connection limited by Use on, which the first
- * mate and a crewmate in a listed project both read: said once in the first
- * mate's roster line, and on each limited row's entry.
+ * The roster's words on a connection limited by Use on, which the
+ * GM and a helper in a listed project both read: said once in the
+ * GM's roster line, and on each limited row's entry.
  */
 export const USE_ON_ROSTER_WORDS =
-  // i18n-exempt: words served to the first mate and the crew, which stay English
+  // i18n-exempt: words served to the GM and the studio, which stay English
   "A connection limited by Use on lists only some projects: work in one of them reaches it, and other work, the GM's own chat and a rule with no project included, is refused.";
 
 /**
@@ -106,7 +106,7 @@ export class ConnectionUseOnGate {
   /**
    * Why this caller's work may not reach the connection, read fresh at each
    * step; undefined when it may. `project` stands in for the caller's own
-   * when a rule's project speaks for the first mate.
+   * when a rule's project speaks for the GM.
    */
   refused(
     caller: IntegrationCaller,
@@ -142,7 +142,7 @@ export class ConnectionUseOnGate {
   save(row: Row, projects: readonly string[] | null): void {
     if (!integrationTakesUseOn(row.binding.kind))
       throw new IntegrationRefusal(
-        // i18n-exempt: a refusal the first mate reads, which stays English
+        // i18n-exempt: a refusal the GM reads, which stays English
         row.binding.kind === "inbox"
           ? `${this.options.rowName(row)} takes no Use on: its rule belongs to no project, so a limit would stop it.`
           : `${this.options.rowName(row)} is where projects live, so every project on it keeps reaching it; it takes no Use on.`,

@@ -32,8 +32,8 @@ export function taskTabs(page: Page): { strip: Locator; tabs: Locator; selected:
 
 /**
  * From the selected tab, the arrows along the strip to one kind of tab, then
- * Enter (docs/task-card-tabs.md: Info, Cards, Activity, Crewmate, then
- * Browser, INF-2261). The strip's order is the task's, so the presses are
+ * Enter (docs/task-card-tabs.md: Info, Cards, Activity, Helper, then
+ * Browser). The strip's order is the task's, so the presses are
  * counted from where that tab sits, never typed.
  */
 export async function showTabByKeys(page: Page, kind: string): Promise<void> {
@@ -177,7 +177,7 @@ export async function pageFillsView(
 export const SIZE = /^(\d+)x(\d+)$/;
 
 /**
- * Click an element of a task's hidden page, as the captain does: on the
+ * Click an element of a task's hidden page, as the person does: on the
  * view's picture of it, once the picture holds still. A view that has just
  * come up may still be easing into place - after a take its card settles
  * to its new height and the picture slides up the stage - so a point
@@ -223,7 +223,7 @@ export async function clickOnPage(
 }
 
 /**
- * Types into an element of a task's hidden page, as the captain does: a
+ * Types into an element of a task's hidden page, as the person does: a
  * click on it in the view's picture, then the keys, once the page's own focus
  * is on that element and the view holds the window's (`typeInto`).
  */
@@ -241,7 +241,7 @@ export async function typeOnPage(
 }
 
 /**
- * The captain's paste on the view, holding the captain's own computer's
+ * The person's paste on the view, holding the person's own computer's
  * words: the window's paste key, ⌘V on a Mac and Ctrl+V on Linux, with the
  * window's own paste carrying `text`. One test process shares one
  * clipboard with every page it opens, so the paste the key brings has its
@@ -308,10 +308,10 @@ export function pageWindow(
 }
 
 /**
- * Stop every task browser the app runs, as the captain's Stop browser does:
+ * Stop every task browser the app runs, as the person's Stop browser does:
  * a journey that opens browsers of its own makes room under the cap of four
  * its stand-in computer size runs (`HEYGM_COMPUTER_SIZE` in launch.ts;
- * docs/task-browser.md, "What a crewmate has") rather than borrowing what
+ * docs/task-browser.md, "What a helper has") rather than borrowing what
  * an earlier journey left open.
  */
 export async function stopTaskBrowsers(page: Page): Promise<void> {
@@ -336,7 +336,7 @@ export async function closeSite(server: {
   await closed;
 }
 
-/** Every file under a folder that holds these bytes: what the captain typed must be in none. */
+/** Every file under a folder that holds these bytes: what the person typed must be in none. */
 export function filesHolding(root: string, needle: string): string[] {
   const found: string[] = [];
   const bytes = Buffer.from(needle);

@@ -5,8 +5,8 @@ import { isProjectPath, projectPagePathRefusal } from "@shared/projectPage";
 
 /**
  * The real file a path names inside a folder (docs/task-browser.md, "A page
- * from the project"), or why there is none, in words the captain or the
- * crewmate reads. The folder is resolved once; below it every part of the
+ * from the project"), or why there is none, in words the person or the
+ * helper reads. The folder is resolved once; below it every part of the
  * path is read without following it, so a link anywhere on the way - to a
  * file outside the folder or inside it - is refused, and so is anything at
  * the end that is not a regular file. The rules on the path's words come

@@ -5,14 +5,14 @@ import type { GameVersion } from "@shared/factory/gameVersions";
 import { BUILD_PACE_NAME, BUILD_PACES } from "@shared/game/keepBuilding";
 import { englishOf, type Said } from "@shared/i18n/said";
 import { describe, expect, it, onTestFinished } from "vitest";
-import { fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness";
 import { plannerWithPlanCard, strip } from "../../../tests/helpers/planCards";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { fakeStudioTimersEachTest, tick } from "../../../tests/helpers/studioHarness";
 import { costCardId } from "../orchestrator/costLimits";
 import type { TaskRecord } from "../storage/taskRecords";
 import { KeepBuilding } from "./keepBuilding";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const part = (id: string, ...needs: string[]) => ({
   id,
@@ -141,7 +141,7 @@ describe("keep building", () => {
     expect(g.get(g.two).startPolicy).toBe("when-ready");
     expect(g.sweeps()).toBe(1);
     // A part put back for later stays there.
-    g.h.tasks.updateFields(g.two, { startPolicy: "on-request" }, "firstmate");
+    g.h.tasks.updateFields(g.two, { startPolicy: "on-request" }, "gm");
     g.keep.look();
     expect(g.get(g.two).startPolicy).toBe("on-request");
   });
@@ -166,7 +166,7 @@ describe("keep building", () => {
   it("never overrides a task's own ask to be asked first", async () => {
     const g = await approved(KEEP);
     g.version(g.one, "a", "passed");
-    g.h.tasks.updateFields(g.one, { policies: { autonomy: false } }, "firstmate");
+    g.h.tasks.updateFields(g.one, { policies: { autonomy: false } }, "gm");
     expect(g.lands(g.one)).toBe(false);
   });
 
@@ -205,7 +205,7 @@ describe("keep building", () => {
         id: "q",
         title: "Which ending?",
         body: "",
-        author: "crewmate",
+        author: "helper",
         actions: [{ id: "a", label: "Sad" }],
         ...card,
       } as Card);
@@ -214,7 +214,7 @@ describe("keep building", () => {
     ask({ taskId: g.two });
     expect(g.keep.view(g.repoId).stop).toMatchObject({ why: "question", about: "Which ending?" });
     expect(g.lands(g.one)).toBe(false);
-    ask({ author: "firstmate" });
+    ask({ author: "gm" });
     expect(g.keep.view(g.repoId).stop?.why).toBe("question");
     // The part's own merge card is what its merge settles.
     ask({

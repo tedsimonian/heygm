@@ -8,7 +8,7 @@ export type PhoneProxyLaunch = {
   at: string;
 };
 
-/** INF-1936: launcher-owned file records, not a guessed process name or PID search. */
+/** Launcher-owned file records, not a guessed process name or PID search. */
 export function phoneProxyLaunchReading(line: string) {
   const match =
     /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d+) \(pid\/(\d+)\/com\.apple\.WebKit\.(WebContent|GPU)\.([0-9A-Fa-f-]{36})(?: \[(\d+)\])?\) <\w+>: (.+)$/.exec(
@@ -34,7 +34,7 @@ export function phoneProxyLaunchReading(line: string) {
     return { event: "end" as const, launch: identity };
 }
 
-/** The captain's INF-1936 proxy review: one capture per pending child after the
+/** The person's an earlier task proxy review: one capture per pending child after the
  * existing threshold. Completed, duplicate and out-of-order terminal readings
  * cannot rearm it. Capture checks isPending again after asynchronous ownership reads.
  */

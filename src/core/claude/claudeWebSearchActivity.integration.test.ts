@@ -14,14 +14,14 @@ import {
   writeAnthropicEvent,
   writeAnthropicToolUse,
 } from "../../../tests/helpers/anthropicDialect";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
-import { appPathsFor, crewmateSessionsDir } from "../paths";
+import { helperSessionSpec } from "../orchestrator/studioSession";
+import { appPathsFor, helperSessionsDir } from "../paths";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
 import type { TaskRecord } from "../storage/taskRecords";
-import { CrewActions } from "../tasks/crewActions";
+import { StudioActions } from "../tasks/studioActions";
 import { resolveClaudeExecutable } from "./claudeCli";
 import { CLAUDE_WEB_SEARCH_TOOL } from "./claudeClientTools";
 import { CLAUDE_MODEL_PROVIDER } from "./claudeQueryCore";
@@ -29,8 +29,8 @@ import { resetStoreLeasesForTest } from "./claudeStoreLease";
 import { createClaudeSessionFactory } from "./session";
 
 /**
- * INF-10175's goal: a task's activity lines name the source a web search
- * went to. A Claude crewmate's own WebSearch names Claude only once Claude
+ * An earlier task's goal: a task's activity lines name the source a web search
+ * went to. A Claude helper's own WebSearch names Claude only once Claude
  * answers it; one the Web search list's switch refused (`claudeWebSearchGate`)
  * sent nothing, so its line names no source. Run on the client the product
  * would run (the installed one, else the SDK's own), boxed
@@ -124,7 +124,7 @@ function searchesOnce(callId: string): void {
   });
 }
 
-/** A Claude crewmate's turn that searches once, with the Claude row on or off; its activity lines. */
+/** A Claude helper's turn that searches once, with the Claude row on or off; its activity lines. */
 async function activityAfterSearch(rowOn: boolean, callId: string) {
   const home = scratchDir("heygm-claude-web-search-activity-home-");
   const stub = writeMockClaudeClient(home, {
@@ -139,7 +139,7 @@ async function activityAfterSearch(rowOn: boolean, callId: string) {
   mkdirSync(cwd, { recursive: true });
   execFileSync("git", ["init", "-q", cwd]);
   const paths = appPathsFor(scratchDir("heygm-claude-web-search-activity-app-"));
-  const records = crewmateSessionsDir(paths, "task-1");
+  const records = helperSessionsDir(paths, "task-1");
   const store = new SessionRecordStore(records);
   stores.push(store);
   const factory = createClaudeSessionFactory({
@@ -150,10 +150,10 @@ async function activityAfterSearch(rowOn: boolean, callId: string) {
     records: () => store,
   });
   const asked: string[] = [];
-  const spec = crewmateSessionSpec(
+  const spec = helperSessionSpec(
     paths,
     {
-      ...crewmateToolDelegate(),
+      ...helperToolDelegate(),
       // The Web search list's Claude switch, asked before each WebSearch call.
       providerSearch: () => {
         asked.push("switch");
@@ -177,7 +177,7 @@ async function activityAfterSearch(rowOn: boolean, callId: string) {
   }
   await store.flushed();
   const requests = api.requests.slice(first);
-  const actions = new CrewActions({ recordDirOf: () => records, appTools: new Set() })
+  const actions = new StudioActions({ recordDirOf: () => records, appTools: new Set() })
     .of({ id: "task-1", worktreeDir: cwd } as TaskRecord)
     .map((action) => action.text);
   return { actions, asked, searched: requests.filter(isClientSearch).length };

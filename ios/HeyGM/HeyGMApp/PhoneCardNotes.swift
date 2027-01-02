@@ -1,7 +1,7 @@
 import HeyGMKit
 import SwiftUI
 
-/// INF-3296's phone piece, the captain's Approve and build: a part of a card's body, or words selected in it, picked
+/// An earlier task's phone piece, the person's Approve and build: a part of a card's body, or words selected in it, picked
 /// to note. The note is the Mac's (`CardNote` in src/shared/cardNotes.ts), built by the card's own page from the part's
 /// identity; native code adds only the comment. `box` is where the part or the words sit in the body view's points.
 struct PhoneNotePick: Equatable {
@@ -51,13 +51,13 @@ enum PhoneCardNotes {
     }
 }
 
-/// The Mac's annotation popover, drawn by the captain's direction B (INF-3746): a raised panel inside the card, under
+/// The Mac's annotation popover, drawn by the person's direction B: a raised panel inside the card, under
 /// the part it notes and as wide as the reply box, so nothing floats past the card; on an iPhone on its side it takes the
 /// card's foot instead. It holds what is picked, a comment that may stay empty, Cancel and Queue. Return in the comment
 /// queues it, Command-Return queues it and sends every queued note, and Escape closes it while the comment is empty.
 struct PhoneNoteEditor: View {
     @Binding var pick: PhoneNotePick?
-    /// The card's own focus for the comment, which counts as a card text box under the keyboard rules (INF-3468).
+    /// The card's own focus for the comment, which counts as a card text box under the keyboard rules.
     var focused: FocusState<Bool>.Binding
     /// On an iPhone on its side the editor shares the card's short foot with the keyboard, so it drops its title and sets
     /// a short excerpt, the comment and its buttons on one row.
@@ -140,7 +140,7 @@ struct PhoneNoteEditor: View {
     }
 }
 
-/// INF-3746: one row draws a note, queued or sent: a bar, one line naming what it points at, then the comment. Only the
+/// One row draws a note, queued or sent: a bar, one line naming what it points at, then the comment. Only the
 /// bar's color differs, the accent for a note waiting for the reply.
 struct PhoneNoteRow<Head: View, Below: View>: View {
     let note: PhoneJSON

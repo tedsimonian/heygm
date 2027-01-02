@@ -10,7 +10,7 @@ import { UPDATE_NOTICES, UPDATE_PROBLEMS } from "./updateWords";
 export { type UpdateChannel, updateChannelSchema } from "./updateChannel";
 
 /**
- * What the crew's work is doing around this computer's own update
+ * What the studio's work is doing around this computer's own update
  * (docs/alpha.md, "Saving work before an update"): `saving` while running
  * work stops where nothing is lost, before the copy is replaced; `resuming`
  * after the restart, until each turn the update stopped has started again.
@@ -111,7 +111,7 @@ export const updateStatusSchema = z.object({
    * channels"). Absent before a first answer, and from an older core.
    */
   checkedAt: z.number().optional(),
-  /** The crew's work around this update, while there is any to save or resume. */
+  /** The studio's work around this update, while there is any to save or resume. */
   work: updateWorkSchema.optional(),
   /** Sent only by an older core (`updateLetGoSchema`). */
   letGo: updateLetGoSchema.optional(),
@@ -202,6 +202,6 @@ export function nothingNewerWords(status: CheckedFacts): string {
     : UPDATE_NOTICES.latest(status.channel);
 }
 
-/** The status's `notice`: the same words in English, for the first mate's own read of the status. */
+/** The status's `notice`: the same words in English, for the GM's own read of the status. */
 export const nothingNewerNotice = (status: CheckedFacts): string =>
   inLanguage(SOURCE_LANGUAGE, () => nothingNewerWords(status));

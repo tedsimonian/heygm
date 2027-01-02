@@ -8,7 +8,7 @@ import { answerStack, bodyDrawn, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-13019, the captain: "the \"1 new\" mark won't go away and isn't
+ * The person: "the \"1 new\" mark won't go away and isn't
  * clickable". When the shown card is the only new one, "1 new" is a button
  * that sends its sighting at once, the press itself saying someone is there,
  * so it works from the keyboard even in a window that never counted as in front.
@@ -17,7 +17,7 @@ import { openSize, openWindow } from "./window";
 const TITLE = "Sampler result";
 
 function listedCard(home: Awaited<ReturnType<typeof seededHome>>): Card {
-  const listed = home["inf:cards:list"];
+  const listed = home["gm:cards:list"];
   if (!Array.isArray(listed) || listed.length !== 1)
     throw new Error("The seeded home lists no single card");
   return listed[0] as Card;
@@ -40,13 +40,13 @@ test('pressing the shown card\'s own "1 new" by the keyboard marks it read', asy
     await stageAtRest();
     await expect.poll(() => newButton()?.textContent).toBe(m.uiCardStackNew({ count: 1 }));
     expect(newButton()?.getAttribute("aria-description")).toBe(m.uiCardStackMarkShownRead());
-    expect(bridge.requests("inf:cards:seen-update")).toEqual([]);
+    expect(bridge.requests("gm:cards:seen-update")).toEqual([]);
 
     newButton()?.focus();
     await userEvent.keyboard("{Enter}");
 
     await expect
-      .poll(() => bridge.requests("inf:cards:seen-update"))
+      .poll(() => bridge.requests("gm:cards:seen-update"))
       .toEqual([[card.id, card.lifecycleId, card.currentUpdateId]]);
     await expect.poll(() => newButton()).toBeNull();
   } finally {

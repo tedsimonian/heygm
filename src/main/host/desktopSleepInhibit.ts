@@ -5,7 +5,7 @@ import { secretNativeCall } from "./linuxSecretCustody";
 
 /**
  * The desktop's own block on idle sleep, asked over the session bus
- * (docs/helper.md, "Staying awake while it works"): GNOME's session manager,
+ * (docs/work-mode.md, "Staying awake while it works"): GNOME's session manager,
  * which Cinnamon, MATE and others also answer as, with its suspend flag
  * alone, or the freedesktop power service KDE and Xfce answer. These are the
  * two services a desktop's idle sleep obeys, and the calls Electron's

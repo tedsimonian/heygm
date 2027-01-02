@@ -20,13 +20,13 @@ import { shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * INF-9071 part 3: connecting a second Antigravity account into its own folder
+ * Connecting a second Antigravity account into its own folder
  * and switching active accounts when the active account runs out.
  *
  * Connects two Antigravity accounts ("Personal" active, "Work" inactive) via
  * Settings -> Intelligence with Google's terms warning before each sign-in,
  * verifies each row shows its user-given name and plan tier (never a Google
- * address) and each sign-in uses its own `--gemini-dir` folder, runs a crewmate
+ * address) and each sign-in uses its own `--gemini-dir` folder, runs a helper
  * task on Personal until Personal hits `refusal` (`no_headroom`), observes
  * Work's allowance read once on run-out and the switch card offering Work,
  * clicks "Make Work active", and sees the task move to Work and complete its
@@ -44,19 +44,19 @@ const TIER = "Antigravity Starter Quota";
 const TASK_TITLE = "Check Antigravity account switch";
 /**
  * The GM's account: an OpenRouter key the app's models.json points
- * at the stand-in provider, since Antigravity runs crewmates only
- * (INF-11256's plan) and cannot answer the first mate itself.
+ * at the stand-in provider, since Antigravity runs helpers only
+ * (a plan) and cannot answer the GM itself.
  */
-const FIRSTMATE_ACCOUNT = "acct_openrouter_firstmate";
+const GM_ACCOUNT = "acct_openrouter_gm";
 
-function seedFirstmateAccount(userDataDir: string) {
-  seedAccountStore(userDataDir, MOCK_KEY_PROVIDER_ID, FIRSTMATE_ACCOUNT);
-  seedAccountAuth(userDataDir, MOCK_KEY_PROVIDER_ID, FIRSTMATE_ACCOUNT, {
+function seedGmAccount(userDataDir: string) {
+  seedAccountStore(userDataDir, MOCK_KEY_PROVIDER_ID, GM_ACCOUNT);
+  seedAccountAuth(userDataDir, MOCK_KEY_PROVIDER_ID, GM_ACCOUNT, {
     [MOCK_KEY_PROVIDER_ID]: { type: "api_key", key: "sk-or-mock-key" },
   });
   seedAccountRegistry(userDataDir, [
     {
-      id: FIRSTMATE_ACCOUNT,
+      id: GM_ACCOUNT,
       providerId: MOCK_KEY_PROVIDER_ID,
       kind: "api_key",
       label: "Keys",
@@ -94,7 +94,7 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
     writeFileSync(agy.scenarioPath, JSON.stringify(next));
 
   const userDataDir = scratchDir("heygm-e2e-");
-  seedFirstmateAccount(userDataDir);
+  seedGmAccount(userDataDir);
   const launched = await launchApp({
     withMockProvider: true,
     modelsJson: mockProviderOverrideModelsJson,
@@ -162,7 +162,7 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
       await expect(name).toBeFocused({ timeout: 15_000 });
       await page.keyboard.press("Enter");
       await expect(row).toContainText("Personal");
-      // A lone account draws no one-at-a-time group: no stop and no tag (INF-9589's plan).
+      // A lone account draws no one-at-a-time group: no stop and no tag (a plan).
       await expect(row.locator("[data-one-active-stop]")).toHaveCount(0);
       // Add account offers Antigravity again after the first connects.
       await showEveryAi(list);
@@ -285,9 +285,9 @@ test("connects two Antigravity accounts, runs the active one out, clicks the swi
     });
 
     await test.step("run a task on Personal, exhaust Personal, click switch card, and see work move to Work", async () => {
-      // Nothing is placed: the first mate takes the Auto pick on the OpenRouter
+      // Nothing is placed: the GM takes the Auto pick on the OpenRouter
       // key, which has no starter rows beside Antigravity's, and a pin sends
-      // crewmate tasks to Antigravity.
+      // helper tasks to Antigravity.
       await page.evaluate(
         ([agyProvider, modelId]) =>
           window.heygm.settings.setRouting({

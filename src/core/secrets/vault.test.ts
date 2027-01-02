@@ -6,7 +6,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { RootKeys } from "./custody";
 import { SecretVault } from "./vault";
 
-// Intent: INF-1105 - native custody holds only the root key, values are sealed,
+// Intent: Native custody holds only the root key, values are sealed,
 // and there is no plaintext or unprotected fallback (docs/secrets.md, "Native custody").
 const TOKEN = ["ghp", "invented0StagingDeploy7Q2xV9mK4tR8wL1nB6cZ3"].join("_");
 
@@ -35,7 +35,7 @@ describe("root custody", () => {
   });
 
   it("clears temporary native root buffers without changing custody or the sealed values", async () => {
-    // INF-1109 recovery: native roots remain private even while copying a home.
+    // An earlier task recovery: native roots remain private even while copying a home.
     const custody = disposableCustody();
     const read = custody.read;
     const write = custody.write;

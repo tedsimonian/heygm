@@ -309,8 +309,8 @@ PATH='${bin}':"$PATH"`,
     }
   });
 
-  // INF-5635's approved plan, piece 2: only the app pnpm dev's starter started
-  // asks that starter to update the copy; an app a crewmate's test starts never does.
+  // An approved plan, piece 2: only the app pnpm dev's starter started
+  // asks that starter to update the copy; an app a helper's test starts never does.
   it("does not hand a child the starter folder of the app pnpm dev started", () => {
     const names = ["HEYGM_DEV_STARTER", "FM3000_DEV_STARTER"];
     const saved = names.map((name) => process.env[name]);
@@ -329,7 +329,7 @@ PATH='${bin}':"$PATH"`,
 
 /**
  * A run started with a settings file (docs/run.md, "A settings file";
- * INF-1228's approved plan, piece 4: "With it, the app finds programs where
+ * an approved plan, piece 4: "With it, the app finds programs where
  * the file says and asks no login shell"). Nobody may be logged in to answer
  * a shell there, as with a boot entry whose path is the system folders.
  */
@@ -375,7 +375,7 @@ describe("configureSettingsPath (a run's settings file names the folders)", () =
 
 /**
  * An app started from a `git bisect run` step, a hook or a `rebase --exec`
- * in a linked working copy inherits that step's `GIT_DIR` (INF-3587: such an
+ * in a linked working copy inherits that step's `GIT_DIR` (such an
  * app made its default-workspace commits in that repository and wrote its
  * identity into the settings every working copy of it reads). The names come
  * from the git on the search path: every variable git itself clears when it

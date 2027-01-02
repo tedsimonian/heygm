@@ -11,7 +11,7 @@ import { budgetTimer } from "../tests/helpers/budgets.ts";
 import { keepPhoneDiagnostic } from "./phone-checks.ts";
 import { PHONE_COMMAND_BUDGET_MS, phoneMinutes } from "./phone-deadlines.ts";
 
-/** INF-1885: log show can exceed V8's largest string. Keep both pipes on disk with
+/** Log show can exceed V8's largest string. Keep both pipes on disk with
  * backpressure, and join the child and writer even when collection fails. */
 export async function runPhoneLog({ command, args, cwd, env, children, log, budget = PHONE_COMMAND_BUDGET_MS }: {
   command: string;
@@ -20,7 +20,7 @@ export async function runPhoneLog({ command, args, cwd, env, children, log, budg
   env: NodeJS.ProcessEnv;
   children: Set<ChildProcess>;
   log: string;
-  /** INF-5387 piece 1: a log read past this, as one from a frozen simulator can be, is ended and fails naming it. */
+  /** A log read past this, as one from a frozen simulator can be, is ended and fails naming it. */
   budget?: number;
 }): Promise<void> {
   const child = spawn(command, args, { cwd, env, stdio: ["ignore", "pipe", "pipe"] });
@@ -96,7 +96,7 @@ export async function keepPhoneFailureLogs({ device, testing, appPredicate, syst
       report(`The simulator's ${name} could not be kept or read: ${problem instanceof Error ? problem.message : String(problem)}`);
     }
   }
-  // INF-1936 / INF-2185: join the live reader before the snapshot, but a failed
+  // Join the live reader before the snapshot, but a failed
   // diagnostic close must not hide that snapshot or replace the native failure.
   await keepPhoneDiagnostic("Simulator log", closeLive, report);
   await keepPhoneDiagnostic("WebContent startup evidence", async () => {

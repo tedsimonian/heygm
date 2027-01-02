@@ -227,7 +227,7 @@ describe("ClaudeAuthBackend on this computer: each account's own folder", () => 
     expect(backend.binding(ref)).toEqual({ via: "own-folder", configDir: folder });
   });
 
-  // The captain's answer to review finding F5: an account still on the
+  // The person's answer to review finding F5: an account still on the
   // terminal's login moves into its own folder only as the same person.
   it("refuses a different Claude account on a terminal-login account's move, signing out and removing the new folder", async () => {
     let signsInAs = "account-b";

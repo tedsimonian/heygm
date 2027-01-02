@@ -10,8 +10,8 @@ import type { HostCapabilities } from "../host";
 import { hostEnv } from "../hostEnv";
 import type { IntegrationsService, PanelAsks } from "../integrations";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
-import type { PersonalLiveDelegate } from "../orchestrator/crewSupervisorOptions";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
+import type { PersonalLiveDelegate } from "../orchestrator/studioSupervisorOptions";
 import type { Ticker } from "../orchestrator/ticker";
 import type { TypedWake } from "../orchestrator/wakes";
 import { PanelLog } from "../panels/panelLog";
@@ -40,7 +40,7 @@ import type { PersonalStore } from "./personalStore";
 /**
  * The home's personal setup: the personal workspace's panels, seeded,
  * compiled and watched, the rails' arrangement they write into, and the
- * live build loop's seam the supervisor runs a crewmate on the personal
+ * live build loop's seam the supervisor runs a helper on the personal
  * workspace through. Presence and the running dot derive from the store
  * and the task record, so the service subscribes to both. Started before
  * the supervisor because the live build loop (Step 4) is the supervisor's
@@ -53,10 +53,10 @@ export type HomePersonal = {
   /** The live build loop's seam (Step 4), the supervisor's delegate. */
   live: PersonalLiveDelegate;
   /**
-   * The captain's Update panel and Ask the first mate presses, and a panel's
-   * reads that keep failing, reach the first mate from here on.
+   * The person's Update panel and Ask the GM presses, and a panel's
+   * reads that keep failing, reach the GM from here on.
    */
-  attachFirstmate: (tell: (wake: TypedWake) => void) => void;
+  attachGm: (tell: (wake: TypedWake) => void) => void;
 };
 
 export async function startHomePersonal(options: {
@@ -66,20 +66,20 @@ export async function startHomePersonal(options: {
     | "personalWorkspaceDir"
     | "personalCacheDir"
     | "panelLogPath"
-    | "crewmatesDir"
+    | "helpersDir"
     | "pluginsDir"
     | "installedCacheDir"
     | "panelFilesDir"
     | "userData"
   >;
   db: AppDatabase;
-  /** Where the panels the captain has pressed in are kept (`PanelPresses`). */
+  /** Where the panels the person has pressed in are kept (`PanelPresses`). */
   settings: Pick<SettingsStore, "getPressedPanels" | "setPressedPanels">;
   /** The installed plugins' and panels' saved data. */
   store: PersonalStore;
   repos: Pick<RepoRegistry, "ensurePersonal" | "personal">;
   knowledge: Pick<KnowledgeService, "directions">;
-  /** The tree the Firstmate reads itself from, which seeds the workspace's skills. */
+  /** The tree the GM reads itself from, which seeds the workspace's skills. */
   skillsSourceDir: string;
   /** The host-owned switch (Step 5), as this launch read it. */
   enabled: boolean;
@@ -91,8 +91,8 @@ export async function startHomePersonal(options: {
   sql: Pick<SqlService, "query">;
   integrations: Pick<IntegrationsService, "forPanel" | "tieSavedPanels">;
   panelAsks: PanelAsks;
-  /** The crew, built after the panels and read only once the captain asks again. */
-  crew: () => Pick<CrewSupervisor, "cards" | "integrationAsks">;
+  /** The studio, built after the panels and read only once the person asks again. */
+  studio: () => Pick<StudioSupervisor, "cards" | "integrationAsks">;
   /** Its panels serve as the home's policy allows where each was added from (`allowedInstallSources`). */
   pluginRecords: Pick<PluginRecords, "servedPanels" | "blockedPanels" | "get">;
   /** The runbooks, whose panels show while each is on (docs/runbooks.md, "Panels"). */
@@ -113,7 +113,7 @@ export async function startHomePersonal(options: {
   const log = (message: string) => panelLog.write(message);
   // The personal workspace is a project from the first start, so a panel
   // instruction can be a direction scoped to it before any panel exists;
-  // what an older build kept in the workspace's captain skill is carried
+  // what an older build kept in the workspace's person skill is carried
   // there once, before the seeder or any agent touches the workspace.
   await carryPanelInstructions({
     workspaceDir: paths.personalWorkspaceDir,
@@ -121,9 +121,9 @@ export async function startHomePersonal(options: {
     knowledge: options.knowledge,
     log,
   });
-  // The captain's presses and a panel's failing reads reach the first mate;
-  // late-bound because the first mate is built below.
-  let tellFirstmate: (wake: TypedWake) => void = () => {};
+  // The person's presses and a panel's failing reads reach the GM;
+  // late-bound because the GM is built below.
+  let tellGm: (wake: TypedWake) => void = () => {};
   const readFailures = new PanelReadFailures({
     now: options.clock.now,
     periodMs: options.clock.periodMs,
@@ -131,7 +131,7 @@ export async function startHomePersonal(options: {
   const personal = await PersonalExtensions.start({
     workspaceDir: paths.personalWorkspaceDir,
     // The app's own design skill and the authoring skills are seeded from
-    // the same tree the Firstmate reads itself from (Step 3).
+    // the same tree the GM reads itself from (Step 3).
     skillsSourceDir: options.skillsSourceDir,
     cacheRoot: paths.personalCacheDir,
     // The host-owned switch (Step 5): off, the service never seeds, compiles,
@@ -140,16 +140,16 @@ export async function startHomePersonal(options: {
     store: options.store,
     tasks: { get: (id) => tasks.get(id), onChange: (listener) => tasks.onChange(listener) },
     // Each snapshot writes its new panels into the rails' arrangement
-    // (INF-2344) before the window hears of them, so the window and the
-    // first mate read one place for each.
+    // before the window hears of them, so the window and the
+    // GM read one place for each.
     emit: (channel, payload) => {
-      if (channel === "inf:plugins:personal")
+      if (channel === "gm:plugins:personal")
         preferences.reconcile(knownPanels(payload as PersonalSnapshot));
       options.emit(channel, payload);
     },
     log,
     ...(host.capture ? { capture: host.capture } : {}),
-    captureDirFor: (taskId) => join(paths.crewmatesDir, taskId, "captures"),
+    captureDirFor: (taskId) => join(paths.helpersDir, taskId, "captures"),
     mounts: panelMounts,
     // Keeping a file for the viewer must not bypass the files command’s closed places.
     keptFiles: new PanelKeptFiles({
@@ -162,9 +162,9 @@ export async function startHomePersonal(options: {
       ...(host.setAsideProcess ? { setAsideProcess: host.setAsideProcess } : {}),
     }),
     sql: (request) => options.sql.query(request),
-    // The one owner of every panel's background work (INF-2205 piece B):
+    // The one owner of every panel's background work:
     // each permitted module in a process of its own, watched from outside,
-    // with its stops kept in the record until the captain's Retry.
+    // with its stops kept in the record until the person's Retry.
     runtimes: new PanelRuntimes({
       ...(host.panelProcess ? { spawner: host.panelProcess } : {}),
       stops: new PanelStops(options.db),
@@ -172,7 +172,7 @@ export async function startHomePersonal(options: {
     presses: new PanelPresses(options.settings),
     askUpdate: (ask) => {
       const repoId = repos.personal()?.id;
-      tellFirstmate({
+      tellGm({
         facts: {
           kind: "panel-update-asked",
           panel: { id: ask.id, title: ask.title },
@@ -183,12 +183,12 @@ export async function startHomePersonal(options: {
       });
     },
     // A panel's reads that keep failing (docs/personal-panels.md, "Reads
-    // that keep failing"): the first mate hears each once per code version,
-    // and the captain's Ask the first mate once per read.
+    // that keep failing"): the GM hears each once per code version,
+    // and the person's Ask the GM once per read.
     failingReads: {
       failures: readFailures,
       tell: (told) =>
-        tellFirstmate({
+        tellGm({
           facts: {
             kind: "panel-reads-failing",
             panel: { id: told.id, title: told.title },
@@ -198,7 +198,7 @@ export async function startHomePersonal(options: {
         }),
       ask: (ask) => {
         const repoId = repos.personal()?.id;
-        tellFirstmate({
+        tellGm({
           facts: {
             kind: "panel-reads-asked",
             panel: { id: ask.id, title: ask.title },
@@ -219,7 +219,7 @@ export async function startHomePersonal(options: {
         const held = panelAsks.held(panel, integration, action);
         if (!held) return false;
         // Its card is still up: show it again rather than raise a second.
-        const { cards } = options.crew();
+        const { cards } = options.studio();
         if (held.state === "asking" && held.card && cards.has(held.card)) {
           cards.showOpenCard(held.card);
           return true;
@@ -229,7 +229,7 @@ export async function startHomePersonal(options: {
           id: `ia${randomBytes(6).toString("hex")}`,
           at: options.clock.now(),
         };
-        panelAsks.asking(ask, options.crew().integrationAsks.askIntegrationForPanel(ask));
+        panelAsks.asking(ask, options.studio().integrationAsks.askIntegrationForPanel(ask));
         return true;
       },
     },
@@ -278,7 +278,7 @@ export async function startHomePersonal(options: {
     clearData,
   });
   // The app's own panels have their places even when no snapshot was pushed
-  // (the captain's panels off at launch).
+  // (the person's panels off at launch).
   preferences.reconcile(knownPanels(personal.snapshot()));
   // The switch has one follower in the core (Step 5): every write of the
   // `panels` row reaches the host, which unmounts or remounts in one tick.
@@ -288,11 +288,11 @@ export async function startHomePersonal(options: {
   // The live build loop's seam (Step 4): the personal workspace as a repo
   // registered on first need, the surfaces for the brief and the context
   // block, and the commit, lint and capture the supervisor runs for a
-  // crewmate on the personal workspace.
+  // helper on the personal workspace.
   const personalSurfaces = () => {
     const { extensions, drafts = [] } = personal.snapshot();
     // A new panel still being built is on no rail yet, but its directory
-    // is taken: the next crewmate changes it rather than starting another.
+    // is taken: the next helper changes it rather than starting another.
     const building = drafts.filter((draft) => !extensions.some((e) => e.id === draft.id));
     return [
       ...extensions,
@@ -323,8 +323,8 @@ export async function startHomePersonal(options: {
     personal,
     panelMounts,
     live,
-    attachFirstmate: (tell) => {
-      tellFirstmate = tell;
+    attachGm: (tell) => {
+      tellGm = tell;
     },
   };
 }

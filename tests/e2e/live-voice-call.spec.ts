@@ -30,7 +30,7 @@ import {
   conversation,
   conversationReplies,
   conversationYou,
-  mateBubble,
+  gmBubble,
   olderRound,
   yourBubble,
 } from "./lastTurn";
@@ -63,14 +63,14 @@ import {
 } from "./windowKeys";
 
 /**
- * INF-13678, from the captain's words: "we should have a type of models
+ * From the person's words: "we should have a type of models
  * called 'live voice models', just like how we have 'decision models'" and
  * "a real time continuous chat experience ... like a phone call with the
- * first mate". With a Grok subscription sign-in, Settings > Intelligence >
+ * GM". With a Grok subscription sign-in, Settings > Intelligence >
  * Models lists Grok Voice under Live voice; picking it goes through its
  * approval screen and one test call, by keyboard alone; then ⌥⌘C starts a
  * call whose microphone asks for echo cancellation, whose spoken request
- * reaches the first mate as a message marked spoken, and ⌥⌘C again hangs up.
+ * reaches the GM as a message marked spoken, and ⌥⌘C again hangs up.
  *
  * The voice is a stand-in for xAI's realtime address (docs/live-voice.md,
  * "Stand-ins"), so this shows what the app sends and does, never what a
@@ -107,13 +107,13 @@ async function pick({ page }: LaunchedApp, group: Locator, name: string, provide
 }
 
 /**
- * Keeps the first mate on the stand-in model, which answers its turns: the
+ * Keeps the GM on the stand-in model, which answers its turns: the
  * Grok sign-in these journeys seed would otherwise take it, and the launcher
  * sends Grok's turns to a closed port.
  */
-async function keepFirstmateOnStandIn(page: Page): Promise<void> {
+async function keepGmOnStandIn(page: Page): Promise<void> {
   await page.evaluate(() =>
-    window.heygm.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+    window.heygm.settings.setGmModel({ provider: "gm-mock", id: "mock-1" }),
   );
 }
 
@@ -132,7 +132,7 @@ const spokenMessages = (userDataDir: string) =>
   readSavedData(
     userDataDir,
     (db) =>
-      db.prepare("SELECT text FROM captain_asks WHERE spoken = 1 ORDER BY at").all() as {
+      db.prepare("SELECT text FROM person_asks WHERE spoken = 1 ORDER BY at").all() as {
         text: string;
       }[],
   );
@@ -149,7 +149,7 @@ test("a Grok subscription's Grok Voice is picked by keyboard after its test call
   });
   const app = launched;
   const { page } = app;
-  await keepFirstmateOnStandIn(page);
+  await keepGmOnStandIn(page);
 
   await test.step("with no voice picked, Call lands on the first voice to pick, and calls nobody", async () => {
     const call = page.getByRole("button", { name: m.uiCallStart() });
@@ -228,7 +228,7 @@ test("a Grok subscription's Grok Voice is picked by keyboard after its test call
   });
 });
 
-// INF-13679: "we simply list all the models that are capable of this
+// "we simply list all the models that are capable of this
 // scenario that are made available through their sign-ins".
 test("an OpenAI connection's voices are listed, and GPT-Live is picked by keyboard after its test call", async () => {
   standIn = new VoiceStandIn();
@@ -265,7 +265,7 @@ test("an OpenAI connection's voices are listed, and GPT-Live is picked by keyboa
   await expect.poll(() => standIn?.closes).toBe(1);
 });
 
-// INF-16350, from the captain's words: "it looks like supported model
+// From the person's words: "it looks like supported model
 // choices don't show up until the user signs in to the right providers. but
 // the selection UX doesn't even tell them what providers we can work with".
 test("Live voice lists every provider with no voice to pick, and a sign-in turned on with Settings open lists its voice", async () => {
@@ -295,7 +295,7 @@ test("Live voice lists every provider with no voice to pick, and a sign-in turne
   ]);
   launched = await launchApp({ userDataDir, withMockProvider: true });
   const { page } = launched;
-  await keepFirstmateOnStandIn(page);
+  await keepGmOnStandIn(page);
   const group = await openIntelligence(launched);
   const grok = group.locator('[data-live-voice-source="xai"]');
 
@@ -397,8 +397,8 @@ const SECOND = "Name the release";
 
 const card = (id: string, title: string, priority: number): Card => ({
   id,
-  author: "firstmate",
-  meta: "firstmate",
+  author: "gm",
+  meta: "gm",
   priority,
   title,
   body: `<p>${title}, whenever it suits you.</p>`,
@@ -430,7 +430,7 @@ const microphones = (page: Page) =>
   );
 
 /**
- * INF-13692, the look the captain approved for a call: it sits in the
+ * The look the person approved for a call: it sits in the
  * message box, its words show as they are heard and said, "the dictation key
  * mutes and unmutes during a call", Escape never ends it, the top bar holds
  * it while a view covers the box, a dropped call says so once under the box,
@@ -463,7 +463,7 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
     env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const { app, page, mockProvider } = launched;
-  await keepFirstmateOnStandIn(page);
+  await keepGmOnStandIn(page);
   await voiceSettled(page);
   await watchMicrophones(page);
   const box = page.locator("[data-prompt-dock]");
@@ -501,7 +501,7 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
     voice.hears(HEARD);
     await expect(bubbleWords(yourBubble(page))).toHaveText(HEARD);
     voice.say(SAID);
-    await expect(bubbleWords(mateBubble(page))).toHaveText(SAID);
+    await expect(bubbleWords(gmBubble(page))).toHaveText(SAID);
     await picture("call-words.png");
 
     voice.hears(`${CALL_REQUEST}, please.`);
@@ -515,7 +515,7 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
 
   await test.step("the answer's card is the one the voice knows, and the box still takes typing", async () => {
     mockProvider?.releaseThreadAnswer();
-    await expect(bubbleWords(mateBubble(page))).toHaveText(CALL_ANSWER_REPLY, { timeout: 45_000 });
+    await expect(bubbleWords(gmBubble(page))).toHaveText(CALL_ANSWER_REPLY, { timeout: 45_000 });
     // A new card waits behind the shown one, and the voice knows it only once it is in front.
     await runFromSearch(app, page, "cards.next");
     await expect(shownCard(page, CALL_ANSWER_TITLE)).toBeVisible();
@@ -527,7 +527,7 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
     await expect(yourBubble(page).getByRole("img", { name: m.uiCallSpoken() })).toHaveCount(0);
   });
 
-  await test.step("mute stops the captain's voice; the dictation key mutes, and opens a muted microphone only while held", async () => {
+  await test.step("mute stops the person's voice; the dictation key mutes, and opens a muted microphone only while held", async () => {
     await page.keyboard.press(DICTATION_KEY);
     await expect(mute).toHaveAttribute("aria-pressed", "true");
     await expect.poll(sending).toBe(false);
@@ -599,7 +599,7 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
     await expect(page.locator("[data-call-notice]")).toHaveCount(0);
   });
 
-  // The captain's ask of the dropped call's line: "this banner should have a dismiss button, right?"
+  // The person's ask of the dropped call's line: "this banner should have a dismiss button, right?"
   await test.step("Dismiss takes a dropped call's line down, calls nobody and leaves the keyboard in the box", async () => {
     await focusOn(call);
     await pressKey(call, "Enter");
@@ -618,7 +618,7 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
   });
 
   await test.step("the conversation keeps the mark on what was spoken", async () => {
-    await runFromSearch(app, page, "firstmate.reply");
+    await runFromSearch(app, page, "gm.reply");
     await expect(conversation(page).getByRole("img", { name: m.uiCallSpoken() })).toHaveCount(1);
   });
 });
@@ -651,7 +651,7 @@ const spokenRows = (userDataDir: string) =>
     (
       db
         .prepare(
-          "SELECT id, text, taken_back_at, correction_of FROM captain_asks WHERE spoken = 1 ORDER BY at, rowid",
+          "SELECT id, text, taken_back_at, correction_of FROM person_asks WHERE spoken = 1 ORDER BY at, rowid",
         )
         .all() as {
         id: string;
@@ -668,21 +668,21 @@ const spokenRows = (userDataDir: string) =>
   );
 
 /**
- * INF-15560, from the captain's words on a call cut at a pause: "i said
+ * From the person's words on a call cut at a pause: "i said
  * "show me the next important card". is there a bug?", their choice to
  * replace the cut-off row with the whole request, and their later choice to
  * show only the whole request and skip the undo turn when nothing came of
  * the first part. The voice sends the whole request flagged as finishing
- * its last one while the first mate's turn still holds the first part: the
+ * its last one while the GM's turn still holds the first part: the
  * first part is taken back and the whole request replaces it, so the strip
  * and the conversation show the whole request alone, no turn runs to undo
  * the first part, and the voice is handed one result to say.
  *
- * INF-15922's approved plan, "one bubble and one line per exchange": the
+ * An approved plan, "one bubble and one line per exchange": the
  * bubble opens with the spoken mark, fills as the words are written out,
  * keeps the words added after the first part, dim, and settles to the whole
  * request, one element and one row throughout. The voice's own words show as
- * they are heard and stop where the captain cuts in, on the strip and in the
+ * they are heard and stop where the person cuts in, on the strip and in the
  * conversation.
  */
 test("a call's turn is one round from its first sound to its answer, a request finished after a pause included", async () => {
@@ -708,7 +708,7 @@ test("a call's turn is one round from its first sound to its answer, a request f
     env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const { app, page, mockProvider } = launched;
-  await keepFirstmateOnStandIn(page);
+  await keepGmOnStandIn(page);
   await voiceSettled(page);
   const row = page.locator("[data-prompt-dock] [data-call-row]");
   const call = page.getByRole("button", { name: m.uiCallStart() });
@@ -745,7 +745,7 @@ test("a call's turn is one round from its first sound to its answer, a request f
   const first = voice.askForWork(CALL_FIRST_PART);
   await expect(dim).toHaveCount(0);
   await expect(bubbleWords(yourBubble(page))).toHaveText(CALL_FIRST_PART);
-  await expect(mateBubble(page)).toHaveAttribute("data-state", "working");
+  await expect(gmBubble(page)).toHaveAttribute("data-state", "working");
   await expect.poll(() => mockProvider?.heldThreadAnswers(), { timeout: 45_000 }).toBe(1);
   voice.hears(ADDED, "turn-2");
   await expect(dim).toHaveText(` ${ADDED}`);
@@ -772,7 +772,7 @@ test("a call's turn is one round from its first sound to its answer, a request f
       { text: CALL_WHOLE, takenBack: false },
     ]);
     expect(rows[1]?.replaces).toBe(rows[0]?.id);
-    await expect(bubbleWords(mateBubble(page))).toHaveText(CALL_WHOLE_REPLY);
+    await expect(bubbleWords(gmBubble(page))).toHaveText(CALL_WHOLE_REPLY);
     await expect(bubbleWords(yourBubble(page))).toHaveText(CALL_WHOLE);
     await expect(olderRound(page)).toHaveCount(0);
     await expect(yourBubble(page)).toHaveAttribute("data-first-bubble", "");
@@ -783,25 +783,25 @@ test("a call's turn is one round from its first sound to its answer, a request f
 
   let cutAt = "";
   await test.step("the voice's words show as they are heard, and stop at the last one heard when cut", async () => {
-    // A provider says the captain began to speak before it writes their words; that ends the reply
+    // A provider says the person began to speak before it writes their words; that ends the reply
     // still sounding, which the next one would otherwise go on.
     voice.talkOver();
     voice.hears(SMALL_TALK, "turn-3");
     await expect(bubbleWords(yourBubble(page))).toHaveText(SMALL_TALK);
     voice.say(LONG_REPLY, 8);
-    const said = async () => (await bubbleWords(mateBubble(page)).textContent()) ?? "";
-    await expect(bubbleWords(mateBubble(page))).toContainText(OPENING);
+    const said = async () => (await bubbleWords(gmBubble(page)).textContent()) ?? "";
+    await expect(bubbleWords(gmBubble(page))).toContainText(OPENING);
     expect(LONG_REPLY.startsWith(await said())).toBe(true);
     expect((await said()).length, "not the whole reply at once").toBeLessThan(LONG_REPLY.length);
     voice.talkOver();
-    await expect(bubbleWords(mateBubble(page))).not.toHaveClass(/arriving/);
+    await expect(bubbleWords(gmBubble(page))).not.toHaveClass(/arriving/);
     cutAt = await said();
     expect(cutAt.length).toBeLessThan(LONG_REPLY.length);
     await regionShot(page.locator("[data-last-turn]"), test.info().outputPath("call-turn-cut.png"));
   });
 
   await test.step("the conversation draws each turn once, the whole request alone, with no Edited mark", async () => {
-    await runFromSearch(app, page, "firstmate.reply");
+    await runFromSearch(app, page, "gm.reply");
     await expect(conversation(page)).toBeVisible();
     await expect(page.locator("[data-last-turn]")).toHaveCount(0);
     await expect(conversationYou(page)).toHaveText([CALL_WHOLE, SMALL_TALK]);
@@ -813,10 +813,10 @@ test("a call's turn is one round from its first sound to its answer, a request f
 });
 
 /**
- * INF-15583, from docs/live-voice.md, "A call": a call "ends when ... the
- * window goes". The window on its first mate's own computer reaches it
+ * From docs/live-voice.md, "A call": a call "ends when ... the
+ * window goes". The window on its GM's own computer reaches it
  * through the local door, whose connection outlives the window, so a call
- * stayed on at the first mate after its window reloaded or its page died:
+ * stayed on at the GM after its window reloaded or its page died:
  * the voice's session stayed open and the next Call answered that a call was
  * already on in another window.
  */
@@ -842,7 +842,7 @@ test("a call ends when its window reloads or its page is killed, and the next Ca
     env: { HEYGM_LIVE_VOICE_GROK_URL: url },
   });
   const { app, page } = launched;
-  await keepFirstmateOnStandIn(page);
+  await keepGmOnStandIn(page);
   const box = page.locator("[data-prompt-dock]");
   const row = box.locator("[data-call-row]");
 
@@ -855,7 +855,7 @@ test("a call ends when its window reloads or its page is killed, and the next Ca
     await expect(page.locator("[data-call-notice]")).toHaveCount(0);
   };
 
-  await test.step("a reload during a call ends it at the first mate, and Call calls again", async () => {
+  await test.step("a reload during a call ends it at the GM, and Call calls again", async () => {
     await callByKeys();
     expect(voice.urls).toHaveLength(1);
     expect(voice.closes).toBe(0);
@@ -876,7 +876,7 @@ test("a call ends when its window reloads or its page is killed, and the next Ca
 });
 
 /**
- * The captain, ending the alpha gate on calls: "make a change to make it
+ * The person, ending the alpha gate on calls: "make a change to make it
  * available in every build". The emulated installed build reports the
  * version the launcher stamps, a stable's or an alpha's. No model is picked,
  * so a call opens Settings and reaches no provider.
@@ -924,9 +924,9 @@ for (const version of ["0.1.30", "0.1.31-alpha.4"])
 
     await test.step("command search", async () => {
       await typeInto(search.field, "conversation");
-      await expect(search.row("firstmate.reply")).toBeVisible();
+      await expect(search.row("gm.reply")).toBeVisible();
       await search.field.fill("voice");
-      await expect(search.row("firstmate.reply")).toHaveCount(0);
+      await expect(search.row("gm.reply")).toHaveCount(0);
       await expect(search.row("call.toggle")).toHaveCount(1);
       await expect(search.row("call.mute")).toHaveCount(1);
       await page.screenshot({ path: test.info().outputPath("command-search.png") });
@@ -936,7 +936,7 @@ for (const version of ["0.1.30", "0.1.31-alpha.4"])
 
     await test.step("Settings: Keyboard and Intelligence", async () => {
       await runFromSearch(app, page, "settings.keyboard");
-      await showKeyless(page, "firstmate.reply");
+      await showKeyless(page, "gm.reply");
       await showKeyless(page, "call.toggle");
       await openSettingsPlace(page, "models", { keys: true });
       await expect(page.locator('[data-decision-choice="auto"]')).toBeVisible();

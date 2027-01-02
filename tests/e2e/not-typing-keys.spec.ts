@@ -8,9 +8,9 @@ import {
 import { bindingWarning } from "../../src/shared/keymap";
 import { FRAME_BRIDGE_VERSION } from "../../src/shared/plugins/bridge";
 import { claimedPort } from "../helpers/claimedPort";
-import { crewComposer, crewmateView } from "./crewmateTab";
 import { keyWords } from "./desktop";
 import { cardBody, cardBodyElement, frameGesturesDecided } from "./frames";
+import { helperView, studioComposer } from "./helperTab";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -249,7 +249,7 @@ test("a bare key works outside typing and cannot borrow a field, another frame o
       );
       const forge = () =>
         reader.evaluate((_node, message) => parent.postMessage(message, "*"), {
-          fm: FRAME_BRIDGE_VERSION,
+          gm: FRAME_BRIDGE_VERSION,
           type: "key",
           document: documentId,
           press: {
@@ -277,7 +277,7 @@ test("a bare key works outside typing and cannot borrow a field, another frame o
       await home();
     });
 
-    await test.step("the task list runs the key, while the Crewmate prompt and controlled browser keep it", async () => {
+    await test.step("the task list runs the key, while the Helper prompt and controlled browser keep it", async () => {
       const task = await page.evaluate(
         async (wanted) =>
           (await window.heygm.tasks.board()).tasks.find((row) => row.title === wanted),
@@ -295,8 +295,8 @@ test("a bare key works outside typing and cannot borrow a field, another frame o
       await expect(settings()).toBeVisible();
       await home();
       await showCard(page, NOT_TYPING_TITLES.served);
-      await runFromSearch(app, page, "cards.show-crewmate");
-      await keepsLetter(crewComposer(crewmateView(page, task.id)));
+      await runFromSearch(app, page, "cards.show-helper");
+      await keepsLetter(studioComposer(helperView(page, task.id)));
       await runFromSearch(app, page, "cards.show-browser");
       const browser = browserView(page, task.id);
       // The control button at the address's start, whose name also says who holds the page.
@@ -304,7 +304,7 @@ test("a bare key works outside typing and cannot borrow a field, another frame o
         .locator("[data-browser-control-button]")
         .getByRole("button", { name: m.cardPageTake() })
         .click();
-      await expect(browser).toHaveAttribute("data-browser-state", "captain");
+      await expect(browser).toHaveAttribute("data-browser-state", "person");
       await clickOnPage(app, page, task.id, url, "note");
       await pressWindowKey(app, "s");
       await expect.poll(() => pageSays(app, url, "note", "value")).toBe("s");
@@ -335,7 +335,7 @@ test("a bare key works outside typing and cannot borrow a field, another frame o
 });
 
 /**
- * Captain's revised safety rule: warn, save and run risky keys, including earlier saved function keys.
+ * Person's revised safety rule: warn, save and run risky keys, including earlier saved function keys.
  * Real recorder and version-1 saved bindings, a fresh restart, and disposable question/note cards;
  * completion is the retained key caps, successful unrelated save and actual card actions.
  * Portable Electron journey; isolated app data and model scenario, with no sign-in or shared resource.
@@ -396,7 +396,7 @@ test("warned answer keys survive a restart, allow other saves and run their card
       restarted.page,
       cardBodyElement(restarted.page, RISKY_KEYS_TITLES.question),
     );
-    // The captain kept risky offers from card content: witness the native press, then offer it there.
+    // The person kept risky offers from card content: witness the native press, then offer it there.
     const note = cardBody(restarted.page, RISKY_KEYS_TITLES.question).getByRole("region", {
       name: "Project note",
       exact: true,
@@ -416,7 +416,7 @@ test("warned answer keys survive a restart, allow other saves and run their card
   }
 });
 
-/** INF-7877 part 2: the hint follows focus, and its switch stays off once set. */
+/** The hint follows focus, and its switch stays off once set. */
 test("the first letter shortcut shows the Continue writing hint until writing resumes or the switch is off", async () => {
   test.setTimeout(120_000);
   const cardTitle = TYPING_MARK_NOTE;
@@ -495,7 +495,7 @@ test("the first letter shortcut shows the Continue writing hint until writing re
     await runFromSearch(app, page, "cards.maximize");
     await stageAtRest(page);
     const reply = cardReply(page);
-    // INF-8787: an empty reply shows its own key, never the mark, as an empty message shows its placeholder.
+    // An empty reply shows its own key, never the mark, as an empty message shows its placeholder.
     await expect(reply.field).toHaveValue("");
     await expect(reply.field).not.toBeFocused();
     await expect(reply.row.locator("[data-reply-key]")).toBeVisible();

@@ -20,9 +20,9 @@ import {
 } from "./webSearchService";
 
 /**
- * The home's Web search list (docs/web-search.md): its own crewmates' rows
+ * The home's Web search list (docs/web-search.md): its own helpers' rows
  * run on the home's accounts (`webSearchRows`), a plan row on an account the
- * account policy picks, except that a crewmate's own row runs on its own
+ * account policy picks, except that a helper's own row runs on its own
  * account when this home holds it.
  */
 export type HomeWebSearchOptions = {
@@ -37,7 +37,7 @@ export type HomeWebSearchOptions = {
   catalog(): CatalogModelView[];
   /**
    * The routable pool and catalog of a computer that runs work for one of
-   * its tasks, from that computer's own sign-ins (`CrewMachines.served`, its
+   * its tasks, from that computer's own sign-ins (`StudioMachines.served`, its
    * slots applied as `availableModels` applies the home's); absent, a task
    * there reads the home's.
    */
@@ -79,7 +79,7 @@ export function homeWebSearch(options: HomeWebSearchOptions): HomeWebSearch {
     return { ...(codex ? { codex } : {}), ...(claude ? { claude } : {}) };
   };
   const poolThere = options.poolThere;
-  /** The crewmate's own account when this home holds it and the row is its own, else the policy's pick. */
+  /** The helper's own account when this home holds it and the row is its own, else the policy's pick. */
   const accountFor = async (
     caller: WebSearchCaller,
     row: WebSearchPlanRow,

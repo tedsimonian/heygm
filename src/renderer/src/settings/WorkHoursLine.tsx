@@ -64,7 +64,7 @@ export function WorkHoursLine({
   hours,
   onSaved,
 }: {
-  /** The device id, or null for the first mate's own computer. */
+  /** The device id, or null for the GM's own computer. */
   computerId: string | null;
   /** The computer's own name, never "This computer": each language's sentences take a name in place. */
   device: string;
@@ -95,8 +95,8 @@ export function WorkHoursLine({
       />
     );
   return (
-    <div className="fm-devices-row-acts fm-devices-work-hours" data-device-work-hours={row}>
-      <span className="fm-devices-summary" data-device-work-hours-line="">
+    <div className="gm-devices-row-acts gm-devices-work-hours" data-device-work-hours={row}>
+      <span className="gm-devices-summary" data-device-work-hours-line="">
         {hours ? workHoursWords(hours) : m.settingsDevicesWorkHoursAny()}
       </span>
       <Button
@@ -157,7 +157,7 @@ function WorkHoursEditor({
   const noDays = windows.some((each) => each.days.length === 0);
   return (
     <form
-      className="fm-devices-aside fm-devices-work-hours-editor"
+      className="gm-devices-aside gm-devices-work-hours-editor"
       data-device-work-hours-editor={row}
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
@@ -174,21 +174,19 @@ function WorkHoursEditor({
         send({ zone, windows });
       }}
     >
-      <div className="fm-devices-question">{m.settingsDevicesWorkHoursAsk({ device })}</div>
-      <div className="fm-devices-aside-say">{m.settingsDevicesWorkHoursSay()}</div>
-      <div className="fm-devices-aside-say inf-mono">
-        {m.settingsDevicesWorkHoursZone({ zone })}
-      </div>
+      <div className="gm-devices-question">{m.settingsDevicesWorkHoursAsk({ device })}</div>
+      <div className="gm-devices-aside-say">{m.settingsDevicesWorkHoursSay()}</div>
+      <div className="gm-devices-aside-say gm-mono">{m.settingsDevicesWorkHoursZone({ zone })}</div>
       {windows.map((span, index) => {
         const id = `work-hours-${row}-${index}`;
         return (
           // biome-ignore lint/suspicious/noArrayIndexKey: windows have no identity but their place.
-          <fieldset key={index} className="fm-devices-aside-actions" data-work-hours-window={index}>
-            <legend className="fm-devices-aside-say">
+          <fieldset key={index} className="gm-devices-aside-actions" data-work-hours-window={index}>
+            <legend className="gm-devices-aside-say">
               {m.settingsDevicesWorkHoursDays({ number: formatNumber(index + 1) })}
             </legend>
             {DAYS.map((day) => (
-              <label key={day} className="fm-devices-aside-say">
+              <label key={day} className="gm-devices-aside-say">
                 <input
                   type="checkbox"
                   ref={index === 0 && day === DAYS[0] ? firstDay : undefined}
@@ -205,7 +203,7 @@ function WorkHoursEditor({
                 {dayName(day)}
               </label>
             ))}
-            <label className="fm-devices-aside-say" htmlFor={`${id}-from`}>
+            <label className="gm-devices-aside-say" htmlFor={`${id}-from`}>
               {m.settingsDevicesWorkHoursFrom()}
             </label>
             <Input
@@ -219,7 +217,7 @@ function WorkHoursEditor({
               }}
               style={{ width: "auto" }}
             />
-            <label className="fm-devices-aside-say" htmlFor={`${id}-to`}>
+            <label className="gm-devices-aside-say" htmlFor={`${id}-to`}>
               {m.settingsDevicesWorkHoursTo()}
             </label>
             <Input
@@ -249,7 +247,7 @@ function WorkHoursEditor({
           </fieldset>
         );
       })}
-      <div className="fm-devices-aside-actions">
+      <div className="gm-devices-aside-actions">
         {windows.length < 14 && (
           <Button
             variant="secondary"
@@ -280,7 +278,7 @@ function WorkHoursEditor({
         </Button>
       </div>
       {refusal && (
-        <div className="fm-devices-aside-say" data-tone="warn" role="alert">
+        <div className="gm-devices-aside-say" data-tone="warn" role="alert">
           {refusal}
         </div>
       )}

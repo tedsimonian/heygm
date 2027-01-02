@@ -10,7 +10,7 @@ vi.mock("../../src/panels/knowledge/panel.css", () => ({ default: "" }));
 vi.mock("../../src/panels/knowledge/browser.css", () => ({ default: "" }));
 
 /**
- * #395's approved plan, part B: a direction scope every crewmate in every
+ * #395's approved plan, part B: a direction scope every helper in every
  * project reads, named Everywhere. In the Knowledge panel an Everywhere
  * direction carries no tag, since everyone reads it, while GM only
  * and project directions keep theirs; the Knowledge card's Project filter
@@ -27,9 +27,9 @@ const ROWS: PanelKnowledgeDirectionRow[] = [
     kind: "direction",
     text: "Keep new secrets in HeyGM's Secrets.",
     scope: "everywhere",
-    // What the core names the scope for the first mate and crew, in English.
+    // What the core names the scope for the GM and studio, in English.
     scopeName: "Everywhere",
-    origin: "captain-turn",
+    origin: "person-turn",
     authority: "instruction",
     revision: 1,
     updatedAt: Date.parse("2026-12-01T11:00:00Z"),
@@ -40,7 +40,7 @@ const ROWS: PanelKnowledgeDirectionRow[] = [
     text: "Do not publish a Harbor release until I approve its release card.",
     scope: "3f9a0c12",
     scopeName: "harbor",
-    origin: "captain-turn",
+    origin: "person-turn",
     authority: "instruction",
     revision: 1,
     updatedAt: Date.parse("2026-12-01T10:00:00Z"),
@@ -49,18 +49,18 @@ const ROWS: PanelKnowledgeDirectionRow[] = [
     id: "plain-words",
     kind: "direction",
     text: "Write every card in plain words, with no technical terms.",
-    scope: "captain",
+    scope: "person",
     scopeName: "GM only",
-    origin: "captain-turn",
+    origin: "person-turn",
     authority: "instruction",
     revision: 1,
     updatedAt: Date.parse("2026-12-01T09:00:00Z"),
   },
 ];
 
-/** The collections the core lists: the captain's first, then each project by name. */
+/** The collections the core lists: the person's first, then each project by name. */
 const COLLECTIONS = [
-  { scope: "captain", name: "", private: true, concepts: 0, findings: 0, directions: 1 },
+  { scope: "person", name: "", private: true, concepts: 0, findings: 0, directions: 1 },
   { scope: "b84e77d0", name: "dock", private: false, concepts: 0, findings: 0, directions: 0 },
   { scope: "3f9a0c12", name: "harbor", private: false, concepts: 0, findings: 0, directions: 1 },
 ];
@@ -118,7 +118,7 @@ function mount(lang: string, node: (props: PanelProps) => React.ReactNode): HTML
 }
 
 const tagOf = (host: HTMLElement, id: string) =>
-  host.querySelector(`[data-knowledge-direction="${id}"] .fm-knowledge-panel-tag`)?.textContent ??
+  host.querySelector(`[data-knowledge-direction="${id}"] .gm-knowledge-panel-tag`)?.textContent ??
   null;
 
 test("an Everywhere direction carries no tag in the panel, while the others keep theirs", async () => {
@@ -148,12 +148,12 @@ test("the Project filter lists Everywhere, GM only, then the projects, in the wi
   expect(await options("en")).toEqual([
     ["all", "All projects"],
     ["everywhere", "Everywhere"],
-    ["captain", "GM only"],
+    ["person", "GM only"],
     ["b84e77d0", "dock"],
     ["3f9a0c12", "harbor"],
   ]);
   expect((await options("de")).slice(1, 3)).toEqual([
     ["everywhere", "Überall"],
-    ["captain", "Nur GM"],
+    ["person", "Nur GM"],
   ]);
 });

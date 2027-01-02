@@ -63,7 +63,7 @@ export async function harness(watch: { silenceMs?: number } = {}): Promise<Perso
   const cacheRoot = join(root, "cache");
   const db = openInMemoryDatabase();
   const store = new PersonalStore(db);
-  // Every server module runs in the real panel process, as in the app (INF-2205 piece B).
+  // Every server module runs in the real panel process, as in the app.
   const runtimes = panelRuntimes(db, watch);
   const tasks = new TaskService({ db, strict: true });
   const pushes: { channel: string; payload: unknown }[] = [];

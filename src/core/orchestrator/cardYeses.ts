@@ -14,17 +14,17 @@ import { escapeCardText } from "./cardText";
 import { allowsStrip, gateStrip } from "./requestStrips";
 
 /**
- * A crewmate card's yeses the host keeps: a marked yes (`allows`) and a
+ * A helper card's yeses the host keeps: a marked yes (`allows`) and a
  * standing yes beside a kept write (`standing`, docs/forge.md, "A yes that
- * still stands"), the same send whose click also asks the first mate to keep
+ * still stands"), the same send whose click also asks the GM to keep
  * the card's words as a project direction heard from that card.
  */
 
 /**
- * A crewmate's marked yes (`allows`, INF-3170 piece 2) names one ordinary
+ * A helper's marked yes (`allows`) names one ordinary
  * action of the card - no effect, and not the validation approval, whose
- * click the app keeps on its own (a check's yes among the captain's other
- * yeses, INF-4446) - and says what the yes covers.
+ * click the app keeps on its own (a check's yes among the person's other
+ * yeses) - and says what the yes covers.
  */
 export function allowsRefusal(input: DeclaredCardInput): void {
   const allows = input.allows;
@@ -46,7 +46,7 @@ export function allowsRefusal(input: DeclaredCardInput): void {
 
 /**
  * The stopped call a card's `allows.gate` names (docs/action-gate.md, "The
- * captain's yes"): the task's newest stop of that key the captain's yes can
+ * person's yes"): the task's newest stop of that key the person's yes can
  * lift. A key the gate never stopped on the task is refused, so a yes
  * covers only a call the card shows.
  */
@@ -79,7 +79,7 @@ export function gateCardRefusal(
   if (!stopped || !input.allows) return;
   const tooLarge = cardSizeRefusal(
     `${input.body}${yesStrip(input.actions, input.allows, stopped)}`,
-    // i18n-exempt: a refusal served to the crewmate, never shown to a person
+    // i18n-exempt: a refusal served to the helper, never shown to a person
     "The app draws the stopped call whole on the card: make the card's own words shorter, or do the same work in shorter calls.",
   );
   if (tooLarge) throw new Error(tooLarge);
@@ -96,7 +96,7 @@ export function allowsStop(
   return stopped;
 }
 
-/** What the captain's yes keeps: the exact stopped call it lets run once, or what it covers. */
+/** What the person's yes keeps: the exact stopped call it lets run once, or what it covers. */
 export function yesStrip(
   actions: readonly { id: string; label?: string }[],
   allows: { action: string; covers: string },
@@ -107,12 +107,12 @@ export function yesStrip(
 }
 
 /** The host's standing yes's action id, which no declared action may take. */
-export const STANDING_YES_ACTION_ID = "inf-standing-yes";
+export const STANDING_YES_ACTION_ID = "gm-standing-yes";
 
 /** Why `standing` is refused on a card that sends no kept write. */
-// i18n-exempt: a refusal served to the crewmate, never shown to a person
+// i18n-exempt: a refusal served to the helper, never shown to a person
 export function standingWithoutWrite(mode?: AppToolWordsMode): string {
-  // i18n-exempt: served to the crewmate, never shown to a person
+  // i18n-exempt: served to the helper, never shown to a person
   return `standing rides only a card that asks to send a write ${appTool("github_write", mode)} kept.`;
 }
 
@@ -128,7 +128,7 @@ export function standingRefusal(
   ask: WriteAsk | undefined,
   record: TaskRecord | undefined,
 ): void {
-  // i18n-exempt: refusals served to the crewmate, never shown to a person
+  // i18n-exempt: refusals served to the helper, never shown to a person
   const why = !ask
     ? standingWithoutWrite()
     : ask.kind === "integration" || ask.kind === "web" || ask.kind === "build" || ask.feedback
@@ -151,12 +151,12 @@ export function standingRefusal(
  * the words the card showed, so none are trimmed or cut afterwards.
  */
 export function coversRefusal(covers: string): string | undefined {
-  // i18n-exempt: refusals served to the crewmate, never shown to a person
+  // i18n-exempt: refusals served to the helper, never shown to a person
   if (!covers.trim())
     return "standing needs covers, the project direction's words in the user's voice.";
   try {
     if (clean(covers, "covers", MAX.explanation, true) !== covers)
-      // i18n-exempt: a refusal served to the crewmate, never shown to a person
+      // i18n-exempt: a refusal served to the helper, never shown to a person
       return "covers must be the direction's exact words, with no space before or after them.";
   } catch (refused) {
     if (refused instanceof KnowledgeRefusal) return refused.message;
@@ -165,7 +165,7 @@ export function coversRefusal(covers: string): string | undefined {
   return undefined;
 }
 
-/** The host's standing yes: the same send, carrying the words its click asks the first mate to keep. */
+/** The host's standing yes: the same send, carrying the words its click asks the GM to keep. */
 export function standingAction(
   input: DeclaredCardInput,
   actions: readonly Parameters<typeof requestWriteEffectOf>[0][],
@@ -181,13 +181,13 @@ export function standingAction(
   ];
 }
 
-/** What the standing yes beside a kept write's send asks the first mate to keep, drawn by the host. */
+/** What the standing yes beside a kept write's send asks the GM to keep, drawn by the host. */
 export function standingStrip(covers: string): string {
   return [
-    '<section class="inf-call" data-inf-call="standing">',
-    `<div class="inf-call-k">${escapeCardText(m.cardStandingStripLead({ button: m.cardStandingYes() }))}</div>`,
-    `<div class="inf-call-line" data-inf-call-line>${escapeCardText(covers.trim())}</div>`,
-    `<p class="inf-muted">${escapeCardText(m.cardStandingStripNote())}</p>`,
+    '<section class="gm-call" data-gm-call="standing">',
+    `<div class="gm-call-k">${escapeCardText(m.cardStandingStripLead({ button: m.cardStandingYes() }))}</div>`,
+    `<div class="gm-call-line" data-gm-call-line>${escapeCardText(covers.trim())}</div>`,
+    `<p class="gm-muted">${escapeCardText(m.cardStandingStripNote())}</p>`,
     "</section>",
   ].join("");
 }

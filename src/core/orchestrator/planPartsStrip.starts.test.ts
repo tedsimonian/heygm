@@ -6,7 +6,6 @@
 import { inLanguage } from "@shared/i18n/current";
 import { wordSaidMarks } from "@shared/i18n/said";
 import { describe, expect, it } from "vitest";
-import { fakeCrewTimersEachTest, intentOf, tick } from "../../../tests/helpers/crewHarness";
 import {
   CHAIN,
   GOOGLE_REQUEST,
@@ -19,19 +18,19 @@ import {
   strip,
 } from "../../../tests/helpers/planCards";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { fakeStudioTimersEachTest, intentOf, tick } from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
 import { seedTask } from "../tasks/seedTask";
-import type { CrewmateSpec } from "./crewSession";
+import type { HelperSpec } from "./studioSession";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 /** The chart's key: the words naming each mark it draws, in order. */
-const chartKey = (body: string) =>
-  lines(body.match(/<p class="inf-gantt-key">.*?<\/p>/)?.[0] ?? "");
+const chartKey = (body: string) => lines(body.match(/<p class="gm-gantt-key">.*?<\/p>/)?.[0] ?? "");
 
-// INF-7341's approved plan, part 3, the captain's pick "Yes, the app draws it from what the
+// An approved plan, part 3, the person's pick "Yes, the app draws it from what the
 // card declares": the plan card shows when each part and step starts, worded where it is
 // drawn, by the rule the graph starts the filed parts by (docs/task-graph.md, "A part that
 // starts at approval").
@@ -46,7 +45,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     });
   };
   type Harness = Awaited<ReturnType<typeof plannerWithPlanCard>>;
-  // The captain approves the plan and the first mate's start_plan files it: each part's task by
+  // The person approves the plan and the GM's start_plan files it: each part's task by
   // its declared id.
   const fileChain = async (h: Harness) => {
     h.supervisor.cardActions.act(h.plan.id, "build");
@@ -68,7 +67,7 @@ describe("the plan card's strip of when each part and step starts", () => {
         version: 1,
         id: `approval-${id}`,
         generation: 1,
-        issuer: "captain",
+        issuer: "person",
         at: 1,
         card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
         target: {
@@ -102,15 +101,15 @@ describe("the plan card's strip of when each part and step starts", () => {
   it("draws each part's and step's start after the plan's words, by the rule the graph starts them by", async () => {
     const h = await plannerWithPlanCard(CHAIN);
     const body = shownBody(h);
-    // INF-7986's plan, the captain's pick "After the plan's questions, before its folded
+    // A plan, the person's pick "After the plan's questions, before its folded
     // sections": a body with nothing folded at its end gets the strip after its last words,
-    // and the captain's steps beside it.
+    // and the person's steps beside it.
     expect(body.startsWith("<p>Part 1 adds the guard.")).toBe(true);
-    expect(body).toContain('once Google answers.</p><section class="inf-plan-parts"');
-    expect(body).toContain('</section><section class="inf-plan-steps" data-inf-plan-steps>');
-    // INF-8102 words why only the captain can do a step beside it; the steps drawn in the
+    expect(body).toContain('once Google answers.</p><section class="gm-plan-parts"');
+    expect(body).toContain('</section><section class="gm-plan-steps" data-gm-plan-steps>');
+    // An earlier task words why only the person can do a step beside it; the steps drawn in the
     // body keep that line, in each language the views word it in.
-    const steps = body.slice(body.indexOf('<section class="inf-plan-steps"'));
+    const steps = body.slice(body.indexOf('<section class="gm-plan-steps"'));
     expect(steps).toContain(
       ">Why only you: The provider requires the account owner to make the verification request.</p>",
     );
@@ -123,13 +122,13 @@ describe("the plan card's strip of when each part and step starts", () => {
       "Starts when you approve this plan",
       "Starts after all of these:",
       "you finish “Ask Google to verify the app's sign-in”",
-      // The merged need words what must see the merge, from its why (INF-8804).
+      // The merged need words what must see the merge, from its why.
       "part 2 merges, for a release that holds the guard",
       "Asks you after part 1 merges",
     ]);
     expect(strip(body)).toContain(`<strong>${SIGN_IN.title}</strong>`);
     expect(strip(body)).toContain(`<strong>${PRIVACY_REQUEST.title}</strong>`);
-    // INF-7986's plan asks the chart's legend words: this chart draws only waits.
+    // A plan asks the chart's legend words: this chart draws only waits.
     expect(chartKey(body)).toEqual(["Waits for"]);
     // The same facts in another language, as the Mac and the phone word them.
     expect(lines(inLanguage("de", () => wordSaidMarks(strip(body)))).slice(3)).toEqual([
@@ -138,13 +137,13 @@ describe("the plan card's strip of when each part and step starts", () => {
       "Teil 2 zusammengeführt ist (für a release that holds the guard)",
       "Fragt dich, sobald Teil 1 zusammengeführt ist",
     ]);
-    // INF-7986's plan, the captain's pick "A Gantt chart, each part a bar across moments": each
+    // A plan, the person's pick "A Gantt chart, each part a bar across moments": each
     // row's bar, all one length, starts where its last wait clears. The privacy page and the
     // guard start at once, the step when the privacy page merges, and the sign-in when the step
     // is done, so the chart is three bars long and the rows run in that order.
     const bars = [
       ...body.matchAll(
-        /<li data-inf-plan-part="([^"]*)".*?<i class="inf-gantt-bar[^"]*" style="inset-inline-start: ([^;]*);/g,
+        /<li data-gm-plan-part="([^"]*)".*?<i class="gm-gantt-bar[^"]*" style="inset-inline-start: ([^;]*);/g,
       ),
     ].map((row) => [row[1], row[2]]);
     expect(bars).toEqual([
@@ -159,7 +158,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     const step = h.steps()[0];
     if (!step) throw new Error("the plan's step filed no task");
     const stepCard = () => h.cardStore.listOpen().find((shown) => shown.taskId === step.id);
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     await h.supervisor.watch.sweepGates(Date.now());
     expect(startsNow(h, filed)).toEqual(["privacy-page", "guard"]);
     expect(stepCard()).toBeUndefined();
@@ -179,7 +178,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     const h = await plannerWithPlanCard({ parts: [GUARD], required_actions: [] });
     const site = h.repos.ensurePersonal(scratchDir("plan-strip-site-"));
     await h.planCard({
-      body: '<p>Two parts.</p><fieldset data-inf-options-only><legend>Show it on the phone?</legend><label><input type="radio" name="show-chain" value="draw" data-inf-recommended> Yes, the phone draws it</label><label><input type="radio" name="show-chain" value="list"> No</label></fieldset>',
+      body: '<p>Two parts.</p><fieldset data-gm-options-only><legend>Show it on the phone?</legend><label><input type="radio" name="show-chain" value="draw" data-gm-recommended> Yes, the phone draws it</label><label><input type="radio" name="show-chain" value="list"> No</label></fieldset>',
       parts: [
         GUARD,
         {
@@ -214,7 +213,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     approveMerge(h, filed.get("guard") as string);
     expect(startsNow(h, filed)).toEqual(["guard"]);
     merge(h, filed.get("guard") as string);
-    // The phone part is filed only for its answer, and the captain chose none.
+    // The phone part is filed only for its answer, and the person chose none.
     expect(startsNow(h, filed)).toEqual(["site"]);
   });
 
@@ -255,7 +254,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     // at its approval 1.6 and the share at 2.2, on a chart 3.2 long.
     const bars = [
       ...shownBody(h).matchAll(
-        /<li data-inf-plan-part="([^"]*)".*?<i class="inf-gantt-bar[^"]*" style="inset-inline-start: ([^;]*);/g,
+        /<li data-gm-plan-part="([^"]*)".*?<i class="gm-gantt-bar[^"]*" style="inset-inline-start: ([^;]*);/g,
       ),
     ].map((row) => [row[1], row[2]]);
     expect(bars).toEqual([
@@ -345,7 +344,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     const body = shownBody(h);
     expect(body).toContain(`>${audit.key} “Audit the export API” merges</span></div>`);
     expect(body).toMatch(
-      /<li data-inf-plan-part="summary".*?<i class="inf-gantt-bar[^"]*" style="inset-inline-start: 45.45%;/,
+      /<li data-gm-plan-part="summary".*?<i class="gm-gantt-bar[^"]*" style="inset-inline-start: 45.45%;/,
     );
 
     const filed = await fileChain(h);
@@ -358,7 +357,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     expect(startsNow(h, filed)).toEqual(["client", "panel", "guide"]);
   });
 
-  // The second review of INF-7986's chart: lines from two parts that clear at one place step
+  // The second review of an earlier task's chart: lines from two parts that clear at one place step
   // apart, and each still reaches the bar it starts, from its own lane to the bar's start.
   it("joins each of several waits that clear together to the bar they start", async () => {
     const piece = (id: string, needs: { on: string }[]) => ({
@@ -378,9 +377,9 @@ describe("the plan card's strip of when each part and step starts", () => {
     });
     // The row's track, after its words.
     const row =
-      shownBody(h).split('<li data-inf-plan-part="screen"')[1]?.split("</li></ol>")[0] ?? "";
+      shownBody(h).split('<li data-gm-plan-part="screen"')[1]?.split("</li></ol>")[0] ?? "";
     const lanes = [
-      ...row.matchAll(/class="inf-gantt-v inf-gantt-to" style="inset-inline-start: ([^"]+)"/g),
+      ...row.matchAll(/class="gm-gantt-v gm-gantt-to" style="inset-inline-start: ([^"]+)"/g),
     ].map((hit) => hit[1]);
     // Both waits clear where the two parts end, at 1 on a chart 2 long.
     expect(lanes).toEqual([
@@ -389,15 +388,15 @@ describe("the plan card's strip of when each part and step starts", () => {
     ]);
     for (const lane of lanes)
       expect(row).toContain(
-        `<i class="inf-gantt-h" style="inset-inline-start: ${lane}; inline-size: calc(50% - ${lane})"></i>`,
+        `<i class="gm-gantt-h" style="inset-inline-start: ${lane}; inline-size: calc(50% - ${lane})"></i>`,
       );
-    expect(row).toMatch(/<i class="inf-gantt-bar" style="inset-inline-start: 50%;/);
+    expect(row).toMatch(/<i class="gm-gantt-bar" style="inset-inline-start: 50%;/);
   });
 
-  // The second review of INF-7986's chart: the graph clears a finished task's wait before it
+  // The second review of an earlier task's chart: the graph clears a finished task's wait before it
   // files the part, so neither a part nor a step waiting on one starts later than approval. A
   // third part waits on the first's approval, so the plan still draws its chart.
-  it("starts a part and a step that wait on a finished task where the captain approves", async () => {
+  it("starts a part and a step that wait on a finished task where the person approves", async () => {
     const h = await plannerWithPlanCard({ parts: [GUARD], required_actions: [] });
     const meter = await batchedProject(h);
     const api = seedTask(h.tasks, {
@@ -439,7 +438,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     });
     const body = shownBody(h);
     // The third review: the part and the step share the one row of their wait on the same task.
-    const outsideRows = [...body.matchAll(/<li data-inf-plan-outside>.*?<\/li>/g)].map(
+    const outsideRows = [...body.matchAll(/<li data-gm-plan-outside>.*?<\/li>/g)].map(
       (hit) => hit[0],
     );
     expect(outsideRows).toHaveLength(2);
@@ -447,35 +446,32 @@ describe("the plan card's strip of when each part and step starts", () => {
     expect(outsideRows.filter((row) => row.includes(docs.key))).toHaveLength(1);
     // A part's or step's row, from its opening tag up to the next row.
     const rowOf = (opening: string) =>
-      (body.split(opening)[1] ?? "").split(/<li data-inf-plan-|<\/ol>/)[0] ?? "";
+      (body.split(opening)[1] ?? "").split(/<li data-gm-plan-|<\/ol>/)[0] ?? "";
     const lanes = (row: string, end: "from" | "to") =>
       [
         ...row.matchAll(
-          new RegExp(
-            `class="inf-gantt-v inf-gantt-${end}" style="inset-inline-start: ([^"]+)"`,
-            "g",
-          ),
+          new RegExp(`class="gm-gantt-v gm-gantt-${end}" style="inset-inline-start: ([^"]+)"`, "g"),
         ),
       ].map((hit) => hit[1]);
     // Both waits clear at approval, so each line leaves its own mark there, two from the API's
     // and one from the docs', and reaches the part and the step there, on the track.
     expect(outsideRows.flatMap((row) => lanes(row, "from"))).toEqual(["0%", "0%", "0%"]);
-    expect(lanes(rowOf('<li data-inf-plan-part="client"'), "to")).toEqual(["0%", "0%"]);
-    expect(lanes(rowOf(`<li data-inf-plan-part="${GOOGLE_REQUEST.id}"`), "to")).toEqual(["0%"]);
+    expect(lanes(rowOf('<li data-gm-plan-part="client"'), "to")).toEqual(["0%", "0%"]);
+    expect(lanes(rowOf(`<li data-gm-plan-part="${GOOGLE_REQUEST.id}"`), "to")).toEqual(["0%"]);
     expect(body).toContain(`>${api.key} “Add the export API” merges</span></div>`);
     expect(body).toMatch(
-      /<li data-inf-plan-part="client".*?<i class="inf-gantt-bar[^"]*" style="inset-inline-start: 0%;/,
+      /<li data-gm-plan-part="client".*?<i class="gm-gantt-bar[^"]*" style="inset-inline-start: 0%;/,
     );
     expect(body).toMatch(
       new RegExp(
-        `<li data-inf-plan-part="${GOOGLE_REQUEST.id}" data-inf-plan-step>.*?<i class="inf-gantt-bar[^"]*" style="inset-inline-start: 0%;`,
+        `<li data-gm-plan-part="${GOOGLE_REQUEST.id}" data-gm-plan-step>.*?<i class="gm-gantt-bar[^"]*" style="inset-inline-start: 0%;`,
       ),
     );
     const filed = await fileChain(h);
     expect(startsNow(h, filed)).toEqual(["client"]);
   });
 
-  it("reads a need on an earlier plan's step as the captain finishing it", async () => {
+  it("reads a need on an earlier plan's step as the person finishing it", async () => {
     const h = await plannerWithPlanCard();
     h.supervisor.cardActions.act(h.plan.id, "build");
     await tick();
@@ -488,7 +484,7 @@ describe("the plan card's strip of when each part and step starts", () => {
       },
     });
     await tick();
-    await bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec).run({
+    await bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec).run({
       id: "models-plan",
       title: "List the Gemini models once the sign-in is verified",
       body: "<p>One part, after your request to Google.</p>",
@@ -515,7 +511,7 @@ describe("the plan card's strip of when each part and step starts", () => {
   // A chart whose every bar starts at approval says nothing the rows do not (docs/task-graph.md,
   // "An approved plan's chain"): such a plan lists its rows with their words, conditions and
   // careful ticks, and one row starting later brings the chart back.
-  it("leaves out the chart when every part and step starts as the captain approves, keeping each row's words and tick", async () => {
+  it("leaves out the chart when every part and step starts as the person approves, keeping each row's words and tick", async () => {
     const h = await plannerWithPlanCard({ parts: [GUARD], required_actions: [] });
     const meter = await batchedProject(h);
     const api = seedTask(h.tasks, {
@@ -536,11 +532,11 @@ describe("the plan card's strip of when each part and step starts", () => {
       needs: [{ on: api.key }],
     };
     const declared = {
-      body: '<p>Two parts.</p><fieldset data-inf-options-only><legend>Show it on the phone?</legend><label><input type="radio" name="show-chain" value="draw" data-inf-recommended> Yes, the phone draws it</label><label><input type="radio" name="show-chain" value="list"> No</label></fieldset>',
+      body: '<p>Two parts.</p><fieldset data-gm-options-only><legend>Show it on the phone?</legend><label><input type="radio" name="show-chain" value="draw" data-gm-recommended> Yes, the phone draws it</label><label><input type="radio" name="show-chain" value="list"> No</label></fieldset>',
       parts: [GUARD, PHONE],
     };
     const sectionOf = (body: string) =>
-      body.slice(body.indexOf('<section class="inf-plan-parts"'), body.indexOf("</section>"));
+      body.slice(body.indexOf('<section class="gm-plan-parts"'), body.indexOf("</section>"));
 
     // The step waits on the guard's merge, so it starts later than approval: the chart.
     await h.planCard({
@@ -548,17 +544,17 @@ describe("the plan card's strip of when each part and step starts", () => {
       required_actions: [{ ...GOOGLE_REQUEST, prerequisites: ["guard"], at_merge: true }],
     });
     const charted = sectionOf(shownBody(h));
-    expect(charted).toContain('<ol class="inf-gantt-rows">');
-    expect(charted).toContain('class="inf-gantt-note"');
+    expect(charted).toContain('<ol class="gm-gantt-rows">');
+    expect(charted).toContain('class="gm-gantt-note"');
     expect(lines(strip(shownBody(h))).at(-1)).toBe("Asks you after part 1 merges");
 
     // Every part and step starts at approval, the phone part's one wait on a task already
     // merged included: no chart, no outside row, and each row's words and tick as before.
     await h.planCard({ ...declared, required_actions: [GOOGLE_REQUEST] });
     const listed = sectionOf(shownBody(h));
-    expect(listed).not.toContain("inf-gantt");
-    expect(listed).not.toContain("data-inf-plan-outside");
-    expect([...listed.matchAll(/<li data-inf-plan-part="([^"]+)"/g)].map((row) => row[1])).toEqual([
+    expect(listed).not.toContain("gm-gantt");
+    expect(listed).not.toContain("data-gm-plan-outside");
+    expect([...listed.matchAll(/<li data-gm-plan-part="([^"]+)"/g)].map((row) => row[1])).toEqual([
       "guard",
       "phone",
       GOOGLE_REQUEST.id,
@@ -572,9 +568,9 @@ describe("the plan card's strip of when each part and step starts", () => {
     ]);
     expect(listed).toContain('<input type="checkbox" name="careful" value="guard">');
     expect(listed).toContain(
-      '<input type="checkbox" name="careful" value="phone" checked data-inf-recommended>',
+      '<input type="checkbox" name="careful" value="phone" checked data-gm-recommended>',
     );
-    expect(listed).toContain(`<p class="inf-plan-careful-why">${PHONE.review}</p>`);
+    expect(listed).toContain(`<p class="gm-plan-careful-why">${PHONE.review}</p>`);
 
     // What start_plan files for that answer starts at once, both parts together.
     h.supervisor.cardActions.act(h.plan.id, "build", "chrome", {
@@ -589,6 +585,6 @@ describe("the plan card's strip of when each part and step starts", () => {
 
   it("draws nothing on a plan card that declares no parts", async () => {
     const h = await plannerWithPlanCard();
-    expect(shownBody(h)).not.toContain("inf-plan-parts");
+    expect(shownBody(h)).not.toContain("gm-plan-parts");
   });
 });

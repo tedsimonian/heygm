@@ -48,7 +48,7 @@ function request(id: string): JournalEntry {
   };
 }
 
-// Intent: INF-1109's explicit history deletion must not unlink a newer use's
+// Intent: An earlier task's explicit history deletion must not unlink a newer use's
 // consumption record. Order, not a time window: deletion holds the writer until
 // it has finished; a subsequent request then owns a complete new journal chain.
 it("queues a new request behind history deletion and preserves it after reopening", async () => {

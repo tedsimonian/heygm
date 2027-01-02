@@ -21,7 +21,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.core.app.ApplicationProvider
-import com.heygm.app.scene.CrewSceneHost
+import com.heygm.app.scene.StudioSceneHost
 import com.heygm.kit.JoinedMac
 import com.heygm.kit.PhoneReach
 import com.heygm.kit.PhoneRequest
@@ -114,7 +114,7 @@ abstract class PhoneScreenFixture {
         cards: JsonElement = StandInComputer.home,
         appearance: PhoneAppearance? = null,
         now: () -> Long = { System.nanoTime() / 1_000_000 },
-        scene: ((PhoneSession) -> CrewSceneHost)? = null,
+        scene: ((PhoneSession) -> StudioSceneHost)? = null,
         changes: List<String> = emptyList(),
         decoding: CoroutineDispatcher = Dispatchers.Default,
         restoration: StateRestorationTester? = null,

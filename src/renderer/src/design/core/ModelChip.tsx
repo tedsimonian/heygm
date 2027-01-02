@@ -1,7 +1,7 @@
 import { Badge } from "./Badge";
 
 /**
- * The model a container's top row names (the captain's 1C, 2026-09-28): an
+ * The model a container's top row names (the person's 1C, 2026-09-28): an
  * outline Badge in mono, app-wide - the record card's chrome and a card's
  * head alike. It is never truncated and never pushed out of view: it keeps
  * its width while the flexible neighbor beside it (the key, the meta line)

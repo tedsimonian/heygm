@@ -120,7 +120,7 @@ describe("the rows Set by your organization for list keys", () => {
     ]);
   });
 
-  // INF-15837's approved plan, part policy-read-reason (#2124): the row
+  // An approved plan, part policy-read-reason (#2124): the row
   // says why its computer could not read the source and since when.
   it.each([
     ["no answer", { problem: "no-answer" }, m.settingsPolicyUnreadableNoAnswer()],
@@ -142,7 +142,7 @@ describe("the rows Set by your organization for list keys", () => {
     ]);
   });
 
-  // INF-15837's approved plan, part policy-read-hold (#2124): while a
+  // An approved plan, part policy-read-hold (#2124): while a
   // source's reads get no answer and its last reading still applies, its
   // row says so, since when, and until when.
   it("says a silent source's last reading applies, since when and until when", () => {
@@ -241,7 +241,7 @@ describe("Settings > General's rows set by your organization", () => {
     unknownValues: [],
   });
 
-  it("says the crew opens no browser at all when task browsers are off too", () => {
+  it("says the studio opens no browser at all when task browsers are off too", () => {
     const row = engineRow([read({ disableBrowser: true, disableBuiltInBrowserEngine: true })]);
     expect(row).toContain(m.settingsPolicyBrowserEngineOffBrowserOff());
     expect(row).not.toContain(m.settingsPolicyBrowserEngineOff());

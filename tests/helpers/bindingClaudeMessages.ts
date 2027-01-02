@@ -20,7 +20,7 @@ import {
  * them out. Adaptive thinking alone is checked: budget thinking, the models
  * without preserved thinking, carries no binding.
  *
- * A request whose tool list holds the check's `firstmate_echo` is answered as
+ * A request whose tool list holds the check's `gm_echo` is answered as
  * Check model expects, one that offers `tool` is a turn, and any other is a
  * compaction summary. A turn asks `tool` for parts 1 to `calls`, one a
  * request, then answers in words.
@@ -100,7 +100,7 @@ export async function startBindingMessages(
     const id = ++n;
     const messages = (body.messages ?? []) as Record<string, unknown>[];
     const tools = ((body.tools ?? []) as { name?: string }[]).map((tool) => tool.name);
-    const kind = tools.includes("firstmate_echo")
+    const kind = tools.includes("gm_echo")
       ? "check"
       : tools.includes(options.tool)
         ? "turn"
@@ -160,15 +160,15 @@ export async function startBindingMessages(
         writeAnthropicText(
           res,
           index,
-          transcript.includes('"type":"image"') ? "47" : "FIRSTMATE_CUSTOM_API_OK",
+          transcript.includes('"type":"image"') ? "47" : "GM_CUSTOM_API_OK",
         );
         finishAnthropicStream(res, "end_turn", 8);
         return;
       }
       writeAnthropicToolUse(res, index, {
         id: `toolu_${id}`,
-        name: "firstmate_echo",
-        args: { text: "FIRSTMATE_CUSTOM_API_OK" },
+        name: "gm_echo",
+        args: { text: "GM_CUSTOM_API_OK" },
       });
       finishAnthropicStream(res, "tool_use", 8);
       return;

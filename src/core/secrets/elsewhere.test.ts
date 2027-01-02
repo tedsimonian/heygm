@@ -12,16 +12,16 @@ import { describe, expect, it, vi } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { earlierAllow } from "../../../tests/helpers/earlierDecision";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { SecretUsesThere } from "../helper/secretUses";
+import { SecretUsesThere } from "../workMode/secretUses";
 import { decisionMessage } from "./approvals";
 import { ProtectedSecrets } from "./protected";
 import type { EndedUseReceipt } from "./requests";
 import { SecretsSettings } from "./settings";
 
-// Intent: INF-4207 piece 6, "Secrets from any computer": a crewmate on a
+// Intent: "Secrets from any computer": a helper on a
 // computer that runs work asks for a use of a secret, Secrets on the home
 // decides it with its own card, saved decisions and history, and the approved
-// program there receives the value (decision 7). The captain's checks include
+// program there receives the value (decision 7). The person's checks include
 // "two approvals at once running the program once". The home and the work
 // computer's command are the real owners, joined by the two work requests
 // they would send over the work route; custody and the home's confirmation
@@ -148,7 +148,7 @@ describe("Secrets used from a computer that runs work", () => {
       const card = h.cards.at(-1);
       expect(card?.body).toContain(SECRET_APPROVAL_CARD_WORDS.on);
       expect(card?.body).toContain(BUILD_MAC.label);
-      // INF-15946: Always allow here reaches any program on any of the person's computers, and the card says so.
+      // Always allow here reaches any program on any of the person's computers, and the card says so.
       expect(card?.body).toContain(SECRET_APPROVAL_CARD_WORDS.always);
       expect(await run.lines()).toEqual([]);
 
@@ -179,10 +179,10 @@ describe("Secrets used from a computer that runs work", () => {
     },
   );
 
-  // INF-7106: a crewmate told its run waits on the captain heard nothing
+  // A helper told its run waits on the person heard nothing
   // more until the program ended.
   it(
-    "the crewmate hears once that its run started when that computer takes the values, before the end",
+    "the helper hears once that its run started when that computer takes the values, before the end",
     BUDGET,
     async () => {
       const h = home();
@@ -202,7 +202,7 @@ describe("Secrets used from a computer that runs work", () => {
   );
 
   // A decision an earlier build's Always allow saved for one computer keeps
-  // naming that computer alone (INF-15946's plan, part 1: decisions saved
+  // naming that computer alone (a plan, part 1: decisions saved
   // before keep matching, and nothing widens them).
   it(
     "a decision saved for one computer does not cover the same program on another",

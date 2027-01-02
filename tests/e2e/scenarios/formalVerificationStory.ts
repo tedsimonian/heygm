@@ -5,7 +5,7 @@ import { MOCK_GITHUB_STORY, mockStory } from "./changeStory";
 import { mergeShellCall, mergeShellTurn } from "./mergeShell";
 
 /**
- * INF-8227 and INF-8259: a scripted crewmate on a local project commits and
+ * A scripted helper on a local project commits and
  * shows its merge card with a story whose sections, declared by the
  * Formal verification runbook, name what formal verification found: one
  * rule checked by a property test, or no rule and why. A third shows its
@@ -36,7 +36,7 @@ const FREE_SECTION = {
   text: ["Held 200 readings a second for 10 minutes with no reading lost."],
 };
 
-/** The rule in the list shape INF-8540's approved plan added. */
+/** The rule in the list shape an approved plan added. */
 export const FORMAL_RULE = {
   rule: "Loading a saved meter reading gives back exactly the reading that was saved, unit included.",
   conditions: ["The reading's number is the same.", "The reading's unit is the same."],
@@ -93,8 +93,8 @@ const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
 
 export const formalVerificationStory: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream) return undefined;
     const marker = Object.keys(STORIES).find((each) => body.includes(each));
     const chosen = marker ? STORIES[marker] : undefined;
     if (!marker || !chosen) return undefined;
@@ -104,7 +104,7 @@ export const formalVerificationStory: Scenario =
       name: "show_merge_card",
       args: { id: `merge-${chosen.file}`, story: mockStory(chosen.title, results[0], story) },
     });
-    // The crewmate's own section is an HTML file in its card body folder.
+    // The helper's own section is an HTML file in its card body folder.
     const bodies = body.match(
       /Your card body folder is ([^(]+) \(create it if it is missing\)/,
     )?.[1];

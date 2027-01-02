@@ -4,10 +4,9 @@ import type {
   AfterMergeShown,
   AfterMergeStep,
   FiledAfterMergeStep,
-  FirstmateAfterMergeStep,
+  GmAfterMergeStep,
   RaisedRequiredAction,
 } from "@shared/afterMerge";
-import type { AllowanceOffer, CaptainAllowance } from "@shared/captainAllowances";
 import type { ChangePresentationRecord, PresentationReceipt } from "@shared/changePresentation";
 import { englishOf, type Said, type SaidPart, said, saidLine, saidPart } from "@shared/i18n/said";
 import {
@@ -17,10 +16,11 @@ import {
   validationConsentWords,
 } from "@shared/liveValidation";
 import { isForkReview } from "@shared/mergeReview";
+import type { AllowanceOffer, PersonAllowance } from "@shared/personAllowances";
 import { samePresentationDestination } from "@shared/presentationDestination";
 import {
-  type CaptainAction,
-  captainActionDoneSaid,
+  type PersonAction,
+  personActionDoneSaid,
   REQUIRED_ACTION_TEXT_FIELDS,
   type RequiredAction,
   type RequiredActionCorrection,
@@ -67,7 +67,7 @@ import type {
 import { completionAllowed, TerminalComputerList } from "../terminalStep/terminalComputers";
 import { AfterMergeSteps } from "./afterMergeSteps";
 import { decideValidation, recordValidation } from "./liveValidation";
-import { captainMergeCard, clickedShownRevision } from "./mergeClick";
+import { clickedShownRevision, personMergeCard } from "./mergeClick";
 import { moveOwnBranch, type OwnBranchMove } from "./ownBranchMove";
 import { isWorkWait } from "./sideEffectMoment";
 import { keptStepTag, stepWaits, stepWayBack } from "./stepWaits";
@@ -76,7 +76,7 @@ import { TaskGraphRefusal } from "./taskGraph";
 import { TaskService } from "./taskService";
 import { type DeliveryObservation, keyOrId, type TaskWriter, withShapeKey } from "./taskWriter";
 
-export { captainMergeCard, clickedShownRevision };
+export { clickedShownRevision, personMergeCard };
 
 /** What a live-validation note records, by the word its English line has always used. */
 const VALIDATION_KIND: Record<KeptValidationInput["kind"], SaidPart> = {
@@ -96,14 +96,14 @@ export type RequiredActionRevision =
       taskId?: string;
       cardId?: string;
       generation?: number;
-      state?: CaptainAction["state"];
+      state?: PersonAction["state"];
     }
   | {
       effect: "revised" | "unchanged" | "repeated";
       taskId: string;
       cardId: string;
       generation: number;
-      state: CaptainAction["state"];
+      state: PersonAction["state"];
       source: string;
       actionId: string;
       changed?: string[];
@@ -150,7 +150,7 @@ function sameReceipt(left: PresentationReceipt, right: PresentationReceipt): boo
 /**
  * The delivery records of a task's change: its evidence and presentation,
  * live validation, write asks, a pending settle, and the required
- * actions the captain completes. Reached as `tasks.delivery`.
+ * actions the person completes. Reached as `tasks.delivery`.
  */
 export class TaskDeliveries {
   readonly terminalComputers = new TerminalComputerList();
@@ -266,7 +266,7 @@ export class TaskDeliveries {
   }
 
   /**
-   * The captain's answer on a validation card. INF-4446: a yes to a check is
+   * The person's answer on a validation card. A yes to a check is
    * kept in the one record of their yeses, as the check's card showed what
    * it covers, so it is served on the Already allowed list and taken back
    * like any other yes; the check's approval rests on it. True when it kept one.
@@ -274,7 +274,7 @@ export class TaskDeliveries {
   decideLiveValidation(
     id: string,
     input: Omit<Parameters<typeof decideValidation>[1], "at"> & {
-      /** The captain's click as words (`choiceWords`), which a kept yes quotes; the label otherwise. */
+      /** The person's click as words (`choiceWords`), which a kept yes quotes; the label otherwise. */
       words?: string;
     },
   ): boolean {
@@ -291,8 +291,8 @@ export class TaskDeliveries {
           permission.yes === input.card &&
           permission.answer?.at === at,
       );
-      const kept = task.delivery.captainAllowances ?? [];
-      const captainAllowances = approved
+      const kept = task.delivery.personAllowances ?? [];
+      const personAllowances = approved
         ? [
             ...kept.filter((entry) => entry.card !== input.card),
             {
@@ -306,7 +306,7 @@ export class TaskDeliveries {
       const line = saidLine(said("recordNoteTaskValidationAnswered"));
       this.writer.writeDeliveryRecords(
         id,
-        { liveValidation, ...(approved ? { captainAllowances } : {}) },
+        { liveValidation, ...(approved ? { personAllowances } : {}) },
         {
           kind: "note",
           text: line.text,
@@ -336,7 +336,7 @@ export class TaskDeliveries {
 
   /**
    * A takeover's carry of an earlier task's pass, and of the proof accepted
-   * with it, at the very commit that review read (INF-6536 finding 3;
+   * with it, at the very commit that review read (an earlier task;
    * `carryTakenOverReview` decides it). Written only while the task still
    * has no verdict of its own, and the proof only while it has recorded no
    * scenarios of its own, so a carry never replaces work this task did.
@@ -382,7 +382,7 @@ export class TaskDeliveries {
   }
 
   /**
-   * The task's own change is its current one again (INF-2490): the
+   * The task's own change is its current one again: the
    * selection of another pull request goes with every fact the slot read
    * of it - its number, page, label, base, head and readings - and the slot
    * names the own pull request given, at its head and base, with the page
@@ -446,13 +446,13 @@ export class TaskDeliveries {
   }
 
   /** A resolved wait ends in execution, never in a historical report. */
-  clearCaptainWait(id: string): void {
-    this.writer.writeDeliveryRecords(id, { captainWait: undefined });
+  clearPersonWait(id: string): void {
+    this.writer.writeDeliveryRecords(id, { personWait: undefined });
   }
 
   /**
    * The publication ledger's one writer; a claim is committed before any
-   * external write. Each change keeps its own ledger (INF-2490): `branch`
+   * external write. Each change keeps its own ledger: `branch`
    * names the change's branch, and none means the current change.
    * A request number binds an explicit read independently of that selection.
    */
@@ -598,7 +598,7 @@ export class TaskDeliveries {
 
   /**
    * Move the story of the change on `from`, never sent anywhere, to the
-   * existing branch `to` (INF-3995): open_change names that branch at the
+   * existing branch `to`: open_change names that branch at the
    * very version the story was prepared for while the working copy has
    * another branch checked out. Refused when `to` keeps a story of its own
    * or anything of the story left this computer.
@@ -622,7 +622,7 @@ export class TaskDeliveries {
   }
 
   /**
-   * Keep a write the crewmate asked to send (FI3-1571 piece 4), or a reword
+   * Keep a write the helper asked to send, or a reword
    * in the place of the waiting write it `replaces` (`withWriteAsk`). A
    * closed task keeps none.
    */
@@ -634,7 +634,7 @@ export class TaskDeliveries {
         throw new TaskGraphRefusal(`Refused: ${keyOrId(record)} is closed.`);
       }
       const writeAsks = withWriteAsk(record.delivery?.writeAsks ?? [], ask, replaces);
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       if (!writeAsks) throw new TaskGraphRefusal(`Refused: ${replacesRefusal(replaces ?? "")}`);
       this.writer.patch(id, {
         delivery: this.writer.mergeDelivery(record, { writeAsks }),
@@ -645,8 +645,8 @@ export class TaskDeliveries {
   }
 
   /**
-   * Name the approval card that lists a crewmate's waiting integration ask
-   * (INF-2993 piece 2), or an unsafe data reader's waiting write. An ask already
+   * Name the approval card that lists a helper's waiting integration ask,
+   * or an unsafe data reader's waiting write. An ask already
    * taken, or no longer kept, changes nothing.
    */
   listWriteAsk(id: string, askId: string, card: string): void {
@@ -667,7 +667,7 @@ export class TaskDeliveries {
   }
 
   /**
-   * The captain's click takes one kept write, once (FI3-1571 piece 4): in one
+   * The person's click takes one kept write, once: in one
    * transaction it checks the task is open and the ask was never taken, and
    * marks it taken before anything is sent, so a second click, a restart or
    * a revised card never sends it again. The refusal says why, in the
@@ -706,7 +706,7 @@ export class TaskDeliveries {
   }
 
   /**
-   * The first time an unsafe data reader held something of the captain's
+   * The first time an unsafe data reader held something of the person's
    * (docs/agents-reach.md, "An unsafe data reader"), named by where it came
    * from. The first mark stays: a later one changes nothing.
    */
@@ -719,7 +719,7 @@ export class TaskDeliveries {
   }
 
   /**
-   * Keep the captain's Allow for the rest of this task (INF-2993) on an open
+   * Keep the person's Allow for the rest of this task on an open
    * task; one for the same connection, action and scope replaces the older.
    * A closed task keeps none.
    */
@@ -747,7 +747,7 @@ export class TaskDeliveries {
   }
 
   /**
-   * The card this task's crewmate just showed (INF-3170 piece 2): with a
+   * The card this task's helper just showed: with a
    * marked yes it becomes the card's one allowance offer, replacing what an
    * earlier offer of the same card declared; without one, the card offers
    * no yes any more.
@@ -766,7 +766,7 @@ export class TaskDeliveries {
   }
 
   /**
-   * The captain's own click on a merge card of the task's own change
+   * The person's own click on a merge card of the task's own change
    * (`MergeClick`), kept so a merge with no kept approval knows which card's
    * after-merge steps they saw. Each click replaces the last.
    */
@@ -786,15 +786,15 @@ export class TaskDeliveries {
   }
 
   /**
-   * Keep the captain's yes (INF-3170 piece 2): their own click on a marked
+   * Keep the person's yes: their own click on a marked
    * action, with a timeline row quoting it. A second yes from the same card
    * replaces the first, so a revised ask keeps one entry.
    */
-  recordAllowance(id: string, entry: CaptainAllowance): void {
+  recordAllowance(id: string, entry: PersonAllowance): void {
     this.writer.write(() => {
       const record = this.writer.mustGet(id);
-      const captainAllowances = [
-        ...(record.delivery?.captainAllowances ?? []).filter((kept) => kept.card !== entry.card),
+      const personAllowances = [
+        ...(record.delivery?.personAllowances ?? []).filter((kept) => kept.card !== entry.card),
         entry,
       ];
       // The English `allowanceRowWords` gives the row.
@@ -803,10 +803,10 @@ export class TaskDeliveries {
       );
       this.writer.writeDeliveryRecords(
         id,
-        { captainAllowances },
+        { personAllowances },
         {
           kind: "note",
-          actor: "captain",
+          actor: "person",
           feed: true,
           text: line.text,
           data: { news: true, said: line.said },
@@ -815,22 +815,22 @@ export class TaskDeliveries {
     })();
   }
 
-  /** Take back the yes given on this card, on the captain's words through the first mate; a row says so. */
-  withdrawAllowance(id: string, card: string): CaptainAllowance | undefined {
-    let taken: CaptainAllowance | undefined;
+  /** Take back the yes given on this card, on the person's words through the GM; a row says so. */
+  withdrawAllowance(id: string, card: string): PersonAllowance | undefined {
+    let taken: PersonAllowance | undefined;
     this.writer.write(() => {
       const record = this.writer.mustGet(id);
-      const kept = record.delivery?.captainAllowances ?? [];
+      const kept = record.delivery?.personAllowances ?? [];
       taken = kept.find((entry) => entry.card === card);
       if (!taken) return;
       const rest = kept.filter((entry) => entry.card !== card);
       const line = saidLine(said("recordNoteTaskYesTakenBack", { words: taken.words }));
       this.writer.writeDeliveryRecords(
         id,
-        { captainAllowances: rest.length > 0 ? rest : undefined },
+        { personAllowances: rest.length > 0 ? rest : undefined },
         {
           kind: "note",
-          actor: "firstmate",
+          actor: "gm",
           feed: true,
           text: line.text,
           data: { news: true, allowanceWithdrawn: taken, said: line.said },
@@ -877,7 +877,7 @@ export class TaskDeliveries {
   }
 
   /**
-   * The host refused this task's completion card (FI3-401): the refusal
+   * The host refused this task's completion card: the refusal
    * stands on the delivery facts until a completion card goes up, and the
    * timeline keeps it as a host note.
    */
@@ -918,7 +918,7 @@ export class TaskDeliveries {
     run();
   }
 
-  /** Persist or clear a settle intent captured while a crewmate turn is active. */
+  /** Persist or clear a settle intent captured while a helper turn is active. */
   setPendingSettle(id: string, intent: PendingSettleIntent | null): void {
     const at = this.writer.now();
     const run = this.writer.write(() => {
@@ -945,7 +945,7 @@ export class TaskDeliveries {
       const shared = this.tasks
         .listOpen()
         .find((row) =>
-          row.delivery?.captainAction?.requirements.some(
+          row.delivery?.personAction?.requirements.some(
             (entry) =>
               (entry.source === sourceId && entry.action.id === action.id) ||
               (action.sharedId && entry.action.sharedId === action.sharedId),
@@ -974,7 +974,7 @@ export class TaskDeliveries {
             (other) =>
               other.id !== action.id && other.sharedId === action.sharedId && incompatible(other),
           )) ||
-        shared?.delivery?.captainAction?.requirements.some(
+        shared?.delivery?.personAction?.requirements.some(
           (entry) =>
             (entry.source !== sourceId || entry.action.id !== action.id) &&
             incompatible(entry.action),
@@ -997,9 +997,9 @@ export class TaskDeliveries {
   }
 
   /**
-   * Files a crewmate's steps marked now in one write, leaving the task's kept
+   * Files a helper's steps marked now in one write, leaving the task's kept
    * declaration as it stands: only a later merge card's or plan's declaration
-   * replaces that (docs/required-actions.md, "A step the captain needs now").
+   * replaces that (docs/required-actions.md, "A step the person needs now").
    */
   fileRequiredActionsNow(id: string, offer: RequiredActionOffer): void {
     this.writer.write(() => {
@@ -1021,14 +1021,14 @@ export class TaskDeliveries {
     for (const action of offer.actions) {
       const receipt = `${sourceId}:${offer.offerId}:${action.id}`;
       // Only the rows that hold a requirement from this source or for this
-      // shared action, never every task (INF-4224); read again per action,
+      // shared action, never every task; read again per action,
       // since an earlier action of the same offer may have filed one.
       const holding = this.tasks.listWithRequirementFrom(
         sourceId,
         action.sharedId ? [action.sharedId] : [],
       );
       const existing = holding.find((row) =>
-        row.delivery?.captainAction?.requirements.some(
+        row.delivery?.personAction?.requirements.some(
           (requirement) =>
             `${requirement.source}:${requirement.offer}:${requirement.action.id}` === receipt,
         ),
@@ -1037,7 +1037,7 @@ export class TaskDeliveries {
       const outstanding = holding.find(
         (row) =>
           row.status === "open" &&
-          row.delivery?.captainAction?.requirements.some(
+          row.delivery?.personAction?.requirements.some(
             (requirement) => requirement.source === sourceId && requirement.action.id === action.id,
           ),
       );
@@ -1047,7 +1047,7 @@ export class TaskDeliveries {
           ? holding.find(
               (row) =>
                 row.status === "open" &&
-                row.delivery?.captainAction?.requirements.some(
+                row.delivery?.personAction?.requirements.some(
                   (requirement) => requirement.action.sharedId === action.sharedId,
                 ),
             )
@@ -1064,9 +1064,9 @@ export class TaskDeliveries {
           projectId: source.projectId,
           actor: "host",
           startPolicy: "on-request",
-          gate: { kind: "captain", ref: `card-fm-required-action-${id}` },
+          gate: { kind: "person", ref: `card-gm-required-action-${id}` },
         });
-      const prior = shared?.delivery?.captainAction;
+      const prior = shared?.delivery?.personAction;
       const previous = prior?.requirements.find(
         (requirement) => requirement.source === sourceId && requirement.action.id === action.id,
       );
@@ -1074,7 +1074,7 @@ export class TaskDeliveries {
         !previous ||
         previous.head !== offer.head ||
         JSON.stringify(previous.action) !== JSON.stringify(action);
-      const state: CaptainAction = {
+      const state: PersonAction = {
         requirements: [
           ...(prior?.requirements ?? []).filter(
             (requirement) =>
@@ -1089,13 +1089,13 @@ export class TaskDeliveries {
         ],
         generation: (prior?.generation ?? 0) + (changed ? 1 : 0),
         state: changed ? "blocked" : (prior?.state ?? "blocked"),
-        cardId: `card-fm-required-action-${id}`,
+        cardId: `card-gm-required-action-${id}`,
         presentedGeneration: prior?.presentedGeneration ?? 0,
         activatedAt: prior?.activatedAt ?? this.writer.now(),
         // A re-filing leaves an outstanding local or SSH run on the step (`dropTerminalRun`).
         ...(prior?.opened ? { opened: prior.opened } : {}),
       };
-      this.writer.writeDeliveryRecords(id, { captainAction: state });
+      this.writer.writeDeliveryRecords(id, { personAction: state });
       const first = state.requirements[0]?.action;
       if (first)
         this.writer.patch(id, {
@@ -1103,7 +1103,7 @@ export class TaskDeliveries {
           goal: first.criterion,
           updatedAt: this.writer.now(),
         });
-      // Only a dropped prerequisite unlinks; a link the first mate made stays.
+      // Only a dropped prerequisite unlinks; a link the GM made stays.
       const needed = new Set(state.requirements.flatMap((entry) => entry.action.prerequisites));
       for (const dropped of previous?.action.prerequisites ?? [])
         if (!needed.has(dropped)) this.tasks.graph.unlink(dropped, id, "blocks", "host");
@@ -1187,7 +1187,7 @@ export class TaskDeliveries {
       .filter(
         (row) =>
           row.status === "open" &&
-          row.delivery?.captainAction?.requirements.some(
+          row.delivery?.personAction?.requirements.some(
             (requirement) =>
               requirement.source === sourceId &&
               requirement.offer === offer.offerId &&
@@ -1215,12 +1215,12 @@ export class TaskDeliveries {
     return this.afterMerge.filedAfterMergeSteps(sourceId);
   }
 
-  firstmateAfterMergeSteps(sourceId: string): FirstmateAfterMergeStep[] {
-    return this.afterMerge.firstmateAfterMergeSteps(sourceId);
+  gmAfterMergeSteps(sourceId: string): GmAfterMergeStep[] {
+    return this.afterMerge.gmAfterMergeSteps(sourceId);
   }
 
-  activateFirstmateSteps(sourceId: string): void {
-    this.afterMerge.activateFirstmateSteps(sourceId);
+  activateGmSteps(sourceId: string): void {
+    this.afterMerge.activateGmSteps(sourceId);
   }
 
   /**
@@ -1248,16 +1248,16 @@ export class TaskDeliveries {
       operationId: string;
       sameAction: boolean;
       by: Pick<RequiredActionCorrection, "actor" | "taskId" | "label">;
-      /** The action's card is on the captain's stack, so the new words are what it offers. */
+      /** The action's card is on the person's stack, so the new words are what it offers. */
       presented: boolean;
     },
   ): RequiredActionRevision {
     return this.writer.write((): RequiredActionRevision => {
-      const cardRef = ref.startsWith("card-fm-required-action-")
-        ? ref.slice("card-fm-required-action-".length)
+      const cardRef = ref.startsWith("card-gm-required-action-")
+        ? ref.slice("card-gm-required-action-".length)
         : ref;
       const row = this.tasks.resolve(cardRef);
-      const action = row?.delivery?.captainAction;
+      const action = row?.delivery?.personAction;
       if (!row || !action) {
         return { effect: "refused", refusal: `No required action is filed as ${ref}.` };
       }
@@ -1361,13 +1361,13 @@ export class TaskDeliveries {
           ? { ...entry, action: next, corrections: [...(entry.corrections ?? []), correction] }
           : entry,
       );
-      const state: CaptainAction = {
+      const state: PersonAction = {
         ...action,
         requirements,
         generation,
         ...(input.presented ? { presentedGeneration: generation } : {}),
       };
-      this.writer.writeDeliveryRecords(row.id, { captainAction: state });
+      this.writer.writeDeliveryRecords(row.id, { personAction: state });
       const first = requirements[0]?.action;
       if (
         first &&
@@ -1389,7 +1389,7 @@ export class TaskDeliveries {
       this.writer.addEvent({
         taskId: row.id,
         at: correction.at,
-        actor: input.by.actor === "firstmate" ? "firstmate" : "crewmate",
+        actor: input.by.actor === "gm" ? "gm" : "helper",
         kind: "note",
         text: line.text,
         data: {
@@ -1416,21 +1416,21 @@ export class TaskDeliveries {
     })();
   }
 
-  captainActionReady(id: string): boolean {
+  personActionReady(id: string): boolean {
     return stepWaits(this.tasks.graph, this.tasks.get(id)).ready;
   }
 
-  presentCaptainAction(id: string): CaptainAction | undefined {
+  presentPersonAction(id: string): PersonAction | undefined {
     const row = this.tasks.get(id);
-    const action = row?.delivery?.captainAction;
-    if (!row || !action || !this.captainActionReady(id)) return undefined;
-    const next: CaptainAction = {
+    const action = row?.delivery?.personAction;
+    if (!row || !action || !this.personActionReady(id)) return undefined;
+    const next: PersonAction = {
       ...action,
       state: "ready",
       presentedGeneration: action.generation,
       ...keptStepTag(this.tasks.graph, row),
     };
-    this.writer.writeDeliveryRecords(id, { captainAction: next });
+    this.writer.writeDeliveryRecords(id, { personAction: next });
     return next;
   }
 
@@ -1438,13 +1438,13 @@ export class TaskDeliveries {
    * "blocked" waits for work it needs; `opened` marks a local or SSH run still out, and a
    * deferral keeps it, since only the run's own result or loss ends it (`dropTerminalRun`).
    */
-  deferCaptainAction(id: string, to?: Pick<CaptainAction, "state" | "opened">): void {
-    const action = this.tasks.get(id)?.delivery?.captainAction;
+  deferPersonAction(id: string, to?: Pick<PersonAction, "state" | "opened">): void {
+    const action = this.tasks.get(id)?.delivery?.personAction;
     if (!action || this.tasks.get(id)?.status !== "open") return;
     this.writer.writeDeliveryRecords(id, {
-      captainAction: { ...action, state: "deferred", ...to },
+      personAction: { ...action, state: "deferred", ...to },
     });
-    // The captain's Not now: the timeline says what brings the card back, or
+    // The person's Not now: the timeline says what brings the card back, or
     // that nothing is set to (docs/required-actions.md, "A step's way back").
     // Every path a Not now takes reaches here, so only the first one notes it.
     if (!to && action.state !== "deferred") {
@@ -1469,36 +1469,36 @@ export class TaskDeliveries {
    */
   dropTerminalRun(id: string): void {
     const record = this.tasks.get(id);
-    const action = record?.delivery?.captainAction;
+    const action = record?.delivery?.personAction;
     if (!action?.opened) return;
     const { opened: _heard, ...kept } = action;
-    if (record?.status === "open" && !this.captainActionReady(id)) kept.state = "blocked";
-    this.writer.writeDeliveryRecords(id, { captainAction: kept });
+    if (record?.status === "open" && !this.personActionReady(id)) kept.state = "blocked";
+    this.writer.writeDeliveryRecords(id, { personAction: kept });
   }
 
-  /** Only the captain's button, a fresh typed observation or their command's exit 0 finish this. */
-  completeCaptainAction(
+  /** Only the person's button, a fresh typed observation or their command's exit 0 finish this. */
+  completePersonAction(
     id: string,
     generation: number,
     mode: "confirmed" | "checked" | "ran",
     ran?: StepReceipt,
   ): boolean {
     return this.writer.write(() => {
-      const action = this.tasks.get(id)?.delivery?.captainAction;
-      if (!action || !this.captainActionReady(id) || action.generation !== generation) return false;
+      const action = this.tasks.get(id)?.delivery?.personAction;
+      if (!action || !this.personActionReady(id) || action.generation !== generation) return false;
       if (!completionAllowed(action, generation, mode, ran)) return false;
       const kept = mode === "ran" && ran ? { ran } : {};
       const state = mode === "checked" ? "checked" : "confirmed";
-      // A run still out when the captain's word finishes the step is awaited no
+      // A run still out when the person's word finishes the step is awaited no
       // more: its end only adds its line to the thread (`TerminalSteps.heard`).
       const { opened: _outstanding, ...finished } = action;
-      const next: CaptainAction = { ...finished, state, completedAt: this.writer.now(), ...kept };
-      this.writer.writeDeliveryRecords(id, { captainAction: next });
+      const next: PersonAction = { ...finished, state, completedAt: this.writer.now(), ...kept };
+      this.writer.writeDeliveryRecords(id, { personAction: next });
       this.tasks.close(id, {
         status: "done",
         reason: "answered",
-        actor: mode === "checked" ? "host" : "captain",
-        said: captainActionDoneSaid(state, next.ran),
+        actor: mode === "checked" ? "host" : "person",
+        said: personActionDoneSaid(state, next.ran),
         data: { generation, requirements: action.requirements, ...kept },
       });
       return true;

@@ -3,11 +3,11 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadYamlFile, workflowString, workflowValue } from "./helpers/releaseWorkflows";
 
-// INF-2055, captain: only native phone-check jobs may resolve to the rented
+// Person: only native phone-check jobs may resolve to the rented
 // phone pool, and none may read secrets. Exercise the real workflow routes;
 // caller-supplied proof-run label overrides are not repository routing policy.
-// INF-7079's fixes 1 and 4: the small and release phone queues are served by the same phone places.
-// The captain's "i want the full priority order to be respected": each priority but normal has its own twin of the
+// A fixes 1 and 4: the small and release phone queues are served by the same phone places.
+// The person's "i want the full priority order to be respected": each priority but normal has its own twin of the
 // phone and small phone queues, on the same places.
 const pools = [
   "mini-mac-phone",
@@ -110,8 +110,8 @@ function inspect(all: Record<string, Workflow>) {
         // The alpha wait's matrix is the alpha cuts its find job listed, here
         // the one from main run 204 that a main check waited for (alpha-wait.yml).
         // A branch push: no pull request, so a fork-aware runner reads its variables.
-        // A phone request dealt into one or two jobs is small (INF-7079's fix 1).
-        // The phone release's call passes release (INF-7079's fix 4).
+        // A phone request dealt into one or two jobs is small.
+        // The phone release's call passes release.
         const contexts = {
           vars,
           github: { event_name: "push" },
@@ -179,7 +179,7 @@ function inspect(all: Record<string, Workflow>) {
   };
 }
 
-describe("rented phone pool isolation (INF-2055)", () => {
+describe("rented phone pool isolation", () => {
   it("resolves only native phone checks to either phone pool, without secrets", () => {
     const result = inspect(workflows());
     expect(result.selected).toEqual([...allowed].sort());

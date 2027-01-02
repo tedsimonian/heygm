@@ -19,14 +19,14 @@ import { rebaseRecheck, recordProof, workingTree } from "./rebase-recheck.ts";
 
 /**
  * A local run of the branch check's code checks on the files this branch
- * changed (INF-2588's report, fix 1; INF-2674's typecheck fix; INF-2970's fix
+ * changed (a report, fix 1; an earlier task's typecheck fix; a fix
  * to run the pull request check's lints here too): Biome on only those files,
  * the adherence lint on its renderer files, every node script `pnpm check`
  * runs (the project lints and the generated-file checks), the release-notes
  * check, the size headroom, the phone contract flag, and the whole-project
  * typecheck. It is optional: a push's proof is the branch check's own
  * `code-checks` job on GitHub, which runs every step here that can fail
- * (INF-16644's answer; docs/testing.md, "A push's proof"). Each step measures
+ * (an answer; docs/testing.md, "A push's proof"). Each step measures
  * from the base the branch check would (`changeBase`), except that the branch
  * check's size headroom leaves out the lines of a change this one is started
  * on, which only GitHub's record can name. After a rebase that
@@ -133,7 +133,7 @@ const BIOME_EXTENSIONS = /\.(?:[cm]?[jt]sx?|jsonc?|css|html)$/;
  * `files.includes` globs, read from biome.json so they cannot drift, and a
  * language it knows) and the renderer files the adherence lint reads. Only
  * these size the place: a change of many docs, workflows or images lints a
- * handful of files (INF-11058's review, fix 2). A `!` glob excludes, as in Biome.
+ * handful of files (a review, fix 2). A `!` glob excludes, as in Biome.
  */
 export function lintedFiles(files: readonly string[], includes: readonly string[]): string[] {
   const allowed = includes.filter((glob) => !glob.startsWith("!"));
@@ -171,7 +171,7 @@ export interface Step {
  * them it checks, as it does for the whole-project Biome in `pnpm check`: its
  * `files.includes` and the languages it knows. A list of extensions here
  * dropped .mjs sources, so a formatting slip in one passed this
- * check and failed the pull request's (INF-3297).
+ * check and failed the pull request's.
  */
 export function biomeStep(files: string[]): Step | undefined {
   if (!files.length) return undefined;
@@ -240,7 +240,7 @@ export const LANE_MEMORY_BYTES = 2 * 1024 ** 3;
 /**
  * How many steps run at once: one for each core the job has and for each
  * `LANE_MEMORY_BYTES` of the computer's memory, whichever gives fewer, and
- * always one. INF-5001: by cores alone the quick check ran eleven steps at once
+ * always one. By cores alone the quick check ran eleven steps at once
  * on the compute Macs' Linux guests, which have 11 cores and 9 GB with no
  * swap. Beside the three files the integration cohort ran with
  * tests/checks-mode.test.ts, the guest ran out of memory, and the generated

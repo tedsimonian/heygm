@@ -12,8 +12,8 @@ setlocal EnableDelayedExpansion
 set "HEYGM_WIN_CMDLINE=!cmdcmdline!"
 if /i not "!HEYGM_WIN_CMDLINE!"=="!HEYGM_WIN_CMDLINE: /c=!" goto :from_cmdline
 endlocal
-"%HEYGM_AXI_BASH%" "%~dp0heygm-crew-shell" --exec "%~dp0heygm-win-launch" --argv %*
+"%HEYGM_AXI_BASH%" "%~dp0heygm-studio-shell" --exec "%~dp0heygm-win-launch" --argv %*
 exit /b %ERRORLEVEL%
 :from_cmdline
-"!HEYGM_AXI_BASH!" "!HEYGM_WIN_DIR!heygm-crew-shell" --exec "!HEYGM_WIN_DIR!heygm-win-launch"
+"!HEYGM_AXI_BASH!" "!HEYGM_WIN_DIR!heygm-studio-shell" --exec "!HEYGM_WIN_DIR!heygm-win-launch"
 exit %ERRORLEVEL%

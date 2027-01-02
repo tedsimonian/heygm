@@ -3,8 +3,8 @@ import type { PanelMount, PanelMountKind, PanelMounts } from "@shared/personal/m
 /**
  * The window's newest answer about its panels (docs/personal-panels.md,
  * "Placed on the rail"): which it drew, which it refused, and why. The
- * window sends it whenever it changes (`inf:plugins:personal:mounts`); a
- * crewmate's `place_panel` waits on it and the Firstmate's surfaces list
+ * window sends it whenever it changes (`gm:plugins:personal:mounts`); a
+ * helper's `place_panel` waits on it and the GM's surfaces list
  * reads it. Null until a window has answered, which every reader says as
  * "no word from the window", never as drawn. A plain module, so an e2e
  * spec reads `mountLine`'s and `surfaceWord`'s words from their owner
@@ -51,7 +51,7 @@ export class PanelMountsHolder {
   }
 }
 
-/** One panel of one kind in an answer: the app's own panel and the captain's may share an id. */
+/** One panel of one kind in an answer: the app's own panel and the person's may share an id. */
 export function mountOf(
   mounts: PanelMounts,
   id: string,
@@ -62,7 +62,7 @@ export function mountOf(
   );
 }
 
-/** One panel as the window answered for it, in a crewmate's words. */
+/** One panel as the window answered for it, in a helper's words. */
 export function mountLine(mount: PanelMount): string {
   return `${stateLine(mount)}${awayLine(mount)}`;
 }
@@ -73,10 +73,10 @@ function awayLine(mount: PanelMount): string {
     case undefined:
       return "";
     case "folded":
-      // i18n-exempt: served to the crew (where the window's rails are)
+      // i18n-exempt: served to the studio (where the window's rails are)
       return "; the window has its rails folded away right now, for a wide card, a maximized card or the main message, so the user does not see it until they come back, though it can still be photographed";
     case "settings":
-      // i18n-exempt: served to the crew (where the window's rails are)
+      // i18n-exempt: served to the studio (where the window's rails are)
       return "; the user has Settings open, which folds the window's rails away, so the user does not see it until they go back, though it can still be photographed";
   }
 }
@@ -106,7 +106,7 @@ function stateLine(mount: PanelMount): string {
   }
 }
 
-/** One panel as the window answered for it, in the first mate's surfaces list (`surfaceState`). */
+/** One panel as the window answered for it, in the GM's surfaces list (`surfaceState`). */
 export function surfaceWord(mount: PanelMount): string {
   const why = mount.why ? `: ${mount.why}` : "";
   switch (mount.state) {

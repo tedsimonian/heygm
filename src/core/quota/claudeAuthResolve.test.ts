@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { managedFromClaudeStore } from "./claudeAuthResolve";
 
 describe("managedFromClaudeStore", () => {
-  // INF-2318: the allowance names the identity from its credential read.
+  // The allowance names the identity from its credential read.
   it("hands a live credential and its current identity to the sensor", () => {
     expect(
       managedFromClaudeStore({
@@ -14,7 +14,7 @@ describe("managedFromClaudeStore", () => {
     ).toEqual({ managed: { apiKey: "tok", usingOAuth: true, account: "alex.two@example.com" } });
   });
 
-  it("INF-2317: hands an expired access credential to the sensor, not a local sign-out", () => {
+  it("hands an expired access credential to the sensor, not a local sign-out", () => {
     expect(
       managedFromClaudeStore({
         state: "present",

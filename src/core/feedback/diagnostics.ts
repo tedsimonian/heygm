@@ -1,5 +1,5 @@
 import { FEEDBACK_LINK_MAX, type FeedbackKind, feedbackMark } from "@shared/feedback";
-import type { MacStartFacts } from "../helper/serviceLifecycle";
+import type { MacStartFacts } from "../workMode/serviceLifecycle";
 
 /**
  * The diagnostics a feedback report carries (docs/feedback.md, "What a
@@ -15,7 +15,7 @@ export type FeedbackDiagnostics = {
   /** Model connections by provider kind, project hosts by kind. */
   models: string[];
   projectHosts: string[];
-  /** On a Mac, the latest start of this computer's background first mate, a normal one included. */
+  /** On a Mac, the latest start of this computer's background GM, a normal one included. */
   macStart?: MacStartFacts;
   task?: FeedbackTaskFacts;
 };
@@ -116,7 +116,7 @@ export function diagnosticsBlock(
   ].join("\n");
 }
 
-/** The issue's whole body: the crewmate's words, then the diagnostics block. */
+/** The issue's whole body: the helper's words, then the diagnostics block. */
 export function feedbackBody(
   words: string,
   facts: FeedbackDiagnostics,
@@ -175,7 +175,7 @@ export const FEEDBACK_FORM = { file: "from-app.yml", field: "report" } as const;
 /**
  * The filled-in new-issue link for a person with no GitHub sign-in, at most
  * `FEEDBACK_LINK_MAX` characters: the task's earliest steps go first, then
- * the crewmate's words are cut with a note saying so.
+ * the helper's words are cut with a note saying so.
  */
 export function newIssueLink(
   repository: string,

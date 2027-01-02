@@ -10,11 +10,11 @@ import { cardNotesSchema } from "./cardNotes.ts";
 import { type StoredReviewModelPick, storedReviewModelPickSchema } from "./reviewModelPick.ts";
 
 /**
- * When a put-off choice comes back (INF-3846 piece 3, docs/card-authoring.md
+ * When a put-off choice comes back (docs/card-authoring.md
  * "Not until"): a task's close, whatever closed it (`task` is its id), a time
  * (`at`, epoch milliseconds), any event something connected tells (as an
- * Automation event rule names it), or the captain's word, which only the
- * captain or the first mate on their words brings back. Each but the word
+ * Automation event rule names it), or the person's word, which only the
+ * person or the GM on their words brings back. Each but the word
  * waits through an Automation rule; each is a typed fact the host holds and
  * it reads no words.
  */
@@ -32,8 +32,8 @@ export const putOffUntilSchema = z.discriminatedUnion("kind", [
 export type PutOffUntil = z.infer<typeof putOffUntilSchema>;
 
 /**
- * What the captain left on a card when it was put off, given back when it
- * comes back (INF-13176 part put-off-keeps-picks, docs/card-authoring.md
+ * What the person left on a card when it was put off, given back when it
+ * comes back (an earlier task part put-off-keeps-picks, docs/card-authoring.md
  * "Not until"): the body's picks by question, the words in the card's own
  * field, its queued notes and its review button's model pick, as its draft
  * held them (`@shared/cardDrafts`), or a Not until click's sent answers and
@@ -50,7 +50,7 @@ export type KeptCardDraft = z.infer<typeof keptCardDraftSchema>;
 
 /**
  * A Not until click's sent answers, as the draft its card comes back with:
- * the body's answers the captain sent with the click. The field's words
+ * the body's answers the person sent with the click. The field's words
  * (`anything_else`) went to the author with the click, and a skipped
  * question sent only the card's own Default, so neither comes back as a
  * pick. The review button's model pick rides only its own press, so the
@@ -69,8 +69,8 @@ export function keptDraftOfAnswers(
 
 /**
  * A put-off the host keeps on a closed card's row (`cards.put_off_json`):
- * which choice the captain clicked, when, what brings the same card back,
- * the Automation rule waiting for it (absent for the captain's word) and
+ * which choice the person clicked, when, what brings the same card back,
+ * the Automation rule waiting for it (absent for the person's word) and
  * the task it belongs to.
  * Cleared when the card is raised again or its task closes.
  */
@@ -80,7 +80,7 @@ export const keptPutOffSchema = z.object({
   at: z.number().int().nonnegative(),
   rule: z.string().min(1).optional(),
   /**
-   * The task it belongs to, kept when the captain clicked: the card's own
+   * The task it belongs to, kept when the person clicked: the card's own
    * task, else the decision or host-card row the click left open. Absent
    * for a card with neither.
    */
@@ -93,7 +93,7 @@ export const keptPutOffSchema = z.object({
    * longer holds the task.
    */
   moved: z.number().int().nonnegative().optional(),
-  /** What the captain left on the card, absent when it held nothing (`keptCardDraftSchema`). */
+  /** What the person left on the card, absent when it held nothing (`keptCardDraftSchema`). */
   draft: keptCardDraftSchema.optional(),
 });
 export type KeptPutOff = z.infer<typeof keptPutOffSchema>;

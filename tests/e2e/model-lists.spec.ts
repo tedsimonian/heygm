@@ -21,7 +21,6 @@ import {
   launchClaudeSeat,
   say,
 } from "./claudeSeat";
-import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, SHORT_TICK } from "./launch";
 import {
   type MockClaudeClientOptions,
@@ -34,17 +33,18 @@ import { heroShot, regionShot } from "./pictures";
 import { feedLine } from "./rails";
 import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { claudeStarter } from "./starters";
+import { waitForGmIdle } from "./studio";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * Lean model lists (captain, 2026-09-23; docs/model-lists.md), end to end
+ * Lean model lists (person, 2026-09-23; docs/model-lists.md), end to end
  * against the app's real runtime read of a Claude account's catalog - the
  * stand-in client answers the SDK's model list as the installed client
  * does: each family's newest generation, the Opus 5.5 and Sonnet 5.5
  * starters held back behind them, and eight older generations, plus what
  * each test adds.
  *
- * The two rules under test are the captain's: nothing waits on a read, and
+ * The two rules under test are the person's: nothing waits on a read, and
  * a failed read falls back to the shipped catalog silently. And the lean
  * rule itself: a family's newest generation is a row, the rest of the
  * catalog is reachable by name only, and the news is one line per new
@@ -330,7 +330,7 @@ test("an older successful catalog cannot remove the runnable Haiku low starter",
   }
 });
 
-// INF-8664's approved plan, part 2: opening Settings reads an account's list
+// An approved plan, part 2: opening Settings reads an account's list
 // again once its last read is ten periods old, and no read runs a turn.
 test("opening Settings reads a list again: a model the account gained since shows in Add model", async () => {
   test.setTimeout(2 * 60_000);
@@ -383,7 +383,7 @@ test("opening Settings reads a list again: a model the account gained since show
   }
 });
 
-// INF-8664's approved plan, part 3: "Check for new models" in an account
+// An approved plan, part 3: "Check for new models" in an account
 // row's menu, with the line "Uses no allowance", reads that account's list
 // now and says "Checked just now"; it is reached by keys and from command
 // search, and no read runs a turn.
@@ -425,7 +425,7 @@ test("Check for new models reads an account's list now, from its row's menu or c
     await focusOn(item);
     await pressKey(item, "Enter");
     const line = app.page.locator(`[data-model-check="${CLAUDE_ACCOUNT}"]`);
-    // INF-16348's approved plan, part 2: the line names the Claude Code
+    // An approved plan, part 2: the line names the Claude Code
     // version asked as and the model the board now marks new.
     await expect(line).toContainText(
       m.settingsSubscriptionsModelCheckDoneClaude({ version: CLAUDE_CODE_VERSION }),
@@ -460,12 +460,12 @@ test("Check for new models reads an account's list now, from its row's menu or c
   }
 });
 
-// INF-16348's approved plan, part 1: "allow model catalog update to happen
-// even if the account is being used". The first mate runs on the only
+// An approved plan, part 1: "allow model catalog update to happen
+// even if the account is being used". The GM runs on the only
 // Claude account, so its client holds that account's store for as long as
 // it runs; Check for new models still reads the list and finds the model
 // the account gained.
-test("Check for new models reads a Claude account's list while the first mate runs on it", async () => {
+test("Check for new models reads a Claude account's list while the GM runs on it", async () => {
   test.setTimeout(4 * 60_000);
   const mockProvider = await startMockProvider();
   const homeDir = scratchDir("heygm-home-");
@@ -492,7 +492,7 @@ test("Check for new models reads a Claude account's list while the first mate ru
   try {
     app = await launchClaudeSeat({ mockProvider, homeDir, env: { HEYGM_CLAUDE_CLI: client } });
     const { page } = app;
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     const before = claudeSeatRequests(mockProvider).length;
     await say(page, `Hello ${ANSWER_PROMPT_MARKER}`);
     await expect
@@ -504,7 +504,7 @@ test("Check for new models reads a Claude account's list while the first mate ru
         { timeout: 60_000 },
       )
       .toBe(true);
-    // The first mate's client answered on this account and stays attached.
+    // The GM's client answered on this account and stays attached.
     expect(claudeSeatRequests(mockProvider).length).toBeGreaterThan(before);
 
     await openModels(page);
@@ -530,7 +530,7 @@ test("Check for new models reads a Claude account's list while the first mate ru
     await expect(line).not.toHaveAttribute("data-outcome", "running", { timeout: 25_000 });
     // The check line sits beside the row, not in it; the account's block holds both.
     const block = page.locator(`[data-account-block="${CLAUDE_SEAT_ACCOUNT}"]`);
-    await regionShot(block, test.info().outputPath("evidence", "check-beside-first-mate.png"));
+    await regionShot(block, test.info().outputPath("evidence", "check-beside-gm.png"));
     // Focus returns to the row's menu button when the menu closes, and its
     // label on rest would hang over the hero picture's edge.
     await kebab.evaluate((button) => button.blur());

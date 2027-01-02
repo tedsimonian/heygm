@@ -4,9 +4,9 @@ import { fileURLToPath } from "node:url";
 
 /**
  * Where this computer runs the heavy checks (docs/testing.md, "Where the
- * heavy checks run"; INF-800, the captain's approval: "Only the heavy checks:
- * journeys, the phone check and the replay gate"; INF-2074's ci-gate fix
- * added the typecheck and lint. INF-2273 leaves edited unit-file rounds
+ * heavy checks run"; HGM-800, the person's approval: "Only the heavy checks:
+ * journeys, the phone check and the replay gate"; an earlier task's ci-gate fix
+ * added the typecheck and lint. An earlier task leaves edited unit-file rounds
  * local for every file; those rounds are not controlled by CI mode.
  *
  * Local by default, so anyone building HeyGM checks on their own
@@ -33,7 +33,7 @@ const ROUTES: Record<HeavyCheck, { name: string; route: string }> = {
   },
   phone: {
     name: "The phone check",
-    route: `start phone.yml on your branch: ${DISPATCHES}/phone.yml/dispatches with {"ref":"<branch>","inputs":{"affected":"true"}}. Every part on a branch also needs task and reason inputs (INF-2576). On a tmp/ diagnostic branch, name parts and device, or give task and reason for a sweep. A pull request does not run it (INF-2139).`,
+    route: `start phone.yml on your branch: ${DISPATCHES}/phone.yml/dispatches with {"ref":"<branch>","inputs":{"affected":"true"}}. Every part on a branch also needs task and reason inputs (HGM-2576). On a tmp/ diagnostic branch, name parts and device, or give task and reason for a sweep. A pull request does not run it (HGM-2139).`,
   },
   "replay-gate": {
     name: "The replay gate",
@@ -76,7 +76,7 @@ export function ciModeRefusal(
 ): string | undefined {
   if (env.CI) return undefined;
   if (checksMode(env, cwd) !== "ci") return undefined;
-  // INF-2259: the project-local native route alone may keep CI mode enabled.
+  // The project-local native route alone may keep CI mode enabled.
   // The config separately verifies explicit existing file filters. Admission
   // covers its build and the nested launcher, which checks the inherited hold.
   if (check === "journeys" && process.platform === "darwin" &&

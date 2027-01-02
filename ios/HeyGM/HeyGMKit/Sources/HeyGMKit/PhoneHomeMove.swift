@@ -1,11 +1,11 @@
 import Foundation
 
-/// The phone's side of moving the first mate to another computer (docs/devices.md, "Moving the first mate";
-/// `src/shared/homeMove.ts`): the home's number rides each welcome, a move sends `inf:home:moved` with the new
+/// The phone's side of moving the GM to another computer (docs/devices.md, "Moving the GM";
+/// `src/shared/homeMove.ts`): the home's number rides each welcome, a move sends `gm:home:moved` with the new
 /// home's addresses, and a home with a lower number than one already heard is one a move left behind.
 public enum PhoneHomeMove {
     /// The live frame a home sends every device as its move finishes.
-    public static let movedChannel = "inf:home:moved"
+    public static let movedChannel = "gm:home:moved"
     /// A home that never moved.
     public static let firstHomeNumber = 1
 

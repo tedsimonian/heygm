@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-4207 piece 5, the captain's "let me move my home from macbook to mac mini": the phone follows the first mate
+/// The person's "let me move my home from macbook to mac mini": the phone follows the GM
 /// to its new computer with no new link or code, and refuses the home the move left behind.
 struct PhoneHomeMoveTests {
     private let paired = JoinedMac(addresses: ["192.168.1.20:47213"], pin: String(repeating: "a", count: 43),
@@ -11,7 +11,7 @@ struct PhoneHomeMoveTests {
     /// The live frame as `src/core/connection/connection.ts` sends it, its payload in `homeMovedSchema`'s shape.
     private func movedFrame(_ number: Int, _ addresses: [String]) throws -> [String: Any] {
         let payload: [String: Any] = ["homeNumber": number, "addresses": addresses, "to": "mini", "name": "Mac mini"]
-        let sent = try JSONSerialization.data(withJSONObject: ["t": "live", "channel": "inf:home:moved", "payload": payload])
+        let sent = try JSONSerialization.data(withJSONObject: ["t": "live", "channel": "gm:home:moved", "payload": payload])
         return try #require(JSONSerialization.jsonObject(with: sent) as? [String: Any])
     }
 

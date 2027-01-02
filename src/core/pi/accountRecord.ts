@@ -50,7 +50,7 @@ export type AccountRecord = {
    */
   useOn?: string[];
   /**
-   * The captain tried a spent allowance anyway (`tryPastSpent`): the
+   * The person tried a spent allowance anyway (`tryPastSpent`): the
    * account goes by its provider's answers, not its allowance reading,
    * until the provider refuses it again or the store names another login.
    * The client can answer on a login the store does not name, such as a
@@ -102,7 +102,7 @@ export type QuotaWait = { until: number; login?: string };
  *   provider accepts that same login again (`noteAccepted`: a good allowance
  *   reading, a turn that succeeded, or the row's Sign in);
  * - `refused` when the store names another login, the client's version
- *   changes, or the captain says "Try Claude again" (`tryAgain`). A live
+ *   changes, or the person says "Try Claude again" (`tryAgain`). A live
  *   credential renews itself routinely, so a rewrite alone is not a changed
  *   login for a refusal.
  *
@@ -132,7 +132,7 @@ export type HoldSeen = { leftPercent?: number; creditsLeft?: number };
 
 /**
  * How strict each cut-off's way back is: a refusal clears only on the
- * captain's word or a changed login or client, a lost sign-in also on a
+ * person's word or a changed login or client, a lost sign-in also on a
  * rewritten store, a spent allowance at a time. A looser one never replaces
  * a stricter one that stands.
  */

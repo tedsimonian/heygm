@@ -28,7 +28,7 @@ const ROWS: PanelKnowledgeDirectionRow[] = [
     text: "Do not publish a Harbor release until I approve its release card.",
     scope: "repo-harbor",
     scopeName: "harbor",
-    origin: "captain-turn",
+    origin: "person-turn",
     authority: "instruction",
     revision: 1,
     updatedAt: Date.parse("2026-12-01T10:00:00Z"),
@@ -37,10 +37,10 @@ const ROWS: PanelKnowledgeDirectionRow[] = [
     id: "plain-words",
     kind: "direction",
     text: "Write every card in plain words, with no technical terms.",
-    scope: "captain",
-    // What the core names the captain scope for the first mate, in English.
+    scope: "person",
+    // What the core names the person scope for the GM, in English.
     scopeName: "GM only",
-    origin: "captain-turn",
+    origin: "person-turn",
     authority: "instruction",
     revision: 1,
     updatedAt: Date.parse("2026-12-01T09:00:00Z"),
@@ -122,7 +122,7 @@ for (const id of ["automation", "knowledge"] as const) {
         expect(host.querySelector('[data-automation-rule="rule_weekly"]')).not.toBeNull();
       } else {
         const tagOf = (key: string) =>
-          host.querySelector(`[data-knowledge-direction="${key}"] .fm-knowledge-panel-tag`)
+          host.querySelector(`[data-knowledge-direction="${key}"] .gm-knowledge-panel-tag`)
             ?.textContent;
         await expect.poll(() => tagOf("plain-words")).toBe(knowledgePanelDirectionsEverywhere());
         if (tag === "es") expect(tagOf("plain-words")).toBe("Solo el GM");

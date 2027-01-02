@@ -13,15 +13,15 @@ import {
   writeAnthropicText,
 } from "../../../tests/helpers/anthropicDialect";
 import { claudeSeatBox, seatBoxesFlushed } from "../../../tests/helpers/claudeSeatHarness";
-import { firstmateTools } from "../../../tests/helpers/firstmateTools";
-import { buildFirstmateSystemPrompt } from "../pi/piResources";
+import { gmTools } from "../../../tests/helpers/gmTools";
+import { buildGmSystemPrompt } from "../pi/piResources";
 import type { SessionEvent } from "../session/session";
 import { resolveClaudeExecutable } from "./claudeCli";
 import { resetStoreLeasesForTest } from "./claudeStoreLease";
 
 /**
- * INF-447 regression: reproduce "Prompt is too long" on a short
- * captain message on the Claude seat, against a stub Messages API that
+ * An earlier task regression: reproduce "Prompt is too long" on a short
+ * person message on the Claude seat, against a stub Messages API that
  * enforces a context window the way the real service refuses
  * ("prompt is too long: N tokens > maximum").
  */
@@ -56,7 +56,7 @@ function kindOf(url: string, body: StubRequest["body"], prompt: string): Kind {
 async function startOverflowApi(
   seatReply: (request: StubRequest, res: ServerResponse, tokens: number) => void,
 ): Promise<OverflowApi> {
-  const prompt = buildFirstmateSystemPrompt("claude");
+  const prompt = buildGmSystemPrompt("claude");
   const requests: StubRequest[] = [];
   const log: Logged[] = [];
   const open = new Set<ServerResponse>();
@@ -160,7 +160,7 @@ it.each([
   ["claude-opus-5-5", 300_000],
   ["claude-haiku-4-5", 200_000],
 ])(
-  "INF-447: %s compacts before its app/model limit despite ambient opt-outs",
+  "HGM-447: %s compacts before its app/model limit despite ambient opt-outs",
   async (model, ceiling) => {
     api = await startOverflowApi((request, res, tokens) => {
       beginAnthropicStream(res, tokens, request.n);
@@ -175,10 +175,10 @@ it.each([
     b.env.CLAUDE_CODE_AUTO_COMPACT_WINDOW = "1000000";
     const session = await b.factory({
       cwd: b.cwd,
-      sessionsDir: join(b.home, "firstmate", "sessions"),
+      sessionsDir: join(b.home, "gm", "sessions"),
       binding: { backend: "claude", accountId: "acct_claude" },
       model: { provider: "anthropic-claude", id: model },
-      tools: await firstmateTools(),
+      tools: await gmTools(),
       instructions: { text: "Answer in one line.", sha: "sha-instructions" },
       requestTimeoutMs: 0,
       turnTimeoutMs: 0,
@@ -188,7 +188,7 @@ it.each([
     // The real seat's growing host context; usage is read off the API requests, not a mocked counter.
     const context = "context ".repeat(11_000);
     for (let turn = 0; turn < 14; turn += 1) {
-      await session.prompt(`[fm-op] context (not the user)\n${context}\nturn ${turn}`);
+      await session.prompt(`[gm-op] context (not the user)\n${context}\nturn ${turn}`);
     }
     await session.prompt("hello");
     console.info(

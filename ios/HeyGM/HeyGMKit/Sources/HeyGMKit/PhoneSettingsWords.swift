@@ -38,7 +38,7 @@ import JavaScriptCore
 
 /// A status dot's tone, as the computer names it (the design skill's StatusDot).
 public enum PhoneDotTone: String, Decodable, Sendable {
-    case ok, ring, warn, danger, idle, busy, captain
+    case ok, ring, warn, danger, idle, busy, person
     public init(from decoder: Decoder) throws {
         self = Self(rawValue: try decoder.singleValueContainer().decode(String.self)) ?? .idle
     }
@@ -305,7 +305,7 @@ public struct PhoneProjectsPage: Decodable, Sendable, Equatable {
         public let value: String
         public let choices: [PhoneChoice]
     }
-    /// Who answers its crewmates' decision cards; absent for the personal workspace and from an older computer.
+    /// Who answers its helpers' decision cards; absent for the personal workspace and from an older computer.
     public struct DecisionCards: Decodable, Sendable, Equatable {
         public let title: String
         public let description: String

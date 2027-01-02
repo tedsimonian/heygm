@@ -1,4 +1,4 @@
-import { captainTurn, renderWake } from "../../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../../src/core/orchestrator/wakes";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import { type MockProviderServer, mockSpawnGoal, SPAWN_PROMPT_MARKER } from "../mockProvider";
 import { served } from "../providerRequest";
@@ -10,17 +10,17 @@ export const FREEZE_BURST_TITLES = Array.from(
   (_, index) => `Measure open messages for session audit ${index + 1}`,
 );
 
-/** One first-mate turn issues every start; the host owns placement ordering. */
-export function scriptFreezeBurst(provider: Pick<MockProviderServer, "scriptFirstmateTurn">) {
-  return provider.scriptFirstmateTurn(
+/** One gm turn issues every start; the host owns placement ordering. */
+export function scriptFreezeBurst(provider: Pick<MockProviderServer, "scriptGmTurn">) {
+  return provider.scriptGmTurn(
     served({
       kind: "user",
-      origin: "captain",
-      body: renderWake(captainTurn(FREEZE_BURST_WORDS, false)),
+      origin: "person",
+      body: renderWake(personTurn(FREEZE_BURST_WORDS, false)),
     }),
     FREEZE_BURST_TITLES.map(
       (title): ScriptedCall => ({
-        name: "spawn_crewmate",
+        name: "spawn_helper",
         args: {
           title,
           goal: mockSpawnGoal(title),

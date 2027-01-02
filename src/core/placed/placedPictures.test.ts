@@ -12,7 +12,7 @@ import {
 import { GENERATE_IMAGE_TOOL_NAME } from "../pi/generateImageTool";
 
 /**
- * A crewmate's picture tool on a computer that runs work
+ * A helper's picture tool on a computer that runs work
  * (docs/image-generation.md) across a restart of the home or of that
  * computer: the conversation there opens again on the tools it opened with.
  */
@@ -25,9 +25,9 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 placedWorldHooks({ now: Date.now, reset: () => {} });
 
-describe("a Claude crewmate's pictures on a computer that runs work", () => {
-  // INF-14677's goal: a reopen never drops `generate_image` and brings it
-  // back, so no Claude crewmate starts over for that alone. Its Dec 13
+describe("a Claude helper's pictures on a computer that runs work", () => {
+  // An earlier task's goal: a reopen never drops `generate_image` and brings it
+  // back, so no Claude helper starts over for that alone. Its Dec 13
   // records: three conversations there started over with the same
   // instructions and only that tool gone. The computer's restart reopens the
   // conversation on the instructions it opened with (`withToolsNow`), so the
@@ -57,7 +57,7 @@ describe("a Claude crewmate's pictures on a computer that runs work", () => {
       await at.inReach("t-pictures");
       const after = at.home();
       claude.answer({ text: "Drew it." });
-      await after.supervisor.steer.steerCrewmate("t-pictures", "Make it round.", "captain");
+      await after.supervisor.steer.steerHelper("t-pictures", "Make it round.", "person");
       await expect.poll(() => after.tasks.get("t-pictures")?.outcome).toBe("Drew it.");
 
       const reopened = at.openedSpecs.slice(opens);

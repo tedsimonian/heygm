@@ -54,17 +54,13 @@ describe("the Linux packages", () => {
     expect(linux.desktop.entry.Exec).toBeUndefined();
   });
 
-  // FI3-1780 step 10: HeyGM's packages take Firstmate 3000's place, and
+  // HeyGM's packages take GM 3000's place, and
   // the rpm makes its links again once the obsoleted package is gone.
-  it("replaces, conflicts with and provides Firstmate 3000's package", () => {
+  it("replaces, conflicts with and provides GM 3000's package", () => {
     for (const format of ["deb", "rpm"]) {
       const fpm = (linuxConfig[format] as { fpm: string[] }).fpm;
       expect(fpm, format).toEqual(
-        expect.arrayContaining([
-          "--replaces=firstmate-3000",
-          "--conflicts=firstmate-3000",
-          "--provides=firstmate-3000",
-        ]),
+        expect.arrayContaining(["--replaces=gm-3000", "--conflicts=gm-3000", "--provides=gm-3000"]),
       );
     }
     expect((linuxConfig.rpm as { fpm: string[] }).fpm.join(" ")).toContain("--rpm-posttrans");
@@ -89,7 +85,7 @@ describe("the Linux packages", () => {
     expect(nix).toMatch(/--prefix PATH : \$\{\s*lib\.makeBinPath \[\s*git\b/);
   });
 
-  // INF-7921's plan, part 2 (issue #179): with no secret store, Secrets cannot
+  // A plan, part 2 (issue #179): with no secret store, Secrets cannot
   // keep a key, so a fresh install brings GNOME Keyring, and a computer with
   // KWallet's store or KeePassXC's Secret Service build gets nothing new.
   it("recommends a secret store, GNOME Keyring first, in the Ubuntu, Fedora and Arch packages", () => {
@@ -144,8 +140,8 @@ describe("the Linux packages", () => {
     const alpha = render("0.4.0-alpha.3");
     expect(alpha.pkgbuild).toMatch(/^pkgname=heygm-beta-bin$/m);
     expect(alpha.pkgbuild).toMatch(/^pkgver=0\.4\.0_alpha\.3$/m);
-    expect(alpha.pkgbuild).toMatch(/^conflicts=\('heygm' 'firstmate-3000' 'heygm-bin'\)$/m);
-    expect(alpha.pkgbuild).toMatch(/^replaces=\('firstmate-3000' 'firstmate-3000-alpha-bin'\)$/m);
+    expect(alpha.pkgbuild).toMatch(/^conflicts=\('heygm' 'gm-3000' 'heygm-bin'\)$/m);
+    expect(alpha.pkgbuild).toMatch(/^replaces=\('gm-3000' 'gm-3000-alpha-bin'\)$/m);
     expect(alpha.pkgbuild).toContain(
       buildDownloadUrl(
         "0.4.0-alpha.3",
@@ -160,8 +156,8 @@ describe("the Linux packages", () => {
     );
     const stable = render("0.4.0");
     expect(stable.pkgbuild).toMatch(/^pkgname=heygm-bin$/m);
-    expect(stable.pkgbuild).toMatch(/^conflicts=\('heygm' 'firstmate-3000' 'heygm-beta-bin'\)$/m);
-    expect(stable.pkgbuild).toMatch(/^replaces=\('firstmate-3000' 'firstmate-3000-bin'\)$/m);
+    expect(stable.pkgbuild).toMatch(/^conflicts=\('heygm' 'gm-3000' 'heygm-beta-bin'\)$/m);
+    expect(stable.pkgbuild).toMatch(/^replaces=\('gm-3000' 'gm-3000-bin'\)$/m);
     expect(stable.nix).toContain('pname = "heygm";');
     const arm64 = renderRecipes({
       version: "0.4.0",
@@ -191,7 +187,7 @@ describe("the Linux packages", () => {
     ).toThrow(/https/);
   });
 
-  // The captain's site address (FI3-1780's question 4, INF-12): every Linux
+  // The person's site address (an earlier task's question 4): every Linux
   // package links to HeyGM's website, as the casks do. electron-builder
   // names the repository, which is private, when the metadata has none.
   it("names HeyGM's website as every package's homepage", async () => {
@@ -208,7 +204,7 @@ describe("the Linux packages", () => {
     expect(/^ {4}homepage = "([^"]*)";$/m.exec(recipes.nix)?.[1]).toBe(HOMEPAGE);
   });
 
-  // INF-9050 part arm64-publish: every alpha and stable release publishes
+  // An earlier task part arm64-publish: every alpha and stable release publishes
   // the arm64 deb, rpm and AppImage beside x64, keyed by chip in manifest.json
   // and publishedAssetName, and release.yml fetches both artifacts.
   it("publishes x64 and arm64 Linux packages keyed by chip in linux-recipes, publishedBuilds and release.yml", async () => {

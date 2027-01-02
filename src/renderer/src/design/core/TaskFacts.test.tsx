@@ -6,12 +6,12 @@ import { ElementType, parseDocument } from "htmlparser2";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { RecordPaneChrome } from "../../cards/RecordPaneChrome";
-import { CrewSummary } from "../../character/crew/CrewSummary";
+import { StudioSummary } from "../../character/studio/StudioSummary";
 import { TaskFactRows, TaskFactStrip } from "./TaskFacts";
 
 let boardRows: readonly unknown[] = [];
-vi.mock("../../character/crew/useCrewBoard", async (original) => ({
-  ...(await original<typeof import("../../character/crew/useCrewBoard")>()),
+vi.mock("../../character/studio/useStudioBoard", async (original) => ({
+  ...(await original<typeof import("../../character/studio/useStudioBoard")>()),
   useBoardTasks: () => boardRows,
 }));
 
@@ -75,7 +75,7 @@ const task = {
     prUrl: "https://github.com/demo/repo/pull/57",
     ci: "pending",
     ciAt: now - 60_000,
-    // The first check started 15 minutes ago, by GitHub's own time (INF-587).
+    // The first check started 15 minutes ago, by GitHub's own time.
     ciStartedAt: now - 15 * 60_000,
     reviewVerdict: "pass",
     reviewRisk: "low",
@@ -99,7 +99,7 @@ const task = {
       change: { url: "https://github.com/demo/repo/pull/57", from: 7, to: 23 },
     },
   ],
-  // The plan its crewmate reported (FI3-734): dots on the summary, the list on the record.
+  // The plan its helper reported: dots on the summary, the list on the record.
   plan: {
     at: now - 300_000,
     items: [
@@ -113,7 +113,7 @@ const modelName = modelNames([
   { provider: "openrouter", id: "google/gemini-3-pro-image", label: "Google: Nano Banana Pro" },
 ]);
 
-// INF-17283: "In every language, the desktop task record's Delivered row and
+// "In every language, the desktop task record's Delivered row and
 // Pull requests row show their labels and their fixed words in that language."
 it("words the Pull requests row's label and each line in the window's language", () => {
   const url = "https://github.com/demo/repo/pull";
@@ -153,10 +153,10 @@ it("words the Pull requests row's label and each line in the window's language",
   ]);
 });
 
-describe("one task's facts on the crew summary and the task record", () => {
+describe("one task's facts on the studio summary and the task record", () => {
   it("are the same values, the record adding the details the summary leaves out, its fact strip after its rows", () => {
     const summary = renderToStaticMarkup(
-      <CrewSummary taskId={task.id} facts={{ task, modelName }} />,
+      <StudioSummary taskId={task.id} facts={{ task, modelName }} />,
     );
     const facts = taskFactsOf(task, modelName);
     const record = renderToStaticMarkup(
@@ -169,16 +169,16 @@ describe("one task's facts on the crew summary and the task record", () => {
         />
         <TaskFactRows facts={facts} planView="list" omitStrip onOpenChange={() => {}} />
         <div data-record-rows="" />
-        <div className="fm-task-facts fm-record-strip" data-record-strip="">
+        <div className="gm-task-facts gm-record-strip" data-record-strip="">
           <TaskFactStrip facts={facts} onOpenChange={() => {}} why />
         </div>
       </>,
     );
     const shown = factsOf(summary);
     // The task's own browser is the record's alone: no read here carries one.
-    // Why this model is the full record's alone too (INF-1714, the captain's
+    // Why this model is the full record's alone too (the person's
     // ruling: "don't show this in the hover preview of a task"), and so are
-    // the reasoning and its footnote (INF-2528, the captain's direction B:
+    // the reasoning and its footnote (the person's direction B:
     // "more details should be shown in the task card, not in the preview").
     const recordOnly = ["browser", "why", "reasoning", "reason"];
     expect(shown.map(([id]) => id)).toEqual(TASK_FACTS.filter((id) => !recordOnly.includes(id)));
@@ -192,7 +192,7 @@ describe("one task's facts on the crew summary and the task record", () => {
     expect(recordShared).toEqual(summaryShared);
     expect(reasoning).toBe("Extra high");
     expect(reason).toBe("Reasoning one step lower for Quick rigor.");
-    // INF-11730: the steps in a row, kind then difficulty then the model.
+    // The steps in a row, kind then difficulty then the model.
     expect(why).toBe(
       "Why this model1 KindBuildFrom the plan in SCR-12 DifficultyHardThis kind of work asks for Hard3 ModelNano Banana ProComparison not recorded",
     );
@@ -215,7 +215,7 @@ describe("one task's facts on the crew summary and the task record", () => {
       review: "passed · risk low",
     });
     // Every strip cell has its micro label over its value, as the merge card's do.
-    // The Info tab's row (INF-2261) keeps the preview's shape: the model carries
+    // The Info tab's row keeps the preview's shape: the model carries
     // its badge and the change carries its checks, so neither has a cell of its own.
     const labels = (html: string) =>
       [...html.matchAll(/data-task-fact-label="">([^<]+)</g)].map((match) => match[1]);
@@ -234,7 +234,7 @@ describe("one task's facts on the crew summary and the task record", () => {
     expect(summary).not.toContain("href=");
   });
 
-  // INF-2528, the captain's words: "the preview should remain concise and
+  // The person's words: "the preview should remain concise and
   // only the most critical information. more details should be shown in the
   // task card, not in the preview."
   it("keeps the summary's footer to one row: the model with its badge, the change with its checks as one state", () => {
@@ -265,7 +265,7 @@ describe("one task's facts on the crew summary and the task record", () => {
       ],
     } as unknown as TaskDetail;
     const summary = renderToStaticMarkup(
-      <CrewSummary taskId={task.id} facts={{ task: counted, modelName }} />,
+      <StudioSummary taskId={task.id} facts={{ task: counted, modelName }} />,
     );
     const facts = taskFactsOf(counted, modelName);
     const record = renderToStaticMarkup(<TaskFactStrip facts={facts} why />);
@@ -352,8 +352,8 @@ describe("one task's facts on the crew summary and the task record", () => {
     });
   });
 
-  it("cuts a long plan on the summary's line and lists it whole on the record (INF-484 move 5)", () => {
-    // A release crewmate's plan as E16 found them: more items than the line holds.
+  it("cuts a long plan on the summary's line and lists it whole on the record (HGM-484 move 5)", () => {
+    // A release helper's plan as E16 found them: more items than the line holds.
     const items = Array.from({ length: 15 }, (_, i) => ({
       label: `Release step ${i}, written out in full by the helper`,
       short: `Step ${i}`,
@@ -397,27 +397,27 @@ describe("one task's facts on the crew summary and the task record", () => {
     );
     const shown = factsOf(record);
     expect(shown.at(-1)).toEqual(["browser", "localhost:5173the helper is drivingOpen"]);
-    expect(record).toContain('data-browser-driver="crewmate"');
+    expect(record).toContain('data-browser-driver="helper"');
     expect(record).toContain("data-browser-open");
     const summary = renderToStaticMarkup(
-      <CrewSummary taskId={browsing.id} facts={{ task: browsing, modelName }} />,
+      <StudioSummary taskId={browsing.id} facts={{ task: browsing, modelName }} />,
     );
     expect(summary).not.toContain('data-task-fact="browser"');
   });
 });
 
-// INF-51: a reviewer's summary names what it reviews in every placement.
-describe("the crew summary of a reviewer", () => {
+// A reviewer's summary names what it reviews in every placement.
+describe("the studio summary of a reviewer", () => {
   const reviewer = { ...task, id: "r1", key: "SCR-4", reviewOf: "t1" };
   const render = () =>
     renderToStaticMarkup(
-      <CrewSummary taskId={reviewer.id} facts={{ task: reviewer, modelName }} />,
+      <StudioSummary taskId={reviewer.id} facts={{ task: reviewer, modelName }} />,
     );
 
   it("names its builder by key once the board answers", () => {
     boardRows = [task, reviewer];
     const html = render();
-    expect(html).toContain("data-crew-reviewing");
+    expect(html).toContain("data-studio-reviewing");
     expect(html).toContain("Reviewing");
     expect(html).toContain("SCR-3");
   });
@@ -432,17 +432,17 @@ describe("the crew summary of a reviewer", () => {
   it("shows no Reviewing row for a task that reviews nothing", () => {
     boardRows = [task];
     expect(
-      renderToStaticMarkup(<CrewSummary taskId={task.id} facts={{ task, modelName }} />),
-    ).not.toContain("data-crew-reviewing");
+      renderToStaticMarkup(<StudioSummary taskId={task.id} facts={{ task, modelName }} />),
+    ).not.toContain("data-studio-reviewing");
   });
 });
 
-// INF-11730, the captain's drawing A: Why this model draws the kind of work,
+// The person's drawing A: Why this model draws the kind of work,
 // then the difficulty, then the model, its allowance as a bar beside the
 // other models weighed, those that could not take it dimmed with why; the
 // sentence it replaced is only the drawing's accessible name.
 describe("Why this model's drawing", () => {
-  /** The review INF-9296 made, as a decision saves it today (`tests/e2e/modelWhyRecords.ts`, reviewFell). */
+  /** The review an earlier task made, as a decision saves it today (`tests/e2e/modelWhyRecords.ts`, reviewFell). */
   const fell = {
     ...task,
     model: "google-antigravity/gemini-4-neon",

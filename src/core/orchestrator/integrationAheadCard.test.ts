@@ -1,8 +1,8 @@
 /**
- * The card for rows a crewmate asked ahead (INF-7339 piece 3; the captain's
+ * The card for rows a helper asked ahead (the person's
  * pick "Answer in the footer"; docs/integrations.md, "Asking ahead"): drawn
  * from asks the real integrations service kept, then clicked through the
- * crew harness's card actions.
+ * studio harness's card actions.
  */
 import {
   AHEAD_CARD_WORDS,
@@ -16,17 +16,17 @@ import { describe, expect, it, vi } from "vitest";
 import { askingAhead } from "../../../tests/helpers/askAheadService";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import type { IntegrationAskTaken } from "../integrations";
 import type { WriteAskSent } from "./githubGateway";
 import { integrationAheadCard } from "./integrationAheadCard";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const TASK = { id: "task-1", title: "Let approved outside pull requests join the merge batch" };
 
@@ -38,15 +38,15 @@ async function keptAhead(rows: [method: string, path: string][]) {
 }
 
 const rowsOn = (body: string) =>
-  [...body.matchAll(/<span class="inf-ask-name inf-ask-call">(.*?)<\/span><label/g)].map((match) =>
+  [...body.matchAll(/<span class="gm-ask-name gm-ask-call">(.*?)<\/span><label/g)].map((match) =>
     (match[1] ?? "").replace(/<[^>]+>/g, ""),
   );
 
-describe("the card for rows asked ahead (INF-7339 piece 3)", () => {
-  // The plan's "Done when": INF-7289's recorded sequence, asked ahead, is one
+describe("the card for rows asked ahead", () => {
+  // The plan's "Done when": An earlier task's recorded sequence, asked ahead, is one
   // card with five rows. It made a scratch project, forked it, added a file
   // and a branch to the fork, then deleted both projects.
-  it("draws INF-7289's six calls as one card with five ticked rows, the removals marked", async () => {
+  it("draws HGM-7289's six calls as one card with five ticked rows, the removals marked", async () => {
     const { answer, asks } = await keptAhead([
       ["POST", "/user/repos"],
       ["POST", "/repos/octo/scratch-batch-proof/forks"],
@@ -73,7 +73,7 @@ describe("the card for rows asked ahead (INF-7339 piece 3)", () => {
       "Delete the project octo/scratch-batch-proof",
       "Delete the project octo-labs/scratch-batch-proof",
     ]);
-    expect(card.body?.match(/class="inf-ask inf-ask-removes"/g)).toHaveLength(2);
+    expect(card.body?.match(/class="gm-ask gm-ask-removes"/g)).toHaveLength(2);
     expect(card.body?.match(/<input type="checkbox"[^>]* checked>/g)).toHaveLength(5);
     // One shared reason is said once, above the lines.
     expect(card.body?.split(asks[0]?.reason ?? "-")).toHaveLength(2);
@@ -94,11 +94,11 @@ describe("the card for rows asked ahead (INF-7339 piece 3)", () => {
     const second = { ...(asks[1] as IntegrationAsk), reason: "File the box's readings too." };
     const body = integrationAheadCard([asks[0] as IntegrationAsk, second], TASK).body ?? "";
     expect(body).not.toContain(`<dt>${"Helper’s reason"}</dt>`);
-    expect(body).toContain(`<p class="inf-ask-why">File the box's readings too.</p>`);
+    expect(body).toContain(`<p class="gm-ask-why">File the box's readings too.</p>`);
   });
 });
 
-describe("rows asked ahead on the task's cards (INF-7339 piece 3)", () => {
+describe("rows asked ahead on the task's cards", () => {
   /** The service's click on a row asked ahead: a task yes kept, nothing run. */
   function keepsYes() {
     return vi.fn(
@@ -133,7 +133,7 @@ describe("rows asked ahead on the task's cards (INF-7339 piece 3)", () => {
 
   // docs/integrations.md, "Asking ahead": a later request's rows are tagged as joined, the first request's never.
   it("tags every row of a later request as joined, and none of the request that raised the card", async () => {
-    const h = setup(fakeCrewmate(), { sendTakenIntegrationAsk: keepsYes() });
+    const h = setup(fakeHelper(), { sendTakenIntegrationAsk: keepsYes() });
     const { taskId } = await h.supervisor.intake.commission({
       title: TASK.title,
       intent: intentOf("run the live merge check"),
@@ -158,17 +158,17 @@ describe("rows asked ahead on the task's cards (INF-7339 piece 3)", () => {
       h.supervisor.integrationAsks.askIntegration(taskId, ask);
     }
     const body = h.supervisor.cards.get(`integration-ask-${first?.id}`)?.body ?? "";
-    const tagged = [...body.matchAll(/data-inf-ask-row="([^"]+)"[\s\S]*?(?=data-inf-ask-row=|$)/g)]
-      .filter((match) => match[0].includes("inf-ask-joined"))
+    const tagged = [...body.matchAll(/data-gm-ask-row="([^"]+)"[\s\S]*?(?=data-gm-ask-row=|$)/g)]
+      .filter((match) => match[0].includes("gm-ask-joined"))
       .map((match) => match[1]);
     expect(tagged).toEqual(later.map((ask) => ask.id));
   });
 
-  // INF-7712's plan, part 5: a card holds eight rows, and the rest wait in a
+  // A plan, part 5: a card holds eight rows, and the rest wait in a
   // fold that counts them and come up on the next card after the answer.
   it("folds the rows of a later request that cross eight, keeps calls apart, and brings the rest up after one click", async () => {
     const send = keepsYes();
-    const h = setup(fakeCrewmate(), { sendTakenIntegrationAsk: send });
+    const h = setup(fakeHelper(), { sendTakenIntegrationAsk: send });
     const { taskId } = await h.supervisor.intake.commission({
       title: TASK.title,
       intent: intentOf("run the live merge check"),
@@ -204,9 +204,9 @@ describe("rows asked ahead on the task's cards (INF-7339 piece 3)", () => {
     const onCard = rows.slice(0, 8);
     const waiting = rows.slice(8);
     expect(rowsOn(card?.body ?? "")).toHaveLength(8);
-    for (const ask of onCard) expect(card?.body).toContain(`data-inf-ask-row="${ask.id}"`);
-    for (const ask of waiting) expect(card?.body).not.toContain(`data-inf-ask-row="${ask.id}"`);
-    expect(card?.body).toContain('data-inf-asks-more="2"');
+    for (const ask of onCard) expect(card?.body).toContain(`data-gm-ask-row="${ask.id}"`);
+    for (const ask of waiting) expect(card?.body).not.toContain(`data-gm-ask-row="${ask.id}"`);
+    expect(card?.body).toContain('data-gm-asks-more="2"');
     expect(card?.body).not.toContain("octo/other");
     expect(h.supervisor.cards.get("integration-ask-ia-call")?.body).not.toContain("meter-");
 
@@ -240,17 +240,17 @@ describe("rows asked ahead on the task's cards (INF-7339 piece 3)", () => {
     const next = h.supervisor.cards.get(`integration-ask-${waiting[0]?.id}`);
     expect(rowsOn(next?.body ?? "")).toHaveLength(2);
     for (const ask of waiting) {
-      expect(next?.body).toContain(`data-inf-ask-row="${ask.id}"`);
+      expect(next?.body).toContain(`data-gm-ask-row="${ask.id}"`);
       expect(saved.find((kept) => kept.id === ask.id)?.outcome).toBeUndefined();
     }
-    expect(next?.body).not.toContain("data-inf-asks-more");
+    expect(next?.body).not.toContain("data-gm-asks-more");
     expect(h.supervisor.cards.get("integration-ask-ia-call")).toBeDefined();
   });
 
   it("shares one card per connection with later rows but never with a call, and one click keeps the ticked rows' yeses", async () => {
     const send = keepsYes();
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate, { sendTakenIntegrationAsk: send });
+    const helper = fakeHelper();
+    const h = setup(helper, { sendTakenIntegrationAsk: send });
     const { taskId } = await h.supervisor.intake.commission({
       title: TASK.title,
       intent: intentOf("run the live merge check"),
@@ -278,15 +278,15 @@ describe("rows asked ahead on the task's cards (INF-7339 piece 3)", () => {
     };
     h.tasks.delivery.keepWriteAsk(taskId, call);
     expect(h.supervisor.integrationAsks.askIntegration(taskId, call)).toBe(false);
-    await endTurn(crewmate, taskId, "The job's calls wait on the user's card.");
+    await endTurn(helper, taskId, "The job's calls wait on the user's card.");
     const cardId = `integration-ask-${asks[0]?.id}`;
     const card = h.supervisor.cards.get(cardId);
     expect(card?.title).toBe("Allow this task to use GitHub?");
     expect(rowsOn(card?.body ?? "")).toHaveLength(3);
     // The three rows came in one request, so none joined while the card waited.
-    expect(card?.body).not.toContain("inf-ask-joined");
+    expect(card?.body).not.toContain("gm-ask-joined");
     expect(h.supervisor.cards.get("integration-ask-ia-call")?.title).not.toBe(card?.title);
-    const prompts = crewmate.promptCalls.length;
+    const prompts = helper.promptCalls.length;
 
     expect(
       h.supervisor.cardActions.act(
@@ -311,7 +311,7 @@ describe("rows asked ahead on the task's cards (INF-7339 piece 3)", () => {
     ).toEqual([`${asks[0]?.id} task`, `${asks[1]?.id} task`]);
     const third = h.tasks.get(taskId)?.delivery?.writeAsks?.find((ask) => ask.id === asks[2]?.id);
     expect(third?.outcome).toEqual({ kind: "refused", why: NOT_ALLOWED_WHY, declined: true });
-    const heard = crewmate.promptCalls.slice(prompts);
+    const heard = helper.promptCalls.slice(prompts);
     expect(heard).toHaveLength(1);
     expect(heard[0]).toContain(
       `ask ${asks[0]?.id} (write) on GitHub, asked ahead: the user chose ${INTEGRATION_APPROVAL_WORDS.task} for adds and changes in octo/meterlab. Nothing ran.`,

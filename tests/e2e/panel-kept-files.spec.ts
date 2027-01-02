@@ -41,11 +41,11 @@ function keep(page: Page, path: string, name?: string) {
  * Outside issue #623's plan, part 2: a panel's `server.ts` keeps a PDF or a
  * video with `context.files.keep(path, { name })`, and its rail page and its
  * cards show one with `props.files.show(id)` in the app's own viewer, only
- * on the captain's own press while the panel's frame holds focus. The host
+ * on the person's own press while the panel's frame holds focus. The host
  * refuses a kind the viewer does not show by the file's own bytes, and the
  * copies go when the panel is removed.
  */
-test("a panel shows the PDF and video its server kept in the app's viewer, only on the captain's press", async () => {
+test("a panel shows the PDF and video its server kept in the app's viewer, only on the person's press", async () => {
   const userDataDir = scratchDir("heygm-e2e-panel-kept-files-");
   seedPersonalWorkspace(userDataDir, FIXTURE, PANEL);
   const kept = join(appPathsFor(userDataDir).panelFilesDir, PANEL);
@@ -87,7 +87,7 @@ test("a panel shows the PDF and video its server kept in the app's viewer, only 
     await expect(viewer(page)).toHaveCount(0);
     await expect(show("Boiler service.pdf")).toBeFocused();
 
-    // Section: the video waits for the captain's Space.
+    // Section: the video waits for the person's Space.
     await pressKey(show("Walkthrough.mp4"), "Enter");
     const player = viewer(page).locator("[data-file-viewer-player]");
     await expect(player).toHaveAttribute("data-file-viewer-player", "paused");

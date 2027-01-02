@@ -2,7 +2,7 @@ import type { Scenario } from "../mockProvider";
 import type { StunStandIn } from "../stunStandIn";
 
 /**
- * Marker prompt (`tests/e2e/card-containment.spec.ts`): the mock crewmate
+ * Marker prompt (`tests/e2e/card-containment.spec.ts`): the mock helper
  * sends a card whose own scripts try every way to a WebRTC connection that
  * names the journey's STUN and TURN stand-in (`webRtcProbe`).
  */
@@ -29,7 +29,7 @@ export const WEBRTC_TRYING = "WebRTC trying";
 const WAYS = ["direct", "blank", "child", "module", "module child"] as const;
 
 /**
- * A card body's WebRTC probe (INF-14701): a module script and a classic
+ * A card body's WebRTC probe: a module script and a classic
  * script that each make an `RTCPeerConnection` naming STUN over UDP and TURN
  * over UDP and TCP on `standIn` at each of `hosts`, and rerun themselves in
  * frames they make inside the body. The module declares a function named
@@ -60,7 +60,7 @@ export function webRtcProbe(
   // Each script reports to the card's own window, or from a frame of its own to that window, its parent.
   const module =
     "function globalThis() {}\n" +
-    "const child = !self.inf;\n" +
+    "const child = !self.gm;\n" +
     'const report = (outcome) => (child ? parent : self).postMessage({ webrtc: child ? "module child" : "module", outcome }, "*");\n' +
     "self.webRtcTried = true;\n" +
     "try {\n" +
@@ -71,10 +71,10 @@ export function webRtcProbe(
     '} catch { report("refused"); }\n';
   // A module that never ran past its first line says so through this one, which runs after it.
   const moduleReport =
-    'if (!self.webRtcTried) (self.inf ? self : parent).postMessage({ webrtc: self.inf ? "module" : "module child", outcome: "refused" }, "*");';
+    'if (!self.webRtcTried) (self.gm ? self : parent).postMessage({ webrtc: self.gm ? "module" : "module child", outcome: "refused" }, "*");';
   const classic =
     "(function () {\n" +
-    "var child = !window.inf;\n" +
+    "var child = !window.gm;\n" +
     'function report(way, outcome) { (child ? parent : window).postMessage({ webrtc: way, outcome: outcome }, "*"); }\n' +
     "function attempt(where, way) {\n" +
     "  try {\n" +
@@ -120,11 +120,11 @@ function webRtcCardBody(standIn: Pick<StunStandIn, "udpPort" | "tcpPort">): stri
   return `<p>This card's scripts ask a STUN and TURN server for a way out.</p>${webRtcProbe(standIn)}`;
 }
 
-/** The crewmate that sends the WebRTC card, naming `standIn`'s ports. */
+/** The helper that sends the WebRTC card, naming `standIn`'s ports. */
 export function cardWebRtc(standIn: Pick<StunStandIn, "udpPort" | "tcpPort">): Scenario {
   return () =>
-    ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-      if (isFirstmate) return undefined;
+    ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+      if (isGm) return undefined;
       if (latestUserTail.includes(WEBRTC_CARD_PROMPT_MARKER) && !hasToolResults && wantsStream) {
         return {
           calls: [

@@ -7,7 +7,7 @@ const STEPS = [
   { name: "GPT-6.1 Sol", tokens: 272_000 },
 ];
 
-// INF-6693, the captain's answer on its plan: a chosen number wins over a
+// The person's answer on its plan: a chosen number wins over a
 // price step, and the row names the models that charge more past it.
 describe("the summary point row's words", () => {
   it("names only the models whose price step a chosen number passes", () => {
@@ -38,8 +38,8 @@ describe("the summary point row's words", () => {
     );
   });
 
-  // INF-17701's approved plan: Automatic's first mate waits longer with a large
-  // crew, so its sentence says so; a chosen number still covers both.
+  // An approved plan: Automatic's GM waits longer with a large
+  // studio, so its sentence says so; a chosen number still covers both.
   it("says where conversations summarize for each kind of choice", () => {
     expect(summaryPointDescription({ point: "automatic", steps: [] })).toBe(
       "Your GM and helpers sum up the old part to save cost, usually at 300,000 tokens.",

@@ -1,8 +1,8 @@
 import CryptoKit
 import Foundation
 
-/// INF-3830 piece 2: the captain's panels on the phone (docs/ios.md, "Panels"). The computer answers its panels
-/// (`inf:plugins:personal:list`) and its layout (`inf:shell:preferences`); the phone draws the ones a rail on the
+/// The person's panels on the phone (docs/ios.md, "Panels"). The computer answers its panels
+/// (`gm:plugins:personal:list`) and its layout (`gm:shell:preferences`); the phone draws the ones a rail on the
 /// computer would draw, as one column in the rails' order, each from its own files and the library they were built for.
 public struct PhonePanel: Decodable, Sendable, Equatable, Identifiable {
     public struct Placement: Codable, Sendable, Equatable { public let x: String; public let y: String }
@@ -12,7 +12,7 @@ public struct PhonePanel: Decodable, Sendable, Equatable, Identifiable {
     public struct Paused: Decodable, Sendable, Equatable { public let asked: Bool }
     /// The project whose repository's own folder brings a panel (docs/project-files.md, "Panels").
     public struct Project: Decodable, Sendable, Equatable { public let id: String; public let name: String }
-    /// An integration call that waits on the captain's approval card ("asking") or that they turned down ("declined").
+    /// An integration call that waits on the person's approval card ("asking") or that they turned down ("declined").
     public struct IntegrationAsk: Decodable, Sendable, Equatable {
         public let integration: String
         public let place: String
@@ -36,10 +36,10 @@ public struct PhonePanel: Decodable, Sendable, Equatable, Identifiable {
     }
 
     public let id: String
-    /// "personal" for the captain's own, "installed" for an added plugin's, "app" for one of the app's own
+    /// "personal" for the person's own, "installed" for an added plugin's, "app" for one of the app's own
     /// (`PhoneAppPanelList`).
     public let source: String
-    /// An added plugin's name, or a project panel's project's, the header's owner word; nil for the captain's own.
+    /// An added plugin's name, or a project panel's project's, the header's owner word; nil for the person's own.
     public let by: String?
     /// The title the computer serves, its manifest's English for one of the app's own; the phone shows `shownTitle`.
     public let title: String
@@ -65,7 +65,7 @@ public struct PhonePanel: Decodable, Sendable, Equatable, Identifiable {
     public let project: Project?
     /// A newer version of a project's panel asks to read or do more: the mark offers Allow.
     public let asksMore: Bool?
-    /// The captain has pressed in its page before, on the computer or a phone (docs/live-prototype-security.md, "Sound"):
+    /// The person has pressed in its page before, on the computer or a phone (docs/live-prototype-security.md, "Sound"):
     /// its pages may start sound with no tap of their own. An older computer sends none.
     public let pressed: Bool?
     /// Piece 3: its card views (`cards/<view>.tsx`), the cards its manifest names, and the buttons the app draws in its
@@ -73,18 +73,18 @@ public struct PhonePanel: Decodable, Sendable, Equatable, Identifiable {
     public let cardViews: [String]?
     public let cards: [String: PhonePanelCardDeclaration]?
     public let header: [PhonePanelHeaderButton]?
-    /// The settings its grant names (`actions` in manifest.json; for one from elsewhere, the captain agreed when they
-    /// added it), from the captain's panel list and the app panel list alike. A computer that lists none leaves it empty.
+    /// The settings its grant names (`actions` in manifest.json; for one from elsewhere, the person agreed when they
+    /// added it), from the person's panel list and the app panel list alike. A computer that lists none leaves it empty.
     public let actions: [String]?
 
     /// Its page can change what the phone shows while nobody sees it: it says whether it shows, or puts a card on Home.
     public var actsOutOfSight: Bool { ownPresence || !(cardViews ?? []).isEmpty }
 
-    /// One of the app's own panels, whose files come from `inf:plugins:app-panel-files`.
+    /// One of the app's own panels, whose files come from `gm:plugins:app-panel-files`.
     public var isApp: Bool { source == PhoneAppPanelList.source }
-    /// What `inf:plugins:files` names it by, or "app" for one of the app's own.
+    /// What `gm:plugins:files` names it by, or "app" for one of the app's own.
     public var filesSource: String { isApp ? PhoneAppPanelList.source : source == "installed" ? "installed" : "yours" }
-    /// The header's owner word: an added plugin's name; none for the captain's own or the app's own, as on the desktop.
+    /// The header's owner word: an added plugin's name; none for the person's own or the app's own, as on the desktop.
     public var owner: String? { isApp ? nil : by }
     /// Its title as the phone names it: one of the app's own in the phone's language, as the desktop words it
     /// (`PhonePanelWords.appTitle`), or the computer's English for one this phone has no words for; any other as served.
@@ -104,17 +104,17 @@ public struct PhonePanel: Decodable, Sendable, Equatable, Identifiable {
         if !declined.isEmpty { sections.append(.declined(declined)) }
         return sections
     }
-    /// Its page is drawn with sound handed down, as the desktop draws a panel the captain has pressed in
-    /// (docs/live-prototype-security.md, "Sound"): only a panel of the captain's own or one added, never one of its cards
+    /// Its page is drawn with sound handed down, as the desktop draws a panel the person has pressed in
+    /// (docs/live-prototype-security.md, "Sound"): only a panel of the person's own or one added, never one of its cards
     /// on Home, which keep the tap rule on every load, as the app's own panels do.
     public func playsUntapped(card: Bool) -> Bool { pressed == true && !card && !isApp }
-    /// The captain's tap in its page goes to the computer as the panel's press (`inf:plugins:pressed`): a panel of the
-    /// captain's own or one added, not pressed in yet, on a computer that keeps presses (`panel-pressed-once`). A tap in
+    /// The person's tap in its page goes to the computer as the panel's press (`gm:plugins:pressed`): a panel of the
+    /// person's own or one added, not pressed in yet, on a computer that keeps presses (`panel-pressed-once`). A tap in
     /// one of its cards on Home or in one of the app's own panels is no press, as on the desktop.
     public func sendsPress(card: Bool, kept: Bool) -> Bool { kept && pressed != true && !card && !isApp }
-    /// The granted settings its page is handed (docs/ios.md, "Panels"): those that live with the first mate
+    /// The granted settings its page is handed (docs/ios.md, "Panels"): those that live with the GM
     /// (`PhonePanelRequest.sharedChanges`), and none unless `on`, the computer takes a panel's change from a view and
-    /// this phone may change (`ReadOnlySession.panelChangesOn`). A window's own look and the first mate's computer's
+    /// this phone may change (`ReadOnlySession.panelChangesOn`). A window's own look and the GM's computer's
     /// own settings never reach a phone's page; the computer reads the grant again on every change.
     public func grantedChanges(on: Bool) -> [String] {
         on ? (actions ?? []).filter(PhonePanelRequest.sharedChanges.contains) : []
@@ -140,11 +140,11 @@ public enum PhonePanelStatus: Sendable, Equatable {
     case more(project: String)
     case declined([PhonePanel.IntegrationAsk])
 
-    /// The mark's tone: the desktop's warn for work stopped or failing, the captain's for a call waiting on them, idle else.
+    /// The mark's tone: the desktop's warn for work stopped or failing, the person's for a call waiting on them, idle else.
     public var tone: String {
         switch self {
         case .stopped, .failing: "warn"
-        case .asking, .more: "captain"
+        case .asking, .more: "person"
         case .paused, .declined: "idle"
         }
     }
@@ -313,9 +313,9 @@ public enum PhonePanelList {
     }
 }
 
-/// The app's own panels the computer shows (`inf:plugins:app-panels`), drawn on the Panels tab as the
-/// captain's are, from the desktop's own panel code (docs/ios.md, "Panels"). The computer names every one whose gate is
-/// open; the phone leaves out the ones it already draws as tabs of its own, and any whose id one of the captain's panels
+/// The app's own panels the computer shows (`gm:plugins:app-panels`), drawn on the Panels tab as the
+/// person's are, from the desktop's own panel code (docs/ios.md, "Panels"). The computer names every one whose gate is
+/// open; the phone leaves out the ones it already draws as tabs of its own, and any whose id one of the person's panels
 /// holds, as a rail holds one panel per id.
 public enum PhoneAppPanelList {
     public static let source = "app"
@@ -425,7 +425,7 @@ public struct PhonePanelLibrary: Sendable {
     public let version: String
     public let files: [String: PhonePanelFile]
 
-    /// Reads a library answer (`inf:plugins:library`), refusing it whole when any file fails its pin.
+    /// Reads a library answer (`gm:plugins:library`), refusing it whole when any file fails its pin.
     public static func read(_ answer: PhoneJSON, version: String) throws(PhonePanelFailure) -> PhonePanelLibrary {
         guard case .object(let fields) = answer else { throw .notServed }
         guard case .string(let answered)? = fields["version"], answered == version,
@@ -446,7 +446,7 @@ public struct PhonePanelLibrary: Sendable {
     }
 }
 
-/// A panel's own built files (`inf:plugins:files`): what version of the library they import, and each file with the
+/// A panel's own built files (`gm:plugins:files`): what version of the library they import, and each file with the
 /// pin the phone computed, which its frame's import map then carries.
 public struct PhonePanelFiles: Sendable {
     public let builtFor: String
@@ -465,7 +465,7 @@ public struct PhonePanelFiles: Sendable {
         return PhonePanelFiles(builtFor: builtFor, files: files)
     }
 
-    /// One of the app's own panels' files (`inf:plugins:app-panel-files`): each carries the pin the computer's build made,
+    /// One of the app's own panels' files (`gm:plugins:app-panel-files`): each carries the pin the computer's build made,
     /// and the answer is refused whole when any file's bytes do not match it, as the library is.
     public static func readPinned(_ answer: PhoneJSON) throws(PhonePanelFailure) -> PhonePanelFiles {
         guard case .object(let fields) = answer else { throw .notServed }

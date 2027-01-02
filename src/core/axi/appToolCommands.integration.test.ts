@@ -3,20 +3,20 @@ import { existsSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { decode } from "@toon-format/toon";
 import { describe, expect, it, vi } from "vitest";
-import { firstmateTools } from "../../../tests/helpers/firstmateTools";
 import {
   bashQuote,
   generateForSchema,
   mulberry32,
   serializeAppToolCall,
 } from "../../../tests/helpers/generatedCalls";
+import { gmTools } from "../../../tests/helpers/gmTools";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
+import { HELPER_TOOLS } from "../pi/helperTaskTools";
 import { openInMemoryDatabase } from "../storage/db";
 import { SessionCompletionStore } from "../storage/sessionCompletionStore";
 import { TaskRepetitionStore } from "../storage/taskRepetitionStore";
-import { transcriptLines } from "../tasks/crewTranscript";
 import { seedTask } from "../tasks/seedTask";
+import { transcriptLines } from "../tasks/studioTranscript";
 import { TaskService } from "../tasks/taskService";
 import {
   type AppToolConnection,
@@ -43,7 +43,7 @@ vi.setConfig({ testTimeout: 30_000 });
 const AXI_BIN = resolve(__dirname, "../../../resources/axi-bin");
 const WIN_LAUNCH = join(AXI_BIN, "heygm-win-launch");
 
-const BRIDGED_SPECS: readonly BridgeToolSpec[] = CREWMATE_TOOLS.filter((tool) =>
+const BRIDGED_SPECS: readonly BridgeToolSpec[] = HELPER_TOOLS.filter((tool) =>
   isBridgedAppTool(tool.name),
 ).map((tool) => ({
   name: tool.name,
@@ -145,10 +145,10 @@ async function runCli(
   }
 }
 
-describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
-  // Intent (INF-15538's approved plan, part 6): an unsafe data reader's own three tools are
-  // commands too, under the first mate's names for the same tools.
-  it("maps all 27 bridged crewmate tools across the 7 commands, the reader's 3 among them", () => {
+describe("schema-driven AXI bridge (HGM-9584 part 1, Layer 1)", () => {
+  // Intent (an approved plan, part 6): an unsafe data reader's own three tools are
+  // commands too, under the GM's names for the same tools.
+  it("maps all 27 bridged helper tools across the 7 commands, the reader's 3 among them", () => {
     expect(BRIDGED_SPECS).toHaveLength(27);
     expect(APP_TOOL_COMMANDS).toHaveLength(7);
     const totalVerbs = APP_TOOL_COMMANDS.reduce((sum, cmd) => sum + cmd.verbs.length, 0);
@@ -208,7 +208,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
 
   /**
    * Formal verification (fixed-seed property test, Layer 1):
-   * Rule: Every valid parameter object for any of the 27 bridged crewmate
+   * Rule: Every valid parameter object for any of the 27 bridged helper
    * tools parses back to the identical parameter object, whether it is
    * written as flags (each boolean bare, as `--no-<flag>`, or with true or
    * false after a space or `=`), as one inline `--input` object, or split
@@ -216,9 +216,9 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
    * shell runs, through bash and PowerShell quoting via the real launchers
    * (the flags form in every case, one of the two `--input` forms in turn).
    * The reader's command has no launcher: only its command tool runs it.
-   * INF-9707's evaluation saw `--side-effect true` and inline `--input` JSON
+   * An earlier task's evaluation saw `--side-effect true` and inline `--input` JSON
    * refused.
-   * Rule (INF-9709 part command-templates): every small object a bridged
+   * Rule (an earlier task part command-templates): every small object a bridged
    * tool takes, written as one flag per field (`--check-back-minutes`), parses
    * to exactly the object its JSON form gives; a separately seeded generator
    * writes each such object that way, so the cases above stay as they were.
@@ -445,7 +445,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
   });
 
   /**
-   * INF-9707's evaluation: crewmates wrote `tasks --side-effect true`, refused
+   * An earlier task's evaluation: helpers wrote `tasks --side-effect true`, refused
    * as a stray positional argument, and passed `--input` inline JSON, refused
    * 10 times as a missing file.
    */
@@ -493,7 +493,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
     expect(broken.stdout).toContain("inline, @file or a file path");
   });
 
-  // Intent: INF-14004's goal, built in INF-15552: "a crew command line whose --input object names a
+  // Intent: An earlier task's goal, built in an earlier task: "a studio command line whose --input object names a
   // field the verb does not have runs nothing and says which field it did not know, or takes the
   // field's flag spelling as that field". Before, the argument check dropped the field and the call
   // ran without it.
@@ -536,9 +536,9 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
     }
     expect(received).toEqual([]);
 
-    const spelled = await run({ text: "Done", summary: "Done", "needs-firstmate": "Run the gate" });
+    const spelled = await run({ text: "Done", summary: "Done", "needs-gm": "Run the gate" });
     expect(spelled.exitCode).toBe(0);
-    expect(received).toEqual([{ text: "Done", summary: "Done", needs_firstmate: "Run the gate" }]);
+    expect(received).toEqual([{ text: "Done", summary: "Done", needs_gm: "Run the gate" }]);
   });
 
   it("attributes bridged command+verb bash calls to their tool in repetition tracking and transcript view", async () => {
@@ -618,9 +618,9 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
 
 // Bounded check of one rule: on either seat's commands, an --input key reaches the tool as the
 // verb's field it names, by its name or its flag's spelling, and any other key runs nothing and is
-// named in the refusal. Bound: every verb of the crew's and the first mate's commands, each with one
+// named in the refusal. Bound: every verb of the studio's and the GM's commands, each with one
 // --input key taken from every field's name and flag spelling, every name inside an object field two
-// levels down, and keys first mate lines have written on verbs that lack them. The expected answer is
+// levels down, and keys GM lines have written on verbs that lack them. The expected answer is
 // read from the verb's schema, never from the parser.
 describe("an --input key on any verb of either seat", () => {
   const WRITTEN_UNKNOWN = [
@@ -643,13 +643,13 @@ describe("an --input key on any verb of either seat", () => {
   }
 
   async function seats(): Promise<{ seat: string; spec: BridgeToolSpec; files: boolean }[]> {
-    const held = await firstmateTools();
+    const held = await gmTools();
     const byName = new Map(held.map((tool) => [tool.name, tool]));
     return [
-      ...BRIDGED_SPECS.map((spec) => ({ seat: "crew", spec, files: true })),
+      ...BRIDGED_SPECS.map((spec) => ({ seat: "studio", spec, files: true })),
       ...held
         .filter((tool) => seatCommandWords(tool.name) !== undefined)
-        .map((tool) => ({ seat: "first mate", spec: seatToolSpec(tool, byName), files: false })),
+        .map((tool) => ({ seat: "GM", spec: seatToolSpec(tool, byName), files: false })),
     ];
   }
 

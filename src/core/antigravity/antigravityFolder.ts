@@ -18,7 +18,7 @@ import { dirname, join } from "node:path";
 import { hostPlatform } from "../platform";
 
 /**
- * Per-account Antigravity folders (INF-9071 part 2; docs/antigravity-client.md):
+ * Per-account Antigravity folders (docs/antigravity-client.md):
  * each folder account keeps its agy directory at `<accountDir>/home/.gemini`
  * (mode 0700), and every agy run for it carries `--gemini-dir` (or `HOME` /
  * `USERPROFILE` for the allowance read's sign-in check and report) and `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`,
@@ -63,7 +63,7 @@ export const AGY_OWN_TOKEN_FILE_NAMES = [
 
 /** Every agy launcher kind the app starts for a folder account. */
 export const AGY_LAUNCHER_KINDS = [
-  "crewmate",
+  "helper",
   "login",
   "sign-in-check",
   "offer-check",
@@ -162,7 +162,7 @@ export function holdsAntigravityFolder(accountDir: string): boolean {
  * Holds one more hard link to an account folder's token file, and answers
  * the step that empties it through that link and drops the link. Emptying
  * the file's one inode also empties every Windows hard link a task or an
- * old first mate folder keeps to it, whatever removes the account's own
+ * old GM folder keeps to it, whatever removes the account's own
  * path meanwhile. Nothing reads the token's bytes.
  */
 export function holdAntigravityTokenForWipe(accountDir: string): () => void {
@@ -343,7 +343,7 @@ function isNotFound(error: unknown): boolean {
 /**
  * Links `link.from` (`<hostGeminiDir>/antigravity-cli/antigravity-oauth-token`)
  * to `link.to` (`<accountGeminiDir>/antigravity-cli/antigravity-oauth-token`) so
- * a crewmate keeps its own real `antigravity-cli` folder and conversations
+ * a helper keeps its own real `antigravity-cli` folder and conversations
  * while sharing only the account's sign-in file without copying it.
  * Uses a file symlink on POSIX and a hard link on Windows (no admin/Developer Mode).
  */
@@ -412,10 +412,10 @@ export function unlinkAntigravityToken(
 
 export type AgyFolderLaunchInput =
   | {
-      kind: "crewmate";
+      kind: "helper";
       baseArgs: readonly string[];
       geminiDir: string;
-      crewHome: string;
+      studioHome: string;
       env: NodeJS.ProcessEnv;
       platform?: NodeJS.Platform;
     }
@@ -444,14 +444,14 @@ export type AgyFolderLaunchInput =
 export type AgyFolderLaunch = {
   args: string[];
   env: NodeJS.ProcessEnv;
-  /** Present for `crewmate`: the token-file link connecting its folder to the account's sign-in. */
+  /** Present for `helper`: the token-file link connecting its folder to the account's sign-in. */
   link?: { from: string; to: string };
 };
 
 /**
  * The single launch builder for every agy run on a folder account.
  * Guarantees that every launcher kind carries the account's folder (via
- * `--gemini-dir`, an `antigravity-oauth-token` link for a crewmate, or
+ * `--gemini-dir`, an `antigravity-oauth-token` link for a helper, or
  * `HOME`/`USERPROFILE` for the allowance read, which adds its own arguments), `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`,
  * and `usageEnv`'s auto-update/account-info switches.
  */
@@ -463,12 +463,12 @@ export function buildAgyFolderLaunch(input: AgyFolderLaunchInput): AgyFolderLaun
   };
 
   switch (input.kind) {
-    case "crewmate":
+    case "helper":
       return {
-        args: [...input.baseArgs, "--gemini-dir", input.crewHome],
+        args: [...input.baseArgs, "--gemini-dir", input.studioHome],
         env: baseEnv,
         link: {
-          from: antigravityTokenFile(input.crewHome),
+          from: antigravityTokenFile(input.studioHome),
           to: antigravityTokenFile(input.geminiDir),
         },
       };

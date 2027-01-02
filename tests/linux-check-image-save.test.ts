@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows";
 
-// INF-16806: a task branch's own Linux check images, about 5 GB for one version's 13, pushed main's Gradle and
+// A task branch's own Linux check images, about 5 GB for one version's 13, pushed main's Gradle and
 // Robolectric entries out of the project's Actions cache, and the next batch's Android build fetched everything from
 // Maven Central. Only main's entries serve other refs, so only a run on main keeps an image it filled.
 

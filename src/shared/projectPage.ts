@@ -2,9 +2,9 @@ import { PROJECT_PAGE_PATH_MAX } from "./cards";
 
 /**
  * A page from a task's project (docs/task-browser.md, "A page from the
- * project"): an HTML file a crewmate names on its card's browser button
- * with `browser_page`, which the captain's click opens in that task's own
- * browser. The path is the crewmate's, relative to the project folder;
+ * project"): an HTML file a helper names on its card's browser button
+ * with `browser_page`, which the person's click opens in that task's own
+ * browser. The path is the helper's, relative to the project folder;
  * these are the typed rules it must meet before the host looks at any file.
  * The host checks the file itself, inside the folder, at emit, at every
  * click and for every file the page asks for (`projectFile`,

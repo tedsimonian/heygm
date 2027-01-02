@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { FrameMountRegistry } from "./frameMounts";
 
 /**
- * Formal verification (property test), INF-14701's rule: "every script a
+ * Formal verification (property test), an earlier task's rule: "every script a
  * card's frame lets run opens with the WebRTC guard, and every script the
  * card's author wrote to run still runs, behind the guard". A card's own
  * script could otherwise run any pinned text again in a frame it makes,

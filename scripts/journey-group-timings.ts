@@ -1,5 +1,5 @@
 // Writes tests/helpers/journeyTimings.json, the measured times
-// scripts/journey-groups.ts balances the journey groups by (INF-2987).
+// scripts/journey-groups.ts balances the journey groups by.
 //
 //   node scripts/journey-group-timings.ts [--hosted] [--jobs <jobs.json>]... <report>...
 //

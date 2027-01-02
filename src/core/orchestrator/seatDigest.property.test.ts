@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
 import { digestEntry, SEAT_DIGEST_EXCERPT_CHARS, seatIdentity } from "./seatDigest";
 
-// #1523 (INF-13577 part 2, docs/architecture.md §16 "Moving across
-// backends"). Rule: every quoted excerpt a first mate move carries - the
-// captain's words and the turn's closing words - is at most 280 characters,
+// #1523 (docs/architecture.md §16 "Moving across
+// backends"). Rule: every quoted excerpt a GM move carries - the
+// person's words and the turn's closing words - is at most 280 characters,
 // never splits a character in two, is the text itself when it fits, and
 // otherwise keeps the text's own start and its own end with the middle cut.
 // Each case is one turn's words built from the shapes real turns take:

@@ -106,7 +106,7 @@ export function withTag(tests: AloneTest[], tag: string | undefined): AloneTest[
 }
 
 /**
- * INF-1417: split the ordered listing across hosted machines without changing
+ * Split the ordered listing across hosted machines without changing
  * a file:line selection, its fresh process/home, or its lane's local concurrency.
  * Round-robin selection spreads a file's later tests across the jobs too.
  */

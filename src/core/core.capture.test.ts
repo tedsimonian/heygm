@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { SETUP_CARD_WORDS } from "@shared/projectSetup";
 import { applyTaskBoardDelta, type TaskBoard, type TaskBoardDelta } from "@shared/tasks";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
@@ -10,13 +10,13 @@ import {
   FINISH_PROMPT_MARKER,
   MOCK_ANSWER_TEXT,
   MOCK_ANSWER_TITLE,
-  MOCK_FM_CHAT_TEXT,
+  MOCK_GM_CHAT_TEXT,
   type MockProviderServer,
   SPAWN_PROMPT_MARKER,
   STEER_PROMPT_MARKER,
   startMockProvider,
 } from "../../tests/e2e/mockProvider";
-import { captainCardChoice, holdsSegment, latestServedTurn } from "../../tests/e2e/providerRequest";
+import { holdsSegment, latestServedTurn, personCardChoice } from "../../tests/e2e/providerRequest";
 import { ADOPT_REPO_PROMPT_MARKER, projectSetup } from "../../tests/e2e/scenarios/projectSetup";
 import {
   AMBIGUOUS_PROMPT_MARKER,
@@ -38,18 +38,18 @@ vi.mock("./utilityQos", async (importOriginal) =>
  * Capture (task-system P1, design section 6, acceptance in section 12): the
  * seven turn shapes the six-way contract produces - answer, ask, steer,
  * spawn, settle, operate, and a turn that does nothing - each driven through
- * `inf:converse` against a real Pi session scripted by the e2e mock provider,
+ * `gm:converse` against a real Pi session scripted by the e2e mock provider,
  * and each ending with exactly one ask attached to a task. Plus the hinted
  * fallback: a turn that names a task and does nothing lands on that task.
  *
  * Each case owns its prerequisites (docs/testing.md): the core is shared to
  * save its boot, never as a prerequisite, so any case passes selected alone.
- * A case that needs a project registers its own. The crewmate's journey -
+ * A case that needs a project registers its own. The helper's journey -
  * spawned, steered, nudged, settled, then read back through the protocol -
  * is one test with named sections, because each part acts on the task the
  * part before it made.
  */
-describe("capture: every captain ask lands in a task", () => {
+describe("capture: every person ask lands in a task", () => {
   let userDataDir: string;
   let adoptDir: string;
   let core: Core;
@@ -62,7 +62,7 @@ describe("capture: every captain ask lands in a task", () => {
     adoptDir = scratchDir("heygm-capture-repo-");
     mock = await startMockProvider({ scenarios: [workspaceInference, projectSetup] });
     // The same seam the e2e suite uses: the app-scoped models.json points Pi
-    // at the mock, so the Firstmate and its crewmate run real sessions.
+    // at the mock, so the GM and its helper run real sessions.
     mkdirSync(join(userDataDir, "auth"), { recursive: true, mode: 0o700 });
     writeFileSync(join(userDataDir, "auth", "models.json"), mockModelsJson(mock.port));
     core = await startCore(fakeHost(userDataDir).host);
@@ -80,7 +80,7 @@ describe("capture: every captain ask lands in a task", () => {
   });
 
   afterAll(async () => {
-    // Keep userData until the crew, the worktree pool's background reset,
+    // Keep userData until the studio, the worktree pool's background reset,
     // its trash deletion, and Pi's catalog writes have all finished. Removing
     // it while git resets a returned tree races rmSync with ENOTEMPTY on macOS.
     await core?.dispose();
@@ -96,7 +96,7 @@ describe("capture: every captain ask lands in a task", () => {
 
   async function turn(payload: string | { text: string; taskId?: string }): Promise<AskRecord> {
     const before = new Set(core.services.tasks.capture.listAsks().map((ask) => ask.id));
-    await core.dispatch("inf:converse", [payload]);
+    await core.dispatch("gm:converse", [payload]);
     const opened = core.services.tasks.capture.listAsks().find((ask) => !before.has(ask.id));
     if (!opened) throw new Error("the turn opened no ask");
     turnAsks.push(opened.id);
@@ -109,11 +109,11 @@ describe("capture: every captain ask lands in a task", () => {
     return closed;
   }
 
-  async function crewIdle(title: string): Promise<string> {
+  async function studioIdle(title: string): Promise<string> {
     let taskId = "";
     await waitFor(() => {
       const entry = core.services.supervisor.facts
-        .crewStatus()
+        .studioStatus()
         .find((row) => row.title === title && row.status === "idle");
       taskId = entry?.taskId ?? "";
       return taskId !== "";
@@ -134,7 +134,7 @@ describe("capture: every captain ask lands in a task", () => {
   it("operate: a fleet operation files an operation task", async () => {
     const ask = await turn(`${ADOPT_REPO_PROMPT_MARKER}${adoptDir}`);
     expect(ask.attachedVia).toBe("tool:app_change");
-    // The ask lands on the setup card's own row; the captain's Add project
+    // The ask lands on the setup card's own row; the person's Add project
     // answers it and files the setup's own operation.
     const asked = core.services.tasks.get(ask.taskId ?? "");
     expect(asked?.kind).toBe("operation");
@@ -142,7 +142,7 @@ describe("capture: every captain ask lands in a task", () => {
       .snapshot()
       .find((c) => c.title === SETUP_CARD_WORDS.title(basename(adoptDir)));
     expect(asked?.gate?.ref).toBe(card?.id);
-    await core.dispatch("inf:cards:act", [card?.id ?? "", "add", "chrome"]);
+    await core.dispatch("gm:cards:act", [card?.id ?? "", "add", "chrome"]);
     await waitFor(() => core.services.repos.list().some((r) => r.path === adoptDir), 30_000);
     expect(core.services.tasks.get(ask.taskId ?? "")).toMatchObject({
       status: "done",
@@ -155,7 +155,7 @@ describe("capture: every captain ask lands in a task", () => {
     expect(task?.closedReason).toBe("settled");
     const repoId = task?.repoId ?? "";
     expect(core.services.repos.managesProjectPath(repoId, adoptDir)).toBe(true);
-    const board = await core.dispatch("inf:tasks:board", []);
+    const board = await core.dispatch("gm:tasks:board", []);
     expect(board.projects[0]?.id).toBe("scratch");
     expect(board.projects.find((project) => project.id === `proj-${repoId}`)?.repo?.name).toBe(
       core.services.repos.get(repoId)?.name,
@@ -172,8 +172,8 @@ describe("capture: every captain ask lands in a task", () => {
     expect(task?.outcome).toBe(MOCK_ANSWER_TEXT);
   }, 120_000);
 
-  it("ask: a task-less decision opens a decision task the captain's choice closes", async () => {
-    // The mock Firstmate offers the projects in its context as the choices,
+  it("ask: a task-less decision opens a decision task the person's choice closes", async () => {
+    // The mock GM offers the projects in its context as the choices,
     // and a decision gives two or three, so this case registers both it
     // offers rather than borrowing the one an earlier case adopts.
     await core.services.repos.setup({ kind: "init", name: "capture-decision" });
@@ -187,13 +187,13 @@ describe("capture: every captain ask lands in a task", () => {
     const card = core.services.supervisor.cards.snapshot().find((c) => c.id === cardId);
     expect(card?.actions.length).toBeGreaterThan(0);
     const choice = card?.actions.find((action) => action.id !== "later");
-    await core.dispatch("inf:cards:act", [cardId, choice?.id ?? "", "chrome"]);
+    await core.dispatch("gm:cards:act", [cardId, choice?.id ?? "", "chrome"]);
     const closed = core.services.tasks.get(task?.id ?? "");
     expect(closed?.status).toBe("done");
     expect(closed?.closedReason).toBe("answered");
-    // The choice returns to the Firstmate as a turn of its own; the case ends
+    // The choice returns to the GM as a turn of its own; the case ends
     // once that turn has, so nothing it writes outlives the case.
-    const returned = captainCardChoice(
+    const returned = personCardChoice(
       { id: cardId, title: card?.title ?? "", taskId: task?.id ?? "" },
       { id: choice?.id ?? "", label: choice?.label ?? "" },
     );
@@ -202,33 +202,33 @@ describe("capture: every captain ask lands in a task", () => {
         mock.requestBodies().some((body) => {
           const served = latestServedTurn(body);
           return served !== undefined && holdsSegment(served, returned);
-        }) && !core.services.firstmate.isBusy(),
+        }) && !core.services.gm.isBusy(),
       60_000,
     );
   }, 120_000);
 
-  it("crewmate journey: spawn, steer, a hinted turn and settle land on its task, and the protocol carries that record", async () => {
+  it("helper journey: spawn, steer, a hinted turn and settle land on its task, and the protocol carries that record", async () => {
     const title = "Fix the flaky test";
     const taskId = await section("spawn: the ask lands on the new work task", async () => {
       const ask = await turn(`${SPAWN_PROMPT_MARKER} ${title}`);
-      expect(ask.attachedVia).toBe("tool:spawn_crewmate");
+      expect(ask.attachedVia).toBe("tool:spawn_helper");
       const task = core.services.tasks.get(ask.taskId ?? "");
       expect(task?.kind).toBe("work");
       expect(task?.title).toBe(title);
-      expect(await crewIdle(title)).toBe(task?.id);
+      expect(await studioIdle(title)).toBe(task?.id);
       return task?.id ?? "";
     });
 
     await section("steer: guidance lands on the task it names", async () => {
       const ask = await turn(`${STEER_PROMPT_MARKER}${title}: add a regression test`);
-      expect(ask.attachedVia).toBe("tool:steer_crewmate");
+      expect(ask.attachedVia).toBe("tool:steer_helper");
       expect(ask.taskId).toBe(taskId);
       const steered = core.services.tasks
         .timeline(taskId)
         .filter((event) => event.kind === "ask")
         .map((event) => event.text);
       expect(steered).toContain(`${STEER_PROMPT_MARKER}${title}: add a regression test`);
-      expect(await crewIdle(title)).toBe(taskId);
+      expect(await studioIdle(title)).toBe(taskId);
     });
 
     await section(
@@ -242,15 +242,15 @@ describe("capture: every captain ask lands in a task", () => {
     );
 
     await section("settle: landing an idle helper lands on the task it names", async () => {
-      expect(await crewIdle(title)).toBe(taskId);
+      expect(await studioIdle(title)).toBe(taskId);
       const ask = await turn(`${FINISH_PROMPT_MARKER}${title}`);
       expect(ask.attachedVia).toBe("tool:settle_task");
       expect(ask.taskId).toBe(taskId);
-      // WI-11 retired `finish`: an idle crewmate is settled by landing it. The
+      // WI-11 retired `finish`: an idle helper is settled by landing it. The
       // scratch task's branch has nothing new, so the land is a clean
       // fast-forward that closes the record and removes the real git worktree;
       // under a loaded full-suite run that took over 30s once, so the wait
-      // matches crewIdle's window.
+      // matches studioIdle's window.
       await waitFor(() => core.services.tasks.get(taskId)?.workspaceState === "removed", 60_000);
       expect(core.services.tasks.get(taskId)).toMatchObject({
         status: "done",
@@ -272,13 +272,13 @@ describe("capture: every captain ask lands in a task", () => {
       async () => {
         const key = core.services.tasks.get(taskId)?.key ?? "";
         expect(core.services.tasks.byKey(key)?.id).toBe(taskId);
-        const pushes: { channel: "inf:tasks" | "inf:tasks:delta"; payload: unknown }[] = [];
-        const events: FmEvent[] = [];
+        const pushes: { channel: "gm:tasks" | "gm:tasks:delta"; payload: unknown }[] = [];
+        const events: GmEvent[] = [];
         let fresh: TaskBoard | undefined;
         const detach = core.events.subscribe((channel, payload) => {
-          if (channel === "inf:tasks" || channel === "inf:tasks:delta")
+          if (channel === "gm:tasks" || channel === "gm:tasks:delta")
             pushes.push({ channel, payload });
-          if (channel === "inf:event") events.push(payload as FmEvent);
+          if (channel === "gm:event") events.push(payload as GmEvent);
         });
         try {
           // The fold starts from a board read that matches the newest push: a
@@ -288,15 +288,15 @@ describe("capture: every captain ask lands in a task", () => {
           const newestPushed = () =>
             (pushes.at(-1)?.payload as { seq: number } | undefined)?.seq ?? -1;
           core.services.tasks.noteProgress(taskId, "protocol nudge", "host");
-          let before = await core.dispatch("inf:tasks:board", []);
+          let before = await core.dispatch("gm:tasks:board", []);
           while (newestPushed() !== before.seq) {
             const seen = before.seq;
             await waitFor(() => newestPushed() >= seen);
-            before = await core.dispatch("inf:tasks:board", []);
+            before = await core.dispatch("gm:tasks:board", []);
           }
           pushes.length = 0;
           events.length = 0;
-          // A mutation the Firstmate would make: the push that follows is what
+          // A mutation the GM would make: the push that follows is what
           // changed after the commit, and a client folding it onto the board it
           // read holds the board rebuilt after the commit.
           core.services.tasks.noteProgress(taskId, "protocol probe", "host");
@@ -305,12 +305,12 @@ describe("capture: every captain ask lands in a task", () => {
           for (const push of pushes) {
             if (!pushed) break;
             pushed =
-              push.channel === "inf:tasks"
+              push.channel === "gm:tasks"
                 ? (push.payload as TaskBoard)
                 : applyTaskBoardDelta(pushed, push.payload as TaskBoardDelta);
           }
           if (!pushed) throw new Error("a board push left a gap after the board read");
-          fresh = await core.dispatch("inf:tasks:board", []);
+          fresh = await core.dispatch("gm:tasks:board", []);
           expect(fresh.seq).toBe(pushed.seq);
           expect({ ...fresh, at: 0 }).toEqual({ ...pushed, at: 0 });
           const view = fresh.tasks.find((task) => task.id === taskId);
@@ -335,12 +335,12 @@ describe("capture: every captain ask lands in a task", () => {
         } finally {
           detach();
         }
-        const detail = await core.dispatch("inf:tasks:detail", [taskId]);
+        const detail = await core.dispatch("gm:tasks:detail", [taskId]);
         expect(detail.brief.length).toBeGreaterThan(0);
         expect(detail.intent?.userWords).toContain(title);
         const kinds = detail.events.map((event) => event.kind);
         // The spawn answers once the task is recorded, so its ask attaches
-        // before the start that runs behind the answer (INF-3060), which
+        // before the start that runs behind the answer, which
         // records no starting line; the dispatch's quiet line about its
         // working copy follows `dispatched`.
         expect(kinds.slice(0, 6)).toEqual([
@@ -352,7 +352,7 @@ describe("capture: every captain ask lands in a task", () => {
           "report",
         ]);
         // A project with no remote starts its task from the default branch,
-        // whatever the folder has checked out (INF-7250's finding 4).
+        // whatever the folder has checked out.
         expect(detail.events[3]?.text).toBe("a new working copy was made, starting from main");
         // The landing close, then its clean worktree retiring (WI-7), then the
         // nudge and the probe.
@@ -362,22 +362,22 @@ describe("capture: every captain ask lands in a task", () => {
           "protocol probe",
         ]);
         expect(detail.asks.map((ask) => ask.attachedVia)).toEqual([
-          "tool:spawn_crewmate",
-          "tool:steer_crewmate",
+          "tool:spawn_helper",
+          "tool:steer_helper",
           "host:fallback",
           "tool:settle_task",
         ]);
-        await expect(core.dispatch("inf:tasks:detail", ["nope"])).rejects.toThrow(
+        await expect(core.dispatch("gm:tasks:detail", ["nope"])).rejects.toThrow(
           'Unknown task "nope"',
         );
-        expect(await core.dispatch("inf:projects:list", [])).toEqual(fresh?.projects);
+        expect(await core.dispatch("gm:projects:list", [])).toEqual(fresh?.projects);
         // The feed reads the timeline back: the lines the runtime used to author
         // now come from the record, prefixed by its key.
-        const feed = await core.dispatch("inf:feed:recent", []);
+        const feed = await core.dispatch("gm:feed:recent", []);
         const keyed = feed.filter((line) => line.taskKey === key).map((line) => line.text);
         expect(keyed).toContain("Started");
         expect(keyed.some((text) => text.startsWith("Reported"))).toBe(true);
-        // WI-11 retired `finish`: the idle crewmate was settled by a land, so its
+        // WI-11 retired `finish`: the idle helper was settled by a land, so its
         // close reads as the landing, not a decommission.
         expect(keyed.some((text) => text === "Merged")).toBe(true);
         expect(
@@ -394,6 +394,6 @@ describe("capture: every captain ask lands in a task", () => {
     const task = core.services.tasks.get(ask.taskId ?? "");
     expect(task?.kind).toBe("question");
     expect(task?.title).toBe("hello there, all well?");
-    expect(task?.outcome).toBe(MOCK_FM_CHAT_TEXT);
+    expect(task?.outcome).toBe(MOCK_GM_CHAT_TEXT);
   }, 120_000);
 });

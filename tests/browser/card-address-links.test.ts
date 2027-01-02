@@ -6,7 +6,7 @@ import { expect, test } from "vitest";
 import { commands } from "vitest/browser";
 
 /**
- * An address a card body writes as words is a link (INF-7045, the captain:
+ * An address a card body writes as words is a link (the person:
  * "make sure all https urls in card bodies are clickable", after a Secrets
  * ask whose step "Open https://openrouter.ai/settings/keys and sign in."
  * showed the address as plain text). The body goes through the real bridge
@@ -20,7 +20,7 @@ const STEP = "Open https://openrouter.ai/settings/keys and sign in.";
 
 const BODY = `
   <ol><li id="step">${STEP}</li></ol>
-  <p id="tracked">Tracked at https://acme.atlassian.net/browse/INF-12 as INF-12.</p>
+  <p id="tracked">Tracked at https://acme.atlassian.net/browse/HGM-12 as HGM-12.</p>
   <p>Run <code>curl https://openrouter.ai/api/v1/models</code> (see https://en.wikipedia.org/wiki/API_(disambiguation)).</p>
   <form><fieldset><legend>1. Which model?</legend>
     <label><input type="radio" name="model" value="neon"> Neon, listed at https://openrouter.ai/neon</label>
@@ -71,7 +71,7 @@ async function mount(
     if (data.type !== "ready") return;
     frame.contentWindow?.postMessage(
       {
-        fm: FRAME_BRIDGE_VERSION,
+        gm: FRAME_BRIDGE_VERSION,
         type: "keys",
         pictures: true,
         escape: false,
@@ -80,11 +80,11 @@ async function mount(
       "*",
     );
     frame.contentWindow?.postMessage(
-      { fm: FRAME_BRIDGE_VERSION, type: "tasks", keys: ["INF-12"] },
+      { gm: FRAME_BRIDGE_VERSION, type: "tasks", keys: ["HGM-12"] },
       "*",
     );
     frame.contentWindow?.postMessage(
-      { fm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
+      { gm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
       "*",
     );
   });
@@ -101,7 +101,7 @@ function inFrame<T>(name: string, read: () => T): Promise<T> {
 /** Each address the bridge linked, by its href and words, in the body's order. */
 function linked(name: string) {
   return inFrame(name, () =>
-    [...document.querySelectorAll("a[data-inf-address]")].map((link) => ({
+    [...document.querySelectorAll("a[data-gm-address]")].map((link) => ({
       href: link.getAttribute("href"),
       words: link.textContent,
     })),
@@ -115,7 +115,7 @@ test("a card body's addresses written as words become links whose press posts th
     .poll(() => linked("addresses-card"))
     .toEqual([
       address("https://openrouter.ai/settings/keys"),
-      address("https://acme.atlassian.net/browse/INF-12"),
+      address("https://acme.atlassian.net/browse/HGM-12"),
       address("https://openrouter.ai/api/v1/models"),
       address("https://en.wikipedia.org/wiki/API_(disambiguation)"),
       address("https://openrouter.ai/neon"),
@@ -132,9 +132,9 @@ test("a card body's addresses written as words become links whose press posts th
   // A recorded task's key inside an address stays part of it; the key in the words beside it links to the task.
   expect(
     await inFrame("addresses-card", () =>
-      [...document.querySelectorAll("#tracked [data-inf-key]")].map((key) => key.textContent),
+      [...document.querySelectorAll("#tracked [data-gm-key]")].map((key) => key.textContent),
     ),
-  ).toEqual(["INF-12"]);
+  ).toEqual(["HGM-12"]);
 
   // A press on the step's address posts it as the host's link message.
   await inFrame("addresses-card", () =>
@@ -142,7 +142,7 @@ test("a card body's addresses written as words become links whose press posts th
   );
   // A press on the address in a choice's label opens it and leaves the choice unpicked.
   const picked = await inFrame("addresses-card", () => {
-    document.querySelector<HTMLElement>("label a[data-inf-address]")?.click();
+    document.querySelector<HTMLElement>("label a[data-gm-address]")?.click();
     return document.querySelector<HTMLInputElement>('input[name="model"]')?.checked;
   });
   expect(picked).toBe(false);

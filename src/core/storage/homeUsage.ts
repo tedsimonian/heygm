@@ -7,7 +7,7 @@ import {
   type TaskCostView,
 } from "@shared/costLimit";
 import { isCustomApiProvider } from "@shared/customApi";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import { modelNames } from "@shared/modelDisplayName";
 import { offeringKey, providerLabel, type SlotModelView } from "@shared/modelSlots";
@@ -21,7 +21,7 @@ import type { AppDatabase } from "./db";
 import type { TaskRecord } from "./taskRecords";
 import { recordToolSpend, toolSpends } from "./toolSpends";
 import {
-  FIRSTMATE_USAGE_TASK_ID,
+  GM_USAGE_TASK_ID,
   nameUsageSummary,
   type UsageInput,
   type UsageNames,
@@ -36,7 +36,7 @@ export type HomeUsageFacts = {
   projectLimit(repoId: string): CostLimit | null | undefined;
   isTask(taskId: string): boolean;
   /** Hands the usage report every broadcast event (`EventSeam.attachUsageReport`). */
-  hearEvents(hear: (event: FmEvent) => void): void;
+  hearEvents(hear: (event: GmEvent) => void): void;
   /**
    * Where HeyGM's own usage report goes (docs/usage-report.md), from
    * their sources: a company's Claude Code setup, a connection the person
@@ -90,7 +90,7 @@ export function homeUsage(db: AppDatabase, facts: HomeUsageFacts): HomeUsage {
     destinations: facts.reportDestinations ?? (() => []),
     workKind: (taskId) => usageStore.workKind(taskId),
     isTask: facts.isTask,
-    firstmateTaskId: FIRSTMATE_USAGE_TASK_ID,
+    gmTaskId: GM_USAGE_TASK_ID,
     ...(facts.turnWords ? { words: facts.turnWords } : {}),
     ...(facts.keepReport ? { keep: facts.keepReport } : {}),
   });
@@ -166,7 +166,7 @@ export function homeUsage(db: AppDatabase, facts: HomeUsageFacts): HomeUsage {
  * by its own connection name, else General's name for one. With a record
  * process they run in it, never on the core's thread: while the tab is open
  * they run again after every board update and model reply, and on a long
- * record each held the window for 15 to 200 ms (INF-6716). The core folds
+ * record each held the window for 15 to 200 ms. The core folds
  * the daily totals first, as their one writer.
  */
 export function usageReads(

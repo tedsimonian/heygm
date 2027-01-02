@@ -27,7 +27,7 @@ vi.setConfig({ testTimeout: 10_000 });
 describe("the Ready list's room for a move", () => {
   /** A record of 40 GB without writing it: a sparse file the walk counts by its size. */
   function largeRecord(old: ReturnType<typeof oldHome>) {
-    truncateSync(join(old.userData, "crewmates", "task-1", "sessions", "one.jsonl"), 40 * GB);
+    truncateSync(join(old.userData, "helpers", "task-1", "sessions", "one.jsonl"), 40 * GB);
   }
 
   it("lets a 40 GB record move to a disk with 70 GB free, which twice the record refused", async () => {
@@ -71,11 +71,11 @@ describe("the Ready list's room for a move", () => {
     expect(spaceShort(size, { freeBytes: 67 * GB, holdingFreeBytes: 45 * GB })).toBeNull();
   });
 
-  // INF-7295's plan: a record of many files must not hold the app while the
+  // A plan: a record of many files must not hold the app while the
   // sheet measures it; the 32 s stall ended the destination's connection.
   it("gives the turn back while it measures the record", async () => {
     const old = oldHome();
-    const sessions = join(old.userData, "crewmates", "task-1", "sessions");
+    const sessions = join(old.userData, "helpers", "task-1", "sessions");
     for (let index = 0; index < 200; index++)
       writeFileSync(join(sessions, `${index}.jsonl`), '{"a":1}\n');
     let turned = false;
@@ -97,7 +97,7 @@ describe("the Ready list's room for a move", () => {
 
   it("blocks the move when this computer lacks the room to stage the database's copy", async () => {
     const old = oldHome();
-    const database = statSync(join(old.userData, "firstmate.db")).size;
+    const database = statSync(join(old.userData, "gm.db")).size;
     const here = (free: number) =>
       move(old, destination(), { projects: () => [], free: () => free }).outgoing;
     const spaceHere = {
@@ -112,9 +112,9 @@ describe("the Ready list's room for a move", () => {
     );
   });
 
-  // Intent: the captain's "when disk space is not enough, i think we should
-  // offer to start a crewmate to look into cleanup opportunities", built as
-  // INF-7293's plan, change 2: the space line offers the look only while a
+  // Intent: the person's "when disk space is not enough, i think we should
+  // offer to start a helper to look into cleanup opportunities", built as
+  // a plan, change 2: the space line offers the look only while a
   // runbook offers it, and a press becomes a typed notice.
   /** The 40 GB record's line on a disk with 50 GB free, as the test above names it. */
   const SHORT_LINE =
@@ -145,7 +145,7 @@ describe("the Ready list's room for a move", () => {
     }
   });
 
-  it("tells the first mate the computer and its figures once per press, and nothing once there is room", async () => {
+  it("tells the GM the computer and its figures once per press, and nothing once there is room", async () => {
     const old = oldHome();
     largeRecord(old);
     let free = 50 * GB;
@@ -178,7 +178,7 @@ describe("the Ready list's room for a move", () => {
   });
 
   // Asked for: Move names another user on this Mac in the app's language, as the sign-in views do.
-  it("names another user on this Mac in the app's language, and in English to the first mate", async () => {
+  it("names another user on this Mac in the app's language, and in English to the GM", async () => {
     const old = oldHome();
     largeRecord(old);
     const builder = { name: "Mac mini", user: "builder", onThisMac: true };
@@ -212,7 +212,7 @@ describe("the Ready list's room for a move", () => {
 
   it("tells nothing when no runbook offers the look, and names this computer for its own line", async () => {
     const old = oldHome();
-    const database = statSync(join(old.userData, "firstmate.db")).size;
+    const database = statSync(join(old.userData, "gm.db")).size;
     const told: MoveSpaceLook[] = [];
     const press = (offered: boolean) =>
       move(old, destination(), {

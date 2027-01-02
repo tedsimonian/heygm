@@ -4,10 +4,10 @@ import {
   carriesTerminalStep,
   terminalStepFor,
 } from "../../src/core/connection/terminalStepCompatibility";
-import { CrewSupervisor } from "../../src/core/orchestrator/crewSupervisor";
-import { FirstmateAgent } from "../../src/core/orchestrator/firstmateAgent";
+import { GmAgent } from "../../src/core/orchestrator/gmAgent";
+import { StudioSupervisor } from "../../src/core/orchestrator/studioSupervisor";
 import { TICK_PERIOD_MS, Ticker } from "../../src/core/orchestrator/ticker";
-import { appPathsFor, crewmateTempDir } from "../../src/core/paths";
+import { appPathsFor, helperTempDir } from "../../src/core/paths";
 import type { ModelRuntime } from "../../src/core/pi/types";
 import { type TaskTies, tiedMachines } from "../../src/core/placed/machineTies";
 import { CardStore } from "../../src/core/storage/cardStore";
@@ -27,8 +27,8 @@ import { scratchDir } from "../helpers/scratchDirs";
 
 /**
  * The places the app repeats while it rests, timed on the record the freeze
- * journey seeds (INF-15578's plan, part bigger-test-record): on a copy of the
- * captain's record each ran 2 to 200 times slower than on a smaller test
+ * journey seeds (a plan, part bigger-test-record): on a copy of the
+ * person's record each ran 2 to 200 times slower than on a smaller test
  * record, which met almost none of them as stalls. Each is the app's own
  * code, wired as `services.ts` wires it, run in the journey's worker before
  * the app opens the record:
@@ -38,16 +38,16 @@ import { scratchDir } from "../helpers/scratchDirs";
  * - board build and push: one started task written, the board brought up to
  *   date, the change against the last board pushed, and the frame a window
  *   is sent, with its terminal steps rewritten for that window;
- * - first mate context: the context a first mate turn opens with;
+ * - GM context: the context a GM turn opens with;
  * - ready sweep: the minute's ready and approvals sweep (`sweepGates`), after
  *   the first one a launch runs;
  * - closed-task pass: the pass over closed tasks' files that a task's close
  *   sets off, after the first pass a launch runs;
- * - minute pass: one minute's pass of the crew's watchdog and the work
+ * - minute pass: one minute's pass of the studio's watchdog and the work
  *   presentation refresh, and the work they set off.
  *
  * Each place's time is the processor time of the worker's own thread, never
- * wall time (the captain's B1 timing rule), so a busy test computer does not
+ * wall time (the person's B1 timing rule), so a busy test computer does not
  * move it.
  */
 export const RECORD_PLACES = [
@@ -87,8 +87,8 @@ export type PlaceReading = {
 };
 
 /**
- * Open files of one machine program, a reading INF-15578 took on the
- * captain's Mac: a virtual machine whose disk, logs and shared folders lie
+ * Open files of one machine program, a reading an earlier task took on the
+ * person's Mac: a virtual machine whose disk, logs and shared folders lie
  * in its own folder, one of them in a started task's temporary folder.
  */
 export const MACHINE_FILES = 3_471;
@@ -105,14 +105,14 @@ async function cpuOf<T>(work: () => T | Promise<T>): Promise<{ ms: number; resul
  * Times each place `runs` times on a copy of the record in `userDataDir`,
  * which the app has not opened, and answers each place's reading. The places
  * write what the app's own passes would write, such as a sweep's carried
- * waits, and the minute pass wakes this worker's first mate, whose seat has
+ * waits, and the minute pass wakes this worker's GM, whose seat has
  * no model and fails its turn: on the record itself the app opened to that
- * failure's card and never started the journey's crewmate. The copy is
+ * failure's card and never started the journey's helper. The copy is
  * deleted before this returns, so the record the app opens is the seed's.
  */
 export async function timeRecordPlaces(userDataDir: string, runs = 5): Promise<PlaceReading[]> {
   const copyDir = scratchDir("heygm-record-places-");
-  for (const name of ["firstmate.db", "firstmate.db-wal", "firstmate.db-shm"])
+  for (const name of ["gm.db", "gm.db-wal", "gm.db-shm"])
     if (existsSync(join(userDataDir, name)))
       copyFileSync(join(userDataDir, name), join(copyDir, name));
   const paths = appPathsFor(copyDir);
@@ -132,7 +132,7 @@ export async function timeRecordPlaces(userDataDir: string, runs = 5): Promise<P
   tasks.delivery.terminalComputers.set(() => [{ id: TERMINAL_HOME_ID, name: "Home", opens: true }]);
   const cardStore = new CardStore(db);
   const inbox = new InboxStore(db, { now });
-  const supervisor = new CrewSupervisor({
+  const supervisor = new StudioSupervisor({
     sessions: { pi: fakeSessionFactory() },
     bind: async (accountId) => fakeBinding(accountId),
     workspace: {
@@ -150,12 +150,12 @@ export async function timeRecordPlaces(userDataDir: string, runs = 5): Promise<P
   });
   const selfSourceDir = join(copyDir, "self-source");
   mkdirSync(selfSourceDir, { recursive: true });
-  const agent = new FirstmateAgent({
+  const agent = new GmAgent({
     paths,
     inbox,
     settings,
     modelRuntime: {} as ModelRuntime,
-    availableModels: () => [{ provider: "fm-mock", id: "mock-1" }],
+    availableModels: () => [{ provider: "gm-mock", id: "mock-1" }],
     quotaModels: () => undefined,
     quotaLine: () => "codex 62% weekly on_pace",
     repos,
@@ -214,7 +214,7 @@ export async function timeRecordPlaces(userDataDir: string, runs = 5): Promise<P
       taskId: record.id,
       ...(record.key ? { key: record.key } : {}),
       prefixes: [
-        crewmateTempDir(paths, record.id),
+        helperTempDir(paths, record.id),
         ...(record.worktreeDir && record.workspaceState === "present" ? [record.worktreeDir] : []),
       ],
       stops: [],
@@ -223,15 +223,15 @@ export async function timeRecordPlaces(userDataDir: string, runs = 5): Promise<P
     if (!owner) throw new Error("The record holds no started task for a machine to tie to.");
     // A machine's own folder lies in the person's home folder, outside the
     // app's data folder: a path sharing the task folders' long start would
-    // make every comparison longer than the captain's reading (46 ms at
-    // these counts on INF-15578's copy). Only the paths are read.
+    // make every comparison longer than the person's reading (46 ms at
+    // these counts on an earlier task's copy). Only the paths are read.
     const machineDir = join("/home/person", ".lima", "build-box");
     const machine = new Map([
       [
         4242,
         Array.from({ length: MACHINE_FILES }, (_, index) =>
           index === 0
-            ? join(crewmateTempDir(paths, owner.id), "disk.img")
+            ? join(helperTempDir(paths, owner.id), "disk.img")
             : join(machineDir, `part-${index % 97}`, `file-${index}`),
         ),
       ],
@@ -248,7 +248,7 @@ export async function timeRecordPlaces(userDataDir: string, runs = 5): Promise<P
       const frame = JSON.stringify({
         t: "push",
         seq: write,
-        channel: "inf:tasks:delta",
+        channel: "gm:tasks:delta",
         payload: diffTaskBoards(pushed, next),
       });
       pushed = next;

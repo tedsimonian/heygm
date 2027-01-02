@@ -1,0 +1,300 @@
+import { expect, test } from "@playwright/test";
+import { FIRST_HELPER_TITLE } from "@shared/firstHelperNote";
+import { STAGE_GREETING_TITLE } from "@shared/stageGreeting";
+import { WELCOME_BODY, WELCOME_CHAPTERS, WELCOME_STARTERS, WELCOME_TITLE } from "@shared/welcome";
+import { CardStore } from "../../src/core/storage/cardStore";
+import { openDatabase } from "../../src/core/storage/db";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
+import { scratchDir } from "../helpers/scratchDirs";
+import {
+  chooseWhereGmLives,
+  committedStageGreeting,
+  firstGame,
+  justTalkFromStart,
+} from "./firstLaunch";
+import { cardBody } from "./frames";
+import { gitIdentityHome } from "./homeFixtures";
+import { type LaunchedApp, launchApp } from "./launch";
+import { resizeWindow } from "./layout";
+import { writeMockClaudeClient } from "./mockClaudeClient";
+import { mockProviderOverrideModelsJson } from "./mockModels";
+import { SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { windowShot } from "./pictures";
+import { promptInput } from "./prompt";
+import { startedLine, taskKey } from "./rails";
+import {
+  FIRST_HELPER_ASK,
+  FIRST_HELPER_CARD_TITLE,
+  firstHelperCard,
+} from "./scenarios/firstHelperCard";
+import { cardReply, expectNoCard, shownCard, stageAtRest } from "./stack";
+import { pressKey } from "./windowKeys";
+
+/**
+ * The first helper's note (an approved plan; an earlier task's approved
+ * note-arrival choice; docs/first-launch.md "The first helper's note"):
+ * when a new person's first helper starts, the app shows one note that says
+ * the work goes on in the background and that cards are the part that needs
+ * them, and puts away the welcome if it is still up; when that helper's
+ * first card arrives while the note is still up, the note steps aside so the
+ * card takes the open stage.
+ *
+ * Its data is a fresh profile and HOME, a git identity in that HOME, the
+ * stand-in behind the key the gate signs in, and a helper whose first
+ * card the journey holds until it has read the note
+ * (`tests/e2e/scenarios/firstHelperCard.ts`). It shares no sign-in,
+ * keychain, account or folder with another journey and needs no Mac. Its
+ * completion signal is a second helper started after a restart with no
+ * second note, the record still naming the first note.
+ */
+
+const KEY_PROVIDER = "xai";
+
+const picture = (name: string) => test.info().outputPath(`${name}.png`);
+
+const openTitles = async (page: LaunchedApp["page"]) =>
+  (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title);
+
+/**
+ * What a card's stage part drew (the first-run cards show the
+ * center's own GM and studio, smaller): for each canvas under the
+ * host, how many of its pixels hold paint and a digest of them, so two reads
+ * apart show whether the drawing moves.
+ */
+const stageReading = (host: ReturnType<ReturnType<typeof cardBody>["locator"]>) =>
+  host.locator("canvas").evaluateAll((canvases) =>
+    (canvases as HTMLCanvasElement[]).map((canvas) => {
+      const ctx = canvas.getContext("2d");
+      if (!ctx || canvas.width === 0 || canvas.height === 0) return { painted: 0, digest: 0 };
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let painted = 0;
+      let digest = 0;
+      for (let i = 3; i < data.length; i += 4) {
+        const alpha = data[i] ?? 0;
+        if (alpha > 0) painted++;
+        digest = (digest * 31 + alpha + (data[i - 1] ?? 0)) % 1_000_000_007;
+      }
+      return { painted, digest };
+    }),
+  );
+
+/** As many of the host's canvases as `painted` hold paint, and a later read differs: it is live. */
+async function expectLiveStage(host: Parameters<typeof stageReading>[0], painted: number) {
+  await expect
+    .poll(async () => (await stageReading(host)).filter((c) => c.painted > 0).length)
+    .toBe(painted);
+  const first = (await stageReading(host)).map((c) => c.digest).join();
+  await expect
+    .poll(async () => (await stageReading(host)).map((c) => c.digest).join())
+    .not.toBe(first);
+}
+
+const launch = (profile?: { userDataDir: string; homeDir: string }) =>
+  launchApp({
+    withMockProvider: true,
+    // The base runtime serves no model, so the gate shows; the key the gate
+    // signs in reads the same file and sends every turn to the stand-in.
+    modelsJson: (port) => mockProviderOverrideModelsJson(port, KEY_PROVIDER),
+    scenarios: [firstHelperCard],
+    ...(profile ?? { prepareHome: gitIdentityHome("New Person", "new-person@localhost") }),
+    env: { HEYGM_CLAUDE_CLI: writeMockClaudeClient(scratchDir("heygm-claude-stub-")) },
+  });
+
+test("a new person's first helper shows its note once, in place of the welcome", async () => {
+  test.setTimeout(3 * 60_000);
+  let launched = await launch();
+  try {
+    const { app, page, mockProvider } = launched;
+    if (!mockProvider) throw new Error("The journey needs its stand-in provider.");
+    await resizeWindow(app, page, { width: 1280, height: 900 });
+    const _input = promptInput(page);
+
+    await test.step("a key signed in through the gate brings the stage greeting with no welcome card", async () => {
+      const gate = page.locator("[data-first-run-gate]");
+      await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
+      await chooseWhereGmLives(page, "here");
+      await gate.locator(`[data-connect-provider="${KEY_PROVIDER}"]`).click();
+      await gate.locator("[data-connect-method]").getByRole("button", { name: "API key" }).click();
+      const aside = gate.locator("[data-connect-aside]");
+      await aside.locator("input[type='password']").fill(["xai", "first-helper"].join("-"));
+      await aside.getByRole("button", { name: "Submit" }).click();
+      await committedStageGreeting(page);
+      await expect(firstGame(page).getByRole("heading", { level: 1 })).toHaveText(
+        STAGE_GREETING_TITLE,
+      );
+      await expectNoCard(page, WELCOME_TITLE);
+    });
+
+    let noteId = "";
+    await test.step("the first ask clears the greeting and the first helper's start shows the note", async () => {
+      await justTalkFromStart(page, `${SPAWN_PROMPT_MARKER} ${FIRST_HELPER_ASK}`);
+      await expect(firstGame(page)).toHaveCount(0);
+      await expect(startedLine(page, await taskKey(page, FIRST_HELPER_ASK))).toBeVisible({
+        timeout: 30_000,
+      });
+      await expect(shownCard(page, FIRST_HELPER_TITLE)).toBeVisible();
+      await expectNoCard(page, WELCOME_TITLE);
+      expect(await openTitles(page)).toEqual([FIRST_HELPER_TITLE]);
+      const cards = await page.evaluate(() => window.heygm.cards.list());
+      expect(cards[0]).toMatchObject({ author: "gm", actions: [], width: "regular" });
+      // The person's choice on a review: the note takes a reply the GM answers.
+      expect(cards[0]).not.toHaveProperty("replies");
+      await expect(cardReply(page).field).toBeVisible();
+      noteId = cards[0]?.id ?? "";
+      const record = await page.evaluate(() => window.heygm.app.firstRun());
+      expect(record.firstHelperNoteId).toBe(noteId);
+      const body = cardBody(page, FIRST_HELPER_TITLE);
+      await expect(body.locator('[data-part="now"]')).toBeVisible();
+      await expect(body.locator('[data-part="later"]')).toBeVisible();
+      // The send-off stage draws the console and the cartridge that leaves it,
+      // and the Now panel's cartridge is live in place of its still.
+      await expect(body.locator('[data-gm-stage="sendoff"] canvas')).toHaveCount(1);
+      await expectLiveStage(body.locator('[data-gm-stage="sendoff"]'), 1);
+      await expectLiveStage(body.locator('[data-gm-stage="helper"]'), 1);
+      await expect(body.locator("[data-gm-stage-still]")).toBeHidden();
+      await stageAtRest(page);
+      await windowShot(page, picture("1-note"));
+    });
+
+    // Source: user feedback that the first answer hid behind a first-run card as 1 NEW.
+    await test.step("the helper's first card takes the stage while the note is up", async () => {
+      await expect.poll(() => mockProvider.heldThreadAnswers(), { timeout: 30_000 }).toBe(1);
+      mockProvider.releaseThreadAnswer();
+      await expect(shownCard(page, FIRST_HELPER_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
+      await expectNoCard(page, FIRST_HELPER_TITLE);
+      expect(await openTitles(page)).toEqual([FIRST_HELPER_CARD_TITLE]);
+      const past = await page.evaluate((id) => window.heygm.cards.past(id), noteId);
+      expect(past).toMatchObject({
+        id: noteId,
+        title: FIRST_HELPER_TITLE,
+        ending: { how: "host-withdrawal", by: "host" },
+      });
+      await stageAtRest(page);
+      await windowShot(page, picture("2-first-card"));
+    });
+
+    await test.step("after a restart, a second helper starts with no second note", async () => {
+      const { userDataDir, homeDir } = launched;
+      await launched.close();
+      launched = await launch({ userDataDir, homeDir });
+      const again = launched.page;
+      const firstCard = shownCard(again, FIRST_HELPER_CARD_TITLE);
+      await expect(firstCard).toBeVisible({ timeout: 20_000 });
+      // The person's choice on a review: put the first card away so
+      // the second helper's open stage still checks the studio's Working state
+      // word end to end.
+      await firstCard.getByRole("button", { name: "Keep the fix" }).click();
+      await expectNoCard(again, FIRST_HELPER_CARD_TITLE);
+      const second = `${FIRST_HELPER_ASK} again`;
+      await promptInput(again).fill(`${SPAWN_PROMPT_MARKER} ${second}`);
+      await promptInput(again).press("Enter");
+      await expect(startedLine(again, await taskKey(again, second))).toBeVisible({
+        timeout: 30_000,
+      });
+      // A note would commit in the same step that tells the window of the start.
+      expect(await openTitles(again)).not.toContain(FIRST_HELPER_TITLE);
+      await expect(again.locator('[data-studio-state-word="working"][data-on="true"]')).toBeVisible(
+        {
+          timeout: 20_000,
+        },
+      );
+      const record = await again.evaluate(() => window.heygm.app.firstRun());
+      expect(record.firstHelperNoteId).toBe(noteId);
+    });
+  } finally {
+    await launched.close();
+  }
+});
+
+// Person's answer to an earlier task F10: keep a short end-to-end journey on a seeded old profile
+// confirming a saved How we work card still shows and steps aside for the first helper's note.
+test("an existing profile keeps its saved How we work card until the first helper's note takes its place", async () => {
+  test.setTimeout(2 * 60_000);
+  const userDataDir = scratchDir("heygm-saved-welcome-");
+  const savedAt = Date.now() - 60_000;
+  const db = openDatabase(userDataDir);
+  new CardStore(db).upsert({
+    id: "card-saved-welcome",
+    title: WELCOME_TITLE,
+    author: "gm",
+    priority: 50,
+    meta: "gm",
+    body: WELCOME_BODY,
+    status: "ready",
+    createdAt: savedAt,
+    actions: [],
+    replies: false,
+    width: "regular",
+  });
+  new SettingsStore(db).setFirstRun({
+    welcomedAt: savedAt,
+    firstTurnAt: null,
+    welcomeState: "consumed",
+    welcomeCardId: "card-saved-welcome",
+    firstHelperAt: null,
+  });
+  db.close();
+
+  const launched = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    scenarios: [firstHelperCard],
+    prepareHome: gitIdentityHome("Old Profile", "old-profile@localhost"),
+    env: { HEYGM_CLAUDE_CLI: writeMockClaudeClient(scratchDir("heygm-claude-stub-")) },
+  });
+  try {
+    const { page, mockProvider } = launched;
+    if (!mockProvider) throw new Error("The journey needs its stand-in provider.");
+    await expect(shownCard(page, WELCOME_TITLE)).toBeVisible({ timeout: 20_000 });
+    const frame = cardBody(page, WELCOME_TITLE);
+    const figure = frame.locator("figure[data-chapter]");
+    await expect(figure).toBeVisible({ timeout: 20_000 });
+    await expect(cardReply(page).field).toHaveCount(0);
+    await expect(firstGame(page)).toHaveCount(0);
+    const record = await page.evaluate(() => window.heygm.app.firstRun());
+    expect(record).toMatchObject({
+      gateOpen: false,
+      welcomeState: "consumed",
+      welcomeCardId: "card-saved-welcome",
+    });
+    expect(record.greetingState).toBeUndefined();
+
+    // Next and Back step the chapter by keys.
+    const next = frame.getByRole("button", { name: "Next" });
+    const back = frame.getByRole("button", { name: "Back" });
+    await expect(figure).toHaveAttribute("data-chapter", "1");
+    await expect(figure.locator("[data-count]")).toHaveText(`1 / ${WELCOME_CHAPTERS}`);
+    await expect(back).toHaveAttribute("aria-disabled", "true");
+    await pressKey(next, "Enter");
+    await expect(figure).toHaveAttribute("data-chapter", "2");
+    await expect(figure.locator("[data-count]")).toHaveText(`2 / ${WELCOME_CHAPTERS}`);
+    await pressKey(back, "Enter");
+    await expect(figure).toHaveAttribute("data-chapter", "1");
+    await expect(figure.locator("[data-count]")).toHaveText(`1 / ${WELCOME_CHAPTERS}`);
+
+    // A starter puts its words in the message box by keys, caret after them, sending nothing.
+    const input = promptInput(page);
+    const requests = mockProvider.requests();
+    const [clone] = WELCOME_STARTERS;
+    await pressKey(frame.getByRole("button", { name: clone.label }), "Enter");
+    await expect(input).toBeFocused();
+    await expect(input).toHaveValue(clone.words);
+    expect(await input.evaluate((field: HTMLTextAreaElement) => field.selectionStart)).toBe(
+      clone.words.length,
+    );
+    await expect(shownCard(page, WELCOME_TITLE)).toBeVisible();
+    expect(mockProvider.requests()).toBe(requests);
+    expect((await page.evaluate(() => window.heygm.app.firstRun())).firstTurnAt).toBeNull();
+
+    await input.fill(`${SPAWN_PROMPT_MARKER} ${FIRST_HELPER_ASK}`);
+    await input.press("Enter");
+    await expect(startedLine(page, await taskKey(page, FIRST_HELPER_ASK))).toBeVisible({
+      timeout: 30_000,
+    });
+    await expect(shownCard(page, FIRST_HELPER_TITLE)).toBeVisible();
+    await expectNoCard(page, WELCOME_TITLE);
+    expect(await openTitles(page)).toEqual([FIRST_HELPER_TITLE]);
+  } finally {
+    await launched.close();
+  }
+});

@@ -27,15 +27,15 @@ import { cardReply, expectNoCard, factsStrip, shownCard, shownEntry } from "./st
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-8759's approved plan, piece 2, from publication to merge: in a project
- * whose merges need a review, the crew's pull request opens as a draft, so
- * no teammate is asked before the captain's click; the strip reads "#42 ·
+ * An approved plan, piece 2, from publication to merge: in a project
+ * whose merges need a review, the studio's pull request opens as a draft, so
+ * no teammate is asked before the person's click; the strip reads "#42 ·
  * draft · your click marks it ready" and names who the click asks;
  * the button reads Send for review, and one click marks the draft ready and
  * keeps the approval; Activity names who the host asked; once a reviewer
  * approves, the kept approval merges that version, once.
  *
- * The crewmate commits, pushes and opens its change with its own tools
+ * The helper commits, pushes and opens its change with its own tools
  * (`./scenarios/githubChange.ts`); each host is a local stand-in reached
  * through the app's real sign-in, forge and git, every push landing on a
  * bare repository here through git's own `insteadOf`.
@@ -99,7 +99,7 @@ async function taskOf(page: Page, title: string) {
   return task;
 }
 
-test("github: the crew's draft goes for review on the click, a named reviewer is asked only on the captain's reply, and the approved version merges once (INF-8759)", async () => {
+test("github: the studio's draft goes for review on the click, a named reviewer is asked only on the person's reply, and the approved version merges once", async () => {
   const userDataDir = scratchDir("heygm-review-draft-github-");
   const project = seedPushedProject(
     userDataDir,
@@ -158,11 +158,11 @@ test("github: the crew's draft goes for review on the click, a named reviewer is
       name: "merge-sends-draft-for-review",
       dir: test.info().outputPath("hero"),
     });
-    // Nothing asked anyone for a review before the captain's word.
+    // Nothing asked anyone for a review before the person's word.
     expect(github.reviewRequests()).toEqual([]);
     expect(github.readied()).toEqual([]);
 
-    // The captain names a reviewer in a reply: the crew asks that person, once.
+    // The person names a reviewer in a reply: the studio asks that person, once.
     await closeAdvanced(page);
     const reply = cardReply(page);
     await reply.field.fill(REVIEWER_REPLY);
@@ -171,7 +171,7 @@ test("github: the crew's draft goes for review on the click, a named reviewer is
       .poll(() => github.reviewRequests(), { timeout: 30_000 })
       .toEqual([{ number: 100, reviewers: ["bob"] }]);
     await expect(
-      page.locator('[data-thread-message="crewmate"]').filter({ hasText: REVIEWER_REPLY_ANSWER }),
+      page.locator('[data-thread-message="helper"]').filter({ hasText: REVIEWER_REPLY_ANSWER }),
     ).toBeVisible({ timeout: 30_000 });
     expect(github.readied()).toEqual([]);
 
@@ -219,11 +219,11 @@ test("github: the crew's draft goes for review on the click, a named reviewer is
   }
 });
 
-// The captain's answer on the review of INF-8763: "Send automatically with
+// The person's answer on the review of an earlier task: "Send automatically with
 // autonomy on, without waiting for you". With autonomy on, the app takes the
 // merge card at green itself: it sends the draft for review once, with no
 // click, and merges only after the approval.
-test("github, autonomy on: the app sends the crew's draft for review once with no click, and merges only once approved (INF-8759)", async () => {
+test("github, autonomy on: the app sends the studio's draft for review once with no click, and merges only once approved", async () => {
   const userDataDir = scratchDir("heygm-review-draft-autonomy-");
   const project = seedPushedProject(
     userDataDir,
@@ -293,7 +293,7 @@ test("github, autonomy on: the app sends the crew's draft for review once with n
   }
 });
 
-test("gitlab: the crew's draft goes for review on the click, names who may approve, and the approved version merges once (INF-8759)", async () => {
+test("gitlab: the studio's draft goes for review on the click, names who may approve, and the approved version merges once", async () => {
   const userDataDir = scratchDir("heygm-review-draft-gitlab-");
   const host = "gitlab.com";
   const project = seedPushedProject(
@@ -450,7 +450,7 @@ test("an existing draft with skipped checks sends once from its card and never a
     await reply.send.click();
     await expect.poll(() => github.reviewRequests()).toEqual([{ number: 100, reviewers: ["bob"] }]);
     await expect(
-      page.locator('[data-thread-message="crewmate"]').filter({ hasText: REVIEWER_REPLY_ANSWER }),
+      page.locator('[data-thread-message="helper"]').filter({ hasText: REVIEWER_REPLY_ANSWER }),
     ).toBeVisible({ timeout: 30_000 });
     await expect(strip.approval).toContainText("@bob", { timeout: 30_000 });
     await expect(strip.approval).toContainText("@alice");

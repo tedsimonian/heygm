@@ -6,17 +6,17 @@ import { answer, fileIdSchema } from "./drive";
 import { type GoogleTool, GoogleToolRefused } from "./mcp";
 
 /**
- * Docs on the Google row (docs/integrations.md, "Google"; INF-6447 piece 2):
+ * Docs on the Google row (docs/integrations.md, "Google"):
  * make a Google Doc, add text at its end, and replace text in it. A new doc
  * is made by Drive's MCP server, which imports Markdown into a Doc; its text
  * changes through Docs' MCP server. Every action changes a file, so each
- * waits for the captain's approval; none deletes, moves or shares one.
+ * waits for the person's approval; none deletes, moves or shares one.
  */
 
 /** The most text one action writes, in characters: as much as read_file hands back. */
 export const DOC_WRITE_CHARS = 100_000;
 
-// i18n-exempt: served to the crew, which stays English
+// i18n-exempt: served to the studio, which stays English
 const writtenText = z.string().min(1).max(DOC_WRITE_CHARS);
 
 export const DOCS_ACTIONS: readonly IntegrationActionSpec[] = [
@@ -25,7 +25,7 @@ export const DOCS_ACTIONS: readonly IntegrationActionSpec[] = [
     label: "Create a Google Doc",
     effect: "changes",
     scope: newGoogleFileScope("document"),
-    // i18n-exempt: served to the crew, which stays English
+    // i18n-exempt: served to the studio, which stays English
     description: `Create a Google Doc named title from text written in Markdown (headings, lists, bold and links become the doc's own formatting), at the top of My Drive or in folder, a folder's id from search_files. text is up to ${servedNumber(DOC_WRITE_CHARS)} characters. The answer names the new doc's id and link; append_to_document and replace_in_document change it. Its approval state controls whether the host asks.`,
     input: z.strictObject({
       title: z.string().min(1).max(256),
@@ -38,7 +38,7 @@ export const DOCS_ACTIONS: readonly IntegrationActionSpec[] = [
     label: "Add to a Google Doc",
     effect: "changes",
     scope: googleFileScope("document"),
-    // i18n-exempt: served to the crew, which stays English
+    // i18n-exempt: served to the studio, which stays English
     description:
       'Add text at the end of a Google Doc by its id, as plain text with no formatting. Start text with a line break ("\\n") to begin a new paragraph. Nothing already in the doc changes. Its approval state controls whether the host asks, for each doc.',
     input: z.strictObject({ id: fileIdSchema, text: writtenText }),
@@ -48,7 +48,7 @@ export const DOCS_ACTIONS: readonly IntegrationActionSpec[] = [
     label: "Replace text in a Google Doc",
     effect: "changes",
     scope: googleFileScope("document"),
-    // i18n-exempt: served to the crew, which stays English
+    // i18n-exempt: served to the studio, which stays English
     description:
       "Replace every place find occurs in a Google Doc, by its id, with replace (empty removes it). match_case is false when omitted. The answer says how many places changed; 0 means find was not there and nothing changed. Its approval state controls whether the host asks, for each doc.",
     input: z.strictObject({
@@ -136,7 +136,7 @@ export async function runDocsAction(
         true,
       );
       const refused = refusalIn(body);
-      // i18n-exempt: Google's refusal, served to the crew, which stays English
+      // i18n-exempt: Google's refusal, served to the studio, which stays English
       if (refused) throw new GoogleToolRefused(`Google Docs refused: ${refused}`);
       return answer({ id, added: text.length, link: docLink(id) });
     }
@@ -158,7 +158,7 @@ export async function runDocsAction(
         true,
       );
       const refused = refusalIn(body);
-      // i18n-exempt: Google's refusal, served to the crew, which stays English
+      // i18n-exempt: Google's refusal, served to the studio, which stays English
       if (refused) throw new GoogleToolRefused(`Google Docs refused: ${refused}`);
       // Docs leaves out a count of zero, as Google's JSON leaves out every zero.
       const [count] = valuesOf(body.replies, "occurrencesChanged");

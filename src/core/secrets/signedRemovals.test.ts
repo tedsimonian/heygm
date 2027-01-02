@@ -12,7 +12,7 @@ import { SIGNED_SECRET_REMOVALS } from "./fromAWindow";
 import { ProtectedSecrets } from "./protected";
 import { SecretsSettings } from "./settings";
 
-// INF-7970, signed removals: only current, single-use approval of an exact removal may change authority.
+// Signed removals: only current, single-use approval of an exact removal may change authority.
 async function setup() {
   let now = Date.now();
   let canConfirm = true;
@@ -161,7 +161,7 @@ describe("Signed authority removals", () => {
   });
 });
 
-// INF-8072: a dead question must not stop a new home-start removal before the Mac opens Settings.
+// A dead question must not stop a new home-start removal before the Mac opens Settings.
 it("hands off a new removal when the Mac's previous question expired unread", async () => {
   const { backend, device, rule, now, setTime, disableLocalConfirmation } = await setup();
   const settings = new SecretsSettings({
@@ -194,7 +194,7 @@ it("hands off a new removal when the Mac's previous question expired unread", as
   expect(backend.authority()).toMatchObject({ rules: [rule], devices: [device] });
 });
 
-/** Stop approvals confirmed in the first mate's own window, which hands its question to the Mac. */
+/** Stop approvals confirmed in the GM's own window, which hands its question to the Mac. */
 async function handedOffRemoval() {
   const { backend, device, rule, now, setTime, disableLocalConfirmation } = await setup();
   const settings = new SecretsSettings({
@@ -226,7 +226,7 @@ async function handedOffRemoval() {
 }
 
 // docs/secrets.md, "Signed removals": the other window receives the question, and
-// the first mate's own window started it, so both hear that nothing was removed.
+// the GM's own window started it, so both hear that nothing was removed.
 it("Keep on a handed-off removal removes nothing and says so in both windows", async () => {
   const { backend, device, rule, settings, fromMac, delivered } = await handedOffRemoval();
   const kept = await fromMac(() => settings.action({ kind: "answer", pass: delivered.keep.pass }));
@@ -237,7 +237,7 @@ it("Keep on a handed-off removal removes nothing and says so in both windows", a
 });
 
 // docs/secrets.md, "Signed removals": the home holds a removal's question for 300
-// seconds, and a handed-off one was started in the first mate's own window.
+// seconds, and a handed-off one was started in the GM's own window.
 it("shows a handed-off removal only to a window that signs removals, and past its deadline drops it and says so in both windows", async () => {
   const { backend, device, rule, setTime, settings, fromMac, delivered, removal } =
     await handedOffRemoval();

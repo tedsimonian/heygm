@@ -5,10 +5,13 @@ import { join } from "node:path";
 import { SETTLE_FACT_VALUE_CLASS } from "@shared/cards";
 import { REVIEW_EARLIER_WORDS } from "@shared/vocabulary";
 import { describe, expect, it, vi } from "vitest";
+import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
+import { mergeApproval } from "../../../tests/helpers/mergeApproval";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   completionBody,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   reviewTurn,
@@ -18,18 +21,15 @@ import {
   setup,
   tick,
   typedReview,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
-import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
-import { mergeApproval } from "../../../tests/helpers/mergeApproval";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { seedTask } from "../tasks/seedTask";
 import { taskFeedLine } from "../tasks/taskFeed";
-import type { CrewmateSpec } from "./crewSession";
 import { REVIEW_BRIEF_OPENING } from "./intentBrief";
 import { earlierPassText } from "./reportWakes";
 import { PUSH_CONDITION_OWED } from "./reviewBrief";
+import type { HelperSpec } from "./studioSession";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -42,7 +42,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // on the Linux check machine (2.4 s), rounded up (docs/test-cohorts.md).
 vi.setConfig({ testTimeout: 15_000 });
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 describe("the reviewed tier: the version a review reads (delivery rigor phase 2)", () => {
   const BUILDER_REPORT =
@@ -51,16 +51,16 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
   /** The approved version of an earlier part a later part started on. */
   const APPROVED = "fedcba9876543210fedcba9876543210fedcba98";
 
-  // INF-6225's builder committed on a second branch it checked out, leaving
+  // An earlier task's builder committed on a second branch it checked out, leaving
   // the task's branch behind, and its reviews were blocked three times at
   // that branch: its review and its proof read the version it built.
   it("reviews and proves the commit a builder's working copy has checked out, not the task's branch left behind on another branch", async () => {
     const repo = gitRepo();
     try {
-      const [builder, reviewer] = [fakeCrewmate(), fakeCrewmate()];
+      const [builder, reviewer] = [fakeHelper(), fakeHelper()];
       const { supervisor, tasks, repos, specs } = setup(builder, {
         realWorkspace: true,
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -129,16 +129,16 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
     }
   });
 
-  // INF-2625's plan, the crew supervisor's third step, moves the review's
+  // A plan, the studio supervisor's third step, moves the review's
   // settling out of the supervisor: a typed verdict counts only for the
   // commit the review was assigned before the turn that reported it.
   it("records no verdict typed for a commit the review was not assigned at its turn's end, and none when no commit is assigned", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, ops, workspace, specs } = setup(builder, {
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -167,7 +167,7 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
             kind: "review-unstated",
             task: { id: reviewId, title: "Review: Fix the meter test" },
             builder: { id: builderId, title: "Fix the meter test" },
-            crewmate: "helper 2",
+            helper: "helper 2",
             excerpt: words,
           },
         });
@@ -192,7 +192,7 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
 
       // A review left with no assigned commit records nothing either.
       seedDelivery(tasks, reviewId, { headSha: HEAD });
-      await supervisor.steer.steerCrewmate(reviewId, `re-review at head ${HEAD}`);
+      await supervisor.steer.steerHelper(reviewId, `re-review at head ${HEAD}`);
       await tick();
       await specs[1]!.onReport!("Reviewed it again.", undefined, {
         validation: typedReview(tasks, reviewId, { code: "clear" }),
@@ -213,17 +213,17 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
     }
   });
 
-  // INF-4517 piece 3 and the independent review's finding on it: a part built on an earlier
+  // An earlier task and the independent review's finding on it: a part built on an earlier
   // part's approved version is reviewed on its own difference against that version, still
   // after the earlier part merged as a squash commit.
   it("reviews a part built on an approved version against that version, after the earlier part merged too", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, workspace } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -259,15 +259,15 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
     }
   });
 
-  // INF-17151's independent review: the brief of a change built by hand on another task's approved
+  // An earlier task's independent review: the brief of a change built by hand on another task's approved
   // version listed that version's files, then counted the whole change without them.
   it("counts a change from where its own checklist starts, whatever another task's approval covers", async () => {
     const repo = gitRepo();
     try {
-      const [builder, reviewer] = [fakeCrewmate(), fakeCrewmate()];
+      const [builder, reviewer] = [fakeHelper(), fakeHelper()];
       const { supervisor, tasks, repos } = setup(builder, {
         realWorkspace: true,
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -324,7 +324,7 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
     }
   });
 
-  // Intent: the captain chose to measure reviews from the project's working branch (PR #348):
+  // Intent: the person chose to measure reviews from the project's working branch (PR #348):
   // the reviewer's brief names that branch's ref, the one the change reading measured from.
   it("names the project's working branch in the reviewer's diff while one is set", async () => {
     const repo = gitRepo();
@@ -332,10 +332,10 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
       // staging lives in the project's folder, and a clone's copy of it as fetched from origin.
       execFileSync("git", ["-C", repo.dir, "branch", "staging"]);
       execFileSync("git", ["-C", repo.dir, "update-ref", "refs/remotes/origin/staging", "staging"]);
-      const [builder, reviewer] = [fakeCrewmate(), fakeCrewmate()];
+      const [builder, reviewer] = [fakeHelper(), fakeHelper()];
       const { supervisor, tasks, repos } = setup(builder, {
         realWorkspace: true,
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr", workingBranch: "staging" });
@@ -379,17 +379,17 @@ describe("the reviewed tier: the version a review reads (delivery rigor phase 2)
   });
 });
 
-// INF-3141 (the captain's direction 1, "Show the version everywhere and fix
+// An earlier task (the person's direction 1, "Show the version everywhere and fix
 // the stuck reviewer"): a review's verdict, its refusal, its ask and every
 // screen that shows a pass are bound to the version the review read.
-describe("a review bound to the version it read (INF-3141)", () => {
+describe("a review bound to the version it read", () => {
   const OLD = "0123456789abcdef0123456789abcdef01234567";
   const NEW = "fedcba9876543210fedcba9876543210fedcba98";
 
   async function commissioned() {
-    const builder = fakeCrewmate();
-    const reviewer = fakeCrewmate();
-    const env = setup(builder, { crewmates: [reviewer] });
+    const builder = fakeHelper();
+    const reviewer = fakeHelper();
+    const env = setup(builder, { helpers: [reviewer] });
     const repo = gitRepo();
     const { repo: view } = await env.repos.setup({
       kind: "adopt",
@@ -431,7 +431,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
       expect(h.tasks.get(h.reviewId)?.outcome ?? null).toBeNull();
 
       vi.mocked(h.workspace.branchHead).mockResolvedValue(NEW);
-      await h.supervisor.steer.steerCrewmate(h.reviewId, "Review the repaired version.");
+      await h.supervisor.steer.steerHelper(h.reviewId, "Review the repaired version.");
       await tick();
       expect(h.tasks.get(h.reviewId)?.delivery?.headSha).toBe(NEW);
       expect(h.reviewer.promptCalls.at(-1)).toContain("Current review assignment");
@@ -452,23 +452,23 @@ describe("a review bound to the version it read (INF-3141)", () => {
     }
   });
 
-  // INF-4201 piece 2 (the captain's approved plan): a restarted reviewer reads its review
+  // An earlier task (the person's approved plan): a restarted reviewer reads its review
   // section once, at the current version, and keeps the rest of its first brief once.
-  // INF-9584 part 6: the same holds for a reviewer whose runtime's switch serves commands.
+  // The same holds for a reviewer whose runtime's switch serves commands.
   it.each([
     ["the builder's head moved", NEW, false],
     ["the head stayed put", OLD, false],
     ["the builder's head moved, served commands", NEW, true],
     ["the head stayed put, served commands", OLD, true],
   ])("serves a restarted reviewer its brief once when %s", async (_case, head, commands) => {
-    const fresh = fakeCrewmate({
+    const fresh = fakeHelper({
       sessionId: "s2",
       resume: { backend: "pi", sessionFile: "/tmp/s2.jsonl" },
     });
-    const builder = fakeCrewmate();
-    const reviewer = fakeCrewmate();
+    const builder = fakeHelper();
+    const reviewer = fakeHelper();
     const env = setup(builder, {
-      crewmates: [reviewer, fresh],
+      helpers: [reviewer, fresh],
       ...(commands
         ? {
             appToolCommands: () => true,
@@ -561,7 +561,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
       };
       // After a first report, each later turn is served the current assignment.
       await reportTurn(h.reviewer, h.reviewId, "Still reading the meter test.");
-      await h.supervisor.steer.steerCrewmate(h.reviewId, "Look at the meter test again.");
+      await h.supervisor.steer.steerHelper(h.reviewId, "Look at the meter test again.");
       await tick();
       const moved = h.reviewer.promptCalls.length;
       expect(h.reviewer.promptCalls.at(-1)).toContain(assignment);
@@ -584,17 +584,17 @@ describe("a review bound to the version it read (INF-3141)", () => {
     }
   });
 
-  // INF-11899's plan, part b: a reviewer conversation that read its assignment is handed only
+  // A plan, part b: a reviewer conversation that read its assignment is handed only
   // what changed since, and a conversation that starts over reads the whole assignment with
   // the builder's newest report and none of its earlier ones.
   it("hands a reviewer that read its assignment only the changed validation entries, and a restart the whole assignment without earlier reports", async () => {
-    const fresh = fakeCrewmate({
+    const fresh = fakeHelper({
       sessionId: "s2",
       resume: { backend: "pi", sessionFile: "/tmp/s2.jsonl" },
     });
-    const builder = fakeCrewmate();
-    const reviewer = fakeCrewmate();
-    const env = setup(builder, { crewmates: [reviewer, fresh] });
+    const builder = fakeHelper();
+    const reviewer = fakeHelper();
+    const env = setup(builder, { helpers: [reviewer, fresh] });
     const repo = gitRepo();
     try {
       const { repo: view } = await env.repos.setup({
@@ -611,7 +611,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
       await tick();
       const earlier = "Intent: fix. The first attempt awaited a timer, which the flush replaced.";
       await reportTurn(builder, builderId, earlier);
-      await env.supervisor.steer.steerCrewmate(builderId, "Await the flush instead.");
+      await env.supervisor.steer.steerHelper(builderId, "Await the flush instead.");
       await tick();
       await reportTurn(builder, builderId, "Intent: fix. Committed the flush.");
       vi.mocked(env.workspace.branchHead).mockResolvedValue(OLD);
@@ -661,7 +661,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
       read();
       await reportTurn(reviewer, reviewId, "Reading the meter test.");
       await plan(0, "Run the meter test with a slow flush.");
-      await env.supervisor.steer.steerCrewmate(reviewId, "The builder planned its proof.");
+      await env.supervisor.steer.steerHelper(reviewId, "The builder planned its proof.");
       await tick();
       const first = reviewer.promptCalls.at(-1) ?? "";
       // The conversation read no record before, so the new record comes whole, and nothing else.
@@ -674,7 +674,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
       read();
       await reportTurn(reviewer, reviewId, "Read the plan.");
       await plan(1, "Run the meter test with a flush that takes a second.");
-      await env.supervisor.steer.steerCrewmate(reviewId, "The builder reworded a scenario.");
+      await env.supervisor.steer.steerHelper(reviewId, "The builder reworded a scenario.");
       await tick();
       const second = reviewer.promptCalls.at(-1) ?? "";
       expect(second).toContain(
@@ -707,12 +707,12 @@ describe("a review bound to the version it read (INF-3141)", () => {
     }
   });
 
-  // INF-11899's plan, part b: a handoff after the builder's head moved lists the commits and
+  // A plan, part b: a handoff after the builder's head moved lists the commits and
   // paths since the head the reviewer conversation read, read through the host's own wiring.
   it("lists the commits and paths since the head a reviewer conversation read when the builder commits again", async () => {
-    const builder = fakeCrewmate();
-    const reviewer = fakeCrewmate();
-    const env = setup(builder, { realWorkspace: true, crewmates: [reviewer] });
+    const builder = fakeHelper();
+    const reviewer = fakeHelper();
+    const env = setup(builder, { realWorkspace: true, helpers: [reviewer] });
     const repo = gitRepo();
     try {
       const { repo: view } = await env.repos.setup({
@@ -762,7 +762,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
         "meter.test.ts": "await drain();\nawait flush();\n",
         "queue.ts": "export const drain = async () => {};\n",
       });
-      await env.supervisor.steer.steerCrewmate(reviewId, "The builder fixed the finding.");
+      await env.supervisor.steer.steerHelper(reviewId, "The builder fixed the finding.");
       await vi.waitFor(() => expect(reviewer.promptCalls).toHaveLength(2));
       const handoff = reviewer.promptCalls[1] ?? "";
       expect(handoff).toContain(
@@ -779,9 +779,9 @@ describe("a review bound to the version it read (INF-3141)", () => {
    * it (`takeOverHere`, docs/devices.md "The work already there").
    */
   async function handedOverReview() {
-    const builder = fakeCrewmate();
-    const reviewer = fakeCrewmate();
-    const env = setup(builder, { realWorkspace: true, crewmates: [reviewer] });
+    const builder = fakeHelper();
+    const reviewer = fakeHelper();
+    const env = setup(builder, { realWorkspace: true, helpers: [reviewer] });
     const repo = gitRepo();
     const { repo: view } = await env.repos.setup({
       kind: "adopt",
@@ -838,7 +838,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
       const fixed = commit(worktree, "fix: drain the queue before the flush", {
         "meter.test.ts": "await drain();\nawait flush();\n",
       });
-      await env.supervisor.steer.steerCrewmate(reviewId, "The builder fixed the finding.");
+      await env.supervisor.steer.steerHelper(reviewId, "The builder fixed the finding.");
       await vi.waitFor(() =>
         expect(
           reviewer.promptCalls.length === 2 || env.tasks.get(reviewId)?.status === "dropped",
@@ -849,7 +849,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
     return { ...env, repo, reviewer, reviewId, kept, first, git, commit, builderCommitsAgain };
   }
 
-  // INF-12281 and INF-12284 ended failed, "The task's branch holds another commit; nothing was
+  // Earlier tasks ended failed, "The task's branch holds another commit; nothing was
   // replaced.", when their builders committed again: the hand-over had left each review's copy in
   // a folder of its own, and the refresh looked for it only in the app's worktrees folder.
   it("moves a review copy a hand-over left in its own folder to the builder's newer commit", async () => {
@@ -867,8 +867,8 @@ describe("a review bound to the version it read (INF-3141)", () => {
     }
   });
 
-  // The captain's ask on INF-12281's Activity line: a review that truly cannot move says what failed
-  // and what happens next, never "something went wrong - try again" (INF-14703).
+  // The person's ask on an earlier task's Activity line: a review that truly cannot move says what failed
+  // and what happens next, never "something went wrong - try again".
   it.each([
     [
       "edits not committed",
@@ -910,7 +910,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
         const record = h.tasks.get(h.reviewId);
         if (!failed || !record) throw new Error("The review did not end failed.");
         expect(taskFeedLine(record, failed)?.text).toBe(line);
-        // The line's "your first mate is told" holds: the close sends the first mate the refusal.
+        // The line's "your GM is told" holds: the close sends the GM the refusal.
         expect(
           h.opWakes.flatMap(({ wake }) =>
             wake.facts.kind === "task-failed" && wake.facts.task.id === h.reviewId
@@ -924,14 +924,14 @@ describe("a review bound to the version it read (INF-3141)", () => {
     },
   );
 
-  it("says a pass covers only an earlier version on the crew list, the builder's report and the merge card", async () => {
+  it("says a pass covers only an earlier version on the studio list, the builder's report and the merge card", async () => {
     const h = await commissioned();
     try {
       await reviewTurn(h, h.reviewer, 1, h.reviewId, "No findings.", {
         code: "clear",
         risk: { level: "low", why: "one test file changed." },
       });
-      expect(h.supervisor.facts.crewStatus(h.builderId)[0]?.review).toBe(
+      expect(h.supervisor.facts.studioStatus(h.builderId)[0]?.review).toBe(
         `review passed at ${OLD.slice(0, 7)}`,
       );
       vi.mocked(h.workspace.branchHead).mockResolvedValue(NEW);
@@ -942,16 +942,16 @@ describe("a review bound to the version it read (INF-3141)", () => {
         ci: "green",
         ciAt: Date.now(),
       });
-      expect(h.supervisor.facts.crewStatus(h.builderId)[0]?.review).toBe(
+      expect(h.supervisor.facts.studioStatus(h.builderId)[0]?.review).toBe(
         `review passed at ${OLD.slice(0, 7)} only, an earlier version than ${NEW.slice(0, 7)} on offer`,
       );
-      await h.supervisor.steer.steerCrewmate(h.builderId, "Push and drive CI green.");
+      await h.supervisor.steer.steerHelper(h.builderId, "Push and drive CI green.");
       await tick();
       await reportTurn(h.builder, h.builderId, "Repaired the flush after the pass.");
       const wake = h.ops.filter((line) => line.includes(`reported on task ${h.builderId}`)).at(-1);
       expect(wake).toContain(earlierPassText({ read: OLD, offered: NEW }));
 
-      const cardId = await (h.specs[0] as CrewmateSpec).onCard?.({
+      const cardId = await (h.specs[0] as HelperSpec).onCard?.({
         requiredActions: [],
         title: "The meter test is steady",
         body: completionBody(
@@ -972,7 +972,7 @@ describe("a review bound to the version it read (INF-3141)", () => {
       const body = h.cards().find((entry) => entry.id === cardId)?.body ?? "";
       expect(body).toMatch(
         new RegExp(
-          `<span class="inf-foot-k" data-inf-said="[^"]+">Review</span> <span class="${SETTLE_FACT_VALUE_CLASS}"><span data-inf-said="[^"]+">${REVIEW_EARLIER_WORDS}</span></span>`,
+          `<span class="gm-foot-k" data-gm-said="[^"]+">Review</span> <span class="${SETTLE_FACT_VALUE_CLASS}"><span data-gm-said="[^"]+">${REVIEW_EARLIER_WORDS}</span></span>`,
         ),
       );
       expect(body).toContain(

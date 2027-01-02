@@ -11,7 +11,7 @@ import {
 } from "./copilot";
 
 /**
- * The Copilot meter of INF-560's plan, read from GitHub's
+ * The Copilot meter of a plan, read from GitHub's
  * `copilot_internal/user`. No live capture exists yet: the answers below
  * are constructed in the endpoint's field set - a `quota_snapshots` map of
  * `{ entitlement, remaining, percent_remaining, unlimited,
@@ -127,7 +127,7 @@ describe("parseCopilotUsage", () => {
   });
 
   it("reads paid premium requests past the allowance as a credits fact, shown only", () => {
-    // INF-4104 piece 1: `overage_permitted` on the premium-requests snapshot.
+    // `overage_permitted` on the premium-requests snapshot.
     expect(parseCopilotUsage(PAID_SEAT, NOW)).toMatchObject({ credits: { state: "off" } });
     const permitted = {
       ...PAID_SEAT,

@@ -1,8 +1,8 @@
 /**
  * #1112: an independent review that passed but stays open, here because its
- * passing report asked the first mate something, is closed or discarded by
- * the first mate; its working copy started on the builder's commit, which is
- * the builder's work. Each case goes through the real CrewSupervisor on real
+ * passing report asked the GM something, is closed or discarded by
+ * the GM; its working copy started on the builder's commit, which is
+ * the builder's work. Each case goes through the real StudioSupervisor on real
  * git, with the workspace wired as the app wires it; the rule over every
  * combination of commits and computers is reviewCopy.bounded.test.ts's.
  */
@@ -13,15 +13,15 @@ import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   setup,
   tick,
   typedReview,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -29,10 +29,10 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 // Integration budget (docs/test-cohorts.md): real git for a builder and its
-// review through the crew harness; five times the slower case's fastest of
+// review through the studio harness; five times the slower case's fastest of
 // three runs on a busy Mac mini, 3.1 s.
 vi.setConfig({ testTimeout: 20_000 });
 
@@ -49,10 +49,10 @@ function commitFile(dir: string, file: string, text: string, message: string) {
   git(dir, "commit", "-q", "-m", message);
 }
 
-/** A builder with one commit and its review, which passed and asked the first mate something. */
+/** A builder with one commit and its review, which passed and asked the GM something. */
 async function passedReview(repo: { dir: string; name: string }, ownCommit: boolean) {
-  const [builder, reviewer] = [fakeCrewmate(), fakeCrewmate()];
-  const h = setup(builder, { realWorkspace: true, crewmates: [reviewer] });
+  const [builder, reviewer] = [fakeHelper(), fakeHelper()];
+  const h = setup(builder, { realWorkspace: true, helpers: [reviewer] });
   const { repo: view } = await h.repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
   h.repos.configure(view.id, { delivery: "direct-pr" });
   const { taskId, started } = await h.supervisor.intake.commission({
@@ -82,7 +82,7 @@ async function passedReview(repo: { dir: string; name: string }, ownCommit: bool
       code: "clear",
       risk: { level: "low", why: "one line." },
     }),
-    needsFirstmate: "The pass is in; please also look at the header.",
+    needsGm: "The pass is in; please also look at the header.",
   });
   await endTurn(reviewer, reviewId, "The code is clean.");
   await vi.waitFor(() => expect(h.supervisor.sessions.conversationBusy(reviewId)).toBe(false));
@@ -91,7 +91,7 @@ async function passedReview(repo: { dir: string; name: string }, ownCommit: bool
   return { ...h, taskId, reviewId };
 }
 
-describe("the first mate's close and discard of a passed review read only the review's own work", () => {
+describe("the GM's close and discard of a passed review read only the review's own work", () => {
   it("closes a passed review as done when its copy holds only the builder's commit", async () => {
     const repo = gitRepo();
     try {

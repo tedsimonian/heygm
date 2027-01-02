@@ -8,19 +8,19 @@ import { scratchDir } from "../../../../tests/helpers/scratchDirs";
 import { Scheduler } from "../../orchestrator/scheduler";
 import { renderWake } from "../../orchestrator/wakes";
 import { openInMemoryDatabase } from "../../storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../../storage/inboxStore";
 import { ScheduleStore } from "../../storage/scheduleStore";
 import { HEYGM_COMMAND } from "../commandWords";
 import { IntegrationSettingsStore, IntegrationsService } from "../index";
 import { INBOX_ID, Inbox, type OldNameWarning } from "./inbox";
 
 /**
- * INF-1214, direction A (the captain's "Approve and build" with all seven
+ * Direction A (the person's "Approve and build" with all seven
  * recommended answers): a program on this computer drops a freeform event
- * into the inbox, gets a receipt at once, and the first mate wakes on it as
- * evidence from outside. Since INF-1894 a program drops it with
+ * into the inbox, gets a receipt at once, and the GM wakes on it as
+ * evidence from outside. Since an earlier task a program drops it with
  * `heygm-axi note`, whose way in through the local door
- * `src/core/axi/captainCommands.test.ts` runs for real; these drive the
+ * `src/core/axi/personCommands.test.ts` runs for real; these drive the
  * inbox's door as that command does, with the integrations service and the
  * Scheduler delivering into the durable inbox.
  */
@@ -39,7 +39,7 @@ async function setup() {
     linkDir,
   });
   const settings = new IntegrationSettingsStore(join(root, "integrations-settings"));
-  // As the app wires it: the switch is the connection's pause (INF-1567).
+  // As the app wires it: the switch is the connection's pause.
   inbox.pausedThrough(() => settings.read()[INBOX_ID]?.paused === true);
   const integrations = new IntegrationsService({
     bindings: [inbox.binding()],
@@ -50,7 +50,7 @@ async function setup() {
   const wakes = new InboxStore(db);
   const scheduler = new Scheduler({
     store,
-    notify: (wake, origin) => wakes.enqueue(FIRSTMATE_RECIPIENT, wake, undefined, origin),
+    notify: (wake, origin) => wakes.enqueue(GM_RECIPIENT, wake, undefined, origin),
     inbox: wakes,
     broadcastEvent: () => {},
     events: {
@@ -96,7 +96,7 @@ async function setup() {
       return { exitCode: 1, error: (error as Error).message };
     }
   };
-  const served = () => wakes.allFor(FIRSTMATE_RECIPIENT).map((row) => renderWake(row));
+  const served = () => wakes.allFor(GM_RECIPIENT).map((row) => renderWake(row));
   return { root, dir, linkDir, inbox, integrations, scheduler, wakes, run, served };
 }
 
@@ -107,8 +107,8 @@ function handledTurn(inboxId: number, at: number): DecisionRecord {
     startedAt: at - 1,
     endedAt: at,
     producer: {
-      actor: "firstmate",
-      role: "firstmate",
+      actor: "gm",
+      role: "gm",
       model: null,
       accountId: null,
       thinkingLevel: null,
@@ -143,7 +143,7 @@ function handledTurn(inboxId: number, at: number): DecisionRecord {
 }
 
 describe("the inbox", () => {
-  it("records a drop with a receipt at once, wakes the first mate with it fenced, and marks it handled", async () => {
+  it("records a drop with a receipt at once, wakes the GM with it fenced, and marks it handled", async () => {
     const { dir, integrations, scheduler, run, served, wakes } = await setup();
 
     const off = run(["note", "Too early"]);
@@ -217,7 +217,7 @@ describe("the inbox", () => {
       source: "ci",
     });
 
-    const [row] = wakes.allFor(FIRSTMATE_RECIPIENT);
+    const [row] = wakes.allFor(GM_RECIPIENT);
     if (!row) throw new Error("the drop woke nobody");
     scheduler.noteDecision(handledTurn(row.id, Date.UTC(2026, 9, 24, 17, 0)));
     const after = run(["receipts", "--after", String(recorded.cursor)]);
@@ -240,7 +240,7 @@ describe("the inbox", () => {
     expect(closed.error).toContain(`${HEYGM_COMMAND} is off`);
   });
 
-  // INF-3898, the captain's "Yes" to one line in the box saying when, and from which folder, the old name last ran.
+  // The person's "Yes" to one line in the box saying when, and from which folder, the old name last ran.
   it("keeps the old name's last run for Settings, and Delete removes it with the rest", async () => {
     const { inbox, integrations } = await setup();
     const doorOf = () => integrations.view().integrations.find((row) => row.id === INBOX_ID)?.door;
@@ -260,7 +260,7 @@ describe("the inbox", () => {
     expect(doorOf()?.oldName).toBeUndefined();
   });
 
-  // INF-3904, the captain's direction A: warn the people the removal would disrupt, one version before it.
+  // The person's direction A: warn the people the removal would disrupt, one version before it.
   it("raises the old name's warning card once per folder, and again at a start until it went up", async () => {
     const { root, dir, linkDir, inbox, integrations } = await setup();
     const raised: OldNameWarning[] = [];
@@ -278,7 +278,7 @@ describe("the inbox", () => {
     inbox.door.oldNameRan("/scripts/deploy");
     expect(raised).toHaveLength(1);
     const [card] = raised;
-    // The captain's reply: the attention badge, which a host card with a button wears, and their title.
+    // The person's reply: the attention badge, which a host card with a button wears, and their title.
     expect(card && cardPresentation({ author: "host", actions: card.actions })).toBe("attention");
     expect(card?.title).toBe(INBOX_WORDS.oldNameWarning.title);
     expect(card?.body).toContain("/scripts/deploy");
@@ -309,7 +309,7 @@ describe("the inbox", () => {
     expect(again).toEqual([]);
   });
 
-  // INF-1567, the captain's direction C: "the switch is the pause, and Delete moves to Data".
+  // The person's direction C: "the switch is the pause, and Delete moves to Data".
   it("switched off, refuses scripts and tells no rule but keeps the key and the notes", async () => {
     const { dir, integrations, scheduler, run, served, wakes } = await setup();
     await integrations.signIn("inbox");
@@ -325,7 +325,7 @@ describe("the inbox", () => {
     await scheduler.settled();
     expect(served()).toHaveLength(1);
     // A turn handles that delivery, so the next one is its own run.
-    const [row] = wakes.allFor(FIRSTMATE_RECIPIENT);
+    const [row] = wakes.allFor(GM_RECIPIENT);
     if (!row) throw new Error("the drop woke nobody");
     scheduler.noteDecision(handledTurn(row.id, Date.UTC(2026, 9, 24, 17, 0)));
     const key = readFileSync(join(dir, "key"), "utf8");
@@ -340,7 +340,7 @@ describe("the inbox", () => {
     expect(readFileSync(join(dir, "key"), "utf8")).toBe(key);
     await scheduler.settled();
     const told = served().length;
-    // Nothing reached the first mate while it was off.
+    // Nothing reached the GM while it was off.
     expect(told).toBe(1);
 
     integrations.configure(INBOX_ID, { paused: false });

@@ -4,7 +4,7 @@ import type { ControlRequest } from "./phoneControlBody";
 import { type SshServer, startSshServer } from "./sshServer";
 
 /**
- * INF-1183: the test home as a phone joins it by its address. The Mac's own sshd, run as this user, signs the phone in
+ * The test home as a phone joins it by its address. The Mac's own sshd, run as this user, signs the phone in
  * to a home folder of its own and hands every session this home's data folder, where its door is open. It offers a
  * password and takes none, as it can check none.
  */

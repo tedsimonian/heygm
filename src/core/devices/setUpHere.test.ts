@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { setUpHere } from "./setUpHere";
 
 /**
- * Set up from your first mate's computer, at the first launch (INF-4931's plan, round 3): what
+ * Set up from your GM's computer, at the first launch (a plan, round 3): what
  * this computer reads of itself without an administrator. The address way is offered only where
  * it sets a computer up, the private network address comes first, and Remote Login's state is
  * read from whether this computer's SSH server answers with a key.

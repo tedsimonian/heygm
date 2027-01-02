@@ -1,13 +1,13 @@
 import { existsSync } from "node:fs";
 import { homedir, userInfo } from "node:os";
 import { join } from "node:path";
-import { systemSystemctl } from "@core/helper/background";
-import { appLauncher } from "@core/helper/launcher";
-import { userUnitsDir } from "@core/helper/serviceLifecycle";
-import { powerShellTaskLookup, type Schtasks, windowsAccount } from "@core/helper/windowsTask";
 import { hostEnv } from "@core/hostEnv";
 import { hostPlatform } from "@core/platform";
 import { findOnPath } from "@core/userBin";
+import { systemSystemctl } from "@core/workMode/background";
+import { appLauncher } from "@core/workMode/launcher";
+import { userUnitsDir } from "@core/workMode/serviceLifecycle";
+import { powerShellTaskLookup, type Schtasks, windowsAccount } from "@core/workMode/windowsTask";
 import { runLabelOf } from "@shared/codeNames";
 import { SETTING_PREFIXES, settingFrom } from "@shared/envSettings";
 import { ALLOW_UPDATES, ALLOW_UPDATES_LINE, ROOT_UPDATER } from "@shared/passwordFreeUpdates";

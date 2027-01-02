@@ -1,29 +1,29 @@
 /**
  * The host's Start and task board buttons as `HostOps` runs them
- * (docs/task-board.md): a Start that goes through the first mate first, the
+ * (docs/task-board.md): a Start that goes through the GM first, the
  * task board's queue, the record's Drop task and Continue run, and every
- * task card click written to the history as the captain's.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
+ * task card click written to the history as the person's.
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts) and reads what it answers, the cards and the record.
  */
 
 import type { Card } from "@shared/cards";
 import { closeDoneClosedRefusal, closeDoneNotStartedRefusal } from "@shared/recordCloseDone";
 import { queueStartedBacklogRefusal } from "@shared/taskQueue";
 import { describe, expect, it, vi } from "vitest";
+import { gmCard } from "../../../tests/helpers/gmHarness";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { standingApproval } from "../../../tests/helpers/settleHarness";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reboot,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { firstmateCard } from "../../../tests/helpers/firstmateHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { standingApproval } from "../../../tests/helpers/settleHarness";
+} from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import { GM_RECIPIENT } from "../storage/inboxStore";
 import type { TaskGate } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
@@ -31,16 +31,15 @@ import { seedProject } from "../workspace/seedProject";
 import { CLOSE_AS_DONE_PRESS } from "./doneClose";
 import { IDLE_NUDGE_TEXT } from "./idleWakes";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 describe("the task graph (R1)", () => {
-  describe("a Start goes through the Firstmate first", () => {
+  describe("a Start goes through the GM first", () => {
     const hooked = (cannot?: string) => {
-      const ctx = setup(fakeCrewmate());
-      ctx.supervisor.setFirstmateHooks({
-        notifyOp: (wake, origin, ref) =>
-          ctx.inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
-        firstmateCannotAnswer: () => cannot,
+      const ctx = setup(fakeHelper());
+      ctx.supervisor.setGmHooks({
+        notifyOp: (wake, origin, ref) => ctx.inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref),
+        gmCannotAnswer: () => cannot,
         retryConverse: vi.fn(),
       });
       const task = ctx.supervisor.intake.plan({
@@ -51,28 +50,28 @@ describe("the task graph (R1)", () => {
       return { ...ctx, task, notes };
     };
 
-    it("holds Starting and sends one wake, then lets the Firstmate's start_now finish it", async () => {
+    it("holds Starting and sends one wake, then lets the GM's start_now finish it", async () => {
       const { supervisor, tasks, inbox, task } = hooked();
       expect(supervisor.hostOps.runTaskOp(task.id, "start-task")).toBeUndefined();
       await tick();
       expect(tasks.starts.startAttemptOf(task.id)?.phase).toBe("preparing");
       expect(tasks.get(task.id)?.status).toBe("open");
-      const rows = inbox.allFor(FIRSTMATE_RECIPIENT);
+      const rows = inbox.allFor(GM_RECIPIENT);
       expect(rows).toHaveLength(1);
-      expect(rows[0]?.facts).toMatchObject({ kind: "captain-start", move: "start" });
+      expect(rows[0]?.facts).toMatchObject({ kind: "person-start", move: "start" });
       await supervisor.watch.sweepGates(Date.now());
       expect(tasks.get(task.id)?.status).toBe("open");
       expect(supervisor.hostOps.runTaskOp(task.id, "start-task")).toContain("already starting");
       expect(await supervisor.starts.startQueuedNow(task.id)).toContain("is starting.");
       await tick();
       // Started, it stays on request as a started backlog task always did,
-      // though its start queued it while it ran (INF-3060).
+      // though its start queued it while it ran.
       expect(tasks.get(task.id)).toMatchObject({ status: "active", startPolicy: "on-request" });
       expect(tasks.starts.startAttemptOf(task.id)).toBeUndefined();
       expect(tasks.taskCardClicksSince(0).map(({ op }) => op)).toEqual(["start-task"]);
     });
 
-    it("ends the Start's attempt when the task is dropped before the Firstmate reads it", async () => {
+    it("ends the Start's attempt when the task is dropped before the GM reads it", async () => {
       const { supervisor, tasks, inbox, task } = hooked();
       supervisor.hostOps.runTaskOp(task.id, "start-task");
       await tick();
@@ -80,9 +79,9 @@ describe("the task graph (R1)", () => {
       expect(supervisor.hostOps.runTaskOp(task.id, "stop-task")).toBeUndefined();
       await tick();
       expect(tasks.get(task.id)).toMatchObject({ status: "dropped", closedReason: "cancelled" });
-      expect(inbox.allFor(FIRSTMATE_RECIPIENT)).toEqual([]);
+      expect(inbox.allFor(GM_RECIPIENT)).toEqual([]);
       expect(tasks.starts.startAttemptOf(task.id)).toBeUndefined();
-      expect(supervisor.hostOps.captainStartPending(task.id)).toBe(false);
+      expect(supervisor.hostOps.personStartPending(task.id)).toBe(false);
       // The drop purged the Start's wake, so a later resume finds it gone:
       // it must not start the dropped task as it is or note that it did.
       const timeline = tasks.timeline(task.id).length;
@@ -93,7 +92,7 @@ describe("the task graph (R1)", () => {
       expect(tasks.timeline(task.id)).toHaveLength(timeline);
     });
 
-    it("starts at once, and says why, when the Firstmate's seat cannot answer", async () => {
+    it("starts at once, and says why, when the GM's seat cannot answer", async () => {
       const { supervisor, tasks, task, notes, inbox } = hooked("your GM is paused");
       expect(supervisor.hostOps.runTaskOp(task.id, "start-task")).toBeUndefined();
       await tick();
@@ -101,14 +100,14 @@ describe("the task graph (R1)", () => {
       expect(notes()).toContain(
         "started without applying your standing directions: your GM is paused",
       );
-      expect(inbox.allFor(FIRSTMATE_RECIPIENT)).toHaveLength(0);
+      expect(inbox.allFor(GM_RECIPIENT)).toHaveLength(0);
     });
 
     it("starts as it is when the turn that read the Start failed, and when its wake is gone", async () => {
       const { supervisor, tasks, inbox, task, notes } = hooked();
       supervisor.hostOps.runTaskOp(task.id, "start-task");
-      const [row] = inbox.allFor(FIRSTMATE_RECIPIENT);
-      expect(supervisor.hostOps.firstmateTurnEnded([row?.id ?? 0], "failed")).toEqual([row?.id]);
+      const [row] = inbox.allFor(GM_RECIPIENT);
+      expect(supervisor.hostOps.gmTurnEnded([row?.id ?? 0], "failed")).toEqual([row?.id]);
       await tick();
       expect(tasks.get(task.id)?.status).toBe("active");
       expect(notes()).toContain(
@@ -120,15 +119,15 @@ describe("the task graph (R1)", () => {
         intent: intentOf("fix it"),
       });
       supervisor.hostOps.runTaskOp(lost.id, "start-task");
-      const pending = inbox.allFor(FIRSTMATE_RECIPIENT).find((entry) => entry.ref === lost.id);
+      const pending = inbox.allFor(GM_RECIPIENT).find((entry) => entry.ref === lost.id);
       inbox.ack([pending?.id ?? 0]);
       supervisor.reconcileCutOffs();
       await tick();
       expect(tasks.get(lost.id)?.status).toBe("active");
     });
 
-    // Intent: INF-3060's review (a quit is not a failed start). The first
-    // mate's start_now on a backlog task, and the captain's Start it
+    // Intent: A review (a quit is not a failed start). The
+    // GM's start_now on a backlog task, and the person's Start it
     // finishes, return before the start; a quit during that start leaves the
     // task for the next launch, which starts it, and tells nobody it failed.
     // The quit stops the start either where it next reads, or by failing
@@ -140,7 +139,7 @@ describe("the task graph (R1)", () => {
       ["the user's Start the GM finishes", "by failing its wait", true, true],
     ])(
       "leaves %s on a backlog task that a quit stopped %s for the next launch",
-      async (_name, _how, captain, fails) => {
+      async (_name, _how, person, fails) => {
         let reached!: () => void;
         const classifying = new Promise<void>((resolve) => {
           reached = resolve;
@@ -149,7 +148,7 @@ describe("the task graph (R1)", () => {
         const held = new Promise<void>((resolve) => {
           release = resolve;
         });
-        const ctx = setup(fakeCrewmate(), {
+        const ctx = setup(fakeHelper(), {
           classifier: {
             classify: async () => {
               reached();
@@ -160,13 +159,10 @@ describe("the task graph (R1)", () => {
           },
         });
         const wakes = () =>
-          ctx.inbox
-            .allFor(FIRSTMATE_RECIPIENT)
-            .map((row) => (row.facts as { kind?: string })?.kind);
-        ctx.supervisor.setFirstmateHooks({
-          notifyOp: (wake, origin, ref) =>
-            ctx.inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
-          firstmateCannotAnswer: () => undefined,
+          ctx.inbox.allFor(GM_RECIPIENT).map((row) => (row.facts as { kind?: string })?.kind);
+        ctx.supervisor.setGmHooks({
+          notifyOp: (wake, origin, ref) => ctx.inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref),
+          gmCannotAnswer: () => undefined,
           retryConverse: vi.fn(),
         });
         const task = ctx.supervisor.intake.plan({
@@ -174,13 +170,13 @@ describe("the task graph (R1)", () => {
           intent: intentOf("fix it"),
         });
         expect(task.startPolicy).toBe("on-request");
-        if (captain) {
+        if (person) {
           expect(ctx.supervisor.hostOps.runTaskOp(task.id, "start-task")).toBeUndefined();
-          expect(wakes()).toEqual(["captain-start"]);
+          expect(wakes()).toEqual(["person-start"]);
         }
         expect(await ctx.supervisor.starts.startQueuedNow(task.id)).toContain("is starting.");
-        // The first mate's turn that read the Start ended: its wake is spent.
-        ctx.inbox.ack(ctx.inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
+        // The GM's turn that read the Start ended: its wake is spent.
+        ctx.inbox.ack(ctx.inbox.allFor(GM_RECIPIENT).map((row) => row.id));
         await classifying;
         const stopping = ctx.supervisor.disposeAll();
         release();
@@ -189,7 +185,7 @@ describe("the task graph (R1)", () => {
         expect(wakes()).toEqual([]);
 
         const tasks = new TaskService({ db: ctx.db, strict: true });
-        const restarted = reboot(ctx, async () => fakeCrewmate(), { tasks });
+        const restarted = reboot(ctx, async () => fakeHelper(), { tasks });
         try {
           await restarted.watch.sweepGates(Date.now());
           await tick();
@@ -201,9 +197,9 @@ describe("the task graph (R1)", () => {
     );
 
     // Intent: docs/task-board.md, "A confirmed failure returns it to Backlog
-    // with Could not start" - also for the captain's Start on a backlog task,
-    // which its start queues while it runs (INF-3060's review).
-    it("returns the captain's Start on a backlog task that failed once its crewmate was set up to Backlog with Could not start", async () => {
+    // with Could not start" - also for the person's Start on a backlog task,
+    // which its start queues while it runs (a review).
+    it("returns the person's Start on a backlog task that failed once its helper was set up to Backlog with Could not start", async () => {
       const { supervisor, tasks, task, sessions, workspace } = hooked();
       vi.mocked(sessions.open).mockRejectedValueOnce(new Error("Claude is not signed in here."));
       expect(task.startPolicy).toBe("on-request");
@@ -225,22 +221,22 @@ describe("the task graph (R1)", () => {
       expect(tasks.graph.listReady().map((ready) => ready.id)).not.toContain(task.id);
     });
 
-    // INF-16076: crew status read "queued, Waiting for INF-15804" for two parts whose start
-    // had failed, so the first mate expected them to start at the merge and set no check-back.
-    it("reads a failed start as could not start in crew status, ahead of the wait it still has", async () => {
+    // Studio status read "queued, Waiting for HGM-15804" for two parts whose start
+    // had failed, so the GM expected them to start at the merge and set no check-back.
+    it("reads a failed start as could not start in studio status, ahead of the wait it still has", async () => {
       const { supervisor, tasks, task, sessions } = hooked();
       vi.mocked(sessions.open).mockRejectedValueOnce(new Error("Claude is not signed in here."));
       expect(await supervisor.starts.startQueuedNow(task.id)).toContain("is starting.");
       await vi.waitFor(() => expect(sessions.open).toHaveBeenCalledTimes(1));
       await tick();
       const base = seedTask(tasks, { id: "base", title: "Approve the base", status: "running" });
-      tasks.graph.link(base.id, task.id, "blocks", "firstmate");
-      const row = supervisor.facts.crewStatus(task.id)[0];
+      tasks.graph.link(base.id, task.id, "blocks", "gm");
+      const row = supervisor.facts.studioStatus(task.id)[0];
       expect(row?.status).toBe("could not start");
       expect(row?.gate?.split(" · ")[0]).toBe(
         `Could not start. Claude is not signed in here. Also: Waiting for ${base.key}`,
       );
-      expect(await supervisor.moves.requestMove(task.id, { by: "firstmate" })).toEqual({
+      expect(await supervisor.moves.requestMove(task.id, { by: "gm" })).toEqual({
         ok: false,
         text: `${task.key} "${task.title}" is could not start; only started work moves.`,
       });
@@ -249,10 +245,10 @@ describe("the task graph (R1)", () => {
     it("shows a Start saved in the inbox as Starting again after a quit", async () => {
       const { supervisor, tasks, inbox, task } = hooked();
       const id = inbox.enqueueWake(
-        FIRSTMATE_RECIPIENT,
+        GM_RECIPIENT,
         {
           facts: {
-            kind: "captain-start",
+            kind: "person-start",
             task: { id: task.id, key: task.key, title: task.title },
             move: "start",
             at: 1,
@@ -265,25 +261,24 @@ describe("the task graph (R1)", () => {
       supervisor.reconcileCutOffs();
       expect(tasks.starts.startAttemptOf(task.id)?.phase).toBe("preparing");
       expect(tasks.get(task.id)?.status).toBe("open");
-      supervisor.hostOps.firstmateTurnEnded([id ?? 0], "clean");
+      supervisor.hostOps.gmTurnEnded([id ?? 0], "clean");
       await tick();
       expect(tasks.get(task.id)?.status).toBe("active");
       expect(tasks.taskCardClicksSince(0).map(({ op }) => op)).toEqual(["start-task"]);
     });
   });
 
-  // Intent: the captain's "shouldn't queued starts still go through first mate?" and their
-  // answer "Start as is, with Activity saying no directions were applied" (INF-9500's plan,
-  // part queued-start-go): the ready sweep's first start of a queued task waits for the first
-  // mate's go, which may hold it; anything that leaves it unanswered starts it as it is.
-  describe("the ready sweep's first start waits for the first mate's go", () => {
+  // Intent: the person's "shouldn't queued starts still go through GM?" and their
+  // answer "Start as is, with Activity saying no directions were applied" (a plan,
+  // part queued-start-go): the ready sweep's first start of a queued task waits for the
+  // GM's go, which may hold it; anything that leaves it unanswered starts it as it is.
+  describe("the ready sweep's first start waits for the GM's go", () => {
     const AS_IS = "started without applying your standing directions: ";
     const ready = (cannot?: string, cards: Card[] = []) => {
-      const ctx = setup(fakeCrewmate());
-      ctx.supervisor.setFirstmateHooks({
-        notifyOp: (wake, origin, ref) =>
-          ctx.inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
-        firstmateCannotAnswer: () => cannot,
+      const ctx = setup(fakeHelper());
+      ctx.supervisor.setGmHooks({
+        notifyOp: (wake, origin, ref) => ctx.inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref),
+        gmCannotAnswer: () => cannot,
         retryConverse: vi.fn(),
       });
       // The filing itself sweeps, so the open stack is set before it.
@@ -295,13 +290,13 @@ describe("the task graph (R1)", () => {
         intent: intentOf("ship it"),
         startPolicy: "when-ready",
       });
-      const rows = () => ctx.inbox.allFor(FIRSTMATE_RECIPIENT).filter((row) => row.ref === task.id);
+      const rows = () => ctx.inbox.allFor(GM_RECIPIENT).filter((row) => row.ref === task.id);
       const notes = () => ctx.tasks.timeline(task.id).map((event) => event.text);
       const sweep = () => ctx.supervisor.watch.sweepGates(Date.now());
       return { ...ctx, task, rows, notes, sweep, shown };
     };
 
-    it("holds Starting with one saved wake across sweeps, and starts on the first mate's start_now as the crew's", async () => {
+    it("holds Starting with one saved wake across sweeps, and starts on the GM's start_now as the studio's", async () => {
       const { supervisor, tasks, task, rows, notes, sweep, sessions } = ready();
       await sweep();
       await sweep();
@@ -319,17 +314,17 @@ describe("the task graph (R1)", () => {
       expect(tasks.get(task.id)?.status).toBe("active");
       expect(tasks.starts.hadGo(task.id)).toBe(true);
       expect(notes().some((text) => text.startsWith(AS_IS))).toBe(false);
-      // The first mate's go is no press of the captain's.
+      // The GM's go is no press of the person's.
       expect(tasks.taskCardClicksSince(0)).toEqual([]);
-      expect(supervisor.hostOps.firstmateTurnEnded([rows()[0]?.id ?? 0], "clean")).toEqual([]);
+      expect(supervisor.hostOps.gmTurnEnded([rows()[0]?.id ?? 0], "clean")).toEqual([]);
     });
 
-    it("leaves a task the first mate held unstarted when its turn ends", async () => {
+    it("leaves a task the GM held unstarted when its turn ends", async () => {
       const { supervisor, tasks, task, rows, notes, sweep } = ready();
       await sweep();
       const [row] = rows();
-      tasks.updateFields(task.id, { startPolicy: "on-request" }, "firstmate");
-      expect(supervisor.hostOps.firstmateTurnEnded([row?.id ?? 0], "clean")).toEqual([row?.id]);
+      tasks.updateFields(task.id, { startPolicy: "on-request" }, "gm");
+      expect(supervisor.hostOps.gmTurnEnded([row?.id ?? 0], "clean")).toEqual([row?.id]);
       await tick();
       expect(tasks.get(task.id)).toMatchObject({ status: "open", startedAt: null });
       expect(tasks.starts.startAttemptOf(task.id)).toBeUndefined();
@@ -346,14 +341,14 @@ describe("the task graph (R1)", () => {
         const { supervisor, tasks, task, rows, notes, sweep } = ready();
         await sweep();
         const [row] = rows();
-        expect(supervisor.hostOps.firstmateTurnEnded([row?.id ?? 0], outcome)).toEqual([row?.id]);
+        expect(supervisor.hostOps.gmTurnEnded([row?.id ?? 0], outcome)).toEqual([row?.id]);
         await tick();
         expect(tasks.get(task.id)?.status).toBe("active");
         expect(notes()).toContain(`${AS_IS}${why}`);
       },
     );
 
-    it("starts at once as it is, said on Activity, when the first mate cannot answer", async () => {
+    it("starts at once as it is, said on Activity, when the GM cannot answer", async () => {
       const { tasks, task, rows, notes, sweep } = ready("your GM is paused");
       await sweep();
       await tick();
@@ -363,10 +358,10 @@ describe("the task graph (R1)", () => {
     });
 
     it("keeps a wake saved before a quit as its one ask, and starts as it is once the wake is gone", async () => {
-      const { supervisor, tasks, inbox } = setup(fakeCrewmate());
-      supervisor.setFirstmateHooks({
-        notifyOp: (wake, origin, ref) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
-        firstmateCannotAnswer: () => undefined,
+      const { supervisor, tasks, inbox } = setup(fakeHelper());
+      supervisor.setGmHooks({
+        notifyOp: (wake, origin, ref) => inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref),
+        gmCannotAnswer: () => undefined,
         retryConverse: vi.fn(),
       });
       // This launch has asked about nothing yet: the wake is the one an earlier launch saved.
@@ -377,9 +372,9 @@ describe("the task graph (R1)", () => {
         startPolicy: "when-ready",
         blockedBy: [blocker.id],
       });
-      const rows = () => inbox.allFor(FIRSTMATE_RECIPIENT).filter((row) => row.ref === task.id);
+      const rows = () => inbox.allFor(GM_RECIPIENT).filter((row) => row.ref === task.id);
       const id = inbox.enqueueWake(
-        FIRSTMATE_RECIPIENT,
+        GM_RECIPIENT,
         {
           facts: {
             kind: "ready-start",
@@ -403,8 +398,8 @@ describe("the task graph (R1)", () => {
       );
     });
 
-    // INF-9572's review, f6: a go asked for keeps when its start waits short of its claim.
-    it("asks the first mate once when its start_now waits for an update before the claim", async () => {
+    // A review, f6: a go asked for keeps when its start waits short of its claim.
+    it("asks the GM once when its start_now waits for an update before the claim", async () => {
       const { supervisor, tasks, task, rows, sweep } = ready();
       await sweep();
       const [row] = rows();
@@ -413,7 +408,7 @@ describe("the task graph (R1)", () => {
       await tick();
       expect(updating).toHaveBeenCalled();
       expect(tasks.get(task.id)).toMatchObject({ status: "open", startedAt: null });
-      supervisor.hostOps.firstmateTurnEnded([row?.id ?? 0], "clean");
+      supervisor.hostOps.gmTurnEnded([row?.id ?? 0], "clean");
       updating.mockReturnValue(false);
       vi.setSystemTime(Date.now() + 60_000);
       await sweep();
@@ -425,12 +420,12 @@ describe("the task graph (R1)", () => {
       expect(tasks.get(task.id)?.status).toBe("active");
     });
 
-    // INF-9572's review, f7: the first mate's link before a quit is still its hold after.
-    it("keeps a link the first mate added before a quit as its hold, read from the saved wake", async () => {
-      const { supervisor, tasks, inbox } = setup(fakeCrewmate());
-      supervisor.setFirstmateHooks({
-        notifyOp: (wake, origin, ref) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
-        firstmateCannotAnswer: () => undefined,
+    // A review, f7: the GM's link before a quit is still its hold after.
+    it("keeps a link the GM added before a quit as its hold, read from the saved wake", async () => {
+      const { supervisor, tasks, inbox } = setup(fakeHelper());
+      supervisor.setGmHooks({
+        notifyOp: (wake, origin, ref) => inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref),
+        gmCannotAnswer: () => undefined,
         retryConverse: vi.fn(),
       });
       seedTask(tasks, {
@@ -447,7 +442,7 @@ describe("the task graph (R1)", () => {
       });
       // The ask an earlier launch saved, when nothing held the task; its turn linked it, then the app quit.
       const id = inbox.enqueueWake(
-        FIRSTMATE_RECIPIENT,
+        GM_RECIPIENT,
         {
           facts: {
             kind: "ready-start",
@@ -459,14 +454,14 @@ describe("the task graph (R1)", () => {
         "agent",
         "meter",
       );
-      tasks.graph.link("key", "meter", "blocks", "firstmate");
+      tasks.graph.link("key", "meter", "blocks", "gm");
       supervisor.hostOps.resumePendingStarts();
-      expect(supervisor.hostOps.firstmateTurnEnded([id ?? 0], "clean")).toEqual([id]);
+      expect(supervisor.hostOps.gmTurnEnded([id ?? 0], "clean")).toEqual([id]);
       await tick();
       expect(tasks.get("meter")).toMatchObject({ status: "open", startedAt: null });
     });
 
-    it("asks nothing for work the captain queued, whose queue was its go", async () => {
+    it("asks nothing for work the person queued, whose queue was its go", async () => {
       const { supervisor, tasks, inbox } = ready();
       const blocker = supervisor.intake.plan({ title: "Fix the fixture", intent: intentOf("fix") });
       const queued = supervisor.intake.plan({
@@ -481,21 +476,20 @@ describe("the task graph (R1)", () => {
       expect(tasks.get(queued.id)?.status).toBe("active");
       expect(
         inbox
-          .allFor(FIRSTMATE_RECIPIENT)
+          .allFor(GM_RECIPIENT)
           .filter((row) => row.ref === queued.id)
           .map((row) => (row.facts as { kind?: string }).kind),
-      ).toEqual(["captain-start"]);
+      ).toEqual(["person-start"]);
     });
 
-    // INF-9572's review, finding 1: a first start the sweep reaches through an
+    // A review, finding 1: a first start the sweep reaches through an
     // opened gate - a set start time or a quota reset - is asked about once,
     // a hold holds, and a turn that neither started nor held it starts it as it is.
     const gated = (gate: TaskGate, cleared = false) => {
-      const ctx = setup(fakeCrewmate(), { quotaGateCleared: () => cleared });
-      ctx.supervisor.setFirstmateHooks({
-        notifyOp: (wake, origin, ref) =>
-          ctx.inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
-        firstmateCannotAnswer: () => undefined,
+      const ctx = setup(fakeHelper(), { quotaGateCleared: () => cleared });
+      ctx.supervisor.setGmHooks({
+        notifyOp: (wake, origin, ref) => ctx.inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref),
+        gmCannotAnswer: () => undefined,
         retryConverse: vi.fn(),
       });
       // start_after's filing: on-request, held by its gate until it opens.
@@ -506,7 +500,7 @@ describe("the task graph (R1)", () => {
       ctx.tasks.placement.setGate(task.id, gate);
       const asks = () =>
         ctx.inbox
-          .allFor(FIRSTMATE_RECIPIENT)
+          .allFor(GM_RECIPIENT)
           .filter((row) => row.ref === task.id && row.facts?.kind === "ready-start");
       const sweep = async () => {
         await ctx.supervisor.watch.sweepGates(Date.now());
@@ -532,9 +526,9 @@ describe("the task graph (R1)", () => {
             title: "Publish the new key",
             intent: intentOf("publish it"),
           });
-          tasks.graph.link(fixture.id, task.id, "blocks", "firstmate");
-        } else tasks.updateFields(task.id, { startPolicy: "on-request" }, "firstmate");
-        supervisor.hostOps.firstmateTurnEnded([row?.id ?? 0], "clean");
+          tasks.graph.link(fixture.id, task.id, "blocks", "gm");
+        } else tasks.updateFields(task.id, { startPolicy: "on-request" }, "gm");
+        supervisor.hostOps.gmTurnEnded([row?.id ?? 0], "clean");
         await sweep();
         await sweep();
         expect(tasks.get(task.id)).toMatchObject({ status: "open", startedAt: null });
@@ -553,25 +547,25 @@ describe("the task graph (R1)", () => {
         await sweep();
         const [row] = asks();
         expect(asks()).toHaveLength(1);
-        supervisor.hostOps.firstmateTurnEnded([row?.id ?? 0], "clean");
+        supervisor.hostOps.gmTurnEnded([row?.id ?? 0], "clean");
         await tick();
         expect(tasks.get(task.id)?.status).toBe("active");
       },
     );
 
-    // INF-9572's review, finding 3, the captain's pick "Keep it queued until your
-    // answer is read or the card withdrawn": the first mate's own open card asking
+    // A review, finding 3, the person's pick "Keep it queued until your
+    // answer is read or the card withdrawn": the GM's own open card asking
     // about the task holds its ready start, asking nothing, until it is withdrawn.
-    it("keeps a first start queued while the first mate's own card asks about it", async () => {
-      const ctx = setup(fakeCrewmate());
+    it("keeps a first start queued while the GM's own card asks about it", async () => {
+      const ctx = setup(fakeHelper());
       const { supervisor, tasks, inbox } = ctx;
-      supervisor.setFirstmateHooks({
-        notifyOp: (wake, origin, ref) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
-        firstmateCannotAnswer: () => undefined,
+      supervisor.setGmHooks({
+        notifyOp: (wake, origin, ref) => inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref),
+        gmCannotAnswer: () => undefined,
         retryConverse: vi.fn(),
       });
       const cards = [
-        firstmateCard("card-fm-9-ask", "gauge", "Start the gauge now?", [
+        gmCard("card-gm-9-ask", "gauge", "Start the gauge now?", [
           { id: "start", label: "Start it", default: true },
         ]),
       ];
@@ -582,7 +576,7 @@ describe("the task graph (R1)", () => {
         status: "queued",
         startPolicy: "when-ready",
       });
-      const asks = () => inbox.allFor(FIRSTMATE_RECIPIENT).filter((row) => row.ref === "gauge");
+      const asks = () => inbox.allFor(GM_RECIPIENT).filter((row) => row.ref === "gauge");
       const sweep = async () => {
         await supervisor.watch.sweepGates(Date.now());
         await tick();
@@ -598,25 +592,25 @@ describe("the task graph (R1)", () => {
       expect(asks().map((row) => row.facts?.kind)).toEqual(["ready-start"]);
     });
 
-    // Intent: INF-16076's finding, fix 2: the ready query starts a part on batched pull
+    // Intent: An earlier task's finding, fix 2: the ready query starts a part on batched pull
     // requests at its prerequisite's approval (docs/task-graph.md, "A part that starts at
     // approval"), so the ready-start wake's start_now starts it too, rather than refusing it
-    // and leaving the turn's end to start it without the captain's standing directions.
+    // and leaving the turn's end to start it without the person's standing directions.
     it("starts a part waiting only on its prerequisite's approval on the ready-start wake's start_now", async () => {
-      const { supervisor, tasks, inbox, workspace, db } = setup(fakeCrewmate());
-      supervisor.setFirstmateHooks({
-        notifyOp: (wake, origin, ref) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
-        firstmateCannotAnswer: () => undefined,
+      const { supervisor, tasks, inbox, workspace, db } = setup(fakeHelper());
+      supervisor.setGmHooks({
+        notifyOp: (wake, origin, ref) => inbox.enqueueWake(GM_RECIPIENT, wake, origin, ref),
+        gmCannotAnswer: () => undefined,
         retryConverse: vi.fn(),
       });
       seedProject(db, {
         id: "meter",
         name: "Meter",
-        path: scratchDir("inf-approval-start-"),
+        path: scratchDir("gm-approval-start-"),
         origin: "https://github.com/o/meter.git",
         delivery: "queue-pr",
       });
-      // The earlier part finished on its pushed branch; the captain approved its merge, which
+      // The earlier part finished on its pushed branch; the person approved its merge, which
       // waits in the batch line.
       const branch = "heygm/fix-reading-a1b2";
       const head = "0f3c9a1e4b7d2c6a8e5f1b3d9c7a2e4f6b8d0c1a";
@@ -655,7 +649,7 @@ describe("the task graph (R1)", () => {
       Object.assign(workspace, { approvedBaseAt });
       await supervisor.watch.sweepGates(Date.now());
       await tick();
-      const asks = inbox.allFor(FIRSTMATE_RECIPIENT).filter((row) => row.ref === "export");
+      const asks = inbox.allFor(GM_RECIPIENT).filter((row) => row.ref === "export");
       expect(asks.map((row) => row.facts)).toEqual([
         expect.objectContaining({ kind: "ready-start", waits: ["reading"] }),
       ]);
@@ -674,23 +668,23 @@ describe("the task graph (R1)", () => {
       expect(tasks.get("reading")?.delivery?.mergeAuthorization?.status).toBe("standing");
     });
 
-    it("leaves a ready start queued when the first mate's turn ends with its card asking", async () => {
+    it("leaves a ready start queued when the GM's turn ends with its card asking", async () => {
       const cards: Card[] = [];
       const { supervisor, tasks, task, rows, notes, sweep } = ready(undefined, cards);
       await sweep();
       const [row] = rows();
       cards.push(
-        firstmateCard("card-fm-9-ask", task.id, "Start the gauge now?", [
+        gmCard("card-gm-9-ask", task.id, "Start the gauge now?", [
           { id: "start", label: "Start it", default: true },
         ]),
       );
-      supervisor.hostOps.firstmateTurnEnded([row?.id ?? 0], "clean");
+      supervisor.hostOps.gmTurnEnded([row?.id ?? 0], "clean");
       await sweep();
       await sweep();
       expect(tasks.get(task.id)).toMatchObject({ status: "open", startedAt: null });
       expect(tasks.starts.startAttemptOf(task.id)).toBeUndefined();
       expect(notes().some((text) => text.startsWith(AS_IS))).toBe(false);
-      // Withdrawn, the card no longer holds it: a later sweep asks the first mate again.
+      // Withdrawn, the card no longer holds it: a later sweep asks the GM again.
       cards.length = 0;
       vi.setSystemTime(Date.now() + 60_000);
       await sweep();
@@ -699,20 +693,20 @@ describe("the task graph (R1)", () => {
   });
 
   it("a Start the host refuses at once comes back as text as well as the feed line", () => {
-    const { supervisor, tasks, events } = setup(fakeCrewmate());
+    const { supervisor, tasks, events } = setup(fakeHelper());
     const a = supervisor.intake.plan({ title: "A", intent: intentOf("a") });
     const b = supervisor.intake.plan({ title: "B", intent: intentOf("b"), blockedBy: [a.id] });
     const refusal = `Cannot start ${b.key} "B" now: it waits on ${a.key} "A".`;
     expect(supervisor.hostOps.runTaskOp(b.id, "start-task")).toBe(refusal);
-    expect(events.findLast((event) => event.type === "firstmate_note")).toMatchObject({
+    expect(events.findLast((event) => event.type === "gm_note")).toMatchObject({
       text: refusal,
     });
     expect(tasks.get(b.id)?.status).toBe("open");
   });
 
   it("the task board's queue starts never-started work that nothing holds, and unqueue puts it back", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, sessions, ops } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks, sessions, ops } = setup(helper);
     const later = supervisor.intake.plan({ title: "Write the ADR", intent: intentOf("write it") });
     expect(later).toMatchObject({ status: "open", startPolicy: "on-request" });
     const blocker = supervisor.intake.plan({ title: "A", intent: intentOf("a") });
@@ -726,7 +720,7 @@ describe("the task graph (R1)", () => {
     await tick();
     expect(tasks.get(waits.id)).toMatchObject({ status: "open", startPolicy: "when-ready" });
     expect(tasks.graph.blockers(waits.id).map((row) => row.id)).toEqual([blocker.id]);
-    // Back to the backlog at once. Only the queue told the Firstmate, so his
+    // Back to the backlog at once. Only the queue told the GM, so his
     // standing directions apply to it before its wait ends.
     expect(supervisor.hostOps.runTaskOp(waits.id, "unqueue-task")).toBeUndefined();
     expect(tasks.get(waits.id)?.startPolicy).toBe("on-request");
@@ -738,7 +732,7 @@ describe("the task graph (R1)", () => {
     expect(tasks.get(later.id)?.status).toBe("active");
     expect(sessions.open).toHaveBeenCalledTimes(1);
     // Once started, Queue it is refused and writes nothing; Back to backlog
-    // keeps it started with its work and parks it (INF-2062).
+    // keeps it started with its work and parks it.
     expect(supervisor.hostOps.runTaskOp(later.id, "queue-task")).toBe(
       queueStartedBacklogRefusal(later.key),
     );
@@ -748,7 +742,7 @@ describe("the task graph (R1)", () => {
       status: "active",
       backlogSince: expect.any(Number),
     });
-    // The clicks are the captain's on the history. Queueing work nothing
+    // The clicks are the person's on the history. Queueing work nothing
     // holds is a Start, so it records one and needs no ready-sweep note.
     expect(tasks.taskCardClicksSince(0).map(({ taskId, op }) => ({ taskId, op }))).toEqual([
       { taskId: later.id, op: "unqueue-task" },
@@ -761,41 +755,41 @@ describe("the task graph (R1)", () => {
   });
 
   it("the record's started-work Drop task and Continue run the stall card's host ops on the task", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks } = setup(helper);
     const planned = supervisor.intake.plan({
       title: "Write the ADR",
       intent: intentOf("write it"),
     });
     supervisor.hostOps.runTaskOp(planned.id, "start-task");
     await tick();
-    crewmate.emit({ type: "turn_end", taskId: planned.id });
-    crewmate.finishPrompt();
+    helper.emit({ type: "turn_end", taskId: planned.id });
+    helper.finishPrompt();
     await tick();
     expect(tasks.get(planned.id)).toMatchObject({ status: "active", activity: "idle" });
     supervisor.hostOps.runTaskOp(planned.id, "continue-task");
     await tick();
-    expect(crewmate.promptCalls.at(-1)).toBe(IDLE_NUDGE_TEXT);
+    expect(helper.promptCalls.at(-1)).toBe(IDLE_NUDGE_TEXT);
     expect(
       tasks
         .timeline(planned.id)
         .filter((event) => event.kind === "steered")
         .at(-1),
-    ).toMatchObject({ actor: "captain" });
+    ).toMatchObject({ actor: "person" });
 
     // Drop task on started work, mid-turn: the turn is aborted and the task ends, cancelled.
     supervisor.hostOps.runTaskOp(planned.id, "stop-task");
-    crewmate.failPrompt("aborted");
+    helper.failPrompt("aborted");
     await tick();
     expect(tasks.get(planned.id)).toMatchObject({ status: "dropped", closedReason: "cancelled" });
   });
 
-  // INF-3169's plan, piece 3: "a Close as done button on a started task's
-  // record with one confirm" - the captain's own word that the work is done,
+  // A plan, piece 3: "a Close as done button on a started task's
+  // record with one confirm" - the person's own word that the work is done,
   // which meets only the real limits.
-  it("closes started work as done on the captain's press from its record, and refuses work that has not started", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, ops } = setup(crewmate);
+  it("closes started work as done on the person's press from its record, and refuses work that has not started", async () => {
+    const helper = fakeHelper();
+    const { supervisor, tasks, ops } = setup(helper);
     const unstarted = supervisor.intake.plan({ title: "Never mind", intent: intentOf("nope") });
     const key = tasks.get(unstarted.id)?.key || unstarted.id;
     await expect(supervisor.hostOps.closeDoneFromRecord(unstarted.id)).resolves.toEqual({
@@ -812,7 +806,7 @@ describe("the task graph (R1)", () => {
     await tick();
     expect(tasks.get(planned.id)?.status).toBe("active");
     const key2 = tasks.get(planned.id)?.key || planned.id;
-    // Pressed mid-turn, before its crewmate reported: the captain's word passes that hold.
+    // Pressed mid-turn, before its helper reported: the person's word passes that hold.
     const closed = await supervisor.hostOps.closeDoneFromRecord(planned.id);
     expect(closed).toMatchObject({ ok: true });
     expect(tasks.get(planned.id)).toMatchObject({ status: "done", closedReason: "finished" });
@@ -820,8 +814,8 @@ describe("the task graph (R1)", () => {
       .timeline(planned.id)
       .find((event) => event.data?.status === "done" && event.data?.reason === "finished");
     expect(close).toMatchObject({
-      actor: "captain",
-      data: { via: "task-card", onWord: true, captainWords: CLOSE_AS_DONE_PRESS, why: "word" },
+      actor: "person",
+      data: { via: "task-card", onWord: true, personWords: CLOSE_AS_DONE_PRESS, why: "word" },
     });
     const again = await supervisor.hostOps.closeDoneFromRecord(planned.id);
     expect(again).toEqual({ ok: false, text: closeDoneClosedRefusal(key2) });
@@ -830,9 +824,9 @@ describe("the task graph (R1)", () => {
     expect(ops).toEqual([]);
   });
 
-  it("writes every task card click on the history as the captain's, once each, and wakes nobody (FI3-695)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, ops } = setup(crewmate);
+  it("writes every task card click on the history as the person's, once each, and wakes nobody", async () => {
+    const helper = fakeHelper();
+    const { supervisor, tasks, ops } = setup(helper);
     const planned = supervisor.intake.plan({
       title: "Write the ADR",
       intent: intentOf("write it"),
@@ -840,11 +834,11 @@ describe("the task graph (R1)", () => {
     supervisor.hostOps.runTaskOp(planned.id, "start-task");
     await tick();
     expect(tasks.timeline(planned.id).find((event) => event.text === "starting")).toMatchObject({
-      actor: "captain",
+      actor: "person",
       data: { via: "task-card" },
     });
-    crewmate.emit({ type: "turn_end", taskId: planned.id });
-    crewmate.finishPrompt();
+    helper.emit({ type: "turn_end", taskId: planned.id });
+    helper.finishPrompt();
     await tick();
     // Continue names the task card, not the stall card it shares a nudge with.
     supervisor.hostOps.runTaskOp(planned.id, "continue-task");
@@ -854,18 +848,18 @@ describe("the task graph (R1)", () => {
         .timeline(planned.id)
         .filter((event) => event.kind === "steered")
         .at(-1),
-    ).toMatchObject({ actor: "captain", data: { via: "task-card", cardId: null } });
-    // Drop task mid-turn is the one drop (INF-3169's piece 4): it stops the
-    // turn and closes the record as the captain's, from the task card.
+    ).toMatchObject({ actor: "person", data: { via: "task-card", cardId: null } });
+    // Drop task mid-turn is the one drop: it stops the
+    // turn and closes the record as the person's, from the task card.
     supervisor.hostOps.runTaskOp(planned.id, "stop-task");
-    crewmate.failPrompt("aborted");
+    helper.failPrompt("aborted");
     await tick();
     expect(tasks.get(planned.id)).toMatchObject({ status: "dropped", closedReason: "cancelled" });
     expect(
       tasks
         .timeline(planned.id)
         .filter((event) => event.kind === "status" && event.data?.status === "dropped"),
-    ).toMatchObject([{ actor: "captain", data: { via: "task-card" } }]);
+    ).toMatchObject([{ actor: "person", data: { via: "task-card" } }]);
     const unstarted = supervisor.intake.plan({ title: "Never mind", intent: intentOf("nope") });
     expect(
       supervisor.hostOps.runTaskOp(unstarted.id, "drop-task", {

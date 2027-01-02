@@ -113,7 +113,7 @@ it.skipIf(process.platform !== "darwin")(
 );
 
 it("reports work locations on the same real filesystem once, in bytes", async () => {
-  // INF-7973: paths on the same device are one observation, regardless of the folder's role.
+  // Paths on the same device are one observation, regardless of the folder's role.
   const root = scratchDir("heygm-disk-volumes-");
   const work = join(root, "work");
   await mkdir(work);
@@ -161,7 +161,7 @@ it("reports work locations on the same real filesystem once, in bytes", async ()
 });
 
 it("delivers a real mount reading from the reader's own worker when its first answer misses the round", async () => {
-  // INF-8438: the reader's worker can answer after its round's 150 ms deadline on a busy runner;
+  // The reader's worker can answer after its round's 150 ms deadline on a busy runner;
   // the next round still delivers that late answer.
   const root = scratchDir("heygm-disk-late-answer-");
   const roots = [{ path: root, location: { kind: "app-data" as const } }];
@@ -197,7 +197,7 @@ it("delivers a real mount reading from the reader's own worker when its first an
   }
 });
 
-// INF-10094: the disk is read every five seconds while the app rests, and starting a thread costs
+// The disk is read every five seconds while the app rests, and starting a thread costs
 // tens of milliseconds of processor time, so a known volume is read again on a kept thread; an idle
 // thread holds about ten megabytes, so every reader in the process shares that one thread.
 it("reads known volumes again on one thread every reader shares, starting none", async () => {
@@ -247,7 +247,7 @@ const threadReads: [string, (reader: DiskVolumeReader, entry: DiskPath) => Promi
   ["a fresh read's own thread", (reader, entry) => reader.readFresh(entry)],
 ];
 
-// INF-16354: the reader's one-read thread and its discovery probe each called unref() before
+// The reader's one-read thread and its discovery probe each called unref() before
 // adding their "message" listener, which in Node refs a worker again, so while a read went
 // unanswered its thread kept a plain Node process alive past the round's budget: on a slow mount,
 // until the whole read answered. A round's and a fresh read's own timers hold the process while
@@ -280,7 +280,7 @@ it.each(threadReads)("keeps no process alive on %s while it reads", async (_, re
 });
 
 it("delivers a steady-low warning after the only work root disappears", async () => {
-  // INF-7973: a steady-low disk warns even if the helper’s first answer never reaches the home.
+  // A steady-low disk warns even if the helper’s first answer never reaches the home.
   const root = scratchDir("heygm-disk-disconnected-");
   const roots = [{ path: root, location: { kind: "app-data" as const } }];
   const watch = new DiskWatch({ roots, tasks: () => [], discovery: await realMounts([root]) });
@@ -319,7 +319,7 @@ it("reads a journey's stand-in free space on a real volume, never this computer'
 });
 
 it("retains five minutes of rates and its cleanup selector across two roots on one filesystem", async () => {
-  // INF-7973: history belongs to the filesystem; cleanup approval belongs to the original root.
+  // History belongs to the filesystem; cleanup approval belongs to the original root.
   const root = scratchDir("heygm-disk-root-switch-");
   const work = join(root, "work");
   await mkdir(work);
@@ -366,7 +366,7 @@ it("retains five minutes of rates and its cleanup selector across two roots on o
 it.skipIf(process.platform !== "linux" && process.platform !== "darwin")(
   "keeps an undelivered warning separate when a different mounted filesystem reuses a device number",
   async () => {
-    // INF-7973: replay a device-number collision with identities read from two real mounts.
+    // Replay a device-number collision with identities read from two real mounts.
     const root = scratchDir("heygm-disk-replacement-");
     const original = { path: root, location: { kind: "app-data" as const } };
     const next = { path: "/dev", location: { kind: "work-area" as const } };
@@ -426,7 +426,7 @@ it.skipIf(process.platform !== "linux" && process.platform !== "darwin")(
 it.skipIf(process.platform !== "linux" && process.platform !== "darwin")(
   "attributes a bounded self-feeding file via real OS descriptors without sending process numbers or absolute paths",
   async () => {
-    // INF-7973: a follower reads and writes the same log. The parent grants exactly one append.
+    // A follower reads and writes the same log. The parent grants exactly one append.
     const root = scratchDir("heygm-disk-follower-");
     const temp = join(root, "temp");
     await mkdir(temp);
@@ -525,7 +525,7 @@ it.skipIf(process.platform !== "linux" && process.platform !== "darwin")(
 it.skipIf(process.platform !== "linux" && process.platform !== "darwin")(
   "names the follower of a log its shell also holds, reading it too",
   async () => {
-    // INF-9163: the shell that redirected the output holds the log as well; the row names
+    // The shell that redirected the output holds the log as well; the row names
     // the program below it, the one that relays the log into itself.
     const root = scratchDir("heygm-disk-shared-");
     const temp = join(root, "temp");
@@ -601,7 +601,7 @@ it.skipIf(process.platform !== "linux" && process.platform !== "darwin")(
 );
 
 it("names a task folder that grew after a writer closed its output", async () => {
-  // INF-7973: Windows and otherwise unexplained growth use two actual folder measurements.
+  // Windows and otherwise unexplained growth use two actual folder measurements.
   const root = scratchDir("heygm-disk-folder-");
   const temp = join(root, "temp");
   const evidence = join(root, "evidence");

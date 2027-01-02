@@ -6,7 +6,7 @@ import { openSocket, type VoiceSession } from "./voiceSession";
 import { VoiceStandIn } from "./voiceStandIn";
 
 /**
- * INF-13679: a request spoken to GPT-Live is started once, in the captain's
+ * A request spoken to GPT-Live is started once, in the person's
  * own words. GPT-Live marks the moment it needs work and says nothing of
  * what was asked, and takes at most 500 tokens in one append.
  */
@@ -72,10 +72,10 @@ it("starts one request when the voice marks the same words twice, and tells it t
 });
 
 // A real GPT-Live call lost a request whose answer an earlier result took the place of.
-it("tells an earlier result only once the voice has taken up what the captain is asking", async () => {
+it("tells an earlier result only once the voice has taken up what the person is asking", async () => {
   standIn.askForWork("Start a fix for this one.");
   await vi.waitFor(() => expect(work).toHaveLength(1), { timeout: 4_000 });
-  standIn.captainSays("How many tasks are open?");
+  standIn.personSays("How many tasks are open?");
   await vi.waitFor(() => expect(heardFrom).toContain("How many"), { timeout: 4_000 });
   session.sendResult(work[0]?.id ?? "", "The fix is under way.", true);
   // Longer than the pause after which an answer that marks nothing counts as over.
@@ -92,10 +92,10 @@ it("tells an earlier result only once the voice has taken up what the captain is
 });
 
 // A real GPT-Live call stayed silent at a question asked over work under way, then guessed its answer.
-it("starts the work itself when the voice lets the captain's words pass, then tells each result in order", async () => {
+it("starts the work itself when the voice lets the person's words pass, then tells each result in order", async () => {
   standIn.askForWork("Start a fix for this one.");
   await vi.waitFor(() => expect(work).toHaveLength(1), { timeout: 4_000 });
-  standIn.captainSays("How many tasks are open?");
+  standIn.personSays("How many tasks are open?");
   await vi.waitFor(() => expect(heardFrom).toContain("How many"), { timeout: 4_000 });
   const id = work[0]?.id ?? "";
   session.sendResult(id, "The fix is under way.", true);
@@ -114,15 +114,15 @@ it("starts the work itself when the voice lets the captain's words pass, then te
   ).toMatchObject({ content: wholeResult("Three tasks are open."), delegation_id: null });
 }, 15_000);
 
-it("waits for the captain to finish a long request before it starts that work itself", async () => {
+it("waits for the person to finish a long request before it starts that work itself", async () => {
   standIn.askForWork("Start a fix for this one.");
   await vi.waitFor(() => expect(work).toHaveLength(1), { timeout: 4_000 });
-  standIn.captainSays("Move");
+  standIn.personSays("Move");
   await vi.waitFor(() => expect(heardFrom).toContain("Move"), { timeout: 4_000 });
   session.sendResult(work[0]?.id ?? "", "The fix is under way.", true);
   // One word each 400 ms, as slow speech arrives, goes on past the four seconds a result waits.
   for (const word of "the dark mode task first then rename it and tell me who has it".split(" ")) {
-    standIn.captainSays(` ${word}`);
+    standIn.personSays(` ${word}`);
     await new Promise((done) => setTimeout(done, 400));
   }
   expect(told()).toEqual([]);
@@ -143,10 +143,10 @@ const piece = (side: "input" | "output", delta: string, start_ms: number, end_ms
   end_ms,
 });
 
-// INF-15956: in a call replay GPT-Live marked "Remind me tomorrow morning" and
-// its "Sure, setting … that now." ran on over the captain's "to check the
+// In a call replay GPT-Live marked "Remind me tomorrow morning" and
+// its "Sure, setting … that now." ran on over the person's "to check the
 // release notes", which never reached work. These are that session's own messages.
-it("starts work on words the captain adds while the voice finishes what it was saying", async () => {
+it("starts work on words the person adds while the voice finishes what it was saying", async () => {
   standIn.replays([
     piece("input", " Remind", 45_800, 46_000),
     piece("input", " me", 46_000, 46_200),
@@ -194,7 +194,7 @@ it("keeps the session moving before the microphone starts, and takes none of its
   expect(spoken[0]?.some((byte) => byte !== 0)).toBe(true);
 });
 
-it("says a result while the captain's microphone is muted", async () => {
+it("says a result while the person's microphone is muted", async () => {
   // The microphone's last piece before the mute; from then on it sends nothing.
   session.sendAudio(Buffer.alloc(3_200));
   session.sendResult("missed-0", "The footer fix is in.", true);
@@ -204,63 +204,63 @@ it("says a result while the captain's microphone is muted", async () => {
 });
 
 /** A conversation as the transcript gives it: who, the words, and when they start and end. */
-function conversation(...turns: ["captain" | "voice", string, number, number][]): HeardTurns {
+function conversation(...turns: ["person" | "voice", string, number, number][]): HeardTurns {
   const heard = new HeardTurns();
   for (const [who, text, start, end] of turns) heard.add(who, text, start, end);
   return heard;
 }
 
-it("reads a request as the captain's words since the voice last told them something", () => {
+it("reads a request as the person's words since the voice last told them something", () => {
   const heard = conversation(
-    ["captain", "Can you hear me?", 0, 900],
+    ["person", "Can you hear me?", 0, 900],
     ["voice", "Loud and clear, go ahead.", 1_200, 2_400],
-    ["captain", "Start a fix", 4_000, 4_800],
+    ["person", "Start a fix", 4_000, 4_800],
     ["voice", "Mm-hmm.", 4_900, 5_100],
-    ["captain", "for the sign-in card.", 6_000, 7_000],
+    ["person", "for the sign-in card.", 6_000, 7_000],
   );
   expect(heard.take(7_100)).toBe("Start a fix for the sign-in card.");
 });
 
-it("keeps the captain's answer to a question with what they first asked", () => {
+it("keeps the person's answer to a question with what they first asked", () => {
   const heard = conversation(
-    ["captain", "Rename the task.", 0, 900],
+    ["person", "Rename the task.", 0, 900],
     ["voice", "Sure, what should I call it?", 1_200, 2_400],
-    ["captain", "Fix the footer.", 4_000, 4_800],
+    ["person", "Fix the footer.", 4_000, 4_800],
   );
   expect(heard.take(5_000)).toBe("Rename the task. Fix the footer.");
 });
 
 it("leaves out small talk the voice has answered", () => {
   const heard = conversation(
-    ["captain", "Hang on a second.", 1_400, 2_400],
+    ["person", "Hang on a second.", 1_400, 2_400],
     ["voice", "Sure.", 2_600, 3_000],
-    ["captain", "Approve this.", 5_400, 6_000],
+    ["person", "Approve this.", 5_400, 6_000],
   );
   expect(heard.take(6_200)).toBe("Approve this.");
 });
 
-// INF-15982: in the call replay's Call 7 GPT-Live said only "Mm." 1.6 s into
-// the captain's pause and marked nothing, and the request it marked after the
+// In the call replay's Call 7 GPT-Live said only "Mm." 1.6 s into
+// the person's pause and marked nothing, and the request it marked after the
 // rest of their words held only the rest.
-it("keeps the captain's words before a listening sound made later in their pause", () => {
+it("keeps the person's words before a listening sound made later in their pause", () => {
   const heard = conversation(
     ["voice", " The sign-in fix is now first on the list.", 36_200, 38_000],
-    ["captain", " Remind", 42_000, 42_200],
-    ["captain", " me", 42_200, 42_400],
-    ["captain", " tomorrow", 42_600, 42_800],
-    ["captain", " morning", 43_000, 43_200],
+    ["person", " Remind", 42_000, 42_200],
+    ["person", " me", 42_200, 42_400],
+    ["person", " tomorrow", 42_600, 42_800],
+    ["person", " morning", 43_000, 43_200],
     ["voice", " Mm.", 44_800, 45_000],
-    ["captain", " to", 48_200, 48_400],
-    ["captain", " check the", 48_400, 48_600],
-    ["captain", " release", 48_800, 49_000],
-    ["captain", " notes", 49_400, 49_600],
+    ["person", " to", 48_200, 48_400],
+    ["person", " check the", 48_400, 48_600],
+    ["person", " release", 48_800, 49_000],
+    ["person", " notes", 49_400, 49_600],
   );
   expect(heard.take(49_600)).toBe("Remind me tomorrow morning to check the release notes");
 });
 
-// GPT-Live began "I picked warm dark …" while the captain was still saying
+// GPT-Live began "I picked warm dark …" while the person was still saying
 // "Wait, say that again?", a replay's own pieces: that answers them.
-it("counts a sentence the voice began over the captain's words as its answer to them", () => {
+it("counts a sentence the voice began over the person's words as its answer to them", () => {
   const heard = conversation(
     ["voice", " Warm", 12_200, 12_400],
     ["voice", " dark's", 12_600, 12_800],
@@ -270,22 +270,22 @@ it("counts a sentence the voice began over the captain's words as its answer to 
     ["voice", " closed", 14_000, 14_200],
     ["voice", " that", 14_400, 14_600],
     ["voice", " card.", 14_600, 14_800],
-    ["captain", " Wait, say", 19_400, 19_600],
-    ["captain", " that", 19_600, 19_800],
+    ["person", " Wait, say", 19_400, 19_600],
+    ["person", " that", 19_600, 19_800],
     ["voice", " I picked", 19_600, 19_800],
-    ["captain", " again", 19_800, 20_000],
-    ["captain", "?", 20_000, 20_200],
+    ["person", " again", 19_800, 20_000],
+    ["person", "?", 20_000, 20_200],
     ["voice", " warm", 20_000, 20_200],
     ["voice", " dark", 20_200, 20_400],
   );
   expect(heard.answered(20_200)).toBe(true);
 });
 
-// GPT-Live was cut off at "Got it, putting it" by the captain saying a
+// GPT-Live was cut off at "Got it, putting it" by the person saying a
 // request again, and answered "On it." with no mark, a replay's own pieces.
-it("begins a sentence at a capital letter after one the captain cut off", () => {
+it("begins a sentence at a capital letter after one the person cut off", () => {
   const heard = conversation([
-    "captain",
+    "person",
     " Important card, move the sign-in fix to the top of the list",
     6_400,
     9_200,
@@ -296,7 +296,7 @@ it("begins a sentence at a capital letter after one the captain cut off", () => 
     ["voice", " it,", 9_600, 9_800],
     ["voice", " putting", 10_000, 10_200],
     ["voice", " it", 10_200, 10_400],
-    ["captain", " Move the sign-in fix to the top of the list", 10_800, 13_000],
+    ["person", " Move the sign-in fix to the top of the list", 10_800, 13_000],
     ["voice", " On it", 13_000, 13_200],
     ["voice", ".", 13_200, 13_400],
   ] as const)
@@ -305,20 +305,20 @@ it("begins a sentence at a capital letter after one the captain cut off", () => 
 });
 
 it("keeps words said right after a request for the next one", () => {
-  const heard = conversation(["captain", "Merge the footer fix.", 0, 1_000]);
+  const heard = conversation(["person", "Merge the footer fix.", 0, 1_000]);
   expect(heard.take(1_000)).toBe("Merge the footer fix.");
-  heard.add("captain", " Wait, the sign-in one.", 1_200, 2_000);
+  heard.add("person", " Wait, the sign-in one.", 1_200, 2_000);
   expect(heard.take(2_100)).toBe("Wait, the sign-in one.");
 });
 
 /**
- * The rule: no word the captain said is ever in two requests, so no request
+ * The rule: no word the person said is ever in two requests, so no request
  * starts twice. Every order of up to six events runs on the real code: the
- * captain speaks on, after a pause or later, the voice answers, asks, replies
+ * person speaks on, after a pause or later, the voice answers, asks, replies
  * as they stop or listens later in their pause, and it marks now or a moment
  * late.
  */
-it("puts no word of the captain's in two requests, whatever the order of speech and marks", () => {
+it("puts no word of the person's in two requests, whatever the order of speech and marks", () => {
   const EVENTS = [
     "on",
     "pause",
@@ -346,7 +346,7 @@ it("puts no word of the captain's in two requests, whatever the order of speech 
         at + (event === "on" || event === "replies" ? 100 : event === "later" ? 3_000 : 1_500);
       at = start + 400;
       if (event === "on" || event === "pause" || event === "later")
-        heard.add("captain", ` w${words++}`, start, at);
+        heard.add("person", ` w${words++}`, start, at);
       else if (event === "answers") heard.add("voice", "It is on your screen now.", start, at);
       else if (event === "asks") heard.add("voice", "Which of the two cards?", start, at);
       else if (event === "replies") heard.add("voice", "Sure.", start, at);

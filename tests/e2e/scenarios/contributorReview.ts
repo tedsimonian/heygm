@@ -13,8 +13,8 @@ export const CONTRIBUTOR_PULL = 151;
 export const contributorReviewAfter =
   (after: "close" | "continue"): Scenario =>
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (isFirstmate || !wantsStream || !latestUserTail.includes(CONTRIBUTOR_REVIEW_MARKER))
+  ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (isGm || !wantsStream || !latestUserTail.includes(CONTRIBUTOR_REVIEW_MARKER))
       return undefined;
     const { results } = sinceLastUser(body);
     if (results.length === 0)

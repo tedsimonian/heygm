@@ -2,10 +2,10 @@ import XCTest
 
 /// The cards-merge part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-2125 direction C, the first of the cards tests split from testCards: the merge card, the asked line and readiness.
-    /// INF-1574: every cards test keeps testCards' late retried body, so each check reads the same card timing it did.
+    /// The first of the cards tests split from testCards: the merge card, the asked line and readiness.
+    /// Every cards test keeps testCards' late retried body, so each check reads the same card timing it did.
     func testMergeCard() async throws {
-        // INF-1574: a retried body's drawn height reaches its native frame three seconds late, as on a loaded computer,
+        // A retried body's drawn height reaches its native frame three seconds late, as on a loaded computer,
         // so the stalled-answer check sees a body that is drawn but still clipped by its placeholder.
         app.launchEnvironment["HEYGM_TEST_RETRIED_CARD_LAG"] = "3"
         try await launchJoined()
@@ -23,7 +23,7 @@ extension PhoneJourney {
         try await verifyQuestionOnLongCard()
     }
 
-    /// INF-16705's approved plan, part 1, from the captain: "I want to be able to very easily tell this is someone else's
+    /// An approved plan, part 1, from the person: "I want to be able to very easily tell this is someone else's
     /// PR, not mine", and on its card, that Review carefully on a pull request the author already reviewed carefully
     /// "should display a confirmation". Data: the home's `their-card`, a merge card about a contributor's pull request
     /// whose author's own Careful record covers the version, the author's handle GitHub's longest at 39 characters.
@@ -57,10 +57,10 @@ extension PhoneJourney {
         XCTAssertFalse(cancel.exists, "Cancel brings the choices back")
     }
 
-    /// INF-16705's approved plan, part 1: Review carefully "should display a confirmation", which on a card longer than
+    /// An approved plan, part 1: Review carefully "should display a confirmation", which on a card longer than
     /// the phone's room must open with its buttons in view. Data: the home's `their-long-card`, the same pull request
     /// under a body longer than an iPhone's room, with a fold. Completion: the whole of both buttons shows inside the
-    /// card as the question opens, with no scroll from the captain; then, back up the card, opening the fold while the
+    /// card as the question opens, with no scroll from the person; then, back up the card, opening the fold while the
     /// question waits leaves the card where it is.
     private func verifyQuestionOnLongCard() async throws {
         let fixture = try await home("their-long-card")
@@ -89,12 +89,12 @@ extension PhoneJourney {
         let opened = NSPredicate { _, _ in body.frame.height > height + 1 }
         XCTAssertEqual(waitForPhonePredicate(opened, object: nil, timeout: 10), .completed,
                        "The fold opened: the body was \(height) tall and stands at \(body.frame)")
-        XCTAssertEqual(body.frame.minY - card().minY, top, accuracy: 1, "The card stays where the captain reads while the question waits")
+        XCTAssertEqual(body.frame.minY - card().minY, top, accuracy: 1, "The card stays where the person reads while the question waits")
         reveal(cancel); tapOnPhone(cancel)
         XCTAssertTrue(careful.waitForPresence(timeout: 10), app.debugDescription)
     }
 
-    /// The captain, under a merge card that said "Your computer is out of reach" while the computer button said In reach:
+    /// The person, under a merge card that said "Your computer is out of reach" while the computer button said In reach:
     /// "i think this is a false alarm. everywhere else in the ios app said it's in reach - need to fix it".
     /// Data: the shown card asks for its thread on every return to reach; the home holds that read while the connection
     /// ends, so the phone fails it, then answers the read the card asks again once back in reach. Completion: the
@@ -105,14 +105,14 @@ extension PhoneJourney {
         XCTAssertTrue(title.waitForPresence(timeout: 10), app.debugDescription)
         let line = app.staticTexts["card-error"]
         XCTAssertFalse(line.exists, "No line on the card before the connection drops")
-        _ = try await home("hold-card-action", body: #"{"channel":"inf:cards:thread"}"#)
+        _ = try await home("hold-card-action", body: #"{"channel":"gm:cards:thread"}"#)
         _ = try await home("offline")
         _ = try await home("online")
         _ = try await home("card-action-held")
         // The connection ends while that thread read is out, so the phone fails it.
         _ = try await home("offline")
         _ = try await home("release-card-action")
-        _ = try await home("hold-card-action", body: #"{"channel":"inf:cards:thread"}"#)
+        _ = try await home("hold-card-action", body: #"{"channel":"gm:cards:thread"}"#)
         _ = try await home("online")
         // Back in reach, the card asks for its thread again, after the failed read's ending reached the card.
         _ = try await home("card-action-held")
@@ -122,7 +122,7 @@ extension PhoneJourney {
         XCTAssertFalse(line.exists, "A thread read the drop failed leaves no out-of-reach line once in reach")
     }
 
-    /// INF-3155, the captain: "when all the cards are already read, dismissing the current card should reveal the next
+    /// The person: "when all the cards are already read, dismissing the current card should reveal the next
     /// one, not going back to the first. this should behave consistently on both desktop and ios". With every card read,
     /// a closed card gives way to the card after it, and the last card to the one before it, as on the Mac.
     private func verifyNextAfterClose() async throws {
@@ -139,11 +139,11 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading(titles[2]).waitForPresence(timeout: 10), "A middle close brings up the card after it")
         XCTAssertEqual(app.buttons["card-pager"].label, "2 of 3")
         picture("next-after-middle-close")
-        // INF-4241: closing the last card bringing up the one before it is PhoneCardDepartureTests', from the Mac's table.
+        // Closing the last card bringing up the one before it is PhoneCardDepartureTests', from the Mac's table.
     }
 
-    /// INF-1610: a card about the captain's message names it under its title, as on the Mac.
-    /// INF-1963: the captain asked to remove Show all and expand on the bubble's own click.
+    /// A card about the person's message names it under its title, as on the Mac.
+    /// The person asked to remove Show all and expand on the bubble's own click.
     /// Tapping the bubble opens the paragraphs and tapping again folds them; no separate link remains.
     private func verifyAskedLine() async throws {
         let asked = try await home("asked-card")
@@ -210,7 +210,7 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading(choseTitle).waitForAbsence(timeout: 10), app.debugDescription)
     }
 
-    /// INF-1558 / INF-1557: only cards on the desktop stage reach the phone's stage and pager.
+    /// Only cards on the desktop stage reach the phone's stage and pager.
     /// The real home sends the reproduced held/released fields; a ready sibling witnesses the new snapshot.
     private func verifyCardReadiness() async throws {
         let fixture = try await home("held-card-fixture")
@@ -250,16 +250,16 @@ extension PhoneJourney {
         XCTAssertEqual(ending["actionId"] as? String, "keep", "The home accepted the released card's choice")
     }
 
-    /// INF-1524, the captain: "ios app's cards don't have minimize button. also the merge card doesn't have the radar chart."
-    /// Data: a crewmate's merge card with its task, model, place, risk, the host's fact strip, an action to take after
-    /// merging, a revision and a thread with a line another task's crewmate wrote (INF-2225). Completion: the phone draws
+    /// The person: "ios app's cards don't have minimize button. also the merge card doesn't have the radar chart."
+    /// Data: a helper's merge card with its task, model, place, risk, the host's fact strip, an action to take after
+    /// merging, a revision and a thread with a line another task's helper wrote. Completion: the phone draws
     /// the Mac's head and foot, names that line's true writer, puts the card aside on the computer, preserves typed
     /// words without a warning, counts a new card beside the pager and sends the words with a choice.
     private func verifyMergeCard() async throws {
         let fixture = try await home("merge-card")
         let title = try XCTUnwrap(fixture["title"] as? String)
         let words = try XCTUnwrap(fixture["words"] as? String)
-        // INF-2928 piece 1: a tap on a task whose card is ready shows that card on Home, as a click on the Mac's row does,
+        // A tap on a task whose card is ready shows that card on Home, as a click on the Mac's row does,
         // instead of opening the task's record.
         tab("Tasks")
         let row = app.buttons["task-phone-merge"]
@@ -277,7 +277,7 @@ extension PhoneJourney {
         XCTAssertTrue(app.staticTexts["card-place"].exists)
         XCTAssertTrue(app.staticTexts["card-revised"].exists)
         XCTAssertTrue(app.buttons["put-aside-card"].exists)
-        // INF-5035: the revision the captain had not seen opens with its crewmate's summary, under the label naming the
+        // The revision the person had not seen opens with its helper's summary, under the label naming the
         // version they saw, above the story's Why.
         // The section's style sets the label in capitals, so the web view reads it out that way: match it in any case.
         let sinceSeenLabel = app.webViews.staticTexts.matching(
@@ -292,24 +292,24 @@ extension PhoneJourney {
         picture("merge-card-since-seen")
         // The foot: the host's fact strip stays with the choices.
         XCTAssertTrue(app.webViews["card-facts"].staticTexts.firstMatch.waitForPresence(timeout: 20), app.debugDescription)
-        // INF-3149, the captain's actions before the crew's steps; INF-8391, the captain's "it should be close to the
+        // The person's actions before the studio's steps; an earlier task, the person's "it should be close to the
         // bottom": what happens after the merge follows the story.
         let required = app.staticTexts[try XCTUnwrap(fixture["requiredLead"] as? String)]
-        let crew = app.staticTexts[try XCTUnwrap(fixture["crewLead"] as? String)]
+        let studio = app.staticTexts[try XCTUnwrap(fixture["studioLead"] as? String)]
         XCTAssertTrue(required.exists, app.debugDescription)
-        XCTAssertTrue(crew.exists, app.debugDescription)
+        XCTAssertTrue(studio.exists, app.debugDescription)
         XCTAssertLessThan(why.frame.minY, required.frame.minY, "The story comes before what happens after the merge")
-        XCTAssertLessThan(required.frame.minY, crew.frame.minY, "The captain's actions come first")
+        XCTAssertLessThan(required.frame.minY, studio.frame.minY, "The person's actions come first")
         waitUntilEnabled(app.buttons["card-action-merge"])
         // Both appearances of the merge card supply the release note's hero pair. They are taken while the card shows its
         // title, before a step below scrolls down to the after-merge steps at the body's end.
         try await appearances("merge-card", showing: cardHeading(title))
-        // INF-8062 finding 4: the captain chose to see why the crew cannot do the step.
-        let reason = app.staticTexts["Why only you: The crew cannot reach the noticeboard inside the harbour office."]
+        // The person chose to see why the studio cannot do the step.
+        let reason = app.staticTexts["Why only you: The studio cannot reach the noticeboard inside the harbour office."]
         XCTAssertTrue(reason.waitForPresence(timeout: 10), app.debugDescription)
         reveal(reason)
         picture("merge-required-action-reason")
-        // The risk: seven dots that open each dimension's words and the crewmate's why.
+        // The risk: seven dots that open each dimension's words and the helper's why.
         reveal(app.buttons["card-risk"]); tapOnPhone(app.buttons["card-risk"])
         let blast = app.descendants(matching: .any).matching(identifier: "risk-blast").firstMatch
         XCTAssertTrue(blast.waitForPresence(timeout: 10), app.debugDescription)
@@ -317,12 +317,12 @@ extension PhoneJourney {
         picture("merge-risk")
         tapOnPhone(app.buttons["Done"])
         XCTAssertTrue(blast.waitForAbsence(timeout: 10))
-        // The thread names who wrote each message in the Mac's words, on the card's back (INF-1919): its latest line
+        // The thread names who wrote each message in the Mac's words, on the card's back: its latest line
         // turns the card over, and Card turns it back to the face, which leaves the back undrawn.
         let cue = app.buttons["thread-cue"]
         reveal(cue); tapOnPhone(cue)
-        XCTAssertTrue(app.staticTexts[try XCTUnwrap(fixture["threadCrew"] as? String)].waitForPresence(timeout: 10), app.debugDescription)
-        // INF-2225: a line another task's crewmate wrote on this card names its true writer in the Mac's words.
+        XCTAssertTrue(app.staticTexts[try XCTUnwrap(fixture["threadStudio"] as? String)].waitForPresence(timeout: 10), app.debugDescription)
+        // A line another task's helper wrote on this card names its true writer in the Mac's words.
         let contributor = app.staticTexts["thread-contributor"]
         XCTAssertTrue(contributor.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(contributor.label, try XCTUnwrap(fixture["threadContributor"] as? String))
@@ -334,7 +334,7 @@ extension PhoneJourney {
         // On iPhone the merge card's head and foot outgrow its stage, so the whole card scrolls between them.
         let reply = app.textFields["card-reply"]
         reveal(reply); focusForPhoneTyping(reply, in: app); reply.typeText(words)
-        // INF-5448's plan: while the reply types, the choices rest quiet under the field (INF-3468), and a tap on one only puts
+        // A plan: while the reply types, the choices rest quiet under the field, and a tap on one only puts
         // the keyboard down, keeping the words and the card. Both appearances supply the release note's hero pair.
         XCTAssertTrue(app.keyboards.firstMatch.exists, app.debugDescription)
         let typingLater = app.buttons["card-action-later"]
@@ -345,14 +345,14 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading(title).exists, "A tap while the reply typed decided the card\n\(app.debugDescription)")
         XCTAssertEqual(reply.value as? String, words, "The words stay in the field")
         picture("reply-typing-ended-choice")
-        // INF-1879: the one minus retains typed words without a warning or an ending.
+        // The one minus retains typed words without a warning or an ending.
         XCTAssertFalse(app.buttons["close-card"].exists)
         let putAside = app.buttons["put-aside-card"]
         reveal(putAside); tapOnPhone(putAside)
         XCTAssertTrue(cardHeading(title).waitForAbsence(timeout: 10), app.debugDescription)
         let aside = try await home("card-state", method: "GET")
         XCTAssertEqual((aside["mergeCard"] as? [String: Any])?["minimized"] as? Bool, true, "Put aside minimizes the card on the computer")
-        // INF-4241: the card comes back through the Mac's show-card move; a row bringing back its task's card is read once,
+        // The card comes back through the Mac's show-card move; a row bringing back its task's card is read once,
         // above, and the rows' rules are PhoneBoardTests'.
         let note = app.webViews.staticTexts["This card belongs to the disposable test home."].firstMatch
         XCTAssertTrue(note.waitForPresence(timeout: 10), app.debugDescription)
@@ -360,7 +360,7 @@ extension PhoneJourney {
         showCard(title)
         XCTAssertTrue(cardHeading(title).waitForPresence(timeout: 10), app.debugDescription)
         // A card that arrives while this one is read is counted beside the pager, not in a pill over the stage.
-        // The first mate's new card replaces its earlier note, so the count is read as a count, not as a number.
+        // The GM's new card replaces its earlier note, so the count is read as a count, not as a number.
         let news = try await home("merge-news")
         let fresh = app.buttons["card-new"]
         XCTAssertTrue(fresh.waitForPresence(timeout: 10), app.debugDescription)
@@ -389,7 +389,7 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading(newsTitle).waitForAbsence(timeout: 10))
     }
 
-    /// INF-2022: owner sightings clear native news without selection changes, and phone readings persist at the owner.
+    /// Owner sightings clear native news without selection changes, and phone readings persist at the owner.
     private func verifySharedSeen() async throws {
         let fixture = try await home("shared-seen-fixture")
         let leader = try XCTUnwrap(fixture["leader"] as? String)
@@ -415,8 +415,8 @@ extension PhoneJourney {
         picture("shared-seen-relaunched")
     }
 
-    /// INF-4541, the captain's approved plan: "N new" shows each new card in the stack's order, and the chevrons and a swipe
-    /// go round past either end. Data: three new first mate cards on an emptied stack, put up twice. Completion: each press
+    /// The person's approved plan: "N new" shows each new card in the stack's order, and the chevrons and a swipe
+    /// go round past either end. Data: three new GM cards on an emptied stack, put up twice. Completion: each press
     /// lands on the next new card, and past the last card comes the first, by chevron and by swipe, and before the first
     /// the last; on the second stack a press made at once after the first still reaches the third card.
     private func verifyPagerRing() async throws {
@@ -429,7 +429,7 @@ extension PhoneJourney {
         XCTAssertEqual(fresh.label, "2 new")
         XCTAssertTrue(app.buttons["previous-card"].isEnabled, "The first card's ‹ goes round to the last")
         picture("pager-ring-new")
-        // INF-7409: only a card drawn while shown at rest is seen, so the press waits for the first card's body.
+        // Only a card drawn while shown at rest is seen, so the press waits for the first card's body.
         waitForShownBodyRevealed()
         tapOnPhone(fresh)
         XCTAssertTrue(cardHeading(titles[1]).waitForPresence(timeout: 10), app.debugDescription)
@@ -457,7 +457,7 @@ extension PhoneJourney {
         swipeRowLeft(from: cardHeading(titles[2]))
         XCTAssertEqual(waitForPhonePredicate(atRest(titles[0], "1 of 3"), object: nil, timeout: 10), .completed,
                        "A swipe past the last card brings the first: \(pager.label)\n\(app.debugDescription)")
-        // INF-4547 review, the captain's pick: a press made at once reaches a new card it has not shown, never waiting
+        // An earlier task review, the person's pick: a press made at once reaches a new card it has not shown, never waiting
         // for the computer's seen mark of the one before.
         _ = try await home("pager-ring-fixture", body: "{\"round\":2}")
         XCTAssertEqual(waitForPhonePredicate(atRest(titles[0], "1 of 3"), object: nil, timeout: 10), .completed, app.debugDescription)
@@ -470,7 +470,7 @@ extension PhoneJourney {
                        "A quick second press reaches the third card: \(pager.label)\n\(app.debugDescription)")
     }
 
-    /// INF-3071: a card its author ended after the captain saw it stays, as on the Mac, crewmates and the first mate
+    /// A card its author ended after the person saw it stays, as on the Mac, helpers and the GM
     /// alike: its chip reads Ended, its thread ends with the computer's line, and its one Close takes it away.
     private func verifyEndedCard() async throws {
         let fixture = try await home("ended-card-fixture")
@@ -498,13 +498,13 @@ extension PhoneJourney {
         XCTAssertEqual(state["open"] as? Bool, false)
     }
 
-    /// INF-1879: putting an answer aside never completes it; Done remains available on its record.
+    /// Putting an answer aside never completes it; Done remains available on its record.
     private func verifyAnswerDone() async throws {
         let fixture = try await home("answer-note-fixture")
         let title = try XCTUnwrap(fixture["title"] as? String)
         let taskID = try XCTUnwrap(fixture["taskId"] as? String)
         showCard(title)
-        // INF-2794: the answer note's one Done sits in its pinned row; the minus only puts it aside.
+        // The answer note's one Done sits in its pinned row; the minus only puts it aside.
         let noteDone = app.buttons["note-done"]
         XCTAssertTrue(noteDone.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(noteDone.label, "Done")
@@ -512,12 +512,12 @@ extension PhoneJourney {
         reveal(noteDone)
         tapOnPhone(app.buttons["put-aside-card"])
         XCTAssertTrue(cardHeading(title).waitForAbsence(timeout: 10), app.debugDescription)
-        // INF-2794: the minus only puts the answer aside; the card stays open and its task waits on the captain.
+        // The minus only puts the answer aside; the card stays open and its task waits on the person.
         let read = try await home("answer-note-state", body: "{\"taskId\":\"\(taskID)\"}")
         XCTAssertEqual(read["status"] as? String, "active")
         XCTAssertEqual(read["cardOpen"] as? Bool, true)
         XCTAssertEqual(read["ready"] as? Bool, true)
-        // The put-aside note comes back with its Done; its task key opens the record. INF-4241: it comes back through the
+        // The put-aside note comes back with its Done; its task key opens the record. It comes back through the
         // Mac's show-card move, as a row's rules are PhoneBoardTests' and the merge card above reads a row bringing one back.
         _ = try await home("show-titled", body: title)
         showCard(title)
@@ -537,7 +537,7 @@ extension PhoneJourney {
         let hidden = try await home("answer-note-state", body: "{\"taskId\":\"\(taskID)\"}")
         XCTAssertEqual(hidden["status"] as? String, "active", "Hiding the record never answers its task")
         XCTAssertEqual(hidden["ready"] as? Bool, true)
-        // INF-3588: with no card put aside, a row shows the task's newest card; INF-4241 leaves that to PhoneBoardTests'
+        // With no card put aside, a row shows the task's newest card; an earlier task leaves that to PhoneBoardTests'
         // aRowShowsItsNewestCardOnTheStackWhenNoDecisionWaits. The task key opens the record under Tasks on an iPad, so
         // Home is pressed again to read the note still waiting there.
         tab("Home")
@@ -554,7 +554,7 @@ extension PhoneJourney {
         tapOnPhone(app.buttons["close-record"])
         XCTAssertTrue(app.buttons["close-record"].waitForAbsence(timeout: 10), app.debugDescription)
         tab("Home")
-        // The note's own Done, the button in its pinned row (INF-2794), closes the task as answered, even before
+        // The note's own Done, the button in its pinned row, closes the task as answered, even before
         // the computer answers.
         let next = try await home("answer-note-fixture")
         let nextTaskID = try XCTUnwrap(next["taskId"] as? String)
@@ -563,10 +563,10 @@ extension PhoneJourney {
         XCTAssertTrue(noteDone.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(noteDone.label, "Done")
         XCTAssertFalse(app.buttons["answer-done"].exists, "The note draws one Done, in its pinned row")
-        // INF-14163: a note's button takes no press until its body has drawn.
+        // A note's button takes no press until its body has drawn.
         waitUntilEnabled(noteDone)
         reveal(noteDone)
-        _ = try await home("hold-card-action", body: #"{"channel":"inf:cards:note-done"}"#)
+        _ = try await home("hold-card-action", body: #"{"channel":"gm:cards:note-done"}"#)
         tapOnPhone(noteDone)
         _ = try await home("card-action-held")
         XCTAssertTrue(cardHeading(nextTitle).waitForAbsence(timeout: 10), "Done puts the answer away at the tap")
@@ -580,8 +580,8 @@ extension PhoneJourney {
         XCTAssertEqual(answered["ready"] as? Bool, false)
     }
 
-    /// INF-1879: the record's minus hides a real filed question; only its explicit ending ends it.
-    /// INF-3108: that ending is Decline, the captain's answer no to every choice, so the question closes as answered.
+    /// The record's minus hides a real filed question; only its explicit ending ends it.
+    /// That ending is Decline, the person's answer no to every choice, so the question closes as answered.
     /// The device gate runs this with cards-merge, on fresh disposable homes on both devices in all three rounds.
     private func verifyQuestionDismiss() async throws {
         let fixture = try await home("question-record-fixture")
@@ -591,7 +591,7 @@ extension PhoneJourney {
         tab("Tasks")
         let row = app.buttons.matching(identifier: "task-\(taskID)").firstMatch
         XCTAssertTrue(row.waitForPresence(timeout: 10), app.debugDescription)
-        // INF-2928 piece 1, the captain's pick: a first mate question's card shows no task key, so its row opens the
+        // The person's pick: a GM question's card shows no task key, so its row opens the
         // record rather than showing the card on Home.
         tapOnPhone(row)
         let dismiss = app.buttons["dismiss-question"]
@@ -607,7 +607,7 @@ extension PhoneJourney {
         XCTAssertEqual((hidden["runs"] as? [Any])?.count, 0)
         tapOnPhone(row)
         XCTAssertTrue(dismiss.waitForPresence(timeout: 10), app.debugDescription)
-        _ = try await home("hold-card-action", body: #"{"channel":"inf:task:run"}"#)
+        _ = try await home("hold-card-action", body: #"{"channel":"gm:task:run"}"#)
         tapOnPhone(dismiss)
         _ = try await home("card-action-held")
         XCTAssertTrue(dismiss.waitForAbsence(timeout: 10), "Decline shows at the tap, before the computer answers")
@@ -624,7 +624,7 @@ extension PhoneJourney {
         XCTAssertEqual(runs.count, 1)
         XCTAssertEqual(runs.first?["move"] as? String, "dismiss-question")
         let actor = try XCTUnwrap(runs.first?["actor"] as? [String: Any])
-        XCTAssertEqual(actor["kind"] as? String, "captain")
+        XCTAssertEqual(actor["kind"] as? String, "person")
         tapOnPhone(hide)
         XCTAssertTrue(hide.waitForAbsence(timeout: 10), app.debugDescription)
         tab("Home")

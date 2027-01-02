@@ -4,7 +4,7 @@ import { INTEGRATION_NAME_MAX } from "@shared/integrations";
 import { SLACK_MCP_ADDRESS, SLACK_NAME, slackCreateAppPage } from "@shared/slack";
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Button, Input } from "../design";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 import { addSigningIn, type McpFormWait } from "./McpAddForm";
 
 /**
@@ -34,7 +34,7 @@ export function SlackSetup({
   onCancel: () => void;
 }) {
   const ids = useId();
-  // Secrets are the first mate's computer's, so another computer's window names it.
+  // Secrets are the GM's computer's, so another computer's window names it.
   const here = useHereAs();
   const box = useRef<HTMLFormElement>(null);
   const [name, setName] = useState(named || SLACK_NAME);
@@ -71,23 +71,23 @@ export function SlackSetup({
   };
 
   return (
-    <div className="fm-connect-aside fm-forges-aside">
+    <div className="gm-connect-aside gm-forges-aside">
       <form
         ref={box}
         tabIndex={-1}
-        className="fm-integrations-notice"
+        className="gm-integrations-notice"
         data-integration-slack-setup=""
         aria-labelledby={`${ids}-title`}
         onSubmit={(event) => void connect(event)}
       >
-        <div id={`${ids}-title`} className="fm-integrations-notice-title">
+        <div id={`${ids}-title`} className="gm-integrations-notice-title">
           {m.integrationsSlackSetupTitle()}
         </div>
-        <p className="fm-integrations-notice-lead">{m.integrationsSlackSetupLead()}</p>
-        <ol className="fm-integrations-setup-steps">
+        <p className="gm-integrations-notice-lead">{m.integrationsSlackSetupLead()}</p>
+        <ol className="gm-integrations-setup-steps">
           <li>
             <p>{m.integrationsSlackSetupStepPage()}</p>
-            <div className="fm-forges-aside-actions">
+            <div className="gm-forges-aside-actions">
               <Button
                 variant="secondary"
                 size="sm"
@@ -103,7 +103,7 @@ export function SlackSetup({
           </li>
           <li>
             <p>{m.integrationsSlackSetupStepCopy()}</p>
-            <div className="fm-forges-field">
+            <div className="gm-forges-field">
               <label htmlFor={`${ids}-id`}>{m.integrationsSlackSetupClientId()}</label>
               <Input
                 mono
@@ -117,7 +117,7 @@ export function SlackSetup({
                 onChange={(event) => setClientId(event.target.value)}
               />
             </div>
-            <div className="fm-forges-field">
+            <div className="gm-forges-field">
               <label htmlFor={`${ids}-secret`}>{m.integrationsSlackSetupClientSecret()}</label>
               <Input
                 mono
@@ -132,7 +132,7 @@ export function SlackSetup({
                 onChange={(event) => setClientSecret(event.target.value)}
               />
             </div>
-            <div className="fm-forges-field">
+            <div className="gm-forges-field">
               <label htmlFor={`${ids}-name`}>{m.integrationsSlackSetupName()}</label>
               <Input
                 id={`${ids}-name`}
@@ -160,13 +160,13 @@ export function SlackSetup({
         <span
           role="alert"
           data-integration-slack-problem=""
-          className="fm-integrations-setup-problem"
+          className="gm-integrations-setup-problem"
         >
           {problem}
         </span>
-        <p className="fm-integrations-notice-closing">{here(m.integrationsSlackSetupStays())}</p>
+        <p className="gm-integrations-notice-closing">{here(m.integrationsSlackSetupStays())}</p>
         {waiting || (
-          <div className="fm-forges-aside-actions">
+          <div className="gm-forges-aside-actions">
             <Button
               type="submit"
               variant="primary"

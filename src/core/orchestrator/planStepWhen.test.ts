@@ -1,22 +1,15 @@
 /**
- * A plan's step for the captain filed only for some answers (INF-10718's
- * finding 1, which the captain chose to start): an Android plan left out its
- * device-lab part when the captain chose emulators, yet still filed the
- * Firebase billing step that part needed, and the captain asked "wait didn't
+ * A plan's step for the person filed only for some answers (an earlier task's
+ * finding 1, which the person chose to start): an Android plan left out its
+ * device-lab part when the person chose emulators, yet still filed the
+ * Firebase billing step that part needed, and the person asked "wait didn't
  * i choose to NOT do this in the plan?". A step takes the same `when` as a
  * part, and start_plan's answer names each filed step no filed part needs
  * (docs/required-actions.md, "A plan's steps").
  */
 import { newRequiredActionsSchema } from "@shared/requiredActions";
 import { describe, expect, it } from "vitest";
-import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
-  intentOf,
-  setup,
-  tick,
-} from "../../../tests/helpers/crewHarness";
-import { firstmateSeat } from "../../../tests/helpers/firstmateTools";
+import { gmSeat } from "../../../tests/helpers/gmTools";
 import {
   CHAIN,
   GOOGLE_REQUEST,
@@ -24,12 +17,19 @@ import {
   plannerWithPlanCard,
   strip,
 } from "../../../tests/helpers/planCards";
+import {
+  fakeHelper,
+  fakeStudioTimersEachTest,
+  intentOf,
+  setup,
+  tick,
+} from "../../../tests/helpers/studioHarness";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
 import { seedTask } from "../tasks/seedTask";
-import type { CrewmateSpec } from "./crewSession";
+import type { HelperSpec } from "./studioSession";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const LAB = { question: "devices", values: ["lab"] };
 const BILLING = {
@@ -55,7 +55,7 @@ const EMULATORS = {
   needs: [],
 };
 const DEVICES_QUESTION =
-  '<fieldset data-inf-options-only><legend>Where should the journeys run?</legend><label><input type="radio" name="devices" value="lab" required> Real devices in a device lab</label><label><input type="radio" name="devices" value="emulators"> Emulators</label></fieldset>';
+  '<fieldset data-gm-options-only><legend>Where should the journeys run?</legend><label><input type="radio" name="devices" value="lab" required> Real devices in a device lab</label><label><input type="radio" name="devices" value="emulators"> Emulators</label></fieldset>';
 const ANDROID_PLAN = {
   body: `<p>Run the Android journeys.</p>${DEVICES_QUESTION}`,
   parts: [EMULATORS, DEVICE_LAB],
@@ -133,7 +133,7 @@ describe("a plan's step with a when", () => {
     const lab = started.filed.find((entry) => entry.id === "device-lab")?.task;
     const billing = started.filed.find((entry) => entry.id === "lab-billing")?.task;
     expect(h.tasks.graph.blockers(lab?.id ?? "").map((row) => row.id)).toEqual([billing?.id]);
-    const filedStep = h.tasks.get(billing?.id ?? "")?.delivery?.captainAction?.requirements[0];
+    const filedStep = h.tasks.get(billing?.id ?? "")?.delivery?.personAction?.requirements[0];
     expect(filedStep?.action.id).toBe("lab-billing");
     expect(filedStep?.action).not.toHaveProperty("when");
 
@@ -157,33 +157,33 @@ describe("a plan's step with a when", () => {
     expect(step).toContain("Only if you choose “Real devices in a device lab”");
   });
 
-  // INF-10924 f2, the captain's pick "Show each step's condition in its steps list".
+  // An earlier task f2, the person's pick "Show each step's condition in its steps list".
   it("reads in the steps list of a plan card without parts, which the host then draws", async () => {
     const h = await plannerWithPlanCard({
       body: `<p>Run the Android journeys.</p>${DEVICES_QUESTION}`,
       required_actions: [BILLING],
     });
-    const panel = h.plan.body.slice(h.plan.body.indexOf("data-inf-plan-steps"));
+    const panel = h.plan.body.slice(h.plan.body.indexOf("data-gm-plan-steps"));
     expect(panel).toContain(BILLING.title);
     expect(panel).toContain("Only if you choose “Real devices in a device lab”");
 
-    // A step with no when draws no condition; since INF-13003's finding 3 it
+    // A step with no when draws no condition; since an earlier task it
     // still shows in the list, saying it asks at the approval.
     const plain = await plannerWithPlanCard();
-    const plainPanel = plain.plan.body.slice(plain.plan.body.indexOf("data-inf-plan-steps"));
+    const plainPanel = plain.plan.body.slice(plain.plan.body.indexOf("data-gm-plan-steps"));
     expect(plainPanel).toContain("Asks you once you approve");
     expect(plainPanel).not.toContain("Only if you choose");
   });
 
   it("is refused on a card that is not a plan's", async () => {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+    const helper = fakeHelper();
+    const h = setup(helper);
     await h.supervisor.intake.commission({
       title: "Add the sign-in guard",
       intent: intentOf("add the sign-in guard"),
     });
     await tick();
-    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
     await expect(
       emitCard.run({
         title: "Which guard",
@@ -198,10 +198,10 @@ describe("a plan's step with a when", () => {
   });
 });
 
-// INF-10924 f1: no card but a plan's takes a step's when, nor does a change story's draft offer one.
+// An earlier task f1: no card but a plan's takes a step's when, nor does a change story's draft offer one.
 describe("a step's when off a plan card", () => {
-  it("is refused on the first mate's own card", async () => {
-    const { tools } = await firstmateSeat();
+  it("is refused on the GM's own card", async () => {
+    const { tools } = await gmSeat();
     const emitCard = tools.find((tool) => tool.name === "emit_card");
     if (!emitCard) throw new Error("the GM has no emit_card");
     await expect(
@@ -221,7 +221,7 @@ describe("a step's when off a plan card", () => {
 
 describe("start_plan's answer", () => {
   it("names each filed step no filed part needs, and none a part needs", async () => {
-    const { tools, tasks } = await firstmateSeat();
+    const { tools, tasks } = await gmSeat();
     const updateTask = tools.find((tool) => tool.name === "update_task");
     if (!updateTask) throw new Error("the GM has no update_task");
     const plan = (

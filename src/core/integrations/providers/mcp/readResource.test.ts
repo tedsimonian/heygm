@@ -20,8 +20,8 @@ import { type McpSavedResource, type McpSavedServer, McpServerStore } from "./st
 
 /**
  * Read a resource's Always allow outlives the server's resource list
- * (INF-8365 part 2, "Keep the resource list out of what Always allow
- * checks"): its description is fixed, the addresses the crew reads sit
+ * ("Keep the resource list out of what Always allow
+ * checks"): its description is fixed, the addresses the studio reads sit
  * beside it unbound, and a yes saved under the earlier wording, which named
  * the addresses, carries over once.
  */
@@ -121,10 +121,10 @@ describe("Read a resource on an MCP server", () => {
     offered = [NOTES_URI, pageUri("monday")];
     await notes.service.check(notes.id);
     expect((await notes.read(pageUri("monday"))).text).toContain(`${pageTitle("monday")}: 1.`);
-    // The captain's answer on the review: Read a resource stays while the server lists none.
+    // The person's answer on the review: Read a resource stays while the server lists none.
     offered = [];
     await notes.service.check(notes.id);
-    // The captain's answer on the review: the mark lives in a file of its own, so a build
+    // The person's answer on the review: the mark lives in a file of its own, so a build
     // that does not know it still reads mcp.json whole.
     expect(server()).toEqual(expect.objectContaining({ resources: [] }));
     expect(server()).not.toHaveProperty("noResources");
@@ -228,7 +228,7 @@ describe("Read a resource on an MCP server", () => {
  * The rule, checked over generated listings with a fixed seed: while the
  * server declares resources, Read a resource's Always allow given under one
  * listing holds at every later one, a listing of none included (the
- * captain's answer on the review); a yes saved under the earlier
+ * person's answer on the review); a yes saved under the earlier
  * wording carries over exactly when that wording named the same first 20
  * addresses, titles and count as the listing now; any other wording is forgotten.
  */

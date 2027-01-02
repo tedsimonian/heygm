@@ -38,7 +38,7 @@ Each job in `jobs/` has the person's words (`ask.txt`) and the game they start f
      --task <task-dir> --repo <copy> --base <commit> --bridge "sh -c" --check true --out <new-dir>
    ```
 
-   Give one AI the GM's text (`seat.ts text <seat-dir> gm`) and let it act with `seat.ts gm`. When a helper starts, do the same with `seat.ts text <seat-dir> crew` and `seat.ts crew`. The app's instructions, commands and refusals are the real ones.
+   Give one AI the GM's text (`seat.ts text <seat-dir> gm`) and let it act with `seat.ts gm`. When a helper starts, do the same with `seat.ts text <seat-dir> studio` and `seat.ts studio`. The app's instructions, commands and refusals are the real ones.
 3. **Checks:** `node scripts/bench/race/check.cjs fix|save|new <game-dir> [pictures-dir]` plays the game in a browser and prints what passed. It needs the `playwright` package on `NODE_PATH`. Neither side is told about it.
 4. **Votes:** two judges who do not know who made what, each with the order swapped. A tie is allowed. Position changes votes most when two answers are close (https://arxiv.org/abs/2406.07791).
 
@@ -197,7 +197,7 @@ What this does not show: AI people type fluent answers and lose nothing without 
 
 ### 2026-12-27, adding to a finished game, with and without the person's saved answers
 
-Three finished games from the table above (Odile, Tomasz, Bashir) each got one request for something new, such as a boss mode. An AI that had not seen the change wrote the requests and eight marks a game: three on the new part working, five on it keeping to what the person had said when the game was first made. Three helpers built each request: plain AI with the game alone, HeyGM as it was (`concept.md` and the other pages), and HeyGM with `game/vision.md` and the line about it in `crew.md`. One judge a game, Claude Opus, played all three without knowing the sides.
+Three finished games from the table above (Odile, Tomasz, Bashir) each got one request for something new, such as a boss mode. An AI that had not seen the change wrote the requests and eight marks a game: three on the new part working, five on it keeping to what the person had said when the game was first made. Three helpers built each request: plain AI with the game alone, HeyGM as it was (`concept.md` and the other pages), and HeyGM with `game/vision.md` and the line about it in `studio.md`. One judge a game, Claude Opus, played all three without knowing the sides.
 
 | Game | Plain AI | HeyGM before | With `vision.md` | Judge's order |
 |---|---|---|---|---|

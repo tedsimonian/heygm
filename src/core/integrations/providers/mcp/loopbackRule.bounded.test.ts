@@ -10,7 +10,7 @@ import {
 
 /**
  * The rule (docs/managed-policy.md, the approved enterprise controls plan's
- * part "mcp-loopback-ports" and the captain's answer "loopback": only
+ * part "mcp-loopback-ports" and the person's answer "loopback": only
  * computers whose policy sets restrictLoopbackMcp): with the key on, an MCP
  * address on this computer - a server's or its sign-in's - is reached only
  * at localhost or 127.0.0.1, with a port from 1024 to 65535 written in it;

@@ -17,7 +17,7 @@ import {
 import { parseCodexUsage } from "./providers/codex";
 
 /**
- * Keep going on credits (INF-4104 piece 2, docs/quota.md "Keep going on
+ * Keep going on credits (docs/quota.md "Keep going on
  * credits"): an account whose allowance is spent keeps serving on its
  * provider's credits once its switch is on - after every included allowance
  * at the level, before a weaker level - and the app says when it starts and
@@ -237,7 +237,7 @@ describe("the feed lines of an account that keeps going", () => {
   });
 });
 
-describe("the crew's run-out card", () => {
+describe("the studio's run-out card", () => {
   const off = () => false;
 
   it("is offered once while the allowance stays spent, though Codex's reset moves with each reading, and again once it answers and is spent again", () => {
@@ -277,7 +277,7 @@ describe("the crew's run-out card", () => {
     expect(none([codexRow("Work", 100, { has_credits: false })], false)).toEqual([]);
   });
 
-  // INF-5369 piece 6 (docs/quota.md, "Saved resets"), and INF-5478's plan piece 1, which uses one.
+  // An earlier task (docs/quota.md, "Saved resets"), and an earlier task, which uses one.
   it("says a saved reset that would refill the account now, with a link to its usage page, and none that would not yet", () => {
     const resets = body.rate_limit_reset_credits as Record<string, number>;
     const applies = codexRow("Work", 100, {}, NOW, {
@@ -296,8 +296,8 @@ describe("the crew's run-out card", () => {
       m.cardSavedResetsNow({ account: "Codex · Work", count: resets.available_count as number }),
     );
     expect(card.body).toContain(`<a href="${SAVED_RESETS_PAGE.codex}"`);
-    // INF-5478's plan, piece 1: Keep going on credits stays first, and Use a saved reset joins it
-    // before Keep waiting (INF-9313 part 2).
+    // A plan, piece 1: Keep going on credits stays first, and Use a saved reset joins it
+    // before Keep waiting.
     const { savedResets: _shown, ...plain } = offer as CreditsOffer;
     expect(card.actions.slice(0, 2)).toEqual([
       creditsOfferCard(plain).actions[0],

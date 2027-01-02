@@ -52,7 +52,7 @@ describe("Chrome's private pipe", () => {
     expect(events).toEqual(["Page.loadEventFired@S1", "Target.targetDestroyed@undefined"]);
   });
 
-  // Intent: a body of any size never stops a task's browser (INF-17844's
+  // Intent: a body of any size never stops a task's browser (an earlier task's
   // ask). A 200 MB upload made an event longer than any text Node can hold,
   // and nothing Chrome sent after it was ever heard.
   it("hears an upload past the longest text there is, without its body, and every message after it", async () => {

@@ -34,7 +34,7 @@ describe("implausibleReport", () => {
   });
 
   it("accepts a report that quotes translations in several writing systems", () => {
-    // A crewmate's final text from Nov 12, set aside by the old whole-report count of writing
+    // A helper's final text from Nov 12, set aside by the old whole-report count of writing
     // systems: it quotes a Japanese and an Arabic translation beside English, each word whole.
     const report = [
       "I've opened PR #1655 from my own task branch. The pull request's main Linux check is still running, so there is no merge card yet.",
@@ -55,7 +55,7 @@ describe("implausibleReport", () => {
     ).toBeUndefined();
     expect(
       implausibleReport(
-        "Two messages use クルー for crew, and nine spell コンピュータ where the glossary says コンピューター.",
+        "Two messages use クルー for studio, and nine spell コンピュータ where the glossary says コンピューター.",
       ),
     ).toBeUndefined();
     // Halfwidth katakana: the prolonged mark ｰ and the sound mark ﾟ are script-less too.

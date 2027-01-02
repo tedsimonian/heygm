@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * INF-11875: on Android, a card whose body stops answering offers Retry, as the iPhone's native watchdog does
+ * On Android, a card whose body stops answering offers Retry, as the iPhone's native watchdog does
  * (docs/ios.md, "A native watchdog removes a body that stops answering"). The rule, in the words of that page: the
  * watchdog counts only while the body is on screen and only once its page has run something, the card's mount or an
  * answer; the card's page answers each ping until the body's bridge says ready, whose first word answers every ping

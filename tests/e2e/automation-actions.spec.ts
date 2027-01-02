@@ -4,7 +4,7 @@ import { automationWords, Scheduler } from "../../src/core/orchestrator/schedule
 import { openDatabase } from "../../src/core/storage/db";
 import { ScheduleStore } from "../../src/core/storage/scheduleStore";
 import { scratchDir } from "../helpers/scratchDirs";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { feedLineOf } from "./rails";
@@ -12,31 +12,31 @@ import { settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 
 /**
- * INF-752: "Everything the captain can do to a schedule in Settings →
+ * "Everything the person can do to a schedule in Settings →
  * Automation (edit, pause, resume, pause all, delete, turn on a draft) the
- * first mate can do through the same path, and Automation's own changes
+ * GM can do through the same path, and Automation's own changes
  * leave the same trail." (docs/automation.md, "One owner" and "Who changed
  * it").
  *
- * - Promised result: the captain's Pause in a rule's sheet leaves one
- *   Activity line naming the captain; asked, the first mate turns the draft
+ * - Promised result: the person's Pause in a rule's sheet leaves one
+ *   Activity line naming the person; asked, the GM turns the draft
  *   on and deletes the paused rule through the same catalog lines, each with
- *   one Activity line naming the first mate, and Settings → Automation shows
+ *   one Activity line naming the GM, and Settings → Automation shows
  *   the draft running and the deleted rule gone.
  * - Data: two rules saved through the core's own `Scheduler` before the
- *   launch - a weekly audit the captain asked for, and a daily digest nobody
+ *   launch - a weekly audit the person asked for, and a daily digest nobody
  *   directed, which waits as a draft.
  * - Completion signal: each Activity line, by the Scheduler's own words and
  *   who made the change; the rules as the app reads them, and their rows.
  * - Platform prerequisites: none beyond the hermetic launcher and its
- *   stand-in model, which runs a catalog change on the captain's words.
+ *   stand-in model, which runs a catalog change on the person's words.
  * - Shared resources: none; its own userData and HOME.
  */
 
 const AUDIT = "Weekly dependency audit";
 const DIGEST = "Morning digest";
 
-test("Settings → GM and helpers's changes and the first mate's take one path and name who made them", async () => {
+test("Settings → GM and helpers's changes and the GM's take one path and name who made them", async () => {
   const userDataDir = scratchDir("heygm-automation-actions-");
   const db = openDatabase(userDataDir);
   const scheduler = new Scheduler({
@@ -71,10 +71,10 @@ test("Settings → GM and helpers's changes and the first mate's take one path a
         const list = await window.heygm.automation.list();
         return Object.fromEntries(list.rules.map((rule) => [rule.id, rule.state]));
       });
-    // Each ask ends on the first mate's answer, never on the character looking idle,
+    // Each ask ends on the GM's answer, never on the character looking idle,
     // which it does before the turn starts.
     const ask = (action: string, value: unknown) =>
-      askFirstmate(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
+      askGm(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
     const openAutomation = async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
       await openSettingsPlace(page, "jobs");
@@ -90,7 +90,7 @@ test("Settings → GM and helpers's changes and the first mate's take one path a
       feedLineOf(page, {
         type: "personalized",
         text: automationWords.paused(audit),
-        actor: "captain",
+        actor: "person",
       }),
     ).toHaveCount(1);
 
@@ -99,7 +99,7 @@ test("Settings → GM and helpers's changes and the first mate's take one path a
       feedLineOf(page, {
         type: "personalized",
         text: automationWords.saved(true, digest.spec, digest.prompt),
-        actor: "firstmate",
+        actor: "gm",
       }),
     ).toHaveCount(1);
     await expect.poll(rules).toEqual({ [audit.id]: "paused", [digest.id]: "enabled" });
@@ -109,7 +109,7 @@ test("Settings → GM and helpers's changes and the first mate's take one path a
       feedLineOf(page, {
         type: "personalized",
         text: automationWords.cancelled(audit.prompt),
-        actor: "firstmate",
+        actor: "gm",
       }),
     ).toHaveCount(1);
     await expect.poll(rules).toEqual({ [digest.id]: "enabled" });

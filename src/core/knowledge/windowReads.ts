@@ -40,8 +40,8 @@ import { matchOf, SEARCH_WINDOW, searchTerms } from "./search";
 import { checkSource, keptSources, type SourceCheck } from "./sources";
 
 /**
- * What the captain's window reads (docs/knowledge.md, "The browser"): the
- * collections Firstmate reads - the private one and every registered
+ * What the person's window reads (docs/knowledge.md, "The browser"): the
+ * collections GM reads - the private one and every registered
  * project's - bounded for a window and read only. A collection this build
  * cannot read answers `unavailable` in the app's words; a scope the window
  * cannot read is refused as one that does not exist. The service lends
@@ -591,9 +591,9 @@ export class KnowledgeWindow {
     };
   }
 
-  /** Who did something, in the captain's words: Firstmate, or a crewmate by its task's key. */
+  /** Who did something, in the person's words: GM, or a helper by its task's key. */
   private byOf(actor: string): string {
-    if (actor === "firstmate") return "the GM";
+    if (actor === "gm") return "the GM";
     const taskId = actor.startsWith("task:") ? actor.slice("task:".length) : undefined;
     const key = taskId ? this.handle.deps.tasks?.resolve(taskId)?.key : undefined;
     return key ? `the helper on ${key}` : "a helper";

@@ -5,9 +5,9 @@ import { ProtectedSecrets } from "./protected";
 import type { RecipientFacts } from "./recipient";
 import type { UseComputer } from "./requests";
 
-// Intent: docs/secrets.md, "The crew's pre-check": the check answers the first
+// Intent: docs/secrets.md, "The studio's pre-check": the check answers the first
 // failed check as a typed problem, here and on a computer that runs work, and
-// an unknown secret and a hidden one answer alike. INF-17908 found that no
+// an unknown secret and a hidden one answer alike. An earlier task found that no
 // test noticed when one of the answers below was lost.
 
 const BUILD_MAC: UseComputer = { id: "work-mac", label: "Build Mac", inPlace: true };

@@ -1,7 +1,7 @@
 // Cutting text to a length by whole characters.
 // A plain `.slice(0, n)` counts UTF-16 code units, so a cut can land between
 // the two halves of an emoji and keep a lone surrogate: a strict encoder (the
-// first mate's TOON context, a phone's JSON decoder) then refuses the whole
+// GM's TOON context, a phone's JSON decoder) then refuses the whole
 // text, and SQLite stores the half as U+FFFD. These cuts keep the length
 // limit in code units, as before, and step back one unit rather than split a
 // pair.

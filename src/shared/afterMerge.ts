@@ -2,14 +2,14 @@ import { z } from "zod";
 import { formatList } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
 
-/** How a filed after-merge step's title opens, the same word a crewmate's Continue filing uses. */
+/** How a filed after-merge step's title opens, the same word a helper's Continue filing uses. */
 export const AFTER_MERGE_TITLE_PREFIX = "Continue: ";
 
 /** A task title's room (`file_followup`'s 64), less the prefix the host adds. */
 const AFTER_MERGE_TITLE_ROOM = 64 - AFTER_MERGE_TITLE_PREFIX.length;
 
 /**
- * One step the crew does once a merge goes through (INF-2796, the captain's
+ * One step the studio does once a merge goes through (the person's
  * Approve and build: "we should not mandate these follow up tasks though"):
  * listed on the change's saved story, drawn on its merge card, and filed by
  * the host as a Continue task that starts on its own only when the merge
@@ -18,18 +18,18 @@ const AFTER_MERGE_TITLE_ROOM = 64 - AFTER_MERGE_TITLE_PREFIX.length;
 const taskRef = z.string().trim().min(1).max(64);
 
 /**
- * Who does a step (finding 4 of INF-3060, the captain's "an after-merge step
- * names its doer, and app changes go to the first mate"): a crewmate in a
- * project's working copy, the default, or the first mate, for a change in
+ * Who does a step (finding 4 of an earlier task, the person's "an after-merge step
+ * names its doer, and app changes go to the GM"): a helper in a
+ * project's working copy, the default, or the GM, for a change in
  * the app itself - an Automation rule, a setting, a direction - which no
- * crewmate can reach. A first-mate step is filed at the merge as a task
- * assigned to the first mate (`WorkShape.doer`), marked `FirstmateStepRow`.
+ * helper can reach. A gm step is filed at the merge as a task
+ * assigned to the GM (`WorkShape.doer`), marked `GmStepRow`.
  */
-export const AFTER_MERGE_DOERS = ["crewmate", "firstmate"] as const;
+export const AFTER_MERGE_DOERS = ["helper", "gm"] as const;
 export type AfterMergeDoer = (typeof AFTER_MERGE_DOERS)[number];
 
 export const afterMergeStepSchema = z.object({
-  /** Who does it: a crewmate (the default) or the first mate, for a change in the app itself. */
+  /** Who does it: a helper (the default) or the GM, for a change in the app itself. */
   doer: z.enum(AFTER_MERGE_DOERS).optional(),
   /** An existing open task the merge starts, in place of a new one (title, goal, why). */
   task: taskRef.optional(),
@@ -39,7 +39,7 @@ export const afterMergeStepSchema = z.object({
   /** The project a new step is filed in, by key; the origin's when absent. */
   project: taskRef.optional(),
   /**
-   * The repository a new step works in, by name (INF-4220): needed when the
+   * The repository a new step works in, by name: needed when the
    * step's project is not the origin's and holds several; in the origin's
    * project, the origin's repository when absent.
    */
@@ -47,16 +47,16 @@ export const afterMergeStepSchema = z.object({
   /** Tasks whose merge the step waits for, by key: each a `blocks` link into it. */
   blockedBy: z.array(taskRef).optional(),
   /**
-   * Tasks waiting on this change that still need the step's work, by key
-   * (INF-3846 piece 4): the merge moves each one's wait onto the step, so it
+   * Tasks waiting on this change that still need the step's work, by key:
+   * the merge moves each one's wait onto the step, so it
    * keeps waiting for the rest instead of being told to carry on.
    */
   holds: z.array(taskRef).optional(),
   /**
-   * What the step will use that needs the captain's yes - the resource, the
-   * check and its possible cost or change (INF-4574, the captain's yes to
+   * What the step will use that needs the person's yes - the resource, the
+   * check and its possible cost or change (the person's yes to
    * merge_click_allows_listed_step): drawn under the step on its merge card,
-   * and the captain's own merge click records it as already allowed on the
+   * and the person's own merge click records it as already allowed on the
    * task the step starts. A merge the app makes on its own records nothing.
    */
   uses: z.string().trim().min(1).max(1000).optional(),
@@ -73,7 +73,7 @@ export type AfterMergeStep = z.infer<typeof afterMergeStepSchema>;
 export function afterMergeShapeRefusal(step: AfterMergeStep, index: number): string | undefined {
   const at = `afterMerge step ${index + 1}`;
   if (
-    step.doer === "firstmate" &&
+    step.doer === "gm" &&
     (step.task || step.project || step.repository || step.holds?.length || step.uses)
   )
     return `${at} is the GM's change in the app, filed as a task assigned to the GM: give it a title, a goal and why, and blockedBy for any task it waits for, with no task, project, repository, holds or uses.`;
@@ -95,9 +95,9 @@ export type AfterMergeShown = {
   goal?: string;
   key?: string;
   waitsFor?: string[];
-  /** Who does it; a crewmate when absent. */
+  /** Who does it; a helper when absent. */
   doer?: AfterMergeDoer;
-  /** What it will use that the captain's merge click allows (`AfterMergeStep.uses`). */
+  /** What it will use that the person's merge click allows (`AfterMergeStep.uses`). */
   uses?: string;
 };
 export const afterMergeShownSchema = z.object({
@@ -124,27 +124,27 @@ export type FiledAfterMergeStep = {
 
 /**
  * A required action a merge raised, still open on the app's own card for the
- * captain, as the settled wake names it so the first mate can drop one another
- * task already does (part 2 of INF-6496's plan).
+ * person, as the settled wake names it so the GM can drop one another
+ * task already does (part 2 of a plan).
  */
 export type RaisedRequiredAction = { key: string; title: string };
 
 /**
- * A first-mate step a merge hands over, as its settled wake names it: its
- * own row's key once the merge filed one (`FirstmateStepRow`).
+ * A gm step a merge hands over, as its settled wake names it: its
+ * own row's key once the merge filed one (`GmStepRow`).
  */
-export type FirstmateAfterMergeStep = { title: string; goal: string; why?: string; key?: string };
+export type GmAfterMergeStep = { title: string; goal: string; why?: string; key?: string };
 
 /**
- * What marks a task row as a first-mate step a merge filed (part 1 of
- * INF-8221's plan, "a first-mate step stays listed until done"): the merged
+ * What marks a task row as a gm step a merge filed (part 1 of
+ * a plan, "a gm step stays listed until done"): the merged
  * task, the story revision the merge carried and the step's place in it,
- * with the step's words. The row is a task assigned to the first mate,
- * which its start hands to the first mate as soon as its `blockedBy` waits
- * clear; only the first mate's `settle_task` done, why finished, or a drop
+ * with the step's words. The row is a task assigned to the GM,
+ * which its start hands to the GM as soon as its `blockedBy` waits
+ * clear; only the GM's `settle_task` done, why finished, or a drop
  * with a reason closes it.
  */
-export type FirstmateStepRow = {
+export type GmStepRow = {
   origin: string;
   revision: number;
   index: number;
@@ -160,11 +160,11 @@ export function afterMergeWaitWords(keys: readonly string[]): string {
 
 /** The line under each step on its merge card, naming who does it. */
 export const AFTER_MERGE_DOER_WORDS: Record<AfterMergeDoer, string> = {
-  get crewmate() {
-    return m.cardAfterMergeDoerCrewmate();
+  get helper() {
+    return m.cardAfterMergeDoerHelper();
   },
-  get firstmate() {
-    return m.cardAfterMergeDoerFirstmate();
+  get gm() {
+    return m.cardAfterMergeDoerGm();
   },
 };
 

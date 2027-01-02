@@ -24,8 +24,8 @@ import {
 const HARDCODED_FALLBACK_HOST = "https://diagnostics.heygm.invalid";
 const UMAMI_PATH = "/api/send";
 const DEFAULT_HOSTNAME = "app";
-const DEFAULT_TITLE = "Firstmate 3000";
-const DEFAULT_APP = "firstmate-3000";
+const DEFAULT_TITLE = "GM 3000";
+const DEFAULT_APP = "gm-3000";
 /**
  * A phone's events go under names of their own on the same site, so the
  * computer's series keeps its names (docs/sharing.md, "A phone's events").

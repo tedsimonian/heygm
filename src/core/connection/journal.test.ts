@@ -38,28 +38,28 @@ describe("the connection's numbering", () => {
     expect(journal.since({ epoch: journal.epoch, seq: 1 })).toBeNull();
   });
 
-  // INF-3750's option C, the captain's "Start all four": a catch-up sends only the newest
+  // The person's "Start all four": a catch-up sends only the newest
   // whole card list, and only the newest whole board with the board changes after it.
   it("replays only what the newest whole card list and board leave, keeping every number", () => {
     const journal = new EventJournal();
     const push = (channel: string, payload: unknown) =>
       journal.record((seq) => JSON.stringify({ t: "push", seq, channel, payload }), channel);
-    push("inf:cards", [{ id: "card-findings" }]);
-    push("inf:tasks:delta", { baseSeq: 1, seq: 2 });
-    push("inf:cards:thread", { cardId: "card-findings", messages: [] });
-    push("inf:tasks", { seq: 3, tasks: [] });
-    push("inf:cards", [{ id: "card-findings" }, { id: "card-plan" }]);
-    push("inf:tasks:delta", { baseSeq: 3, seq: 4 });
+    push("gm:cards", [{ id: "card-findings" }]);
+    push("gm:tasks:delta", { baseSeq: 1, seq: 2 });
+    push("gm:cards:thread", { cardId: "card-findings", messages: [] });
+    push("gm:tasks", { seq: 3, tasks: [] });
+    push("gm:cards", [{ id: "card-findings" }, { id: "card-plan" }]);
+    push("gm:tasks:delta", { baseSeq: 3, seq: 4 });
     const missed = journal.since({ epoch: journal.epoch, seq: 0 }) ?? [];
     expect(
       replayOf(missed).map(({ entry, replaced }) => [entry.seq, entry.channel, replaced]),
     ).toEqual([
-      [1, "inf:cards", true],
-      [2, "inf:tasks:delta", true],
-      [3, "inf:cards:thread", false],
-      [4, "inf:tasks", false],
-      [5, "inf:cards", false],
-      [6, "inf:tasks:delta", false],
+      [1, "gm:cards", true],
+      [2, "gm:tasks:delta", true],
+      [3, "gm:cards:thread", false],
+      [4, "gm:tasks", false],
+      [5, "gm:cards", false],
+      [6, "gm:tasks:delta", false],
     ]);
   });
 });

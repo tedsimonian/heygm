@@ -80,8 +80,8 @@ type Commit = { sha: string; title: string };
 /** A conversation comment on a pull request, and the account that wrote it. */
 export type StandInComment = { id: number; body: string; author: string };
 
-/** The account the app writes with: the captain's own sign-in. */
-export const APP_ACCOUNT = "captain";
+/** The account the app writes with: the person's own sign-in. */
+export const APP_ACCOUNT = "person";
 
 /**
  * GitHub's refusal of a description or a comment past its limit, in the words
@@ -472,7 +472,7 @@ export type PushCut = "landed" | "lands-later" | "lost";
 
 export function setup(
   ways: MergeWays = EVERY_WAY,
-  /** Whether a crewmate is told to rebuild a change that clashes with the open batch, as the app does. */
+  /** Whether a helper is told to rebuild a change that clashes with the open batch, as the app does. */
   opts: {
     rebuilding?: boolean;
     /** The project lives on a host that runs no checks, as a plain Git host. */
@@ -483,9 +483,9 @@ export function setup(
     name?: (taskId: string) => string | undefined;
     /** What a task's standing kept merge waits on, as the app reads it from its approval. */
     mergeWait?: (taskId: string) => MergeWait | undefined;
-    /** The crewmate request running now, as the app reads it from the home's request limit. */
+    /** The helper request running now, as the app reads it from the home's request limit. */
     request?: BatchesOptions["request"];
-    /** The timer a crewmate's write waits its turn under, which the test moves. */
+    /** The timer a helper's write waits its turn under, which the test moves. */
     schedule?: BatchesOptions["schedule"];
     /** A migrated database the test opened and closes itself, for one that sets up many homes. */
     db?: ReturnType<typeof freshDatabase>;
@@ -513,7 +513,7 @@ export function setup(
       land?.();
     }
   };
-  /** Each task's standing merge approval: the version the captain approved. */
+  /** Each task's standing merge approval: the version the person approved. */
   const approvals = new Map<string, string>();
   const approvedOrigins = new Map<string, string | null>();
   /** By task and version, the newer version an accepted repair carried its approval to. */
@@ -525,9 +525,9 @@ export function setup(
   const clashing = new Map<string, string>();
   /** Changes whose story cannot be written into a description now, as a picture edited since it was looked at. */
   const unwritable = new Set<string>();
-  /** A change's story as its crewmate revised it: what its Why says now. */
+  /** A change's story as its helper revised it: what its Why says now. */
   const retold = new Map<string, string>();
-  /** A change's story at the length its crewmate wrote it, in characters. */
+  /** A change's story at the length its helper wrote it, in characters. */
   const storyLengths = new Map<string, number>();
   /** A later part's version built on, where the part it was built on closed without merging. */
   const unmergedBases = new Map<string, string>();
@@ -575,7 +575,7 @@ export function setup(
     trialFailed: [] as { task: string; failed: string[] | undefined }[],
     /** Each early run with a confirmed fix that did not start, though nothing was left out. */
     trialNotStarted: [] as { taskId: string; head: string; reason: string }[],
-    /** Each stop-rule refusal on a held batch's fix or member (INF-5323). */
+    /** Each stop-rule refusal on a held batch's fix or member. */
     repairRefused: [] as {
       kind: "fix" | "member";
       taskId: string;
@@ -594,7 +594,7 @@ export function setup(
     pushTries: [] as { branch: string; head: string }[],
     /** Each look for leftover batch branches: the branches it was told a batch names. */
     leftoverLooks: [] as string[][],
-    /** Each start the first mate asked for that started no batch, as it hears it. */
+    /** Each start the GM asked for that started no batch, as it hears it. */
     startFailed: [] as string[],
     /** The held versions each combine was given (`CombineInput.held`). */
     combinedOn: [] as (readonly string[] | undefined)[],
@@ -609,7 +609,7 @@ export function setup(
     creditMerged: [] as (string | undefined)[],
     /** Each time the open batch's checks reading changed (`BatchesOptions.checksRead`). */
     checksRead: [] as string[],
-    /** Each crewmate told to rebuild on the open batch: its task, version and the batch version. */
+    /** Each helper told to rebuild on the open batch: its task, version and the batch version. */
     rebuilds: [] as {
       taskId: string;
       head: string;
@@ -671,7 +671,7 @@ export function setup(
       mergedBase: (change) => mergedBases.get(change.taskId),
       story: async (member) => storyOf(member),
       settle: (taskIds) => heard.settled.push(taskIds),
-      // As the app does it: a change sent back keeps its approval, and its crewmate hears why.
+      // As the app does it: a change sent back keeps its approval, and its helper hears why.
       sentBack: (change, sent) =>
         heard.sentBack.push({ taskId: change.taskId, reason: sent.reason }),
       // A former address's change leaves the line with its approval ended, and no send-back.
@@ -953,7 +953,7 @@ export function setup(
     get batches() {
       return app.batches;
     },
-    /** The captain approves a change at its version: it goes in line, in turn with any pass at work. */
+    /** The person approves a change at its version: it goes in line, in turn with any pass at work. */
     approve(change: BatchChange): Promise<void> {
       approvals.set(change.taskId, change.head);
       approvedOrigins.set(change.taskId, repos.get(REPO)?.origin ?? null);
@@ -963,7 +963,7 @@ export function setup(
     landedUnreadFor(times: number) {
       landedUnread = times;
     },
-    /** What the captain does while the next batch is being combined. */
+    /** What the person does while the next batch is being combined. */
     whileCombining(run: () => void) {
       duringCombine = run;
     },

@@ -8,7 +8,7 @@ import { LINE_DISK_MAX_AGE_MS, type LineDisk } from "./lineDisk";
 import { LoadLine } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
-// The captain's pick on the Dec 17 session audit, "Hold them only under 10 GiB, the pause
+// The person's pick on the Dec 17 session audit, "Hold them only under 10 GiB, the pause
 // floor you chose", and their answer for a disk that never reads more: "Under 10 GiB, start
 // one heavy run at a time on that disk, never none". While the disk holding a task's work
 // reads under the floor, a waiting run starts there only when no heavy run is going on that

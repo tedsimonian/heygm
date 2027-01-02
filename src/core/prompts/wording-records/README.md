@@ -11,4 +11,4 @@ That appends the words and, for each text that changed, one `reviewed` line nami
 The merge batch writes a combined fingerprint only when those lines name every sentence that changed (`docs/testing/review-fingerprints.md`).
 Never edit another change's file or the generated file by hand.
 
-These are not contract revisions (`../contract-revisions/`): each file there moves the first mate's contract version, and a sentence only a crewmate reads is no revision of it.
+These are not contract revisions (`../contract-revisions/`): each file there moves the GM's contract version, and a sentence only a helper reads is no revision of it.

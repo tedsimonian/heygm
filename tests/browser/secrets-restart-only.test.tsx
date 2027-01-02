@@ -14,12 +14,12 @@ import { openSize, openWindow } from "./window";
 test("Secrets stopped by an unconfirmed save names only the restart", async () => {
   await openSize();
   const home = freshHome();
-  const fresh = home["inf:secrets:view"] as SecretsView;
+  const fresh = home["gm:secrets:view"] as SecretsView;
   const said = SECRET_APPROVAL_CARD_WORDS.notKept("unconfirmed");
   const bridge = fakeBridge({
     ...home,
-    "inf:secrets:shown": { shown: true },
-    "inf:secrets:view": { ...fresh, availability: "unavailable", restart: true, message: said },
+    "gm:secrets:shown": { shown: true },
+    "gm:secrets:view": { ...fresh, availability: "unavailable", restart: true, message: said },
   });
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }));
@@ -34,13 +34,13 @@ test("Secrets stopped by an unconfirmed save names only the restart", async () =
 
   // An Unlock pressed in an older window answers with the restart words, said once.
   const restartOnly = { ...fresh, availability: "unavailable", restart: true } as const;
-  bridge.answer("inf:secrets:view", { ...restartOnly, message: m.settingsSecretsRestartToUse() });
-  bridge.push("inf:secrets:changed", {});
+  bridge.answer("gm:secrets:view", { ...restartOnly, message: m.settingsSecretsRestartToUse() });
+  bridge.push("gm:secrets:changed", {});
   await expect.poll(notice).not.toContain(said);
   expect(notice()).toBe(m.settingsSecretsRestartToUse());
 
-  bridge.answer("inf:secrets:view", { ...fresh, availability: "locked" });
-  bridge.push("inf:secrets:changed", {});
+  bridge.answer("gm:secrets:view", { ...fresh, availability: "locked" });
+  bridge.push("gm:secrets:changed", {});
   await expect.element(unlock()).toBeInTheDocument();
   expect(notice()).toBe("");
 });

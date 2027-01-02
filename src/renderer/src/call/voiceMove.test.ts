@@ -11,10 +11,10 @@ import { railStore } from "../plugins/railStore";
 import { runVoiceMove } from "./voiceMove";
 
 /**
- * INF-15533's approved plan, part voice-card-moves, as INF-15559's approved
+ * An approved plan, part voice-card-moves, as an earlier task's approved
  * plan changed it: going to a card by voice "that is put aside, waiting or
  * inside another card runs bring forward instead of failing, and the voice
- * names the card's place when a move lands elsewhere"; INF-15566's goal says
+ * names the card's place when a move lands elsewhere"; an earlier task's goal says
  * bring forward on a card waiting on its author or a merge moves nothing, and a
  * move on a row moves its automation card. Putting aside and bringing back go
  * through the minus's own request (`cards.minimize`). SCR-2865's approved
@@ -81,7 +81,7 @@ describe("going to a card by voice", () => {
     expect(shownEntry(state())?.id).toBe("card-b");
   });
 
-  // INF-15566's approved goal: bring forward on a card waiting for its author's answer
+  // An earlier task's approved goal: bring forward on a card waiting for its author's answer
   // "moves nothing and says when it shows".
   it("moves nothing for a card waiting on its author, and says when it comes back", async () => {
     const waiting = { ...FIX, awaiting: "answer" as const };
@@ -99,7 +99,7 @@ describe("going to a card by voice", () => {
     expect(show).not.toHaveBeenCalled();
   });
 
-  // INF-15566's goal: "a card waiting for a merge ... keeps its wait"; the voice hears where it is.
+  // An earlier task's goal: "a card waiting for a merge ... keeps its wait"; the voice hears where it is.
   it("moves nothing for a story note waiting for its change to merge, and says so", async () => {
     const waiting = { ...FIX, awaiting: "close-out" as const };
     useShellStore.setState({ cards: [WELCOME, waiting], cardIndex: 0 });
@@ -115,9 +115,9 @@ describe("going to a card by voice", () => {
     expect(show).not.toHaveBeenCalled();
   });
 
-  // INF-15566's goal: bring forward shows a crewmate's card held for its close-out now.
-  it("brings forward a crewmate's card held for its close-out through the show request", async () => {
-    const held = { ...FIX, author: "crewmate" as const, awaiting: "close-out" as const };
+  // An earlier task's goal: bring forward shows a helper's card held for its close-out now.
+  it("brings forward a helper's card held for its close-out through the show request", async () => {
+    const held = { ...FIX, author: "helper" as const, awaiting: "close-out" as const };
     useShellStore.setState({ cards: [WELCOME, held], cardIndex: 0 });
     placesThere = {
       places: [
@@ -125,13 +125,13 @@ describe("going to a card by voice", () => {
           id: "card-b",
           place: {
             place: "waiting",
-            wait: { for: "close-out", writer: { kind: "crewmate", taskId: "task-b" } },
+            wait: { for: "close-out", writer: { kind: "helper", taskId: "task-b" } },
           },
         },
       ],
       rows: [],
     };
-    stackThere = [WELCOME, { ...FIX, author: "crewmate" }];
+    stackThere = [WELCOME, { ...FIX, author: "helper" }];
     expect(await runVoiceMove("cards.go-to", { id: "card-b", title: FIX.title })).toEqual({
       ran: true,
       target: "card-b",
@@ -140,10 +140,10 @@ describe("going to a card by voice", () => {
     expect(shownEntry(state())?.id).toBe("card-b");
   });
 
-  // Review of INF-15566: a card the home still keeps waiting after the show request must be
+  // Review of an earlier task: a card the home still keeps waiting after the show request must be
   // refused, not answered as moved with another card in front.
-  it("refuses a crewmate's held card the home still keeps waiting after the show request", async () => {
-    const held = { ...FIX, author: "crewmate" as const, awaiting: "close-out" as const };
+  it("refuses a helper's held card the home still keeps waiting after the show request", async () => {
+    const held = { ...FIX, author: "helper" as const, awaiting: "close-out" as const };
     useShellStore.setState({ cards: [WELCOME, held], cardIndex: 0 });
     placesThere = {
       places: [
@@ -151,7 +151,7 @@ describe("going to a card by voice", () => {
           id: "card-b",
           place: {
             place: "waiting",
-            wait: { for: "close-out", writer: { kind: "crewmate", taskId: "task-b" } },
+            wait: { for: "close-out", writer: { kind: "helper", taskId: "task-b" } },
           },
         },
       ],
@@ -166,23 +166,23 @@ describe("going to a card by voice", () => {
     expect(shownEntry(state())?.id).toBe("card-a");
   });
 
-  // Review of INF-15566: bring forward releases only a crewmate's card early, so the voice
-  // must not answer that a first mate's card held until its turn ends came forward.
-  it("moves nothing for a first mate's card held until its turn ends, and says when it comes back", async () => {
-    const held = { ...FIX, author: "firstmate" as const, awaiting: "close-out" as const };
+  // Review of an earlier task: bring forward releases only a helper's card early, so the voice
+  // must not answer that a GM's card held until its turn ends came forward.
+  it("moves nothing for a GM's card held until its turn ends, and says when it comes back", async () => {
+    const held = { ...FIX, author: "gm" as const, awaiting: "close-out" as const };
     useShellStore.setState({ cards: [WELCOME, held], cardIndex: 0 });
     placesThere = {
       places: [
         {
           id: "card-b",
-          place: { place: "waiting", wait: { for: "close-out", writer: { kind: "firstmate" } } },
+          place: { place: "waiting", wait: { for: "close-out", writer: { kind: "gm" } } },
         },
       ],
       rows: [],
     };
     expect(await runVoiceMove("cards.go-to", { id: "card-b", title: FIX.title })).toEqual({
       ran: false,
-      refusal: VOICE_MOVE_REFUSALS.waitsForATurnEnd(FIX.title, "firstmate"),
+      refusal: VOICE_MOVE_REFUSALS.waitsForATurnEnd(FIX.title, "gm"),
     });
     expect(show).not.toHaveBeenCalled();
     expect(shownEntry(state())?.id).toBe("card-a");
@@ -200,11 +200,7 @@ describe("going to a card by voice", () => {
 
   it("refuses an id no open card on this screen has, even beside a card with its title, a closed card and a go-to naming nothing", async () => {
     useShellStore.setState({
-      cards: [
-        WELCOME,
-        { ...FIX, ended: { by: "firstmate", at: 1, line: "Closed by the GM." } },
-        RELEASE,
-      ],
+      cards: [WELCOME, { ...FIX, ended: { by: "gm", at: 1, line: "Closed by the GM." } }, RELEASE],
       cardIndex: 0,
     });
     expect(await runVoiceMove("cards.go-to", { id: "card-b", title: FIX.title })).toEqual({
@@ -350,8 +346,8 @@ describe("moves the window's own keys run", () => {
     expect(minimize).not.toHaveBeenCalled();
   });
 
-  // Review of INF-15544: with Settings open every stack move was refused and no voice move
-  // closed it, so the captain needed a hand to get back to the cards on a call.
+  // Review of an earlier task: with Settings open every stack move was refused and no voice move
+  // closed it, so the person needed a hand to get back to the cards on a call.
   it("returns the window to its cards from Settings before the move runs", async () => {
     useShellStore.setState({
       cards: [WELCOME, FIX],

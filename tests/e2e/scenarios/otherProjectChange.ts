@@ -4,16 +4,16 @@ import type { Scenario } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
- * INF-2510, the captain's INF-1868 answer 2: "Only repositories the app
- * manages as projects, for example dotfiles-private while working on INF".
- * A crewmate working in one project opens its change in another project the
+ * The person's an earlier task answer 2: "Only repositories the app
+ * manages as projects, for example dotfiles-private while working on HGM".
+ * A helper working in one project opens its change in another project the
  * app manages, from the branch pushed there, reads its checks and offers it
  * on its completion card.
  */
 export const OTHER_PROJECT_MARKER = "open the aliases change in dotfiles";
 /** The other managed project, by the name the app lists it under. */
 export const OTHER_PROJECT = "dotfiles-private";
-export const OTHER_BRANCH = "fm/dotfiles-aliases";
+export const OTHER_BRANCH = "heygm/dotfiles-aliases";
 export const OTHER_TITLE = "fix: keep the shell aliases";
 export const OTHER_CARD_TITLE = "The shell aliases are kept";
 
@@ -30,9 +30,8 @@ const finishCard: ScriptedArgs<"emit_card"> = {
 
 export const otherProjectChange: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (isFirstmate || !wantsStream || !latestUserTail.includes(OTHER_PROJECT_MARKER))
-      return undefined;
+  ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (isGm || !wantsStream || !latestUserTail.includes(OTHER_PROJECT_MARKER)) return undefined;
     const { results } = sinceLastUser(body);
     switch (results.length) {
       case 0:

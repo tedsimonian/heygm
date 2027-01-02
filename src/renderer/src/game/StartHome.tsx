@@ -115,7 +115,7 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
     />
   );
   const problem = error && (
-    <p role="alert" className="fm-game-error" data-game-error="">
+    <p role="alert" className="gm-game-error" data-game-error="">
       {error}
     </p>
   );
@@ -124,7 +124,7 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
     // biome-ignore lint/a11y/noStaticElementInteractions: Escape leaves from any of its controls
     <div
       ref={root}
-      className="fm-game fm-start"
+      className="gm-game gm-start"
       // The box has the focus, and the shell leaves a field its Escape; the words are kept here.
       onKeyDown={(event) => {
         if (focusHandled || event.key !== "Escape" || event.defaultPrevented) return;
@@ -136,15 +136,15 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
       data-drop={drop.over ? "over" : undefined}
       {...drop.handlers}
     >
-      <div className="fm-game-scroll">
+      <div className="gm-game-scroll">
         {sheet === null ? (
-          <div className="fm-start-hello">
+          <div className="gm-start-hello">
             <GmPicture face="hello" />
-            <h1 className="fm-start-title">{m.gameNewTitle()}</h1>
-            <p className="fm-game-why">{m.gameStartWhy()}</p>
-            <div className="fm-start-talk">
+            <h1 className="gm-start-title">{m.gameNewTitle()}</h1>
+            <p className="gm-game-why">{m.gameStartWhy()}</p>
+            <div className="gm-start-talk">
               {chips}
-              <label htmlFor={id} className="fm-game-hidden">
+              <label htmlFor={id} className="gm-game-hidden">
                 {m.gamePitchTitle()}
               </label>
               <TextBox
@@ -161,13 +161,13 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
                 onAttach={attach}
                 onSend={() => withWords(() => setSheet({ kind: "sure" }))}
               />
-              {files.length > 0 && <p className="fm-game-small">{m.gameAttachWhy()}</p>}
-              <p className="fm-game-small" role="status" data-game-say="">
+              {files.length > 0 && <p className="gm-game-small">{m.gameAttachWhy()}</p>}
+              <p className="gm-game-small" role="status" data-game-say="">
                 {say}
               </p>
               {problem}
             </div>
-            <div className="fm-start-two">
+            <div className="gm-start-two">
               <Button
                 size="lg"
                 pending={busy}
@@ -213,14 +213,14 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
             {sheet.kind === "sure" && (
               <>
                 <GmPicture face="listen" small />
-                <h1 className="fm-game-title">{m.gameSureTitle()}</h1>
+                <h1 className="gm-game-title">{m.gameSureTitle()}</h1>
                 {idea.text.trim() && (
-                  <blockquote className="fm-start-quote">{idea.text}</blockquote>
+                  <blockquote className="gm-start-quote">{idea.text}</blockquote>
                 )}
                 {chips}
                 <CostNote first />
                 {problem}
-                <div className="fm-game-foot">
+                <div className="gm-game-foot">
                   <Button
                     size="lg"
                     pending={busy}
@@ -246,10 +246,10 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
             )}
             {sheet.kind === "existing" && (
               <>
-                <h1 className="fm-game-title">{m.gameWhereTitle()}</h1>
-                <p className="fm-game-why">{view ? m.gameWhereElsewhere() : m.gameWhereWhy()}</p>
+                <h1 className="gm-game-title">{m.gameWhereTitle()}</h1>
+                <p className="gm-game-why">{view ? m.gameWhereElsewhere() : m.gameWhereWhy()}</p>
                 {problem}
-                <div className="fm-game-foot">
+                <div className="gm-game-foot">
                   {!view && (
                     <Button
                       size="lg"
@@ -312,15 +312,15 @@ function SheetFrame({ onClose, children }: { onClose: () => void; children: Reac
     const first = (what: string) => root.current?.querySelector<HTMLElement>(what);
     // The words to correct or the choice already made comes before any button.
     (
-      first(".fm-game-text, input:checked") ??
-      first(".fm-game-foot button:enabled, .fm-game-option")
+      first(".gm-game-text, input:checked") ??
+      first(".gm-game-foot button:enabled, .gm-game-option")
     )?.focus();
   }, [busy]);
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: Escape goes back from any of its controls
     <section
       ref={root}
-      className="fm-game-panel fm-start-sheet"
+      className="gm-game-panel gm-start-sheet"
       onKeyDown={(event) => {
         if (event.key !== "Escape" || event.defaultPrevented) return;
         event.preventDefault();
@@ -346,8 +346,8 @@ function Ideas({
 }) {
   return (
     <>
-      <h1 className="fm-game-title">{m.gameIdeasTitle()}</h1>
-      <div className="fm-game-options" data-columns="3">
+      <h1 className="gm-game-title">{m.gameIdeasTitle()}</h1>
+      <div className="gm-game-options" data-columns="3">
         {[0, 1, 2].map((n) => {
           const at = (from + n) % IDEAS.length;
           const one = IDEAS[at];
@@ -356,23 +356,23 @@ function Ideas({
               <button
                 key={at}
                 type="button"
-                className="fm-game-option"
+                className="gm-game-option"
                 data-picture=""
                 data-game-idea={one.genre}
                 onClick={() => onPick(one)}
               >
                 <Scene blocks={IDEA_PICTURES[at] ?? []} />
-                <span className="fm-game-option-words">{one.words()}</span>
+                <span className="gm-game-option-words">{one.words()}</span>
               </button>
             )
           );
         })}
       </div>
-      <div className="fm-game-foot">
+      <div className="gm-game-foot">
         <Button variant="secondary" size="lg" onClick={onBack}>
           {m.gameBack()}
         </Button>
-        <span className="fm-game-grow" />
+        <span className="gm-game-grow" />
         <Button
           variant="secondary"
           size="lg"
@@ -418,10 +418,10 @@ function OnTheWeb({
   };
   return (
     <>
-      <h1 className="fm-game-title">
+      <h1 className="gm-game-title">
         <label htmlFor={id}>{m.gameWebTitle()}</label>
       </h1>
-      <p className="fm-game-why">{m.gameWebWhy()}</p>
+      <p className="gm-game-why">{m.gameWebWhy()}</p>
       <TextBox
         id={id}
         marker="web"
@@ -434,7 +434,7 @@ function OnTheWeb({
         onEnter={get}
       />
       {problem}
-      <div className="fm-game-foot">
+      <div className="gm-game-foot">
         <Button
           size="lg"
           pending={busy}
@@ -471,14 +471,14 @@ function Found({
   return (
     <>
       <GmPicture face="yes" small />
-      <h1 className="fm-game-title">{m.gameFoundTitle({ name: found.name })}</h1>
-      <p className="fm-game-why" data-game-found={found.engine ?? "none"}>
+      <h1 className="gm-game-title">{m.gameFoundTitle({ name: found.name })}</h1>
+      <p className="gm-game-why" data-game-found={found.engine ?? "none"}>
         {engine ? m.gameFoundEngine({ engine }) : m.gameFoundNoEngine()}
       </p>
-      <fieldset className="fm-game-options" data-columns="3">
-        <legend className="fm-game-subtitle">{m.gameFarTitle()}</legend>
+      <fieldset className="gm-game-options" data-columns="3">
+        <legend className="gm-game-subtitle">{m.gameFarTitle()}</legend>
         {HOW_FAR.map(({ at: step, title, sub }) => (
-          <label key={step} className="fm-game-option">
+          <label key={step} className="gm-game-option">
             <input
               type="radio"
               name="how-far"
@@ -487,13 +487,13 @@ function Found({
               onChange={() => setAt(step)}
             />
             <span>{title()}</span>
-            <span className="fm-game-small">{sub()}</span>
+            <span className="gm-game-small">{sub()}</span>
           </label>
         ))}
       </fieldset>
-      <p className="fm-game-small">{m.gameFoundAdds()}</p>
+      <p className="gm-game-small">{m.gameFoundAdds()}</p>
       {problem}
-      <div className="fm-game-foot">
+      <div className="gm-game-foot">
         <Button
           size="lg"
           pending={busy}
@@ -515,20 +515,20 @@ function YourGames() {
   const games = useGamePath((s) => s.games) ?? [];
   const busy = useGamePath((s) => s.busy);
   return (
-    <section className="fm-start-games">
-      <h2 className="fm-game-subtitle">{m.gameKeepGoing()}</h2>
-      <div className="fm-game-options" data-columns="2">
+    <section className="gm-start-games">
+      <h2 className="gm-game-subtitle">{m.gameKeepGoing()}</h2>
+      <div className="gm-game-options" data-columns="2">
         {games.map((game) => (
           <button
             key={game.repoId}
             type="button"
-            className="fm-game-option"
+            className="gm-game-option"
             data-game-open={game.repoId}
             disabled={busy || game.problem !== null}
             onClick={() => void openGame(game.repoId)}
           >
             <span>{game.name}</span>
-            <span className="fm-game-small">
+            <span className="gm-game-small">
               {game.problem === "newer"
                 ? m.gameProblemNewer()
                 : game.problem === "unreadable"
@@ -538,7 +538,7 @@ function YourGames() {
           </button>
         ))}
       </div>
-      <details className="fm-game-more">
+      <details className="gm-game-more">
         <summary>{m.gameMemoryTitle()}</summary>
         <RememberedChoices />
       </details>

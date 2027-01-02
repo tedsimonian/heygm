@@ -1,23 +1,23 @@
 import type { DeviceView } from "@shared/devices";
 import { wordedDeviceLabel } from "@shared/devices";
-import { KEEP_BOTH, type MoveLeave } from "@shared/firstMateRoles";
+import { KEEP_BOTH, type MoveLeave } from "@shared/gmRoles";
 import type { HomeMoveGap, HomeMoveProgress, HomeMoveReady } from "@shared/homeMove";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../design";
-import { useFirstMateName, useHereAs } from "../devices/useFirstMatePlace";
+import { useGmName, useHereAs } from "../devices/useGmPlace";
 import { MovePanel } from "./MovePanel";
 import { ReadyAddress } from "./ReadyAddress";
 import { SignInsThere } from "./SignInsThere";
 
-/** What this computer keeps on once the first mate left it (`MoveLeave`). */
+/** What this computer keeps on once the GM left it (`MoveLeave`). */
 export function leaveLine(leave: MoveLeave): string {
   if (!leave.control) return m.settingsDevicesMoveLeavesNoControl();
   if (!leave.run) return m.settingsDevicesMoveLeavesNoRun();
   return m.settingsDevicesMoveLeavesBoth();
 }
 
-/** The steps after which the first mate is already stopping: no cancel from there. */
+/** The steps after which the GM is already stopping: no cancel from there. */
 const PAST_CANCEL: readonly HomeMoveProgress["stage"][] = ["stopping", "arriving", "moved"];
 const ENDED: readonly HomeMoveProgress["stage"][] = ["moved", "failed", "cancelled"];
 
@@ -30,7 +30,7 @@ export function useHomeMove(
   enabled = true,
 ): {
   asking: string | null;
-  /** What this computer keeps on once the first mate left, as the switch that opened the list said. */
+  /** What this computer keeps on once the GM left, as the switch that opened the list said. */
   leave: MoveLeave;
   progress: HomeMoveProgress | null;
   ask: (deviceId: string | null, leave?: MoveLeave) => void;
@@ -91,7 +91,7 @@ function countOf(progress: HomeMoveProgress): string | null {
 /**
  * Look for space to free under a Ready list line short of disk space (design
  * skill `components/devices/DevicesTab`, "Moving your GM"): one press
- * asks the first mate for a read-only look on that computer, and the button
+ * asks the GM for a read-only look on that computer, and the button
  * stays off for the rest of this list while the status line says so.
  */
 export function LookForSpace({
@@ -119,7 +119,7 @@ export function LookForSpace({
   };
   return (
     <>
-      <div className="fm-devices-aside-actions">
+      <div className="gm-devices-aside-actions">
         <Button
           variant="secondary"
           size="sm"
@@ -134,7 +134,7 @@ export function LookForSpace({
       </div>
       {answer && (
         <div
-          className="fm-devices-aside-say"
+          className="gm-devices-aside-say"
           role={answer.ok ? "status" : "alert"}
           data-tone={answer.ok ? undefined : "warn"}
         >
@@ -157,16 +157,16 @@ export function ReachTried({ gap }: { gap: HomeMoveGap }) {
   return (
     <>
       {gap.tried?.length ? (
-        <ul className="fm-devices-move-tried" data-home-move-tried="">
+        <ul className="gm-devices-move-tried" data-home-move-tried="">
           {gap.tried.map(({ address, why }) => (
-            <li key={address} className="fm-devices-move-tried-row">
-              <span className="fm-devices-move-address">{address}</span>
+            <li key={address} className="gm-devices-move-tried-row">
+              <span className="gm-devices-move-address">{address}</span>
               <span>{why}</span>
             </li>
           ))}
         </ul>
       ) : null}
-      {gap.way && <code className="fm-devices-firewall-way">{gap.way}</code>}
+      {gap.way && <code className="gm-devices-firewall-way">{gap.way}</code>}
     </>
   );
 }
@@ -184,14 +184,14 @@ export function HomeMoveQuestion({
   onClose,
 }: {
   device: DeviceView;
-  /** What this computer keeps on once the first mate runs on `device`. */
+  /** What this computer keeps on once the GM runs on `device`. */
   leave?: MoveLeave;
   progress: HomeMoveProgress | null;
   onClose: () => void;
 }) {
   const here = useHereAs();
   const label = wordedDeviceLabel(device);
-  const source = useFirstMateName();
+  const source = useGmName();
   const [ready, setReady] = useState<HomeMoveReady | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
@@ -318,7 +318,7 @@ export function HomeMoveQuestion({
     </>
   );
   const loginChoice = !running && ours?.stage !== "moved" && ready?.canStartAtLogin && (
-    <label className="fm-devices-move-login">
+    <label className="gm-devices-move-login">
       <input
         type="checkbox"
         data-home-move-login=""
@@ -329,12 +329,12 @@ export function HomeMoveQuestion({
     </label>
   );
   const problemLine = problem && (
-    <div className="fm-devices-aside-say" data-tone="warn" role="alert">
+    <div className="gm-devices-aside-say" data-tone="warn" role="alert">
       {here(problem)}
     </div>
   );
   const sureLine = sure && (
-    <div className="fm-devices-aside-say" data-tone="warn" role="alert" data-home-move-sure="">
+    <div className="gm-devices-aside-say" data-tone="warn" role="alert" data-home-move-sure="">
       {here(m.settingsDevicesMoveStartHereSure({ device: label }))}
     </div>
   );
@@ -343,16 +343,16 @@ export function HomeMoveQuestion({
     // The move's own words, where the rows cannot say them: a wait, a failure, a cancel, the start-here offer.
     const says = stopped || waits || panel.startHere === true;
     return (
-      <div className="fm-devices-aside" data-home-move={device.id} data-stage={panel.stage}>
+      <div className="gm-devices-aside" data-home-move={device.id} data-stage={panel.stage}>
         {stopped && (
           <>
-            <div className="fm-devices-question">
+            <div className="gm-devices-question">
               {m.settingsDevicesMoveQuestion({ device: label })}
             </div>
-            <div className="fm-devices-aside-say">
+            <div className="gm-devices-aside-say">
               {m.settingsDevicesMoveSay({ device: label })}
             </div>
-            <div className="fm-devices-aside-say" data-home-move-switches="">
+            <div className="gm-devices-aside-say" data-home-move-switches="">
               {m.settingsDevicesMoveSwitchesOn({ device: label })} {here(leaveLine(leave))}
             </div>
           </>
@@ -365,7 +365,7 @@ export function HomeMoveQuestion({
             <>
               {says && (
                 <div
-                  className="fm-move-panel-say"
+                  className="gm-move-panel-say"
                   role="status"
                   data-tone={panel.stage === "failed" || waits ? "warn" : undefined}
                 >
@@ -374,7 +374,7 @@ export function HomeMoveQuestion({
               )}
               {/* The Ready list may have said the Secrets go: until the move ends, the panel says they stay. */}
               {panel.move.secretsStay && running && (
-                <div className="fm-move-panel-say" data-home-move-secrets="">
+                <div className="gm-move-panel-say" data-home-move-secrets="">
                   {here(m.devicesMovePanelSecretsStay({ computer: label }))}
                 </div>
               )}
@@ -399,30 +399,30 @@ export function HomeMoveQuestion({
     );
   }
   return (
-    <div className="fm-devices-aside" data-home-move={device.id} data-stage={ours?.stage}>
-      <div className="fm-devices-question">{m.settingsDevicesMoveQuestion({ device: label })}</div>
-      <div className="fm-devices-aside-say">{m.settingsDevicesMoveSay({ device: label })}</div>
-      <div className="fm-devices-aside-say" data-home-move-switches="">
+    <div className="gm-devices-aside" data-home-move={device.id} data-stage={ours?.stage}>
+      <div className="gm-devices-question">{m.settingsDevicesMoveQuestion({ device: label })}</div>
+      <div className="gm-devices-aside-say">{m.settingsDevicesMoveSay({ device: label })}</div>
+      <div className="gm-devices-aside-say" data-home-move-switches="">
         {m.settingsDevicesMoveSwitchesOn({ device: label })} {here(leaveLine(leave))}
       </div>
       {ours ? (
         // An older home sends no steps: its line says each step as before.
         <div
-          className="fm-devices-aside-say fm-devices-move-step"
+          className="gm-devices-aside-say gm-devices-move-step"
           role="status"
           data-tone={ours.stage === "failed" ? "warn" : undefined}
         >
           {here(ours.text)}
-          {count && running && <span className="fm-devices-move-count">{count}</span>}
+          {count && running && <span className="gm-devices-move-count">{count}</span>}
         </div>
       ) : ready === null && !problem ? (
-        <div className="fm-devices-aside-say" role="status">
+        <div className="gm-devices-aside-say" role="status">
           {m.settingsDevicesMoveChecking({ device: label })}
         </div>
       ) : ready && ready.gaps.length === 0 ? (
-        <div className="fm-devices-aside-say">{m.settingsDevicesMoveNothing()}</div>
+        <div className="gm-devices-aside-say">{m.settingsDevicesMoveNothing()}</div>
       ) : ready ? (
-        <ul className="fm-devices-move-gaps" data-home-move-gaps="">
+        <ul className="gm-devices-move-gaps" data-home-move-gaps="">
           {ready.gaps.map((gap) => (
             <li key={gap.id} data-level={gap.level} data-tone={gap.tone} data-gap={gap.id}>
               {here(gap.text)}
@@ -448,14 +448,14 @@ export function HomeMoveQuestion({
         </ul>
       ) : null}
       {checkedAddress && !ours && (
-        <div className="fm-devices-aside-say" role="status">
+        <div className="gm-devices-aside-say" role="status">
           {m.devicesMoveGivenAddressReached({ name: label, address: checkedAddress })}
         </div>
       )}
       {loginChoice}
       {problemLine}
       {sureLine}
-      <div className="fm-devices-aside-actions">{actions}</div>
+      <div className="gm-devices-aside-actions">{actions}</div>
     </div>
   );
 }

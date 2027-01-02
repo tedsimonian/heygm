@@ -15,7 +15,7 @@ vi.mock("./utilityQos", async (importOriginal) =>
 );
 
 /**
- * INF-9428's captain pick: a stall's line says how many task writes were
+ * An earlier task's person pick: a stall's line says how many task writes were
  * committed in it. The recorder's own tests hand it a counter; this holds that
  * the booted core counts its real record's writes, and counts neither the
  * presentation pass's republished rows nor a change of what a row shows.

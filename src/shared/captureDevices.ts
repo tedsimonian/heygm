@@ -1,8 +1,8 @@
 import type { MessageName } from "./i18n/messages.generated";
 
 /**
- * What a crewmate's program on a Mac is stopped for opening
- * (docs/macos-privacy.md, "A crewmate's program and the microphone"): the
+ * What a helper's program on a Mac is stopped for opening
+ * (docs/macos-privacy.md, "A helper's program and the microphone"): the
  * permission a person gave HeyGM for its own use, which macOS passes to
  * every program the app starts. This is the one list the watch, the notice
  * and the wake read; an entry here is all another device needs, beside its
@@ -12,7 +12,7 @@ import type { MessageName } from "./i18n/messages.generated";
 export const CAPTURE_DEVICES = {
   microphone: {
     service: "kTCCServiceMicrophone",
-    // i18n-exempt: served to the crewmate in a wake, never shown to a person
+    // i18n-exempt: served to the helper in a wake, never shown to a person
     words: "microphone",
     stopped: "feedMicrophoneStopped",
     stoppedAny: "feedMicrophoneStoppedAny",

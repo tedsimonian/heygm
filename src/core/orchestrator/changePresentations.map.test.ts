@@ -7,7 +7,7 @@ import { arrange, HEAD, TASK } from "../../../tests/helpers/changePresentationsH
 import { stageChangePresentation } from "../pi/changePresentation";
 
 describe("a story's map view", () => {
-  // INF-16025: the block holds a map file the size of this project's core map
+  // The block holds a map file the size of this project's core map
   // at the head and at the base, beside about 16,000 characters of the story's
   // own words, as the story that found the limit had.
   it("saves a map view carrying a core-sized map at both versions within the story's limit", async () => {

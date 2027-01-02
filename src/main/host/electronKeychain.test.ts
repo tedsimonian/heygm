@@ -17,8 +17,8 @@ beforeEach(() => {
   mocks.fork.mockReset();
 });
 
-// INF-2321's new transport must remain hermetic in the app's test launcher;
-// INF-2355 records the real service-only lookup that escaped a scratch USER.
+// An earlier task's new transport must remain hermetic in the app's test launcher;
+// an earlier task records the real service-only lookup that escaped a scratch USER.
 it("an isolated Mac never starts a saved-password process for any lookup", async () => {
   mocks.fork.mockImplementation(() => {
     throw new Error("must never reach the real store");
@@ -79,7 +79,7 @@ it("a missing Mac reader reports failure, while a non-Mac host remains absent", 
   expect(mocks.fork).not.toHaveBeenCalled();
 });
 
-// INF-2321: startup's native metadata probe must leave main too.
+// Startup's native metadata probe must leave main too.
 it("startup reads the account store status through a silent process and preserves unknown", async () => {
   for (const answer of [
     { kind: "status", state: "locked" },

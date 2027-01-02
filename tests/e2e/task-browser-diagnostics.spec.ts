@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { expect, test } from "@playwright/test";
-import type { CrewmateBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
+import type { HelperBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { closeSite, onPage } from "./taskBrowser";
@@ -12,7 +12,7 @@ const SITE = `<!doctype html><title>Diagnostics fixture</title><h1>Diagnostics f
 <button onclick="console.info('visible diagnostic');console.warn('warning diagnostic');Promise.all([fetch('/result?token=query-secret#fragment-secret'),fetch('/failed').catch(()=>{})]).then(()=>console.log('request finished'));setTimeout(()=>{throw new Error('uncaught diagnostic')},0)">Generate diagnostics</button>`;
 
 // Real task-browser core and Electron host, isolated by the standard launcher.
-test("crewmates read guarded console and network lists", async ({ browserName }, info) => {
+test("helpers read guarded console and network lists", async ({ browserName }, info) => {
   void browserName;
   test.setTimeout(120_000);
   const dir = scratchDir("heygm-browser-diagnostics-");
@@ -48,7 +48,7 @@ test("crewmates read guarded console and network lists", async ({ browserName },
   if (!address || typeof address === "string") throw new Error("no site address");
   const url = `http://127.0.0.1:${address.port}/`;
   const launched = await launchApp();
-  const evidence = resolve(process.env.FM_DIAGNOSTICS_EVIDENCE ?? info.outputPath("evidence"));
+  const evidence = resolve(process.env.GM_DIAGNOSTICS_EVIDENCE ?? info.outputPath("evidence"));
   mkdirSync(evidence, { recursive: true });
   const transcript: string[] = [];
   try {
@@ -62,7 +62,7 @@ test("crewmates read guarded console and network lists", async ({ browserName },
       },
       { bundle, evidence },
     );
-    const call = async (method: keyof CrewmateBrowser, input: unknown = {}) => {
+    const call = async (method: keyof HelperBrowser, input: unknown = {}) => {
       const result = await launched.app.evaluate(
         async (_electron, args) => {
           const probe = (globalThis as typeof globalThis & { __diagnosticProbe: TaskBrowsers })
@@ -92,7 +92,7 @@ test("crewmates read guarded console and network lists", async ({ browserName },
     expect(network).toContain(`${url}failed (Fetch; failed)`);
     for (const secret of ["query-secret", "fragment-secret", "body-secret"])
       expect(network).not.toContain(secret);
-    // A handoff drops both buffers. Activity during captain control is not retained.
+    // A handoff drops both buffers. Activity during person control is not retained.
     await launched.app.evaluate(async () => {
       const probe = (globalThis as typeof globalThis & { __diagnosticProbe: TaskBrowsers })
         .__diagnosticProbe;
@@ -102,7 +102,7 @@ test("crewmates read guarded console and network lists", async ({ browserName },
     await onPage(
       launched.app,
       url,
-      "console.error('captain-secret');fetch('/result?captain-secret').then(()=>console.log('captain-done'))",
+      "console.error('person-secret');fetch('/result?person-secret').then(()=>console.log('person-done'))",
     );
     await launched.app.evaluate(async () => {
       const probe = (globalThis as typeof globalThis & { __diagnosticProbe: TaskBrowsers })
@@ -112,12 +112,7 @@ test("crewmates read guarded console and network lists", async ({ browserName },
     await onPage(launched.app, url, "console.error('returned-secret')");
     const hidden = await call("inspect", { show: "console" });
     expect(hidden).toContain("error: 1");
-    for (const secret of [
-      "captain-secret",
-      "captain-done",
-      "returned-secret",
-      "visible diagnostic",
-    ])
+    for (const secret of ["person-secret", "person-done", "returned-secret", "visible diagnostic"])
       expect(hidden).not.toContain(secret);
     expect(await call("inspect", { show: "network" })).toContain("0 requests; 0 kept");
     await call("close");

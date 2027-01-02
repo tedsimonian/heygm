@@ -13,7 +13,7 @@ import { StoryWriter } from "./storyWriter";
 export function startHomeStory(
   options: Omit<HomeQuestionOptions, "settings" | "models"> & {
     db: AppDatabase;
-    settings: Pick<SettingsStore, "getFirstmateAccount" | "getStoryWriter">;
+    settings: Pick<SettingsStore, "getGmAccount" | "getStoryWriter">;
     repos: Pick<RepoRegistry, "list">;
     tasks: Pick<TaskService, "get">;
     models: HomeQuestionOptions["models"] & { namedModels: () => StoryModelRef[] };
@@ -41,7 +41,7 @@ export function startHomeStory(
         .filter((repo) => repo.kind !== "personal")
         .map(({ id, name }) => ({ id, name })),
     taskTitle: (taskId) => tasks.get(taskId)?.title,
-    changed: () => options.emit("inf:story:changed", {}),
+    changed: () => options.emit("gm:story:changed", {}),
     now: options.now,
   });
 }

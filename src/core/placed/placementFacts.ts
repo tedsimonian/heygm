@@ -15,10 +15,10 @@ import {
 import type { ComputerSignIns } from "@shared/signIns";
 import { type WorkOrderResponse, workOrders } from "@shared/work";
 import { primeClaudeExecutable } from "../claude/claudeCli";
-import { gitFound } from "../helper/found";
 import { captureLoginPath, hostEnv } from "../hostEnv";
 import { hostPlatform, thisDeviceSystem } from "../platform";
 import { onSearchPath } from "../userBin";
+import { gitFound } from "../workMode/found";
 import { forgeAuthRequired } from "../workspace/forgeAuth";
 import { git } from "../workspace/git";
 
@@ -101,7 +101,7 @@ function identityHash(identity: string): string {
  * Each check is read on its own, side by side, and `signal` ends the read:
  * once it aborts, the read answers at once with what it has, and a check
  * still waiting reads unknown on its own. A slow project host then costs
- * only the project-access check, never the facts already read (INF-3150:
+ * only the project-access check, never the facts already read (an earlier task:
  * the caller's limit used to drop the whole read, so every check read
  * unknown), and the answer says that check ran out of time
  * (`projectUnanswered`), which a wait reads apart from a failure (#1161).
@@ -160,7 +160,7 @@ export async function readPlacementFacts(
       settled = true;
       // git's refusal for want of a sign-in the app makes is the one failure
       // that proves something: the start's own fetch would be refused the
-      // same way (INF-9012). Every other failure is unknown, never spare
+      // same way. Every other failure is unknown, never spare
       // capacity.
       signIn = forgeAuthRequired(request.origin, caught, options.knownForgeHosts)?.host;
       return signIn ? "unavailable" : "unknown";
@@ -198,7 +198,7 @@ function aborted(signal: AbortSignal): Promise<undefined> {
  * It ends the read at `PLACEMENT_FACTS_ANSWER_MS`, the home's limit less the
  * ask's travel, and answers with what it has: a check still waiting, such as
  * a slow project host, reads unknown on its own, and sign-ins not yet listed
- * read as none known. INF-3164: nothing ended this read, and its
+ * read as none known. Nothing ended this read, and its
  * project-access check's own 5 s limit outlived the home's, so the home
  * dropped the whole answer and every check of that computer read unknown.
  */

@@ -30,9 +30,9 @@ export const STORY = { legacy: LEGACY, table: TABLE, figure: FIGURE, views: VIEW
 
 /** The body frame's title and the selectors of the table card's pairs, for the browser's own input. */
 export const BODY = `${TABLE} body`;
-export const STAGE = (pair: number) => `.inf-compare-stage >> nth=${pair}`;
+export const STAGE = (pair: number) => `.gm-compare-stage >> nth=${pair}`;
 export const SWITCH = (pair: number, to: "slider" | "side") =>
-  `.inf-compare >> nth=${pair} >> [data-inf-compare-to="${to}"]`;
+  `.gm-compare >> nth=${pair} >> [data-gm-compare-to="${to}"]`;
 
 export async function showDrawnCard(title: string): Promise<void> {
   await showCard(title);
@@ -53,24 +53,24 @@ export async function picturesDecoded(title: string): Promise<number> {
 /** Every pair the card draws: its mode, header, switch, stage, pictures and end notes. */
 export function comparePairs(title: string) {
   return inCardBody(title, () =>
-    [...document.querySelectorAll<HTMLElement>(".inf-compare")].map((block) => {
-      const stage = block.querySelector<HTMLElement>(".inf-compare-stage");
+    [...document.querySelectorAll<HTMLElement>(".gm-compare")].map((block) => {
+      const stage = block.querySelector<HTMLElement>(".gm-compare-stage");
       const box = (element: Element | null | undefined) => {
         const rect = element?.getBoundingClientRect();
         return rect && rect.width > 0
           ? { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom }
           : null;
       };
-      const switcher = block.querySelector(".inf-compare-switch");
-      const head = block.querySelector(".inf-compare-head");
+      const switcher = block.querySelector(".gm-compare-switch");
+      const head = block.querySelector(".gm-compare-head");
       return {
-        mode: block.getAttribute("data-inf-compare-mode"),
-        labels: [...block.querySelectorAll("[data-inf-compare-label]")].map((label) => ({
-          word: label.getAttribute("data-inf-word"),
+        mode: block.getAttribute("data-gm-compare-mode"),
+        labels: [...block.querySelectorAll("[data-gm-compare-label]")].map((label) => ({
+          word: label.getAttribute("data-gm-word"),
           box: box(label),
         })),
-        switch: [...block.querySelectorAll("[data-inf-compare-to]")].map((button) => ({
-          word: button.getAttribute("data-inf-word"),
+        switch: [...block.querySelectorAll("[data-gm-compare-to]")].map((button) => ({
+          word: button.getAttribute("data-gm-word"),
           checked: button.getAttribute("aria-checked"),
           focused: document.activeElement === button,
         })),
@@ -88,8 +88,8 @@ export function comparePairs(title: string) {
           natural: { w: image.naturalWidth, h: image.naturalHeight },
           box: box(image),
         })),
-        ends: [...block.querySelectorAll<HTMLElement>(".inf-compare-ends")].map((note) =>
-          note.hidden ? null : { word: note.getAttribute("data-inf-word"), box: box(note) },
+        ends: [...block.querySelectorAll<HTMLElement>(".gm-compare-ends")].map((note) =>
+          note.hidden ? null : { word: note.getAttribute("data-gm-word"), box: box(note) },
         ),
       };
     }),

@@ -35,7 +35,7 @@ export function useOwnComputerNames(
 
 /**
  * This computer's mono line (design skill `components/devices/DevicesTab`,
- * "Rename"): where the first mate lives and, once renamed, the name other
+ * "Rename"): where the GM lives and, once renamed, the name other
  * places show and its own name. A computer that controls it already draws the
  * chosen name as the row's name, so there it adds only the own name.
  */

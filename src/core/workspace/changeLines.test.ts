@@ -10,7 +10,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-it("counts only the net edits above the batch version the offered change rebuilt on (INF-8062 finding 3)", async () => {
+it("counts only the net edits above the batch version the offered change rebuilt on", async () => {
   const workspace = new WorkspaceService(appPathsFor(scratchDir("heygm-change-lines-")));
   const repo = await workspace.ensureDefaultRepo();
   const commit = async (title: string) => {
@@ -48,7 +48,7 @@ it("counts only the net edits above the batch version the offered change rebuilt
   });
 });
 
-it("counts lines in files .gitattributes marks generated apart from the written ones (INF-10718 finding 5)", async () => {
+it("counts lines in files .gitattributes marks generated apart from the written ones", async () => {
   const workspace = new WorkspaceService(appPathsFor(scratchDir("heygm-change-lines-")));
   const repo = await workspace.ensureDefaultRepo();
   const commit = async (title: string) => {

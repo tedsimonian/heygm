@@ -29,7 +29,7 @@ const withGrants: PluginManifestInput = {
       { integration: "Linear", events: ["issue_changed"], why: "Counts open issues." },
     ],
     storage: { kv: { maxBytes: 65_536 } },
-    reads: ["feed.recent", "crew.counts"],
+    reads: ["feed.recent", "studio.counts"],
   },
 };
 
@@ -70,7 +70,7 @@ describe("parsePluginManifest", () => {
   });
 
   it("refuses an unknown capability name loudly, naming it", () => {
-    const raw = { ...minimal, capabilities: { ipc: { channels: ["inf:cards:list"] } } };
+    const raw = { ...minimal, capabilities: { ipc: { channels: ["gm:cards:list"] } } };
     expect(() => parsePluginManifest(raw)).toThrow(/plugin "jira-board"/);
     expect(() => parsePluginManifest(raw)).toThrow(/capabilities.*ipc/);
   });
@@ -140,7 +140,7 @@ describe("parsePluginManifest", () => {
     expect(() => parsePluginManifest({ ...minimal, version: "v1" })).toThrow(/version/);
   });
 
-  it("refuses the retired hosts and keys, pointing at integrations (the captain's INF-2334 answer)", () => {
+  it("refuses the retired hosts and keys, pointing at integrations (the person's HGM-2334 answer)", () => {
     for (const key of ["net", "secrets"]) {
       const raw = { ...minimal, capabilities: { [key]: {} } };
       expect(() => parsePluginManifest(raw)).toThrow(
@@ -212,7 +212,7 @@ describe("grants", () => {
       "integrations",
       "storage.kv",
       "reads:feed.recent",
-      "reads:crew.counts",
+      "reads:studio.counts",
     ]);
     expect(
       unservableGrants(capabilities, {
@@ -220,13 +220,13 @@ describe("grants", () => {
         storage: true,
         reads: new Set(["feed.recent"]),
       }),
-    ).toEqual(["reads:crew.counts"]);
+    ).toEqual(["reads:studio.counts"]);
     expect(unservableGrants(parsePluginManifest(minimal).capabilities, {})).toEqual([]);
   });
 
   it("summarises consent as what it reads and which integrations it uses for what", () => {
     expect(consentSummary(parsePluginManifest(withGrants).capabilities)).toEqual({
-      reads: ["feed.recent", "crew.counts"],
+      reads: ["feed.recent", "studio.counts"],
       integrations: [
         { integration: "github", actions: ["read"], why: "Shows the alpha's runs." },
         { integration: "Linear", events: ["issue_changed"], why: "Counts open issues." },
@@ -302,7 +302,7 @@ describe("capabilitiesWithin", () => {
   function block(next: () => number): PluginCapabilities {
     const some = <T>(items: readonly T[]) => items.filter(() => next() < 0.4);
     const caps: PluginCapabilities = {};
-    const reads = some(["tasks.board", "feed.recent", "quota.snapshot", "crew.counts"]);
+    const reads = some(["tasks.board", "feed.recent", "quota.snapshot", "studio.counts"]);
     if (reads.length) caps.reads = reads;
     const sql = some(["v_usage_v1", "v_tasks_v1", "v_feed_v1"] as const);
     if (sql.length) caps.sql = sql;
@@ -330,8 +330,8 @@ describe("capabilitiesWithin", () => {
     return caps;
   }
 
-  // Formal rule 3 (INF-14675's plan, part 2): a version a project's panel serves asks for nothing
-  // the captain did not agree to, in any grant: reads, views, settings, task moves, store size and
+  // Formal rule 3 (a plan, part 2): a version a project's panel serves asks for nothing
+  // the person did not agree to, in any grant: reads, views, settings, task moves, store size and
   // each integration's actions and events, an integration's name matched without case.
   it("agrees exactly when every grant asked for was agreed, for seeded pairs of grants", () => {
     const next = seededRandom(14683);

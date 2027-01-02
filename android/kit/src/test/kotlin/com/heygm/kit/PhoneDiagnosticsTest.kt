@@ -9,8 +9,8 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * INF-10376's goal: "The settled level goes to anonymous diagnostics where diagnostics are on". The phone hands the
- * crew scene's settled level to its computer, which alone decides whether it leaves, and only to a computer that takes
+ * An earlier task's goal: "The settled level goes to anonymous diagnostics where diagnostics are on". The phone hands the
+ * studio scene's settled level to its computer, which alone decides whether it leaves, and only to a computer that takes
  * the event (`contract-changes/phone-scene-level.md`) with full access; any other is sent nothing.
  */
 class PhoneDiagnosticsTest {

@@ -21,11 +21,11 @@ import { showCard, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-2334 piece 1, the captain's "Approve and build" (consent A, one rule
+ * The person's "Approve and build" (consent A, one rule
  * for every caller; the principle "Integrations reach every surface the
  * same way"): a panel reaches an integration through `props.integrations`,
  * under the same action rule and approval card as the agents, and the
- * captain allows its ask by keys alone.
+ * person allows its ask by keys alone.
  *
  * - Promised result: the panel's first call is kept and raises the app's
  *   approval card, naming the panel and its manifest's why; while it is up
@@ -58,7 +58,7 @@ test.afterEach(async () => {
   launched = undefined;
 });
 
-test("a panel's integration call asks the captain once, and Always allow by keys lets it run", async () => {
+test("a panel's integration call asks the person once, and Always allow by keys lets it run", async () => {
   const userDataDir = scratchDir("heygm-panel-integrations-");
   seedPersonalWorkspace(userDataDir, FIXTURE, PANEL);
   const standIn = scratchDir("heygm-panel-stand-in-");
@@ -161,7 +161,7 @@ test("a panel's integration call asks the captain once, and Always allow by keys
       STAND_IN_COUNT.name,
       {},
       {
-        kind: "firstmate",
+        kind: "gm",
       },
     );
     await expect(answer).toHaveText(holds.text);

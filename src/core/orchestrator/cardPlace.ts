@@ -21,11 +21,11 @@ export function ownPlace(card: Card, hold: StageHold): OwnCardPlace {
 
 /** The writer whose close-out releases the card: another writer's, else its author's. */
 function writerOf(card: Card, hold: StageHold): CardWriter {
-  if (hold.writer === "firstmate") return { kind: "firstmate" };
-  if (hold.writer?.startsWith("crewmate:"))
-    return { kind: "crewmate", taskId: hold.writer.slice("crewmate:".length) };
-  if (card.author === "firstmate") return { kind: "firstmate" };
-  if (card.author === "crewmate" && card.taskId) return { kind: "crewmate", taskId: card.taskId };
+  if (hold.writer === "gm") return { kind: "gm" };
+  if (hold.writer?.startsWith("helper:"))
+    return { kind: "helper", taskId: hold.writer.slice("helper:".length) };
+  if (card.author === "gm") return { kind: "gm" };
+  if (card.author === "helper" && card.taskId) return { kind: "helper", taskId: card.taskId };
   return { kind: "author" };
 }
 
@@ -36,12 +36,12 @@ export type PlaceReads = {
   hold(card: Card): StageHold;
   /** The open automation card that draws this one as a row (`RunCards.showing`). */
   holder(id: string): string | undefined;
-  /** Ended and still drawn until the captain closes it (`EndedCards`). */
+  /** Ended and still drawn until the person closes it (`EndedCards`). */
   ended(id: string): boolean;
 };
 
 /**
- * Where a card stands for the captain: a row takes its holder's place,
+ * Where a card stands for the person: a row takes its holder's place,
  * since the views draw it only inside that card (`EndedCards.stack`).
  * Undefined for a card that is neither open nor ended.
  */

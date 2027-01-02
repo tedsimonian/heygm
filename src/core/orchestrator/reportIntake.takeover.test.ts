@@ -1,20 +1,20 @@
 import { describe, expect, it, vi } from "vitest";
-import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
-  intentOf,
-  setup,
-} from "../../../tests/helpers/crewHarness";
 import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import {
+  fakeHelper,
+  fakeStudioTimersEachTest,
+  intentOf,
+  setup,
+} from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { seedTask } from "../tasks/seedTask";
 import { seedProject } from "../workspace/seedProject";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// INF-6536 finding 3: a takeover at the very commit an earlier task's review
-// passed carries that pass and its accepted proof, so its crewmate's proof
+// A takeover at the very commit an earlier task's review
+// passed carries that pass and its accepted proof, so its helper's proof
 // at that commit is neither needed nor recorded; at a new commit it records
 // its own, as now.
 describe("a takeover recording proof at the reviewed commit", () => {
@@ -30,8 +30,8 @@ describe("a takeover recording proof at the reviewed commit", () => {
   };
 
   async function takeoverAt(head: string) {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+    const helper = fakeHelper();
+    const h = setup(helper);
     seedProject(h.db, {
       id: "now-panel",
       name: "now-panel",
@@ -55,8 +55,8 @@ describe("a takeover recording proof at the reviewed commit", () => {
       intent: intentOf("Sort the Now panel by whose turn it is"),
       repoId: "now-panel",
     });
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
-    h.tasks.graph.link(earned.id, taskId, "replaced-by", "firstmate");
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
+    h.tasks.graph.link(earned.id, taskId, "replaced-by", "gm");
     vi.mocked(h.workspace.branchHead).mockResolvedValue(head);
     const report = h.specs[0]?.onReport;
     if (!report) throw new Error("the helper's report is not bound");

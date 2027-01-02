@@ -108,7 +108,7 @@ export function useTryRun(code: string | undefined, title: string) {
         hidden
         onLoad={({ currentTarget }) =>
           currentTarget.contentWindow?.postMessage(
-            { fm: FRAME_BRIDGE_VERSION, type: "activate" },
+            { gm: FRAME_BRIDGE_VERSION, type: "activate" },
             "*",
           )
         }

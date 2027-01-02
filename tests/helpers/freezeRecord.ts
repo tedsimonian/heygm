@@ -3,7 +3,7 @@ import { type FreezeIncident, freezeIncidentSchema } from "../../src/core/freeze
 import { type PassLine, passLineSchema } from "../../src/core/freeze/passSteps";
 
 /**
- * INF-2205: all record readers retain unfinished incidents as unknown, not zero work.
+ * All record readers retain unfinished incidents as unknown, not zero work.
  * A record a case holds as a pipe is refused: reading one nobody writes to waits for ever,
  * and a test's time limit cannot end a wait on the disk.
  */

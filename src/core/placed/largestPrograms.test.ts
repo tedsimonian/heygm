@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { programsFromTop } from "./largestPrograms";
 
-// INF-17278's approved plan, piece 1: the memory record "keeps the ten largest
+// An approved plan, piece 1: the memory record "keeps the ten largest
 // programs by name, size and task, with no command lines". A real reading of
 // the Mac mini on Dec 24, at 63 of 64 GB used, cut to four of its rows.
 const sample = `Processes: 2453 total, 82 running, 4 stuck, 2367 sleeping, 9733 threads 

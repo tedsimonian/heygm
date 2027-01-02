@@ -1,4 +1,4 @@
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import {
   type ImageAccount,
   type ImageGenerationChoice,
@@ -37,8 +37,8 @@ import {
 } from "./pictureFiles";
 
 /**
- * A crewmate's `generate_image` call (docs/image-generation.md), run on the
- * crewmate's own computer: the switches and the accounts are read at the
+ * A helper's `generate_image` call (docs/image-generation.md), run on the
+ * helper's own computer: the switches and the accounts are read at the
  * call, only an account that may draw (`imageAccountDraws`) is ever bound,
  * and the picture is written as a new file in the working copy or task
  * folder.
@@ -52,19 +52,19 @@ export type GenerateImageInput = {
   background?: ImageBackground;
 };
 
-/** Who asks: the crewmate's task and folders, and its own account when it runs on one that makes pictures. */
+/** Who asks: the helper's task and folders, and its own account when it runs on one that makes pictures. */
 export type ImageCaller = {
   taskId: string;
   cwd: string;
   /** The folders a picture may be read from or written to: its working copy and task folder. */
   roots: readonly string[];
-  /** The crewmate's own Codex or Grok account, tried first when it may draw. */
+  /** The helper's own Codex or Grok account, tried first when it may draw. */
   own?: string;
 };
 
 export type ImageServiceOptions = {
   /**
-   * The home's switches, read at each call (here, or `inf:work:image-choice`
+   * The home's switches, read at each call (here, or `gm:work:image-choice`
    * there); it throws when the home cannot be asked, and then nothing is sent.
    */
   choice(): ImageGenerationChoice | Promise<ImageGenerationChoice>;
@@ -83,7 +83,7 @@ export type ImageServiceOptions = {
     taskId: string;
     accountId: string;
     model: { provider: string; id: string };
-    usage: FmUsage;
+    usage: GmUsage;
   }): void;
   /** Marks an account whose request met the provider's refusal for its plan (`PlanRefusals`). */
   onPlanRefused?(account: ImageAccount): void;
@@ -96,7 +96,7 @@ export type ImageServiceOptions = {
 /**
  * The accounts a picture request met the provider's refusal for the plan
  * on, each with its plan reading then: such an account is not tried again
- * until that reading changes (INF-11689's approved plan, item 2). Kept by
+ * until that reading changes (an approved plan, item 2). Kept by
  * the computer whose accounts they are, for as long as the app runs. Only
  * the home's own marks also stop serving the tool: the home decides serving
  * for a computer that runs work from that computer's readings, which carry
@@ -120,12 +120,12 @@ export class PlanRefusals {
   }
 }
 
-/** Each service's name in the words a crewmate reads. */
-// i18n-exempt: served to a crewmate model; the services' own names
+/** Each service's name in the words a helper reads. */
+// i18n-exempt: served to a helper model; the services' own names
 const SERVICE_NAMES: Record<ImageGenerationRow, string> = { codex: "Codex", grok: "Grok" };
 
 /** The fixed words for why no account of a row drew. */
-// i18n-exempt: served to a crewmate model
+// i18n-exempt: served to a helper model
 const REFUSAL_WORDS: Record<ImageGenerationRow, Record<ImageRefusal, string>> = {
   codex: {
     off: "Codex is off under Image generation in Settings > Intelligence",
@@ -156,10 +156,10 @@ function refusalWords(
   needs: ImageNeeds,
 ): string {
   const reasons = imageRefusals(choice, accounts, needs);
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   if (reasons.every(({ reason }) => reason === "off"))
     return "Image generation is off in Settings > Intelligence";
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   if (reasons.every(({ reason }) => reason === "none"))
     return "no Codex account or Grok subscription is connected and on on this computer";
   return reasons
@@ -169,20 +169,20 @@ function refusalWords(
 }
 
 /** The fixed words for accounts that may draw but none of which could be signed in here. */
-// i18n-exempt: served to a crewmate model
+// i18n-exempt: served to a helper model
 const UNBOUND_WORDS = "no account here that makes pictures could be signed in";
 
 /** The fixed words for a home that could not be asked for the switch. */
-// i18n-exempt: served to a crewmate model
+// i18n-exempt: served to a helper model
 const UNREACHABLE_WORDS =
   "the computer that holds the Image generation switches could not be asked, so nothing was sent";
 
 /** The fixed words for a failure a picture request met, by the service that met it. */
 function failureWords(row: ImageGenerationRow, failure: ImageFailure): string {
   const name = SERVICE_NAMES[row];
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   const company = row === "codex" ? "OpenAI" : "xAI";
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   const words: Record<ImageFailure, string> = {
     refused: `${company} declined this prompt or its reference pictures; change them and try again`,
     limited: `the ${name} plan is limited for now; try again later`,
@@ -204,7 +204,7 @@ function failureWords(row: ImageGenerationRow, failure: ImageFailure): string {
 
 /** The fixed words for a picture that came back in another format than the one asked. */
 function wrongFormatWords(row: ImageGenerationRow, format: PictureFormat): string {
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   return `${SERVICE_NAMES[row]} answered with something that is not a ${format === "png" ? "PNG" : "JPEG"} picture`;
 }
 
@@ -215,7 +215,7 @@ function oneLine(text: string): string {
 const named = (path: string) => JSON.stringify(oneLine(path));
 
 function failed(text: string): ToolOutput & { isError: true } {
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   return { text: `generate_image made nothing: ${text}.`, isError: true };
 }
 
@@ -229,10 +229,10 @@ function madeAnswer(
 ): ToolOutput & { isError?: true } {
   const read = readPicture(bytes);
   const facts = format === "png" ? pngFacts(bytes) : undefined;
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   const kind = format === "png" ? "PNG" : "JPEG";
   const size = read ? `${read.size.width} x ${read.size.height} ${kind}` : kind;
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   const alpha = facts
     ? facts.transparent
       ? ", with transparent pixels"
@@ -241,7 +241,7 @@ function madeAnswer(
       ? ", fully opaque"
       : "";
   return {
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     text: `generate_image made ${named(shown)} with ${SERVICE_NAMES[row]}: ${size}${alpha}. Look at it before you use it; for a change, call again with it as a reference and a new path.`,
     images: [{ mimeType: format === "png" ? "image/png" : "image/jpeg", data: picture }],
   };
@@ -255,17 +255,17 @@ export async function generateImage(
   signal?: AbortSignal,
 ): Promise<ToolOutput & { isError?: true }> {
   const prompt = input.prompt.trim();
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   if (!prompt) return failed("the prompt is empty");
   const references = input.references ?? [];
   if (references.length > MAX_REFERENCES)
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     return failed(`name at most ${MAX_REFERENCES} reference pictures`);
   const background = input.background ?? "auto";
   const target = await pictureTarget(input.path, caller.cwd, caller.roots);
   if ("problem" in target) return failed(`${named(input.path)} ${PATH_WORDS[target.problem]}`);
   if (background === "transparent" && target.format !== "png")
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     return failed("a transparent background needs a .png path");
   const images = [];
   let referenceBytes = 0;
@@ -276,7 +276,7 @@ export async function generateImage(
     images.push(read.image);
   }
   if (overReferenceBound(referenceBytes))
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     return failed(`the reference pictures together are larger than ${MAX_REFERENCE_MB} MB`);
   const needs: ImageNeeds = {
     png: target.format === "png",
@@ -311,7 +311,7 @@ export async function generateImage(
     if (!now || !imageAccountDraws(choice, now, needs)) continue;
     const binding = await options.bind(now).catch(() => undefined);
     if (binding?.backend !== "pi") continue;
-    let outcome: { picture?: string; failure?: ImageFailure; usage?: FmUsage };
+    let outcome: { picture?: string; failure?: ImageFailure; usage?: GmUsage };
     let model: { provider: string; id: string };
     if (now.row === "grok") {
       model = { provider: GROK_PROVIDER_ID, id: GROK_IMAGE_MODEL };
@@ -377,7 +377,7 @@ export async function generateImage(
     if (failure !== "limited" || signal?.aborted) break;
   }
   if (last) return failed(failureWords(last.row, last.failure));
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   if (noCodexModel) return failed("no Codex model is in use");
   // No request went out: say why as the switches and accounts last read stand,
   // or, when they would still draw, that none of them could be signed in.

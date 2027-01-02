@@ -10,7 +10,7 @@ const CARD_ID = "card-hero-shots";
 const TASK_ID = "task-hero-shots";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 /** What the card-files-fold test's story reads back. */
 type Input = {
@@ -23,7 +23,7 @@ type Input = {
 };
 
 /**
- * The note from the captain's picture (INF-4427): a crewmate re-recorded
+ * The note from the person's picture: a helper re-recorded
  * the landing page's hero shots and put all sixteen recordings and posters
  * on its card, by their names and sizes in that picture. The card keeps
  * only references; nothing here saves a file.
@@ -36,8 +36,8 @@ export default function seed(userDataDir: string, input: Input): void {
     new CardStore(db).upsert({
       id: CARD_ID,
       taskId: TASK_ID,
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       priority: 30,
       title: input.title,
       body: `<p>${input.paragraph}</p>`.repeat(input.paragraphs),

@@ -81,7 +81,7 @@ export type LocalYesOptions = {
   /** This computer's own name, as the refusal names it to the device that asked. */
   computer: () => string;
   now?: () => number;
-  /** How long a yes lasts; the captain's 8 hours unless a test says. */
+  /** How long a yes lasts; the person's 8 hours unless a test says. */
   yesMs?: number;
 };
 
@@ -91,10 +91,10 @@ type NotNow = { deviceId: string; kind: LocalYesKind; until: number };
  * The one owner of a computer's yes (docs/managed-policy.md, "A yes on this
  * computer"), built on every computer by `createLocalYes`: the home's
  * services for windows and phones that would control it, and a computer that
- * runs work's `startHelper` for its home's orders. Its running process alone
+ * runs work's `startWorkMode` for its home's orders. Its running process alone
  * writes its file, and only the person at this computer answers it: through
  * its window, its notification or `work allow`, each through the door
- * (`LocalYesDoor`), which refuses the crew's programs.
+ * (`LocalYesDoor`), which refuses the studio's programs.
  *
  * A yes names the asking device and lets it drive this computer for
  * `LOCAL_YES_MS`, except an update, which asks every time, naming both
@@ -364,7 +364,7 @@ export function readLocalYes(folder: string): LocalYesState | null {
   }
 }
 
-/** The one function every computer builds its yes with (docs/helper.md, "A new feature"). */
+/** The one function every computer builds its yes with (docs/work-mode.md, "A new feature"). */
 export function createLocalYes(options: LocalYesOptions): LocalYes {
   return new LocalYes(options);
 }

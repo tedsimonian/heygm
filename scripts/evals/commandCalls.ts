@@ -12,14 +12,14 @@ import { NotPlainCommand, readHeredoc, shellCommands } from "../../src/core/axi/
 
 /**
  * A task command line as an evaluation reads and writes it (docs/account-evaluation.md, "Tools or
- * commands"): split into words the way a POSIX shell would for the plain forms a crewmate uses, and
+ * commands"): split into words the way a POSIX shell would for the plain forms a helper uses, and
  * written from a recorded app call as the command call the bridge would take.
  */
 
 /**
  * The words of one plain command line: single quotes keep everything, double quotes keep all but
  * `\"`, `\\`, `\$` and `` \` ``, a backslash outside quotes escapes the next character, and
- * `"$(cat <<'EOF' ... EOF)"` (the form crewmates write long text in) is the heredoc's body without
+ * `"$(cat <<'EOF' ... EOF)"` (the form helpers write long text in) is the heredoc's body without
  * its last newline, as the shell's command substitution gives it. Anything else a shell would
  * expand or redirect - pipes, `;`, `&&`, redirections, variables, other substitutions - throws
  * {@link NotPlainCommand}.

@@ -6,7 +6,7 @@
       "kind": "feature",
       "title": "HeyGM gathers what players say about your game",
       "body": "On New Game+, press Choose the places and name where your players talk: Discord, Slack, Gmail, Steam reviews, Sentry, BugSplat, Firebase Crashlytics or another tool you connect. Once a day, or as often as you choose, HeyGM reads what is new there. The same problem becomes one note, with how many players met it and where, sorted into crashes, bugs, questions, wishes and praise. When something new came, your GM shows a card with what matters most, and one press starts a helper on it. HeyGM only reads: it never answers a player, and nothing in your game changes without your word.",
-      "area": "crewmates",
+      "area": "helpers",
       "noPicture": "The pictures are in the pull request.",
       "noDocsSite": "The game path page in the docs folder describes it.",
       "provenance": {

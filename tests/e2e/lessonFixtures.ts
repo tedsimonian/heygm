@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * The scripted lesson loop (FI3-1474): the words the mock Firstmate and the
+ * The scripted lesson loop: the words the mock GM and the
  * mock teacher use, and the round cards the teacher puts up. A round is
  * built from the SHIPPED lesson parts (`resources/personal-workspace/skills/
  * lessons/parts`), so a journey plays the very markup a teacher copies into

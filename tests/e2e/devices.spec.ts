@@ -2,18 +2,18 @@ import { randomBytes } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { shellWord } from "@core/devices/joinCommand";
-import { writeInstalled } from "@core/helper/background";
-import { joinHome, keepApp } from "@core/helper/join";
 import { catalogRefreshesSettled } from "@core/pi/modelRuntime";
+import { writeInstalled } from "@core/workMode/background";
+import { joinHome, keepApp } from "@core/workMode/join";
 import { expect, test } from "@playwright/test";
 import { type DeviceView, deviceLabel, PAIRING_LINK_PREFIX } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import { remoteLoginWords } from "@shared/remoteLogin";
 import { macRelease } from "../helpers/macRelease";
 import { scratchDir } from "../helpers/scratchDirs";
 import { SSH_SERVER_AVAILABLE } from "../helpers/sshServer";
-import { addStandInPayload } from "../helpers/standInFirstmate";
+import { addStandInPayload } from "../helpers/standInGm";
 import { startDemo } from "./demo";
 import {
   addByAddress,
@@ -25,7 +25,7 @@ import {
   reachDot,
   selectDevice,
 } from "./deviceFixtures";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { feedLine, feedLineOf } from "./rails";
 import { MAC_ONLY_TAG } from "./tags";
 import { pressKey } from "./windowKeys";
@@ -42,7 +42,7 @@ const appPackage = JSON.parse(
   readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
 ) as { version: string };
 
-/** INF-322 direction B, with Add as well as Update (INF-330). Promise: Devices'
+/** With Add as well as Update. Promise: Devices'
  * command for another Mac names this computer's published version, and a Mac
  * a command added, on a contract that takes the download order, downloads it
  * itself once it connects on an older version, with nothing pressed (the
@@ -88,7 +88,7 @@ for (const operation of ["download", "fallback"] as const) {
         },
       });
       const app = demo.launched;
-      let runner: HelperRun | undefined;
+      let runner: WorkModeRun | undefined;
       try {
         const { page } = app;
         const thisVersion = await app.app.evaluate(({ app: electron }) => electron.getVersion());
@@ -122,13 +122,13 @@ for (const operation of ["download", "fallback"] as const) {
         const kept = keepApp(standIn("the copy it kept"), dataDir);
         writeInstalled(dataDir, {
           service: {
-            label: "com.kunchenguid.firstmate3000.dev.work",
+            label: "com.kunchenguid.gm3000.dev.work",
             file: join(dataDir, "agent.plist"),
           },
           app: kept,
         });
         const start = (appVersion: string) => {
-          const started = startHelper({
+          const started = startWorkMode({
             dataDir,
             appVersion,
             say: () => {},
@@ -178,7 +178,7 @@ for (const operation of ["download", "fallback"] as const) {
         );
         const said = (await page.evaluate(
           () => (window as Window & { __updateEvents?: unknown[] }).__updateEvents ?? [],
-        )) as Extract<FmEvent, { type: "device_update" }>[];
+        )) as Extract<GmEvent, { type: "device_update" }>[];
         const downloads = said.filter((event) => event.copy?.download);
         expect(downloads.length).toBeGreaterThan(1);
         expect(downloads.at(-1)?.copy?.download).toEqual({
@@ -190,14 +190,14 @@ for (const operation of ["download", "fallback"] as const) {
         await page.keyboard.press("Escape");
         if (operation === "fallback") {
           expect(sent.at(-1)?.copy?.sent).toBeGreaterThan(8_000_000);
-          await expect(feedLineOf(page, sent.at(-1) as FmEvent)).toBeVisible();
+          await expect(feedLineOf(page, sent.at(-1) as GmEvent)).toBeVisible();
           await expect(
             feedLine(page, remoteLoginWords.downloadFallback(label, true)).first(),
           ).toBeVisible();
         } else expect(sent).toEqual([]);
         // The count's line was rewritten in place: its last count stands, its first does not.
-        await expect(feedLineOf(page, downloads.at(-1) as FmEvent)).toHaveCount(1);
-        await expect(feedLineOf(page, downloads[0] as FmEvent)).toHaveCount(0);
+        await expect(feedLineOf(page, downloads.at(-1) as GmEvent)).toHaveCount(1);
+        await expect(feedLineOf(page, downloads[0] as GmEvent)).toHaveCount(0);
         await expect(
           feedLine(page, remoteLoginWords.updated({ name: label }, "running")).first(),
         ).toBeVisible();
@@ -220,7 +220,7 @@ for (const operation of ["download", "fallback"] as const) {
   );
 }
 
-/** INF-322, accepted Add and Update choices. Promise: an Add from the
+/** Accepted Add and Update choices. Promise: an Add from the
  * keyboard, and the update the app starts by itself once the Mac connects on
  * an older version, download with their count in the Devices row and replace
  * one feed count in place.
@@ -255,7 +255,7 @@ for (const operation of ["add", "update", "fallback"] as const) {
           HOME: them,
           CFFIXED_USER_HOME: them,
           TMPDIR: them,
-          HEYGM_HELPER_DATA_DIR: work,
+          HEYGM_WORK_MODE_DATA_DIR: work,
           HEYGM_DEVICE_NAME: "Mac mini",
           ELECTRON_RENDERER_URL: "",
           PI_OFFLINE: "1",
@@ -275,7 +275,7 @@ for (const operation of ["add", "update", "fallback"] as const) {
         },
       });
       const app = demo.launched;
-      let runner: HelperRun | undefined;
+      let runner: WorkModeRun | undefined;
       try {
         const { page } = app;
         await openDevices(page);
@@ -319,7 +319,7 @@ for (const operation of ["add", "update", "fallback"] as const) {
             "A Mac updates by itself with download progress",
             "window",
             async () => {
-              const started = startHelper({
+              const started = startWorkMode({
                 dataDir: work,
                 appVersion: "0.0.1",
                 say: () => {},
@@ -354,7 +354,7 @@ for (const operation of ["add", "update", "fallback"] as const) {
         }
         const said = (await page.evaluate(
           () => (window as Window & { __downloadEvents?: unknown[] }).__downloadEvents ?? [],
-        )) as Extract<FmEvent, { type: "device_setup" }>[];
+        )) as Extract<GmEvent, { type: "device_setup" }>[];
         const downloads = said.filter((event) => event.copy?.download);
         expect(downloads.length).toBeGreaterThan(2);
         expect(downloads.at(-1)?.copy?.download).toEqual({
@@ -365,7 +365,7 @@ for (const operation of ["add", "update", "fallback"] as const) {
         const sent = said.filter((event) => event.copy?.state === "sending");
         if (operation === "fallback") {
           expect(sent.at(-1)?.copy?.sent).toBeGreaterThan(8_000_000);
-          await expect(feedLineOf(page, sent.at(-1) as FmEvent)).toBeVisible();
+          await expect(feedLineOf(page, sent.at(-1) as GmEvent)).toBeVisible();
           await expect(
             feedLine(
               page,
@@ -374,11 +374,11 @@ for (const operation of ["add", "update", "fallback"] as const) {
           ).toBeVisible();
         } else expect(sent).toEqual([]);
         await page.keyboard.press("Escape");
-        const finalDownload = feedLineOf(page, downloads.at(-1) as FmEvent);
+        const finalDownload = feedLineOf(page, downloads.at(-1) as GmEvent);
         // Add and Update each retain their own completed run with the same words.
         await expect(finalDownload).toHaveCount(operation === "add" ? 1 : 2);
         await expect(finalDownload.last()).toBeVisible();
-        await expect(feedLineOf(page, downloads[0] as FmEvent)).toHaveCount(0);
+        await expect(feedLineOf(page, downloads[0] as GmEvent)).toHaveCount(0);
         writeFileSync(testInfo.outputPath("download-events.json"), JSON.stringify(said, null, 2));
         await demo.finish({
           dir: testInfo.outputPath("demo"),

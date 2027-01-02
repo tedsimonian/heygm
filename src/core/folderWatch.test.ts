@@ -5,7 +5,7 @@ import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { FolderWatchProgram, zeroEndedRecords } from "./folderWatch";
 
 /**
- * INF-18705: a restart of a Mac's file change service froze the app for 58
+ * A restart of a Mac's file change service froze the app for 58
  * seconds, so a Mac's folder watches go through a program of the app's own.
  * What only a Mac can show is in folderWatch.integration.test.ts.
  */

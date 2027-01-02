@@ -1,11 +1,11 @@
 import type { ElectronApplication, Page, TestInfo } from "@playwright/test";
-import { FIRST_CREWMATE_TITLE } from "@shared/firstCrewmateNote";
+import { FIRST_HELPER_TITLE } from "@shared/firstHelperNote";
 
-export const NOTE_DISMISSAL_WITNESS = "first-crewmate-note-dismissal";
+export const NOTE_DISMISSAL_WITNESS = "first-helper-note-dismissal";
 
-export async function watchFirstCrewmateDismissal(app: ElectronApplication, page: Page) {
+export async function watchFirstHelperDismissal(app: ElectronApplication, page: Page) {
   const readDismissals = await app.evaluateHandle(({ ipcMain }) => {
-    const channel = "inf:cards:note-done";
+    const channel = "gm:cards:note-done";
     // Electron exposes registration but not lookup. Forward to the registered handler so the
     // witness sees validation and the real host result, not just the renderer's intent.
     const handler = (
@@ -79,7 +79,7 @@ export async function watchFirstCrewmateDismissal(app: ElectronApplication, page
       for (const type of types) window.removeEventListener(type, observe, true);
       return presses;
     };
-  }, FIRST_CREWMATE_TITLE);
+  }, FIRST_HELPER_TITLE);
 
   return async (info?: TestInfo) => {
     const [pointers, dismissals, openNotes] = await Promise.allSettled([
@@ -91,7 +91,7 @@ export async function watchFirstCrewmateDismissal(app: ElectronApplication, page
             (await window.heygm.cards.list())
               .filter((card) => card.title === title)
               .map(({ id, status }) => ({ id, status })),
-          FIRST_CREWMATE_TITLE,
+          FIRST_HELPER_TITLE,
         ),
     ]);
     if (!info) return;

@@ -8,7 +8,7 @@ const ANTHROPIC_KEY = ["sk-ant-api03", "abcdefghijklmnop"].join("-");
  * Intent: the approved /feedback plan's guard - a draft holding an
  * identifier the host knows about the person, or a closed personal pattern,
  * is refused with each match and its kind named, so nothing personal is
- * published (the captain: "it should not send any personal identifiable
+ * published (the person: "it should not send any personal identifiable
  * information"). The held list is shaped as the home reads it on a Mac with
  * one phone, one project and one connection.
  */

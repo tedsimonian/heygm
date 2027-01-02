@@ -1,7 +1,7 @@
 import { type ChildProcessWithoutNullStreams, spawn } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { joinHome } from "@core/helper/join";
+import { joinHome } from "@core/workMode/join";
 import { expect, type Page, test } from "@playwright/test";
 import { COMPUTER } from "@shared/deviceNames";
 import { PAIRING_LINK_PREFIX } from "@shared/devices";
@@ -30,9 +30,9 @@ import {
   rowAction,
   selectDevice,
 } from "./deviceFixtures";
-import { chooseWhereFirstMateLives } from "./firstLaunch";
+import { chooseWhereGmLives } from "./firstLaunch";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { knowledgePanel } from "./knowledgeBrowser";
 import { seedKnowledge } from "./knowledgeSeed";
 import {
@@ -53,35 +53,35 @@ import { showCard, shownCard } from "./stack";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * INF-1228's approved plan, piece 6, the captain's answer control=all:
+ * An approved plan, piece 6, the person's answer control=all:
  * "everything the window does, including subscription and custom API
  * sign-ins, projects, computers, phones, integrations, and card buttons that
- * open Settings", for a first mate started by a command (docs/run.md,
- * "Control from another computer"), and INF-1352's plan, pieces 1 and 2, the
- * captain's answer one_rule=every-view: the same from a first mate with its
+ * open Settings", for a GM started by a command (docs/run.md,
+ * "Control from another computer"), and a plan, pieces 1 and 2, the
+ * person's answer one_rule=every-view: the same from a GM with its
  * window. Promised result: from another computer's HeyGM, a card's Open
  * settings button opens Settings there; its Projects, Intelligence, Usage,
  * Automation and Integrations open by keys; a projects folder typed there is
- * checked and saved where the first mate lives; a Google sign-in started there
- * opens Google's page in that computer's browser, never the first mate's, and
- * is kept where the first mate lives; and its Devices adds a stand-in computer
- * to the first mate and removes it again, and its Knowledge shows there.
- * INF-3454's plan, the captain's answers direction=catch-here and
+ * checked and saved where the GM lives; a Google sign-in started there
+ * opens Google's page in that computer's browser, never the GM's, and
+ * is kept where the GM lives; and its Devices adds a stand-in computer
+ * to the GM and removes it again, and its Knowledge shows there.
+ * A plan, the person's answers direction=catch-here and
  * proof=linux-journey: Google's return is caught by the computer the person
- * is at and handed to the first mate, or pasted when that computer cannot
+ * is at and handed to the GM, or pasted when that computer cannot
  * listen on its port. Data: the real built app started as `<app> run`, or as
  * the ordinary app with its window, in a disposable HOME and data folder,
  * with the mock provider, a mock Claude client and the Google stand-in, and a
  * second app at its first launch that joins with a link; no credentials or
  * real Keychain. Google's stand-in sends the browser back to 127.0.0.1 at the
- * first mate's port: on Linux the joined app listens at 127.0.0.2 instead, so
+ * GM's port: on Linux the joined app listens at 127.0.0.2 instead, so
  * the test plays its computer's browser there and the return is caught; with
- * the window, the first mate holds that port on this one computer, so the
+ * the window, the GM holds that port on this one computer, so the
  * joined app asks for the address and the test pastes it. Completion: the
  * joined app's Settings rows, the page each app's recorded browser opened,
- * and the first mate's saved data. Platform: Linux needs Xvfb for the run,
+ * and the GM's saved data. Platform: Linux needs Xvfb for the run,
  * and is where the return is caught; a Mac pastes it. Shared resources:
- * loopback ports this test claims, and the first mate's sign-in port at
+ * loopback ports this test claims, and the GM's sign-in port at
  * 127.0.0.2.
  */
 
@@ -182,7 +182,7 @@ async function recordOpened(app: LaunchedApp["app"]): Promise<() => Promise<stri
 
 async function joinWith(page: Page, link: string): Promise<void> {
   await expect(page.locator('[data-first-run-gate="open"]')).toBeVisible();
-  await chooseWhereFirstMateLives(page, "running");
+  await chooseWhereGmLives(page, "running");
   await page.locator("[data-join-chip]").click();
   await page.getByLabel(`The link from your other ${COMPUTER.one}`).fill(link);
   await page.getByRole("button", { name: "Continue" }).click();
@@ -205,10 +205,10 @@ async function cardOpensSettingsHere(page: Page): Promise<void> {
 }
 
 /**
- * How the browser's return reaches the first mate: `caught` by this
+ * How the browser's return reaches the GM: `caught` by this
  * computer's own listener at another address of its own, as a second
  * computer's would be, or `pasted` when this computer cannot listen on the
- * port because the first mate's computer, the same one here, holds it.
+ * port because the GM's computer, the same one here, holds it.
  */
 type ReturnWay = "caught" | "pasted";
 
@@ -223,7 +223,7 @@ async function googleSignInFromHere(
   opened: () => Promise<string[]>,
   way: ReturnWay,
 ): Promise<void> {
-  await test.step(`a Google sign-in started here opens Google's page here, its return ${way} here, and is kept where the first mate lives`, async () => {
+  await test.step(`a Google sign-in started here opens Google's page here, its return ${way} here, and is kept where the GM lives`, async () => {
     const stand = google as GoogleStandIn;
     await runFromSearch(app, page, "settings.integrations");
     const tab = settingsSection(page, "integrations");
@@ -251,7 +251,7 @@ async function googleSignInFromHere(
       expect(await shown.text()).toContain("Signed in to Google");
       await expect(paste).toHaveCount(0);
     } else {
-      // The first mate's own listener holds the port here, so Settings asks for the address.
+      // The GM's own listener holds the port here, so Settings asks for the address.
       const google = INTEGRATION_KIND_NAMES.google;
       const field = paste.getByLabel(RETURN_PASTE_WORDS.label(google));
       await expect(field).toBeVisible();
@@ -265,7 +265,7 @@ async function googleSignInFromHere(
   });
 }
 
-test("another computer controls a first mate started by a command: its Settings, its sign-ins and a card's Settings button", async () => {
+test("another computer controls a GM started by a command: its Settings, its sign-ins and a card's Settings button", async () => {
   test.setTimeout(240_000);
   const data = scratchDir("run-control-data-");
   signInCard(data);
@@ -313,7 +313,7 @@ test("another computer controls a first mate started by a command: its Settings,
   await test.step("its Settings sections open by keys, beside this computer's own look and keys", async () => {
     await runFromSearch(app, page, "settings.usage");
     await expect(settingsSection(page, "usage")).toBeVisible();
-    // INF-1339: Automation opens by its command too.
+    // Automation opens by its command too.
     await runFromSearch(app, page, "settings.automation");
     await expect(settingsSection(page, "automation")).toBeVisible();
     for (const id of [
@@ -330,11 +330,11 @@ test("another computer controls a first mate started by a command: its Settings,
       await expect(settingsTab(page, id)).toHaveCount(1);
   });
 
-  await test.step("a projects folder typed here is checked and saved where the first mate lives", async () => {
+  await test.step("a projects folder typed here is checked and saved where the GM lives", async () => {
     await openSettingsPlace(page, "projects", { item: "projects-folder", keys: true });
     const row = settingRow(page, "projects-folder");
     const choose = row.getByRole("button", { name: "Choose folder", exact: true });
-    // The button waits for the first mate's answer of where the folder is now.
+    // The button waits for the GM's answer of where the folder is now.
     await expect(choose).toBeEnabled();
     await pressKey(choose, "Enter");
     const field = row.getByLabel(FOLDER_THERE_WORDS.label(RUN_NAME));
@@ -342,7 +342,7 @@ test("another computer controls a first mate started by a command: its Settings,
     const missing = join(scratchDir("run-control-missing-"), "nowhere");
     await field.fill(missing);
     await pressKey(field, "Enter");
-    // The first mate's computer has no such folder, and says so by its path.
+    // The GM's computer has no such folder, and says so by its path.
     await expect(row.getByRole("alert")).toContainText(missing);
     const folder = scratchDir("run-control-projects-");
     await field.fill(folder);
@@ -352,7 +352,7 @@ test("another computer controls a first mate started by a command: its Settings,
 
   await googleSignInFromHere(view, opened, RETURN_WAY);
 
-  // What the first mate keeps, read from its own data once its run stops.
+  // What the GM keeps, read from its own data once its run stops.
   run.child.kill("SIGTERM");
   expect(await run.exited).toBe(0);
   expect(
@@ -366,17 +366,17 @@ test("another computer controls a first mate started by a command: its Settings,
         )?.value,
     ),
   ).toContain("run-control-projects-");
-  // The Google sign-in is kept in the first mate's own folder, never here.
+  // The Google sign-in is kept in the GM's own folder, never here.
   expect(existsSync(join(data, "integrations", "google.json"))).toBe(true);
 });
 
-test("another computer controls a first mate with its window: a card's Settings button and a sign-in opened there, not on the first mate's computer, and its computers and Knowledge", async () => {
+test("another computer controls a GM with its window: a card's Settings button and a sign-in opened there, not on the GM's computer, and its computers and Knowledge", async () => {
   test.setTimeout(240_000);
   const data = scratchDir("run-control-windowed-");
   signInCard(data);
   await seedKnowledge(data);
   google = await startGoogleStandIn();
-  const runs: HelperRun[] = [];
+  const runs: WorkModeRun[] = [];
   // Its Google sign-in keeps its key in Secrets, here on disposable custody.
   const home = await launchSecrets({
     userDataDir: data,
@@ -398,7 +398,7 @@ test("another computer controls a first mate with its window: a card's Settings 
     await cardOpensSettingsHere(view.page);
     await googleSignInFromHere(view, opened, "pasted");
     expect(await openedThere()).toEqual([]);
-    // The Google sign-in is kept in the first mate's own folder, never here.
+    // The Google sign-in is kept in the GM's own folder, never here.
     expect(existsSync(join(data, "integrations", "google.json"))).toBe(true);
 
     await test.step("its Knowledge shows here and opens", async () => {
@@ -422,11 +422,11 @@ test("another computer controls a first mate with its window: a card's Settings 
       ).toBeVisible();
     });
 
-    await test.step("its Devices adds a stand-in computer to the first mate and removes it", async () => {
+    await test.step("its Devices adds a stand-in computer to the GM and removes it", async () => {
       const { page } = view as LaunchedApp;
       await page.keyboard.press("Escape");
       await openDevices(page);
-      // A command for another user of the first mate's computer, made here.
+      // A command for another user of the GM's computer, made here.
       await addDevice(page, "user", { keys: true });
       const made = (await linkInTab(page).textContent()) ?? "";
       const link = made.slice(made.indexOf(PAIRING_LINK_PREFIX), made.lastIndexOf("'"));
@@ -441,13 +441,13 @@ test("another computer controls a first mate with its window: a card's Settings 
       if (!joined.ok) throw new Error(joined.reason);
       const deviceId = joined.grant.deviceId;
       await pressKey(page.getByRole("button", { name: "Done", exact: true }), "Enter");
-      const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
+      const started = startWorkMode({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
       if (!started.ok) throw new Error(started.reason);
       runs.push(started.run);
       await expect
         .poll(() => started.run.state().contact, { timeout: FIRST_CONTACT_TIMEOUT_MS })
         .toBe("in-reach");
-      // It is the first mate's computer, listed there and here.
+      // It is the GM's computer, listed there and here.
       expect(
         (await home.page.evaluate(() => window.heygm.devices.list())).map(({ id }) => id),
       ).toContain(deviceId);

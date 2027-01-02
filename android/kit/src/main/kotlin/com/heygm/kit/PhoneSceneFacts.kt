@@ -17,7 +17,7 @@ data class PhoneComputerPresence(val id: String, val name: String, val inReach: 
     }
 }
 
-/** An effect heard live, which the crew scene plays once; never rebuilt from a replay or a board snapshot. */
+/** An effect heard live, which the studio scene plays once; never rebuilt from a replay or a board snapshot. */
 data class PhoneSceneSignal(val kind: Kind, val taskId: String, val tokens: Double) {
     enum class Kind { Report, Steer, Failed, Usage }
 
@@ -28,7 +28,7 @@ data class PhoneSceneSignal(val kind: Kind, val taskId: String, val tokens: Doub
             return when {
                 type == "task_report" -> PhoneSceneSignal(Kind.Report, id, 0.0)
                 type == "task_event" && event["reached"].bool == true -> PhoneSceneSignal(Kind.Steer, id, 0.0)
-                type == "turn_failed" && event["crewmate"].bool == true -> PhoneSceneSignal(Kind.Failed, id, 0.0)
+                type == "turn_failed" && event["helper"].bool == true -> PhoneSceneSignal(Kind.Failed, id, 0.0)
                 type == "turn_end" -> {
                     val usage = event["usage"] ?: return null
                     val total = listOf("input", "output", "cacheRead", "cacheWrite").sumOf { usage[it].numeric ?: 0.0 }

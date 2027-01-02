@@ -34,7 +34,7 @@ vi.mock("../app/projectFocus", async (original) => {
 });
 
 /**
- * The window's answer about its panels (INF-607, docs/personal-panels.md
+ * The window's answer about its panels (docs/personal-panels.md
  * "Placed on the rail"): read from the real host, the real reconciler and
  * the stores the rails draw from, so a panel the window refused is named
  * refused with the refusal's own words, never shown - and never answered
@@ -105,11 +105,11 @@ describe("the window's answer about its panels", () => {
     railStore.reset();
   });
 
-  it("names a panel of the captain's refused for an id the app's panel holds, apart from that panel, and draws it under a new id", () => {
+  it("names a panel of the person's refused for an id the app's panel holds, apart from that panel, and draws it under a new id", () => {
     const host = new PluginHost({ reads: new Set(READ_NAMES) });
     builtin = registerBuiltinPlugin(host);
     plugins = new PersonalPlugins(host, () => {});
-    // A crewmate names the captain's new panel's folder after the app's
+    // A helper names the person's new panel's folder after the app's
     // Activity panel: every rail takes it (PR #187), but the id is taken.
     const named: PersonalSnapshot = { extensions: [view({ id: "activity" })] };
     plugins.apply(named);
@@ -228,7 +228,7 @@ describe("the window's answer about its panels", () => {
   });
 
   it("names a panel the rail folded or gathered by where it went, even before its frame drew", () => {
-    // INF-711 and INF-2205 piece C: a panel's frame out of sight may not draw
+    // A panel's frame out of sight may not draw
     // until it is shown again, so its unseen body never reads as loading
     // (rail-overflow.spec.ts heard "loading" for a folded clock).
     const host = new PluginHost({ reads: new Set(READ_NAMES) });
@@ -310,7 +310,7 @@ describe("the window's answer about its panels", () => {
     });
   });
 
-  // INF-12223: a panel set to other projects is off while the window's
+  // A panel set to other projects is off while the window's
   // project focus is on one it leaves out, and the answer says why.
   it("says a panel set to other projects is off under the project focus, naming the projects", () => {
     const host = new PluginHost();
@@ -337,10 +337,10 @@ describe("the window's answer about its panels", () => {
 
   it("names the panels a short rail folded for room or gathered into More, as the rail measured them, apart from drawn ones", async () => {
     railStore.setKeepStudioOpen(true);
-    // INF-711: the report reads the rail's own ladder (railFolds, written by
+    // The report reads the rail's own ladder (railFolds, written by
     // Rail.tsx's measure), never a second room calculation. Five clocks on
     // the left rail, as tests/e2e/rail-overflow.spec.ts docks them, the
-    // farthest top one collapsed by the captain.
+    // farthest top one collapsed by the person.
     const host = new PluginHost();
     plugins = new PersonalPlugins(host, () => {});
     const ids = ["clock-0", "clock-1", "clock-2", "clock-3", "clock-4"];
@@ -353,7 +353,7 @@ describe("the window's answer about its panels", () => {
     plugins.apply(snapshot);
     for (const id of ids) panelBodies.note(id, { version: VERSION, state: "drawn" });
     railStore.toggleCollapsed(collapsed);
-    // The rail's readings: a 40 px header (INF-609's measure), the design
+    // The rail's readings: a 40 px header (an earlier task's measure), the design
     // skill's four-row body minimum (tokens/rails.css), a 12 px gap.
     const readings: RailRoomPanel[] = ids.map((id) => ({
       id,
@@ -391,7 +391,7 @@ describe("the window's answer about its panels", () => {
       const short = railRoom(readings, 150, 12, 40);
       railFolds.note("left", short);
       await Promise.resolve();
-      // Not even every header: the gathered ones are in More, the captain's
+      // Not even every header: the gathered ones are in More, the person's
       // collapsed one too, and the folded ones keep their headers.
       expect(short.hidden).toContain(collapsed);
       expect(states()).toEqual(
@@ -421,7 +421,7 @@ describe("the window's answer about its panels", () => {
 
   it("says while Settings is open that the rails are away, on the rows its rails hold", async () => {
     railStore.setKeepStudioOpen(true);
-    // INF-6925's finding 2: with Settings open the captain sees nothing on
+    // With Settings open the person sees nothing on
     // the rails, and the answer said nothing of it.
     const host = new PluginHost();
     plugins = new PersonalPlugins(host, () => {});

@@ -47,23 +47,23 @@ export function GamePath() {
   if (!game) return <StartHome />;
   const onStep = !over && (place.question === null || !isOpenStep(place.step));
   return (
-    <div className="fm-game" data-game-path={where}>
-      <div className="fm-game-scroll">
-        <section className="fm-game-page" aria-live="off">
+    <div className="gm-game" data-game-path={where}>
+      <div className="gm-game-scroll">
+        <section className="gm-game-page" aria-live="off">
           <WhichGame game={game} />
           {/* A question or the decisions need the whole width, so the map is a strip there.
               Each shape is an element of its own, so that the map only moves when a step ends. */}
           <div
             key={onStep ? "board" : "strip"}
-            className="fm-road"
+            className="gm-road"
             data-strip={!onStep || undefined}
           >
             <RoadMap game={game} />
-            <div className="fm-road-desk">
+            <div className="gm-road-desk">
               {over === "decisions" ? (
                 <>
                   <Decisions heading={heading} />
-                  <div className="fm-game-foot">
+                  <div className="gm-game-foot">
                     <Button variant="secondary" data-game-decisions="" onClick={closeOver}>
                       {m.gameBack()}
                     </Button>
@@ -80,7 +80,7 @@ export function GamePath() {
             </div>
           </div>
           {error && (
-            <p role="alert" className="fm-game-error" data-game-error="">
+            <p role="alert" className="gm-game-error" data-game-error="">
               {error}
             </p>
           )}
@@ -95,7 +95,7 @@ function WhichGame({ game }: { game: GameView }) {
   const games = useGamePath((s) => s.games) ?? [];
   const onIdea = useGamePath((s) => s.place.step === "idea" && s.place.question === null);
   return (
-    <div className="fm-game-row" data-game-which="">
+    <div className="gm-game-row" data-game-which="">
       <b>{game.journey.name}</b>
       {!onIdea && (
         <Button
@@ -136,7 +136,7 @@ function PartLine({
   const part = parts.find((each) => each.questions.includes(question));
   if (!part) return null;
   return (
-    <p className="fm-game-part" data-game-part={part.id}>
+    <p className="gm-game-part" data-game-part={part.id}>
       <span>{PART_WORDS[part.id]()}</span>
       {questions.length > 1 && (
         <span>

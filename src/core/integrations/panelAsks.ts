@@ -6,8 +6,8 @@ import { z } from "zod";
 /**
  * Each panel's integration asks (docs/integrations.md, "Panels"): one ask
  * per panel and action at a time. A panel's background code may call on a
- * timer, so while the captain's approval card for an action is up, its
- * next calls wait on that card and raise no other; and once the captain
+ * timer, so while the person's approval card for an action is up, its
+ * next calls wait on that card and raise no other; and once the person
  * chose Not now, its calls are refused without a card until the panel's
  * host line asks again. Approving takes the entry away, so the next call
  * runs under the action's rule.
@@ -29,7 +29,7 @@ export type PanelAskLine = {
   action: string;
   /** The action's few words ("Read from GitHub"). */
   label: string;
-  /** The card is up, or the captain chose Not now. */
+  /** The card is up, or the person chose Not now. */
   state: "asking" | "declined";
 };
 
@@ -99,7 +99,7 @@ export class PanelAsks {
   }
 
   /**
-   * What the captain chose on the card of ask `askId`: Not now keeps the
+   * What the person chose on the card of ask `askId`: Not now keeps the
    * entry as turned down; anything else takes it away.
    */
   answered(askId: string, declined: boolean): void {

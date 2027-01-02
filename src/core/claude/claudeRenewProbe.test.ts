@@ -31,7 +31,7 @@ import { askClaudeUsage } from "./claudeUsageRead";
  * renewal step (`askClaudeUsage`) through the SDK's own spawn.
  * The installed-client legs are opt-in, on Linux's file-backed store only:
  * HEYGM_CLAUDE_RENEW_PROBE=1, optionally with HEYGM_CLAUDE_RENEW_PROBE_DIR
- * naming a THROWAWAY account's config root. Never copy the captain's login:
+ * naming a THROWAWAY account's config root. Never copy the person's login:
  * refresh tokens are single use. No probe starts a sign-in or a model turn.
  *
  * The production step names the account's folder for store selection, but
@@ -286,7 +286,7 @@ function syntheticAccount() {
 }
 
 describe("the renewal probe's store boundary (recording client only)", () => {
-  it("INF-2320: sends the usage read in the checked store, never the ambient login", async () => {
+  it("sends the usage read in the checked store, never the ambient login", async () => {
     const { defaultDir } = syntheticAccount();
     const calls = recordingClient();
     const probe = isolatedProbe();
@@ -348,7 +348,7 @@ describe("the renewal probe's store boundary (recording client only)", () => {
     );
   });
 
-  it("plan INF-8652: a client without the usage read ends the step refused, renewing nothing", async () => {
+  it("plan HGM-8652: a client without the usage read ends the step refused, renewing nothing", async () => {
     const { account } = syntheticAccount();
     recordingClient("refuse");
     const probe = isolatedProbe(throwawayAccountDir(account));

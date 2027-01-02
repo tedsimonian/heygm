@@ -3,7 +3,7 @@
  * else runs (docs/architecture.md, "The rest clock"): the disk's idle reading,
  * pairing's look at this computer's network, the run's backup reads of its
  * stop and force-stop folders, the beat the guard outside the run and the
- * work mode hears, the disk pause scan, the crew's idle-client look, the look
+ * work mode hears, the disk pause scan, the studio's idle-client look, the look
  * at this computer's own private-network address in the work helper and in a
  * window beside this computer's own core, and the record's page cache look.
  * Each wake of the process costs about the same however little runs on it, so

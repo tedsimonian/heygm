@@ -22,7 +22,7 @@ object PhoneOutputReport {
         }
     }
 
-    /** What is reported: a card a model wrote, by its id and author, or the first mate's reply on the strip. */
+    /** What is reported: a card a model wrote, by its id and author, or the GM's reply on the strip. */
     sealed interface Target {
         data class Card(val cardId: String, val author: String) : Target
         data object Reply : Target
@@ -33,10 +33,10 @@ object PhoneOutputReport {
             Reply -> PhoneJson.obj("place" to JsonPrimitive("reply"))
         }
 
-        /** Who wrote it as far as the phone knows before the computer says: a card's author, and a reply is the first mate's. */
+        /** Who wrote it as far as the phone knows before the computer says: a card's author, and a reply is the GM's. */
         val writer: String get() = when (this) {
             is Card -> author
-            Reply -> "firstmate"
+            Reply -> "gm"
         }
     }
 
@@ -53,7 +53,7 @@ object PhoneOutputReport {
             fun read(value: JsonElement): Preview {
                 val model = value["model"]
                 return Preview(
-                    writer = value["writer"].text ?: "firstmate",
+                    writer = value["writer"].text ?: "gm",
                     model = when (model["kind"].text) {
                         "named" -> model["name"].text?.let(Model::Named) ?: Model.Unknown
                         "custom" -> Model.Custom
@@ -69,16 +69,16 @@ object PhoneOutputReport {
     enum class Line { OutOfReach, Update, Off, Nowhere, Sent, Failed, Sample }
 
     /** A card a model wrote can be reported; a card the app itself wrote cannot. */
-    fun reportable(card: PhoneCard): Boolean = card.author == "firstmate" || card.author == "crewmate"
+    fun reportable(card: PhoneCard): Boolean = card.author == "gm" || card.author == "helper"
 
-    /** The first mate's reply on the strip can be reported once it holds words a model wrote: no problem line, none withdrawn. */
+    /** The GM's reply on the strip can be reported once it holds words a model wrote: no problem line, none withdrawn. */
     fun reportable(reply: PhoneConversationRound.Reply?): Boolean = reply != null && reply.problem != true && reply.withdrawn != true
 
     /** The lines under What is sent, in the sheet's order: the reason, the place, the writer, the model and the phone. */
     fun facts(target: Target, preview: Preview?, computer: String): List<String> = listOf(
         PhoneMessages.`phoneReportFactReason`(),
         if (target is Target.Card) PhoneMessages.`phoneReportFactCard`() else PhoneMessages.`phoneReportFactReply`(),
-        if ((preview?.writer ?: target.writer) == "crewmate") PhoneMessages.`phoneReportFactCrewmate`() else PhoneMessages.`phoneReportFactFirstmate`(),
+        if ((preview?.writer ?: target.writer) == "helper") PhoneMessages.`phoneReportFactHelper`() else PhoneMessages.`phoneReportFactGm`(),
         when (val model = preview?.model ?: Model.Unknown) {
             is Model.Named -> PhoneMessages.`phoneReportFactModel`(`model` = model.name)
             Model.Custom -> PhoneMessages.`phoneReportFactModelCustom`()

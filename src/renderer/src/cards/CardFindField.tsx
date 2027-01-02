@@ -73,7 +73,7 @@ function leaveForCard(field: HTMLElement): void {
  * to the next match and Shift+Enter to the previous one; Esc closes it and
  * does nothing else. Where Find next match has a key used when not typing,
  * as Vim's n, Enter instead leaves the field for the shown card, its matches
- * still lit, so that key steps (INF-8998's plan).
+ * still lit, so that key steps (a plan).
  */
 export function CardFindField() {
   const words = useCardFind((s) => s.words);

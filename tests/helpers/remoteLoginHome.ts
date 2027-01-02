@@ -18,14 +18,14 @@ import { CoreEventBus } from "../../src/core/events";
 import { claimedPort } from "./claimedPort";
 import { scratchDir } from "./scratchDirs";
 import { type SshServer, startSshServer } from "./sshServer";
-import { standInFirstmate } from "./standInFirstmate";
+import { standInGm } from "./standInGm";
 
 /**
  * A home that adds computers over Remote Login, for the Remote Login tests
  * (`src/core/devices/remoteLogin*.test.ts`, docs/devices.md, "Adding a
  * computer by its address"): the real pairing and connection, the Mac's own
- * ssh against a real SSH server (`sshServer.ts`), and a stand-in Firstmate
- * bundle the home sends (`standInFirstmate.ts`). Each test file closes what
+ * ssh against a real SSH server (`sshServer.ts`), and a stand-in GM
+ * bundle the home sends (`standInGm.ts`). Each test file closes what
  * its tests started with `afterEach(closeEach)`.
  */
 
@@ -49,7 +49,7 @@ export async function closeEach() {
 export const THEIR_UID = 4242;
 
 /**
- * Add it the way the captain does after saying this is the Mac: the first
+ * Add it the way the person does after saying this is the Mac: the first
  * reach asks, and the yes is the line just shown. A later refusal is the
  * add's own.
  */
@@ -68,7 +68,7 @@ export async function addChecked(
   return again;
 }
 
-export const standInBundle = (record: string, uid = THEIR_UID) => standInFirstmate(record, uid);
+export const standInBundle = (record: string, uid = THEIR_UID) => standInGm(record, uid);
 
 export function otherUser(extra: Record<string, string> = {}) {
   const home = scratchDir("heygm-remote-user-");
@@ -78,7 +78,7 @@ export function otherUser(extra: Record<string, string> = {}) {
     work,
     env: {
       HOME: home,
-      HEYGM_HELPER_DATA_DIR: work,
+      HEYGM_WORK_MODE_DATA_DIR: work,
       HEYGM_DEVICE_NAME: "Mac mini",
       ...extra,
     },

@@ -7,7 +7,7 @@ import { madeSinceOf } from "./handOver";
 import { undoHandOver } from "./handOverJournal";
 
 /**
- * INF-18723: Git for Windows hides a working copy's `.git` file, and Windows
+ * Git for Windows hides a working copy's `.git` file, and Windows
  * refuses a plain write to a hidden file, so a hand-over there could neither
  * re-link a copy nor put its link back. Runs on real Windows only
  * (.github/windows-tests/hand-over-copies.yml): no other system hides the

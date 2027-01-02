@@ -2,8 +2,8 @@ import { existsSync } from "node:fs";
 import { hostPlatform } from "./platform";
 
 /**
- * Heavy work the core starts on the captain's behalf - dependency installs
- * and the native builds under them, git checkouts and removals, crewmate
+ * Heavy work the core starts on the person's behalf - dependency installs
+ * and the native builds under them, git checkouts and removals, helper
  * shell jobs, deleting a retired worktree - runs below the UI.
  *
  * On macOS a child inherits the scheduling class of the thread that spawns
@@ -17,7 +17,7 @@ import { hostPlatform } from "./platform";
  * in its own process, so the pid, signals, exit status and output are the
  * program's own. Elsewhere, and on a Mac without the tool, the command is
  * returned unchanged. A separate Mac that runs work draws no character, so
- * its crewmates' shell jobs run at its own priority there, while another
+ * its helpers' shell jobs run at its own priority there, while another
  * user's work on the home's own Mac keeps them below the UI
  * (`JobManagerOptions.belowUi`).
  */

@@ -21,9 +21,9 @@ import java.util.regex.Pattern
  * Ctrl-Shift-P opens the sheet on the checked row, the arrows and Enter pick, and Escape closes it with no pick.
  *
  * Data: three projects (tests/helpers/phoneProjectFilter.ts), each with its tasks, a tag and an Activity line, and one
- * task in south-pier waiting on the captain.
+ * task in south-pier waiting on the person.
  * Completion: the focus narrows every tab, travels with a message and a relaunch, and the keys pick as the taps do.
- * The iPhone's Panels tab (a later phase here) and its crewmate light on Home, which the Android scene publishes no node
+ * The iPhone's Panels tab (a later phase here) and its helper light on Home, which the Android scene publishes no node
  * for, are not checked.
  */
 @RunWith(AndroidJUnit4::class)
@@ -140,7 +140,7 @@ class ProjectFilterJourney : Journey() {
         requireGone(By.res("focus-row"), "The × shows every project")
     }
 
-    /** The focus row under the bar names `name` and how many tasks wait on the captain in other projects. */
+    /** The focus row under the bar names `name` and how many tasks wait on the person in other projects. */
     private fun focused(name: String, elsewhere: Int) {
         pill(name)
         val waiting = requireVisible(By.res("focus-elsewhere"), "what waits elsewhere").text

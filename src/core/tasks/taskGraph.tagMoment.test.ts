@@ -31,14 +31,14 @@ function setup() {
   return { tasks, work, tagHolds };
 }
 
-// The captain's merge click, spent by the merge it allowed.
+// The person's merge click, spent by the merge it allowed.
 const approveConsumed = (tasks: TaskService, id: string) =>
   seedDelivery(tasks, id, {
     mergeAuthorization: {
       version: 1,
       id: `approval-${id}`,
       generation: 1,
-      issuer: "captain",
+      issuer: "person",
       at: 1,
       card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
       target: {
@@ -58,7 +58,7 @@ const approveConsumed = (tasks: TaskService, id: string) =>
   });
 
 describe("a side-effect task whose moment is a tag", () => {
-  // INF-7198 part 1, the captain's "Approve and build", moved to tags by INF-7716's plan:
+  // The person's "Approve and build", moved to tags by a plan:
   // a tag-moment side-effect task starts only once a tag holds each merged wait, never at
   // the merge, and says on its queue line which work it waits for a tag to hold.
   it("starts a tag-moment side-effect task only once a tag holds each merged wait", () => {
@@ -80,7 +80,7 @@ describe("a side-effect task whose moment is a tag", () => {
     });
     work("unset", { ...waits, shape: { kind: "implement", side_effect: true } });
     tasks.close(fix.id, { status: "done", reason: "merged", actor: "host" });
-    tasks.close(answer.id, { status: "done", reason: "answered", actor: "captain" });
+    tasks.close(answer.id, { status: "done", reason: "answered", actor: "person" });
 
     const ready = () =>
       tasks.graph
@@ -104,9 +104,9 @@ describe("a side-effect task whose moment is a tag", () => {
     expect(tasks.graph.waitingOn("reply")).toEqual([]);
   });
 
-  // INF-7216 review: a wait merged by the captain's approval is merged work whatever its
+  // An earlier task review: a wait merged by the person's approval is merged work whatever its
   // close, so a tag holding it clears the wait and no merged wait holds the task for good.
-  it("clears a wait merged by the captain's approval, whatever its close, once a tag holds it", () => {
+  it("clears a wait merged by the person's approval, whatever its close, once a tag holds it", () => {
     const { tasks, work, tagHolds } = setup();
     const fix = work("fix", { repoId: "r1", startPolicy: "on-request" });
     work("reply", {
@@ -115,7 +115,7 @@ describe("a side-effect task whose moment is a tag", () => {
       shape: { kind: "implement", side_effect: true, side_effect_moment: "tag" },
     });
     approveConsumed(tasks, fix.id);
-    tasks.close(fix.id, { status: "done", reason: "finished", actor: "firstmate" });
+    tasks.close(fix.id, { status: "done", reason: "finished", actor: "gm" });
     expect(tasks.graph.waitingOn("reply").map((r) => r.id)).toEqual(["fix"]);
 
     tagHolds("reply", [fix]);
@@ -123,7 +123,7 @@ describe("a side-effect task whose moment is a tag", () => {
     expect(tasks.graph.listReady().map((r) => r.id)).toContain("reply");
   });
 
-  // INF-7238 review, from the approved plan's INF-6932 row: a parent the host closes finished
+  // An earlier task review, from the approved plan's an earlier task row: a parent the host closes finished
   // when its last part merges holds its tag-moment waiter until a tag holds that part.
   it("holds a tag-moment task on a finished parent's merged part, naming the part", () => {
     const { tasks, work, tagHolds } = setup();
@@ -149,7 +149,7 @@ describe("a side-effect task whose moment is a tag", () => {
     expect(tasks.graph.listReady().map((r) => r.id)).toContain("reply");
   });
 
-  // INF-7756's live intake run: once a tag held a waiting task's merged work, its read named no
+  // An earlier task's live intake run: once a tag held a waiting task's merged work, its read named no
   // wait, so neither the intake wake nor the thank-you sender could find the work it thanks for.
   it("names every wait of a side-effect task in its read after a tag held them", () => {
     const { tasks, work, tagHolds } = setup();
@@ -162,7 +162,7 @@ describe("a side-effect task whose moment is a tag", () => {
     });
     work("plain", { repoId: "r1", blockedBy: ["fix"] });
     tasks.close(fix.id, { status: "done", reason: "merged", actor: "host" });
-    tasks.close(plan.id, { status: "done", reason: "answered", actor: "firstmate" });
+    tasks.close(plan.id, { status: "done", reason: "answered", actor: "gm" });
     tagHolds("reply", [fix]);
 
     const read = (id: string) => queryTasks(tasks, { key: tasks.get(id)!.key }).rows[0]!;

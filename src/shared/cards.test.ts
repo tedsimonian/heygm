@@ -35,10 +35,10 @@ import { legacyActionEffect, migrateLegacyActions } from "./legacyCardActions";
 const card: Card = {
   id: "card-t1-1",
   taskId: "t1",
-  author: "crewmate",
+  author: "helper",
   priority: 30,
   title: "The auth refactor is ready",
-  meta: "helper 1 · fm/task-t1",
+  meta: "helper 1 · heygm/task-t1",
   body: "<p>Ready to merge.</p><p>CI is green.</p>",
   actions: [
     {
@@ -88,7 +88,7 @@ describe("cardSchema", () => {
       { kind: "open", target: "subscriptions" },
       { kind: "host", op: "restore-account", arg: "acct_1" },
       { kind: "host", op: "move-flagship", arg: "kimi-coding" },
-      { kind: "host", op: "retry-firstmate" },
+      { kind: "host", op: "retry-gm" },
     ];
     for (const effect of effects) {
       const action = { id: "a", label: "A", effect };
@@ -136,7 +136,7 @@ describe("cardPresentation", () => {
   it("derives the badge from the actions and the author, never from a declared kind", () => {
     expect(cardPresentation(card)).toBe("decision");
     expect(cardPresentation({ ...card, actions: [] })).toBe("note");
-    expect(cardPresentation({ ...card, author: "firstmate" })).toBe("decision");
+    expect(cardPresentation({ ...card, author: "gm" })).toBe("decision");
     expect(cardPresentation({ ...card, author: "host" })).toBe("attention");
     // A host note (the quiet card) reads as a note: nothing to choose.
     expect(cardPresentation({ ...card, author: "host", actions: [] })).toBe("note");
@@ -166,10 +166,10 @@ describe("legacyActionEffect", () => {
       op: "move-flagship",
       arg: "kimi-coding",
     });
-    expect(legacyActionEffect("retry-firstmate")).toEqual({ kind: "host", op: "retry-firstmate" });
-    // A reply, a lookalike that never dispatched, and (INF-3108's approved
+    expect(legacyActionEffect("retry-gm")).toEqual({ kind: "host", op: "retry-gm" });
+    // A reply, a lookalike that never dispatched, and (an earlier task's approved
     // plan) the old close controls, which no corner duplicates since
-    // INF-1879, stay replies.
+    // an earlier task, stay replies.
     for (const id of [
       "approve",
       "explain-more",
@@ -222,7 +222,7 @@ describe("isPreviewBody", () => {
     expect(isPreviewBody("<p>the script and the canvas of the style</p>")).toBe(false);
   });
 
-  // FI3-796, the captain's yes: a figure's own script makes the figure move,
+  // The person's yes: a figure's own script makes the figure move,
   // and the body around it stays prose.
   const MOVING =
     '<figure aria-label="Ten runs"><button type="button">Next run</button>' +
@@ -248,7 +248,7 @@ describe("isPreviewBody", () => {
     expect(isPreviewBody('<figure><svg></svg></figure><canvas width="40"></canvas>')).toBe(true);
   });
 
-  // INF-16969, the captain's pick on INF-16680's review ("start the host fix
+  // The person's pick on a review ("start the host fix
   // now"): any card may bring its own style sheet, canvas and script, so a
   // canvas inside a figure only draws that figure, as a script there moves it.
   it("keeps a body prose when its canvas sits inside a figure", () => {
@@ -258,15 +258,15 @@ describe("isPreviewBody", () => {
     expect(isPreviewBody(`<p>It dried out by noon.</p>${drawn}`)).toBe(false);
   });
 
-  // INF-5452 (the captain: "we need to make this consistent with regular
-  // decision cards") and INF-16969: a style sheet lays a body out as a
+  // An earlier task (the person: "we need to make this consistent with regular
+  // decision cards") and an earlier task: a style sheet lays a body out as a
   // preview, but only a script or a canvas of its own outside every figure
   // makes it a playable preview, which the change bars, the question
-  // comparison and the first mate's excerpts leave alone.
+  // comparison and the GM's excerpts leave alone.
   it("reads only a body that runs controls of its own as playable", () => {
     const styledPlan =
       '<style>.pf fieldset label{display:block}</style><div class="pf"><p>Two calls.</p>' +
-      '<fieldset><legend>Whose plugins?</legend><label><input type="radio" name="sources" value="claude" data-inf-recommended> Claude Code only</label></fieldset></div>';
+      '<fieldset><legend>Whose plugins?</legend><label><input type="radio" name="sources" value="claude" data-gm-recommended> Claude Code only</label></fieldset></div>';
     expect(isPreviewBody(styledPlan)).toBe(true);
     expect(isPlayableBody(styledPlan)).toBe(false);
     expect(isPlayableBody(`${styledPlan}<script>draw()</script>`)).toBe(true);
@@ -301,11 +301,11 @@ describe("isPreviewBody", () => {
 describe("splitSettleFacts", () => {
   // The strip as the host writes it (intake.taskGraph.test.ts pins the same markup).
   const strip =
-    '<div class="inf-facts" data-facts><p class="inf-foot-line">' +
-    '<span class="inf-foot-states"><span class="inf-foot-state" data-fact="checks" data-level="ok" title="read just now" tabindex="0"><svg class="inf-fact-dot" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.5" fill="var(--ok)"/></svg><span class="inf-foot-k">Checks</span> <span class="inf-foot-v">passed</span></span></span>' +
-    '<span class="inf-foot-ref"><span data-fact="project"><span class="inf-foot-v">Default workspace</span></span></span>' +
+    '<div class="gm-facts" data-facts><p class="gm-foot-line">' +
+    '<span class="gm-foot-states"><span class="gm-foot-state" data-fact="checks" data-level="ok" title="read just now" tabindex="0"><svg class="gm-fact-dot" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.5" fill="var(--ok)"/></svg><span class="gm-foot-k">Checks</span> <span class="gm-foot-v">passed</span></span></span>' +
+    '<span class="gm-foot-ref"><span data-fact="project"><span class="gm-foot-v">Default workspace</span></span></span>' +
     "</p></div>";
-  const followups = '<div class="inf-followups" data-followups><div>FM3K-2</div></div>';
+  const followups = '<div class="gm-followups" data-followups><div>FM3K-2</div></div>';
 
   it("lifts the host's strip out from between the author's body and the follow-up rows", () => {
     const author = "<h3>Why</h3><p>The meter read early.</p>";
@@ -317,7 +317,7 @@ describe("splitSettleFacts", () => {
   });
 
   it("takes the last strip, the host's, when the author's body carries a lookalike", () => {
-    const lookalike = '<div class="inf-facts" data-facts><span>Project</span></div>';
+    const lookalike = '<div class="gm-facts" data-facts><span>Project</span></div>';
     const author = `<p>Lead.</p>${lookalike}<p>More.</p>`;
     expect(splitSettleFacts(`${author}${strip}`)).toEqual({
       body: author,
@@ -328,7 +328,7 @@ describe("splitSettleFacts", () => {
 
   it("lifts the strip a home on the other side of the HeyGM rename writes", () => {
     const author = "<p>Ready to merge.</p>";
-    const theirs = strip.replaceAll("fm-", "inf-");
+    const theirs = strip.replaceAll("gm-", "gm-");
     expect(splitSettleFacts(`${author}${theirs}`)).toEqual({
       body: author,
       facts: theirs,
@@ -341,13 +341,13 @@ describe("splitSettleFacts", () => {
   });
 });
 
-// INF-2490, the captain's answer to INF-2489's question 4: every merge card
+// The person's answer to an earlier task's question 4: every merge card
 // carries the app's line, "Merging closes this task" or "The task continues
 // after this merge", read from the card's own actions.
 describe("the merge card's closes line", () => {
   const strip =
-    '<div class="inf-facts" data-facts><p class="inf-foot-line">' +
-    '<span class="inf-foot-ref"><span data-fact="project"><span class="inf-foot-v">meterlab</span></span></span>' +
+    '<div class="gm-facts" data-facts><p class="gm-foot-line">' +
+    '<span class="gm-foot-ref"><span data-fact="project"><span class="gm-foot-v">meterlab</span></span></span>' +
     "</p></div>";
   const requestMerge: Card = {
     ...card,
@@ -371,7 +371,7 @@ describe("the merge card's closes line", () => {
     expect(lifted?.facts.endsWith(`${MERGE_CLOSES_WORDS.closes}</p></div>`)).toBe(true);
   });
 
-  it("gives a merge card that continues the task a strip holding only the continues line, drawn beside its buttons (INF-2744)", () => {
+  it("gives a merge card that continues the task a strip holding only the continues line, drawn beside its buttons", () => {
     expect(takesTaskFacts(requestMerge)).toBe(true);
     const lifted = splitSettleFacts(
       `<p>Merge it.</p>${withMergeClosesLine(undefined, requestMerge.actions)}`,
@@ -386,7 +386,7 @@ describe("the merge card's closes line", () => {
     expect(withMergeClosesLine(undefined, [{}])).toBeUndefined();
   });
 
-  // INF-3709's plan, done point 10: the line stands at the left end of the
+  // A plan, done point 10: the line stands at the left end of the
   // buttons row, so the stage takes it out of the strip it draws above them.
   it("hands the stage the line's words and the strip without it, for the buttons row", () => {
     expect(splitMergeClosesLine(withMergeClosesLine(strip, card.actions) ?? "")).toEqual({
@@ -396,7 +396,7 @@ describe("the merge card's closes line", () => {
     });
   });
 
-  it("leaves no strip to draw when the line was all a merge card's strip held (INF-2744)", () => {
+  it("leaves no strip to draw when the line was all a merge card's strip held", () => {
     expect(
       splitMergeClosesLine(withMergeClosesLine(undefined, requestMerge.actions) ?? ""),
     ).toEqual({ strip: undefined, words: MERGE_CLOSES_WORDS.continues, closes: false });
@@ -406,7 +406,7 @@ describe("the merge card's closes line", () => {
     expect(splitMergeClosesLine(strip)).toEqual({ strip, words: undefined, closes: false });
   });
 
-  // INF-16965: the line shows in the reader's language, on the stage beside
+  // The line shows in the reader's language, on the stage beside
   // the buttons and where a phone or a past card draws it in the strip, while
   // the card saves the English.
   it("words the line in the reader's language wherever it is drawn", () => {
@@ -427,7 +427,7 @@ describe("the merge card's closes line", () => {
   });
 
   it("still finds the line a card saved before it carried its fact", () => {
-    const saved = `${strip.slice(0, -"</div>".length)}<p class="inf-merge-closes" data-merge-closes>The task continues after this merge</p></div>`;
+    const saved = `${strip.slice(0, -"</div>".length)}<p class="gm-merge-closes" data-merge-closes>The task continues after this merge</p></div>`;
     expect(inLanguage("de", () => splitMergeClosesLine(saved))).toEqual({
       strip,
       words: "Die Aufgabe geht nach diesem Zusammenführen weiter",
@@ -438,34 +438,34 @@ describe("the merge card's closes line", () => {
 });
 
 describe("cardTakesReplies", () => {
-  it("reaches a Firstmate card and a crewmate card with a task, never a host card", () => {
-    expect(cardTakesReplies({ author: "firstmate" })).toBe(true);
-    expect(cardTakesReplies({ author: "crewmate", taskId: "t1" })).toBe(true);
-    expect(cardTakesReplies({ author: "crewmate" })).toBe(false);
+  it("reaches a GM card and a helper card with a task, never a host card", () => {
+    expect(cardTakesReplies({ author: "gm" })).toBe(true);
+    expect(cardTakesReplies({ author: "helper", taskId: "t1" })).toBe(true);
+    expect(cardTakesReplies({ author: "helper" })).toBe(false);
     expect(cardTakesReplies({ author: "host" })).toBe(false);
   });
 
   it("reaches no card the host marked as taking none, whoever wrote it (the welcome)", () => {
-    expect(cardTakesReplies({ author: "firstmate", replies: false })).toBe(false);
-    expect(cardTakesReplies({ author: "crewmate", taskId: "t1", replies: false })).toBe(false);
+    expect(cardTakesReplies({ author: "gm", replies: false })).toBe(false);
+    expect(cardTakesReplies({ author: "helper", taskId: "t1", replies: false })).toBe(false);
   });
 
-  // INF-1670: the stuck alert is the host's, and the first mate answers it.
-  it("reaches a host card that names the first mate as its answerer (the stuck alert)", () => {
-    expect(cardTakesReplies({ author: "host", taskId: "t1", answeredBy: "firstmate" })).toBe(true);
+  // The stuck alert is the host's, and the GM answers it.
+  it("reaches a host card that names the GM as its answerer (the stuck alert)", () => {
+    expect(cardTakesReplies({ author: "host", taskId: "t1", answeredBy: "gm" })).toBe(true);
   });
 
-  // INF-6265 piece 1: the app's own card for a crewmate's ask is answered by
-  // the crewmate that asked, so it needs that crewmate's task.
-  it("reaches a host card that names the crewmate that asked, only with its task", () => {
-    expect(cardAnswerer({ author: "host", taskId: "t1", answeredBy: "crewmate" })).toBe("crewmate");
-    expect(cardTakesReplies({ author: "host", answeredBy: "crewmate" })).toBe(false);
+  // The app's own card for a helper's ask is answered by
+  // the helper that asked, so it needs that helper's task.
+  it("reaches a host card that names the helper that asked, only with its task", () => {
+    expect(cardAnswerer({ author: "host", taskId: "t1", answeredBy: "helper" })).toBe("helper");
+    expect(cardTakesReplies({ author: "host", answeredBy: "helper" })).toBe(false);
   });
 });
 
 describe("stack order", () => {
-  // INF-770 direction A: a reply never moves a card, so its place holds.
-  it("keeps a card the captain replied under in its place while its author answers", () => {
+  // A reply never moves a card, so its place holds.
+  it("keeps a card the person replied under in its place while its author answers", () => {
     const replied = { ...card, awaiting: "answer" as const, sentBackAt: 10 };
     const other = { ...card, id: "other", createdAt: card.createdAt + 1 };
     expect([other, replied].sort(compareStack).map((item) => item.id)).toEqual([card.id, "other"]);
@@ -484,7 +484,7 @@ describe("stack order", () => {
     ]);
   });
 
-  // INF-11095: "within each card priority group we order by task priority
+  // "within each card priority group we order by task priority
   // (important first)".
   it("orders a group by the task rank passed in, after card priority and before age", () => {
     const ranks: Record<string, number> = { low: 3, urgent: 0, ask: 3, unranked: 2 };

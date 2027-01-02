@@ -4,10 +4,10 @@ import { describe, expect, it } from "vitest";
 import { type HandleRead, windowsStdin } from "./windowsStdin";
 
 /**
- * The typed yes of `work join` on Windows (INF-4260's piece 10): the
+ * The typed yes of `work join` on Windows: the
  * installed app's join on a fresh Windows 11 PC read no answer, since
  * Electron ends `process.stdin` there, so it reads the input handle itself.
- * Review INF-4743: a read at a console waits for the person's next Enter,
+ * Review an earlier task: a read at a console waits for the person's next Enter,
  * and the first reader read the handle on the main thread and again before
  * and after the answer, so the second account's join stalled after "yes".
  */
@@ -35,7 +35,7 @@ describe("what a person types into the work mode on Windows", () => {
     return { read, asked };
   }
 
-  /** The join's ask, as the work mode asks it (`terminalIO`, src/core/helper/cli.ts). */
+  /** The join's ask, as the work mode asks it (`terminalIO`, src/core/workMode/cli.ts). */
   function ask(read: HandleRead): Promise<string> {
     return new Promise((resolve) => {
       const reader = createInterface({

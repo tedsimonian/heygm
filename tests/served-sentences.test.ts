@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { compareServed, type ServedReading } from "../scripts/served-sentences.ts";
 
-// INF-6559's plan, part 2, which the captain approved: a script lists every
+// A plan, part 2, which the person approved: a script lists every
 // served sentence a change removed or altered, before and after, for both
 // instruction sets, and the trimmer marks each one. The sentences below are
-// check_change's and the crewmate prompt's own words before and after the
+// check_change's and the helper prompt's own words before and after the
 // trim that dropped "settlement" and "not a host count".
 
 const CHECK_BEFORE =
@@ -14,7 +14,7 @@ const CHECK_AFTER =
 const PROMPT =
   "Do no unrelated work on the side. Photograph each noticeable view or state afterward, matching Before's window size, theme, data, state and crop.";
 
-function crewmate(label: string, systemPrompt: string, check: string): ServedReading {
+function helper(label: string, systemPrompt: string, check: string): ServedReading {
   return {
     label,
     systemPrompt,
@@ -28,18 +28,18 @@ function crewmate(label: string, systemPrompt: string, check: string): ServedRea
   };
 }
 
-describe("the served-sentence list (INF-6559 part 2)", () => {
+describe("the served-sentence list", () => {
   it("lists each altered and removed sentence once, with its after, and nothing unchanged", () => {
     const before = {
-      Crewmate: [
-        crewmate("claude direct-pr/reviewed", PROMPT, CHECK_BEFORE),
-        crewmate("pi local-only/quick", PROMPT, CHECK_BEFORE),
+      Helper: [
+        helper("claude direct-pr/reviewed", PROMPT, CHECK_BEFORE),
+        helper("pi local-only/quick", PROMPT, CHECK_BEFORE),
       ],
     };
     const after = {
-      Crewmate: [
-        crewmate("claude direct-pr/reviewed", PROMPT, CHECK_AFTER),
-        crewmate("pi local-only/quick", PROMPT, CHECK_AFTER),
+      Helper: [
+        helper("claude direct-pr/reviewed", PROMPT, CHECK_AFTER),
+        helper("pi local-only/quick", PROMPT, CHECK_AFTER),
       ],
     };
     const [seat] = compareServed(before, after);
@@ -67,15 +67,15 @@ describe("the served-sentence list (INF-6559 part 2)", () => {
     const shorter =
       "Do no unrelated work on the side. Photograph each noticeable view or state afterward, matching Before's window size, theme, data and crop.";
     const before = {
-      Crewmate: [
-        crewmate("claude direct-pr/reviewed", PROMPT, CHECK_AFTER),
-        crewmate("pi local-only/quick", PROMPT, CHECK_AFTER),
+      Helper: [
+        helper("claude direct-pr/reviewed", PROMPT, CHECK_AFTER),
+        helper("pi local-only/quick", PROMPT, CHECK_AFTER),
       ],
     };
     const after = {
-      Crewmate: [
-        crewmate("claude direct-pr/reviewed", PROMPT, CHECK_AFTER),
-        crewmate(
+      Helper: [
+        helper("claude direct-pr/reviewed", PROMPT, CHECK_AFTER),
+        helper(
           "pi local-only/quick",
           shorter.replace("Do no unrelated work on the side. ", ""),
           `${CHECK_AFTER} Do no unrelated work on the side.`,
@@ -106,10 +106,10 @@ describe("the served-sentence list (INF-6559 part 2)", () => {
 
   it("names the copy still served when a repeat leaves one place", () => {
     const repeat = `${CHECK_AFTER} Do no unrelated work on the side.`;
-    const before = { Crewmate: [crewmate("claude direct-pr/reviewed", PROMPT, repeat)] };
+    const before = { Helper: [helper("claude direct-pr/reviewed", PROMPT, repeat)] };
     const after = {
-      Crewmate: [
-        crewmate(
+      Helper: [
+        helper(
           "claude direct-pr/reviewed",
           PROMPT.replace("Do no unrelated work on the side. ", ""),
           repeat,
@@ -127,7 +127,7 @@ describe("the served-sentence list (INF-6559 part 2)", () => {
     ]);
   });
 
-  it("lists removed, altered, added, and moved sentences in bridged command help (INF-9584 part 4)", () => {
+  it("lists removed, altered, added, and moved sentences in bridged command help", () => {
     const withHelp = (
       label: string,
       checkDesc: string,
@@ -157,7 +157,7 @@ describe("the served-sentence list (INF-6559 part 2)", () => {
     });
 
     const before = {
-      Crewmate: [
+      Helper: [
         withHelp(
           "claude direct-pr/reviewed",
           CHECK_BEFORE,
@@ -167,7 +167,7 @@ describe("the served-sentence list (INF-6559 part 2)", () => {
       ],
     };
     const after = {
-      Crewmate: [
+      Helper: [
         withHelp(
           "claude direct-pr/reviewed",
           CHECK_AFTER,

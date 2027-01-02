@@ -72,12 +72,12 @@ async function game() {
     ask: (...asked) => world.ask(...asked),
     rules: () => ({
       rules: () => rules,
-      create: (spec, prompt, captainRequested, name, projectId, options) => {
+      create: (spec, prompt, personRequested, name, projectId, options) => {
         const rule = {
           id: "rule",
           spec,
           prompt,
-          captainRequested: captainRequested ?? false,
+          personRequested: personRequested ?? false,
           name,
           projectId,
           state: "enabled",

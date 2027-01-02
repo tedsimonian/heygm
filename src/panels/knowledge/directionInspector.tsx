@@ -23,7 +23,7 @@ export function DirectionInspector({
 }) {
   const tab = section === "history" ? "history" : "overview";
   const back = onBack ? (
-    <div className="fm-kb-back">
+    <div className="gm-kb-back">
       <Button variant="secondary" size="sm" data-knowledge-back="" onClick={onBack}>
         {m.knowledgePanelBack()}
       </Button>
@@ -31,9 +31,9 @@ export function DirectionInspector({
   ) : null;
   if (read?.state !== "ready")
     return (
-      <div className="fm-kb-inspector-inner">
+      <div className="gm-kb-inspector-inner">
         {back}
-        <p className="fm-kb-quiet">
+        <p className="gm-kb-quiet">
           {!read
             ? m.knowledgePanelReading()
             : read.state === "unavailable"
@@ -45,18 +45,18 @@ export function DirectionInspector({
   const note = read.direction;
   return (
     <div
-      className="fm-kb-inspector-inner"
+      className="gm-kb-inspector-inner"
       data-knowledge-inspector={note.id}
       data-knowledge-direction=""
     >
       {back}
-      <div className="fm-kb-eyebrow">
+      <div className="gm-kb-eyebrow">
         {m.knowledgePanelDirectionEyebrow({ revision: String(note.revision) })}
       </div>
-      <h3 className="fm-kb-heading" data-knowledge-heading="">
+      <h3 className="gm-kb-heading" data-knowledge-heading="">
         <Words text={note.text} />
       </h3>
-      <span className="fm-kb-chip">
+      <span className="gm-kb-chip">
         {note.retired
           ? m.knowledgePanelRetired()
           : note.authority === "instruction"
@@ -64,7 +64,7 @@ export function DirectionInspector({
             : m.knowledgePanelAdvice()}
       </span>
       <div
-        className="fm-kb-sections"
+        className="gm-kb-sections"
         role="tablist"
         aria-label={m.knowledgePanelInspectorSections()}
       >
@@ -94,34 +94,34 @@ export function DirectionInspector({
           </button>
         ))}
       </div>
-      <div className="fm-kb-section" role="tabpanel" data-knowledge-section-body={tab}>
+      <div className="gm-kb-section" role="tabpanel" data-knowledge-section-body={tab}>
         {tab === "overview" ? (
           <>
             <Block title={m.knowledgePanelAppliesTo()}>
               <p>{directionScopeName(note)}</p>
-              <p className="fm-kb-count">{note.scope}</p>
+              <p className="gm-kb-count">{note.scope}</p>
             </Block>
             <Block title={m.knowledgePanelRecordedOrigin()}>
               <p>{directionOrigin(note.origin)}</p>
-              <p className="fm-kb-count">{note.origin}</p>
+              <p className="gm-kb-count">{note.origin}</p>
             </Block>
             <Block title={m.knowledgePanelHeardTitle()}>
               <p data-knowledge-direction-heard={note.heard?.from ?? "none"}>
                 {directionHeard(note.heard)}
               </p>
             </Block>
-            <p className="fm-kb-note">{m.knowledgePanelDirectionNote()}</p>
-            <p className="fm-kb-count">
+            <p className="gm-kb-note">{m.knowledgePanelDirectionNote()}</p>
+            <p className="gm-kb-count">
               {m.knowledgePanelDirectionDates({
                 created: whenOf(note.createdAt),
                 updated: whenOf(note.updatedAt),
               })}
             </p>
-            <p className="fm-kb-count">{`d:${note.id}`}</p>
+            <p className="gm-kb-count">{`d:${note.id}`}</p>
           </>
         ) : (
           <>
-            <p className="fm-kb-note">{m.knowledgePanelDirectionHistoryNote()}</p>
+            <p className="gm-kb-note">{m.knowledgePanelDirectionHistoryNote()}</p>
             <Pager
               page={note.page}
               shown={note.history.length}
@@ -131,11 +131,11 @@ export function DirectionInspector({
             />
             {note.history.map((revision) => (
               <div
-                className="fm-kb-source"
+                className="gm-kb-source"
                 key={revision.revision}
                 data-knowledge-direction-revision={revision.revision}
               >
-                <div className="fm-kb-check-head">
+                <div className="gm-kb-check-head">
                   {m.knowledgePanelDirectionRevisionHead({
                     revision: String(revision.revision),
                     op: OP_WORDS[revision.op],
@@ -149,7 +149,7 @@ export function DirectionInspector({
                 <p>
                   <Words text={revision.text ?? m.knowledgePanelDirectionRetiredRevision()} />
                 </p>
-                <p className="fm-kb-note">
+                <p className="gm-kb-note">
                   <Words text={revision.evidence} />
                 </p>
               </div>

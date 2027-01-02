@@ -7,7 +7,7 @@ import type { TaskDelivery } from "../storage/taskRecords";
  * (docs/forge.md, "Told once at the bound"). Every reader of "the app
  * watches these checks" asks here, never `ciWatch` alone.
  *
- * Past the bound it takes a good reading since the crewmate was told or a
+ * Past the bound it takes a good reading since the helper was told or a
  * read was refused, and the check watch ends it 24 hours after the watch
  * began, reads or none, so a run that never ends is not quiet forever.
  */

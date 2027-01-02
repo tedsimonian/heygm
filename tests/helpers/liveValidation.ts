@@ -7,7 +7,7 @@ import {
 } from "../../src/shared/liveValidation";
 
 /** Existing review-lifecycle fixtures use empty branches, not a running product.
- * INF-125 adds proof as a prerequisite without weakening those lifecycle assertions.
+ * An earlier task adds proof as a prerequisite without weakening those lifecycle assertions.
  * Behavioral proof and permission refusals are exercised by liveValidation.test.ts and the host tests.
  */
 export function noSurfaceProof(
@@ -66,12 +66,12 @@ export function noSurfaceProof(
 }
 
 /**
- * INF-13705's live check: the Android 0.2.0 release lane, whose upload to
+ * An earlier task's live check: the Android 0.2.0 release lane, whose upload to
  * Google Play's internal track others can see, as its builder planned it.
  */
 export const internalUploadScenario: ValidationScenario = {
   id: "internal-upload",
-  source: "INF-10381 approved part 13 and INF-13705 release gates",
+  source: "HGM-10381 approved part 13 and HGM-13705 release gates",
   importance: "required",
   action: "Dispatch android-release.yml on merged main for Android 0.2.0, internal only.",
   expected:
@@ -82,7 +82,7 @@ export const internalUploadScenario: ValidationScenario = {
   boundary: "Release workflow, signing and live internal track",
 };
 
-/** INF-13705's exact effect, the internal upload, asked at `head` as its builder asked it. */
+/** An earlier task's exact effect, the internal upload, asked at `head` as its builder asked it. */
 export const internalUpload = (head: string) => ({
   kind: "effect" as const,
   id: "play-internal-020",
@@ -120,7 +120,7 @@ export function internalUploadAsked(head: string, at = 1): LiveValidation {
 }
 
 /**
- * INF-16040's environment check: the shadow intake's own GitHub environment,
+ * An earlier task's environment check: the shadow intake's own GitHub environment,
  * fenced to main, as its builder planned it.
  */
 export const environmentScopeScenario: ValidationScenario = {
@@ -135,7 +135,7 @@ export const environmentScopeScenario: ValidationScenario = {
   boundary: "GitHub's environment settings",
 };
 
-/** INF-16040's other check, the one its builder reworded while the environment write waited. */
+/** An earlier task's other check, the one its builder reworded while the environment write waited. */
 export const replayAgentsScenario: ValidationScenario = {
   id: "replay-agents",
   source: "Replay the method's cases on each agent's model.",
@@ -148,12 +148,12 @@ export const replayAgentsScenario: ValidationScenario = {
   boundary: "The shadow's agents",
 };
 
-/** The body INF-16040's environment write sends, which its digest binds. */
+/** The body an earlier task's environment write sends, which its digest binds. */
 export const createEnvironmentBody =
   '{"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}';
 
 /**
- * INF-16040's exact environment write, asked at `head`: the call the forge
+ * An earlier task's exact environment write, asked at `head`: the call the forge
  * gateway checks when it sends it.
  */
 export const createEnvironment = (head: string, id = "effect-env-create-1") => ({
@@ -209,7 +209,7 @@ export function codeClearedAt(
   );
 }
 
-/** INF-16040's environment write planned and asked at `head` at `at`, before any review. */
+/** An earlier task's environment write planned and asked at `head` at `at`, before any review. */
 export function environmentWriteAsked(head: string, at = 1): LiveValidation {
   const context = { head, deviceId: null, at };
   const planned = recordValidation(
@@ -226,8 +226,8 @@ export function environmentWriteAsked(head: string, at = 1): LiveValidation {
 }
 
 /**
- * INF-16040's environment write planned and asked at `head` at `at`, cleared
- * by the review there and approved on its card, as the captain answered it.
+ * An earlier task's environment write planned and asked at `head` at `at`, cleared
+ * by the review there and approved on its card, as the person answered it.
  */
 export function environmentWriteApproved(head: string, at = 1): LiveValidation {
   const context = { head, deviceId: null, at };

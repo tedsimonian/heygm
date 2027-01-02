@@ -2,7 +2,7 @@
  * The rule: while Pi retries a request and after, only the newest attempt's
  * retry call is open. Each earlier attempt's call is ended, and none stays
  * open once Pi ends the run, however many attempts it made and however the
- * run ended. A crewmate's status lists its open calls, so a call left open
+ * run ended. A helper's status lists its open calls, so a call left open
  * named a retry that had ended.
  *
  * Pi's retry events as its agent session sends them: a run numbers its
@@ -13,10 +13,10 @@
  *
  * A bounded check: every run of 1 to MAX_ATTEMPTS attempts with each ending,
  * and every pair of runs of 1 to PAIRED_ATTEMPTS attempts in one turn, through
- * the real translation, with open calls kept by call id as the crew keeps them.
+ * the real translation, with open calls kept by call id as the studio keeps them.
  */
 import { describe, expect, it } from "vitest";
-import { fmEventsFromPiEvent } from "./piEvents";
+import { gmEventsFromPiEvent } from "./piEvents";
 
 const TASK = "t1";
 const MAX_ATTEMPTS = 5;
@@ -42,9 +42,9 @@ function retryRun(attempts: number, ending: Ending): { event: unknown; open: str
 function openAfterEach(events: unknown[]): string[][] {
   const open = new Set<string>();
   return events.map((event) => {
-    for (const fm of fmEventsFromPiEvent(event, TASK)) {
-      if (fm.type === "tool_start") open.add(fm.callId);
-      if (fm.type === "tool_end") open.delete(fm.callId);
+    for (const gm of gmEventsFromPiEvent(event, TASK)) {
+      if (gm.type === "tool_start") open.add(gm.callId);
+      if (gm.type === "tool_end") open.delete(gm.callId);
     }
     return [...open];
   });

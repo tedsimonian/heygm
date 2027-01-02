@@ -17,7 +17,7 @@ const saved = {
 };
 const reason = "The service sends the code to your phone, which the helpers cannot read.";
 
-// The captain started finding 4 of INF-8062: a new step explains what the crew lacks;
+// The person started finding 4 of an earlier task: a new step explains what the studio lacks;
 // an old saved step still opens without an explanation.
 describe.each([
   ["card declaration", declaredRequiredActionsSchema],

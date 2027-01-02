@@ -15,7 +15,7 @@ import {
 } from "./reviewedTier";
 
 /**
- * INF-1149: on PR #309's loaded Mac lane, `rigor-reviewed.spec.ts` waited 30
+ * On PR #309's loaded Mac lane, `rigor-reviewed.spec.ts` waited 30
  * seconds for the builder's first report line and saw none. The builder's
  * save point runs in a shell below the UI, so on a busy computer it can
  * outlast the shell's limit and answer with its job's receipt before the
@@ -35,7 +35,7 @@ test("the reviewed builder reads its checks once its slow save point has exited"
     const body = JSON.stringify({ messages });
     last = answerer({
       body,
-      isFirstmate: false,
+      isGm: false,
       wantsStream: true,
       latestUserTail: body,
       hasToolResults: messages.length > 1,
@@ -93,7 +93,7 @@ test("the reviewed builder reads its checks once its slow save point has exited"
         body: renderWake({
           facts: {
             kind: "job-exit",
-            to: "crewmate",
+            to: "helper",
             jobId: "4d2e8a17",
             command,
             exitCode: 0,
@@ -106,7 +106,7 @@ test("the reviewed builder reads its checks once its slow save point has exited"
   expect(next()).toEqual({ calls: [{ name: "check_change", args: {} }] });
   const committed = "9b51c0e7a2d4f86b3e1c5a7d9f0b2e4c6a8d1f3b";
   results(
-    // INF-1555 F12: the current tool carries typed facts, not a crew-ready or overall prose line.
+    // An earlier task F12: the current tool carries typed facts, not a studio-ready or overall prose line.
     `pull request #55 https://github.com/o/meterlab/pull/55 head ${committed}\nfacts: ${JSON.stringify({ headSha: committed, complete: true, checks: [{ name: "ci", state: "success" }] })}\n- ci: completed / success`,
   );
   expect(next()).toMatchObject({
@@ -122,7 +122,7 @@ test("the reviewed builder reads its checks once its slow save point has exited"
 });
 
 /**
- * INF-3605, the reviewed tier's half of INF-3603: `rigor-reviewed.spec.ts`'s
+ * The reviewed tier's half of an earlier task: `rigor-reviewed.spec.ts`'s
  * `builderReads` waits for the builder's proof at the version it has just read
  * green. When the app's own check watch reads that pushed version before the
  * builder does, it steers its notice into the builder's running reading turn,
@@ -152,7 +152,7 @@ test("the reviewed builder revalidates a green reading the check watch's notice 
 });
 
 /**
- * INF-3605: the same race when the watch's notice and the captain's reading
+ * The same race when the watch's notice and the person's reading
  * request are both due on the builder's lane as its turn starts. The lane
  * serves them as one message (`laneTurnText`), which still asks for the
  * reading, so the builder never reads past it.
@@ -175,7 +175,7 @@ test("the reviewed builder takes its reading when the check watch's notice rides
  * pushes its fix as the builder ends its turn on the review's handoff, and
  * the check watch's quiet refresh reads that new version on its next tick
  * (docs/forge.md, "The check watch"), so its notice can be the builder's
- * next turn, alone, before the captain's reading request arrives. A builder
+ * next turn, alone, before the person's reading request arrives. A builder
  * that answered it with its default report sent that version back to the
  * reviewer, whose next handoff then reached the reading turn ahead of its
  * proof. The notice names checks nothing asked the builder to act on, so it
@@ -199,7 +199,7 @@ test("the reviewed builder says nothing to the check watch's notice on its own t
 const CHANGE = "pull request #55 https://github.com/o/meterlab/pull/55";
 const FIRST_HEAD = "50c9b6595e1e3d99e22ccd80ec7c96fd961f68b0";
 const FIXED_HEAD = "5881dadfacd5e3e80919b33440a3218598dc6865";
-/** The first mate's relay of the captain's reading request (`builderReads`). */
+/** The GM's relay of the person's reading request (`builderReads`). */
 const READ_STEER: TypedWake = {
   facts: { kind: "response-request", requestId: "69e50aae", guidance: MOCK_REVIEWED_READ_STEER },
 };
@@ -236,7 +236,7 @@ function fixedBuilder() {
     const latestUserTail = body.slice(body.lastIndexOf('"role":"user"'));
     last = answerer({
       body,
-      isFirstmate: false,
+      isGm: false,
       wantsStream: true,
       latestUserTail,
       hasToolResults: latestUserTail.includes('"tool_call_id"'),
@@ -273,7 +273,7 @@ function fixedBuilder() {
   });
   results("Validation plan recorded at evidence revision 0.");
   expect(next()).toMatchObject({ calls: [{ name: "bash" }] });
-  results("exit 0 [fm/task-07989a01 50c9b65] fix: make the meter read on time");
+  results("exit 0 [heygm/task-07989a01 50c9b65] fix: make the meter read on time");
   expect(next()).toEqual({ calls: [{ name: "check_change", args: {} }] });
   results(reading(FIRST_HEAD));
   expect(next()).toMatchObject({

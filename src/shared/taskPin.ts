@@ -1,5 +1,5 @@
 /**
- * Pinning a task (INF-3127, the captain's words: "when a task is pinned, it
+ * Pinning a task (the person's words: "when a task is pinned, it
  * always show in a 'pinned' section in the tasks panel at the top, no matter
  * what state it's in"): the pin is a dated fact on the task's own record,
  * written by `TaskService.setPinned`. These are its words, read by the
@@ -22,7 +22,7 @@ export const PIN_WORDS = {
 };
 /** The source language's words as the module loads, for a test that names them. */
 export const PIN_LABEL = m.taskPinPin();
-/** What the filled pin beside a pinned task's key in a crewmate's summary says to a screen reader (INF-3634). */
+/** What the filled pin beside a pinned task's key in a helper's summary says to a screen reader. */
 export const PINNED_MARK_LABEL = "Pinned";
 export const UNPIN_LABEL = m.taskPinUnpin();
 
@@ -31,15 +31,10 @@ export function pinActionLabel(pinned: boolean, key: string): string {
 }
 
 /** The record's Activity line for a pin or an unpin, with the fact it is worded from. */
-export function pinActivity(
-  actor: "captain" | "firstmate",
-  pinned: boolean,
-): { text: string; said: Said } {
-  if (actor === "captain")
+export function pinActivity(actor: "person" | "gm", pinned: boolean): { text: string; said: Said } {
+  if (actor === "person")
     return saidLine(pinned ? said("recordNoteTaskPinnedYou") : said("recordNoteTaskUnpinnedYou"));
-  return saidLine(
-    pinned ? said("recordNoteTaskPinnedFirstmate") : said("recordNoteTaskUnpinnedFirstmate"),
-  );
+  return saidLine(pinned ? said("recordNoteTaskPinnedGm") : said("recordNoteTaskUnpinnedGm"));
 }
 
 export function pinMissingRefusal(id: string): string {
@@ -51,7 +46,7 @@ export function pinMissingRefusal(id: string): string {
  * closed before the board's seven days. It lists in Pinned and in no
  * board lane - not in a done or dropped 7d list or count - and pulls no
  * old closed parent onto the board with it; the board's Find still lists
- * it under Earlier matches when it is done (INF-3127). `at` is when the
+ * it under Earlier matches when it is done. `at` is when the
  * board was read.
  */
 export function pinnedPastWeek(

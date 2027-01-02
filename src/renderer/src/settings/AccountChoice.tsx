@@ -1,6 +1,6 @@
 import type { ForgesView } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
-import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { GM_SELECT_STYLE } from "./GeneralTab";
 
 /**
  * The accounts an Account choice offers: those on hosts that hold two or
@@ -46,7 +46,7 @@ export function AccountChoice({
         value={value}
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
-        style={FIRSTMATE_SELECT_STYLE}
+        style={GM_SELECT_STYLE}
       >
         <option value="">{m.settingsAddProjectAccountAutomatic()}</option>
         {accounts.map((entry) => (

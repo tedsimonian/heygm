@@ -10,7 +10,7 @@ const chosen = (paths: string[]) =>
     partReach(paths, "", [], () => undefined),
   ).map(({ part }) => part);
 
-// INF-16742's fix 3, the captain's pick: only the launch path stays on every phone part; a file reached after a press
+// The person's pick: only the launch path stays on every phone part; a file reached after a press
 // names the parts that drive it, and a missed break surfaces at the phone release's whole run.
 describe("the phone files every part owns", () => {
   it("runs a real Settings change on the parts that open Settings, not on every part", () => {

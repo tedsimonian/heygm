@@ -5,7 +5,7 @@ import { SECRET_USE_CARD as CARD, SECRET_CARD_ROWS } from "@shared/secrets";
  * order its rows list them. A use's card is named by its own request, unless
  * it took over the card of an earlier ask of the same task for the same run,
  * which revised that row in place (docs/secrets.md, "A waiting ask"), or
- * joined the card of crew uses already waiting ("Uses that wait together").
+ * joined the card of studio uses already waiting ("Uses that wait together").
  */
 export class UseCards {
   private readonly rows = new Map<string, string[]>();
@@ -59,8 +59,8 @@ export class UseCards {
   }
 
   /**
-   * The use whose row a new ask revises in place (INF-7339's plan, piece 4;
-   * INF-10968's plan, part 1): another use whose row is up, still waiting,
+   * The use whose row a new ask revises in place (a plan, piece 4;
+   * a plan, part 1): another use whose row is up, still waiting,
    * asked by the same task for the same program and exactly the same
    * secrets. Any other ask joins as a row of its own.
    */
@@ -88,16 +88,16 @@ export class UseCards {
   }
 
   /**
-   * The card a new crew use joins: the newest card up whose every row is a
-   * crew use (`crew`) and that has room, while no answer of it is running
+   * The card a new studio use joins: the newest card up whose every row is a
+   * studio use (`studio`) and that has room, while no answer of it is running
    * (`deciding`); undefined when the use raises its own.
    */
-  joinable(crew: (request: string) => boolean, deciding: (card: string) => boolean) {
+  joinable(studio: (request: string) => boolean, deciding: (card: string) => boolean) {
     return [...this.rows]
       .reverse()
       .find(
         ([card, rows]) =>
-          rows.length < SECRET_CARD_ROWS && !deciding(card) && rows.every((one) => crew(one)),
+          rows.length < SECRET_CARD_ROWS && !deciding(card) && rows.every((one) => studio(one)),
       )?.[0];
   }
 }

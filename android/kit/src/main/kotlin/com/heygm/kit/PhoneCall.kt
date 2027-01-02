@@ -16,16 +16,16 @@ import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /**
- * What the home says to the phone that started a call, unnumbered and never kept (`inf:call:live`,
+ * What the home says to the phone that started a call, unnumbered and never kept (`gm:call:live`,
  * `src/shared/liveVoice.ts`).
  */
 sealed interface PhoneCallLive {
     data object Connecting : PhoneCallLive
     data object Live : PhoneCallLive
     data class Ended(val reason: String?) : PhoneCallLive
-    /** A piece of the first mate's speech: 24 kHz 16-bit mono. */
+    /** A piece of the GM's speech: 24 kHz 16-bit mono. */
     class Audio(val pcm: ByteArray) : PhoneCallLive
-    /** The captain talked over it: what is queued is dropped. */
+    /** The person talked over it: what is queued is dropped. */
     data object Cut : PhoneCallLive
     data class Heard(val text: String) : PhoneCallLive
     data class Said(val text: String) : PhoneCallLive
@@ -34,7 +34,7 @@ sealed interface PhoneCallLive {
     /** A move the voice made on the phone's cards, which the phone runs and answers (`call-voice-moves`). */
     data class Move(val move: PhoneVoiceMove) : PhoneCallLive
     /**
-     * The button the voice got ready on a card, lit while it waits for the captain's yes; null puts the light out
+     * The button the voice got ready on a card, lit while it waits for the person's yes; null puts the light out
      * (`call-voice-held-presses`).
      */
     data class Armed(val armed: PhoneCallArmed?) : PhoneCallLive
@@ -54,8 +54,8 @@ sealed interface PhoneCallLive {
                 "cut" -> Cut
                 "words" -> payload["text"].text?.let { text ->
                     when (payload["who"].text) {
-                        "captain" -> Heard(text)
-                        "first-mate" -> Said(text)
+                        "person" -> Heard(text)
+                        "gm" -> Said(text)
                         else -> null
                     }
                 }
@@ -86,7 +86,7 @@ sealed interface PhoneVoiceMoved {
     data class Ran(val card: String?, val from: String? = null) : PhoneVoiceMoved
     data class Refused(val refusal: String) : PhoneVoiceMoved
 
-    /** `inf:call:moved`'s shape (`callMovedSchema`, `src/shared/liveVoice.ts`). */
+    /** `gm:call:moved`'s shape (`callMovedSchema`, `src/shared/liveVoice.ts`). */
     val payload: JsonElement
         get() = when (this) {
             is Ran -> PhoneJson.obj(
@@ -100,7 +100,7 @@ sealed interface PhoneVoiceMoved {
         }
 }
 
-/** The button a call's voice got ready on a card, which waits for the captain's yes to its read-back. */
+/** The button a call's voice got ready on a card, which waits for the person's yes to its read-back. */
 data class PhoneCallArmed(val card: String, val action: String)
 
 /** The card a voice's Go to a card names, as the window finds it (`goToCard`, `src/renderer/src/call/voiceMove.ts`). */
@@ -119,7 +119,7 @@ object PhoneVoiceMoves {
 }
 
 /**
- * Where the phone plays the first mate's voice on a call (`call-output`, `src/shared/liveVoice.ts`): its kind alone, never
+ * Where the phone plays the GM's voice on a call (`call-output`, `src/shared/liveVoice.ts`): its kind alone, never
  * a device's name, which the home keeps in the call-start trace.
  */
 enum class PhoneCallOutput(val wire: String) {
@@ -137,16 +137,16 @@ interface PhoneCallLink {
     /** Gives when the home heard the piece, in ms on the home's own clock (`call-speech-heard-at`); null from an older home. */
     suspend fun sendSpeech(callId: String, pcm: ByteArray): Double?
     suspend fun showOnCall(callId: String, card: String?)
-    /** Where the phone plays the voice now (`inf:call:output`); a home without `call-output` is told nothing. */
+    /** Where the phone plays the voice now (`gm:call:output`); a home without `call-output` is told nothing. */
     suspend fun tellOutput(callId: String, output: PhoneCallOutput)
-    /** What the phone's run of the voice's move came to (`inf:call:moved`). */
+    /** What the phone's run of the voice's move came to (`gm:call:moved`). */
     suspend fun answerMove(callId: String, moveId: String, moved: PhoneVoiceMoved)
     suspend fun endCall(callId: String)
 }
 
 /**
  * The phone's microphone and loudspeaker for one call. `start` opens both with the phone's own echo canceller, so the
- * first mate's voice is not heard as the captain's.
+ * GM's voice is not heard as the person's.
  */
 interface PhoneCallAudio {
     /** Asks once for the microphone; false while the phone keeps it shut. */
@@ -162,19 +162,19 @@ interface PhoneCallAudio {
     fun cut()
     /** Closes the sound, one that is still opening too: the microphone is off here and now, and that `start` fails. */
     fun stop()
-    /** The first mate's speech is playing, its quiet moments included. */
+    /** The GM's speech is playing, its quiet moments included. */
     val speaking: Boolean
-    /** How loud the first mate is now, 0 to 1. */
+    /** How loud the GM is now, 0 to 1. */
     val level: Double
 }
 
 /**
- * What of the microphone leaves the phone: pieces of the captain's speech while it is open, a second of silence after it
+ * What of the microphone leaves the phone: pieces of the person's speech while it is open, a second of silence after it
  * closes, then nothing. Nothing said while it is closed is in any piece. The same rule as the Mac's and the iPhone's.
  */
 class PhoneSpeechGate {
     private var open = true
-    /** How loud the captain is now; 0 while the microphone is closed. */
+    /** How loud the person is now; 0 while the microphone is closed. */
     var level = 0.0; private set
     private var held = FloatArray(0)
     private var tail = 0
@@ -182,7 +182,7 @@ class PhoneSpeechGate {
     fun set(open: Boolean) {
         if (open == this.open) return
         this.open = open
-        // Speech not sent yet when the captain mutes never leaves the phone.
+        // Speech not sent yet when the person mutes never leaves the phone.
         held = FloatArray(0); level = 0.0
         tail = if (open) 0 else TAIL_SAMPLES
     }
@@ -204,7 +204,7 @@ class PhoneSpeechGate {
     companion object {
         private const val PIECE_SAMPLES = PhoneContract.callAudioInRate / 10
         /**
-         * The provider ends a turn when it hears the captain stop, so words said just before Mute would otherwise wait
+         * The provider ends a turn when it hears the person stop, so words said just before Mute would otherwise wait
          * unanswered until the microphone opens again.
          */
         private const val TAIL_SAMPLES = PhoneContract.callAudioInRate
@@ -280,16 +280,16 @@ internal class PhoneSpeechOnItsWay {
 }
 
 /**
- * The words of a call as the lines above the message box show them: what the captain was heard to say (empty while only
- * the first mate has spoken) and what the first mate says back, until a recorded round takes their place. One exchange
+ * The words of a call as the lines above the message box show them: what the person was heard to say (empty while only
+ * the GM has spoken) and what the GM says back, until a recorded round takes their place. One exchange
  * at a time, in memory alone.
  */
-data class PhoneCallCaption(val you: String, val mate: String)
+data class PhoneCallCaption(val you: String, val gm: String)
 
 internal class PhoneCallCaptions {
     var shown: PhoneCallCaption? = null; private set
     /**
-     * A spoken request became a round and nothing has been said back since. The provider writes the captain's words out on
+     * A spoken request became a round and nothing has been said back since. The provider writes the person's words out on
      * its own time, often after the request they became, so words heard now are that round's own.
      */
     private var roundUnanswered = false
@@ -307,12 +307,12 @@ internal class PhoneCallCaptions {
     }
     fun said(text: String) {
         if (roundShown) { roundUnanswered = false; return }
-        shown = shown?.let { it.copy(mate = it.mate + text) } ?: PhoneCallCaption("", text)
+        shown = shown?.let { it.copy(gm = it.gm + text) } ?: PhoneCallCaption("", text)
     }
 }
 
 /**
- * The phone's side of a call with the first mate (docs/live-voice.md, "From a phone"), the iPhone's `PhoneCall`: it
+ * The phone's side of a call with the GM (docs/live-voice.md, "From a phone"), the iPhone's `PhoneCall`: it
  * starts and ends the call, sends the microphone, plays the voice and names the card in front. The home holds the call
  * itself, with the live voice model picked there, so no sound goes anywhere but the home. Every call into it is on the
  * session's thread.
@@ -324,7 +324,7 @@ class PhoneCall internal constructor(
     private val now: () -> Long,
 ) {
     enum class Stage { Idle, Connecting, Live }
-    /** Why a call is over without the captain ending it, or could not start, as the line under the message box says it. */
+    /** Why a call is over without the person ending it, or could not start, as the line under the message box says it. */
     enum class Problem { Dropped, NotStarted, Unavailable, NoModel, Busy, Microphone, Left }
 
     data class Shown(
@@ -336,7 +336,7 @@ class PhoneCall internal constructor(
         val caption: PhoneCallCaption? = null,
         val muted: Boolean = false,
         val working: Boolean = false,
-        /** The button the voice got ready and waits on the captain's yes for, lit on its card. */
+        /** The button the voice got ready and waits on the person's yes for, lit on its card. */
         val armed: PhoneCallArmed? = null,
     ) {
         val on: Boolean get() = stage != Stage.Idle
@@ -349,15 +349,15 @@ class PhoneCall internal constructor(
     val lasted: Long get() = _shown.value.liveAt?.let { now() - it } ?: 0
 
     /** Read by the drawn level on each frame, never observed. */
-    val captainLevel: Double get() = gate.level
-    val mateLevel: Double get() = if (current?.sound == true) audio?.level ?: 0.0 else 0.0
+    val personLevel: Double get() = gate.level
+    val gmLevel: Double get() = if (current?.sound == true) audio?.level ?: 0.0 else 0.0
     val speaking: Boolean get() = current?.sound == true && audio?.speaking == true
 
     /** The phone's sound, given by the app before a call starts. */
     var audio: PhoneCallAudio? = null
 
     /**
-     * Runs a voice's move on the cards Home shows, as the captain's own controls would; given by Home while it is drawn.
+     * Runs a voice's move on the cards Home shows, as the person's own controls would; given by Home while it is drawn.
      * Without it a move answers that no card is in front.
      */
     var mover: (suspend (PhoneVoiceMove) -> PhoneVoiceMoved)? = null
@@ -388,7 +388,7 @@ class PhoneCall internal constructor(
     private var gate = PhoneSpeechGate()
     private var captions = PhoneCallCaptions()
 
-    /** Calls the first mate on the card in front. It asks for the microphone only once the home can hold a call. */
+    /** Calls the GM on the card in front. It asks for the microphone only once the home can hold a call. */
     fun start(card: String?) {
         val audio = audio
         if (current != null || audio == null) return
@@ -449,7 +449,7 @@ class PhoneCall internal constructor(
     /** End: the microphone and the voice stop here and now, and the home closes the voice. */
     fun hangUp() { current?.let { endAndFinish(it, null) } }
 
-    /** The app leaves the screen: the call ends with it, and the line says so when the captain is back. */
+    /** The app leaves the screen: the call ends with it, and the line says so when the person is back. */
     fun left() { current?.let { endAndFinish(it, Problem.Left) } }
 
     /** The connection to the home ended, and the home ended the call with it. */

@@ -1,9 +1,9 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { computerPortOf } from "../computers/computers";
 import type { HomeDevices } from "../devices/homeDevices";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
-import type { FirstmateAgent } from "../orchestrator/firstmateAgent";
+import type { GmAgent } from "../orchestrator/gmAgent";
 import type { OfferAnswers } from "../orchestrator/offerAnswers";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import type { AccountVault } from "../pi/accountVault";
 import type { PlacedSessions } from "../placed/placedSessions";
@@ -34,7 +34,7 @@ export function startHomeAccountCards({
   offerAnswers,
   vault,
   homeQuota,
-  firstmate,
+  gm,
   scheduleWorkPresentation,
 }: {
   deviceSignIns: Pick<HomeDevices["signIns"], "view" | "deviceIds">;
@@ -42,10 +42,10 @@ export function startHomeAccountCards({
   homeRouting: Pick<HomeRouting, "selectors">;
   tasks: TaskService;
   placed: Pick<PlacedSessions, "accountOf">;
-  supervisor: Pick<CrewSupervisor, "moves" | "cards" | "facts" | "reconcileCutOffs">;
+  supervisor: Pick<StudioSupervisor, "moves" | "cards" | "facts" | "reconcileCutOffs">;
   ticker: Ticker;
   router: HomeRouting["router"];
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   offerAnswers: OfferAnswers;
   vault: Pick<
     AccountVault,
@@ -56,7 +56,7 @@ export function startHomeAccountCards({
     | "comingSoonHeld"
   >;
   homeQuota: Pick<HomeQuota, "forgetLogin" | "readerChanged" | "limitRefused">;
-  firstmate: Pick<FirstmateAgent, "onCutOffChanged">;
+  gm: Pick<GmAgent, "onCutOffChanged">;
   scheduleWorkPresentation: (trigger?: string) => void;
 }) {
   // Every change to the task record lists the computers, so the list never goes
@@ -95,7 +95,7 @@ export function startHomeAccountCards({
   vault.onCutOffChange(() => {
     scheduleWorkPresentation("cutoff");
     supervisor.reconcileCutOffs();
-    firstmate.onCutOffChanged();
+    gm.onCutOffChanged();
     syncClaudeCards();
   });
   // A changed login (the machine's Claude login switched, say): what the old

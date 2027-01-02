@@ -87,7 +87,7 @@ export class ComputerConnectionUpdates {
   /**
    * Updating over the connection (docs/devices.md, "Updating over the
    * connection"): the computer takes the update order whatever its major,
-   * gets this Mac's Firstmate with its own key when it keeps a copy, and
+   * gets this Mac's GM with its own key when it keeps a copy, and
    * starts again; this waits for it to come back on this Mac's version.
    * A Mac that keeps its own copy and takes the download order first gets
    * this Mac's published version itself, its count said as it goes
@@ -209,7 +209,7 @@ export class ComputerConnectionUpdates {
         if (!eligible) return fallback ? "package-address" : packageMissing();
       }
       say("updating", remoteLoginSaid.updating(device));
-      // Its crew's work is saved before anything there stops, and carries on after; from its pause it reads updating.
+      // Its studio's work is saved before anything there stops, and carries on after; from its pause it reads updating.
       this.host.follow(device.id);
       followed = true;
       const caughtUp = () => this.runsThisVersion(device);
@@ -326,7 +326,7 @@ export class ComputerConnectionUpdates {
   /**
    * Match to this Mac's source (docs/devices.md, "Matching the home's
    * build"): a Mac that runs work and lists `source-builds` is asked to
-   * build this Mac's commit (`inf:source:build`). It gets the committed
+   * build this Mac's commit (`gm:source:build`). It gets the committed
    * tree from here with its own key, installs and builds it, and its
    * background starts the build on trial. Each step it is on is said in the
    * feed, as the count of a copy is; a step that failed changed nothing
@@ -401,7 +401,7 @@ export class ComputerConnectionUpdates {
     let settled = false;
     try {
       say("updating", remoteLoginSaid.updating(device));
-      // Its crew's work is saved before anything there stops, and carries on after; from its pause it reads updating.
+      // Its studio's work is saved before anything there stops, and carries on after; from its pause it reads updating.
       this.host.follow(device.id);
       const lost = () =>
         refused(

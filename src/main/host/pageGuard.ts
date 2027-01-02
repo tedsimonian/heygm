@@ -20,7 +20,7 @@ import { BROWSER_SCHEMES } from "@core/browser/destinations";
  * (docs/task-browser.md, "Where a page may go"). A form is
  * stopped as it is sent, since Chrome acts on a form's move before the
  * page's navigate event.
- * The clipboard is written only while the captain holds the browser
+ * The clipboard is written only while the person holds the browser
  * (docs/task-browser.md, "Copy"): until the host says so (`holdScript` in
  * pageHold.ts), a page's copy and cut commands and its clipboard writes are
  * refused.

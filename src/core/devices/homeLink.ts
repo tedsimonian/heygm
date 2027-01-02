@@ -62,7 +62,7 @@ import { FIRST_HOME_NUMBER, type HeardTakeOver } from "./homeNumber";
 import { keptRoutes } from "./reachAnother";
 
 /** A window tells each of two homes with one number of the other (`tellTwoHomes`). */
-const STANDBY_OTHER_HOME = "inf:standby:other-home";
+const STANDBY_OTHER_HOME = "gm:standby:other-home";
 
 /**
  * A device's side of the connection (docs/connection.md, docs/view.md): it
@@ -118,12 +118,12 @@ export type HomeLinkState = {
   readonly name: string | null;
   /**
    * For a computer that runs work: whether the home lets its version take
-   * new work, from the newest welcome (docs/helper.md). Null for a view.
+   * new work, from the newest welcome (docs/work-mode.md). Null for a view.
    */
   readonly takesWork: boolean | null;
   /**
    * For a computer that runs work: whether the home says it runs on the
-   * home's own Mac, from the newest welcome that said it (docs/helper.md,
+   * home's own Mac, from the newest welcome that said it (docs/work-mode.md,
    * "In the background"). Null until one has.
    */
   readonly onHomeMac: boolean | null;
@@ -142,7 +142,7 @@ export type HomeLinkState = {
   readonly abilities?: OwnAbilities | null;
   /**
    * The home refused this device's window because its Can control your
-   * first mate is off: it dials again only slowly, until a welcome clears it.
+   * GM is off: it dials again only slowly, until a welcome clears it.
    */
   readonly controlOff?: boolean;
   /**
@@ -222,13 +222,13 @@ export type HomeLinkOptions = {
    */
   speaks?: Spelling;
   /**
-   * The version of Firstmate the device runs, which its hello says so the
+   * The version of GM the device runs, which its hello says so the
    * home can tell it runs another (docs/devices.md, "Another version").
    * Unsaid when absent.
    */
   appVersion?: string;
   /**
-   * A computer that went back from a copy that did not start (docs/helper.md,
+   * A computer that went back from a copy that did not start (docs/work-mode.md,
    * "A copy that does not start"): read at each hello, which then says it.
    * Unsaid when it answers false.
    */
@@ -336,7 +336,7 @@ export type HomeLinkOptions = {
   onState?: (state: HomeLinkState) => void;
   /**
    * The highest home number this device has heard (docs/devices.md, "Moving
-   * the first mate"): a welcome from a home with a lower one is refused and
+   * the GM"): a welcome from a home with a lower one is refused and
    * the device dials its other addresses. 1 when absent.
    */
   homeNumber?: number;
@@ -350,7 +350,7 @@ export type HomeLinkOptions = {
   /** A welcome said the takeover that made its home, which the device keeps. */
   onTakeOver?: (heard: HeardTakeOver) => void;
   /**
-   * The home moved to another computer (`inf:home:moved`): told after its
+   * The home moved to another computer (`gm:home:moved`): told after its
    * new addresses and number were taken, before the device dials there.
    */
   onMoved?: (moved: HomeMoved) => void;
@@ -1067,7 +1067,7 @@ export class HomeLink {
    * (docs/devices.md, "Two homes with one number"), once each for this run:
    * the second at once, on its own connection, and the one it follows on its
    * next welcome. Each holds every act that cannot be undone and asks the
-   * captain, even when the two cannot reach each other. A home from before,
+   * person, even when the two cannot reach each other. A home from before,
    * and a link that is no window, tells nothing. True when it told the
    * second now.
    */
@@ -1145,7 +1145,7 @@ export class HomeLink {
 
   /**
    * This computer took over as the home (docs/devices.md, "Taking over"):
-   * its own work dials the first mate here at `at`, with the number it took,
+   * its own work dials the GM here at `at`, with the number it took,
    * from now on, and dials at once if it was waiting to try again. Nothing
    * changes for a grant that reaches its home through the home's SSH.
    */
@@ -1191,7 +1191,7 @@ export class HomeLink {
   }
 
   /**
-   * The home moved to another computer (`inf:home:moved`): its number and
+   * The home moved to another computer (`gm:home:moved`): its number and
    * addresses are kept, and true says to close and dial there. A frame that
    * names no higher number than this device heard changes nothing.
    */

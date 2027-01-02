@@ -23,7 +23,7 @@ export type HeardHome = { homeNumber: number; takeOver: string | null; name: str
 export type WatchedCopy = {
   deviceId: string;
   name: string;
-  /** Where a first mate there would answer, should it take over. */
+  /** Where a GM there would answer, should it take over. */
   addresses: string[];
   /** When its copy is from, as last known here. */
   copyAt: number | null;
@@ -55,9 +55,9 @@ export type StepDownOptions = {
   neverSent: (since: number | null) => SteppedDown["lines"];
   /** The data folder, where a home that steps down sets its record aside. */
   userData: string;
-  /** Stops the first mate here and opens this computer as a Mac of the home that took over. */
+  /** Stops the GM here and opens this computer as a Mac of the home that took over. */
   stepDown: (handOver: HomeHandOver) => void;
-  /** Another home answers with this one's number: acts that cannot be undone wait for the captain. */
+  /** Another home answers with this one's number: acts that cannot be undone wait for the person. */
   twoHomes: (other: { deviceId: string; name: string } | null) => void;
   log: (line: string) => void;
   now?: () => number;
@@ -72,12 +72,12 @@ const LOOK_MS = [1_000, 5_000, 15_000, 60_000] as const;
  * An old home that returns (docs/devices.md, "An old home that returns"):
  * a computer that kept a copy may have taken over while this home was out
  * of its reach. While any copy is out of reach, and at start, the home dials
- * each copy where a first mate there would answer, as its own way back,
+ * each copy where a GM there would answer, as its own way back,
  * pinned to its own key, only to hear a welcome. A home there with a higher
  * number took over: this one lists what it saved after that copy, sets its
  * record aside and opens as a Mac of it, which keeps a copy from then on. A
  * home there with this home's own number is a second home: both wait before
- * any act that cannot be undone until the captain keeps one. Nothing here
+ * any act that cannot be undone until the person keeps one. Nothing here
  * takes over; it only steps down.
  */
 export class StepDownWatch {
@@ -88,7 +88,7 @@ export class StepDownWatch {
   private stopReach: (() => void) | null = null;
   private disposed = false;
   private steppedDown = false;
-  /** The second home heard, while the captain has not kept one. */
+  /** The second home heard, while the person has not kept one. */
   private second: { copy: WatchedCopy; heard: HeardHome } | null = null;
 
   constructor(private readonly options: StepDownOptions) {}
@@ -110,7 +110,7 @@ export class StepDownWatch {
     this.timer = null;
   }
 
-  /** The second home heard, while the captain has not kept one. */
+  /** The second home heard, while the person has not kept one. */
   twoHomes(): { deviceId: string; name: string } | null {
     return this.second
       ? { deviceId: this.second.copy.deviceId, name: this.second.copy.name }
@@ -118,7 +118,7 @@ export class StepDownWatch {
   }
 
   /**
-   * The captain's choice between two homes with one number: `here` keeps
+   * The person's choice between two homes with one number: `here` keeps
    * this one, which takes the next number so the other steps down when it
    * hears it; the other's id steps this one down to it.
    */
@@ -138,7 +138,7 @@ export class StepDownWatch {
   /**
    * A window heard another home with this home's number and another
    * takeover, which this home may not reach itself (docs/devices.md, "Two
-   * homes with one number"): acts that cannot be undone wait and the captain
+   * homes with one number"): acts that cannot be undone wait and the person
    * is asked, as for one this home heard. A copy that answers there is named
    * by its own id; the watch clears it only on hearing it answer otherwise.
    * True when it is held as the second home.

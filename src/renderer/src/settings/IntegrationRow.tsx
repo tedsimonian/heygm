@@ -15,9 +15,9 @@ import { type GoogleClientState, googleNextWords } from "./GoogleClientSetup";
 
 /** How a row's line says where it is: a code host's sign-in, or where a connection runs. */
 export type IntegrationRowPlace = {
-  /** A code host's sign-in, drawn in the first mate's computer's group. */
+  /** A code host's sign-in, drawn in the GM's computer's group. */
   codeHost?: boolean;
-  /** The first mate's computer as a place ("on Mac mini"), where an MCP program runs. */
+  /** The GM's computer as a place ("on Mac mini"), where an MCP program runs. */
   where?: string;
 };
 
@@ -179,7 +179,7 @@ export function IntegrationRow({
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: the pointer's way to open the row; the arrow at its end is the keyboard's.
     <div
-      className="fm-forges-row"
+      className="gm-forges-row"
       data-integration-row={integration.id}
       data-integration-state={integration.health}
       // A press on the row's empty space opens it, as a Tasks group's header does, and the row's
@@ -201,7 +201,7 @@ export function IntegrationRow({
           }
         : {})}
     >
-      <span className="fm-forges-dot">
+      <span className="gm-forges-dot">
         <StatusDot
           tone={
             integration.paused ? "idle" : client && client.tone !== "quiet" ? client.tone : row.tone
@@ -222,14 +222,14 @@ export function IntegrationRow({
           focusable
         />
       </span>
-      <span className="fm-forges-name">{integrationRowTitle(integration, place)}</span>
-      <span className="fm-forges-who">
+      <span className="gm-forges-name">{integrationRowTitle(integration, place)}</span>
+      <span className="gm-forges-who">
         {client ? (
-          <span className="fm-forges-state" data-tone={client.tone} data-integration-client="">
+          <span className="gm-forges-state" data-tone={client.tone} data-integration-client="">
             {client.words}
           </span>
         ) : row.problem ? (
-          <span className="fm-forges-state" data-tone="danger">
+          <span className="gm-forges-state" data-tone="danger">
             {row.problem}
           </span>
         ) : integration.paused ? (
@@ -238,9 +238,9 @@ export function IntegrationRow({
           <Badge tone="ok">{row.badge}</Badge>
         )}
         {useOn && <UseOnTag useOn={integration.useOn} projects={useOn.projects} />}
-        <span className="fm-forges-sub">{integrationRowSub(integration, way, place)}</span>
+        <span className="gm-forges-sub">{integrationRowSub(integration, way, place)}</span>
       </span>
-      <span className="fm-forges-action">
+      <span className="gm-forges-action">
         {client && (
           <Button
             // A sign-in that left Drive out still works, so its step waits quietly.
@@ -273,7 +273,7 @@ export function IntegrationRow({
           </Button>
         )}
       </span>
-      <span className="fm-forges-menu" ref={menu}>
+      <span className="gm-forges-menu" ref={menu}>
         <RowMenu
           label={m.settingsIntegrationsActionsLabel({ name: integration.name })}
           items={[
@@ -329,7 +329,7 @@ export function IntegrationRow({
       </span>
       <button
         type="button"
-        className="fm-integrations-toggle"
+        className="gm-integrations-toggle"
         data-integration-toggle={integration.id}
         aria-expanded={open}
         aria-label={

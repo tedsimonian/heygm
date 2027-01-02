@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { sqliteThread } from "./sqliteThread";
 
-// INF-14726: the completion journal keeps a scan's lines in one write on
+// The completion journal keeps a scan's lines in one write on
 // this thread, and docs/tool-repetition.md has each whole line kept with
 // its position, pairing and fact together, so a write is kept whole or not at all.
 describe("the database thread", () => {

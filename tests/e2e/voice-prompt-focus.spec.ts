@@ -67,7 +67,7 @@ test("a transcribed hold and a toggled recording both return focus to the end of
     await page.getByRole("button", { name: "Submit" }).click();
     await page.keyboard.up(DICTATION_KEY);
     await expect(page.getByRole("button", { name: "Abandon" })).toHaveCount(0);
-    // The words reach the Firstmate on their own, as the captain's message.
+    // The words reach the GM on their own, as the person's message.
     await expect
       .poll(() =>
         (app.mockProvider?.requestBodies() ?? []).some((body) =>

@@ -24,10 +24,10 @@ async function launchStack() {
   for (const [index, title] of ["Alpha", "Bravo", "Charlie"].entries()) {
     cards.upsert({
       id: title,
-      author: "firstmate",
+      author: "gm",
       priority: 25,
       title,
-      meta: "firstmate",
+      meta: "gm",
       body: `<p>${title} body.</p>`,
       actions: [],
       status: "ready",

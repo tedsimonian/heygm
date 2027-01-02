@@ -26,7 +26,7 @@ export type ResetCommandSeams = {
   holdFolder: () => boolean;
   /** Lets the lock go, before the wipe renames the folder. */
   releaseFolder: () => void;
-  /** Asks the confirmation, clears outside, writes the mark (./withoutFirstMate.ts). */
+  /** Asks the confirmation, clears outside, writes the mark (./withoutGm.ts). */
   reset: () => Promise<ResetAnswer>;
   /** Wipes the folder now, as the next start would (./atStart.ts). */
   finish: () => Promise<"done" | "held" | "busy">;

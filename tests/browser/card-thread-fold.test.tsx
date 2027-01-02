@@ -9,9 +9,9 @@ import { openWindow } from "./window";
 
 /**
  * A card's thread folded into the card's foot and opened beside it again
- * from the keyboard (cards as threads; the captain's rule that every feature
+ * from the keyboard (cards as threads; the person's rule that every feature
  * works from the keyboard): folding it puts focus on the line that opens it,
- * and opening it puts focus on what folds it. Guardrails for INF-2625's
+ * and opening it puts focus on what folds it. Guardrails for an earlier task's
  * renderer piece, which moves this code out of HomeScreen.tsx: they hold
  * what a person sees before and after the move.
  */

@@ -1,23 +1,23 @@
 /**
  * The branch a builder's publication start is judged against, as the report
  * intake takes it in (docs/delivery-rigor.md, "Visible validation effects").
- * INF-11899's part E, approved by the captain: an approved prerequisite
+ * Approved by the person: an approved prerequisite
  * publication is tied to the project and branch the version is published
- * from. INF-10458 moved its working copy to a narrower branch than the one
+ * from. An earlier task moved its working copy to a narrower branch than the one
  * its record names, and its approvals name that narrower branch, so the
  * intake reads the branch the working copy has checked out.
  */
 
 import { execFileSync } from "node:child_process";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import { seedProject } from "../workspace/seedProject";
 
 // This file chains real git and is not about the utility-QoS clamp (tests/helpers/unclampedQos.ts).
@@ -32,15 +32,15 @@ function checkOut(dir: string | undefined, branch: string): void {
   execFileSync("git", ["init", "--quiet", "--initial-branch", branch, dir]);
 }
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const FIRST = "4365027177a119085e76c23eafed3da2dc70430f";
 const SECOND = "14bad1988fae5a2f2a78b7cb3d0fdd12cde9b7e8";
 const NARROW = "heygm/meter-count-narrow";
 
 async function approvedOnNarrowBranch() {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate);
+  const helper = fakeHelper();
+  const h = setup(helper);
   seedProject(h.db, {
     id: "meter",
     name: "meter",

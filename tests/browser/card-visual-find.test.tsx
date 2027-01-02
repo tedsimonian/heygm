@@ -18,7 +18,7 @@ test("v starts on the first words in view, even after an earlier mode left words
   await expect.poll(strip).toBeNull();
   expect(await selected()).toBe("A change");
   // Words the mode left are not the pointer's, and the current match is the title's, outside
-  // the body, so v starts again on the first words in view (INF-9001's plan, "Where v starts").
+  // the body, so v starts again on the first words in view (a plan, "Where v starts").
   frame.focus();
   command(bridge, "cards.select-words");
   await expect.poll(strip).not.toBeNull();

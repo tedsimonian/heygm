@@ -61,7 +61,7 @@ const PINNED: Readonly<
   },
 };
 
-/** Why no demo can be encoded here, worded for the crewmate who reads it. */
+/** Why no demo can be encoded here, worded for the helper who reads it. */
 export class DemoEncoderUnavailable extends Error {}
 
 /**

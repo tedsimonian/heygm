@@ -25,7 +25,7 @@ it.each(["choice", "report"] as const)(
           start_policy: "when-ready",
           blocked_by: ["REPAIR"],
           needs_merge: ["REPAIR"],
-          origin: stage === "choice" ? "card-fm-compatibility" : "REPAIR",
+          origin: stage === "choice" ? "card-gm-compatibility" : "REPAIR",
         });
       const created = host.tasks.list().filter((t) => !before.has(t.id));
       expect(created, answer.text).toHaveLength(1);
@@ -33,14 +33,14 @@ it.each(["choice", "report"] as const)(
       const origin = host.tasks.capture.savedOrigin(row.id);
       expect(origin).toMatchObject(
         stage === "choice"
-          ? { kind: "chose", cardId: "card-fm-compatibility" }
+          ? { kind: "chose", cardId: "card-gm-compatibility" }
           : { kind: "report", taskId: repair.id },
       );
       expect(host.tasks.graph.blockers(row.id).map((w) => w.id)).toEqual([repair.id]);
       expect(row.shape?.needs_merge?.map((w) => host.tasks.resolve(w)?.id)).toEqual([repair.id]);
       expect(row.startPolicy).toBe("when-ready");
       expect(host.starts).toEqual([]);
-      expect(host.tasks.starts.stoppedByCaptain(host.tasks.get(host.ids.SWITCH!)!)).toBe(true);
+      expect(host.tasks.starts.stoppedByPerson(host.tasks.get(host.ids.SWITCH!)!)).toBe(true);
     } finally {
       await host.close();
     }

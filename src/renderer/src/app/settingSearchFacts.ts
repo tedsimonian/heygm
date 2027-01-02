@@ -2,17 +2,17 @@ import { usePresence } from "../ambient/presence";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { sectionWaitsForUpdate, showsSection } from "../devices/viewWords";
 import { pluginHost } from "../plugins/host";
-import { useCrewGroupingShown } from "./crewGroupingShown";
 import { useProjectFocus } from "./projectFocus";
 import type { SettingSearchFacts } from "./settingSearchRows";
 import { useShellStore } from "./store";
+import { useStudioGroupingShown } from "./studioGroupingShown";
 
 /** What this window's search of Settings goes by, in command search and in Settings' own field alike. */
 export function useSettingSearchFacts(): SettingSearchFacts {
   const thisMac = useShellStore((s) => s.thisMac);
   const { saved } = useInstalledKeymap();
   const { severalProjects } = useProjectFocus();
-  const grouping = useCrewGroupingShown();
+  const grouping = useStudioGroupingShown();
   const presence = usePresence((s) => s.watched);
   return {
     thisMac,

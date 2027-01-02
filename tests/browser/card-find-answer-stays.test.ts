@@ -60,9 +60,7 @@ function bodyScroller(): HTMLElement {
 /** The found words' box in the window, from the card's page. */
 async function matchBox(): Promise<{ top: number; bottom: number }> {
   const box = await inCardBody(TITLE, () => {
-    const range = CSS.highlights.get("inf-find-current")?.values().next().value as
-      | Range
-      | undefined;
+    const range = CSS.highlights.get("gm-find-current")?.values().next().value as Range | undefined;
     const rect = range?.getBoundingClientRect();
     return rect ? { top: rect.top, height: rect.height } : null;
   });
@@ -82,7 +80,7 @@ test("ticking and picking with Find open leave the card's body where it is", asy
   const home = subscribed(await seededHome({ title: TITLE, body: BODY }));
   const bridge = fakeBridge(home);
   // The card's ⋯ menu, opened for Find, also reads whether the card offers Share (docs/card-links.md).
-  bridge.answer("inf:card-links:card", { shareable: true, closed: false });
+  bridge.answer("gm:card-links:card", { shareable: true, closed: false });
   answerStack(bridge, home);
   // A window whose card body scrolls.
   await page.viewport(1280, 640);

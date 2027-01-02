@@ -3,29 +3,29 @@ import { commands } from "vitest/browser";
 import type { GuardHoldCase, GuardHoldReading } from "../helpers/browserProvided";
 
 /**
- * A site never replaces the clipboard on the crewmate's click: while the
- * crewmate drives a task browser, the page guard refuses a page's copy and
+ * A site never replaces the clipboard on the helper's click: while the
+ * helper drives a task browser, the page guard refuses a page's copy and
  * cut commands and its clipboard writes (docs/task-browser.md, "Copy"). The
  * write refusal is the guard's own because in Chrome's kept profile a site's
- * write grant reaches every browser of the profile while the captain holds
+ * write grant reaches every browser of the profile while the person holds
  * one of them on that site.
  *
  * The rule, checked across every combination below in a real Chromium page
  * through `pageGuardHolds` (tests/helpers/pageGuardHolds.ts): a click while
- * the browser was never held, after the captain returned it, or after the
+ * the browser was never held, after the person returned it, or after the
  * page told the guard to hold itself, leaves the clipboard as it was,
  * whatever the command's spelling, what is selected, what the page's copy
  * handler does, and whether the page calls its own function, one from a
  * window it opened, one from a window that window opened, or, for a command,
  * the browser's own command kept from before the guard ran; while the
- * captain holds the browser the same click copies what Chromium's copy or
+ * person holds the browser the same click copies what Chromium's copy or
  * write puts.
  */
 
 const HELD = "words held before";
 const WRITTEN = "the site's written words";
 
-const WHO: GuardHoldCase["who"][] = ["crewmate", "captain", "returned", "forged"];
+const WHO: GuardHoldCase["who"][] = ["helper", "person", "returned", "forged"];
 const COMMANDS = ["copy", "cut", "COPY"] as const;
 const SELECTIONS = ["none", "page", "field"] as const;
 const HANDLERS = ["none", "own words"] as const;
@@ -47,7 +47,7 @@ function everyCase(): GuardHoldCase[] {
   return cases;
 }
 
-/** What Chromium's own copy puts on the clipboard for a case while the captain holds the browser. */
+/** What Chromium's own copy puts on the clipboard for a case while the person holds the browser. */
 function putByChromium(action: GuardHoldCase["action"]): string {
   if (action.kind === "write") return WRITTEN;
   if (action.handler === "own words") return "the site's own words";
@@ -62,18 +62,17 @@ const named = (reading: GuardHoldReading): string =>
   `answered ${reading.answered}, clipboard ${JSON.stringify(reading.after)}`;
 
 // Its own browser and 312 page loads.
-test("a page writes the clipboard only while the captain holds its browser", async () => {
+test("a page writes the clipboard only while the person holds its browser", async () => {
   const readings = await commands.pageGuardHolds(HELD, everyCase());
   const wrong = readings.filter(
     (reading) =>
-      reading.after !==
-      (reading.case.who === "captain" ? putByChromium(reading.case.action) : HELD),
+      reading.after !== (reading.case.who === "person" ? putByChromium(reading.case.action) : HELD),
   );
   expect(wrong.map(named)).toEqual([]);
   // The site hears a refusal, as from a browser that lets no copy through,
   // through its own function and one from a window it or that window opened.
   const refused = readings.filter(
-    (reading) => reading.case.who !== "captain" && reading.case.path !== "kept",
+    (reading) => reading.case.who !== "person" && reading.case.path !== "kept",
   );
   expect(
     refused

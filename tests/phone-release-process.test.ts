@@ -15,7 +15,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 // (1.4 s), rounded up (docs/test-cohorts.md, "Budgets").
 vi.setConfig({ testTimeout: 10_000 });
 
-// INF-80: run the workflow's real release command through stand-in Xcode/Apple
+// Run the workflow's real release command through stand-in Xcode/Apple
 // boundaries. No signing, real keys, personal keychain or external request.
 const require = createRequire(import.meta.url);
 const yaml = createRequire(require.resolve("electron-builder/package.json"))("js-yaml");
@@ -63,7 +63,7 @@ async function runRelease(failure = "", overrides: Partial<Record<string, string
   copyFileSync("ios/HeyGM/HeyGM.xcodeproj/project.pbxproj", join(root, "ios/project.pbxproj"));
   copyFileSync("ios/HeyGM/NotificationsInfo.plist", join(root, "ios/NotificationsInfo.plist"));
   copyFileSync("ios/HeyGM/WidgetInfo.plist", join(root, "ios/WidgetInfo.plist"));
-  // INF-227 F4: these scratch files model the uploader's earlier search locations.
+  // An earlier task F4: these scratch files model the uploader's earlier search locations.
   const staleKey = "A stale key fixture that this release must neither use nor remove";
   const otherKeyFiles = [
     join(root, "private_keys"),
@@ -372,9 +372,9 @@ describe("the TestFlight release command", () => {
     "identity",
     "ipad-missing",
     "ipad-incomplete",
-    // INF-4794: a notification part whose build differs from the app's.
+    // A notification part whose build differs from the app's.
     "part-version",
-    // INF-7417: a widget part whose build differs from the app's.
+    // A widget part whose build differs from the app's.
     "widget-version",
     "export",
     "no-ipa",

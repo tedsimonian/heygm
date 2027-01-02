@@ -4,4 +4,4 @@ The existing project-change card owns those effects, and the selected route is a
 It also names the explicit card-only media route without weakening failed-upload recovery.
 `CONTRIBUTION_DELIVERY_WORDS` in `src/core/forge/contributions.ts` owns the contributor procedure served in its conditional builder brief and the publication answer.
 The delivery wakes own maintainer-activity and external-outcome guidance, never a second merge request.
-No permanent first-mate context is added; the conditional contributor procedure costs approximately 150 tokens, and the crewmate's saved-story parameter grows by approximately 60 tokens.
+No permanent gm context is added; the conditional contributor procedure costs approximately 150 tokens, and the helper's saved-story parameter grows by approximately 60 tokens.

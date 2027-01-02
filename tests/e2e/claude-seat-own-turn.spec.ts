@@ -1,27 +1,27 @@
 import { test as base, type ElectronApplication, expect, type Page } from "@playwright/test";
 import { parseServedInput } from "../../src/shared/servedFrame";
 import { claudeQueued, launchClaudeSeat, say } from "./claudeSeat";
-import { waitForFirstmateIdle } from "./crew";
-import { mateBubble } from "./lastTurn";
+import { gmBubble } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import { resizeWindow } from "./layout";
 import {
   ANSWER_PROMPT_MARKER,
-  FM_SEAT_HOLD_MARKER,
-  FM_SEAT_STEER_WORD,
-  FM_SEAT_STEERED_TITLE,
+  GM_SEAT_HOLD_MARKER,
+  GM_SEAT_STEER_WORD,
+  GM_SEAT_STEERED_TITLE,
   MOCK_ANSWER_TITLE,
   type MockProviderServer,
   startMockProvider,
 } from "./mockProvider";
 import { windowShot } from "./pictures";
 import { pagerAt, showCard, shownCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { type TailClient, tailClient } from "./tailClient";
 
 /**
  * A message that reaches the Claude client as its turn closes: the client
- * answers it in a turn it starts by itself, which the first mate counts as
- * its own (INF-17886, the captain's "why you stayed idle after my last
+ * answers it in a turn it starts by itself, which the GM counts as
+ * its own (the person's "why you stayed idle after my last
  * message? why you weren't taking a turn?").
  */
 
@@ -47,7 +47,7 @@ const test = base.extend<{ seat: TailSeat }>({
   },
 });
 
-/** The captain's first message is answered, and the client's `idle` after it is held. */
+/** The person's first message is answered, and the client's `idle` after it is held. */
 async function closingTurn({ page, client }: TailSeat, then?: "exit"): Promise<void> {
   client.hold(then);
   await say(page, `why does the meter idle? ${ANSWER_PROMPT_MARKER}`);
@@ -64,7 +64,7 @@ const linkComesBack = (app: ElectronApplication) =>
   app.evaluate(({ BrowserWindow }) => {
     const shell = globalThis as { e2eCaughtUp?: number };
     shell.e2eCaughtUp = (shell.e2eCaughtUp ?? 0) + 1;
-    BrowserWindow.getAllWindows()[0]?.webContents.send("inf:devices:this-mac", {
+    BrowserWindow.getAllWindows()[0]?.webContents.send("gm:devices:this-mac", {
       role: "home",
       left: null,
       caughtUp: shell.e2eCaughtUp,
@@ -85,12 +85,12 @@ async function windowHearsNothing(app: ElectronApplication): Promise<() => Promi
     });
 }
 
-const firstmateState = (page: Page) => page.evaluate(() => window.heygm.conversation.state());
+const gmState = (page: Page) => page.evaluate(() => window.heygm.conversation.state());
 
 const lastTurn = (page: Page) => page.evaluate(() => window.heygm.conversation.lastTurn());
 
 /**
- * How often the first mate was handed the captain's words. A small question
+ * How often the GM was handed the person's words. A small question
  * the app asks another model quotes them too, on the same client program.
  */
 const times = (client: TailClient, words: string) =>
@@ -105,65 +105,65 @@ const times = (client: TailClient, words: string) =>
     );
   }).length;
 
-test("a message sent as a turn closes shows the first mate working until it is answered, handed over once", async ({
+test("a message sent as a turn closes shows the GM working until it is answered, handed over once", async ({
   seat,
 }, testInfo) => {
   const { app, page, mockProvider, homeDir, client } = seat;
   await closingTurn(seat);
-  const asked = `how is everyone doing? ${FM_SEAT_HOLD_MARKER}`;
+  const asked = `how is everyone doing? ${GM_SEAT_HOLD_MARKER}`;
   await say(page, asked);
   // The client took it in a turn of its own, whose next step waits on the model.
-  await expect.poll(() => mockProvider.heldFirstmate(), { timeout: 45_000 }).toBe(1);
+  await expect.poll(() => mockProvider.heldGm(), { timeout: 45_000 }).toBe(1);
   await windowShot(page, testInfo.outputPath("own-turn-working.png"));
-  await expect(mateBubble(page)).toHaveAttribute("data-state", "working");
+  await expect(gmBubble(page)).toHaveAttribute("data-state", "working");
 
   await linkComesBack(app);
   // The strip's message is read again too, so the round is drawn from the answers.
   await expect
     .poll(async () => (await lastTurn(page))?.you, { timeout: 15_000 })
-    .toContain(FM_SEAT_HOLD_MARKER);
+    .toContain(GM_SEAT_HOLD_MARKER);
   await windowShot(page, testInfo.outputPath("own-turn-after-reconnect.png"));
-  await expect(mateBubble(page)).toHaveAttribute("data-state", "working");
+  await expect(gmBubble(page)).toHaveAttribute("data-state", "working");
 
   // A later message joins that turn, and a card may name both.
-  await say(page, FM_SEAT_STEER_WORD);
+  await say(page, GM_SEAT_STEER_WORD);
   await expect
-    .poll(() => claudeQueued(homeDir, FM_SEAT_STEER_WORD), { timeout: 30_000 })
+    .poll(() => claudeQueued(homeDir, GM_SEAT_STEER_WORD), { timeout: 30_000 })
     .toBe(true);
   // The turn ends while the window hears nothing, so it goes on showing work.
   const hearAgain = await windowHearsNothing(app);
-  mockProvider.releaseHeldFirstmate();
-  await expect.poll(async () => (await firstmateState(page)).busy, { timeout: 45_000 }).toBe(false);
-  await expect(mateBubble(page)).toHaveAttribute("data-state", "working");
+  mockProvider.releaseHeldGm();
+  await expect.poll(async () => (await gmState(page)).busy, { timeout: 45_000 }).toBe(false);
+  await expect(gmBubble(page)).toHaveAttribute("data-state", "working");
   await hearAgain();
   await linkComesBack(app);
   // The new answer waits behind the card being read.
   await expect(pagerAt(page, 1, 2)).toBeVisible({ timeout: 45_000 });
-  await showCard(page, FM_SEAT_STEERED_TITLE);
-  await waitForFirstmateIdle(page);
+  await showCard(page, GM_SEAT_STEERED_TITLE);
+  await waitForGmIdle(page);
   await expect.poll(async () => (await lastTurn(page))?.reply?.text ?? "").not.toBe("");
-  await expect(mateBubble(page)).not.toHaveAttribute("data-state", "working");
+  await expect(gmBubble(page)).not.toHaveAttribute("data-state", "working");
   await windowShot(page, testInfo.outputPath("own-turn-answered.png"));
-  expect(times(client, FM_SEAT_HOLD_MARKER)).toBe(1);
-  expect(times(client, FM_SEAT_STEER_WORD)).toBe(1);
+  expect(times(client, GM_SEAT_HOLD_MARKER)).toBe(1);
+  expect(times(client, GM_SEAT_STEER_WORD)).toBe(1);
 });
 
 test("a message the client never took is handed over again and answered", async ({ seat }) => {
   const { page, mockProvider, homeDir, client } = seat;
   await closingTurn(seat, "exit");
-  await say(page, `how is everyone doing? ${FM_SEAT_HOLD_MARKER}`);
-  await expect.poll(() => mockProvider.heldFirstmate(), { timeout: 45_000 }).toBe(1);
-  expect(times(client, FM_SEAT_HOLD_MARKER)).toBe(2);
-  await expect(mateBubble(page)).toHaveAttribute("data-state", "working");
+  await say(page, `how is everyone doing? ${GM_SEAT_HOLD_MARKER}`);
+  await expect.poll(() => mockProvider.heldGm(), { timeout: 45_000 }).toBe(1);
+  expect(times(client, GM_SEAT_HOLD_MARKER)).toBe(2);
+  await expect(gmBubble(page)).toHaveAttribute("data-state", "working");
 
   // The mock provider answers a held step's turn once another message joins it.
-  await say(page, FM_SEAT_STEER_WORD);
+  await say(page, GM_SEAT_STEER_WORD);
   await expect
-    .poll(() => claudeQueued(homeDir, FM_SEAT_STEER_WORD), { timeout: 30_000 })
+    .poll(() => claudeQueued(homeDir, GM_SEAT_STEER_WORD), { timeout: 30_000 })
     .toBe(true);
-  mockProvider.releaseHeldFirstmate();
+  mockProvider.releaseHeldGm();
   await expect(pagerAt(page, 1, 2)).toBeVisible({ timeout: 45_000 });
-  await showCard(page, FM_SEAT_STEERED_TITLE);
-  await waitForFirstmateIdle(page);
-  expect(times(client, FM_SEAT_HOLD_MARKER)).toBe(2);
+  await showCard(page, GM_SEAT_STEERED_TITLE);
+  await waitForGmIdle(page);
+  expect(times(client, GM_SEAT_HOLD_MARKER)).toBe(2);
 });

@@ -92,7 +92,7 @@ export const asPrepared = (rows: FormModel[], view: CustomApiView): FormModel[] 
 /** After a failed Save, one press removes the lines whose check failed. */
 export function RemoveFailing({ count, onPress }: { count: number; onPress: () => void }) {
   return (
-    <button type="button" className="fm-custom-link" data-custom-remove-failing onClick={onPress}>
+    <button type="button" className="gm-custom-link" data-custom-remove-failing onClick={onPress}>
       {m.accountsCustomApiRemoveFailing({ count })}
     </button>
   );

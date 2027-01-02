@@ -3,9 +3,9 @@ import { directionChangeTextSchema } from "./directionText";
 
 /**
  * The knowledge browser's reads (docs/knowledge.md, "The browser"): what
- * the captain's window reads personal knowledge and standing directions in
- * every build. Personal entries live in the captain collection, directions
- * in the captain or exact project scope. Graphs and lists are bounded for
+ * the person's window reads personal knowledge and standing directions in
+ * every build. Personal entries live in the person collection, directions
+ * in the person or exact project scope. Graphs and lists are bounded for
  * a window, with totals saying how much a page left out. Reads never write
  * a record, declare a use or grant permission.
  */
@@ -58,7 +58,7 @@ export const knowledgeAttentionSchema = z.object({
 export type KnowledgeAttention = z.infer<typeof knowledgeAttentionSchema>;
 
 export const knowledgeCollectionSchema = z.object({
-  /** `captain` for the private collection, else the project's id. */
+  /** `person` for the private collection, else the project's id. */
   scope: scopeSchema,
   /** The project's name; empty for the private collection, which the browser names itself. */
   name: z.string(),
@@ -231,19 +231,19 @@ export const knowledgeFindingsSchema = z.discriminatedUnion("state", [
 export type KnowledgeFindings = z.infer<typeof knowledgeFindingsSchema>;
 
 /**
- * Where the captain's own words for one revision of a direction were heard
- * (docs/knowledge.md, "Heard from the captain"): this turn's words to the
- * first mate, their reply or click on a card, a line they typed in a task's
- * Crewmate tab, their standing reply on a task, or their own change in the
- * window. A revision without one was saved on the first mate's judgment, or
+ * Where the person's own words for one revision of a direction were heard
+ * (docs/knowledge.md, "Heard from the person"): this turn's words to the
+ * GM, their reply or click on a card, a line they typed in a task's
+ * Helper tab, their standing reply on a task, or their own change in the
+ * window. A revision without one was saved on the GM's judgment, or
  * before HeyGM kept these marks, and is no yes.
  */
 export const knowledgeDirectionHeardSchema = z.strictObject({
-  from: z.enum(["turn", "card", "crewmate-tab", "standing", "window"]),
+  from: z.enum(["turn", "card", "helper-tab", "standing", "window"]),
   /** The card's id and its title when it was heard, for `card`. */
   card: z.string().min(1).max(200).optional(),
   title: z.string().max(400).optional(),
-  /** The task's key, for `crewmate-tab` and `standing`. */
+  /** The task's key, for `helper-tab` and `standing`. */
   task: z.string().min(1).max(64).optional(),
 });
 export type KnowledgeDirectionHeard = z.infer<typeof knowledgeDirectionHeardSchema>;
@@ -251,7 +251,7 @@ export type KnowledgeDirectionHeard = z.infer<typeof knowledgeDirectionHeardSche
 /**
  * The task whose finish retires a direction (`DirectionsUntilTask`,
  * src/core/orchestrator/directionsUntilTask.ts): its id, and the key the
- * first mate and crew read.
+ * GM and studio read.
  */
 export const knowledgeDirectionUntilSchema = z.object({
   taskId: z.string().min(1),
@@ -259,9 +259,9 @@ export const knowledgeDirectionUntilSchema = z.object({
 });
 export type KnowledgeDirectionUntil = z.infer<typeof knowledgeDirectionUntilSchema>;
 
-/** A direction's until as the first mate and crew read it, or nothing when it has none. */
+/** A direction's until as the GM and studio read it, or nothing when it has none. */
 export function servedUntil(until: KnowledgeDirectionUntil | undefined): { until?: string } {
-  // i18n-exempt: served to the first mate and crew, never shown to a person
+  // i18n-exempt: served to the GM and studio, never shown to a person
   return until ? { until: `${until.key} is done` } : {};
 }
 
@@ -276,7 +276,7 @@ export const knowledgeDirectionRowSchema = z.object({
   authority: z.enum(["instruction", "advice"]),
   revision: z.number().int().positive(),
   updatedAt: z.number(),
-  /** Where the captain's words for the current revision were heard; absent when they were not. */
+  /** Where the person's words for the current revision were heard; absent when they were not. */
   heard: knowledgeDirectionHeardSchema.optional(),
   /** The task whose finish retires the direction; absent when nothing but a change retires it. */
   until: knowledgeDirectionUntilSchema.optional(),
@@ -330,13 +330,13 @@ export const knowledgeDirectionReadSchema = z.discriminatedUnion("state", [
 export type KnowledgeDirectionRead = z.infer<typeof knowledgeDirectionReadSchema>;
 
 /**
- * One change to a standing direction (`inf:knowledge:direction:set`), the
+ * One change to a standing direction (`gm:knowledge:direction:set`), the
  * app action catalog's `direction` line (src/shared/actions.ts): the
- * captain's window and the first mate's app_change ask this one channel
- * (INF-638). revise and retire check `expectedRevision` when it is given;
+ * person's window and the GM's app_change ask this one channel.
+ * revise and retire check `expectedRevision` when it is given;
  * the reason is kept in the direction's history. `heard` is the dispatcher's
- * to set from who asked, never the asker's: the captain's window, or the
- * captain's words the first mate cited and the host checked.
+ * to set from who asked, never the asker's: the person's window, or the
+ * person's words the GM cited and the host checked.
  */
 const directionChangeIdSchema = z.string().regex(/^(d:)?[a-z0-9][a-z0-9-]{0,63}$/);
 const directionChangeReasonSchema = z.string().min(1).max(400);
@@ -357,9 +357,9 @@ export const knowledgeDirectionChangeSchema = z.discriminatedUnion("op", [
     id: directionChangeIdSchema.optional(),
     text: directionChangeTextSchema,
     /**
-     * `captain` for First mate only, read by the first mate alone;
-     * `everywhere`, read by every crewmate in every project too; or one
-     * project's id, read by its crewmates too.
+     * `person` for GM only, read by the GM alone;
+     * `everywhere`, read by every helper in every project too; or one
+     * project's id, read by its helpers too.
      */
     scope: scopeSchema.optional(),
     until: directionChangeUntilSchema,
@@ -389,7 +389,7 @@ export type KnowledgeDirectionChange = z.infer<typeof knowledgeDirectionChangeSc
 export const knowledgeDirectionChangedSchema = z.object({
   op: z.enum(["add", "revise", "retire"]),
   direction: knowledgeDirectionRowSchema,
-  /** Whether the direction's previous revision was heard from the captain; absent on add. */
+  /** Whether the direction's previous revision was heard from the person; absent on add. */
   wasHeard: z.boolean().optional(),
 });
 export type KnowledgeDirectionChanged = z.infer<typeof knowledgeDirectionChangedSchema>;
@@ -446,7 +446,7 @@ export const knowledgeCheckSchema = z.object({
   verdict: z.enum(["supports", "contradicts", "inconclusive"]),
   method: z.string(),
   conditions: z.string(),
-  /** Who checked it: Firstmate, or a crewmate by its task. */
+  /** Who checked it: GM, or a helper by its task. */
   by: z.string(),
   at: z.number(),
   sources: z.array(knowledgeSourceSchema),

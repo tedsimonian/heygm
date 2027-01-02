@@ -78,7 +78,7 @@ describe("remote access by kind", () => {
   it("admits another computer only while its window or its work is allowed, and fixes the closed switch", () => {
     const { open, remoteAllows } = allowing("computer-windows", "work-computers");
     const { pairing } = pairingAt(remoteAllows);
-    const device = createKeyIdentity("Firstmate device");
+    const device = createKeyIdentity("GM device");
     const { link } = pairing.invite({ kind: "mac" });
     const claimed = claimMac(pairing, link, device);
     expect(claimed).toMatchObject({ ok: true });
@@ -109,7 +109,7 @@ describe("remote access by kind", () => {
     const { link } = pairing.invite({ kind: "view" });
     const phone = pairing.claim(
       { code: parsePairingLink(link).code, kind: "view", name: "Test iPhone", system: "ios" },
-      shown(createKeyIdentity("Firstmate device")),
+      shown(createKeyIdentity("GM device")),
     );
     expect(phone).toMatchObject({ ok: false, refused: "unknown" });
     expect(pairing.list()).toEqual([]);

@@ -16,7 +16,7 @@ import {
   world,
 } from "../../../tests/helpers/placedWorld";
 import { crossingTold, outcomeKind, waitsFor } from "../orchestrator/moveCrossing";
-import { crewmateEvidenceDir, crewmateTempDir } from "../paths";
+import { helperEvidenceDir, helperTempDir } from "../paths";
 
 // Intent: the crossing map's part of the plan for robust task moves: one list says what a
 // task's move to another computer does with each thing it holds on the computer it leaves,
@@ -71,21 +71,21 @@ async function firstMessageAfter(from: number): Promise<string> {
   return said(api.requests.slice(from).find((request) => said(request).includes("moved")));
 }
 
-it("waits for the crewmate's turn under way before a move starts", async () => {
+it("waits for the helper's turn under way before a move starts", async () => {
   const turn = gate();
   const { at, home, repo } = await startedThere("t-waits", [{ text: "Started.", held: turn.held }]);
   await at.start("t-waits", "Make the footer blue.", repo.id);
   await expect.poll(() => home.tasks.get("t-waits")?.activity).toBe("running");
 
-  expect(outcomeKind("crewTurn", "computer")).toBe("waits");
+  expect(outcomeKind("studioTurn", "computer")).toBe("waits");
   const asked = await home.supervisor.moves.requestComputerMove(
     "t-waits",
     RUNS_ON_THIS_MAC,
-    "captain",
+    "person",
   );
 
   expect(asked).toMatchObject({ ok: true });
-  expect(waitsFor("crewTurn", "computer")).toEqual({ m: "crewmateMoveTurnEnds" });
+  expect(waitsFor("studioTurn", "computer")).toEqual({ m: "helperMoveTurnEnds" });
   expect(asked.text).toContain("moves once its helper's current turn ends");
   expect(home.tasks.get("t-waits")?.deviceId).toBe(at.deviceId);
   turn.open();
@@ -100,12 +100,12 @@ it("carries a task's evidence across a move off a computer that runs work", asyn
   writeFileSync(join(at.folders("t-crosses").evidence, "footer.txt"), "the footer is blue\n");
 
   expect(outcomeKind("taskFolders", "computer")).toBe("crosses");
-  await home.supervisor.moves.requestComputerMove("t-crosses", RUNS_ON_THIS_MAC, "captain");
+  await home.supervisor.moves.requestComputerMove("t-crosses", RUNS_ON_THIS_MAC, "person");
   await moved(home, "t-crosses", RUNS_ON_THIS_MAC);
 
-  expect(
-    readFileSync(join(crewmateEvidenceDir(home.paths, "t-crosses"), "footer.txt"), "utf8"),
-  ).toBe("the footer is blue\n");
+  expect(readFileSync(join(helperEvidenceDir(home.paths, "t-crosses"), "footer.txt"), "utf8")).toBe(
+    "the footer is blue\n",
+  );
 });
 
 it("opens the conversation again on the computer the task moves to", async () => {
@@ -116,7 +116,7 @@ it("opens the conversation again on the computer the task moves to", async () =>
   const from = api.requests.length;
 
   expect(outcomeKind("conversation", "computer")).toBe("madeAgain");
-  await home.supervisor.moves.requestComputerMove("t-again", RUNS_ON_THIS_MAC, "captain");
+  await home.supervisor.moves.requestComputerMove("t-again", RUNS_ON_THIS_MAC, "person");
   await moved(home, "t-again", RUNS_ON_THIS_MAC);
 
   const first = await firstMessageAfter(from);
@@ -126,20 +126,20 @@ it("opens the conversation again on the computer the task moves to", async () =>
   expect(home.tasks.get("t-again")?.sessionFile).not.toBe(before);
 });
 
-it("leaves the temporary folder on the first mate's computer and names it to the new conversation", async () => {
+it("leaves the temporary folder on the GM's computer and names it to the new conversation", async () => {
   const { at, home, repo } = await startedThere("t-stays", [
     { text: "Started here." },
     { text: "Carrying on there." },
   ]);
   await at.start("t-stays", "Make the footer blue.", repo.id, "here");
   await expect.poll(() => home.tasks.get("t-stays")?.activity).toBe("idle");
-  const temp = crewmateTempDir(home.paths, "t-stays");
+  const temp = helperTempDir(home.paths, "t-stays");
   mkdirSync(temp, { recursive: true });
   writeFileSync(join(temp, "notes.txt"), "half a footer\n");
   const from = api.requests.length;
 
   expect(outcomeKind("temp", "home")).toBe("staysBehind");
-  await home.supervisor.moves.requestComputerMove("t-stays", at.deviceId, "captain");
+  await home.supervisor.moves.requestComputerMove("t-stays", at.deviceId, "person");
   await moved(home, "t-stays", at.deviceId);
 
   expect(readFileSync(join(temp, "notes.txt"), "utf8")).toBe("half a footer\n");
@@ -168,7 +168,7 @@ it("runs the task's stops on the computer it leaves and names what ended to the 
 
   expect(outcomeKind("stops", "computer")).toBe("ends");
   expect(outcomeKind("temp", "computer")).toBe("ends");
-  await home.supervisor.moves.requestComputerMove("t-ends", RUNS_ON_THIS_MAC, "captain");
+  await home.supervisor.moves.requestComputerMove("t-ends", RUNS_ON_THIS_MAC, "person");
   await moved(home, "t-ends", RUNS_ON_THIS_MAC);
 
   await expect.poll(() => existsSync(stopRan)).toBe(true);

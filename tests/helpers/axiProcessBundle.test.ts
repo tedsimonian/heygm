@@ -12,7 +12,7 @@ const peakGrewMib = (process.resourceUsage().maxRSS - peakBefore) / 1024;
 const BUILD_PEAK_MIB = 1_000;
 
 describe("the command process a Vitest run builds", () => {
-  // Intent: INF-17143's finding, fixed under the captain's standing direction
+  // Intent: An earlier task's finding, fixed under the person's standing direction
   // to fix defects on main: the run's first test to ask for the command
   // process waited out its whole build, and on a busy Linux runner that took
   // src/core/placed/placedCallbacks.test.ts past its 10 s limit.
@@ -25,7 +25,7 @@ describe("the command process a Vitest run builds", () => {
     expect(await Promise.race([asked, nextTurn])).toMatch(/axiProcess\.mjs$/);
   });
 
-  // Intent: INF-16717's finding, fixed under the captain's standing direction
+  // Intent: An earlier task's finding, fixed under the person's standing direction
   // to fix defects on main: src/core/placed/placedCallbacks.test.ts built the
   // command process six times in its own worker, whose heap reached the 2 GB
   // V8 gives Node on GitHub's macos-15 runner, and the worker died.

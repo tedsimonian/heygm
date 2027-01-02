@@ -4,7 +4,7 @@ import { KeptRecord, keptText } from "../keptRecord";
 /**
  * The local record of Claude sign-in renewals on this computer
  * (docs/claude-renew-probe.md, "The record"): one JSON line per renewal,
- * the newest `RENEWAL_RECORD_MAX` kept. It is read by a person or a crewmate
+ * the newest `RENEWAL_RECORD_MAX` kept. It is read by a person or a helper
  * looking into why a renewal did not renew, and is never sent anywhere
  * (docs/sharing.md, "What the app reads and never sends").
  *

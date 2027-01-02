@@ -9,10 +9,10 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * Card alerts on Android (INF-11631, following the plan INF-10380 and docs/phone-push.md, "An Android phone"): the
+ * Card alerts on Android (following the plan of an earlier task and docs/phone-push.md, "An Android phone"): the
  * phone opens each FCM message with each kept computer's key, posts the card's words, cancels alerts by push id, hands
  * each computer that lists `phone-push-fcm` an FCM registration, and reads its computers afresh once FCM dropped what it
- * kept (review INF-11671, finding F1). Data: the sealed pushes and letters the computer's own sealing and the iPhone's
+ * kept (review an earlier task). Data: the sealed pushes and letters the computer's own sealing and the iPhone's
  * made (`PhonePush.json`, `PhonePushLetters.json`), opened with the keys they were sealed under.
  */
 class PhonePushesTest {
@@ -61,7 +61,7 @@ class PhonePushesTest {
 
     private fun card(id: String, title: String, seen: Boolean = false, past: Boolean = false, awaiting: String? = null): PhoneCard =
         PhoneCard.read(json(mapOf(
-            "id" to id, "title" to title, "author" to "firstmate", "body" to "<p>Three dates fit; pick one.</p>", "actions" to emptyList<Any>(),
+            "id" to id, "title" to title, "author" to "gm", "body" to "<p>Three dates fit; pick one.</p>", "actions" to emptyList<Any>(),
             "lifecycleId" to "$id-life", "currentUpdateId" to "$id-update", "currentUpdateSeen" to seen,
             "ending" to if (past) mapOf("kind" to "answered") else null, "awaiting" to awaiting,
         )))
@@ -84,7 +84,7 @@ class PhonePushesTest {
         return PhoneGlance.of(PhoneGlance.Computer(studio.pin, studio.name), PhoneBoard.read(focus["board"]!!), PhoneCard.list(focus["cards"]!!), at, null)
     }
 
-    // INF-7419 (docs/phone-push.md, "What the widget is told"): a card push and a withdrawal carry the widget's facts of
+    // An earlier task (docs/phone-push.md, "What the widget is told"): a card push and a withdrawal carry the widget's facts of
     // their computer, which read as the app's own record of the same board, named for the computer whose key opened them;
     // an older computer's push carries none.
     @Test fun opensTheWidgetsFactsOfTheComputerThatSealedIt() {
@@ -187,7 +187,7 @@ class PhonePushesTest {
     }
 
     /**
-     * Review INF-12205 F5, the brief's "on a new token re-register and write renew letters": FCM starts the app in the
+     * Review an earlier task F5, the brief's "on a new token re-register and write renew letters": FCM starts the app in the
      * background to hand a new token or the grant, before anything read Android's setting.
      */
     @Test fun aTokenOrGrantHandedToAProcessStartedInTheBackgroundStillAsksAndLetters() = runTest {
@@ -202,7 +202,7 @@ class PhonePushesTest {
         PhonePushes(outside.effects).grantArrived(grant)
         val (letterPath, letter) = outside.posted.last()
         assertEquals(PhonePushes.LETTER, letterPath)
-        // Review INF-12205 F13: a second fresh process gets the grant, and the letter pairs it with the token it was made for.
+        // Review an earlier task F13: a second fresh process gets the grant, and the letter pairs it with the token it was made for.
         val renewed = PhonePushSeal.openLetter(letter["sealed"].text!!, studio.key)!!
         assertEquals(listOf(token, grant), listOf(renewed["token"].text, renewed["grant"].text))
         assertEquals(token, outside.held!!.token)

@@ -80,7 +80,7 @@ export function writeMoveRecord(dir: string, record: MoveRecord): void {
 }
 
 /**
- * Retires the older folder (src/core/storage/retiredProfile.ts): Firstmate
+ * Retires the older folder (src/core/storage/retiredProfile.ts): GM
  * 3000 never opens it again, and it stays as it was, the move's recovery
  * copy. The marker names where the work went.
  */

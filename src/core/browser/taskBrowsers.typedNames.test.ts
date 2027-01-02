@@ -4,11 +4,11 @@ import { TYPED, typedNamesNodes } from "../../../tests/helpers/typedNamesPage";
 import type { BrowserNode } from "./outline";
 
 /**
- * Text the captain typed into a field never reads back through the name of
- * what holds the field (docs/task-browser.md, "A signed-in page"). INF-17734:
+ * Text the person typed into a field never reads back through the name of
+ * what holds the field (docs/task-browser.md, "A signed-in page"). An earlier task:
  * the browser names a radio labelled `Other: [box]` by what was typed in the
- * box, so a password typed there read to the crewmate on the radio's line.
- * Every way a crewmate or Point at reads a page, over the host's reading of a
+ * box, so a password typed there read to the helper on the radio's line.
+ * Every way a helper or Point at reads a page, over the host's reading of a
  * real one. That no other pairing of control, label and field leaks is
  * tests/e2e/task-browser-typed-names.spec.ts's, on the engine itself.
  */
@@ -24,7 +24,7 @@ beforeAll(async () => {
   ]);
 });
 
-/** The page in a task's browser, with `handBack` once the captain held it and handed it back. */
+/** The page in a task's browser, with `handBack` once the person held it and handed it back. */
 async function opened({ handBack = true, shown = nodes } = {}) {
   const h = harness();
   const browser = h.browsers.forTask("t1");
@@ -51,7 +51,7 @@ const outlineOf = (text: string) =>
     .map((line) => line.replace(/ \[g\d+:e\d+\]/, "").trim());
 
 describe('typed text in the name of what holds it (docs/task-browser.md, "A signed-in page")', () => {
-  it("reads each name with the site's own words, and the captain's text hidden in its place", async () => {
+  it("reads each name with the site's own words, and the person's text hidden in its place", async () => {
     const { browser } = await opened();
     const read = await browser.inspect({ full: true });
     expect(outlineOf(read.text)).toEqual([
@@ -119,7 +119,7 @@ describe('typed text in the name of what holds it (docs/task-browser.md, "A sign
     const read = await said(browser.inspect({ full: true }));
     const refs = [...read.matchAll(/^ *(?:radio|button|checkbox|combobox) .*\[(g\d+:e\d+)\]/gm)];
     expect(refs).toHaveLength(12);
-    // What the captain's view says the crewmate did last names the control too.
+    // What the person's view says the helper did last names the control too.
     const did: string[] = [];
     for (const ref of refs.map((match) => match[1] as string)) {
       expect(typedIn(await said(browser.inspect({ ref })))).toEqual([]);
@@ -158,7 +158,7 @@ describe('typed text in the name of what holds it (docs/task-browser.md, "A sign
     expect(page.effects).not.toContain("capture");
   });
 
-  it("still reads what the crewmate typed itself, in the name as in the field", async () => {
+  it("still reads what the helper typed itself, in the name as in the field", async () => {
     const { browser } = await opened();
     const read = await browser.inspect({ full: true });
     const ref = /spinbutton "Days" \[(g\d+:e\d+)\]/.exec(read.text)?.[1] as string;
@@ -169,7 +169,7 @@ describe('typed text in the name of what holds it (docs/task-browser.md, "A sign
     expect(typedIn(after.join("\n"))).toEqual([TYPED.days]);
   });
 
-  it("reads every name as the browser gives it on a page the captain never held", async () => {
+  it("reads every name as the browser gives it on a page the person never held", async () => {
     const { browser } = await opened({ handBack: false });
     const read = await browser.inspect({ full: true });
     expect(outlineOf(read.text)).toContain(`radio "Use my password: ${TYPED.password}" (checked)`);

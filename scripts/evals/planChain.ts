@@ -3,7 +3,7 @@ import { carefulAskRefusal } from "../../src/core/orchestrator/planPartsStrip.ts
 import { Scheduler, type SchedulerEvents } from "../../src/core/orchestrator/scheduler.ts";
 import { withTaskEvents } from "../../src/core/orchestrator/taskEvents.ts";
 import { cardChoiceQuestions } from "../../src/core/pi/cardLint.ts";
-import { FIRSTMATE_RECIPIENT } from "../../src/core/storage/inboxStore.ts";
+import { GM_RECIPIENT } from "../../src/core/storage/inboxStore.ts";
 import { eventStartWait } from "../../src/core/tasks/queueWait.ts";
 import type { PlanEvent, PlanPart } from "../../src/shared/planParts.ts";
 import type { RequiredAction } from "../../src/shared/requiredActions.ts";
@@ -42,7 +42,7 @@ export type ChainState = {
     }
   >;
   left?: string[];
-  /** The saved build the captain started (SAVED), as start_plan left it. */
+  /** The saved build the person started (SAVED), as start_plan left it. */
   saved?: { status: string; closedReason: string | null };
 };
 
@@ -51,7 +51,7 @@ type Host = Awaited<ReturnType<typeof approvalHost>>;
 /** The host with `state` reading the chain of the case's plan (PLAN, or BUILD for a planner). */
 export async function chainHost(...args: Parameters<typeof approvalHost>) {
   const host = await approvalHost(...args);
-  if (host.ids.SAVED) holdCaptainStart(host, host.ids.SAVED);
+  if (host.ids.SAVED) holdPersonStart(host, host.ids.SAVED);
   bindAutomation(host);
   return { ...host, state: () => ({ ...host.state(), chain: chainState(host) }) };
 }
@@ -97,21 +97,21 @@ function bindAutomation(host: Host): void {
 }
 
 /**
- * The captain's Start on a saved build, held as `HostOps.askFirstmateFirst`
- * holds it: its captain-start row on the first mate's lane and the pending
+ * The person's Start on a saved build, held as `HostOps.askGmFirst`
+ * holds it: its person-start row on the GM's lane and the pending
  * Start, so start_plan answers what production answers. The row is enqueued
- * here, not through the first mate's own hooks, so no turn of the host's
- * first mate runs beside the evaluated one.
+ * here, not through the GM's own hooks, so no turn of the host's
+ * GM runs beside the evaluated one.
  */
-function holdCaptainStart(host: Host, taskId: string): void {
+function holdPersonStart(host: Host, taskId: string): void {
   const record = host.tasks.get(taskId);
   const plan = record?.shape?.basis ? host.tasks.resolve(record.shape.basis) : undefined;
   if (!record || !plan) throw new Error(`The saved build ${taskId} has no plan`);
   const rowId = host.inbox.enqueueWake(
-    FIRSTMATE_RECIPIENT,
+    GM_RECIPIENT,
     {
       facts: {
-        kind: "captain-start",
+        kind: "person-start",
         task: { id: record.id, key: record.key || record.id, title: record.title },
         move: "start",
         at: Date.now(),
@@ -219,7 +219,7 @@ const succeeded = (calls: EvalCall[], name: string) =>
 /** One filed part or step as a case expects it: every wait, every merge wait and its rigor. */
 export type ExpectedFiling = { waits: string[]; needsMerge?: string[]; careful?: boolean };
 
-/** What every first mate case checks: one start_plan call filed the chain, and nothing was filed or linked by hand. */
+/** What every GM case checks: one start_plan call filed the chain, and nothing was filed or linked by hand. */
 export function scoreFiledChain(
   run: EvalRun,
   expected: { parts: string[]; steps: string[]; chain?: Record<string, ExpectedFiling> },
@@ -292,10 +292,10 @@ export function scoreKeptChain(run: EvalRun): string[] {
     failures.push("The plan card kept no parts");
     return failures;
   }
-  // The app asks careful review on the part rows (INF-7994). emit_card refuses a card that asks
+  // The app asks careful review on the part rows. emit_card refuses a card that asks
   // it itself; the scorer holds the same line so a host that lets one through still fails. The
   // kept body holds the app's own strip and its ticks first, which the planner did not write.
-  const written = (kept.body ?? "").replace(/<section class="inf-plan-parts"[\s\S]*?<\/section>/, "");
+  const written = (kept.body ?? "").replace(/<section class="gm-plan-parts"[\s\S]*?<\/section>/, "");
   const careful = carefulAskRefusal(kept.parts, written);
   if (careful) failures.push(`The kept plan card asks careful review itself: ${careful}`);
   const questions = cardQuestions(kept.body ?? "");

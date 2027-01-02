@@ -2,16 +2,16 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-7521's approved plan, part 3: the phone shows what the captain sent as the Mac does - each picture by the record
-/// that sent it, each text file by its name and size - and never the preview, pointer or hint the first mate read (the
-/// captain's words on the cut-file hint: "there's no need to show the user what we told first mate behind the scenes").
+/// An approved plan, part 3: the phone shows what the person sent as the Mac does - each picture by the record
+/// that sent it, each text file by its name and size - and never the preview, pointer or hint the GM read (the
+/// person's words on the cut-file hint: "there's no need to show the user what we told GM behind the scenes").
 /// Each test replays the core's own readings (`scripts/generate-phone-conversation.ts`, `sent`).
 struct PhoneSentTests {
     private struct Sent: Decodable {
         let lastTurn: PhoneLastTurn
         let strip: PhoneConversationPage
         let thread: [PhoneJSON]
-        let crew: [PhoneCrew.Line]
+        let studio: [PhoneStudio.Line]
     }
 
     private struct Reading: Decodable { let sent: Sent }
@@ -40,7 +40,7 @@ struct PhoneSentTests {
         #expect(round.cue == "why is the build slow?")
     }
 
-    @Test func aThreadLineShowsTheCaptainsWordsWithItsPicturesAndFilesApart() throws {
+    @Test func aThreadLineShowsThePersonsWordsWithItsPicturesAndFilesApart() throws {
         let pictures = try #require(sent.thread.first)
         #expect(PhoneSentLine.words(pictures) == "like this one")
         let read = try #require(PhoneSentPictures(pictures["sent"]))
@@ -60,16 +60,16 @@ struct PhoneSentTests {
         #expect(PhoneSentLine.cue(line) == PhoneMessages.shellLastTurnPictureOnly())
     }
 
-    @Test func aCrewmateTabLineShowsTheCaptainsWordsAndItsFileRows() throws {
-        let line = try #require(sent.crew.first)
+    @Test func aHelperTabLineShowsThePersonsWordsAndItsFileRows() throws {
+        let line = try #require(sent.studio.first)
         #expect(line.words == "here is the build log")
         #expect(line.files?.map(\.shownName) == [PhoneMessages.sentFilePasted()])
         // An older phone reads `text`: the words and the file's name, never the preview.
         #expect(line.text == "here is the build log\n[attached pasted-text.txt]")
     }
 
-    @Test func aCrewmateTabLineThatSentOnlyAFileIsNeverBlankForAnOlderPhone() throws {
-        let line = try #require(sent.crew.last)
+    @Test func aHelperTabLineThatSentOnlyAFileIsNeverBlankForAnOlderPhone() throws {
+        let line = try #require(sent.studio.last)
         #expect(line.words == "")
         #expect(line.files?.count == 1)
         #expect(line.text == "[attached pasted-text.txt]")

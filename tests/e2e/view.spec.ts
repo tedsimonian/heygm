@@ -17,11 +17,11 @@ import { userInfo } from "node:os";
 import { dirname, join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { JoinedHome } from "../../src/core/devices/joinedHome";
-import { joinHome } from "../../src/core/helper/join";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { joinHome } from "../../src/core/workMode/join";
 import {
   backWords,
   changesOffWords,
@@ -45,9 +45,9 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { openDevices, selectDevice } from "./deviceFixtures";
-import { chooseWhereFirstMateLives } from "./firstLaunch";
+import { chooseWhereGmLives } from "./firstLaunch";
 import { cardBody } from "./frames";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import { encodePng } from "./pictureFixtures";
@@ -74,7 +74,7 @@ import {
 
 /**
  * The app as a view of another Mac (docs/view.md), as two people's Macs see
- * it: a second app joins Firstmate on the first with a pasted link at its
+ * it: a second app joins GM on the first with a pasted link at its
  * own first launch, then shows that Mac's cards with their pictures, its
  * feed and its tasks; an answer in either app shows in the other; a button
  * that opens Devices opens that Mac's Devices here and makes its link; while
@@ -84,7 +84,7 @@ import {
  * first launch. A file given to the view goes to that Mac with the message
  * when it is a picture or text, and is refused otherwise, since a path on
  * this Mac means nothing there. Both apps run on this Mac, each with its own
- * data, and the Mac where Firstmate lives makes the link as its Devices tab
+ * data, and the Mac where GM lives makes the link as its Devices tab
  * does (devices-links.spec.ts drives that tab and its card).
  */
 
@@ -94,7 +94,7 @@ const HARBOUR_CHART = "The harbour chart";
 const INVITE_CARD = "Connect your iMac";
 /** The host's sign-in card for the home's Claude account, in the host's own words. */
 const SIGN_IN_CARD = needsReauthCopy("Claude", "Work");
-/** Settings sections that stay on the Mac where Firstmate lives, by id. */
+/** Settings sections that stay on the Mac where GM lives, by id. */
 const HOME_ONLY_SECTIONS = ["observe"] as const;
 
 function seedCard(
@@ -102,7 +102,7 @@ function seedCard(
   card: Pick<Card, "id" | "title" | "body" | "actions"> & Partial<Card>,
 ) {
   store.upsert({
-    author: "firstmate",
+    author: "gm",
     priority: 50,
     meta: "harbour",
     status: "ready",
@@ -112,7 +112,7 @@ function seedCard(
 }
 
 /**
- * The Mac where Firstmate lives, before it starts: a task, two choices, a
+ * The Mac where GM lives, before it starts: a task, two choices, a
  * card with a picture, and two cards whose buttons open Settings there.
  */
 function seedHome(dir: string) {
@@ -149,7 +149,7 @@ function seedHome(dir: string) {
       { id: "south", label: "South Basin", default: true },
     ],
   });
-  // Two buttons that open Settings there, as the host builds them: Firstmate's
+  // Two buttons that open Settings there, as the host builds them: GM's
   // offer to connect a Mac, and its own card when an account needs signing in.
   seedCard(cards, {
     id: "invite",
@@ -184,7 +184,7 @@ function seedHome(dir: string) {
   });
   db.close();
   // The home's own copy of the picture, where the card picture host keeps it.
-  const folder = join(dir, "crewmates", PICTURE_TASK, "cards");
+  const folder = join(dir, "helpers", PICTURE_TASK, "cards");
   mkdirSync(folder, { recursive: true });
   writeFileSync(
     join(folder, PICTURE),
@@ -199,7 +199,7 @@ const feedTexts = (page: Page) =>
 const topLine = (page: Page) => page.locator("[data-remote-control]");
 
 /**
- * A task's page with the Name field its crewmate fills, a Town field only the captain types
+ * A task's page with the Name field its helper fills, a Town field only the person types
  * into, and a button that answers with both and keeps the visitor signed in
  * with a cookie, which a remembered sign-in saves.
  */
@@ -277,7 +277,7 @@ function said(words: string | null): string {
 }
 /** What the record this app holds itself is made of, for "keeps no record". */
 const recordFiles = (dir: string) =>
-  ["firstmate.db", "firstmate.db-wal"].map((file) => {
+  ["gm.db", "gm.db-wal"].map((file) => {
     try {
       const stat = statSync(join(dir, file));
       return `${file}:${stat.size}:${stat.mtimeMs}`;
@@ -286,14 +286,14 @@ const recordFiles = (dir: string) =>
     }
   });
 
-test("a second Mac joins at its first launch, controls this Firstmate, rides out its restart, and leaves", async () => {
-  // Three launches of the Mac where Firstmate lives or the one that joins it.
+test("a second Mac joins at its first launch, controls this GM, rides out its restart, and leaves", async () => {
+  // Three launches of the Mac where GM lives or the one that joins it.
   test.setTimeout(180_000);
   const homeDir = scratchDir("heygm-view-home-");
   seedHome(homeDir);
   const proEnv = { HEYGM_DEVICE_NAME: "MacBook Pro" };
   const airEnv = { HEYGM_DEVICE_NAME: "MacBook Air" };
-  /** The Mac where Firstmate lives as the view sees it, for the words the view says of it. */
+  /** The Mac where GM lives as the view sees it, for the words the view says of it. */
   const seenPro = (contact: ViewMac["contact"], heardAt: number | null = null): ViewMac => ({
     role: "view",
     name: proEnv.HEYGM_DEVICE_NAME,
@@ -304,7 +304,7 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
     heardAt,
     caughtUp: 0,
   });
-  // One mock provider for both runs of the Mac where Firstmate lives, so
+  // One mock provider for both runs of the Mac where GM lives, so
   // every request it ever got can be read at the end.
   const provider = await startMockProvider();
   let pro: LaunchedApp = await launchApp({
@@ -315,12 +315,12 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
   let air: LaunchedApp | undefined;
   try {
     await test.step("joins with the link pasted at its own first launch", async () => {
-      // The captain's own link, as Settings -> Devices makes it.
+      // The person's own link, as Settings -> Devices makes it.
       const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
       air = await launchApp({ env: airEnv });
       const { page } = air;
       await expect(page.locator('[data-first-run-gate="open"]')).toBeVisible();
-      await chooseWhereFirstMateLives(page, "running");
+      await chooseWhereGmLives(page, "running");
       await page.locator("[data-join-chip]").click();
       const field = page.getByLabel(`The link from your other ${COMPUTER.one}`);
       await field.fill("https://example.com/join");
@@ -346,7 +346,7 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
       await expect
         .poll(() => feedTexts(pro.page))
         .toContain(deviceJoinedLine({ name: "MacBook Air", kind: "view" }));
-      // Its app tells this Mac its version, which Devices lists (INF-5372's plan, piece 1).
+      // Its app tells this Mac its version, which Devices lists (a plan, piece 1).
       const version = await pro.app.evaluate(({ app }) => app.getVersion());
       const listed = async () => (await pro.page.evaluate(() => window.heygm.devices.list()))[0];
       await expect
@@ -373,13 +373,13 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
       await expect
         .poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth))
         .toBe(48);
-      // That Mac's own line names it where it says this computer (docs/view.md, "The first mate's own words").
+      // That Mac's own line names it where it says this computer (docs/view.md, "The GM's own words").
       expect(await feedTexts(page)).toContain(
         hereAs(deviceJoinedLine({ name: "MacBook Air", kind: "view" }), proEnv.HEYGM_DEVICE_NAME),
       );
       const board = await page.evaluate(() => window.heygm.tasks.board());
       expect(board.tasks.map((task) => task.title)).toContain("Chart the harbour");
-      // Its computers are that Mac's, asked there (INF-1352's plan, piece 2).
+      // Its computers are that Mac's, asked there (a plan, piece 2).
       expect((await page.evaluate(() => window.heygm.devices.list())).map((d) => d.name)).toEqual([
         "MacBook Air",
       ]);
@@ -527,7 +527,7 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
 });
 
 test("a file given on the Mac that controls goes with the message up to 25 MB, and one over it is refused", async () => {
-  // Two launches: the Mac where Firstmate lives and the one that joins it.
+  // Two launches: the Mac where GM lives and the one that joins it.
   // A view whose home lists message-any-files takes any file up to 25 MB, and this
   // view-only Mac refuses one over it (docs/view.md, "What the window asks").
   test.setTimeout(120_000);
@@ -599,7 +599,7 @@ test("a file given on the Mac that controls goes with the message up to 25 MB, a
       const words = sent() ?? "";
       expect(words).toContain("Use these for the chart");
       expect(words).toContain("[attached file: Harbour survey.pdf,");
-      // The text's full copy is kept on the Mac where Firstmate lives, where its crewmates read it.
+      // The text's full copy is kept on the Mac where GM lives, where its helpers read it.
       const pointer = /full text: (\S+\.txt)\]/.exec(words)?.[1] ?? "";
       expect(existsSync(pointer)).toBe(true);
       expect(realpathSync(dirname(pointer))).toBe(realpathSync(join(homeDir, "overflow")));
@@ -652,9 +652,9 @@ test("a file given on the Mac that controls goes with the message up to 25 MB, a
   }
 });
 
-test("a Mac joined at its first launch also runs that Mac's work, and one a command added opens Firstmate to control it with no new link", async () => {
+test("a Mac joined at its first launch also runs that Mac's work, and one a command added opens GM to control it with no new link", async () => {
   test.setTimeout(180_000);
-  // The Mac where Firstmate lives takes every app that joins it for another
+  // The Mac where GM lives takes every app that joins it for another
   // Mac, as two Macs would be; this Mac stands in for both.
   const pro = await launchApp({
     env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" },
@@ -663,15 +663,15 @@ test("a Mac joined at its first launch also runs that Mac's work, and one a comm
     (await pro.page.evaluate(() => window.heygm.devices.list())).find(
       (device) => device.name === name,
     );
-  const runs: HelperRun[] = [];
+  const runs: WorkModeRun[] = [];
   let air: LaunchedApp | undefined;
   let mini: LaunchedApp | undefined;
   try {
-    await test.step("a link pasted at first launch adds a Mac that controls this Firstmate and runs its work", async () => {
+    await test.step("a link pasted at first launch adds a Mac that controls this GM and runs its work", async () => {
       const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
       air = await launchApp({ env: { HEYGM_DEVICE_NAME: "MacBook Air" } });
       const { page } = air;
-      await chooseWhereFirstMateLives(page, "running");
+      await chooseWhereGmLives(page, "running");
       await page.locator("[data-join-chip]").click();
       await page.getByLabel(`The link from your other ${COMPUTER.one}`).fill(invite.link);
       await page.getByRole("button", { name: "Continue" }).click();
@@ -696,7 +696,7 @@ test("a Mac joined at its first launch also runs that Mac's work, and one a comm
       // its window, and a project may be set to run on it.
       const workDir = join(air.userDataDir, "work");
       expect(new JoinedHome(workDir).read()?.grant.kind).toBe("mac");
-      const started = startHelper({
+      const started = startWorkMode({
         dataDir: workDir,
         say: () => {},
         retryMs: [50],
@@ -717,7 +717,7 @@ test("a Mac joined at its first launch also runs that Mac's work, and one a comm
       expect(await listed("MacBook Air")).toMatchObject({ tasks: 0, runs: [] });
     });
 
-    await test.step("a Mac a command added opens Firstmate there and controls this one, with no new link", async () => {
+    await test.step("a Mac a command added opens GM there and controls this one, with no new link", async () => {
       const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
       // The command's join, as it runs in Terminal there, with its yes.
       const workDir = join(scratchDir("heygm-view-mini-"), "work");
@@ -731,7 +731,7 @@ test("a Mac joined at its first launch also runs that Mac's work, and one a comm
       expect(joined).toMatchObject({ ok: true, grant: { kind: "mac" } });
 
       mini = await launchApp({
-        env: { HEYGM_DEVICE_NAME: "Mac mini", HEYGM_HELPER_DATA_DIR: workDir },
+        env: { HEYGM_DEVICE_NAME: "Mac mini", HEYGM_WORK_MODE_DATA_DIR: workDir },
       });
       const { page } = mini;
       await expect(topLine(page)).toHaveAttribute("data-remote-control", "in-reach");
@@ -757,11 +757,11 @@ test("a Mac joined at its first launch also runs that Mac's work, and one a comm
   }
 });
 
-// INF-1352's plan, piece 3, checked by: "The view journey takes over a task's browser from the
+// A plan, piece 3, checked by: "The view journey takes over a task's browser from the
 // second app and types into it." Any view watches a task's browser as pictures over the
 // connection, takes control there, and sends its presses back.
 test("a Mac that controls another takes over a task's browser there and types into its page", async () => {
-  // Two launches, and a crewmate's run that opens its browser on a page.
+  // Two launches, and a helper's run that opens its browser on a page.
   test.setTimeout(180_000);
   const site = createServer((_request, response) => {
     response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
@@ -805,18 +805,16 @@ test("a Mac that controls another takes over a task's browser there and types in
         .locator(`${SHOWN_ENTRY} [data-card-attachment="browser"]`)
         .getByRole("button", { name: MOCK_BROWSER_BUTTON })
         .click();
-      // The crewmate's turn has ended, so nobody drives the page it left open.
+      // The helper's turn has ended, so nobody drives the page it left open.
       await expect(view).toHaveAttribute("data-browser-state", "nobody");
       await expect.poll(async () => (await canvasReading(page)).frames).toBeGreaterThan(0);
     });
 
     await test.step("Take control hands the page to this Mac, and what it types reaches the page there", async () => {
       await view.getByRole("button", { name: m.cardPageTake() }).click();
-      await expect(view).toHaveAttribute("data-browser-state", "captain");
-      await expect
-        .poll(async () => (await detail())?.browser)
-        .toMatchObject({ control: "captain" });
-      // The crewmate filled Name; Town is the captain's alone, typed from this Mac.
+      await expect(view).toHaveAttribute("data-browser-state", "person");
+      await expect.poll(async () => (await detail())?.browser).toMatchObject({ control: "person" });
+      // The helper filled Name; Town is the person's alone, typed from this Mac.
       await typeOnPage(pro.app, page, task.id, siteUrl, "town", "Leeds");
       await expect.poll(() => pageSays(pro.app, siteUrl, "town", "value")).toBe("Leeds");
       await clickOnPage(pro.app, page, task.id, siteUrl, "send");
@@ -824,13 +822,13 @@ test("a Mac that controls another takes over a task's browser there and types in
     });
 
     await test.step("Return control hands the page back, and a page that was no sign-in request keeps nothing on either Mac", async () => {
-      // Only a sign-in request opens the kept profile (INF-4585), so no rule for later tasks is asked.
+      // Only a sign-in request opens the kept profile, so no rule for later tasks is asked.
       await expect(view.locator("[data-browser-sharing]")).toBeVisible();
       await expect(view.locator("[data-browser-rule]")).toHaveCount(0);
       await view.getByRole("button", { name: m.cardPageGive() }).click();
       await expect.poll(async () => (await detail())?.browser).toMatchObject({ returned: true });
       const returned = (await detail())?.browser;
-      expect(returned).not.toMatchObject({ control: "captain" });
+      expect(returned).not.toMatchObject({ control: "person" });
       expect(returned).not.toHaveProperty("saved");
       expect(existsSync(join(pro.userDataDir, "web-sign-ins"))).toBe(false);
       expect(existsSync(join((air as LaunchedApp).userDataDir, "web-sign-ins"))).toBe(false);

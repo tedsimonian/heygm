@@ -33,8 +33,8 @@ function harbour() {
           index === 0
             ? `<p>${title}.</p>`
             : `<p>${title}</p><time data-local-time datetime="2026-12-04T13:00:00Z"></time><script>const time = document.querySelector('[data-local-time]'); time.textContent = new Date(time.dateTime).toLocaleString();</script>`,
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority: 25,
         status: "ready",
         actions: [],
@@ -50,7 +50,7 @@ function harbour() {
 // Delay only the real IPC reads that release a drawing, never the renderer clock.
 async function holdRead(app: ElectronApplication, gate: { titles: string[] } | { taskId: string }) {
   await app.evaluate(({ ipcMain }, gate) => {
-    const channel = "titles" in gate ? "inf:frames:mount" : "inf:tasks:detail";
+    const channel = "titles" in gate ? "gm:frames:mount" : "gm:tasks:detail";
     const handlers = (
       ipcMain as typeof ipcMain & {
         _invokeHandlers: Map<string, Parameters<typeof ipcMain.handle>[1]>;
@@ -78,7 +78,7 @@ async function holdRead(app: ElectronApplication, gate: { titles: string[] } | {
     });
 }
 
-// INF-7928, option 2: preview the destination dimly without moving the unread cues off the held note.
+// Preview the destination dimly without moving the unread cues off the held note.
 test("the pager previews pending destinations while unread cues follow the held drawing", async () => {
   const { userDataDir } = harbour();
   const { app, page, close } = await launchApp({ userDataDir });
@@ -164,7 +164,7 @@ async function observeOutgoingMove(page: Page, holdArrivalOf?: string) {
   return () => page.evaluate(() => (window as Window & { pagerMove?: string }).pagerMove);
 }
 
-// INF-7928 keeps New a jump: the first press excludes the drawing, not the pending arrow target.
+// An earlier task keeps New a jump: the first press excludes the drawing, not the pending arrow target.
 test("New and its shortcut jump through unread destinations from the held drawing", async () => {
   const { userDataDir } = harbour();
   const { app, page, close } = await launchApp({ userDataDir });
@@ -247,7 +247,7 @@ test("the New shortcut crossfades to the only unread pending note", async () => 
   }
 });
 
-// INF-8318: a read destination does not update the shell's New pass when it draws.
+// A read destination does not update the shell's New pass when it draws.
 test("open command search follows the visible note before arrival completes", async () => {
   const { userDataDir } = harbour();
   const { app, page, close } = await launchApp({ userDataDir });
@@ -264,8 +264,8 @@ test("open command search follows the visible note before arrival completes", as
     const release = await holdRead(app, { titles: [fees] });
     // Leave the booking unread without suppressing the renderer's drawn-note report.
     await app.evaluate(({ ipcMain }) => {
-      ipcMain.removeHandler("inf:app:healthcheck");
-      ipcMain.handle("inf:app:healthcheck", () => new Promise(() => {}));
+      ipcMain.removeHandler("gm:app:healthcheck");
+      ipcMain.handle("gm:app:healthcheck", () => new Promise(() => {}));
     });
     await page.reload();
     await untilWindowCommands(page);
@@ -301,7 +301,7 @@ test("open command search follows the visible note before arrival completes", as
   }
 });
 
-// INF-8159: a Tasks jump that replaces a pending arrow keeps its own crossfade.
+// A Tasks jump that replaces a pending arrow keeps its own crossfade.
 test("a Tasks jump supersedes the slide of a held arrow destination", async () => {
   const { userDataDir, task } = harbour();
   const { app, page, close } = await launchApp({ userDataDir });
@@ -325,7 +325,7 @@ test("a Tasks jump supersedes the slide of a held arrow destination", async () =
   }
 });
 
-// INF-7928 applies to shell-held entries as well as live cards.
+// An earlier task applies to shell-held entries as well as live cards.
 test("paging back to a task record dims its number until its detail draws", async () => {
   const { userDataDir, task } = harbour();
   const { app, page, close } = await launchApp({ userDataDir });

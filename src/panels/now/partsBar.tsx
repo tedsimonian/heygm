@@ -19,7 +19,7 @@ export function barSegments(words: string): PartSegment[] {
 }
 
 /**
- * The rest and press on a bar's segments (INF-4147, INF-4172), for a
+ * The rest and press on a bar's segments, for a
  * collapsed task's row and a folded tag group's header alike: a segment that
  * names a task rests on it (`onPart`), the rest of the element on what it
  * stands for (`onSelf`); a press lets the rest go until the pointer leaves.

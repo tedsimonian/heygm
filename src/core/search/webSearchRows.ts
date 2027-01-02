@@ -11,7 +11,7 @@ import type { RowSearch, RowSearchOutcome, WebSearchCaller } from "./webSearchSe
  * Codex on a Codex plan account through part 2's search session, Claude on a
  * Claude plan account through a one-shot WebSearch session, and Exa Free over
  * HTTP. The home and a computer that runs work each give their own accounts
- * and models; a crewmate's own row runs on its own account and model.
+ * and models; a helper's own row runs on its own account and model.
  */
 export type WebSearchRowsOptions = {
   sessions: Partial<Record<"pi" | "claude", SessionFactory>>;
@@ -24,7 +24,7 @@ export type WebSearchRowsOptions = {
   fetch?: typeof fetch;
 };
 
-// i18n-exempt: served to a crewmate model
+// i18n-exempt: served to a helper model
 const failed = (failure: string): RowSearchOutcome => ({ searched: false, sources: [], failure });
 
 export function webSearchRows(
@@ -37,10 +37,10 @@ export function webSearchRows(
   ): Promise<SessionBinding | string> => {
     try {
       const binding = await options.bind(caller, row);
-      // i18n-exempt: served to a crewmate model
+      // i18n-exempt: served to a helper model
       return binding ?? `no ${row === "codex" ? "Codex" : "Claude"} account is free to search`;
     } catch {
-      // i18n-exempt: served to a crewmate model
+      // i18n-exempt: served to a helper model
       return `the ${row === "codex" ? "Codex" : "Claude"} account did not bind`;
     }
   };
@@ -61,10 +61,10 @@ export function webSearchRows(
     rows.codex = async (caller, query, signal) => {
       const binding = await bound(caller, "codex");
       if (typeof binding === "string") return failed(binding);
-      // i18n-exempt: served to a crewmate model
+      // i18n-exempt: served to a helper model
       if (binding.backend !== "pi") return failed("the Codex account did not bind");
       const searchModel = model(caller, "codex");
-      // i18n-exempt: served to a crewmate model
+      // i18n-exempt: served to a helper model
       if (!searchModel) return failed("no Codex model is in use");
       const outcome = await runCodexSearch(
         {
@@ -93,7 +93,7 @@ export function webSearchRows(
     rows.claude = async (caller, query, signal) => {
       const binding = await bound(caller, "claude");
       if (typeof binding === "string") return failed(binding);
-      // i18n-exempt: served to a crewmate model
+      // i18n-exempt: served to a helper model
       if (!binding.accountId) return failed("no Claude account is free to search");
       const searchModel = model(caller, "claude");
       const outcome = await runClaudeSearch(

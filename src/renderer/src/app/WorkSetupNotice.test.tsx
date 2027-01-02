@@ -6,7 +6,7 @@ import { WorkSetupNoticeView, workSetupNoticeText } from "./WorkSetupNotice";
 
 /**
  * The notice under the input of a window whose work cannot run (docs/view.md,
- * "A Mac that runs work"; the captain's ask, INF-4835: "Set it up again by
+ * "A Mac that runs work"; the person's ask, an earlier task: "Set it up again by
  * itself, and say why when it still cannot").
  */
 
@@ -47,7 +47,7 @@ describe("the work notice", () => {
     expect(html).toContain(`>${m.viewWorkTryAgain()}<`);
   });
 
-  // The captain's report on INF-13093: the notice read as if the window had not
+  // The person's report on an earlier task: the notice read as if the window had not
   // reached the computer it plainly controlled.
   it("says the window reaches the other computer while its work in the background has not", () => {
     expect(
@@ -57,7 +57,7 @@ describe("the work notice", () => {
     );
   });
 
-  it("shows nothing while the work starts or runs, or on this computer's own first mate", () => {
+  it("shows nothing while the work starts or runs, or on this computer's own GM", () => {
     expect(workSetupNoticeText(VIEW)).toBeNull();
     expect(workSetupNoticeText({ ...VIEW, workSetup: { state: "starting" } })).toBeNull();
     expect(workSetupNoticeText({ role: "home", left: null })).toBeNull();

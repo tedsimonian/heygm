@@ -28,14 +28,14 @@ const TURN_MS = 20 * TICK_PERIOD_MS;
 function spec(watched?: NonNullable<SessionSpec["bounds"]>["watched"]): SessionSpec {
   return {
     machine: LOCAL_MACHINE_ID,
-    owner: "firstmate",
-    cwd: "/tmp/firstmate/home",
+    owner: "gm",
+    cwd: "/tmp/gm/home",
     binding: fakeBinding(),
     thinking: { level: "low" },
     instructions: { base: "Be brief." },
     builtins: "none",
     tools: [],
-    shape: { turns: "rolling", record: { dir: "/tmp/firstmate/sessions" } },
+    shape: { turns: "rolling", record: { dir: "/tmp/gm/sessions" } },
     ...(watched ? { bounds: { watched } } : {}),
   };
 }
@@ -70,14 +70,14 @@ describe("the watched bounds on the host's one clock", () => {
     await prompting;
     // The backend reports the cut turn as failed, with the bound's sentence.
     expect(events).toEqual([
-      { type: "turn_failed", taskId: "firstmate", error: "Request timed out after 300 seconds" },
-      { type: "turn_end", taskId: "firstmate" },
+      { type: "turn_failed", taskId: "gm", error: "Request timed out after 300 seconds" },
+      { type: "turn_end", taskId: "gm" },
       { type: "turn_closed" },
     ]);
   });
 
-  // INF-17886's approved part: a turn the client starts by itself is the first
-  // mate's own, so it is bounded as one, even when it begins before the last
+  // An earlier task's approved part: a turn the client starts by itself is the
+  // GM's own, so it is bounded as one, even when it begins before the last
   // prompt's caller heard that prompt settle.
   it("cuts a turn the client started by itself past the per-request bound, and nothing once it ended", async () => {
     const { session, fake, ticks } = await watched();
@@ -105,12 +105,12 @@ describe("the watched bounds on the host's one clock", () => {
     fake.emit({ type: "request_started" });
     ticks(4);
     // Two tools at once: the clock waits for the last one.
-    fake.emit({ type: "tool_start", taskId: "firstmate", callId: "c1", toolName: "tasks" });
-    fake.emit({ type: "tool_start", taskId: "firstmate", callId: "c2", toolName: "crew_status" });
+    fake.emit({ type: "tool_start", taskId: "gm", callId: "c1", toolName: "tasks" });
+    fake.emit({ type: "tool_start", taskId: "gm", callId: "c2", toolName: "studio_status" });
     ticks(30);
     fake.emit({
       type: "tool_end",
-      taskId: "firstmate",
+      taskId: "gm",
       callId: "c1",
       toolName: "tasks",
       isError: false,
@@ -119,9 +119,9 @@ describe("the watched bounds on the host's one clock", () => {
     expect(fake.aborts).toEqual([]);
     fake.emit({
       type: "tool_end",
-      taskId: "firstmate",
+      taskId: "gm",
       callId: "c2",
-      toolName: "crew_status",
+      toolName: "studio_status",
       isError: false,
     });
     ticks(4);
@@ -134,7 +134,7 @@ describe("the watched bounds on the host's one clock", () => {
     const { session, fake, ticks } = await watched();
     void session.prompt("hello");
     const [compaction] = PROGRESS_TOOL_NAMES;
-    fake.emit({ type: "tool_start", taskId: "firstmate", callId: "x", toolName: compaction });
+    fake.emit({ type: "tool_start", taskId: "gm", callId: "x", toolName: compaction });
     ticks(5);
     expect(fake.aborts).toEqual([requestTimeoutErrorMessage(REQUEST_MS)]);
   });
@@ -142,7 +142,7 @@ describe("the watched bounds on the host's one clock", () => {
   it("holds a turn busy with tools to the whole-turn backstop", async () => {
     const { session, fake, ticks } = await watched();
     void session.prompt("hello");
-    fake.emit({ type: "tool_start", taskId: "firstmate", callId: "c1", toolName: "tasks" });
+    fake.emit({ type: "tool_start", taskId: "gm", callId: "c1", toolName: "tasks" });
     ticks(19);
     expect(fake.aborts).toEqual([]);
     ticks(1);
@@ -230,7 +230,7 @@ describe("the watched bounds on the host's one clock", () => {
     fake.cutSummary = () => true;
     void session.prompt("hello");
     ticks(5);
-    fake.emit({ type: "tool_start", taskId: "firstmate", callId: "c1", toolName: "tasks" });
+    fake.emit({ type: "tool_start", taskId: "gm", callId: "c1", toolName: "tasks" });
     ticks(14);
     expect(fake.aborts).toEqual([]);
     ticks(1);

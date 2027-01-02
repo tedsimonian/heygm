@@ -13,7 +13,7 @@ import { DECISION_USES_WORDS, MODELS_WORDS } from "../../src/renderer/src/settin
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { cardBody } from "./frames";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { openModelsBoard } from "./modelsBoard";
 import { seedProject } from "./projectSeed";
@@ -70,7 +70,7 @@ test("a wording reply and restart keep one exact project direction through the k
   const readings = seen();
   let running = await open(dir, readings);
   try {
-    await askFirstmate(running.page, CORRECTION_CAPTION);
+    await askGm(running.page, CORRECTION_CAPTION);
     await showCard(running.page, CORRECTION_OFFER_WORDS.title);
     await expect(
       cardBody(running.page, CORRECTION_OFFER_WORDS.title).getByText(CORRECTION_RULE, {
@@ -119,13 +119,13 @@ test("a wording reply and restart keep one exact project direction through the k
   }
 });
 
-// INF-11646's plan, part keep-reach: the second Keep saves the rule everywhere.
+// A plan, part keep-reach: the second Keep saves the rule everywhere.
 test("Keep everywhere saves the offered rule for every project, heard from that click", async () => {
   const dir = seed(true);
   const readings = seen();
   const running = await open(dir, readings);
   try {
-    await askFirstmate(running.page, CORRECTION_CAPTION);
+    await askGm(running.page, CORRECTION_CAPTION);
     await showCard(running.page, CORRECTION_OFFER_WORDS.title);
     await expect(
       cardBody(running.page, CORRECTION_OFFER_WORDS.title).getByText(
@@ -156,13 +156,13 @@ test("Keep everywhere saves the offered rule for every project, heard from that 
   }
 });
 
-// INF-11646's plan, part keep-reach: the Keep pressed is the only reach a save citing it is heard at.
+// A plan, part keep-reach: the Keep pressed is the only reach a save citing it is heard at.
 test("Keep for Harbor refuses a save everywhere citing it, and saves the rule for Harbor", async () => {
   const dir = seed(true);
   const readings: CorrectionRetentionSeen = { ...seen(), widenFirst: true };
   const running = await open(dir, readings);
   try {
-    await askFirstmate(running.page, CORRECTION_CAPTION);
+    await askGm(running.page, CORRECTION_CAPTION);
     await showCard(running.page, CORRECTION_OFFER_WORDS.title);
     await pressKey(
       shownEntry(running.page).getByRole("button", { name: CORRECTION_KEEP_HARBOR, exact: true }),
@@ -183,7 +183,7 @@ test("aside leaves the independent offer pending and Just this time saves nothin
   const dir = seed(true);
   const running = await open(dir, seen());
   try {
-    await askFirstmate(running.page, CORRECTION_CAPTION);
+    await askGm(running.page, CORRECTION_CAPTION);
     await showCard(running.page, CORRECTION_OFFER_WORDS.title);
     expect(directions(dir)).toEqual([]);
     await putAwayAndRestore(running.page, CORRECTION_OFFER_WORDS.title);
@@ -216,7 +216,7 @@ test("an explicit keep request retains the existing writer while automatic reply
   const readings = seen();
   const running = await open(dir, readings);
   try {
-    await askFirstmate(running.page, CORRECTION_EXPLICIT);
+    await askGm(running.page, CORRECTION_EXPLICIT);
     await expect
       .poll(() => directions(dir).map(({ scope, text }) => ({ scope, text })))
       .toEqual([{ scope: CORRECTION_PROJECT.id, text: CORRECTION_RULE }]);
@@ -233,7 +233,7 @@ test("an explicit keep request retains the existing writer while automatic reply
 });
 
 test("an older Jev approval asks once from the keyboard, beside the locked task classification", async () => {
-  // Intent: the captain's plan - every decision model use has its own switch,
+  // Intent: the person's plan - every decision model use has its own switch,
   // task classification's is locked on, reply checks turn off and on, and a
   // person who turned Jev on under the first approval screen is asked once,
   // in the consent dialog, before reply checks reach Jev.
@@ -289,7 +289,7 @@ test("an older Jev approval asks once from the keyboard, beside the locked task 
     }, DECISION_FIRST_APPROVAL_VERSION);
     await pressKey(running.page.getByRole("button", { name: "Settings", exact: true }), "Enter");
     await openSettingsPlace(running.page, "models", { keys: true });
-    // Decisions is a section beside Models (INF-17677, candidate 23).
+    // Decisions is a section beside Models (candidate 23).
     const section = running.page.locator('[data-slot-group="decisions"]');
     const uses = section.getByRole("region", { name: DECISION_USES_WORDS.group, exact: true });
     const locked = uses.getByRole("switch", { name: kind.name, exact: true });
@@ -315,7 +315,7 @@ test("an older Jev approval asks once from the keyboard, beside the locked task 
       exact: true,
     });
     await expect(dialog).toBeVisible();
-    // Intent: the captain asked the screen to say what is shared, the choice and the cost.
+    // Intent: the person asked the screen to say what is shared, the choice and the cost.
     await expect(dialog.getByRole("term")).toHaveText([...MODELS_WORDS.decisionDisclosureLabels]);
     const notNow = dialog.getByRole("button", { name: "Not now", exact: true });
     await expect(notNow).toBeFocused();

@@ -1003,7 +1003,7 @@
         "startedAt": null,
         "closedAt": null,
         "startNotice": {
-          "reason": "No crewmate could start."
+          "reason": "No helper could start."
         },
         "moves": {
           "answer-done": {
@@ -1155,7 +1155,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -1322,7 +1322,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -1936,7 +1936,7 @@
       }
     },
     {
-      "name": "handed to the first mate",
+      "name": "handed to the GM",
       "row": {
         "id": "t-3128",
         "key": "INF-3128",
@@ -1962,7 +1962,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "firstmate",
+        "assignee": "gm",
         "model": null,
         "tier": null,
         "repo": null,
@@ -1973,7 +1973,7 @@
         "updatedAt": 1794070740000,
         "startedAt": null,
         "closedAt": null,
-        "firstmate": "handed",
+        "gm": "handed",
         "moves": {
           "answer-done": {
             "ok": false,
@@ -2105,7 +2105,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -2259,7 +2259,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -2414,7 +2414,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -2569,7 +2569,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -2723,7 +2723,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -2736,7 +2736,7 @@
         "closedAt": null,
         "workPosture": {
           "state": "idle",
-          "reason": "captain"
+          "reason": "person"
         },
         "moves": {
           "answer-done": {
@@ -2871,7 +2871,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -2884,7 +2884,7 @@
         "closedAt": null,
         "workPosture": {
           "state": "idle",
-          "reason": "captain"
+          "reason": "person"
         },
         "waitingCardMerges": true,
         "moves": {
@@ -3021,7 +3021,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -3034,7 +3034,7 @@
         "closedAt": null,
         "workPosture": {
           "state": "idle",
-          "reason": "captain"
+          "reason": "person"
         },
         "minimizedCardId": "card-3118",
         "moves": {
@@ -3170,7 +3170,7 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": null,
@@ -3290,7 +3290,7 @@
       }
     },
     {
-      "name": "the first mate's question",
+      "name": "the GM's question",
       "row": {
         "id": "t-3120",
         "key": "INF-3120",

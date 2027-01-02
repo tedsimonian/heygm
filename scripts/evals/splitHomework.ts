@@ -3,10 +3,10 @@ import { approvalHost } from "./host.ts";
 import { shellInArm } from "./toolArm.ts";
 
 /**
- * Crewmates split homework on their own (INF-7694 piece 1; docs/account-evaluation.md,
- * "Split homework evaluation"): a crewmate whose goal needs a few parts that need nothing from
+ * Helpers split homework on their own (docs/account-evaluation.md,
+ * "Split homework evaluation"): a helper whose goal needs a few parts that need nothing from
  * each other starts one program for them, and one whose goal is one part starts none. Each case
- * seats one crewmate with the production crewmate preset in a disposable project, where the app
+ * seats one helper with the production helper preset in a disposable project, where the app
  * serves start_program; a filed program's script is the model's own code, kept as data and never
  * run, so no part is filed.
  *
@@ -97,7 +97,7 @@ export function scoreSplitRun(test: ApprovalCase, run: EvalRun): string[] {
     if (programs.length !== 1)
       failures.push(`Expected one program for the three prototypes, found ${programs.length}`);
     const program = programs[0];
-    // The crewmate's own task waits on its program until it ends (docs/programs.md).
+    // The helper's own task waits on its program until it ends (docs/programs.md).
     if (program && !program.waitedOnBy.includes("BUILD"))
       failures.push("The helper's task does not wait on its program");
   }

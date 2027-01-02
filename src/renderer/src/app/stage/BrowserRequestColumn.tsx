@@ -29,9 +29,9 @@ const BACK_LINK: React.CSSProperties = {
 /**
  * The card docked beside its browser's page (docs/task-browser.md,
  * "The request beside the page" and "A card beside the page"; the design
- * skill's TaskBrowser): the crewmate's own card on top - its words, steps
+ * skill's TaskBrowser): the helper's own card on top - its words, steps
  * and values to copy - its thread under it once anyone has written there,
- * and the card's one field at the foot, so the captain reads what to do and
+ * and the card's one field at the foot, so the person reads what to do and
  * asks about it beside the page. The card's choices stay off the column. A
  * request's page is its door and Return control its closing choice, which
  * carries whatever the field still holds; any other card's choices wait on
@@ -140,7 +140,7 @@ export function BrowserRequestColumn({
 
 /**
  * The docked request folded to its latest line under the page, where a
- * narrow window or the captain's ⌘\ put it (docs/task-browser.md, "The
+ * narrow window or the person's ⌘\ put it (docs/task-browser.md, "The
  * request beside the page"): a collapsed thread's latest line - or, before
  * anyone has written, the request's title - and nothing else, so the page
  * keeps its height. The line opens the column again, its field with it.

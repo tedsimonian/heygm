@@ -40,7 +40,7 @@ import org.robolectric.annotation.Config
 
 /**
  * A card's body that holds focus as Home draws it again must not end the app at the card's next scroll. The bug: Android
- * build 17 closed in use with "LayoutNode should be attached to an owner", placed from the card's scroll (INF-16622). A
+ * build 17 closed in use with "LayoutNode should be attached to an owner", placed from the card's scroll. A
  * body takes focus as a press lifts in it (`PressWebView`), and drawing it again, for a new offer, a theme or a new
  * renderer, replaces the keyed box that holds it in the card's scroll. Its view leaving with focus makes Compose measure
  * the row's pages at once while that box is still in the scroll, and the scroll kept it.
@@ -89,7 +89,7 @@ class CardScrollBodyLeavesTest {
                         )
                     }
                 }
-                Text("Sent by the docs crewmate", Modifier.padding(16.dp))
+                Text("Sent by the docs helper", Modifier.padding(16.dp))
                 Spacer(Modifier.height(1200.dp))
             }
         }

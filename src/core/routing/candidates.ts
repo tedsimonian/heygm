@@ -10,7 +10,7 @@ import type { PiModelRef } from "./routingEngine";
  * the same two boundaries the engine
  * enforces, so the walk lives here once instead of twice:
  *
- * - a premium-slot model is never a candidate (captain decision A) - not in
+ * - a premium-slot model is never a candidate (person decision A) - not in
  *   the slot walk and not in the everything-else tail;
  * - a candidate whose def cannot carry the turn is dropped with a reason.
  *

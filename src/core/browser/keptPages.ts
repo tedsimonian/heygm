@@ -9,7 +9,7 @@ import { z } from "zod";
  * task's own folder on the computer that runs its browser, beside its
  * registered stops, so a restart still reads the browser as stopped and
  * Open again, or a card's Try it, can start it again. It holds the stopped
- * fact - the address, bare when the captain signed in - and the project
+ * fact - the address, bare when the person signed in - and the project
  * folder its page served, if any, and the signed-in sites the task may use,
  * by entry id, so its next browser keeps them after a restart
  * (docs/task-browser.md, "Signed-in sites"). The task's close removes it.
@@ -28,7 +28,7 @@ const keptPageSchema = z.object({
     .object({
       folder: z.string().min(1),
       origin: z.string().min(1),
-      captains: z.literal(true).optional(),
+      people: z.literal(true).optional(),
     })
     .optional(),
   /** The signed-in sites the task may use: site to entry id. */

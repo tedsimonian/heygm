@@ -21,7 +21,7 @@ import { ModelSlots } from "./modelSlots";
  * Outside issue #706: Antigravity accounts offer Gemini 4 Neon on both the
  * home and a work computer; the home's account is paused, then removed. A
  * task on the work computer routes among that computer's own accounts'
- * models (docs/helper.md, "A task's model"), so Neon and Carbon stay in its
+ * models (docs/work-mode.md, "A task's model"), so Neon and Carbon stay in its
  * pool and on the Models board, tagged with the work computer, though the
  * home's catalog keeps only the shipped Gemini 4 Hydrogen row. The home's
  * account store, quota catalog, the work computer's sign-in report,
@@ -110,7 +110,7 @@ describe("#706: a work computer's Antigravity models once the home's account is 
       auth: { catalogModels: () => [] } as never,
       broadcast: () => {},
     });
-    // What the work computer says of its own sign-ins (`inf:sign-ins:list`).
+    // What the work computer says of its own sign-ins (`gm:sign-ins:list`).
     const said = async () =>
       signInsReport({
         vault: work.vault,

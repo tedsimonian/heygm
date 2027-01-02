@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * A Mac's work half (docs/helper.md, "A Mac that also controls"): a Mac that
+ * A Mac's work half (docs/work-mode.md, "A Mac that also controls"): a Mac that
  * joined with its window also runs its home's work in the background, and
  * the window checks that half at every connection to its home, the first of
  * each launch included and never before a welcome, sets up again what is
@@ -9,8 +9,8 @@ import { z } from "zod";
  * that runs work").
  *
  * Why the work does not run, or has not reached its home:
- * - `other-home`: this user here runs another first mate's work already;
- * - `other-entry`: this user here runs this first mate's work under another
+ * - `other-home`: this user here runs another GM's work already;
+ * - `other-entry`: this user here runs this GM's work under another
  *   entry on its list;
  * - `removal-unfinished`: an earlier removal here has not finished;
  * - `app-place`: the app runs from a place that does not last, a disk image
@@ -20,7 +20,7 @@ import { z } from "zod";
  * - `no-background`: this computer has no way to start work in the
  *   background that the app can use;
  * - `newer-work`: a newer HeyGM saved this user's work here, which the
- *   app there cannot read and leaves as it is (docs/helper.md, "Saved by a
+ *   app there cannot read and leaves as it is (docs/work-mode.md, "Saved by a
  *   newer HeyGM");
  * - `local-network`: the work runs, and its home finds it dials on the local
  *   network, where macOS holds a background program's dial until someone at
@@ -47,7 +47,7 @@ export type WorkSetupReason = z.infer<typeof workSetupReasonSchema>;
 
 /**
  * What a Mac's window found of its work half, as it tells its home
- * (`inf:devices:work-setup`): `running` once a live run holds the work
+ * (`gm:devices:work-setup`): `running` once a live run holds the work
  * folder, `starting` while the background was asked and its run has not
  * taken the folder yet, `blocked` with the reason it cannot be set up.
  * `copyGone` when the copy of the app the work folder recorded was no longer
@@ -77,7 +77,7 @@ export type DeviceWorkSetup = z.infer<typeof deviceWorkSetupSchema>;
  * (`work-setup`): check the work half and set it up again. A window from
  * before ignores it.
  */
-export const WORK_SETUP_LIVE = "inf:devices:set-up-work";
+export const WORK_SETUP_LIVE = "gm:devices:set-up-work";
 
 export const workSetupAskSchema = z.strictObject({ deviceId: z.string().min(1).max(64) });
 

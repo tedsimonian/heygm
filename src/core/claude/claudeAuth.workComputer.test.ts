@@ -176,9 +176,9 @@ describe("ClaudeAuthBackend on a computer that runs work: a code pasted back", (
   });
 
   // A sign-in asked from another computer opens where the person is
-  // (docs/view.md, "Pages it would open"), and the first mate's own window
+  // (docs/view.md, "Pages it would open"), and the GM's own window
   // still lets the client open its browser.
-  it("opens a paired view's sign-in on that view, and no browser on the first mate's computer", async () => {
+  it("opens a paired view's sign-in on that view, and no browser on the GM's computer", async () => {
     const client = pasteClient();
     const opened: string[] = [];
     const { relay } = pasting(async () => "good-code#s1");
@@ -191,7 +191,7 @@ describe("ClaudeAuthBackend on a computer that runs work: a code pasted back", (
     expect(client.seen.pasted).toBe("good-code#s1");
   });
 
-  it("lets the client open its browser for the first mate's own window", async () => {
+  it("lets the client open its browser for the GM's own window", async () => {
     const client = pasteClient();
     const opened: string[] = [];
     const { relay } = pasting(async () => "good-code#s1");
@@ -255,7 +255,7 @@ describe("ClaudeAuthBackend on a computer that runs work: a code pasted back", (
     expect(CLAUDE_LOGIN_UNREADABLE_THERE_TEXT).not.toMatch(/harness|keychain|cli|claude code/i);
   });
 
-  // As on this computer (INF-2319): the row offers Sign in only once
+  // As on this computer: the row offers Sign in only once
   // Anthropic refused the saved sign-in.
   it("runs the pasted-code login over a sign-in it cannot read now, and counts it on Claude's word", async () => {
     const client = pasteClient();

@@ -28,7 +28,7 @@ export function CommitsAs({
   where,
 }: {
   connection: Connection;
-  /** The computer that keeps it; absent for the first mate's computer. */
+  /** The computer that keeps it; absent for the GM's computer. */
   deviceId?: string;
   hostName: string;
   where: string;
@@ -48,12 +48,12 @@ export function CommitsAs({
   };
   return (
     <div data-commit-identity={connection.key ?? connection.host}>
-      <div className="fm-forges-row fm-forges-identity" data-commit-identity-row="">
+      <div className="gm-forges-row gm-forges-identity" data-commit-identity-row="">
         <span aria-hidden="true" />
-        <span className="fm-forges-identity-label">{m.settingsForgeCommitsAs()}</span>
-        <span className="fm-forges-who">
+        <span className="gm-forges-identity-label">{m.settingsForgeCommitsAs()}</span>
+        <span className="gm-forges-who">
           <span
-            className="fm-forges-state"
+            className="gm-forges-state"
             data-commit-identity-value=""
             data-tone={saved === "unreadable" ? "danger" : undefined}
           >
@@ -69,7 +69,7 @@ export function CommitsAs({
                   : m.settingsForgeCommitGit({ where })}
           </span>
         </span>
-        <span className="fm-forges-action">
+        <span className="gm-forges-action">
           <Button
             ref={change}
             variant="ghost"
@@ -82,7 +82,7 @@ export function CommitsAs({
             {m.settingsForgeCommitChange()}
           </Button>
         </span>
-        <span className="fm-forges-menu" />
+        <span className="gm-forges-menu" />
       </div>
       {open && (
         <CommitIdentityForm
@@ -140,7 +140,7 @@ function CommitIdentityForm({
   };
   return (
     <form
-      className="fm-connect-aside fm-forges-aside fm-forges-identity-fields"
+      className="gm-connect-aside gm-forges-aside gm-forges-identity-fields"
       data-commit-identity-form=""
       aria-label={m.settingsForgeCommitsAs()}
       onSubmit={(event) => {
@@ -175,8 +175,8 @@ function CommitIdentityForm({
           onChange={(event) => setEmail(event.target.value)}
         />
       </label>
-      <p className="fm-forges-identity-hint">{m.settingsForgeCommitHint({ where })}</p>
-      <div className="fm-forges-aside-actions">
+      <p className="gm-forges-identity-hint">{m.settingsForgeCommitHint({ where })}</p>
+      <div className="gm-forges-aside-actions">
         <Button type="submit" variant="primary" size="sm" disabled={busy || !parsed.success}>
           {m.settingsAutomationSave()}
         </Button>
@@ -190,7 +190,7 @@ function CommitIdentityForm({
         </Button>
       </div>
       {error && (
-        <p role="alert" className="fm-forges-identity-error">
+        <p role="alert" className="gm-forges-identity-error">
           {m.settingsForgeCommitSaveFailed()}
         </p>
       )}

@@ -2,8 +2,8 @@ import HeyGMKit
 import Observation
 import SwiftUI
 
-/// What a card's pane keeps across a revision that builds it again (INF-2565): the side it shows, how much of its thread
-/// the captain has read, and the offer the face last showed, so the back marks a revision that came while it showed.
+/// What a card's pane keeps across a revision that builds it again: the side it shows, how much of its thread
+/// the person has read, and the offer the face last showed, so the back marks a revision that came while it showed.
 /// A Keep that could not finish raises its card again with new passes, which builds the pane again, so the words saying
 /// why are kept here too, until the card's next action.
 struct PhoneCardSide: Equatable {
@@ -19,18 +19,18 @@ struct PhoneCardSide: Equatable {
 @MainActor @Observable final class PhoneCardDesk {
     let id: String
     @ObservationIgnored private let session: ReadOnlySession
-    /// INF-2565, the captain: "i don't think we should auto flip". A revision gives the card a new offer, so its pane is
+    /// The person: "i don't think we should auto flip". A revision gives the card a new offer, so its pane is
     /// built again to draw the new body; the side it shows and the thread it has read live here and outlast that.
     var side = PhoneCardSide()
-    /// INF-5608 piece 2: the field's photos, kept here past the pane, so a refused press brings them back to it.
+    /// The field's photos, kept here past the pane, so a refused press brings them back to it.
     var photos: [PhonePhoto] = []
-    /// INF-5445 piece 2: the words in the field and the queued notes are the card's draft, which the session shares with
+    /// The words in the field and the queued notes are the card's draft, which the session shares with
     /// every other screen (docs/ios.md, "Unsent picks on the phone").
     var reply: String {
         get { session.cardDrafts.words[id] ?? "" }
         set { session.cardDrafts.type(id, words: newValue) }
     }
-    /// INF-3296's phone piece: the notes waiting for this card's reply.
+    /// An earlier task's phone piece: the notes waiting for this card's reply.
     var notes: [PhoneJSON] {
         get { session.cardDrafts.notes[id] ?? [] }
         set { session.cardDrafts.note(id, notes: newValue) }

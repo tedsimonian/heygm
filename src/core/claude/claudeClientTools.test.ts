@@ -17,7 +17,7 @@ import {
 import { claudeProjectResources } from "./claudeProjectResources";
 import { claudeSessionOptions } from "./claudeSessionOptions";
 
-// INF-4201: with the app's tools plugin a crewmate's session keeps hooks on,
+// With the app's tools plugin a helper's session keeps hooks on,
 // so a skill that declares hooks must be caught in each way its frontmatter
 // can say so, and a skill that only talks about hooks must not be.
 describe("whether a skill declares hooks", () => {
@@ -63,7 +63,7 @@ describe("whether a skill declares hooks", () => {
   });
 });
 
-// INF-4201, the captain's answers: a crewmate's coding session loses
+// The person's answers: a helper's coding session loses
 // Workflow, ScheduleWakeup, ReportFindings and ListAgents and loads the app's
 // tools plugin; a fenced session, whose tools are its reads alone, gets
 // neither. The client serves those four only once signed in, so the options
@@ -91,7 +91,7 @@ describe("the client tools a session's options name", () => {
     });
   }
 
-  it("removes four from a crewmate and loads the tools plugin, with hooks on", () => {
+  it("removes four from a helper and loads the tools plugin, with hooks on", () => {
     const project = staged("---\nname: rivets\ndescription: Counts.\n---\nBody.\n");
     const opened = options(project);
     expect(opened.disallowedTools).toEqual([
@@ -121,10 +121,10 @@ describe("the client tools a session's options name", () => {
   });
 });
 
-// INF-9559 piece A: a Claude crewmate's coding session passes the SDK's
+// A Claude helper's coding session passes the SDK's
 // `skills` option as a kept list holding every staged project, personal,
 // plugin and runbook skill plus `dataviz` and `claude-api`, so every other
-// bundled client skill, and any new one, stays off. Fenced, first mate and
+// bundled client skill, and any new one, stays off. Fenced, GM and
 // one-shot sessions omit `skills`.
 describe("the client skills a session's options keep", () => {
   function writeSkill(dir: string, folder: string, markdown: string): void {
@@ -251,7 +251,7 @@ describe("the client skills a session's options keep", () => {
     expect(opened.skills).toBeUndefined();
   });
 
-  it("omits skills on the first mate seat and one-shot sessions", () => {
+  it("omits skills on the GM seat and one-shot sessions", () => {
     const base = codingSpec({ binding: { backend: "claude", accountId: "acct_claude" }, cwd: "." });
     const seat = claudeSessionOptions({
       spec: { ...base, builtins: "none" },
@@ -277,7 +277,7 @@ describe("the client skills a session's options keep", () => {
   });
 });
 
-// INF-9557's review: the gate that refuses a skill declaring hooks fails
+// A review: the gate that refuses a skill declaring hooks fails
 // closed for a call it cannot match while some staged skill declares hooks,
 // and still knows a skill by a name with a comment after it.
 describe("the gate on a Skill call while hooks are on", () => {
@@ -339,14 +339,14 @@ describe("the gate on a Skill call while hooks are on", () => {
 });
 
 /**
- * INF-10079's approved plan, part 3: a Claude crewmate whose row of the Web
+ * An approved plan, part 3: a Claude helper whose row of the Web
  * search list is off has no WebSearch, one whose row goes off while it is
- * open is refused its next WebSearch, and Claude's row for other crewmates
+ * open is refused its next WebSearch, and Claude's row for other helpers
  * is a one-shot Claude session whose only tool is WebSearch. The options are
  * where a hermetic test sees what the client is handed.
  */
 
-function webSearchCrewmateOptions(providerSearch?: SessionSpec["providerSearch"]) {
+function webSearchHelperOptions(providerSearch?: SessionSpec["providerSearch"]) {
   const spec = codingSpec({ binding: { backend: "claude", accountId: "acct_claude" }, cwd: "." });
   return claudeSessionOptions({
     spec: providerSearch === undefined ? spec : { ...spec, providerSearch },
@@ -358,7 +358,7 @@ function webSearchCrewmateOptions(providerSearch?: SessionSpec["providerSearch"]
 }
 
 /** Each PreToolUse hook's answer to one WebSearch call. */
-async function preToolUse(hooks: ReturnType<typeof webSearchCrewmateOptions>["hooks"]) {
+async function preToolUse(hooks: ReturnType<typeof webSearchHelperOptions>["hooks"]) {
   const input = {
     hook_event_name: "PreToolUse",
     tool_name: "WebSearch",
@@ -376,15 +376,15 @@ async function preToolUse(hooks: ReturnType<typeof webSearchCrewmateOptions>["ho
   );
 }
 
-describe("a Claude crewmate's WebSearch", () => {
+describe("a Claude helper's WebSearch", () => {
   it("is taken away while its row is off", () => {
-    expect(webSearchCrewmateOptions(false).disallowedTools).toContain("WebSearch");
-    expect(webSearchCrewmateOptions().disallowedTools).not.toContain("WebSearch");
+    expect(webSearchHelperOptions(false).disallowedTools).toContain("WebSearch");
+    expect(webSearchHelperOptions().disallowedTools).not.toContain("WebSearch");
   });
 
   it("is refused once its row goes off in a session opened with it on", async () => {
     let on = true;
-    const opened = webSearchCrewmateOptions(() => on);
+    const opened = webSearchHelperOptions(() => on);
     expect(opened.disallowedTools).not.toContain("WebSearch");
     expect(JSON.stringify(await preToolUse(opened.hooks))).not.toContain("deny");
     on = false;
@@ -398,7 +398,7 @@ describe("a Claude crewmate's WebSearch", () => {
   });
 });
 
-describe("Claude's row for another crewmate", () => {
+describe("Claude's row for another helper", () => {
   it("opens a one-shot whose only tool is WebSearch and hands each search's output back", async () => {
     const outputs: unknown[] = [];
     const spec = claudeSearchSpec(
@@ -413,7 +413,7 @@ describe("Claude's row for another crewmate", () => {
       },
       (output) => outputs.push(output),
     );
-    // No path of the crewmate's goes with the query.
+    // No path of the helper's goes with the query.
     expect(spec.cwd).toBe("/");
     const opened = claudeSessionOptions({
       spec,

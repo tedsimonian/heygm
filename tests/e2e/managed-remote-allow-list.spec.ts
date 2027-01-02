@@ -44,7 +44,7 @@ test("the organization's list keeps each kind of remote connection open or close
     const asPhone = { system: { system: "ios", chip: "arm64" } };
     // A connection still open answers what it asks.
     const answers = (client: Awaited<ReturnType<typeof connectClient>>) =>
-      client.invoke("inf:cards:list", []);
+      client.invoke("gm:cards:list", []);
     const view = await connectClient(mac, { as: "view" });
     const work = await connectClient(mac, { as: "work" });
     const firstPhone = await connectClient(phone, asPhone);
@@ -67,13 +67,13 @@ test("the organization's list keeps each kind of remote connection open or close
     expect(await firstPhone.closed).toBe(1006);
     await expect(connectClient(phone, asPhone)).rejects.toThrow("refused: 401");
     // Work asks only work's own channels; its refusal of a window's request is still an answer.
-    await expect(answers(work)).rejects.toThrow("inf:cards:list is answered only on");
+    await expect(answers(work)).rejects.toThrow("gm:cards:list is answered only on");
     await expect(add("mac")).toBeVisible();
     await expect(add("phone")).toHaveCount(0);
     await expect(add("user")).toHaveCount(0);
-    // Another first mate would be reached as its window, so this app offers none.
+    // Another GM would be reached as its window, so this app offers none.
     await openDevicesPage(page, "gm");
-    await expect(page.locator("[data-first-mates-add]")).toHaveCount(0);
+    await expect(page.locator("[data-gms-add]")).toHaveCount(0);
     await selectDevice(page, mac.deviceId);
     const control = page.locator(
       `[data-device-abilities="${mac.deviceId}"] [data-ability="control"]`,
@@ -125,7 +125,7 @@ test("the organization's list keeps each kind of remote connection open or close
     writeFileSync(file, allow("computer-windows"));
     await expect(notice).toContainText(m.settingsPolicyRemoteKindWindows());
     await openDevicesPage(page, "gm");
-    await expect(page.locator("[data-first-mates-add]")).toBeVisible();
+    await expect(page.locator("[data-gms-add]")).toBeVisible();
     await openDevicesPage(page, "add");
     await expect(async () => {
       const back = await connectClient(mac, { as: "view" });
@@ -160,8 +160,8 @@ test("the organization's list keeps each kind of remote connection open or close
   }
 });
 
-// The same list holds when this app would be a view of another first mate.
-test("the list leaves this app no window into another first mate while windows are left out", async () => {
+// The same list holds when this app would be a view of another GM.
+test("the list leaves this app no window into another GM while windows are left out", async () => {
   const folder = scratchDir("remote-allow-list-view-");
   writeFileSync(join(folder, "managed-policy.json"), allow("phones", "work-computers"));
   const app = await launchApp({ env: { HEYGM_MANAGED_POLICY_DIR: folder } });

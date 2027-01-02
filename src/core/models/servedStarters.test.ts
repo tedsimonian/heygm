@@ -1,4 +1,4 @@
-// Intent: the captain's direction C on INF-1904, "a starter list served by
+// Intent: the person's direction C on an earlier task, "a starter list served by
 // us so defaults move for every install without a release".
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -178,7 +178,7 @@ describe("the served starter list", () => {
   });
 });
 
-// Intent: INF-12506's finding 1, which the captain chose to build: "the Codex
+// Intent: Which the person chose to build: "the Codex
 // client version HeyGM asks as comes with the served starter list
 // (shipped value as fallback, never lower)", so a new Codex model reaches
 // every install without a release.

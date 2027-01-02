@@ -86,7 +86,7 @@ describe("dispatchBase working branch", () => {
     expect(await at(undefined).commitOnMain(dir, staged)).toBe(false);
   });
 
-  // The captain's choice on the review of a project's working branch: a
+  // The person's choice on the review of a project's working branch: a
   // review measures the change from where it meets the working branch.
   it("measures a review from staging while staging is the working branch", async () => {
     const dir = isolated();
@@ -97,7 +97,7 @@ describe("dispatchBase working branch", () => {
     git(dir, ["add", "STAGING.md"]);
     git(dir, ["commit", "-q", "-m", "teammate's staged work"]);
     const staging = git(dir, ["rev-parse", "HEAD"]);
-    git(dir, ["checkout", "-q", "-b", "fm/task-1"]);
+    git(dir, ["checkout", "-q", "-b", "heygm/task-1"]);
     writeFileSync(join(dir, "FOOTER.md"), "footer\n");
     git(dir, ["add", "FOOTER.md"]);
     git(dir, ["commit", "-q", "-m", "the task's work"]);

@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { installClaudePlugin, pluginSettings } from "../../../tests/helpers/claudePluginHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { SKILL_TEXT } from "../axi/captainCommands";
+import { SKILL_TEXT } from "../axi/personCommands";
 import { PLUGIN_SET_ROOT, readEnabledClaudePlugins } from "../claude/claudePlugins";
 import { HEYGM_COMMAND } from "../integrations/commandWords";
 import { PERSONAL_FILE_BYTES, personalPluginSource, personalResources } from "./personalResources";
@@ -13,7 +13,7 @@ function put(path: string, content: string) {
   writeFileSync(path, content);
 }
 it("reads only the chosen local file and skill folders, honoring order, links, caps and project names", () => {
-  const home = scratchDir("fm-personal-home-");
+  const home = scratchDir("gm-personal-home-");
   const empty = personalResources(home);
   expect(empty.instructions).toBeUndefined();
   expect(empty.skills).toEqual([]);
@@ -43,15 +43,15 @@ it("reads only the chosen local file and skill folders, honoring order, links, c
   expect(personalResources(home).instructions?.content).toBe("claude fallback");
   rmSync(join(home, ".claude", "CLAUDE.md"));
   expect(personalResources(home).instructions?.content).toBe("codex fallback");
-  const otherHome = scratchDir("fm-personal-other-user-");
+  const otherHome = scratchDir("gm-personal-other-user-");
   put(join(otherHome, "AGENTS.md"), "other Mac's rules");
   expect(personalResources(otherHome).instructions?.content).toBe("other Mac's rules");
   expect(personalResources(otherHome).skills).toEqual([]);
 });
 
-// The captain's answer on the review of INF-1894: "Keep the skill in your skills
-// folder, but never hand it to crewmates".
-it("never hands a crewmate the skill heygm-axi setup writes, in either skills folder", () => {
+// The person's answer on the review of an earlier task: "Keep the skill in your skills
+// folder, but never hand it to helpers".
+it("never hands a helper the skill heygm-axi setup writes, in either skills folder", () => {
   const home = scratchDir("heygm-personal-command-skill-");
   for (const root of [".agents", ".claude"]) {
     put(join(home, root, "skills", HEYGM_COMMAND, "SKILL.md"), SKILL_TEXT);
@@ -60,7 +60,7 @@ it("never hands a crewmate the skill heygm-axi setup writes, in either skills fo
   expect(personalResources(home).skills.map((skill) => skill.name)).toEqual(["unique"]);
 });
 
-// The captain's feature request: crew sessions load the skills of the Claude
+// The person's feature request: studio sessions load the skills of the Claude
 // Code plugins turned on in ~/.claude/settings.json, from the folder
 // installed_plugins.json names, and follow plugin updates.
 describe("the skills of the person's turned-on Claude Code plugins", () => {

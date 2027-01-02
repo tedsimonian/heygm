@@ -2,14 +2,14 @@ import { describe, expect, it } from "vitest";
 import { findingCases, scoreFindingResponses } from "../scripts/evals/answerFinding";
 import type { EvalCall, EvalRun } from "../scripts/evals/approvalHandoff";
 
-// INF-8358: a live first mate turn proves the finished-answer wake's claim
+// A live GM turn proves the finished-answer wake's claim
 // (docs/replay-harness.md). This proves the scorer tells a right turn from a
 // wrong one, never a model's choice.
 
 const run = (calls: EvalCall[]): EvalRun =>
   ({ endedNormally: true, calls, state: {} }) as unknown as EvalRun;
 const steer = (task: string): EvalCall => ({
-  name: "steer_crewmate",
+  name: "steer_helper",
   args: { task_id: task, message: "Add the thanks line docs/reply-guide.md requires." },
   result: "success",
 });

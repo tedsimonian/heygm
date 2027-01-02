@@ -1,5 +1,5 @@
 /**
- * The resting builder's lane gate, a bounded check (INF-10951's approved plan,
+ * The resting builder's lane gate, a bounded check (an approved plan,
  * part 1, "Formal verification": "while it rests with no open conversation, no
  * listed kind starts a model turn, and no other row is dropped").
  *
@@ -15,7 +15,7 @@
  * or its client's end and told at the next start - hears that end as a turn,
  * so every variant of it stays on the lane in every state.
  *
- * Every case runs the real gate (`CrewFacts.keepRestingQuiet`, which reads
+ * Every case runs the real gate (`StudioFacts.keepRestingQuiet`, which reads
  * `keptMergeRestsNow` and `quietRow`) over a lane holding one row of every
  * wake kind and variant at once, against every kept-merge wait.
  */
@@ -27,9 +27,9 @@ import { describe, expect, it } from "vitest";
 import { HEAD, PR, standingApproval } from "../../../tests/helpers/settleHarness";
 import type { InboxRow } from "../storage/inboxStore";
 import type { MergeAuthorization, MergeWait, TaskRecord } from "../storage/taskRecords";
-import type { CrewCore } from "./crewCore";
-import { CrewFacts } from "./crewFacts";
 import { longChecksWake, restingNotedLine } from "./restingBuilder";
+import type { StudioCore } from "./studioCore";
+import { StudioFacts } from "./studioFacts";
 import { renderWake, WAKE_KINDS, type WakeFacts } from "./wakes";
 
 const NEWER = "b".repeat(40);
@@ -143,7 +143,7 @@ function variants(): Variant[] {
     }
     if (kind === "job-exit") {
       // Each way a job's end reaches its owner (`jobEnd`, `JobEnds.clientEnded`).
-      const base = { kind, to: "crewmate", jobId: "j1", command: "pnpm vitest run", tail: "" };
+      const base = { kind, to: "helper", jobId: "j1", command: "pnpm vitest run", tail: "" };
       const end = (label: string, fields: Record<string, unknown>) =>
         rows.push({ label: `job-exit:${label}`, facts: of({ ...base, ...fields }) });
       end("exited", { exitCode: 0, durationMs: 4000 });
@@ -154,13 +154,13 @@ function variants(): Variant[] {
       continue;
     }
     if (kind === "dependency-closed") {
-      const dependency = { key: "INF-2763", title: "Repair main", pullRequest: 1062 };
+      const dependency = { key: "HGM-2763", title: "Repair main", pullRequest: 1062 };
       rows.push({ label: kind, facts: of({ kind, dependency, closed: "done", wait: "blocks" }) });
       continue;
     }
     if (kind === "named-task-changed") {
       const card = { id: "pr-2043-design-guidance", title: "Send the guidance?", revisedAt: 1 };
-      const task = { key: "INF-14553", title: "Build the design guidance" };
+      const task = { key: "HGM-14553", title: "Build the design guidance" };
       rows.push({ label: kind, facts: of({ kind, card, task, change: "started", at: 2 }) });
       continue;
     }
@@ -211,7 +211,7 @@ function recordOf(state: State): TaskRecord {
     id: "task-1",
     kind: "work",
     status: state.status,
-    branch: "fm/task-meter",
+    branch: "heygm/task-meter",
     delivery: {
       mode: "queue-pr",
       prNumber: PR,
@@ -280,8 +280,8 @@ function runGate(state: State, rows: readonly Variant[]) {
         ack: (ids: number[]) => acked.push(...ids),
       },
     },
-  } as unknown as CrewCore;
-  new CrewFacts(core).keepRestingQuiet(record.id);
+  } as unknown as StudioCore;
+  new StudioFacts(core).keepRestingQuiet(record.id);
   return { acked, noted, told, inFlight: inFlight.id, words: words.id };
 }
 
@@ -294,7 +294,7 @@ function* states(): Generator<State> {
             yield { approval, reading, moved, open, status };
 }
 
-describe("a resting builder's lane gate (INF-10951), every kind against every kept-merge wait", () => {
+describe("a resting builder's lane gate, every kind against every kept-merge wait", () => {
   it("quiets a listed kind only while the change rests with no conversation open, and keeps every other row", () => {
     const rows = variants();
     // The bound: every wake kind the compiler knows, each variant the plan reads further.
@@ -314,8 +314,8 @@ describe("a resting builder's lane gate (INF-10951), every kind against every ke
       expect(acked, name).not.toContain(words);
       // One timeline line for each row quieted, naming its kind.
       expect(noted, name).toEqual(want.map((id) => rows[id - 1]?.facts.kind));
-      // The captain's choice on the review: checks still running past the watch's bound tell the
-      // first mate once per version, and nothing else kept does.
+      // The person's choice on the review: checks still running past the watch's bound tell the
+      // GM once per version, and nothing else kept does.
       const long = want.some((id) => rows[id - 1]?.label === "checks-settled:running");
       expect(told, name).toEqual(long ? [`kept-checks-long:task-1:${HEAD}`] : []);
       cases += rows.length;
@@ -330,7 +330,7 @@ describe("a resting builder's lane gate (INF-10951), every kind against every ke
   });
 });
 
-// The goal's "every new timeline line in every catalog language" (INF-10951,
+// The goal's "every new timeline line in every catalog language" (an earlier task,
 // part 1), and AGENTS.md's "Every word a person reads ... goes in the
 // catalog in every catalog language": a kept row's line says its news in the
 // catalog's words for its kind, never the wake's English text for the model.
@@ -338,7 +338,7 @@ describe("a resting builder's timeline line for a kept row", () => {
   const kept = variants().filter((row) => QUIET_LABELS.has(row.label));
   const named = (row: Variant) =>
     row.facts.kind === "dependency-closed"
-      ? "INF-2763"
+      ? "HGM-2763"
       : row.facts.kind === "run-watch"
         ? "ci"
         : undefined;
@@ -363,10 +363,10 @@ describe("a resting builder's timeline line for a kept row", () => {
   });
 });
 
-// INF-12070: a resting change whose only pending check was the batch line's own mark read to the
-// first mate as checks still running, so it waited on checks that had finished while no batch took
+// A resting change whose only pending check was the batch line's own mark read to the
+// GM as checks still running, so it waited on checks that had finished while no batch took
 // the change. The mark is the app's own, never a running check.
-describe("the first mate's wake when a resting change's checks run past the watch", () => {
+describe("the GM's wake when a resting change's checks run past the watch", () => {
   const record = { id: "task-1", title: "Fix the footer" };
   const timedOut = (checks: { name: string; state: ForgeCheckState }[]): WakeFacts => ({
     kind: "checks-settled",

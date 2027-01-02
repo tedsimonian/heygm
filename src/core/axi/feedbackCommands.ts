@@ -7,9 +7,9 @@ import type { ChannelReply } from "./protocol";
 
 /**
  * `heygm-feedback-axi`, the feedback command (docs/axi-commands.md,
- * "The feedback command"; docs/feedback.md): a crewmate drafting a /feedback
+ * "The feedback command"; docs/feedback.md): a helper drafting a /feedback
  * report reads the diagnostics the issue carries, looks for similar issues
- * on HeyGM's own public project and keeps its draft for the captain's
+ * on HeyGM's own public project and keeps its draft for the person's
  * click. It never sends anything itself.
  */
 
@@ -37,11 +37,11 @@ export type FeedbackConnection = {
   ) => Promise<FeedbackReply>;
 };
 
-// i18n-exempt: the feedback command's answers are read by a crewmate, in English
+// i18n-exempt: the feedback command's answers are read by a helper, in English
 const DESCRIPTION =
   "A /feedback report for HeyGM's maker: the diagnostics it carries, similar issues on HeyGM's own public project, and a draft kept for the user's click. Nothing is published before that click.";
 
-// i18n-exempt: the feedback command's answers are read by a crewmate, in English
+// i18n-exempt: the feedback command's answers are read by a helper, in English
 const HELP = [
   `Run \`${FEEDBACK_COMMAND} diagnostics [--task <key>]\` for the facts a draft carries`,
   `Run \`${FEEDBACK_COMMAND} similar <words>\` before drafting; a close open match makes your draft a comment on it`,
@@ -63,7 +63,7 @@ function output(reply: FeedbackReply): string {
     );
   const data = answer.data ?? {};
   if (Array.isArray(data.issues) && data.issues.length === 0)
-    // i18n-exempt: the feedback command's answers are read by a crewmate, in English
+    // i18n-exempt: the feedback command's answers are read by a helper, in English
     return `${encode({ issues: "0 similar issues" })}\n${encode({ help: HELP.slice(2) })}\n`;
   return `${encode(data)}\n${encode({ help: HELP })}\n`;
 }
@@ -82,7 +82,7 @@ export function feedbackAxi(
   version: string,
   connect: () => Promise<FeedbackConnection>,
 ): TaskAxiCli<FeedbackConnection> {
-  // i18n-exempt: the feedback command's answers are read by a crewmate, in English
+  // i18n-exempt: the feedback command's answers are read by a helper, in English
   return {
     name: FEEDBACK_COMMAND,
     description: DESCRIPTION,

@@ -41,7 +41,7 @@ import java.util.regex.Pattern
  * resizing; the journey opens their links (`PhoneGlanceLink`), the same explicit intent each tap sends.
  *
  * Data: the test home's reading note, a card `homes-card` adds and a task `task-list-seed` adds, which the journey starts
- * from its row: the stand-in model holds its crewmate's turn open, so it counts as working now. Completion: each
+ * from its row: the stand-in model holds its helper's turn open, so it counts as working now. Completion: each
  * check below reads what the launcher draws or what the app keeps in its no-backup folder.
  */
 @RunWith(AndroidJUnit4::class)
@@ -84,7 +84,7 @@ class WidgetJourney : CardLayoutJourney() {
         // Joined: the widget draws the first waiting card in Home's order and the totals from the sealed record.
         home("task-list-seed", body = JSONObject().put("prefix", "widget").put("backlog", 1).put("startable", true).toString())
         join()
-        // Started from its row, as a person starts it, so its crewmate's turn runs on the computer and it works now.
+        // Started from its row, as a person starts it, so its helper's turn runs on the computer and it works now.
         tab("tasks")
         requireVisible(By.res("group-backlog"), "the Backlog header", REACH_MS)
         if (waitFor(By.res("task-$WORKING_ID"), 3_000) == null) tap(By.res("group-backlog"))
@@ -115,7 +115,7 @@ class WidgetJourney : CardLayoutJourney() {
         // A new card while the app shows reaches the widget at once, with no wait for the refresh.
         val added = home("homes-card").getString("title")
         val second = recordWhere("holds the card added") { glance -> glance.cards.any { it.title == added } }
-        // The card is the first mate's, with no task, so it adds to the cards Home holds open while the headline, the
+        // The card is the GM's, with no task, so it adds to the cards Home holds open while the headline, the
         // total of tasks waiting on you, stays as it was.
         assertEquals("The record counts the card added among the open cards", first.open + 1, second.open)
         assertEquals("The total of tasks waiting on you holds", first.waiting, second.waiting)

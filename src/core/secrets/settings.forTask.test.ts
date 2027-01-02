@@ -19,14 +19,14 @@ const SH = basename(realpathSync("/bin/sh"));
 // Another real program than /bin/sh on macOS and on Debian and Ubuntu.
 const BASH = "/bin/bash";
 
-// Intent: INF-7339's approved plan, piece 4, with the captain's answers: a
-// Secrets ask waits for the captain instead of ending after five minutes; a
+// Intent: An approved plan, piece 4, with the person's answers: a
+// Secrets ask waits for the person instead of ending after five minutes; a
 // new ask from the same task for the same secret revises the waiting card in
 // place; Allow for this task, held until the task closes, the secret is
 // replaced or the person ends it in Settings, never for a secret set to ask
-// every time, runs the script in place so its imports work. Since INF-17050,
-// the captain's choice after a restart asked again for the same secret, it
-// is saved on disk and holds through restarts. Since INF-15946's approved plan, part 2, which the captain
+// every time, runs the script in place so its imports work. Since an earlier task,
+// the person's choice after a restart asked again for the same secret, it
+// is saved on disk and holds through restarts. Since an approved plan, part 2, which the person
 // asked for, it lets any program in that task use the secrets it allowed,
 // not only the program that first ran. Custody and confirmation are
 // disposable stand-ins; every program is a real one this computer runs.
@@ -144,7 +144,7 @@ function fixture() {
     settled,
     confirms: () => confirms,
     changes: () => changes,
-    /** Runs once while the next confirmation prompt is up, as the captain's other window would. */
+    /** Runs once while the next confirmation prompt is up, as the person's other window would. */
     whileConfirming: (act: () => Promise<void>) => {
       duringConfirm = act;
     },
@@ -190,7 +190,7 @@ function run(
   });
 }
 
-describe("a Secrets ask that waits for the captain", () => {
+describe("a Secrets ask that waits for the person", () => {
   it("can still be approved long after five minutes, and runs when no fact changed", async () => {
     const f = fixture();
     await f.put("release-key");
@@ -228,7 +228,7 @@ describe("a Secrets ask that waits for the captain", () => {
     const asked = await run(f, w, "upload", ["/bin/sh", w.script("upload.sh"), "--beta"]);
     const card = f.cards.at(-1);
     f.advance(SECRET_REQUEST_LIFETIME_MS * 4);
-    // A sign-in renewing its token writes a secret of its own; the captain saves a rule for another one.
+    // A sign-in renewing its token writes a secret of its own; the person saves a rule for another one.
     await f.put("other-key");
     const owner = await f.settings.ready();
     if (!owner) throw new Error("Secrets did not open.");
@@ -261,7 +261,7 @@ describe("a Secrets ask that waits for the captain", () => {
     expect(await f.state(first.request)).toBe("cancelled");
     expect(f.withdrawn).not.toContain(card);
     // Another task's ask for the same secret joins that card as a row of its
-    // own and revises nothing (INF-10968's plan, part 1).
+    // own and revises nothing (a plan, part 1).
     const third = await run(f, w, "upload-3", ["/bin/sh", w.script("upload.sh"), "--other"], {
       task: OTHER,
     });
@@ -318,7 +318,7 @@ describe("Allow for this task", () => {
     ]);
   });
 
-  // INF-15946 part 2: each run still passes every saved rule first, so a rule
+  // Each run still passes every saved rule first, so a rule
   // saved after the press wins over the task's allowance on this computer.
   it("meets every saved rule first: an Ask saved later raises a card, a Never refuses", async () => {
     for (const effect of ["ask", "never"] as const) {
@@ -349,7 +349,7 @@ describe("Allow for this task", () => {
     }
   });
 
-  // Intent: INF-7917's approved plan, part 1, the captain's choice "Allow
+  // Intent: An approved plan, part 1, the person's choice "Allow
   // for this task in place, and native programs where they are": the run on
   // the card starts where it is too, so a script that loads a file beside it
   // works the first time, and the check says so before the card.
@@ -385,7 +385,7 @@ describe("Allow for this task", () => {
 
   // Intent: the same plan's choice "native programs where they are": a
   // native program outside any project runs where it is, and its card still
-  // offers Always allow, whose line since INF-15946's plan, part 1, reaches
+  // offers Always allow, whose line since a plan, part 1, reaches
   // any program from any task.
   it.runIf(process.platform !== "win32")(
     "offers Always allow on the card of a native program outside a project",
@@ -450,7 +450,7 @@ describe("Allow for this task", () => {
   });
 
   // Review finding precheck-parity-home: the pre-check says what inject will do.
-  it("makes the crew's pre-check answer allow for a run it covers, and ask for anything else", async () => {
+  it("makes the studio's pre-check answer allow for a run it covers, and ask for anything else", async () => {
     const f = fixture();
     await f.put("release-key");
     const w = await work();
@@ -473,7 +473,7 @@ describe("Allow for this task", () => {
     });
   });
 
-  // Intent: INF-15946's approved plan, part 2: a run is covered when every
+  // Intent: An approved plan, part 2: a run is covered when every
   // secret it names is covered for its task, so a run using one of two
   // allowed secrets runs too, one adding a secret the task was not allowed
   // asks, and a replaced secret leaves the other one covered.
@@ -510,7 +510,7 @@ describe("Allow for this task", () => {
     expect(f.confirms()).toBe(1);
   });
 
-  // INF-17050: "Keep the yes through restarts, saved on disk until the task closes".
+  // "Keep the yes through restarts, saved on disk until the task closes".
   it("holds through app restarts for its task and secret alone, and Settings still lists it", async () => {
     const f = fixture();
     await f.put("release-key");
@@ -612,7 +612,7 @@ describe("Allow for this task", () => {
     }
   });
 
-  // The captain's card said "It still ends when you press End access in Settings", so an end that may not last says so.
+  // The person's card said "It still ends when you press End access in Settings", so an end that may not last says so.
   it("ends at once and says so when End access could not be saved, and pressing it again saves it", async () => {
     const f = fixture();
     await f.put("release-key");
@@ -689,7 +689,7 @@ describe("Allow for this task", () => {
     expect((await f.settings.view()).allowances ?? []).toEqual([]);
   });
 
-  // INF-7970's plan, part 1 (docs/secrets.md, "From a window on another computer"): End access
+  // A plan, part 1 (docs/secrets.md, "From a window on another computer"): End access
   // on a task's allowance pressed in a window on another computer ends it with one feed line.
   it("ends an allowance from a window on another computer with one feed line naming its secret", async () => {
     const f = fixture();

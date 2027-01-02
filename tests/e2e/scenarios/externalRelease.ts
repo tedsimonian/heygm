@@ -1,16 +1,16 @@
 import { MOCK_CLOSING_SENTENCES, type Scenario, settleNeedle } from "../mockProvider";
-import { findCrewTaskId } from "../providerRequest";
+import { findStudioTaskId } from "../providerRequest";
 
 export const RELEASE_PROMPT_MARKER = "verified external release for the task ";
 
 export const externalRelease: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream) return undefined;
     if (!hasToolResults && latestUserTail.includes(RELEASE_PROMPT_MARKER)) {
       const needle = settleNeedle(latestUserTail, RELEASE_PROMPT_MARKER);
       const taskId =
-        findCrewTaskId(latestUserTail, needle) ?? findCrewTaskId(body, needle) ?? "missing";
+        findStudioTaskId(latestUserTail, needle) ?? findStudioTaskId(body, needle) ?? "missing";
       return {
         calls: [
           {

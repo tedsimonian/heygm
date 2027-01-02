@@ -1,8 +1,8 @@
 /**
- * What a crewmate's reason for a write or call that asks tells the captain
- * (INF-16227's approved plan, part card-rules-rewrite). The app's approval
+ * What a helper's reason for a write or call that asks tells the person
+ * (an approved plan, part card-rules-rewrite). The app's approval
  * card shows the request and these words only, so they carry the card rules'
- * orientation and next step; PR #2043's correction undid the captain's choice
+ * orientation and next step; PR #2043's correction undid the person's choice
  * on its reason's words without naming that choice. One text for the forge
  * write's reason and the integration call's and ask-ahead's.
  */

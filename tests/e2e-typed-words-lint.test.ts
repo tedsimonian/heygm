@@ -25,7 +25,7 @@ function product(): string[] {
   );
   writeFileSync(
     join(src, "renderer/Seat.tsx"),
-    "export const Seat = () => <p>Firstmate has used up its allowance</p>;",
+    "export const Seat = () => <p>GM has used up its allowance</p>;",
   );
   writeFileSync(join(src, "devices.test.ts"), "const pinned = 'Only a test types these words';");
   return productWords(src);
@@ -47,7 +47,7 @@ function lint(
 describe("the e2e typed-words lint", () => {
   it("reads the product's strings, template parts and JSX text, not its tests", () => {
     expect(product().toSorted()).toEqual([
-      "Firstmate has used up its allowance",
+      "GM has used up its allowance",
       "It takes no new work until it is updated",
       "on this Mac",
       "seen just now",
@@ -87,7 +87,7 @@ describe("the e2e typed-words lint", () => {
   it("refuses a fixture constant whose words the product types, and keeps the spec's own", () => {
     const fixtures = [
       'const NO_READER = "It takes no new work until it is updated.";',
-      'const title = "Firstmate has used up its allowance";',
+      'const title = "GM has used up its allowance";',
       'const NOTICE = "Work reads: It takes no new work until it is updated, for now";',
       "const BUILDER = /seen just now/;",
       'const TITLE = "Reconcile the walrus ledger";',
@@ -128,13 +128,13 @@ describe("the e2e typed-words lint", () => {
   it("leaves a frame program's focused spec its program's words, and nothing else", () => {
     const source = [
       'await expect(scroll(page)).toContainText("No turns recorded yet");',
-      'const title = "Firstmate has used up its allowance";',
+      'const title = "GM has used up its allowance";',
     ].join("\n");
     expect(lint(source, product(), "observe-frame.spec.ts")).toEqual([2]);
     expect(lint(source, product(), "dev-observe.spec.ts")).toEqual([1, 2]);
   });
 
-  // INF-2417's ledger class "stand-in words typed": a journey typed the words its mock or
+  // An earlier task's ledger class "stand-in words typed": a journey typed the words its mock or
   // scenario authors (the spawn marker, a scenario's card title), so a rewording in the
   // stand-in left the journey asserting or sending the old words.
   it("refuses a spec's literal that copies a stand-in's exported words, wherever it stands", () => {
@@ -171,7 +171,7 @@ describe("the e2e typed-words lint", () => {
       'test("commission a helper: and Merge the release pull request", async () => {});',
       // biome-ignore lint/suspicious/noTemplateCurlyInString: the fixture's own template literal, as source text.
       "await test.step(`commission a helper: ${TITLE}`, async () => {});",
-      "// e2e-typed-words: the captain's own words, which only share the stand-in's",
+      "// e2e-typed-words: the person's own words, which only share the stand-in's",
       'await say(page, "please commission a helper: now");',
     ];
     const lines = (file: string, imports: string[]) => {
@@ -188,6 +188,6 @@ describe("the e2e typed-words lint", () => {
 
   it("sees no product words where there is no src/", () => {
     expect(productWords(join(scratchDir("heygm-e2e-typed-words-none-"), "src"))).toEqual([]);
-    expect(lint('const title = "Firstmate has used up its allowance";', [])).toEqual([]);
+    expect(lint('const title = "GM has used up its allowance";', [])).toEqual([]);
   });
 });

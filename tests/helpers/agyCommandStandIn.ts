@@ -1,6 +1,6 @@
 /**
  * A scripted stand-in for the Antigravity program's two one-off commands the
- * app runs (INF-3776's approved plan: "test against a scripted stand-in",
+ * app runs (an approved plan: "test against a scripted stand-in",
  * never a real Google sign-in): its own sign-in (`agy acp --login`), its
  * usage subcommand (`agy usage --json`) and its print-mode usage report
  * (`agy -p /usage --output-format json`). It plays
@@ -11,7 +11,7 @@
  * update is not switched off logs that it started the program's updater,
  * and a usage run starts every tool server its home's
  * `.gemini/config/mcp_config.json` names and never stops them (agy 1.5.25,
- * INF-10041's lab).
+ * an earlier task's lab).
  * Given a scenario for the program's mode for other apps (`acp`), a plain
  * `agy acp`, such as the sign-in check, is played by
  * `tests/helpers/agyStandIn.ts` with that scenario, logging to the same log.

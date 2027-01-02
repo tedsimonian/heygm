@@ -120,9 +120,9 @@ export function startCardOverlay(options: CardOverlayWindowOptions): CardOverlay
     const win = new BrowserWindow({
       // On a Mac, a nonactivating panel on every Space, full-screen ones
       // included: it takes the keys while the game stays the front app
-      // (INF-7063's plan). On Windows a tool window, with no taskbar button
+      // (a plan). On Windows a tool window, with no taskbar button
       // or Alt+Tab entry: no app takes keys there while another stays in
-      // front, so the game goes behind it until it goes (INF-7335's plan).
+      // front, so the game goes behind it until it goes (a plan).
       type: windows ? "toolbar" : "panel",
       ...boundsOn(display.workArea),
       show: false,
@@ -212,7 +212,7 @@ export function startCardOverlay(options: CardOverlayWindowOptions): CardOverlay
       },
       askToLeave: () => {
         if (!win.isDestroyed() && !win.webContents.isDestroyed())
-          win.webContents.send("inf:overlay:leave", {});
+          win.webContents.send("gm:overlay:leave", {});
       },
     };
     shown = { win, panel, workArea: display.workArea };
@@ -288,14 +288,14 @@ export function startCardOverlay(options: CardOverlayWindowOptions): CardOverlay
       return win ? win.webContents : null;
     },
     ask: (contents, ask) => {
-      if (!contents.isDestroyed()) contents.send("inf:composer:lend-ask", { ask });
+      if (!contents.isDestroyed()) contents.send("gm:composer:lend-ask", { ask });
     },
     handBack: (contents, lent) => {
-      if (!contents.isDestroyed()) contents.send("inf:composer:hand-back", lent);
+      if (!contents.isDestroyed()) contents.send("gm:composer:hand-back", lent);
     },
     kept: () => {
       for (const win of openMainWindows())
-        if (!win.webContents.isDestroyed()) win.webContents.send("inf:composer:kept", {});
+        if (!win.webContents.isDestroyed()) win.webContents.send("gm:composer:kept", {});
     },
     later: (run, ms) => setTimeout(run, ms),
     cancel: (handle) => clearTimeout(handle as ReturnType<typeof setTimeout>),

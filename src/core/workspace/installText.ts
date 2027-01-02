@@ -9,10 +9,10 @@ export function installSaid(install: Exclude<DependencyInstall, { outcome: "skip
   const seconds = `${Math.max(1, Math.round(install.ms / 1000))}s`;
   switch (install.outcome) {
     case "offline":
-      return said("recordNoteCrewDependenciesInstalled", { seconds });
+      return said("recordNoteStudioDependenciesInstalled", { seconds });
     case "online":
-      return said("recordNoteCrewDependenciesFetched", { seconds });
+      return said("recordNoteStudioDependenciesFetched", { seconds });
     case "failed":
-      return said("recordNoteCrewDependenciesFailed", { error: install.error });
+      return said("recordNoteStudioDependenciesFailed", { error: install.error });
   }
 }

@@ -411,7 +411,7 @@
                 "visibility": {
                   "type": "string",
                   "enum": [
-                    "captain-only",
+                    "person-only",
                     "others",
                     "uncertain"
                   ]

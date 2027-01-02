@@ -15,8 +15,8 @@ vi.mock("../../src/panels/now/board.css", () => ({ default: "" }));
 
 /**
  * A board tile's wait reads with a space on both sides of its dot, as in
- * "Backlog · Waiting for Start" (INF-10130: a tile the captain asked for read
- * "Backlog· Waiting for Start" beside a crew filing's tile that kept its space).
+ * "Backlog · Waiting for Start" (a tile the person asked for read
+ * "Backlog· Waiting for Start" beside a studio filing's tile that kept its space).
  *
  * Layer: the Tasks panel's board card in one page with its own stylesheet,
  * drawing the board a real core read from a seeded home, as the window
@@ -100,7 +100,7 @@ function dotRoom(host: HTMLElement, key: string): { before: number; after: numbe
 
 test("a board tile's wait reads with a space on both sides of its dot", async () => {
   const home = await seededHome(TITLES);
-  const board = presentBoard(home["inf:tasks:board"] as TaskBoard, []);
+  const board = presentBoard(home["gm:tasks:board"] as TaskBoard, []);
   const keyOf = (title: string) => {
     const key = board.tasks.find((task) => task.title === title)?.key;
     if (!key) throw new Error(`The seeded board lists no "${title}"`);

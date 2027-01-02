@@ -2,7 +2,7 @@ import { RISK_WHY_MAX } from "@shared/risk";
 import { SQL_AGENT_VIEWS } from "@shared/sql";
 import { decode } from "@toon-format/toon";
 import { describe, expect, it } from "vitest";
-import { crewmateToolsFor } from "../pi/crewmateTaskTools";
+import { helperToolsFor } from "../pi/helperTaskTools";
 import { validateToolArgs } from "../session/toolArgs";
 import {
   type AppToolConnection,
@@ -16,18 +16,18 @@ import { withAppToolWords } from "./appToolWords";
 import { parseAxiArguments, runTaskAxiCli } from "./cli";
 
 /**
- * Intent: INF-9707's evaluation of task commands against the typed tools.
- * Crewmates on commands were refused for what a tool's schema shows and its
+ * Intent: An earlier task's evaluation of task commands against the typed tools.
+ * Helpers on commands were refused for what a tool's schema shows and its
  * help did not - progress's plan states (47 refusals on Claude, 80 of 96
  * runs on Codex), the change story's fields (52 and 30). So each JSON flag's
- * help gives back its schema whole. INF-13056's approved plan then made each
+ * help gives back its schema whole. An approved plan then made each
  * verb's help concise, after axi.md's principle 10, with `--full` for every
  * word, and a command's own help an index of its verbs.
  */
 
-/** What a crewmate on commands is served: the tools as `crewmateSessionSpec` binds them. */
+/** What a helper on commands is served: the tools as `helperSessionSpec` binds them. */
 const COMMAND_SPECS: readonly BridgeToolSpec[] = withAppToolWords("commands", () =>
-  crewmateToolsFor("commands"),
+  helperToolsFor("commands"),
 )
   .filter((tool) => isBridgedAppTool(tool.name))
   .map((tool) => ({
@@ -342,11 +342,11 @@ function isListType(type: string): boolean {
 describe("task command help gives back what each typed tool's schema gives", () => {
   /**
    * Formal verification (bounded check): every flag of every one of the 26
-   * bridged tools, as a crewmate on commands is served them, at every depth,
+   * bridged tools, as a helper on commands is served them, at every depth,
    * in concise help and in `--full` help.
    * Rule: a verb's help gives back each of its schema's fields with its type,
    * whether it is required, each allowed value and each limit, required
-   * flags first, and no field is left out (INF-11338).
+   * flags first, and no field is left out.
    */
   it("gives back every field, requirement, allowed value and limit of all 27 tools, concise and full", async () => {
     expect(VERBS).toHaveLength(27);
@@ -444,7 +444,7 @@ describe("task command help gives back what each typed tool's schema gives", () 
   });
 
   /**
-   * Intent: INF-13056's approved plan, part concise-help, after axi.md's
+   * Intent: An approved plan, part concise-help, after axi.md's
    * principle 10: a subcommand's help is a concise, complete reference, never
    * the whole manual. A command's own help is an index of its verbs' usage.
    */
@@ -466,7 +466,7 @@ describe("task command help gives back what each typed tool's schema gives", () 
   });
 
   /**
-   * Intent: INF-13056's approved plan, part concise-help: `--full` answers
+   * Intent: An approved plan, part concise-help: `--full` answers
    * every word, so a rule a description carries is never out of reach.
    */
   it("gives every tool and field description whole, word for word, under --full", async () => {
@@ -481,7 +481,7 @@ describe("task command help gives back what each typed tool's schema gives", () 
   });
 
   /**
-   * Intent: INF-13056's approved plan, part concise-help: concise help carries
+   * Intent: An approved plan, part concise-help: concise help carries
    * the first sentence of each description, cut from the same words and never
    * reworded, and names --full once, at its end, only when it cut one.
    */
@@ -516,8 +516,8 @@ describe("task command help gives back what each typed tool's schema gives", () 
   });
 
   /**
-   * Intent: INF-15661. Concise help cut forge read's `--path` description at
-   * its `e.g.`, so the flag read "e.g." alone, and crew reads were refused for
+   * Intent: Concise help cut forge read's `--path` description at
+   * its `e.g.`, so the flag read "e.g." alone, and studio reads were refused for
    * paths the example would have shown. An abbreviation's stop ends no
    * sentence.
    */
@@ -532,7 +532,7 @@ describe("task command help gives back what each typed tool's schema gives", () 
     expect(path).toBe(properties.path?.description);
   });
 
-  // Intent: INF-15661, for an abbreviation inside a description's first sentence.
+  // Intent: For an abbreviation inside a description's first sentence.
   it("ends no first sentence at the stop of e.g. or i.e. inside it", () => {
     expect(
       firstSentence(
@@ -545,7 +545,7 @@ describe("task command help gives back what each typed tool's schema gives", () 
   });
 
   /**
-   * Intent: INF-13056's approved plan, part concise-help: two or three usage
+   * Intent: An approved plan, part concise-help: two or three usage
    * examples built from the tool's schema, each a call the verb accepts.
    */
   it("gives two or three examples, each a call the tool's own schema check accepts", async () => {
@@ -595,13 +595,13 @@ describe("task command help gives back what each typed tool's schema gives", () 
   });
 
   /**
-   * Intent: INF-13056's approved plan, part concise-help: concise help is a
+   * Intent: An approved plan, part concise-help: concise help is a
    * fraction of the text a session on tools reads for the same 27 tools. The
    * plan's 0.4 rested on an estimate of the first sentences' length; the
    * first sentences these descriptions have make 0.6 the bound that holds.
    */
   it("keeps the 27 verbs' concise help within 0.6 times the bridged tools' text", async () => {
-    const toolText = crewmateToolsFor("tools")
+    const toolText = helperToolsFor("tools")
       .filter((tool) => isBridgedAppTool(tool.name))
       .reduce(
         (sum, tool) =>
@@ -620,9 +620,9 @@ describe("task command help gives back what each typed tool's schema gives", () 
   });
 
   /**
-   * Intent: INF-11047. Every help answer with a list says a list takes
+   * Intent: Every help answer with a list says a list takes
    * `--flag-json` with a JSON array, and help writes a list as `T[]`; in
-   * INF-11009's command gate, crewmates who read help were refused
+   * an earlier task's command gate, helpers who read help were refused
    * `Unknown flag: --plan-json` (15 times on Claude, 28 on Codex).
    */
   it("names a --flag-json form on every list's help, and each verb accepts it", async () => {

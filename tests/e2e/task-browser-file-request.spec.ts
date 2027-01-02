@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import type { CrewmateBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
+import type { HelperBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { closeSite, pageSays } from "./taskBrowser";
@@ -20,12 +20,12 @@ const SITE = `<!doctype html><title>Filing</title>
 <script>file.onchange=()=>{chosen.textContent=[...file.files].map(f=>f.name+' '+f.size).join(', ')||'No file'};
 color.addEventListener('click',e=>setTimeout(()=>{picker.textContent=e.defaultPrevented?'Picker refused':'Picker opened'}))</script>`;
 
-// The captain's words (INF-1454, INF task 86922ffe): "shouldn't task browser
-// be invisible on my desktop?", and their choice that the crewmate attaches a
+// The person's words (HGM task 86922ffe): "shouldn't task browser
+// be invisible on my desktop?", and their choice that the helper attaches a
 // file from its own working copy. This journey runs the real core and the
-// real Electron host in the hermetic launcher; the captain's picker is the
+// real Electron host in the hermetic launcher; the person's picker is the
 // one stand-in, since a real one would wait for a person.
-test("a page's file request never shows its window: the crewmate attaches from its working copy and the captain from the app's picker", async ({
+test("a page's file request never shows its window: the helper attaches from its working copy and the person from the app's picker", async ({
   browserName,
 }, info) => {
   void browserName;
@@ -38,9 +38,9 @@ test("a page's file request never shows its window: the crewmate attaches from i
   writeFileSync(join(workingCopy, "certificate.pdf"), "%PDF-1.4 certificate");
   writeFileSync(join(elsewhere, "private.txt"), "not the task's");
   symlinkSync(join(elsewhere, "private.txt"), join(workingCopy, "link.txt"));
-  const captainFile = join(elsewhere, "captain-receipt.pdf");
+  const personFile = join(elsewhere, "person-receipt.pdf");
   const receipt = "%PDF-1.4 the user's own";
-  writeFileSync(captainFile, receipt);
+  writeFileSync(personFile, receipt);
   const require = createRequire(import.meta.url);
   const fromVite = createRequire(require.resolve("vite"));
   const { build } = fromVite("esbuild") as { build: (options: unknown) => Promise<unknown> };
@@ -93,7 +93,7 @@ test("a page's file request never shows its window: the crewmate attaches from i
           browsers: new TaskBrowsers({
             host: createTaskBrowserHost(async () => {
               probe.picks += 1;
-              return [input.captainFile];
+              return [input.personFile];
             }),
             evidenceDir: () => input.evidence,
             workingCopy: () => input.workingCopy,
@@ -101,9 +101,9 @@ test("a page's file request never shows its window: the crewmate attaches from i
         };
         (globalThis as typeof globalThis & { __filesProbe: Probe }).__filesProbe = probe;
       },
-      { bundle, evidence: process.env.FM_FILES_EVIDENCE ?? dir, workingCopy, captainFile },
+      { bundle, evidence: process.env.GM_FILES_EVIDENCE ?? dir, workingCopy, personFile },
     );
-    const call = async (method: keyof CrewmateBrowser, input: unknown = {}) => {
+    const call = async (method: keyof HelperBrowser, input: unknown = {}) => {
       const result = await launched.app.evaluate(
         async (_electron, args) => {
           const probe = (globalThis as typeof globalThis & { __filesProbe: Probe }).__filesProbe;
@@ -130,7 +130,7 @@ test("a page's file request never shows its window: the crewmate attaches from i
       return found;
     };
 
-    // The crewmate presses the site's own file button: the page asks for a
+    // The helper presses the site's own file button: the page asks for a
     // file, no picker of the Mac's opens and the page's window stays hidden.
     const asked = (await call("act", { action: "click", ref: ref("Select files...") })).text;
     expect(asked).toContain("The page asks for a file");
@@ -146,7 +146,7 @@ test("a page's file request never shows its window: the crewmate attaches from i
     const attached = (await call("act", { action: "upload", files: ["certificate.pdf"] })).text;
     expect(attached).toContain('Attached "certificate.pdf"');
     expect(await pageSays(launched.app, url, "chosen")).toBe("certificate.pdf 20");
-    if (process.env.FM_FILES_EVIDENCE) await call("capture", { name: "file-attached" });
+    if (process.env.GM_FILES_EVIDENCE) await call("capture", { name: "file-attached" });
 
     // Printing opens nothing of the Mac's either, and the page goes on:
     // printing would otherwise hold the whole app.
@@ -155,7 +155,7 @@ test("a page's file request never shows its window: the crewmate attaches from i
     expect(await pageSays(launched.app, url, "printed")).toBe("Print answered");
     expect(await shown()).toBe(0);
 
-    // The captain holds the page and presses the same button: the app's own
+    // The person holds the page and presses the same button: the app's own
     // picker answers, and the page's window still stays hidden. Their press
     // on the color field opens no picker of the Mac's.
     const took = await launched.app.evaluate(() =>
@@ -170,7 +170,7 @@ test("a page's file request never shows its window: the crewmate attaches from i
           (_electron, at) =>
             (
               globalThis as typeof globalThis & { __filesProbe: Probe }
-            ).__filesProbe.browsers.captainInput("files", {
+            ).__filesProbe.browsers.personInput("files", {
               kind: "pointer",
               type: at.type,
               x: 60,
@@ -186,7 +186,7 @@ test("a page's file request never shows its window: the crewmate attaches from i
     await press(40);
     await expect
       .poll(() => pageSays(launched.app, url, "chosen"))
-      .toBe(`captain-receipt.pdf ${receipt.length}`);
+      .toBe(`person-receipt.pdf ${receipt.length}`);
     expect(
       await launched.app.evaluate(
         () => (globalThis as typeof globalThis & { __filesProbe: Probe }).__filesProbe.picks,
@@ -197,8 +197,8 @@ test("a page's file request never shows its window: the crewmate attaches from i
     expect(await shown()).toBe(0);
   } finally {
     writeFileSync(info.outputPath("files-transcript.txt"), transcript.join("\n\n"));
-    if (process.env.FM_FILES_EVIDENCE)
-      writeFileSync(join(process.env.FM_FILES_EVIDENCE, "transcript.txt"), transcript.join("\n\n"));
+    if (process.env.GM_FILES_EVIDENCE)
+      writeFileSync(join(process.env.GM_FILES_EVIDENCE, "transcript.txt"), transcript.join("\n\n"));
     await launched.app.evaluate(() =>
       (globalThis as typeof globalThis & { __filesProbe: Probe }).__filesProbe.browsers.closeAll(),
     );

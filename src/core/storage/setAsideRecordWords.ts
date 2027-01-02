@@ -1,11 +1,11 @@
 import { scrubbedWake } from "./inboxStore";
 import { type ScrubRule, scrubText, scrubValue } from "./outsideDataScrub";
 import { type RunTexts, scrubbedRun } from "./scheduleStore";
-import { FIRSTMATE_CLAUDE_SESSION } from "./settingsStore";
+import { GM_CLAUDE_SESSION } from "./settingsStore";
 import { type SqliteStatement, sqliteThread } from "./sqliteThread";
 
 /**
- * The words from outside in a first mate's database that a move or join set
+ * The words from outside in a GM's database that a move or join set
  * aside (docs/task-retention.md, "Words from outside"): its rules' runs and
  * its messages, by the rewrite the live record's own stores use, and what
  * its panels saved. No store opens that database again and its format may be
@@ -13,8 +13,8 @@ import { type SqliteStatement, sqliteThread } from "./sqliteThread";
  * thread.
  */
 
-/** The first mate's database, by its name in a data folder. */
-export const DATABASE_FILE = "firstmate.db";
+/** The GM's database, by its name in a data folder. */
+export const DATABASE_FILE = "gm.db";
 
 /** Freed bytes are zeroed, or the replaced words would stay readable in the file. */
 // i18n-exempt: SQL, never shown to a person
@@ -24,9 +24,9 @@ const RUN_TEXTS = ["prompt", "events", "found"] as const;
 
 /**
  * Replaces what `rule` finds due, and answers how many it replaced and the
- * Claude session the first mate was in, which it had no copy of yet when
+ * Claude session the GM was in, which it had no copy of yet when
  * its first turn was still running. Every message still there is read, one
- * a turn was handed too: that turn ended with the first mate, and nothing
+ * a turn was handed too: that turn ended with the GM, and nothing
  * marks it waiting again here. A panel's saved entry that `entryDue` answers
  * for goes whole and is not counted, as the live app counts none. The caller
  * has seen the database there: opening one that is gone would make an empty
@@ -108,7 +108,7 @@ export async function rewriteSetAsideRecord(
     if (statements.length > 0) await thread.write(db, statements);
     // i18n-exempt: SQL, never shown to a person
     const [session] = await thread.all(db, "SELECT value FROM settings WHERE key = ?", [
-      FIRSTMATE_CLAUDE_SESSION,
+      GM_CLAUDE_SESSION,
     ]);
     const id: unknown = session && JSON.parse(String(session.value));
     return { replaced, ...(typeof id === "string" && id ? { claudeSession: id } : {}) };

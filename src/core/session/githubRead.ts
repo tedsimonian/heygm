@@ -1,8 +1,8 @@
-/** Captain-approved GitHub read threshold: 30 seconds per attempt, one retry. */
+/** Person-approved GitHub read threshold: 30 seconds per attempt, one retry. */
 export const GITHUB_READ_ATTEMPT_MS = 30_000;
 
 /**
- * Bound the whole crewmate read, including its trip to the home computer.
+ * Bound the whole helper read, including its trip to the home computer.
  * Only reads use this wrapper; writes and artifact transfers keep their owners.
  * Race cancellation as well as forwarding it: a lost callback may ignore its signal.
  */

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 
 /**
- * Conditional reads of GitHub's REST API (INF-2149, `docs/forge.md`,
+ * Conditional reads of GitHub's REST API (`docs/forge.md`,
  * "Conditional reads"). GitHub tags each answer with an `ETag`; a read sent
  * again with `If-None-Match` is answered `304 Not Modified` when nothing
  * changed, and GitHub does not count a signed-in 304 against the hourly

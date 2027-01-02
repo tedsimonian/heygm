@@ -1,6 +1,6 @@
 /**
  * Facts the host reads off a page and the core folds into the outline
- * (docs/task-browser.md, "What a crewmate reads"): a time element's
+ * (docs/task-browser.md, "What a helper reads"): a time element's
  * machine-readable time, a title tooltip, which elements the page's
  * window shows, a whole-page picture's width, and one noisy error a
  * signed-out page logs on its own.
@@ -470,7 +470,7 @@ export function applyTyped(
   const holds = (node: BrowserNode): boolean => {
     if (!typed || !around) return node.ignored && node.childIds.length === 0;
     if (node.target === undefined || !around.has(node.target)) return false;
-    // A field that the tree reads says itself what it holds, and may hold the crewmate's own text.
+    // A field that the tree reads says itself what it holds, and may hold the helper's own text.
     return node.ignored || !typed.has(node.target);
   };
   const inTree = new Set(nodes.map((node) => node.target));
@@ -573,7 +573,7 @@ export function marksFromSnapshot(snapshot: PageSnapshot): Map<number, PageMark>
 /**
  * A time or a title often sits on an element the accessibility tree does
  * not name, while the text inside it does. Copy each mark onto that
- * element's descendants, so the line the crewmate reads carries it.
+ * element's descendants, so the line the helper reads carries it.
  */
 function spreadToDescendants(
   snapshot: PageSnapshot,
@@ -628,7 +628,7 @@ export function fullPageClip(viewport: PageSize, content: PageSize, maxHeight: n
 }
 
 /**
- * An error the page logs that says nothing about the page the crewmate
+ * An error the page logs that says nothing about the page the helper
  * opened: a signed-out site asking for its own navigation payload and
  * getting nothing. A real error on that page is still said.
  */

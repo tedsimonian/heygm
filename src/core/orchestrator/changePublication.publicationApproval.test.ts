@@ -3,7 +3,7 @@ import { FakeForge, insertDirectPrTask, setup } from "../../../tests/helpers/prC
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { git } from "../workspace/git";
 
-// INF-11899's part E, approved by the captain: an approved prerequisite
+// Approved by the person: an approved prerequisite
 // publication is tied to the task's project and branch (docs/delivery-rigor.md),
 // so open_change publishes a later version of that branch under it once the
 // reviewer clears the code there, and another branch or an unknown earlier
@@ -25,7 +25,7 @@ async function commit(dir: string, branch: string, message: string): Promise<str
   return git(dir, ["rev-parse", branch]);
 }
 
-/** A Careful pull-request task whose captain approved publishing its branch at its first version. */
+/** A Careful pull-request task whose person approved publishing its branch at its first version. */
 async function approvedAtFirstVersion(narrow?: string) {
   const harness = setup({ forge: new FakeForge({ kind: "github" }) });
   const { tasks, repos, forge } = harness;
@@ -148,7 +148,7 @@ describe("open_change under a branch's publication approval", () => {
   });
 
   it("opens the draft from the branch open_change publishes when the approval names it and the record names another", async () => {
-    // INF-10458's shape: its approvals name a narrower branch than its record's.
+    // An earlier task's shape: its approvals name a narrower branch than its record's.
     const narrow = "heygm/managed-remote-access-narrow-d71d";
     const { tasks, service, forge, task, first } = await approvedAtFirstVersion(narrow);
     expect(task.branch).not.toBe(narrow);

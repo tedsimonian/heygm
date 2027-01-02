@@ -3,7 +3,7 @@ import * as m from "./i18n/messages.generated.ts";
 import type { SignInWarning } from "./providers.ts";
 
 /**
- * Antigravity on a person's Google AI plan (INF-3776, the captain's
+ * Antigravity on a person's Google AI plan (the person's
  * approved plan; docs/antigravity-client.md): the provider id its accounts
  * are stored under, which is also the provider an Antigravity-served model
  * is named under, and the words its sign-in shows before anything starts.
@@ -26,14 +26,14 @@ export const ANTIGRAVITY_FAQ_URL = "https://antigravity.google/docs/faq";
 /**
  * Google's reply on the program's issue tracker, which the sign-in links to
  * beside the terms: a coordinating agent handing whole tasks to unmodified
- * `agy acp` sessions for one person is allowed. HeyGM's crewmates are
- * that use; its first mate is not, so it never runs on Antigravity.
+ * `agy acp` sessions for one person is allowed. HeyGM's helpers are
+ * that use; its GM is not, so it never runs on Antigravity.
  */
 export const ANTIGRAVITY_TERMS_REPLY_URL =
   "https://github.com/google-antigravity/antigravity-cli/issues/2065";
 
 /**
- * What the sign-in says before the person presses anything (INF-7957's
+ * What the sign-in says before the person presses anything (an earlier task's
  * approved plan): what Google's terms allow, what a breach costs, and that
  * Google's FAQ says the same, then the two buttons.
  * Getters, so each read speaks the language the process speaks now.
@@ -49,7 +49,7 @@ export const ANTIGRAVITY_SIGN_IN_WORDS = {
       m.accountsAntigravityWarningClaude(),
       m.accountsAntigravityWarningSignIn(),
       m.accountsAntigravityWarningAllowed(),
-      m.accountsAntigravityWarningCrewOnly(),
+      m.accountsAntigravityWarningStudioOnly(),
       m.accountsAntigravityWarningSuspend(),
       m.accountsAntigravityWarningFaq(),
     ];

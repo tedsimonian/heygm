@@ -40,7 +40,7 @@ const LOG_FINE = /\b(0|no) errors?\b/i;
 const MEMORY_SETTLES_MS = 1_000;
 const GROWTH_NEEDS_MS = 2_000;
 
-// i18n-exempt: the report, served to the crew (docs/playtest.md)
+// i18n-exempt: the report, served to the studio (docs/playtest.md)
 const seconds = (ms: number): string => `${(ms / 1000).toFixed(ms < 10_000 ? 1 : 0)} seconds`;
 const round = (value: number, places = 1): number => Number(value.toFixed(places));
 
@@ -84,7 +84,7 @@ export function growthPerSecond(readings: readonly { at: number; mb: number }[])
   return under === 0 ? 0 : (over / under) * 1000;
 }
 
-// i18n-exempt: the report, served to the crew (docs/playtest.md)
+// i18n-exempt: the report, served to the studio (docs/playtest.md)
 export function judge(
   plan: PlaytestPlan,
   run: Measured,
@@ -133,7 +133,7 @@ export function judge(
   if (run.firstPictureAt !== null) {
     if (run.stepsDone === plan.steps.length) add("steps-done", "passed", "Every step was played.");
     else {
-      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      // i18n-exempt: the report, served to the studio (docs/playtest.md)
       const played = `${run.stepsDone} of ${plan.steps.length} steps were played.`;
       if (run.doubt && !run.end && !run.unanswered)
         add("steps-done", "could-not-tell", `${run.doubt} ${played}`);
@@ -184,7 +184,7 @@ export function judge(
           );
       }
       const rate = { measured: round(seen.fps), limit: limits.minFps };
-      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      // i18n-exempt: the report, served to the studio (docs/playtest.md)
       const said = `${round(seen.fps)} frames per second`;
       if (seen.fps >= limits.minFps) add("frame-rate", "passed", `${said}.`, rate);
       else if (run.doubt) add("frame-rate", "could-not-tell", run.doubt, rate);
@@ -309,7 +309,7 @@ function memoryChecks(
     );
 }
 
-// i18n-exempt: the report, served to the crew (docs/playtest.md)
+// i18n-exempt: the report, served to the studio (docs/playtest.md)
 function waitChecks(plan: PlaytestPlan, run: Measured, add: Add): void {
   for (const step of plan.steps) {
     if (!step.waitFor) continue;
@@ -356,7 +356,7 @@ function planCheck(check: PlaytestPlan["checks"][number], run: Measured, add: Ad
   if (check.kind === "changes") {
     const part = changedPart(before, after);
     const values = { measured: round(part, 4), limit: check.atLeast };
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     const said = `${round(part * 100)}% of the picture changed between ${check.before} and ${check.after}`;
     if (part >= check.atLeast) add(check.id, "passed", `${said}.`, values);
     else add(check.id, "failed", `Only ${said}.`, values);

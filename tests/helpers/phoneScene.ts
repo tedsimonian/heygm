@@ -14,13 +14,13 @@ import { reasoningWord } from "@shared/reasoning";
 import { taskFactsOf } from "@shared/taskFacts";
 import { taskStatusLabel } from "@shared/taskPresentation";
 import scene from "../../ios/HeyGM/HeyGMApp/PhoneSceneData.generated.json";
-import { programProgress } from "../../src/renderer/src/character/crew/programProgress";
-import { partsCountWords } from "../../src/renderer/src/character/crew/programWords";
+import { programProgress } from "../../src/renderer/src/character/studio/programProgress";
+import { partsCountWords } from "../../src/renderer/src/character/studio/programWords";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "../e2e/mockModels";
 import { layoutProgram, programsOf, runningParts } from "./phoneMoons";
 import { seedDelivery } from "./taskDelivery";
 
-/** INF-1066: actual task, routing, graph and pairing readings for the native scene.
+/** Actual task, routing, graph and pairing readings for the native scene.
  * No provider, account or external computer is contacted. A paired but absent helper stays unknown.
  * The native test owns setup/cleanup; every fixture invocation uses its own task ids.
  */
@@ -34,7 +34,7 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
   let away: string[] = [];
   const cleanup = () => {
     if (waitingCard)
-      core.services.supervisor.closeCard(waitingCard, { kind: "firstmate" }, "Scene fixture");
+      core.services.supervisor.closeCard(waitingCard, { kind: "gm" }, "Scene fixture");
     waitingCard = undefined;
     for (const id of [...ids].reverse()) {
       core.services.jobs.killForOwner(id);
@@ -49,7 +49,7 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
     computer = undefined;
   };
   return {
-    /** The scene's commands that make no new fixture: the program's next stage, the cleanup and the crew grouping. */
+    /** The scene's commands that make no new fixture: the program's next stage, the cleanup and the studio grouping. */
     async command(command: string | undefined) {
       if (command === "scene-stage-finished") return this.finishParts();
       if (command === "scene-cleanup") {
@@ -58,8 +58,8 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
       }
       const repos = core.services.repos.list();
       if (command === "scene-one-project") {
-        // INF-6955's plan, the captain's answer on the middle ring: with one project of the person's own on this
-        // computer, its crew sit with the first mate. The other computer is away, so its crewmate stays in its group.
+        // A plan, the person's answer on the middle ring: with one project of the person's own on this
+        // computer, its studio sit with the GM. The other computer is away, so its helper stays in its group.
         const offshore = repos.find((repo) => repo.name === "offshore-survey")?.id;
         const closing = ids.filter((id) => {
           const task = tasks.get(id);
@@ -77,9 +77,9 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
       }
       // The phone names a project group by the board's project id, which is not the repository's id,
       // and the paired, absent computer's group by its id.
-      const board = await core.dispatch("inf:tasks:board", []);
+      const board = await core.dispatch("gm:tasks:board", []);
       return {
-        ...(await core.dispatch("inf:settings:crew-grouping:get", [])),
+        ...(await core.dispatch("gm:settings:studio-grouping:get", [])),
         projects: Object.fromEntries(board.projects.map((project) => [project.name, project.id])),
         away: computer,
       };
@@ -89,14 +89,14 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
         tasks.close(id, { status: "done", reason: "answered", actor: "host" });
       liveParts = [];
       return {
-        board: await core.dispatch("inf:tasks:board", []),
-        computers: await core.dispatch("inf:computers:presence", []),
+        board: await core.dispatch("gm:tasks:board", []),
+        computers: await core.dispatch("gm:computers:presence", []),
       };
     },
     async create(batch?: "waiting" | "in-batch" | "paused") {
       cleanup();
       const prefix = `phone-scene-${++generation}`;
-      const invitation = await core.dispatch("inf:devices:invite", [{ kind: "mac" }]);
+      const invitation = await core.dispatch("gm:devices:invite", [{ kind: "mac" }]);
       await ready();
       const grant = await claimLink(invitation.link, {
         kind: "mac",
@@ -106,18 +106,18 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
       computer = grant.deviceId;
       // Pairing really raises its setup card. This fixture explicitly defers it so the empty stage is visible.
       const deferredSetup = deviceSetupCardId(computer);
-      const deferred = await core.dispatch("inf:cards:act", [
+      const deferred = await core.dispatch("gm:cards:act", [
         deferredSetup,
         DEVICE_SETUP_ACTIONS.notNow,
         "chrome",
       ]);
       if (deferred.refusal) throw new Error(deferred.refusal);
-      // INF-6951, the captain's approved plan: crew of two projects on both computers, so an open summary lights one
-      // project's crew and leaves the other's at a quarter of its light. Added through the setup a person uses, once
+      // The person's approved plan: studio of two projects on both computers, so an open summary lights one
+      // project's studio and leaves the other's at a quarter of its light. Added through the setup a person uses, once
       // per home: a later fixture finds them by name.
       const project = async (name: string, key: string) =>
         core.services.repos.list().find((repo) => repo.name === name)?.id ??
-        (await core.dispatch("inf:repos:setup", [{ kind: "init", name, key }])).repo.id;
+        (await core.dispatch("gm:repos:setup", [{ kind: "init", name, key }])).repo.id;
       const harbour = await project("harbour-charts", "HBC");
       const offshore = await project("offshore-survey", "OFS");
       const ledgerDB = openDatabase(userData);
@@ -163,20 +163,20 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
         const parallel = markerParts.map((title, i) =>
           add(`approach-${i}`, title, { parentId: program }),
         );
-        const crew = [first, second, ...parallel];
+        const studio = [first, second, ...parallel];
         // Cross both desktop orbits, retaining every glyph at its readable size.
         for (let i = 0; i < 21; i++)
-          crew.push(
-            add(`crew-${i}`, `Check harbour marker ${i + 1}`, {
+          studio.push(
+            add(`studio-${i}`, `Check harbour marker ${i + 1}`, {
               repoId: i % 2 ? offshore : harbour,
             }),
           );
-        // INF-2039: the crew that ride the home orbits themselves, never a program's ring.
-        const orbiting = crew.slice(2 + parallel.length);
-        // INF-1543: one crewmate waits on the captain's decision, so the scene draws its beacon.
+        // The studio that ride the home orbits themselves, never a program's ring.
+        const orbiting = studio.slice(2 + parallel.length);
+        // One helper waits on the person's decision, so the scene draws its beacon.
         // The card is put aside: a card on the stack takes the phone's stage in place of the scene.
-        const waiting = crew[crew.length - 1] as string;
-        waitingCard = core.services.supervisor.addFirstmateCard({
+        const waiting = studio[studio.length - 1] as string;
+        waitingCard = core.services.supervisor.addGmCard({
           taskId: waiting,
           title: "Which harbour marker comes first?",
           body: "<p>The marker check is ready for your choice.</p>",
@@ -186,9 +186,9 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
           ],
         });
         core.services.supervisor.cards.setMinimized(waitingCard, true);
-        // INF-1777: one crewmate waits on a real background command and one on its watched checks,
+        // One helper waits on a real background command and one on its watched checks,
         // so the scene draws both banked looks inside the wait ring.
-        const job = crew[crew.length - 3] as string;
+        const job = studio[studio.length - 3] as string;
         const jobDir = join(userData, "scene-workspaces", job);
         await core.services.jobs.run({
           ownerId: job,
@@ -196,11 +196,11 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
           cwd: jobDir,
           background: true,
         });
-        const checks = crew[crew.length - 2] as string;
-        // The checks crewmate is urgent, so its summary draws the Priority cell and its record the urgent mark.
+        const checks = studio[studio.length - 2] as string;
+        // The checks helper is urgent, so its summary draws the Priority cell and its record the urgent mark.
         tasks.updateFields(checks, { priority: 0 }, "host");
         // The durable watch reads a real head. Its first read is put past the scene's life: a read finds no forge,
-        // ends the watch and takes the crewmate out of its checks wait while a part is still reading the scene.
+        // ends the watch and takes the helper out of its checks wait while a part is still reading the scene.
         const git = (...args: string[]) =>
           execFileSync("git", args, {
             cwd: join(userData, "scene-workspaces", checks),
@@ -266,7 +266,7 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
           shape: { kind: "review", kind_source: "host:review" },
         });
         const tiers = ["low", "medium", "high", "premium"] as const;
-        for (const [index, id] of [...crew, remote, remotePart, review].entries()) {
+        for (const [index, id] of [...studio, remote, remotePart, review].entries()) {
           const tier = tiers[index % tiers.length] ?? tiers[0];
           ledger.recordRouting({
             taskId: id,
@@ -280,7 +280,7 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
           // A real task event delivers the latest public view to already-joined clients.
           tasks.noteProgress(id, "Ready for the native scene review.");
         }
-        const board = await core.dispatch("inf:tasks:board", []);
+        const board = await core.dispatch("gm:tasks:board", []);
         const progress = programProgress(board.tasks, program);
         liveParts = progress.running.map((task) => task.id);
         const reading = programsOf(board.tasks).find((reading) => reading.id === program);
@@ -297,13 +297,13 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
             places: Object.fromEntries(layoutProgram(nodes, { x: 0, y: 0 }).places),
           };
         });
-        const ordinary = crew.filter((id) => !liveParts.includes(id));
-        // INF-1926: the desktop summary's own words for each crewmate whose sheet the phone photographs,
-        // projected from the same task records (CrewSummary: the record's read, the board row's project and blockers).
+        const ordinary = studio.filter((id) => !liveParts.includes(id));
+        // The desktop summary's own words for each helper whose sheet the phone photographs,
+        // projected from the same task records (StudioSummary: the record's read, the board row's project and blockers).
         const summaries: Record<string, Record<string, unknown>> = {};
         for (const id of [ordinary[0], checks, waiting, second, program, remote]) {
           if (!id) continue;
-          const detail = await core.dispatch("inf:tasks:detail", [id]);
+          const detail = await core.dispatch("gm:tasks:detail", [id]);
           const row = board.tasks.find((task) => task.id === id);
           if (!detail || !row) throw new Error(`The scene has no record for ${id}`);
           const facts = taskFactsOf(
@@ -327,11 +327,11 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
             change: facts.delivery?.change
               ? (facts.delivery.change.label ?? facts.delivery.change.noun)
               : null,
-            // INF-2528: the summary's footer says the checks as one state; the counts and the footnote are the record's.
+            // The summary's footer says the checks as one state; the counts and the footnote are the record's.
             checks: facts.delivery?.checks?.state ?? null,
             review: facts.delivery?.review?.words ?? null,
             priority: facts.priority,
-            // INF-2528: what the summary leaves out, as the task record shows it.
+            // What the summary leaves out, as the task record shows it.
             record: {
               checks: facts.delivery?.checks?.words ?? null,
               reasoning: facts.reasoning ? reasoningWord(facts.reasoning) : null,
@@ -345,7 +345,7 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
           desktopLayouts,
           programWords: partsCountWords(progress.finished, liveParts.length, progress.waiting),
           orbiting,
-          // INF-2039: the orbits' own turns, tilts and nodes, from which an orbiting crewmate's tap reads its pace.
+          // The orbits' own turns, tilts and nodes, from which an orbiting helper's tap reads its pace.
           orbitPlanes: scene.planes.map(({ speedDegPerSec, inclination, node }) => ({
             speedDegPerSec,
             inclination,
@@ -362,12 +362,12 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
           waiting,
           job,
           checks,
-          crew,
+          studio,
           ordinary,
           computer,
           board,
-          computers: await core.dispatch("inf:computers:presence", []),
-          conversation: await core.dispatch("inf:conversation:state", []),
+          computers: await core.dispatch("gm:computers:presence", []),
+          conversation: await core.dispatch("gm:conversation:state", []),
         };
       } finally {
         ledgerDB.close();

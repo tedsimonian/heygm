@@ -22,7 +22,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 vi.setConfig({ testTimeout: 180_000 });
 
 /**
- * INF-8759 piece 2's rule, as its plan states it: the app marks the crew's
+ * An earlier task's rule, as its plan states it: the app marks the studio's
  * draft ready "only on an approved merge for that PR and version, at most
  * once per approval", and "a draft a person returns to after the click is
  * never marked ready again under the same approval".
@@ -80,7 +80,7 @@ const EVENTS: Event[] = [
   },
 ];
 
-/** The task's pull request #23 as the crew's draft, its checks skipping drafts. */
+/** The task's pull request #23 as the studio's draft, its checks skipping drafts. */
 class DraftForge extends FakeForge {
   readonly state: State = { readiness: "draft", head: APPROVED, used: new Set() };
   readied: { approval: string | undefined; head: string }[] = [];
@@ -98,7 +98,7 @@ class DraftForge extends FakeForge {
       merged: false,
       headSha: this.state.head,
       base: "main",
-      branch: "fm/task-ab12cd34",
+      branch: "heygm/task-ab12cd34",
       headRepo: "x/y",
       title: "fix: ship the meter",
       readiness: this.state.readiness,
@@ -126,7 +126,7 @@ function* sequences(length: number): Generator<Event[]> {
   for (const rest of sequences(length - 1)) for (const event of EVENTS) yield [...rest, event];
 }
 
-describe("the crew's draft is marked ready only on an approved merge of it, once per approval (bounded)", () => {
+describe("the studio's draft is marked ready only on an approved merge of it, once per approval (bounded)", () => {
   it(`holds for every sequence of up to ${BOUND} of ${EVENTS.length} events`, async () => {
     let cases = 0;
     for (let length = 1; length <= BOUND; length++) {
@@ -207,7 +207,7 @@ describe("the orders the spec check found", () => {
 
   it("sends nothing when the approval ends between the pull request's read and the send", async () => {
     const { service, forge } = await drafted();
-    // The captain's newer words land while the forge reads the pull request
+    // The person's newer words land while the forge reads the pull request
     // inside its ready step, after every earlier look: only the last look,
     // right before the ready request goes out, sees them.
     let ended = false;

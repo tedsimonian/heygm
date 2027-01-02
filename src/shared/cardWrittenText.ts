@@ -1,10 +1,10 @@
 import type { CardAnswer, CardQuestion } from "./cards";
 
 /**
- * What the captain wrote, not the button or option the author named.
+ * What the person wrote, not the button or option the author named.
  * Reading typed form facts is not a judgment about whether the words are
  * an instruction. Staged settings and unchanged authored text are not new
- * captain text. Attachments have no input slot here.
+ * person text. Attachments have no input slot here.
  */
 export function cardWrittenText(
   caption: string,

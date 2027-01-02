@@ -18,8 +18,8 @@ import {
   world,
 } from "../../../tests/helpers/placedWorld";
 import { changesWithout } from "../connection/contractChanges";
-import { PlacedTasks } from "../helper/placedTasks";
-import { crewmatePlacedDir } from "../paths";
+import { helperPlacedDir } from "../paths";
+import { PlacedTasks } from "../workMode/placedTasks";
 import { PlacedLedger } from "./placedLedger";
 import { PlacedRequests } from "./placedRequests";
 
@@ -27,14 +27,14 @@ import { PlacedRequests } from "./placedRequests";
 const OLDER = { changes: changesWithout("stay-numbers") ?? [] };
 
 /**
- * A task whose home keeps a place in its events from an earlier conversation
- * (INF-14979): the home took INF-12258's conversation on a computer that runs
+ * A task whose home keeps a place in its events from an earlier conversation:
+ * the home took an earlier task's conversation on a computer that runs
  * work as already heard, since it read the place 98,371 another computer's
  * conversation had reached, while the new one counted from 1. Real home,
  * computer, connection and Pi over the stub model (`placedWorld.ts`).
  *
  * The computer here is built before stays were numbered, which keeps this
- * check of the home's place (docs/helper.md, "A task's stay"); one that
+ * check of the home's place (docs/work-mode.md, "A task's stay"); one that
  * numbers stays never sends an earlier conversation's count, which
  * `placedStays.test.ts` replays against the number.
  */
@@ -50,17 +50,17 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // The spy on every home's events handler is restored after its test.
 placedWorldHooks({ now: () => Date.now(), reset: () => vi.restoreAllMocks() });
 
-/** INF-12258's place at the home, kept from the conversation it had before a home move. */
+/** An earlier task's place at the home, kept from the conversation it had before a home move. */
 const EARLIER = 98_371;
 
 /** What the home kept of the task's events from an earlier conversation. */
 async function keepEarlierPlace(home: PlacedHome, taskId: string): Promise<void> {
-  await new PlacedLedger(crewmatePlacedDir(home.paths, taskId)).keepPlace(EARLIER, EARLIER);
+  await new PlacedLedger(helperPlacedDir(home.paths, taskId)).keepPlace(EARLIER, EARLIER);
 }
 
 /** Each place the home set aside for the task, read from the folder it left. */
 function placesSetAside(home: PlacedHome, taskId: string) {
-  const dir = crewmatePlacedDir(home.paths, taskId);
+  const dir = helperPlacedDir(home.paths, taskId);
   const parent = dirname(dir);
   if (!existsSync(parent)) return [];
   return readdirSync(parent)
@@ -70,7 +70,7 @@ function placesSetAside(home: PlacedHome, taskId: string) {
 
 /**
  * A home built before this fix took a batch wholly at or below its place as
- * already heard and answered with that place (INF-14979, cause 3), which the
+ * already heard and answered with that place (cause 3), which the
  * computer took as kept and let go of.
  */
 function answerAsEarlierHome(home: PlacedHome) {
@@ -78,12 +78,12 @@ function answerAsEarlierHome(home: PlacedHome) {
   return vi
     .spyOn(home.placed, "answer")
     .mockImplementation(((device, channel, request) =>
-      channel === "inf:work:events"
+      channel === "gm:work:events"
         ? Promise.resolve({ through: EARLIER, kept: EARLIER })
         : answer(device, channel, request)) as typeof home.placed.answer);
 }
 
-describe("a task whose home keeps a place from an earlier conversation (INF-14979)", () => {
+describe("a task whose home keeps a place from an earlier conversation", () => {
   it("hears every event of a turn there, its tool call included, though the home's place is higher", async () => {
     const homeLines: string[] = [];
     const at = await world(undefined, { ...OLDER, homeLog: (line) => homeLines.push(line) });
@@ -105,7 +105,7 @@ describe("a task whose home keeps a place from an earlier conversation (INF-1497
     });
     await expect.poll(() => kept().home === kept().there).toBe(true);
     expect(kept().home).toBeLessThan(EARLIER);
-    // The home's log names the place it set aside and the count it took up (INF-14979).
+    // The home's log names the place it set aside and the count it took up.
     expect(homeLines).toContainEqual(
       expect.stringMatching(
         /^t-placed's place here, 98371, was an earlier conversation's: Mac mini has counted \d+ of the one it holds, so this Mac takes its events after 0$/,
@@ -126,36 +126,36 @@ describe("a task whose home keeps a place from an earlier conversation (INF-1497
     model([{ text: "Started on the footer here." }, { text: "Made the footer blue there." }]);
     await at.start("t-moved", "Make the footer blue.", repo.id, "here");
     await expect.poll(() => home.tasks.get("t-moved")?.activity).toBe("idle");
-    // What a home move's hand-over leaves for a task that ran on the arriving computer (INF-12258).
+    // What a home move's hand-over leaves for a task that ran on the arriving computer.
     await keepEarlierPlace(home, "t-moved");
 
     expect(
-      await home.supervisor.moves.requestComputerMove("t-moved", at.deviceId, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-moved", at.deviceId, "person"),
     ).toMatchObject({ ok: true });
     await expect.poll(() => home.tasks.get("t-moved")?.shape?.computer_move).toBeUndefined();
     expect(home.tasks.get("t-moved")?.deviceId).toBe(at.deviceId);
     // Set aside once the move's commit began the next stay, before the conversation there sends anything.
     expect(placesSetAside(home, "t-moved")).toEqual([{ kept: EARLIER, ended: EARLIER }]);
-    await home.supervisor.steer.steerCrewmate("t-moved", "Make the footer blue there.");
+    await home.supervisor.steer.steerHelper("t-moved", "Make the footer blue there.");
     await expect.poll(() => home.tasks.get("t-moved")?.outcome).toBe("Made the footer blue there.");
     expect(placeAtHome(home, "t-moved").kept).toBeLessThan(EARLIER);
     expect(home.tasks.get("t-moved")?.deviceId).not.toBe(RUNS_ON_THIS_MAC);
   });
 
-  it("keeps its place when an answer from that computer is older than events it took since (INF-14979)", async () => {
+  it("keeps its place when an answer from that computer is older than events it took since", async () => {
     const at = await world(undefined, OLDER);
     const home = at.home();
     model([{ text: "Made the footer blue." }, { text: "Made the header blue." }]);
     await at.start("t-placed");
     await expect.poll(() => home.tasks.get("t-placed")?.outcome).toBe("Made the footer blue.");
-    const older = await home.devices.ask(at.deviceId, "inf:session:roster", []);
-    await home.supervisor.steer.steerCrewmate("t-placed", "Make the header blue.");
+    const older = await home.devices.ask(at.deviceId, "gm:session:roster", []);
+    await home.supervisor.steer.steerHelper("t-placed", "Make the header blue.");
     await expect.poll(() => home.tasks.get("t-placed")?.outcome).toBe("Made the header blue.");
     const place = await savedPlaceAtHome(home, at.deviceId, "t-placed");
     // The roster read before that turn's events arrives only after them.
     const ask = home.devices.ask.bind(home.devices);
     vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args) =>
-      channel === "inf:session:roster" ? older : ask(device, channel, args),
+      channel === "gm:session:roster" ? older : ask(device, channel, args),
     );
     await home.placed.confirm("t-placed");
     expect(placesSetAside(home, "t-placed")).toEqual([]);
@@ -189,7 +189,7 @@ describe("a task whose home keeps a place from an earlier conversation (INF-1497
     let first = true;
     const answer = home.placed.answer.bind(home.placed);
     vi.spyOn(home.placed, "answer").mockImplementation(((device, channel, request) => {
-      if (channel !== "inf:work:events" || !first) return answer(device, channel, request);
+      if (channel !== "gm:work:events" || !first) return answer(device, channel, request);
       first = false;
       sent.open();
       return delivered.held.then(() => {
@@ -288,7 +288,7 @@ describe("a task whose home keeps a place from an earlier conversation (INF-1497
   });
 
   /**
-   * INF-12258 as the home found it: its turn there ended, that computer let
+   * An earlier task as the home found it: its turn there ended, that computer let
    * go of every event, and the home, which took them as already heard, still
    * shows the turn running with words waiting for its end.
    */
@@ -312,13 +312,13 @@ describe("a task whose home keeps a place from an earlier conversation (INF-1497
       })
       .toEqual({ started: 1, running: undefined, letGo: true });
     expect(earlierHome.tasks.get("t-stuck")?.activity).toBe("running");
-    // That computer's log says, once, that the home answered past its count (INF-14979).
+    // That computer's log says, once, that the home answered past its count.
     expect(computerLines.filter((line) => line.startsWith("the home says"))).toEqual([
       expect.stringMatching(
         /^the home says it has t-stuck's events through 98371, past the \d+ counted here$/,
       ),
     ]);
-    await earlierHome.supervisor.steer.steerCrewmate("t-stuck", "Make the header blue too.");
+    await earlierHome.supervisor.steer.steerHelper("t-stuck", "Make the header blue too.");
     return { at, skipped, counted: there().seq };
   }
 
@@ -332,23 +332,23 @@ describe("a task whose home keeps a place from an earlier conversation (INF-1497
     expect(placeAtHome(home, "t-stuck").kept).toBeLessThan(EARLIER);
   }
 
-  // INF-18729: the place is saved off the main thread. Until it is in the file, a restart
+  // The place is saved off the main thread. Until it is in the file, a restart
   // knows it was taken up from that computer's count by the `counted` file alone
-  // (docs/helper.md, "A place of one conversation"): with neither, it would wait for
+  // (docs/work-mode.md, "A place of one conversation"): with neither, it would wait for
   // events that computer let go of.
   it("keeps a place known as taken up from that computer's count until the place itself is in its file", async () => {
     const { at, skipped, counted } = await stuckBehindEarlierPlace();
     const home = at.home();
     skipped.mockRestore();
     const known = () => ({
-      counted: new PlacedLedger(crewmatePlacedDir(home.paths, "t-stuck")).counted(),
+      counted: new PlacedLedger(helperPlacedDir(home.paths, "t-stuck")).counted(),
       place: placeAtHome(home, "t-stuck"),
     });
     const disk = holdingPlaces();
     const confirmed = home.placed.confirm("t-stuck");
     await expect.poll(known).toEqual({ counted: true, place: { kept: 0, ended: 0 } });
     // The turn there goes on: its next event arrives while the disk holds the place.
-    const taken = home.placed.answer(at.deviceId, "inf:work:events", {
+    const taken = home.placed.answer(at.deviceId, "gm:work:events", {
       task: "t-stuck",
       events: [{ seq: counted + 1, at: Date.now(), event: { type: "background_work_changed" } }],
     });
@@ -361,7 +361,7 @@ describe("a task whose home keeps a place from an earlier conversation (INF-1497
     await confirmed;
   });
 
-  it("gets a task going whose turn there an earlier home took as heard, once the home restarts with this fix, with no hand edit (INF-12258)", async () => {
+  it("gets a task going whose turn there an earlier home took as heard, once the home restarts with this fix, with no hand edit", async () => {
     const { at, counted } = await stuckBehindEarlierPlace();
     await at.restartHome();
     const home = at.home();
@@ -370,15 +370,15 @@ describe("a task whose home keeps a place from an earlier conversation (INF-1497
     await expectCountTakenUp(home, counted);
   });
 
-  it("ends a turn there an earlier home took as heard once that computer is back, and the next words start a turn (INF-12258)", async () => {
+  it("ends a turn there an earlier home took as heard once that computer is back, and the next words start a turn", async () => {
     const { at, skipped, counted } = await stuckBehindEarlierPlace();
     const home = at.home();
     skipped.mockRestore();
     await at.stopComputer();
     await at.restartComputer();
-    // Its end never arrived: it ends here as a turn whose words go again (INF-2332).
+    // Its end never arrived: it ends here as a turn whose words go again.
     await expect.poll(() => home.tasks.get("t-stuck")?.activity).toBe("idle");
-    await home.supervisor.steer.steerCrewmate("t-stuck", "Make the header blue too.");
+    await home.supervisor.steer.steerHelper("t-stuck", "Make the header blue too.");
     await expect.poll(() => home.tasks.get("t-stuck")?.outcome).toBe("Made the header blue too.");
     await expectCountTakenUp(home, counted);
   });

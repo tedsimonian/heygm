@@ -69,13 +69,13 @@ vi.mock("./ownEdits", async (importOriginal) => {
 // Integration budget (docs/test-cohorts.md): real git answers each question once.
 vi.setConfig({ testTimeout: 60_000 });
 
-// Intent: INF-17168's ask, from INF-17152's finding that whole practices told nothing because
-// something always moved while they ran, and INF-9159's approved answer that a replaced version is
+// Intent: An earlier task's ask, from an earlier task's finding that whole practices told nothing because
+// something always moved while they ran, and an earlier task's approved answer that a replaced version is
 // never told (docs/forge.md, "A change rebuilt while it waits"). As two rules: at the moment a
 // change is told, it and every change its new version carries stand at the versions told and
 // approved, on the open batch practiced; and what moves elsewhere never keeps a change from being
 // told in the same practice.
-// And INF-17282's approved plan: a change that moves during a check drops only its own reading from
+// And an approved plan: a change that moves during a check drops only its own reading from
 // the counts the panel keeps, so every change no move touches keeps the one it had.
 // Bounded check: every move below, alone and with any other, at every step a practice waits on.
 

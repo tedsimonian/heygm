@@ -16,7 +16,7 @@ const CLAUDE_EFFORT_RUNGS: readonly ThinkingLevel[] = ["low", "medium", "high", 
 const EFFORT_ORDER: readonly ThinkingLevel[] = [...CLAUDE_EFFORT_RUNGS, "max"];
 
 /**
- * The effort a coding session opens at on the spec's model (FI3-439). The
+ * The effort a coding session opens at on the spec's model. The
  * client offers effort on Haiku 5.5, not Haiku 4.5; supported models accept the
  * coding rungs, capped to the request and one rung lower for Quick care. An
  * unknown model is left to the client rather than asked for a level it may

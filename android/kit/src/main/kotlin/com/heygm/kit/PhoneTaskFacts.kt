@@ -3,7 +3,7 @@ package com.heygm.kit
 import kotlin.math.max
 
 /**
- * INF-1926: the desktop crew summary's facts for one task, in its words: `taskFactsOf` (src/shared/taskFacts.ts) with
+ * The desktop studio summary's facts for one task, in its words: `taskFactsOf` (src/shared/taskFacts.ts) with
  * its status from `taskStatusOf` (src/shared/taskPresentation.ts), its checks from src/shared/checkSnapshot.ts and
  * checksSpan.ts, and its plan from src/shared/taskPlan.ts. PhoneTaskFactsTest replays the desktop's own readings,
  * recorded by scripts/generate-phone-scene.ts, against this port.
@@ -42,14 +42,14 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
         val problem: String?,
         val dot: String,
         val words: String,
-        /** The checks as one state (`running`, `passed`, `failed`), the summary's (INF-2528); `words` carries the counts. */
+        /** The checks as one state (`running`, `passed`, `failed`), the summary's; `words` carries the counts. */
         val state: String,
         val at: Double?,
         val span: Span?,
     ) {
         /** The words with how long the checks have run or took: `running for 15m`, `passed in 14m`. */
         fun spanWords(now: Double): String = withSpan(words, now)
-        /** The one state with how long the checks have run or took, as the summary's footer says it (INF-2528). */
+        /** The one state with how long the checks have run or took, as the summary's footer says it. */
         fun stateWords(now: Double): String = withSpan(state, now)
         private fun withSpan(words: String, now: Double): String {
             val span = span ?: return words
@@ -104,14 +104,14 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
                 "turn" to PhoneMessages.phoneTaskFactsStatusWorking(), "job" to PhoneMessages.phoneTaskFactsPostureJob(),
                 "checks" to PhoneMessages.phoneTaskFactsPostureChecks(), "guidance" to PhoneMessages.phoneTaskFactsPostureGuidance(),
                 "settlement" to PhoneMessages.phoneTaskFactsPostureSettlement(),
-                "timed-wait" to PhoneMessages.phoneTaskFactsPostureTimedWait(), "captain" to PhoneMessages.phoneTaskFactsPostureCaptain(),
+                "timed-wait" to PhoneMessages.phoneTaskFactsPostureTimedWait(), "person" to PhoneMessages.phoneTaskFactsPosturePerson(),
                 "inactive" to PhoneMessages.phoneTaskFactsPostureInactive(), "access" to PhoneMessages.phoneTaskFactsPostureAccess(),
                 "dependency" to PhoneMessages.phoneTaskFactsBlockedByAnother(),
                 "unobserved" to PhoneMessages.phoneTaskFactsPostureUnobserved(),
             )
 
         /**
-         * The words of a wait only someone outside, or the captain's own put-off, ends; they outrank the reason's words,
+         * The words of a wait only someone outside, or the person's own put-off, ends; they outrank the reason's words,
          * in the order the Mac's `workPostureLabel` (src/shared/workPosture.ts) reads them.
          */
         internal fun restWords(posture: PhoneTask.WorkPosture): String? {
@@ -167,10 +167,10 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
             if (task.status == "dropped") {
                 return reading("dropped", task.requiredAction?.result ?: (if (task.closedReason == "failed") PhoneMessages.phoneTaskFactsClosedFailed() else ""))
             }
-            task.requiredAction?.takeIf(::stepAsksCaptain)?.let { required ->
+            task.requiredAction?.takeIf(::stepAsksPerson)?.let { required ->
                 return reading("waiting", stepStatusWords(required))
             }
-            // A note's answer waits on the captain, with how long (`answerWaitWords`, src/shared/cardLeave.ts).
+            // A note's answer waits on the person, with how long (`answerWaitWords`, src/shared/cardLeave.ts).
             if (task.answerNoteId != null) {
                 val since = task.answerSince ?: return reading("waiting", PhoneMessages.phoneTaskFactsAnswerReady())
                 return reading("waiting", PhoneMessages.phoneTaskFactsAnswerReadyWaiting(duration = durationShort(max(0.0, now - since))), since = since)
@@ -186,17 +186,17 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
                 (task.status == "active" && task.activity == "starting")) {
                 return reading("starting", "")
             }
-            // Started work back in the backlog (INF-2062): Backlog, marked started, since it went.
+            // Started work back in the backlog: Backlog, marked started, since it went.
             if (task.status == "active" && task.backlogSince != null) {
                 return reading("backlog", PhoneMessages.phoneTaskFactsStartedInBacklog(), since = task.backlogSince)
             }
             if (task.startNotice != null && (task.status == "open" || task.status == "active")) {
                 return reading(if (onRequest) "backlog" else "queued", PhoneMessages.phoneTaskFactsCouldNotStart())
             }
-            // The first mate has it, as on the Mac (`taskStatusOf`): Working, though no crewmate holds it.
-            if (task.status == "open" && task.firstmate == "handed") return reading("working", PhoneMessages.taskStatusWithFirstmate())
+            // The GM has it, as on the Mac (`taskStatusOf`): Working, though no helper holds it.
+            if (task.status == "open" && task.gm == "handed") return reading("working", PhoneMessages.taskStatusWithGm())
             if (task.status == "open") {
-                // A backlog parent reads its open parts' most pressing word, its own reason beside it (INF-6805 piece 2).
+                // A backlog parent reads its open parts' most pressing word, its own reason beside it.
                 val mark = (if (followParts) task.partsStatus else null) ?: (if (onRequest) "backlog" else "queued")
                 task.queueWait?.let { return reading(mark, it.line) }
                 val parts = task.children?.total ?: 0
@@ -208,7 +208,7 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
                 }
                 if (away != null) return awayReading(mark, holds)
                 return reading(mark, holds ?: if (onRequest) {
-                    if (task.firstmate == "assigned") PhoneMessages.taskStatusFirstmateOnStart() else PhoneMessages.phoneTaskFactsStartsOnStart()
+                    if (task.gm == "assigned") PhoneMessages.taskStatusGmOnStart() else PhoneMessages.phoneTaskFactsStartsOnStart()
                 } else PhoneMessages.phoneTaskFactsStartsWhenReady())
             }
             val waits = task.blockedBy
@@ -243,11 +243,11 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
 
         // MARK: Now
 
-        /** The rows a crewmate's own work writes, and the rows the app writes to it, which never stand as its Now. */
+        /** The rows a helper's own work writes, and the rows the app writes to it, which never stand as its Now. */
         internal val doingKinds = setOf("progress", "report", "card_raised", "pr_opened", "ci")
         internal val sentKinds = setOf("steered", "compacted")
 
-        /** The crewmate's own newest doing: its newest own row of `doingKinds`, its last sentence or its newest action. */
+        /** The helper's own newest doing: its newest own row of `doingKinds`, its last sentence or its newest action. */
         fun now(log: List<PhoneTask.ActivityRow>, said: PhoneTask.ActionLine?): Now? {
             val own = log.filter { it.from == null }
             var newest = own.lastOrNull { it.kind in doingKinds }?.let { Now(it.text, it.at) }
@@ -372,7 +372,7 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
             // A check a person must start says so, and so does one its project allows to fail;
             // every other check says its state.
             // The batch check waiting in line is counted apart, ahead of the change's own checks,
-            // so its marker never reads as a check running (`checkSnapshotSummary`, INF-11418).
+            // so its marker never reads as a check running (`checkSnapshotSummary`).
             val waiting = reading.items.any { it.name == BATCH_CHECK && it.state == "pending" }
             val counts = LinkedHashMap<String, Pair<CheckWords, Int>>()
             for (check in reading.items) {
@@ -396,13 +396,13 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
             }
             // A check a person must start holds; a finished neutral one does not (`checkSnapshotSummary`).
             if (reading.items.any { it.manual == true }) return CheckSummary("pending", words, "warn", null)
-            // Only skipped checks: none has run yet, so it waits as an empty reading does (INF-3915).
+            // Only skipped checks: none has run yet, so it waits as an empty reading does.
             if (noCheckRan(reading) && reading.absenceDeclared != true) return CheckSummary("pending", words, "running", null)
             return CheckSummary("green", words, "ok", null)
         }
 
         /**
-         * The checks as one state, as the summary says them (`checkSnapshotState`, INF-2528): `running`, `passed`,
+         * The checks as one state, as the summary says them (`checkSnapshotState`): `running`, `passed`,
          * `failed`. The counts and a refusal's reason are the task record's (`checkSummary`).
          */
         fun checkState(reading: PhoneTask.Delivery.CheckSnapshot): String {
@@ -410,7 +410,7 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
             if (summary.overall == "red") return PhoneMessages.phoneChecksFailed()
             if (reading.problem != null) return PhoneMessages.phoneTaskFactsChecksUnreadable()
             if (reading.items.isEmpty()) return summary.words
-            // Only skipped checks never read passed, even once declared (INF-3915).
+            // Only skipped checks never read passed, even once declared.
             if (noCheckRan(reading) && reading.complete != false) return PhoneMessages.phoneChecksSkipped()
             if (summary.overall == "green") return PhoneMessages.phoneChecksPassed()
             if (reading.complete != false && waitsOnlyForBatch(reading)) return PhoneMessages.taskChecksWaitingForBatch()
@@ -428,7 +428,7 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
             return pending.isNotEmpty() && pending.all { it.name == BATCH_CHECK }
         }
 
-        /** No check that ran: none at all, or only skipped ones (`noCheckRan`, INF-3915). */
+        /** No check that ran: none at all, or only skipped ones (`noCheckRan`). */
         internal fun noCheckRan(reading: PhoneTask.Delivery.CheckSnapshot): Boolean = reading.items.all { it.state == "skipped" }
 
         /** The reading for the change's current version; one of an earlier version says so. */
@@ -441,7 +441,7 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
         }
 
         /**
-         * The checks as one state for the change's current version (`currentCheckState`, INF-2538): a reading of another
+         * The checks as one state for the change's current version (`currentCheckState`): a reading of another
          * version says so, as `currentCheckSummary` does, never that version's result.
          */
         fun currentCheckState(delivery: PhoneTask.Delivery): String? {
@@ -548,8 +548,8 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
     }
 }
 
-/** Whether an open step asks the captain now, as the Mac's `stepAsksCaptain` reads it (src/shared/requiredActions.ts). */
-fun stepAsksCaptain(required: PhoneTask.RequiredAction): Boolean =
+/** Whether an open step asks the person now, as the Mac's `stepAsksPerson` reads it (src/shared/requiredActions.ts). */
+fun stepAsksPerson(required: PhoneTask.RequiredAction): Boolean =
     required.state != "blocked"
 
 /** A step's reason beside Queued or Waiting on you, as the Mac's `stepStatusWords` reads it (src/shared/taskPresentation.ts). */

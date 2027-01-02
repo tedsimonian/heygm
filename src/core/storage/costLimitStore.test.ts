@@ -5,7 +5,7 @@ import { CostLimitStore } from "./costLimitStore";
 import { openInMemoryDatabase } from "./db";
 import { UsageStore } from "./usageStore";
 
-// INF-3112's plan, built by INF-3131: the limit counts a task and everything
+// A plan, built by an earlier task: the limit counts a task and everything
 // under it, and Settings shows how many recent tasks it would have asked about.
 
 const DAY = 86_400_000;
@@ -46,12 +46,12 @@ describe("CostLimitStore", () => {
     db.close();
   });
 
-  // Found on Windows with a real plan: the first mate files an approved plan's
+  // Found on Windows with a real plan: the GM files an approved plan's
   // round beside the plan, on its basis, so the round began a budget of its own.
   it("counts work built on an accepted answer with it, never work built on merged work", () => {
     const { db, tasks, store, spend, task } = ledger();
     const close = (id: string, reason: "answered" | "merged") =>
-      tasks.close(id, { status: "done", reason, actor: "captain" });
+      tasks.close(id, { status: "done", reason, actor: "person" });
     const built = (id: string, basis: string) =>
       seedTask(tasks, { id, title: id, status: "idle", shape: { kind: "implement", basis } });
     task("plan");
@@ -83,7 +83,7 @@ describe("CostLimitStore", () => {
     const { db, tasks, store, spend, task } = ledger();
     task("goal");
     task("plan");
-    tasks.close("plan", { status: "done", reason: "answered", actor: "captain" });
+    tasks.close("plan", { status: "done", reason: "answered", actor: "person" });
     seedTask(tasks, {
       id: "round",
       title: "round",
@@ -102,14 +102,14 @@ describe("CostLimitStore", () => {
   });
 
   it("counts a free custom model's turns as priced at nothing, and an unknown zero as unpriced", () => {
-    // INF-6581's plan: a model stated as free reads as priced at $0, so a limit counts it complete.
+    // A plan: a model stated as free reads as priced at $0, so a limit counts it complete.
     const { db, store, task } = ledger();
     const usage = new UsageStore(db);
     task("free");
     const turn = (costSource?: "listed-prices") =>
       usage.record({
         taskId: "free",
-        model: { provider: "fm-custom-0123456789abcdef", id: "local-model" },
+        model: { provider: "gm-custom-0123456789abcdef", id: "local-model" },
         usage: { input: 9_000, output: 300, cost: 0, ...(costSource ? { costSource } : {}) },
         at: NOW,
       });
@@ -120,7 +120,7 @@ describe("CostLimitStore", () => {
     db.close();
   });
 
-  it("counts the task families of the last days that reached the limit, never the first mate", () => {
+  it("counts the task families of the last days that reached the limit, never the GM", () => {
     const { db, store, spend, task } = ledger();
     task("big");
     task("big-part", "big");
@@ -130,7 +130,7 @@ describe("CostLimitStore", () => {
     spend("big-part", 25, NOW - 2 * DAY);
     spend("small", 49.99, NOW - DAY);
     spend("old", 500, NOW - 40 * DAY);
-    spend("firstmate", 900, NOW - DAY);
+    spend("gm", 900, NOW - DAY);
     const since = NOW - 30 * DAY;
     expect(store.recent(50, since)).toEqual({ asked: 1, tasks: 2 });
     expect(store.recent(40, since)).toEqual({ asked: 2, tasks: 2 });

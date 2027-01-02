@@ -1,5 +1,5 @@
 /**
- * INF-9988 part 6, the crash breaker (docs/inbox.md, "A turn the app stops
+ * The crash breaker (docs/inbox.md, "A turn the app stops
  * under twice"), as a bounded check over every order of run ends: a task
  * lane is held exactly when its turn was running at two unexpected ends in
  * a row, with no stop in order and no turn of its own ending between them,

@@ -34,7 +34,7 @@ type Asking = { kind: "shorter"; length: KeptFilesLength; count: number } | { ki
 /**
  * Keep a closed task's working files, in Settings → General above Purge
  * task data (docs/task-retention.md, "Keeping working files longer";
- * INF-8658): how long a closed task's evidence, temporary folder and
+ * an earlier task): how long a closed task's evidence, temporary folder and
  * scratch stay, what is kept now on each computer, the folder, and Remove. A shorter time
  * that would delete kept files, and Remove, ask once on the row itself,
  * with the choice that keeps them focused so Enter never deletes.
@@ -186,7 +186,7 @@ export function KeptFilesRow({ remote }: { remote: boolean }) {
             flexShrink: 0,
           }}
         >
-          {/* The folder is on the first mate's computer: only its own window opens it. */}
+          {/* The folder is on the GM's computer: only its own window opens it. */}
           {!remote && view && view.tasks > 0 && (
             <Button variant="ghost" size="sm" onClick={open}>
               {m.settingsGeneralKeptFilesOpen()}

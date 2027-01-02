@@ -55,8 +55,8 @@ export interface HeldAnswersOwner {
   record: (repoId: string) => BatchRecord;
   save: (repoId: string, record: BatchRecord) => BatchRecord;
   /**
-   * A crewmate's write and turn at the record (`BatchTurns`, kind `crew`): asked inside a
-   * crewmate's request, each rejects unrun, with words saying nothing was recorded, once it
+   * A helper's write and turn at the record (`BatchTurns`, kind `studio`): asked inside a
+   * helper's request, each rejects unrun, with words saying nothing was recorded, once it
    * waited too long for its turn or the home gave up on the request. `taskId` is the task it
    * may put in the record, if any (`BatchTurns.take`).
    */
@@ -95,7 +95,7 @@ export interface HeldAnswersOwner {
 /**
  * A repair recorded while a held member's approval-ended refusal stands hears that refusal once,
  * as the repair recorded before it did when the refusal was recorded (`reconcileCurrentApprovals`).
- * The member's own crewmate already heard it, so only the new repair is told.
+ * The member's own helper already heard it, so only the new repair is told.
  */
 function tellLaterRepair(
   owner: HeldAnswersOwner,
@@ -133,7 +133,7 @@ export async function declareFixAnswer(
   let told: { before: BatchRecord; after: BatchRecord } | undefined;
   const wrote = await owner.write(repoId, taskId, (record) => {
     const hold = record.open?.hold;
-    // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
+    // i18n-exempt: served to a helper, never shown to a person (docs/i18n.md, "What stays English")
     if (!hold) refused = "No batch of this project is held, so there is nothing to fix.";
     else if (held && hold.head !== held) refused = BATCH_WORDS.ended;
     if (refused) return record;
@@ -148,7 +148,7 @@ export async function declareFixAnswer(
 }
 
 /** Refusal when `batch.fix` false names a task with no declared fix on the held batch. */
-// i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
+// i18n-exempt: served to a helper, never shown to a person (docs/i18n.md, "What stays English")
 export const NO_DECLARED_FIX_REFUSAL =
   "This task has no declared fix on the held batch to withdraw.";
 
@@ -425,11 +425,11 @@ export async function answerHeldBatch(
 }
 
 /**
- * Stop rule (INF-5323): a combine of a batch that is or was held that cannot
+ * Stop rule: a combine of a batch that is or was held that cannot
  * carry a declared fix, or a combine of a held batch (`includeMembers`) that
  * cannot carry a held member, pushes nothing, keeps the batch held at its
  * version, records the refusal in `repairSet` and wakes each affected change's
- * crewmate and the repair once. Returns the saved record when the combine
+ * helper and the repair once. Returns the saved record when the combine
  * stopped, or `undefined` to push.
  */
 export function recordHeldRefusals(
@@ -527,7 +527,7 @@ export function readingApprovals<T>(
 /**
  * Check every waiting and open-batch change against its current approval:
  * checks-held members whose approval ended stay held with an `"approval"`
- * refusal instead of triggering a silent push dropping them (INF-5323), while a
+ * refusal instead of triggering a silent push dropping them, while a
  * stale line entry for a checks-held member at another version leaves only the
  * line, and a still-approved member clears only an `"approval"` refusal.
  */
@@ -554,10 +554,10 @@ export function reconcileCurrentApprovals(
       if (isHeldMember) next = clearMemberRefusal(next, entry.taskId, "approval");
       continue;
     }
-    // Stop rule (INF-5323): a checks-held batch's member whose approval ended while held does not
+    // Stop rule: a checks-held batch's member whose approval ended while held does not
     // trigger a silent push dropping it. Keep the batch held, record the refusal and wake once.
     if (isHeldMember && approved === false && heldOpen) {
-      // i18n-exempt: batch refusal reason shared with host check, crewmate wake, and Settings hold-box detail (like host refusal detail)
+      // i18n-exempt: batch refusal reason shared with host check, helper wake, and Settings hold-box detail (like host refusal detail)
       const reason = "its approval ended while the batch was held";
       const refused = setMemberRefusal(next, entry.taskId, {
         head: entry.head,
@@ -599,7 +599,7 @@ export function reconcileCurrentApprovals(
     next = withdraw(next, entry.taskId);
     if (left && approved === false) owner.leftLine?.(left);
     if (approved === "former-address") {
-      // i18n-exempt: batch send-back reason shared with host check and crewmate wake
+      // i18n-exempt: batch send-back reason shared with host check and helper wake
       const reason =
         "its approval belongs to the project's former address; confirm the change at the approved address and request fresh approval";
       owner.taskNote(entry.taskId, BATCH_WORDS.sentBackTask(reason));

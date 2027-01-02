@@ -24,7 +24,7 @@ import { ChangeContext } from "./changeContext";
 import { createChangeDelivery } from "./changeDelivery";
 
 /**
- * The rule (docs/delivery-rigor.md, "Repairs"; INF-18671's and INF-18695's goals): a repair of an
+ * The rule (docs/delivery-rigor.md, "Repairs"; an earlier task's and an earlier task's goals): a repair of an
  * approved change, at any rigor, keeps the change's approval only on a base whose work is approved
  * for the branch the change merges into. That base is a commit of that branch, whether its newest
  * or an older one; a version of the project's batches whose changes all still go in, or one the
@@ -37,7 +37,7 @@ import { createChangeDelivery } from "./changeDelivery";
  * into is the one its approval names. A repair is read from its new base, so any other base would
  * bring in work nobody approved there.
  *
- * Bounded checks: every case below at each rigor, each a crewmate's own declaration through the
+ * Bounded checks: every case below at each rigor, each a helper's own declaration through the
  * check service, over the record's real writers. The expected answer is typed from the rule for
  * each value, never read from the code. Git's reading of the lineage is a stand-in that finds the
  * approved work unchanged (`repairLineage.bounded.test.ts` owns it), so only the base decides.
@@ -226,7 +226,7 @@ function commits(at: Host, wanted: readonly { name: string; under?: string }[]) 
     [
       "commit refs/heygm/written",
       `mark :${marks.get(name)}`,
-      "committer Ada Crew <ada@example.com> 1700000000 +0000",
+      "committer Ada Studio <ada@example.com> 1700000000 +0000",
       `data ${Buffer.byteLength(name)}`,
       name,
       `from ${under ? `:${marks.get(under)}` : main}`,
@@ -348,7 +348,7 @@ function other(tasks: TaskService, dir: string, n: number, at: Case, base = `bas
     });
   if (at.close === "merged") tasks.close(id, { status: "done", reason: "merged", actor: "host" });
   if (at.close === "dropped")
-    tasks.close(id, { status: "dropped", reason: "discarded", actor: "captain" });
+    tasks.close(id, { status: "dropped", reason: "discarded", actor: "person" });
 }
 
 /** A request of the change's own, as its record keeps the one its branch shows now. */
@@ -380,8 +380,7 @@ function own(
     ...(shape ? { shape: { kind: "implement", ...shape } } : {}),
   });
   const proof = noSurfaceProof(head);
-  if (rigor === "reviewed")
-    tasks.updateFields(id, { policies: { rigor: "reviewed" } }, "firstmate");
+  if (rigor === "reviewed") tasks.updateFields(id, { policies: { rigor: "reviewed" } }, "gm");
   seedDelivery(tasks, id, {
     headSha: head,
     ...(request ? requestAt(request) : {}),
@@ -420,7 +419,7 @@ function own(
   return id;
 }
 
-/** The crewmate declares its repair on `newBase`: whether the approval now covers it, and the answer. */
+/** The helper declares its repair on `newBase`: whether the approval now covers it, and the answer. */
 async function declared(
   { tasks, service }: Pick<ReturnType<typeof world>, "tasks" | "service">,
   n: number,
@@ -437,7 +436,7 @@ async function declared(
     evidence: "moved onto that version with the change as it was approved",
     validation: "the unit tests",
   };
-  const answer = await service.checkTool.checkForCrew(id, { conflictRepair });
+  const answer = await service.checkTool.checkForStudio(id, { conflictRepair });
   const record = tasks.get(id);
   const covers =
     record?.delivery?.mergeAuthorization?.lineage.at(-1)?.toHead === `repaired-${n}` &&
@@ -509,7 +508,7 @@ const COMMITS = {
 };
 /** The project's batches go into main; `always` where only the change's own difference is carried from it. */
 const BATCHES = {
-  "a version the crewmate was told to rebuild on": "always",
+  "a version the helper was told to rebuild on": "always",
   "the held version its fix is built on": "always",
   "the open batch's version": "with its changes",
   "an earlier version of the open batch": "with its changes",
@@ -570,7 +569,7 @@ function batchOf(
   const recombined = { ...open, head: "recombined", members: [member("legend", "legend-head")] };
   const repairSet = { held: ["recombined"], members: [], sentBack: [] };
   switch (base) {
-    case "a version the crewmate was told to rebuild on":
+    case "a version the helper was told to rebuild on":
       return {
         ...EMPTY_BATCH_RECORD,
         rebuilds: [
@@ -791,7 +790,7 @@ function stack(
     if (fate === "withdrawn since")
       seedDelivery(tasks, id, { mergeAuthorization: { ...approval, status: "revoked" } });
     if (fate === "dropped since")
-      tasks.close(id, { status: "dropped", reason: "discarded", actor: "captain" });
+      tasks.close(id, { status: "dropped", reason: "discarded", actor: "person" });
   }
   return ids;
 }

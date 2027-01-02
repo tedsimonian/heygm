@@ -82,7 +82,7 @@ function run(
   };
 }
 
-/** One load command in the task's shell, as a crewmate runs it. */
+/** One load command in the task's shell, as a helper runs it. */
 async function command(
   shell: TaskShell,
   dir: string,
@@ -102,7 +102,7 @@ async function command(
 }
 
 /**
- * INF-10198 finding 2, the captain's pick to build it: crewmates stopped their own heavy runs
+ * The person's pick to build it: helpers stopped their own heavy runs
  * with pkill on command text and ended other tasks' runs. A task cancels only its own run,
  * the bare command lists each run's id, command and folder, and a wrapper ended by an outside
  * signal says so and whether its program had started.
@@ -280,7 +280,7 @@ describe("a group left holding only exited processes (#1139)", () => {
       keysDir: join(dir, "keys"),
     });
     stops.push(() => channel.close());
-    const shell = channel.grant("INF-1139", { load: line.forTask("INF-1139") });
+    const shell = channel.grant("HGM-1139", { load: line.forTask("HGM-1139") });
     const journal = () => readLoadJournal(dir);
     return { dir, line, shell, journal };
   }
@@ -332,7 +332,7 @@ print "moved\n"; sleep 600;`;
       return program.ended;
     });
     await expect.poll(program.output).toBe("ready\n");
-    const [held] = f.line.forTask("INF-1139").groups();
+    const [held] = f.line.forTask("HGM-1139").groups();
     if (!held?.id) throw new Error("the run holds a place");
     return { program, id: held.id, group: held.pid };
   }

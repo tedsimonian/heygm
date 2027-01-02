@@ -9,14 +9,14 @@ import { placeOfSaved } from "@shared/placeFacts";
 import type { IntegrationAllowance, IntegrationScope } from "@shared/writeAsk";
 
 /**
- * A request inside a job the captain allowed (INF-7339 piece 6,
- * docs/integrations.md "Inside a job you allowed"): when a crewmate's call
- * would raise a card and its task already holds the captain's Allow for
+ * A request inside a job the person allowed (an earlier task,
+ * docs/integrations.md "Inside a job you allowed"): when a helper's call
+ * would raise a card and its task already holds the person's Allow for
  * this task on the same connection and action, a decision model is asked
  * whether the call belongs to the job one of those yeses allowed, each yes
  * on its own. Only `inside` runs it, once, keeping no yes; every other
  * answer, a failure and the use switched off raise the card as before.
- * The model never reads the new call's reason: the captain has not seen
+ * The model never reads the new call's reason: the person has not seen
  * those words, so they cannot argue for their own yes.
  */
 
@@ -60,7 +60,7 @@ export type InsideJobInput = {
 /**
  * The longest job reason the question reads. A yes whose reason is longer is
  * never screened against, so the model never reads a reason cut short of a
- * qualification the captain read.
+ * qualification the person read.
  */
 const JOB_REASON_MAX = 2_000;
 
@@ -82,7 +82,7 @@ export function insideJobState(input: InsideJobInput): DecisionState {
 }
 
 /**
- * The request a crewmate's uncovered call makes, or undefined when it is never
+ * The request a helper's uncovered call makes, or undefined when it is never
  * screened: only a call its kind declares screenable (`IntegrationScope.screen`)
  * that adds or changes something inside a container.
  */

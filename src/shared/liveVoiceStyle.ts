@@ -316,7 +316,7 @@ export function sameSessionStyle(a: LiveVoiceSessionStyle, b: LiveVoiceSessionSt
 }
 
 /**
- * A change to how it sounds, from Settings or the first mate: the pace, the
+ * A change to how it sounds, from Settings or the GM: the pace, the
  * wait, or one model's speaker (null for its standard one). It never changes
  * the pick, its approvals or which provider a call reaches.
  */
@@ -334,7 +334,7 @@ export const liveVoiceStyleSetSchema = z
   })
   .refine(
     (sent) => sent.pace !== undefined || sent.wait !== undefined || sent.speaker !== undefined,
-    // i18n-exempt: a schema refusal the first mate reads
+    // i18n-exempt: a schema refusal the GM reads
     "name a pace, a wait or a speaker",
   );
 export type LiveVoiceStyleSet = z.infer<typeof liveVoiceStyleSetSchema>;

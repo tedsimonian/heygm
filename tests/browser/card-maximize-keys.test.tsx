@@ -17,11 +17,11 @@ import { openSize, openWindow } from "./window";
 
 /**
  * A maximized card from the keyboard (design skill ResponseCard, "Maximize";
- * the captain's rule that every feature works from the keyboard): the size
+ * the person's rule that every feature works from the keyboard): the size
  * control maximizes the shown card and keeps focus, Tab and Shift+Tab go
  * round the card and its pager while the rest of the window is aside, Escape
  * gives it back, and the arrows, Home and Enter move its edge. Guardrails for
- * INF-2625's renderer piece, which moves this code out of HomeScreen.tsx:
+ * an earlier task's renderer piece, which moves this code out of HomeScreen.tsx:
  * they hold what a person sees before and after the move.
  */
 
@@ -61,7 +61,7 @@ test("a card maximizes from the keyboard, keeps Tab round it and its pager, and 
   (control(PUT_ASIDE_LABEL) as HTMLElement).focus();
   await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
   await expect.poll(() => focused() === control(RESTORE_LABEL)).toBe(true);
-  // The card's ⋯ menu, holding Find in this card and Share, stands just before Maximize (INF-15064).
+  // The card's ⋯ menu, holding Find in this card and Share, stands just before Maximize.
   await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
   await expect.poll(() => focused() === control(CARD_MENU_LABEL)).toBe(true);
   // Point at leads the card's head, before the menu.

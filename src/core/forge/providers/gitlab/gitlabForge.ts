@@ -66,7 +66,7 @@ import { GitLabWorkflows } from "./workflows";
  *   that runs pipelines for merge requests or branches, has an empty list
  *   only while its pipeline has not started: that reads pending.
  *
- * The same pipelines are a crewmate's evidence - a job's log and its
+ * The same pipelines are a helper's evidence - a job's log and its
  * artifacts archive (`./workflows.ts`) - and the same API its gateway,
  * under GitLab's own policy (`./api.ts`).
  */
@@ -465,7 +465,7 @@ export class GitLabForge implements Forge {
 
   /**
    * GitLab's commit read also resolves a short id or a branch, so its answer
-   * must name `sha` itself (INF-1184); a 404 means no such commit only once
+   * must name `sha` itself; a 404 means no such commit only once
    * the project reads, as for GitHub.
    */
   async holdsCommit(sha: string): Promise<boolean> {
@@ -1060,7 +1060,7 @@ function unreadable(place: string, what: string): ForgeError {
   return new ForgeError("transient", `${place}'s answer about ${what} could not be read.`);
 }
 
-/** Which of the change's pipelines a ref is, in the crewmate's words. */
+/** Which of the change's pipelines a ref is, in the helper's words. */
 function pipelineKind(ref: string): string {
   const kind = MERGE_REQUEST_REF.exec(ref)?.[2];
   if (kind === "head") return "merge request";

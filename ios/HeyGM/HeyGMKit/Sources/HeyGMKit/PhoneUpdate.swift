@@ -1,6 +1,6 @@
 import Foundation
 
-/// Which side a reads-only phone updates (INF-1649): the older one, named in the line under the message box.
+/// Which side a reads-only phone updates: the older one, named in the line under the message box.
 public enum PhoneUpdate: Equatable, Sendable {
     case phone, computer
 

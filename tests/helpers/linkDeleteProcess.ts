@@ -9,11 +9,11 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
-import { PersonalCopy, type PersonalKeep } from "@core/helper/personalCopy";
 import { removeAll } from "@core/removeWhole";
 import { finishReset, RESET_FINISH_SEAMS } from "@core/reset/finish";
 import { askedResetMark, writeResetMark } from "@core/reset/mark";
 import { personalFingerprint } from "@core/session/personalSet";
+import { PersonalCopy, type PersonalKeep } from "@core/workMode/personalCopy";
 
 /**
  * The app's own deletes over junctions, run inside its Electron by

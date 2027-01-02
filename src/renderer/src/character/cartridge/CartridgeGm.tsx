@@ -1,6 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useRef, useState } from "react";
-import { CLOSEST } from "../crew/crewCanvas";
 import {
   takeCharacterEmote,
   takeCharacterMove,
@@ -8,12 +7,13 @@ import {
   takeStageClearedFidget,
 } from "../emoteSignal";
 import { heldFace } from "../heldFace";
-import { FirstmateMachine, type MachineSnapshot } from "../machine";
+import { GmMachine, type MachineSnapshot } from "../machine";
 import { figuresGiveBack, releaseCanvas, useAnimationLoop } from "../motion";
 import { onPixelRatioChange } from "../pixelRatio";
 import { prefersReducedMotion } from "../reducedMotion";
 import { onCharacterRequest } from "../requests";
 import { stageClock, stageNow } from "../stageClock";
+import { CLOSEST } from "../studio/studioCanvas";
 import { picture, ready, usePictures } from "./art";
 import "./cartridge.css";
 import type { GmFace } from "@shared/gmFace";
@@ -92,7 +92,7 @@ export function CartridgeGm({
   const submit = useRef(submitSignal);
   submit.current = submitSignal;
   const lastSubmit = useRef(submitSignal);
-  const machineRef = useRef<FirstmateMachine | null>(null);
+  const machineRef = useRef<GmMachine | null>(null);
   const pressedAt = useRef(Number.NEGATIVE_INFINITY);
   const look = useRef(0);
   const nextChange = useRef(0);
@@ -105,7 +105,7 @@ export function CartridgeGm({
       const now = stageClock.advance(real);
       const still = prefersReducedMotion();
       if (!machineRef.current) {
-        machineRef.current = new FirstmateMachine(now);
+        machineRef.current = new GmMachine(now);
         machineRef.current.requestEmote("greet", now);
       }
       const machine = machineRef.current;
@@ -123,7 +123,7 @@ export function CartridgeGm({
       // A still picture cannot play a passing face, so it shows and says what is going on.
       const at = inputs.current;
       const steady = at.listening ? "listening" : at.busy ? "working" : "idle";
-      const label = m.crewFirstmateLabel({ state: still ? steady : snap.state });
+      const label = m.studioGmLabel({ state: still ? steady : snap.state });
       if (canvas.getAttribute("aria-label") !== label) canvas.setAttribute("aria-label", label);
       if (!paint) {
         const due = machine.nextChangeAt();
@@ -180,9 +180,9 @@ export function CartridgeGm({
     <canvas
       ref={ref}
       role="img"
-      className="fm-cartridge-gm"
+      className="gm-cartridge-gm"
       data-alone={alone}
-      aria-label={m.crewFirstmateLabel({ state: "idle" })}
+      aria-label={m.studioGmLabel({ state: "idle" })}
       onPointerDown={() => machineRef.current?.tap(stageNow())}
       style={{
         left: -WIDTH / 2,
@@ -200,7 +200,7 @@ function draw(
   on: { t: number; look: number; press: number; still: boolean; near: boolean },
 ): void {
   const own = window.devicePixelRatio || 1;
-  // Seen closer than full size, the console is drawn finer (../crew/crewCanvas.ts).
+  // Seen closer than full size, the console is drawn finer (../studio/studioCanvas.ts).
   const ratio = on.near ? Math.max(CLOSEST, own) : own;
   const width = Math.round(WIDTH * ratio);
   const height = Math.round(HEIGHT * ratio);

@@ -24,14 +24,14 @@ for (const preview of [true, false]) {
     new CardStore(db).upsert({
       id: "settings",
       title: "Choose your settings",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       createdAt: 1,
       priority: 50,
       status: "ready",
       body: preview
         ? '<style>label { display: block; }</style><label>Tone <input name="tone" value="warm"></label><script>document.documentElement.dataset.preview = "ready";</script>'
-        : '<fieldset><legend>Tone</legend><label><input type="radio" name="tone" value="warm" data-inf-recommended>Warm</label><label><input type="radio" name="tone" value="plain">Plain</label></fieldset>',
+        : '<fieldset><legend>Tone</legend><label><input type="radio" name="tone" value="warm" data-gm-recommended>Warm</label><label><input type="radio" name="tone" value="plain">Plain</label></fieldset>',
       actions: [
         { id: "approve", label: "Build it", default: true },
         { id: "leave", label: "Leave it" },
@@ -51,12 +51,12 @@ for (const preview of [true, false]) {
       else await choose("Plain");
       await cardReply(page).field.fill("Use these settings.");
       await cardReply(page).send.click();
-      await expect(page.locator('[data-card-thread] [data-thread-message="captain"]')).toHaveCount(
+      await expect(page.locator('[data-card-thread] [data-thread-message="person"]')).toHaveCount(
         1,
       );
       const thread = await page.evaluate(() => window.heygm.cards.thread("settings"));
       expect(
-        thread.messages.find((message) => message.who === "captain")?.answers?.[0]?.values,
+        thread.messages.find((message) => message.who === "person")?.answers?.[0]?.values,
       ).toEqual(["plain"]);
       // An edit after sending still needs confirmation, even back at the proposal.
       if (preview) await frame.getByLabel("Tone").fill("warm");
@@ -64,10 +64,10 @@ for (const preview of [true, false]) {
       await putAwayAndRestore(page, "Choose your settings");
       if (preview) await frame.getByLabel("Tone").fill("plain");
       else await choose("Plain");
-      if (process.env.FM_SENT_SETTINGS_EVIDENCE) {
+      if (process.env.GM_SENT_SETTINGS_EVIDENCE) {
         await regionShot(
           page.locator("[data-card-layer]"),
-          `${process.env.FM_SENT_SETTINGS_EVIDENCE}/${preview ? "preview" : "decision"}-after.png`,
+          `${process.env.GM_SENT_SETTINGS_EVIDENCE}/${preview ? "preview" : "decision"}-after.png`,
         );
       }
       await cardLeave(page, shownEntry(page)).click();
@@ -91,8 +91,8 @@ for (const status of ["ready", "streaming"] as const) {
     saveKeepOpenCard(userDataDir, {
       id: "legacy",
       title: "Choose your settings",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       createdAt: 1,
       priority: 50,
       status,
@@ -111,16 +111,16 @@ for (const status of ["ready", "streaming"] as const) {
       const cards = await page.evaluate(() => window.heygm.cards.list());
       expect(cards.find((card) => card.id === "legacy")).toMatchObject({
         status: "ready",
-        // The author's choices, and the app's Decline beside them (INF-3108).
+        // The author's choices, and the app's Decline beside them.
         actions: [{ id: "leave" }, { id: "build" }, { id: DECLINE_ACTION_ID }],
       });
       await expect(
         shownEntry(page).getByRole("button", { name: "Approve and build", exact: true }),
       ).toBeEnabled();
-      if (process.env.FM_KEEP_PICTURES) {
+      if (process.env.GM_KEEP_PICTURES) {
         await regionShot(
           page.locator("[data-card-layer]"),
-          `${process.env.FM_KEEP_PICTURES}/${status === "ready" ? "ready" : "working"}-after.png`,
+          `${process.env.GM_KEEP_PICTURES}/${status === "ready" ? "ready" : "working"}-after.png`,
         );
         if (status === "ready")
           await heroShot(launched.app, page, {
@@ -133,12 +133,12 @@ for (const status of ["ready", "streaming"] as const) {
       await cardReply(page).field.fill("Use these settings.");
       await cardReply(page).send.click();
       // The send is saved once its line is in the thread; read it after that.
-      await expect(page.locator('[data-card-thread] [data-thread-message="captain"]')).toHaveCount(
+      await expect(page.locator('[data-card-thread] [data-thread-message="person"]')).toHaveCount(
         1,
       );
       const thread = await page.evaluate(() => window.heygm.cards.thread("legacy"));
       expect(
-        thread.messages.find((message) => message.who === "captain")?.answers?.[0]?.values,
+        thread.messages.find((message) => message.who === "person")?.answers?.[0]?.values,
       ).toEqual(["plain"]);
       await cardLeave(page, shownEntry(page)).click();
 

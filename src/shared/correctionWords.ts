@@ -3,16 +3,13 @@ import { type Said, said } from "./i18n/said";
 
 /**
  * Where a kept rule applies, as the Keep card names it: a project by its
- * name, every project, or the first mate alone (docs/knowledge.md, "Scope").
+ * name, every project, or the GM alone (docs/knowledge.md, "Scope").
  */
-export type KeepReach =
-  | { kind: "project"; name: string }
-  | { kind: "everywhere" }
-  | { kind: "first-mate" };
+export type KeepReach = { kind: "project"; name: string } | { kind: "everywhere" } | { kind: "gm" };
 
 /**
  * The Keep card's own words, shared by the independent correction offer and
- * its product journeys; worded in the captain's language each time the core
+ * its product journeys; worded in the person's language each time the core
  * draws the card.
  */
 export const CORRECTION_OFFER_WORDS = {
@@ -25,7 +22,7 @@ export const CORRECTION_OFFER_WORDS = {
       ? m.correctionOfferKeepFor({ project: reach.name })
       : reach.kind === "everywhere"
         ? m.correctionOfferKeepEverywhere()
-        : m.correctionOfferKeepFirstMate(),
+        : m.correctionOfferKeepGm(),
   /** A replacement's keep: it saves new wording for a kept direction, whatever its reach. */
   get keepWording() {
     return m.correctionOfferKeepWording();
@@ -39,7 +36,7 @@ export const CORRECTION_OFFER_WORDS = {
       ? m.correctionOfferQuestion({ project: reach.name })
       : reach.kind === "everywhere"
         ? m.correctionOfferQuestionEverywhere()
-        : m.correctionOfferQuestionFirstMate(),
+        : m.correctionOfferQuestionGm(),
   fromTask: (task: string) => m.correctionOfferFromTask({ task }),
   get fromConversation() {
     return m.correctionOfferFromConversation();
@@ -75,17 +72,17 @@ export function keptProjectDirection(project: string | undefined, text: string):
  */
 export function keptDirectionSaid(reach: KeepReach | undefined, text: string): Said {
   if (reach?.kind === "everywhere") return said("correctionKeptEverywhere", { text });
-  if (reach?.kind === "first-mate") return said("correctionKeptFirstMate", { text });
+  if (reach?.kind === "gm") return said("correctionKeptGm", { text });
   return reach?.name
     ? said("correctionKept", { project: reach.name, text })
     : said("correctionKeptHere", { text });
 }
 
-/** The kept confirmation at the reach the captain's Keep saved. */
+/** The kept confirmation at the reach the person's Keep saved. */
 export function keptDirection(reach: KeepReach | undefined, text: string): string {
   return reach?.kind === "everywhere"
     ? m.correctionKeptEverywhere({ text })
-    : reach?.kind === "first-mate"
-      ? m.correctionKeptFirstMate({ text })
+    : reach?.kind === "gm"
+      ? m.correctionKeptGm({ text })
       : keptProjectDirection(reach?.name, text);
 }

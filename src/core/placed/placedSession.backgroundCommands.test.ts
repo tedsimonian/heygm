@@ -1,6 +1,6 @@
 /**
- * A crewmate held on a computer that runs work is reached while it waits on a
- * command as one here is (INF-17878's approved plan, "on work computers too"):
+ * A helper held on a computer that runs work is reached while it waits on a
+ * command as one here is (an approved plan, "on work computers too"):
  * the home asks that computer to move the command, and never asks one that does
  * not list the order (`background-commands.md`).
  */
@@ -44,7 +44,7 @@ describe("a command waited on, on a computer that runs work", () => {
     expect(await there.placed.backgroundCommands()).toBe(true);
     expect(there.orders).toEqual([
       {
-        channel: "inf:session:background",
+        channel: "gm:session:background",
         args: [{ orderId: expect.stringMatching(/^background:/), task: "t-1" }],
       },
     ]);

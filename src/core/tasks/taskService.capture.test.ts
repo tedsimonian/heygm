@@ -20,7 +20,7 @@ function setup() {
 }
 
 describe("TaskService capture", () => {
-  // INF-6115 (docs/task-capture.md, "How a message ends"): every message
+  // An earlier task (docs/task-capture.md, "How a message ends"): every message
   // is its own thread. A message attached to an earlier message's work is
   // never joined to it; both messages' threads hold that work.
   it("keeps a message attached to an earlier one's work in its own thread", () => {
@@ -28,13 +28,13 @@ describe("TaskService capture", () => {
     seedTask(tasks, { id: "t1", title: "Add pagination", status: "running" });
     seedTask(tasks, { id: "t2", title: "Fix the meter", status: "running" });
     tasks.capture.openAsk({ id: "askA", text: "add pagination", images: [] });
-    tasks.capture.attachAsk("askA", "t1", "tool:spawn_crewmate");
+    tasks.capture.attachAsk("askA", "t1", "tool:spawn_helper");
     tick();
     tasks.capture.openAsk({ id: "askB", text: "fix the meter", images: [] });
-    tasks.capture.attachAsk("askB", "t2", "tool:spawn_crewmate");
+    tasks.capture.attachAsk("askB", "t2", "tool:spawn_helper");
     tick();
     tasks.capture.openAsk({ id: "askC", text: "and the page size?", images: [] });
-    tasks.capture.attachAsk("askC", "t1", "tool:steer_crewmate");
+    tasks.capture.attachAsk("askC", "t1", "tool:steer_helper");
     expect(tasks.capture.getAsk("askC")?.continues).toBeNull();
     tick();
     expect(tasks.capture.attachAsk("askB", "t1", "tool:create_task")).toBe(true);
@@ -63,7 +63,7 @@ describe("TaskService capture", () => {
     expect(tasks.capture.listOpenAsks().map((row) => row.id)).toEqual(["ask1"]);
     tick();
     expect(tasks.capture.attachAsk("ask1", "t1", "tool:emit_card")).toBe(true);
-    expect(tasks.capture.attachAsk("ask1", "t1", "tool:steer_crewmate")).toBe(false);
+    expect(tasks.capture.attachAsk("ask1", "t1", "tool:steer_helper")).toBe(false);
     const stored = tasks.capture.getAsk("ask1");
     expect(stored?.taskId).toBe("t1");
     expect(stored?.attachedVia).toBe("tool:emit_card");
@@ -71,7 +71,7 @@ describe("TaskService capture", () => {
     expect(stored?.images).toEqual([{ mimeType: "image/png" }]);
     const events = tasks.timeline("t1").filter((event) => event.kind === "ask");
     expect(events).toHaveLength(1);
-    expect(events[0]?.actor).toBe("captain");
+    expect(events[0]?.actor).toBe("person");
     expect(events[0]?.data).toMatchObject({ askId: "ask1", via: "tool:emit_card", first: true });
     expect(events[0]?.feed).toBe(false);
     expect(tasks.capture.asksFor("t1").map((row) => row.id)).toEqual(["ask1"]);
@@ -83,14 +83,14 @@ describe("TaskService capture", () => {
     );
   });
 
-  // INF-1610: every card about one of the captain's messages shows that
+  // Every card about one of the person's messages shows that
   // message, read through the task graph; after a handover it is the first.
-  it("finds the captain's message a task's cards are about through the task graph", () => {
+  it("finds the person's message a task's cards are about through the task graph", () => {
     const { tasks, tick } = setup();
     const said = (id: string, text: string, taskId: string) => {
       tasks.capture.openAsk({ id, text });
       tick();
-      tasks.capture.attachAsk(id, taskId, "tool:spawn_crewmate");
+      tasks.capture.attachAsk(id, taskId, "tool:spawn_helper");
       tick();
     };
     const fix = seedTask(tasks, { id: "fix", title: "Fix the footer", status: "running" });
@@ -135,14 +135,14 @@ describe("TaskService capture", () => {
     expect(quoted(retry.id)).toBe("the footer overlaps the composer on small windows");
     const fresh = seedTask(tasks, { id: "fresh", title: "Fix the footer anew", status: "queued" });
     said("ask-move", "start over on a new branch", fresh.id);
-    tasks.graph.link(fix.id, fresh.id, "replaced-by", "firstmate");
+    tasks.graph.link(fix.id, fresh.id, "replaced-by", "gm");
     expect(quoted(fresh.id)).toBe("the footer overlaps the composer on small windows");
     const chore = seedTask(tasks, { id: "chore", title: "Rotate the logs", status: "queued" });
     expect(tasks.capture.originAbout(chore.id)).toBeUndefined();
     expect(tasks.capture.originAbout("missing")).toBeUndefined();
   });
 
-  // INF-3412 (measured by INF-3411): each first mate turn walks the origin of
+  // An earlier task (measured by an earlier task): each GM turn walks the origin of
   // every open card, and the walk decoded every event of every task on the
   // way - checks, progress and reports that can never be an origin - so
   // a turn paused the window longer as that work's history grew.
@@ -152,7 +152,7 @@ describe("TaskService capture", () => {
     const fix = seedTask(tasks, { id: "fix", title: "Fix the footer", status: "running" });
     tasks.capture.openAsk({ id: "ask-fix", text: "the footer overlaps the composer" });
     tick();
-    tasks.capture.attachAsk("ask-fix", fix.id, "tool:spawn_crewmate");
+    tasks.capture.attachAsk("ask-fix", fix.id, "tool:spawn_helper");
     const part = seedTask(tasks, {
       id: "part",
       title: "Measure the footer",
@@ -176,7 +176,7 @@ describe("TaskService capture", () => {
         events.insert({
           taskId,
           at: tick(),
-          actor: "crewmate",
+          actor: "helper",
           kind: "progress",
           text: `Measured the footer, round ${round}`,
           data: { plan: [{ label: "Measure", short: "measure", state: "current" }] },
@@ -184,7 +184,7 @@ describe("TaskService capture", () => {
         events.insert({
           taskId,
           at: tick(),
-          actor: "crewmate",
+          actor: "helper",
           kind: "note",
           text: `Round ${round} of the footer`,
           data: { news: false },
@@ -243,7 +243,7 @@ describe("TaskService capture", () => {
     expect(tasks.capture.pictures("t2")).toEqual([ref(1), ref(2)]);
     // A row an older build saved holds the shapes alone: it has no copies.
     db.prepare(
-      "INSERT INTO captain_asks (id, at, text, images_json, turn_state) VALUES ('old', 1, 'before', ?, 'closed')",
+      "INSERT INTO person_asks (id, at, text, images_json, turn_state) VALUES ('old', 1, 'before', ?, 'closed')",
     ).run(JSON.stringify([{ mimeType: "image/jpeg" }]));
     expect(tasks.capture.getAsk("old")).toMatchObject({
       images: [{ mimeType: "image/jpeg" }],
@@ -257,7 +257,7 @@ describe("TaskService capture", () => {
       id: "q1",
       title: "The port flag",
       outcome: "<p>It picks the port.</p>",
-      cardId: "card-fm-1",
+      cardId: "card-gm-1",
     });
     expect(question).toMatchObject({
       kind: "question",
@@ -276,8 +276,8 @@ describe("TaskService capture", () => {
       "card_raised",
       "status",
     ]);
-    expect(tasks.capture.taskForCard("card-fm-1")?.id).toBe("q1");
-    expect(tasks.capture.taskForCard("card-fm-none")).toBeUndefined();
+    expect(tasks.capture.taskForCard("card-gm-1")?.id).toBe("q1");
+    expect(tasks.capture.taskForCard("card-gm-none")).toBeUndefined();
     // A host fallback carries its provenance and may have no answer text.
     const fallback = tasks.capture.fileQuestion({
       id: "q2",
@@ -324,43 +324,43 @@ describe("TaskService capture", () => {
     ).toBe("scratch");
   });
 
-  it("files a decision task open on a captain gate keyed by its card, found by that card", () => {
+  it("files a decision task open on a person gate keyed by its card, found by that card", () => {
     const { tasks } = setup();
     const decision = tasks.capture.fileDecision({
       id: "d1",
       title: "Ship now or wait",
-      cardId: "card-fm-9",
+      cardId: "card-gm-9",
     });
     expect(decision).toMatchObject({
       kind: "decision",
       status: "open",
-      gate: { kind: "captain", ref: "card-fm-9" },
+      gate: { kind: "person", ref: "card-gm-9" },
       projectId: "scratch",
     });
-    expect(tasks.capture.openDecisionFor("card-fm-9")?.id).toBe("d1");
-    expect(tasks.capture.openDecisionFor("card-fm-other")).toBeUndefined();
+    expect(tasks.capture.openDecisionFor("card-gm-9")?.id).toBe("d1");
+    expect(tasks.capture.openDecisionFor("card-gm-other")).toBeUndefined();
     const raised = tasks.timeline("d1").find((event) => event.kind === "card_raised");
-    expect(raised?.ref).toBe("card-fm-9");
-    expect(raised?.data).toMatchObject({ cardId: "card-fm-9", kind: "decision" });
-    tasks.close("d1", { status: "done", reason: "answered", actor: "captain", text: 'chose "A"' });
-    expect(tasks.capture.openDecisionFor("card-fm-9")).toBeUndefined();
+    expect(raised?.ref).toBe("card-gm-9");
+    expect(raised?.data).toMatchObject({ cardId: "card-gm-9", kind: "decision" });
+    tasks.close("d1", { status: "done", reason: "answered", actor: "person", text: 'chose "A"' });
+    expect(tasks.capture.openDecisionFor("card-gm-9")).toBeUndefined();
   });
 
   it("records answers and card raise/resolve on an existing task's timeline", () => {
     const { tasks } = setup();
     seedTask(tasks, { id: "t1", title: "Add pagination", status: "idle" });
     tasks.capture.recordAnswer("t1", {
-      cardId: "card-fm-2",
+      cardId: "card-gm-2",
       title: "Under way",
       body: "<p>Step 2.</p>",
     });
     tasks.capture.recordCardRaised("t1", {
-      cardId: "card-fm-3",
+      cardId: "card-gm-3",
       kind: "decision",
       title: "Settle it?",
     });
     tasks.capture.recordCardResolved("t1", {
-      cardId: "card-fm-3",
+      cardId: "card-gm-3",
       title: "Settle it?",
       action: "keep",
     });
@@ -368,15 +368,15 @@ describe("TaskService capture", () => {
     expect(kinds).toEqual([
       "created:",
       "dispatched:",
-      "answered:card-fm-2",
-      "card_raised:card-fm-3",
-      "card_resolved:card-fm-3",
+      "answered:card-gm-2",
+      "card_raised:card-gm-3",
+      "card_resolved:card-gm-3",
     ]);
     const answered = tasks.timeline("t1").find((event) => event.kind === "answered");
-    expect(answered?.data).toEqual({ cardId: "card-fm-2", body: "<p>Step 2.</p>" });
+    expect(answered?.data).toEqual({ cardId: "card-gm-2", body: "<p>Step 2.</p>" });
     expect(tasks.get("t1")?.outcome).toBeNull();
     tasks.capture.recordAnswer("t1", {
-      cardId: "card-fm-2",
+      cardId: "card-gm-2",
       title: "Under way",
       body: "<p>Step 3.</p>",
       asOutcome: true,

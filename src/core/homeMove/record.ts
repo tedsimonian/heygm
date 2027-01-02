@@ -31,11 +31,11 @@ export const HOME_ARRIVING_DIR = "home-arriving";
 export const ARRIVING_FILES = "files";
 
 /**
- * The record a home move carries (docs/devices.md, "Moving the first
- * mate"): the first mate's own data - its database and knowledge, the
- * crew's conversations, cards, evidence and kept answers, integrations'
+ * The record a home move carries (docs/devices.md, "Moving the
+ * GM"): the GM's own data - its database and knowledge, the
+ * studio's conversations, cards, evidence and kept answers, integrations'
  * settings, plugins, the personal workspace and the files its panels kept
- * (a panel's store names them), the first mate's and the
+ * (a panel's store names them), the GM's and the
  * supervision's conversations, attachments, the record of kept jobs - and
  * the home's identity and device list, so every device trusts the new home
  * with no new link.
@@ -49,17 +49,17 @@ export const ARRIVING_FILES = "files";
  * (docs/devices.md, "Secrets on a computer that keeps a copy").
  */
 export const RECORD_ROOTS = [
-  "firstmate.db",
+  "gm.db",
   "saved-data-format.json",
   "knowledge",
-  "crewmates",
+  "helpers",
   "integrations",
   "private-sites.json",
   "plugins",
   "hooks",
   "fleet/personal",
   "panel-files",
-  "firstmate",
+  "gm",
   "supervision",
   "overflow",
   "attachments",
@@ -99,7 +99,7 @@ export const COPY_ONLY_ROOTS: readonly string[] = ["devices/take-over.json"];
 /**
  * The home's record of kept jobs (`KeptJobs`), which names the computer
  * each job runs on by its entry in this home's device list, and the home's
- * own computer as none (docs/leftover-programs.md, "A first mate's move"):
+ * own computer as none (docs/leftover-programs.md, "A GM's move"):
  * a move carries it, the old home's own jobs named under the entry it makes
  * for itself at the stop and the destination's own named as none in the
  * hand-over, but a copy does not, since a computer taking over from it is
@@ -118,7 +118,7 @@ export function crossesInMove(path: string): boolean {
   if (COPY_ONLY_ROOTS.includes(path)) return false;
   const parts = path.split("/");
   return !(
-    parts[0] === "crewmates" &&
+    parts[0] === "helpers" &&
     parts.length === 3 &&
     (parts[2] === STOPS_FILE_NAME || parts[2] === `${STOPS_FILE_NAME}.next`)
   );
@@ -127,21 +127,21 @@ export function crossesInMove(path: string): boolean {
 /**
  * The key of a home's way back (docs/devices.md, "An old home that
  * returns"), which never leaves the home: no copy or move carries it, and it
- * goes aside with the record once the first mate moved away.
+ * goes aside with the record once the GM moved away.
  */
 export const WAY_BACK_KEY = "devices/returning-key.json";
 
 /**
- * The working folders a first mate's or supervision's Claude conversation
+ * The working folders a GM's or supervision's Claude conversation
  * may have started in, relative to the data folder: the client keeps each
  * under a folder named after it (`encodeClaudeProjectDir`), which the move
  * carries as `claude/<n>/` and names after the same folder on the new home.
  */
 export const CLAUDE_FOLDERS = [
   "",
-  "firstmate",
-  "firstmate/home",
-  "firstmate/claude",
+  "gm",
+  "gm/home",
+  "gm/claude",
   "supervision",
   "supervision/home",
   "fleet/personal",
@@ -187,7 +187,7 @@ function toRecordPath(path: string): string {
 }
 
 /**
- * Every file of the record in `userData`, and of the first mate's Claude
+ * Every file of the record in `userData`, and of the GM's Claude
  * conversations in `claudeDir`, as it stands now. Links and anything that is
  * not a plain file are left out, and so is what SQLite keeps beside a
  * database. With `kinds` false it reads only each file's size, opening none,
@@ -289,8 +289,7 @@ function* recordEntries(
     for (const entry of entries) {
       const child = `${path}/${entry.name}`;
       const parts = child.split("/");
-      if (parts[0] === "crewmates" && parts.length === 3 && SKIPPED_IN_TASK.has(entry.name))
-        continue;
+      if (parts[0] === "helpers" && parts.length === 3 && SKIPPED_IN_TASK.has(entry.name)) continue;
       yield* add(join(dir, entry.name), child);
     }
   }
@@ -344,13 +343,13 @@ export function hashFile(
 
 export const MOVED_AWAY_DIR = "moved-away";
 
-/** Whether a first mate's record stands in the main data folder `homeData`, so its own app runs from it. */
-export function firstMateLivesIn(homeData: string): boolean {
-  return existsSync(join(homeData, "firstmate.db"));
+/** Whether a GM's record stands in the main data folder `homeData`, so its own app runs from it. */
+export function gmLivesIn(homeData: string): boolean {
+  return existsSync(join(homeData, "gm.db"));
 }
 
 /**
- * Sets the record in `userData` aside once the first mate moved away from
+ * Sets the record in `userData` aside once the GM moved away from
  * it, so nothing here opens it again: every record root, with what SQLite
  * kept beside its databases, goes under `moved-away/<move>/`. Nothing is
  * deleted. Answers where it went.

@@ -9,11 +9,11 @@ const MOST = 3;
 
 /** Each card's thread, read when it shows or is prepared. */
 export const asked: HomeRead[] = Array.from({ length: MOST }, (_, i) => [
-  "inf:cards:thread",
+  "gm:cards:thread",
   [`overlay-${i + 1}`],
 ]);
 
-/** Ordinary unseen notes from the first mate, the first on top, so the pager and its new badge show; each body runs its count of paragraphs. */
+/** Ordinary unseen notes from the GM, the first on top, so the pager and its new badge show; each body runs its count of paragraphs. */
 export default function seed(userDataDir: string, { titles, paragraphs }: Input): void {
   const db = openDatabase(userDataDir);
   try {
@@ -21,8 +21,8 @@ export default function seed(userDataDir: string, { titles, paragraphs }: Input)
     for (const [i, title] of titles.entries())
       cards.upsert({
         id: `overlay-${i + 1}`,
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority: 50,
         title,
         body: Array.from(

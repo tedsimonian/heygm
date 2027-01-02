@@ -65,7 +65,7 @@ describe("heygm-env.d.ts", () => {
         "}",
       ].join("\n"),
       "/ws/clock/server.ts": [
-        'import type { ServerModule } from "@firstmate/contracts";',
+        'import type { ServerModule } from "@gm/contracts";',
         "export const actions: NonNullable<ServerModule['actions']> = {",
         "  count: async (_input, context) => (await context.db.list()).length,",
         "};",

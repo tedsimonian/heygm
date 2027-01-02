@@ -15,7 +15,7 @@ import {
   writeStandbyLocks,
 } from "./sealedSecrets";
 
-// Intent: decision 10 of INF-4207's approved plan, "sealed, opened with that
+// Intent: decision 10 of an approved plan, "sealed, opened with that
 // standby's own lock": the archive's key opens only with the lock it was
 // sealed to, and only for that exact archive.
 function sealed(
@@ -114,7 +114,7 @@ function generatedFile(random: ReturnType<typeof generator>) {
   return { computers, file, files };
 }
 
-// Formal verification for INF-8542's approved plan, "a hybrid entry opens only
+// Formal verification for an approved plan, "a hybrid entry opens only
 // with both private halves, and X25519 alone never opens it". Seeded property
 // tests over generated files; the wide run during the build tried 10,000 cases.
 const SEED = 0x8542;

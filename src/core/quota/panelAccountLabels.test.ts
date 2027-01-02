@@ -105,7 +105,7 @@ describe("every vault of up to four accounts", () => {
     const usage = new UsageStore(db);
     for (let place = 0; place < MOST_ACCOUNTS; place++)
       usage.record({
-        taskId: "firstmate",
+        taskId: "gm",
         accountId: `acct-${place}`,
         usage: { input: 10, output: 1 },
         at: 1_796_860_800_000 + place,

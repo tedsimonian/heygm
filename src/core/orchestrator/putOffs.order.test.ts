@@ -1,11 +1,11 @@
 /**
- * The rule outside report #346 asks for, as one sentence: a card the captain
+ * The rule outside report #346 asks for, as one sentence: a card the person
  * put off holds its task as theirs until the first turn of the task's own
- * after the click - one a check-back its crewmate reports, a steer that
+ * after the click - one a check-back its helper reports, a steer that
  * carried no put-off card's choice or reply, or news no steer sent (a job's
  * end, a batch's word) starts - and never again after that while the card
  * stays kept; the put-off choices reaching the task, a reply under such a
- * card, the crewmate's plain reports, a standing notice and a turn the host
+ * card, the helper's plain reports, a standing notice and a turn the host
  * only resumes move nothing, and nothing before the click counts.
  *
  * A bounded check: every order of up to three events after the clicks, from
@@ -74,11 +74,11 @@ describe("a put-off holds its task until the task's first move of its own (#346)
     };
     /**
      * Steers reaching the idle task, recorded as the app records them and taken
-     * by one turn: a card's carries its choice, a reply the captain's words under it.
+     * by one turn: a card's carries its choice, a reply the person's words under it.
      */
     const steers = (
       taskId: string,
-      sent: { cardId: string | null; actor: "firstmate" | "captain"; reply?: true }[],
+      sent: { cardId: string | null; actor: "gm" | "person"; reply?: true }[],
     ) => {
       for (const { cardId, actor, reply } of sent) {
         const card = { title: "Ship it now?", id: cardId ?? "" };
@@ -89,7 +89,7 @@ describe("a put-off holds its task until the task's first move of its own (#346)
             : {
                 facts: {
                   kind: "card-choice",
-                  to: "crewmate",
+                  to: "helper",
                   card,
                   choice: { id: "later", label: "Not until I say" },
                 },
@@ -106,7 +106,7 @@ describe("a put-off holds its task until the task's first move of its own (#346)
       }
       turn(taskId);
     };
-    const steer = (taskId: string, cardId: string | null, actor: "firstmate" | "captain") =>
+    const steer = (taskId: string, cardId: string | null, actor: "gm" | "person") =>
       steers(taskId, [{ cardId, actor }]);
     const wake = (taskId: string, body: Parameters<InboxStore["enqueue"]>[1]) => {
       inbox.enqueue(taskId, body);
@@ -125,11 +125,11 @@ describe("a put-off holds its task until the task's first move of its own (#346)
           if (n % 200 === 0) ({ tasks, cardStore, inbox, putOffs } = open());
           const task = seedTask(tasks, { id: `t${n}`, title: "Ship it", status: "running" });
           const cardId = `card-${n}`;
-          // A second card of the task the captain puts off in the same moment.
+          // A second card of the task the person puts off in the same moment.
           const secondId = `second-${n}`;
           now += 1;
           if (before) {
-            steer(task.id, null, "firstmate");
+            steer(task.id, null, "gm");
             report(task.id, true);
           }
           now += 1;
@@ -137,10 +137,10 @@ describe("a put-off holds its task until the task's first move of its own (#346)
             cardStore.upsert({
               id,
               taskId: task.id,
-              author: "crewmate",
+              author: "helper",
               priority: 0,
               title: "Ship it now?",
-              meta: "crewmate",
+              meta: "helper",
               body: "<p>It can wait.</p>",
               actions: [],
               status: "ready",
@@ -159,26 +159,26 @@ describe("a put-off holds its task until the task's first move of its own (#346)
           // Both choices reach the task a moment after the clicks, in one turn.
           now += 1;
           steers(task.id, [
-            { cardId, actor: "captain" },
-            { cardId: secondId, actor: "captain" },
+            { cardId, actor: "person" },
+            { cardId: secondId, actor: "person" },
           ]);
           expect(putOffs.witness(task.id)).toBe("word");
 
           let moved = false;
           for (const kind of order) {
             now += 60_000;
-            if (kind === "choice") steer(task.id, cardId, "captain");
-            if (kind === "second-choice") steer(task.id, secondId, "captain");
-            if (kind === "reply") steers(task.id, [{ cardId, actor: "captain", reply: true }]);
-            if (kind === "steer") steer(task.id, null, "firstmate");
-            if (kind === "other-card") steer(task.id, `other-${n}`, "captain");
+            if (kind === "choice") steer(task.id, cardId, "person");
+            if (kind === "second-choice") steer(task.id, secondId, "person");
+            if (kind === "reply") steers(task.id, [{ cardId, actor: "person", reply: true }]);
+            if (kind === "steer") steer(task.id, null, "gm");
+            if (kind === "other-card") steer(task.id, `other-${n}`, "person");
             if (kind === "check-back") report(task.id, true);
             if (kind === "report") report(task.id, false);
             if (kind === "job-end")
               wake(task.id, {
                 facts: {
                   kind: "job-exit",
-                  to: "crewmate",
+                  to: "helper",
                   jobId: `job-${n}`,
                   command: "pnpm test:unit",
                   exitCode: 1,

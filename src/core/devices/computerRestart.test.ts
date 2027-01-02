@@ -9,9 +9,9 @@ import { CONTRACT_CHANGES } from "../connection/contractChanges";
 
 /**
  * Restart HeyGM on a computer that runs work (docs/devices.md,
- * "Restarting"), the captain's ask on INF-7554: from the home's list
+ * "Restarting"), the person's ask on an earlier task: from the home's list
  * (`Computers.restart`) over the real pairing and connection, to the work
- * mode's own run on the other side (`startHelper`), which answers the
+ * mode's own run on the other side (`startWorkMode`), which answers the
  * restart order and ends. The background that starts a run again is this
  * test: once a run ends restarted, it starts the next one, as launchd would.
  */
@@ -29,24 +29,24 @@ const builder = { name: "Mac mini", user: "builder", onThisMac: true };
 const label = deviceLabel(builder);
 
 describe("restarting HeyGM on a computer that runs work", () => {
-  it("saves its crew's work, asks its run to restart over the connection, reads restarting, and is done once it says hello again", async () => {
+  it("saves its studio's work, asks its run to restart over the connection, reads restarting, and is done once it says hello again", async () => {
     const save = deferred<"saved">();
     const at = await world({ pauseTasks: () => save.promise });
     const before = at.start({ appVersion: HOME_APP });
     await expect.poll(() => at.view()?.inReach).toBe(true);
 
     const restarting = at.computers.restart(at.deviceId);
-    // From its crew's pause it reads restarting, and its run is not asked yet.
+    // From its studio's pause it reads restarting, and its run is not asked yet.
     await expect.poll(() => at.view()?.restarting).toBe(true);
     expect(at.view()?.updating).toBe(true);
-    expect(at.crew).toEqual([`paused ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`]);
     save.resolve("saved");
 
     expect(await before.ended).toBe("restarted");
     // Its background starts it again, on the same version.
     at.start({ appVersion: HOME_APP });
     expect(await restarting).toEqual({ restarted: true, back: true });
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
     expect(at.view()?.restarting).toBeUndefined();
     expect(at.view()?.updating).toBeUndefined();
     expect(at.notes()).toEqual([
@@ -80,7 +80,7 @@ describe("restarting HeyGM on a computer that runs work", () => {
     expect(waits).toContain(RESTART_SAVE_MS);
     at.start({ appVersion: HOME_APP });
     expect(await restarting).toEqual({ restarted: true, back: true });
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
   });
 
   it("lets the restart go with Restart later while its work is being saved, and its run goes on", async () => {
@@ -122,14 +122,14 @@ describe("restarting HeyGM on a computer that runs work", () => {
       `HeyGM on ${label} is too old to restart from here.`,
       "Update it instead: updating starts it again.",
     ]);
-    expect(at.crew).toEqual([]);
+    expect(at.studio).toEqual([]);
     // Its run goes on.
     await before.stop();
     expect(await before.ended).toBe("stopped");
   });
 
   it("leaves the run going where nothing would start it again, and says it could not restart it", async () => {
-    // Ending it would leave that computer stopped (docs/helper.md, "Restarted by its home").
+    // Ending it would leave that computer stopped (docs/work-mode.md, "Restarted by its home").
     const at = await world({ background: false });
     const before = at.start({ appVersion: HOME_APP });
     await expect.poll(() => at.view()?.inReach).toBe(true);
@@ -140,7 +140,7 @@ describe("restarting HeyGM on a computer that runs work", () => {
       `Could not restart HeyGM on ${label}.`,
       "Nothing changed there. Try again, or quit and open HeyGM there.",
     ]);
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
     expect(at.view()?.inReach).toBe(true);
     expect(at.view()?.restarting).toBeUndefined();
     await before.stop();
@@ -148,13 +148,13 @@ describe("restarting HeyGM on a computer that runs work", () => {
   });
 
   it("restarts one added by its address over SSH, after saving its work, and reads restarting until its hello", async () => {
-    const asked: { restarting: boolean | undefined; crew: string[] }[] = [];
+    const asked: { restarting: boolean | undefined; studio: string[] }[] = [];
     let run: ReturnType<typeof at.start> | undefined;
     const at = await world({
       remoteLogin: "builder@127.0.0.1",
       // As launchd does once the copy kept there asks it: the run stops, then starts again.
       restartOverSsh: async () => {
-        asked.push({ restarting: at.view()?.restarting, crew: [...at.crew] });
+        asked.push({ restarting: at.view()?.restarting, studio: [...at.studio] });
         await run?.stop();
         return "restarted";
       },
@@ -165,7 +165,7 @@ describe("restarting HeyGM on a computer that runs work", () => {
 
     const restarting = at.computers.restart(at.deviceId);
     await expect.poll(() => asked.length).toBe(1);
-    expect(asked).toEqual([{ restarting: true, crew: [`paused ${at.deviceId}`] }]);
+    expect(asked).toEqual([{ restarting: true, studio: [`paused ${at.deviceId}`] }]);
     await expect.poll(() => at.view()?.inReach).toBe(false);
     expect(at.view()?.restarting).toBe(true);
     // The home reads it gone once its link closes, before the run lets its
@@ -173,7 +173,7 @@ describe("restarting HeyGM on a computer that runs work", () => {
     expect(await before.ended).toBe("stopped");
     run = at.start({ appVersion: HOME_APP });
     expect(await restarting).toEqual({ restarted: true, back: true });
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
     expect(at.view()?.restarting).toBeUndefined();
     expect(at.notes()).toEqual([
       `Restarting HeyGM on ${label}.`,
@@ -181,7 +181,7 @@ describe("restarting HeyGM on a computer that runs work", () => {
     ]);
   });
 
-  it("says why a restart over SSH did not go, and carries its crew on", async () => {
+  it("says why a restart over SSH did not go, and carries its studio on", async () => {
     const at = await world({
       remoteLogin: "builder@127.0.0.1",
       restartOverSsh: async () => "not-logged-in",
@@ -196,7 +196,7 @@ describe("restarting HeyGM on a computer that runs work", () => {
         "Log in there, and HeyGM starts by itself.",
       ],
     });
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
     expect(at.view()?.restarting).toBeUndefined();
     expect(at.view()?.updating).toBeUndefined();
     await before.stop();
@@ -213,7 +213,7 @@ describe("restarting HeyGM on a computer that runs work", () => {
     const first = at.computers.restart(at.deviceId);
     await expect.poll(() => at.view()?.restarting).toBe(true);
     expect(await at.computers.restart(at.deviceId)).toMatchObject({ refused: "busy" });
-    // The first mate's device-update reads this refusal.
+    // The GM's device-update reads this refusal.
     await expect(at.computers.update(at.deviceId)).rejects.toThrow(
       `${label} is being restarted already.`,
     );

@@ -69,7 +69,7 @@ type Wait = { until: number; daily: boolean; refusedInARow: number };
 export type GoogleWaits = {
   /** Words for a request that must not leave yet, or undefined when it may. */
   holds: (service: GoogleService, label: string) => string | undefined;
-  /** Google answered 429: keep the wait and answer its words for the crew. */
+  /** Google answered 429: keep the wait and answer its words for the studio. */
   slowed: (
     service: GoogleService,
     label: string,
@@ -89,10 +89,10 @@ export function googleWaits(now: () => number): GoogleWaits {
       if (!wait) return undefined;
       const left = wait.until - now();
       if (left <= 0) return undefined;
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       if (wait.daily)
         return `${label} reached its daily request limit at Google, so the app waits until midnight Pacific time to ask again.`;
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       return `${label} asked the app to wait ${Math.ceil(left / 1000)} more seconds.`;
     },
     slowed: (service, label, header, body) => {
@@ -101,17 +101,17 @@ export function googleWaits(now: () => number): GoogleWaits {
       const refusedInARow = (waits.get(service)?.refusedInARow ?? 0) + 1;
       if (told !== undefined) {
         waits.set(service, { until: at + told, daily: false, refusedInARow });
-        // i18n-exempt: words served to the crew, which stay English
+        // i18n-exempt: words served to the studio, which stay English
         return `${label} asked the app to slow down for ${Math.ceil(told / 1000)} seconds.`;
       }
       if (namesDailyLimit(body)) {
         waits.set(service, { until: nextPacificMidnight(at), daily: true, refusedInARow });
-        // i18n-exempt: words served to the crew, which stay English
+        // i18n-exempt: words served to the studio, which stay English
         return `${label} reached its daily request limit at Google, so the app waits until midnight Pacific time, when Google resets it.`;
       }
       const wait = Math.min(BACKOFF_FIRST_MS * 2 ** (refusedInARow - 1), BACKOFF_MOST_MS);
       waits.set(service, { until: at + wait, daily: false, refusedInARow });
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       return `${label} asked the app to slow down without saying for how long, so the app waits ${Math.ceil(wait / 1000)} seconds.`;
     },
     answered: (service) => {

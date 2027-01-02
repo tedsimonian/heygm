@@ -205,7 +205,7 @@ async function checkInFreshCache(
 /**
  * Whether a plugin tree is one this version can hold, and what it asks
  * for. The same check runs at install and every time the plugin host loads
- * an installed plugin, so a tree changed on disk after the captain agreed
+ * an installed plugin, so a tree changed on disk after the person agreed
  * cannot slip past it.
  */
 export async function checkPluginTree(

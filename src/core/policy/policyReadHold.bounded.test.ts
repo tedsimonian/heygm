@@ -5,7 +5,7 @@ import { TIMED_OUT } from "../../../tests/fixtures/policyProgramAnswers";
 import { ManagedPolicyOwner, POLICY_HOLD_MS } from "./managedPolicy";
 import { POLICY_REGISTRY_KEY, type PolicyIo, type PolicyPlaces } from "./readPolicy";
 
-// INF-15837's approved plan, part policy-read-hold (#2124): a source whose
+// An approved plan, part policy-read-hold (#2124): a source whose
 // read gets no answer keeps the reading its last answered read gave, no
 // source included, for 60 s from the end of the first read that got none,
 // then is unreadable by a timer; any answer ends the hold, a refusal or a

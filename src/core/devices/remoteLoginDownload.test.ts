@@ -20,7 +20,7 @@ import {
 } from "../../../tests/helpers/remoteLoginHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SSH_SERVER_AVAILABLE } from "../../../tests/helpers/sshServer";
-import { addStandInPayload, standInFirstmate } from "../../../tests/helpers/standInFirstmate";
+import { addStandInPayload, standInGm } from "../../../tests/helpers/standInGm";
 import { hostEnv } from "../hostEnv";
 import { packApp } from "./appArchive";
 import { FarBuilds } from "./farBuilds";
@@ -39,7 +39,7 @@ import { shellWord } from "./shellWord";
 import { runSsh } from "./ssh";
 
 /**
- * An addressed Mac downloads its own copy of Firstmate (docs/devices.md,
+ * An addressed Mac downloads its own copy of GM (docs/devices.md,
  * "Adding a computer by its address"): Add and Update download, check and
  * start it there, and the home sends its own copy only when that fails.
  * macOS only, so it is on the Mac lane's list (`scripts/mac-unit-tests.ts`).
@@ -51,7 +51,7 @@ vi.setConfig({ testTimeout: 15_000 });
 
 afterEach(closeEach);
 
-// Accepted INF-322: Add and Update download on an older addressed Mac,
+// Accepted in an earlier task: Add and Update download on an older addressed Mac,
 // report real byte observations, and send the home bundle only on failure.
 // Its slowest cases add and update over SSH against a release of their own,
 // and each download waits out at least one of the script's once-a-second
@@ -75,7 +75,7 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
       const sshd = await server();
       const them = otherUser();
       const record = join(scratchDir("heygm-download-record-"), "started");
-      const bundle = standInFirstmate(record, THEIR_UID, {
+      const bundle = standInGm(record, THEIR_UID, {
         joined: "at-login",
         updated: "running",
         ...(options.gate ? { startGate: options.gate } : {}),
@@ -269,7 +269,7 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
         expect(existsSync(record)).toBe(false);
         vi.useRealTimers();
         await expect
-          .poll(() => readdirSync(them.home).filter((name) => name.startsWith("firstmate.")))
+          .poll(() => readdirSync(them.home).filter((name) => name.startsWith("gm.")))
           .toEqual([]);
       } finally {
         vi.useRealTimers();
@@ -313,7 +313,7 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
       },
     );
 
-    // INF-344 F1/F2: preserve the production argv shape; substitute only the Apple fixture's requirement expression.
+    // An earlier task F1/F2: preserve the production argv shape; substitute only the Apple fixture's requirement expression.
     it("the native verifier accepts an inline Apple requirement using the production invocation", () => {
       const home = scratchDir("heygm-native-requirement-");
       const verifier = join(home, "verify-apple");
@@ -354,7 +354,7 @@ process.exit(ran.status ?? 1);
         "=" + RELEASE_REQUIREMENT,
         "/System/Applications/Calculator.app",
       ]);
-      const unsigned = standInFirstmate(join(home, "started"), THEIR_UID);
+      const unsigned = standInGm(join(home, "started"), THEIR_UID);
       const rejected = spawnSync(
         "/bin/sh",
         ["-c", `B="$1"; ${VERIFY_MAC_APP}`, "heygm", unsigned],
@@ -364,7 +364,7 @@ process.exit(ran.status ?? 1);
       expect(rejected.stderr).toContain("not signed");
     });
 
-    // INF-344 F3: a held fallback fetch must not retain a failed download's observation.
+    // An earlier task F3: a held fallback fetch must not retain a failed download's observation.
     it.each(["add", "update"] as const)(
       "%s clears failed download progress while preparing the fallback build",
       async (doing) => {
@@ -537,7 +537,7 @@ process.exit(ran.status ?? 1);
       }
     });
 
-    // INF-333 N2: bytes sent is not permission to announce that the app started.
+    // An earlier task N2: bytes sent is not permission to announce that the app started.
     it.each(["valid", "invalid", "wrong-team"] as const)(
       "a sent zip stays before starting until its %s signature result",
       async (signature) => {

@@ -1,5 +1,5 @@
 /**
- * INF-9988 part 6, the crash breaker (docs/inbox.md, "A turn the app stops
+ * The crash breaker (docs/inbox.md, "A turn the app stops
  * under twice"): each process notes that it started and clears the note when
  * it stops in order, so its next start knows the last run ended unexpectedly.
  */

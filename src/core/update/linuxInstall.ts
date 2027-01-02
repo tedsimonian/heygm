@@ -39,7 +39,7 @@ export type RpmInstaller = "dnf" | "zypper";
 export type LinuxInstallation = {
   /** `x64` or `arm64`: the builds file's chip. */
   chip: string;
-  /** Which package installed the app; null when it is none Firstmate knows. */
+  /** Which package installed the app; null when it is none GM knows. */
   package: LinuxPackage | null;
   appImage?: string;
   /** For an rpm, the installer on the search path: zypper on openSUSE, which has no dnf. */

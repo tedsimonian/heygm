@@ -4,16 +4,16 @@ import { describe, expect, it, vi } from "vitest";
 import { copiesThere, THERE } from "../../../tests/helpers/copiesThere";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
-import { WorkingCopies } from "../helper/workingCopies";
 import { appPathsFor } from "../paths";
 import type { TaskRecord } from "../storage/taskRecords";
+import { WorkingCopies } from "../workMode/workingCopies";
 import { git } from "../workspace/git";
 import { holdsUnmergedWork, type UnmergedWork } from "../workspace/unmergedWork";
 import { type TaskWorkspace, WorkspaceService } from "../workspace/workspaceService";
 import { ownWork } from "./reviewCopy";
 
 /**
- * The rule (#1112, INF-15700): the hold on closing a task as done or
+ * The rule (#1112): the hold on closing a task as done or
  * discarding it counts as its own unmerged work exactly the edits and the
  * commits made in its copy past the version it started on - an independent
  * review's builder version it was last assigned, or a part's approved
@@ -43,8 +43,8 @@ vi.mock("../utilityQos", async (importOriginal) =>
 type Case = {
   /**
    * A review reads its builder; a built-on part started at the builder's
-   * approved version (`built_on`) and delivers its own work past it
-   * (INF-15700); a follow-on task starts from the builder too, with no
+   * approved version (`built_on`) and delivers its own work past it;
+   * a follow-on task starts from the builder too, with no
    * recorded start version, and delivers its own work.
    */
   kind: "review" | "built-on" | "follow-on";
@@ -124,9 +124,9 @@ async function commitAll(dir: string, message: string): Promise<string> {
   await git(dir, ["add", "-A"]);
   await git(dir, [
     "-c",
-    "user.name=Crewmate",
+    "user.name=Helper",
     "-c",
-    "user.email=crew@localhost",
+    "user.email=studio@localhost",
     "commit",
     "-q",
     "-m",

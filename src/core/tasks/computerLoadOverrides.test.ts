@@ -7,7 +7,7 @@ import { ComputerLoads } from "../placed/computerLoads";
 import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
-// INF-2195: a two-second load round must not compose the whole saved task
+// A two-second load round must not compose the whole saved task
 // record, while preserving the recorded override's computer and version scope.
 function fixture() {
   const db = freshDatabase();
@@ -140,7 +140,7 @@ it("sends the persisted overrides in a load round without reading more rows when
   }
 });
 
-// The captain's approved plan for long heavy-run line waits, part 3: the load round
+// The person's approved plan for long heavy-run line waits, part 3: the load round
 // names each task whose move off that computer waits for its safe pause, and no other.
 it("names only tasks whose move off that computer still waits, without composing a record", async () => {
   const { db, tasks, add } = fixture();
@@ -156,7 +156,7 @@ it("names only tasks whose move off that computer still waits, without composing
     for (const id of ["leaving", "crossing", "staying"]) add(id);
     add("leaving-studio", "studio");
     const move = (id: string, from: string, phase: "waiting" | "moving") =>
-      tasks.placement.setComputerMove(id, { from, to: "this-mac", by: "captain", at: 1, phase });
+      tasks.placement.setComputerMove(id, { from, to: "this-mac", by: "person", at: 1, phase });
     move("leaving", "mini", "waiting");
     move("crossing", "mini", "moving");
     move("leaving-studio", "studio", "waiting");

@@ -11,11 +11,11 @@ const GIVEN = "Notes";
 /**
  * The home's side of the phone check's secret uses (ios/HeyGM/HeyGMUITests/PhoneJourney.swift,
  * `testSecretsApprovals`): the home's task reads the kept calendar sign-in through the calendar broker, and, for
- * INF-10968's plan, part 2 (docs/secrets.md, "Uses that wait together"), three tasks each run a script with it at once,
+ * a plan, part 2 (docs/secrets.md, "Uses that wait together"), three tasks each run a script with it at once,
  * so their uses share one Secrets card. Each run notes its row once it has the key; `rows` lists the rows that ran.
- * For INF-10968's plan, part 3 (docs/secrets.md, "Allow for this task"), one task runs one script seven times: the
+ * For a plan, part 3 (docs/secrets.md, "Allow for this task"), one task runs one script seven times: the
  * first run's card is answered on the phone, and `series` lists the runs that had the key.
- * For INF-17632 (docs/secrets.md, "Handing a kept secret to a connection"), the task asks to give the calendar token to
+ * For an earlier task (docs/secrets.md, "Handing a kept secret to a connection"), the task asks to give the calendar token to
  * the notes stand-in's connection, a program that starts only with it, so a connection in good health had the key.
  */
 export function phoneSecretUses(
@@ -41,7 +41,7 @@ export function phoneSecretUses(
   let asked: string | undefined;
   let rows: string[] = [];
   const cardTitle = async (request: string) =>
-    (await core.dispatch("inf:cards:list", [])).find(
+    (await core.dispatch("gm:cards:list", [])).find(
       (card) => card.id === `card-secrets-use-${request}`,
     )?.title ?? null;
   const endedAll = async (requests: string[]) => {
@@ -57,7 +57,7 @@ export function phoneSecretUses(
     let stop = () => {};
     const all = new Promise<void>((resolve) => {
       stop = core.events.subscribe((channel) => {
-        if (channel === "inf:secrets:changed")
+        if (channel === "gm:secrets:changed")
           void endedAll(requests).then((done) => done && resolve());
       });
     });
@@ -131,7 +131,7 @@ export function phoneSecretUses(
         to: { connection: GIVEN, variable: NOTES_KEY_VARIABLE },
       });
       const title = SECRET_GIVE_WORDS.title("Planning calendar", GIVEN);
-      const card = (await core.dispatch("inf:cards:list", [])).find((one) => one.title === title);
+      const card = (await core.dispatch("gm:cards:list", [])).find((one) => one.title === title);
       if (!card) throw new Error(`The give raised no card: ${JSON.stringify(answer)}`);
       asked = card.id.slice("card-secrets-use-".length);
       const pass = card.actions.find((one) => String(one.id).startsWith("allow-give:"))?.id;
@@ -159,7 +159,7 @@ export function phoneSecretUses(
       });
       const receipt = await runSeries(1);
       asked = receipt.request;
-      const card = (await core.dispatch("inf:cards:list", [])).find(
+      const card = (await core.dispatch("gm:cards:list", [])).find(
         (one) => one.id === `card-secrets-use-${receipt.request}`,
       );
       const pass = card?.actions.find((one) => String(one.id).startsWith("allow-task:"))?.id;

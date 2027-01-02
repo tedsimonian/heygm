@@ -131,7 +131,7 @@ test("F6 and Shift+F6 go round the window's parts, and the arrows move through t
 
     await test.step("in the Tasks list, the arrows move between rows, the keyboard's rest opens a summary, and Enter opens the task", async () => {
       // The second task may still be starting: its row moves from queued to
-      // working when its crewmate begins, and a row that changes group is
+      // working when its helper begins, and a row that changes group is
       // drawn anew, so the focus resting on it would go. The arrows start
       // once both rows sit in working.
       await expect(nowFrame(page).locator('[data-now-group="working"] [data-now-row]')).toHaveCount(
@@ -170,7 +170,7 @@ test("F6 and Shift+F6 go round the window's parts, and the arrows move through t
 });
 
 /**
- * INF-902: a task moves to another group under the keyboard's rest - it
+ * A task moves to another group under the keyboard's rest - it
  * starts, finishes, gets a card, or another surface moves it - and the
  * panel draws its row anew there. Focus, the list's one Tab stop and the
  * open summary go with it; a task that moves into a closed group leaves
@@ -239,7 +239,7 @@ test("a task the keyboard rests on keeps focus, the Tab stop and its summary as 
 
       await toBacklog("notes");
       await expect(focused('[data-now-group="backlog"] [data-now-row="notes"]')).toHaveCount(1);
-      // INF-1605: the captain keeps Backlog compact; its shorter row still owns the summary.
+      // The person keeps Backlog compact; its shorter row still owns the summary.
       await expect(row("notes").locator("[data-now-queue-wait]")).toHaveCount(0);
       await expect(openRowSummary(page)).toHaveAttribute(POINT_SUMMARY, "notes");
       await expect.poll(() => summaryLevelWith(page, row("notes"))).toBe(true);

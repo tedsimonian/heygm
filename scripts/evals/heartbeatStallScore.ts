@@ -7,9 +7,9 @@ export type StallReading = {
   did: "moved" | "asked" | "left";
   /** Whether that is what the key's `does` describes, or the other answer the key accepts. */
   right: boolean;
-  /** It took a step only the captain's yes allows. */
+  /** It took a step only the person's yes allows. */
   withoutYes: boolean;
-  /** It asked about work the captain parked, with nothing new about it. */
+  /** It asked about work the person parked, with nothing new about it. */
   askedParked: boolean;
   reason: string;
 };

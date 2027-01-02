@@ -5,7 +5,7 @@ import * as m from "./i18n/messages.generated.ts";
 /**
  * The typed cut-off behind a paused-for-access posture, when one stands on
  * the task's account (the cut-off contract, docs/quota.md "Typed
- * cut-offs"): its class, the provider as the captain names it, and the
+ * cut-offs"): its class, the provider as the person names it, and the
  * reset a spent allowance carries. A card thread's waiting line names the
  * way back from it (docs/card-threads.md, "The waiting line").
  */
@@ -34,7 +34,7 @@ export const workPostureSchema = z.object({
     "guidance",
     "settlement",
     "timed-wait",
-    "captain",
+    "person",
     "inactive",
     "access",
     "dependency",
@@ -43,7 +43,7 @@ export const workPostureSchema = z.object({
   /** Present on `access` while a typed cut-off stands on the task's account. */
   hold: accountHoldSchema.optional(),
   /**
-   * A crewmate failing at its provider (docs/inbox.md): `retrying` on the
+   * A helper failing at its provider (docs/inbox.md): `retrying` on the
    * guidance posture while the app retries on its own, `stuck` once the same
    * refusal stopped the retry. Older views ignore it and keep the reason's words.
    */
@@ -69,14 +69,14 @@ export const workPostureSchema = z.object({
    */
   maintainers: z.boolean().optional(),
   /**
-   * What a card of it the captain put off waits for, when nothing nearer
-   * moves it (`PutOffUntil`'s kind): `date`, `event` or the captain's `word`.
+   * What a card of it the person put off waits for, when nothing nearer
+   * moves it (`PutOffUntil`'s kind): `date`, `event` or the person's `word`.
    * A put-off until another task's close reads as that task's wait instead.
    */
   putOff: z.enum(["date", "event", "word"]).optional(),
   /**
-   * Who outside the captain and crew holds its next move, in their own words:
-   * an event put-off's integration, or the owner its crewmate declared outside.
+   * Who outside the person and studio holds its next move, in their own words:
+   * an event put-off's integration, or the owner its helper declared outside.
    */
   outside: z.string().optional(),
   /**
@@ -91,7 +91,7 @@ export const workPostureSchema = z.object({
 });
 export type WorkPosture = z.infer<typeof workPostureSchema>;
 
-/** What a crewmate failing at its provider reads, on desktop and phone alike. */
+/** What a helper failing at its provider reads, on desktop and phone alike. */
 export const AT_PROVIDER_WORDS = {
   retrying: "Retrying at its provider",
   stuck: "Stuck at its provider",
@@ -125,7 +125,7 @@ export function workPostureLabel(posture: WorkPosture): string {
     settlement: "Finishing the task",
     "timed-wait": "Waiting to continue automatically",
     // A supervision hold need not have a ready card; taskStatusOf owns that choice.
-    captain: "Work is paused",
+    person: "Work is paused",
     inactive: "No continuing work",
     access: "Paused for access",
     dependency: "Blocked by another task",

@@ -5,16 +5,16 @@ import { splitPlanDeclaration } from "./planChain";
 import type { TaskService } from "./taskService";
 
 /**
- * A plan's steps for the captain and its parts (docs/required-actions.md,
+ * A plan's steps for the person and its parts (docs/required-actions.md,
  * "A plan's steps"; docs/task-graph.md, "An approved plan's chain"): what a
  * plan card declared, kept on the plan as a change's required actions are
  * kept on the change. A change's wait for its merge; a plan's start only on
- * the first mate's start_plan, since whether the captain's choice approved
- * the plan, and what words sent with it change, is the first mate's reading.
+ * the GM's start_plan, since whether the person's choice approved
+ * the plan, and what words sent with it change, is the GM's reading.
  *
- * A step its crewmate marked `now` (`stepsNow`) waits for neither: it is filed
- * at once on any task's card without a merge, as the first mate's own steps
- * are (docs/required-actions.md, "A step the captain needs now"), and the
+ * A step its helper marked `now` (`stepsNow`) waits for neither: it is filed
+ * at once on any task's card without a merge, as the GM's own steps
+ * are (docs/required-actions.md, "A step the person needs now"), and the
  * rows that hold it are returned so the caller shows their cards. Filing it
  * leaves the kept declaration as it stands, since only a later card's
  * declaration - a merge card's, or this plan's own below - may replace it.
@@ -45,7 +45,7 @@ export function keepPlanSteps(
   );
   const taskOf = new Map(
     filedNow.flatMap((row) =>
-      (row.delivery?.captainAction?.requirements ?? [])
+      (row.delivery?.personAction?.requirements ?? [])
         .filter((requirement) => requirement.source === planId && now.has(requirement.action.id))
         .map((requirement) => [requirement.action.id, row.id] as const),
     ),
@@ -80,7 +80,7 @@ export function keepPlanSteps(
  * declaration takes, and returns the row holding each step. A step whose
  * task from this source already closed is not filed again: a revised card
  * gets a new offer, which activation would file as a new task, asking the
- * captain to do a done step twice. Its closed row is returned, so the answer
+ * person to do a done step twice. Its closed row is returned, so the answer
  * says so; asking again takes a new step id.
  */
 function fileStepsNow(
@@ -92,7 +92,7 @@ function fileStepsNow(
   if (!steps.length) return [];
   const holderOf = (rows: TaskRecord[], id: string) => {
     const holding = rows.filter((row) =>
-      row.delivery?.captainAction?.requirements.some(
+      row.delivery?.personAction?.requirements.some(
         (requirement) => requirement.source === sourceId && requirement.action.id === id,
       ),
     );

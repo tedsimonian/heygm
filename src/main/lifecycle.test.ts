@@ -55,7 +55,7 @@ it("holds the second quit until the core's disposal has settled", async () => {
   );
   lifecycle.emit("before-quit", { preventDefault: vi.fn() } satisfies BeforeQuitEvent);
   scheduled[0]?.();
-  // A second quit while the crew settles is held, not run again.
+  // A second quit while the studio settles is held, not run again.
   const again = { preventDefault: vi.fn() } satisfies BeforeQuitEvent;
   lifecycle.emit("before-quit", again);
   expect(again.preventDefault).toHaveBeenCalledOnce();

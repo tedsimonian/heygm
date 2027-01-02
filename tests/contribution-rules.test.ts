@@ -167,7 +167,7 @@ describe("the race for words an AI reads", () => {
   it("is asked for skills, guides and prompts, whatever the title says", () => {
     for (const path of [
       "resources/runbooks/game-craft/skills/game-balance/SKILL.md",
-      "src/core/prompts/captainWait.ts",
+      "src/core/prompts/personWait.ts",
       ".claude/skills/new/SKILL.md",
     ])
       expect(problems({ title: "docs: words", files: [file(path)] })).toContain(

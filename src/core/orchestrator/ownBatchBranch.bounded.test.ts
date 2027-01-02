@@ -3,15 +3,15 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { CheckedOut as CheckedOutReading } from "@shared/workCopies";
 import { describe, expect, it, vi } from "vitest";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
 import { HEAD, home, REPO, STORY } from "../../../tests/helpers/ownBatchChangeHome";
 import { insertTask } from "../../../tests/helpers/prCiHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { ForgeError } from "../forge";
 import { BATCH_OPEN_WORDS } from "./changePublication";
 import { MERGE_CARD_WORDS } from "./mergeCardSteps";
 
-// Bounded check of the rule INF-11955's fix sets, which the captain started ("Start the fix
-// now") after INF-10458 opened a pull request of its own from a new branch in a project that
+// Bounded check of the rule a fix sets, which the person started ("Start the fix
+// now") after an earlier task opened a pull request of its own from a new branch in a project that
 // merges in batches: in such a project a branch other than the task's own opens a pull request
 // of its own only as a stacked change, whose base is a branch other than the one work goes
 // into, and is otherwise refused - whichever computer runs the task, whether or not the branch
@@ -29,7 +29,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 const ID = "cd34ef56";
-const OWN = `fm/task-${ID}`;
+const OWN = `heygm/task-${ID}`;
 const OTHER = "heygm/managed-remote-access-narrow";
 const STACK = "heygm/parser-zones";
 
@@ -48,10 +48,10 @@ const BASE_TEXT: Record<Base, string | undefined> = {
   stacked: STACK,
 };
 
-// blocked: the host is signed out, which the crewmate reports as a blocker rather than retrying.
+// blocked: the host is signed out, which the helper reports as a blocker rather than retrying.
 type Outcome = "batch" | "opened" | "refused" | "blocked";
 
-/** The rule, as the captain's approved fix states it; naming the branch changes nothing. */
+/** The rule, as the person's approved fix states it; naming the branch changes nothing. */
 function expected(kind: Kind, base: Base): { outcome: Outcome; words?: string } {
   const branch = kind === "own" ? OWN : OTHER;
   if (kind === "own")
@@ -178,7 +178,7 @@ describe("in a project that merges in batches, a pull request of its own opens o
         else
           expect(walked).toEqual({
             did: [],
-            stop: { step: "push", missing: want.words, by: "crewmate" },
+            stop: { step: "push", missing: want.words, by: "helper" },
           });
         expect(at.forge.calls.filter((call) => call.startsWith(`openChange ${branch} `))).toEqual(
           [],

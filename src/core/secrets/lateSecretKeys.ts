@@ -3,7 +3,7 @@ import type { SecretBroker } from "./brokers";
 import type { SecretsSettings } from "./settings";
 
 /**
- * Secrets is built after the crew it raises cards through; a sign-in's key
+ * Secrets is built after the studio it raises cards through; a sign-in's key
  * and the reporting connection's headers reach it through these keys. Until
  * `attach` they keep nothing, and a use answers unavailable as not ready,
  * never as locked or gone: a connection's calls wait for the attach instead

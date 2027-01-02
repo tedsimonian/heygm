@@ -16,9 +16,9 @@ function moveCardId(core: Core): string {
 }
 
 /**
- * The phone languages part's move card (INF-5005, the captain's answer to its
+ * The phone languages part's move card (the person's answer to its
  * review: translate the move card): the home proposes moving one repository
- * into another project, as the first mate does on a card, and answers, in
+ * into another project, as the GM does on a card, and answers, in
  * every language the part asks for, the card's title and each button's id and
  * words, worded by their owner (`wordedCardText`) from the card it wrote, and
  * the body's opening sentence as the catalog words it, beside the names the
@@ -34,13 +34,13 @@ export async function raiseMoveCard(
   // titles below are worded in every asked language at once, so all load first.
   await loadEveryLanguage();
   const setup = async (name: string, key: string) =>
-    (await core.dispatch("inf:repos:setup", [{ kind: "init", name, key }])).repo;
+    (await core.dispatch("gm:repos:setup", [{ kind: "init", name, key }])).repo;
   await setup(TARGET, "HBC");
   const moved = await setup(MOVED, "HBT");
   await core.services.projectChanges.request(
     "project-move",
     { repoIds: [moved.id], project: "HBC" },
-    { kind: "firstmate", wake: "other" },
+    { kind: "gm", wake: "other" },
   );
   const id = moveCardId(core);
   const card = core.services.supervisor.cards.snapshot().find((shown) => shown.id === id);
@@ -66,5 +66,5 @@ export async function raiseMoveCard(
 
 /** Opens the answered move card again, as its notice does. */
 export function showMoveCardPast(core: Core): Promise<unknown> {
-  return core.dispatch("inf:cards:show-past", [moveCardId(core)]);
+  return core.dispatch("gm:cards:show-past", [moveCardId(core)]);
 }

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { type SecretConsumer, secretConsumerSchema, secretRefSchema } from "@shared/secrets";
 import { canonical, type RootKeys, sha256, writePrivateFile } from "./custody";
 
-/** Metadata only. A label is the captain's own words; `version` rises on every replacement. */
+/** Metadata only. A label is the person's own words; `version` rises on every replacement. */
 export type VaultEntry = {
   ref: string;
   label: string;
@@ -14,7 +14,7 @@ export type VaultEntry = {
   /** Whether agents may discover and request it. New entries start hidden. */
   discoverable: boolean;
   updatedAt: number;
-  /** The captain's own label for where it belongs, such as staging; never authority. */
+  /** The person's own label for where it belongs, such as staging; never authority. */
   environment?: string;
   /**
    * A hidden entry an app service keeps for a program it starts, such as an

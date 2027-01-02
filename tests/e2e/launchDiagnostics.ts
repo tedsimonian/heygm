@@ -15,7 +15,7 @@ import type { BrowserContext } from "@playwright/test";
 import type { MockProviderServer } from "./mockProvider";
 import { runDir } from "./runEvidence";
 
-/** INF-909: diagnostics survive fixture cleanup inside the existing failure upload. */
+/** Diagnostics survive fixture cleanup inside the existing failure upload. */
 export function launchDiagnostics(
   userDataDir: string,
   provider?: MockProviderServer,
@@ -50,13 +50,13 @@ export function launchDiagnostics(
     },
     snapshot() {
       // Only app-owned session diagnostics, never accounts, auth stores, or a whole HOME.
-      const crew = join(userDataDir, "crewmates");
-      if (!existsSync(crew)) return;
-      for (const task of readdirSync(crew, { withFileTypes: true })) {
+      const studio = join(userDataDir, "helpers");
+      if (!existsSync(studio)) return;
+      for (const task of readdirSync(studio, { withFileTypes: true })) {
         if (!task.isDirectory()) continue;
-        const sessions = join(crew, task.name, "sessions");
+        const sessions = join(studio, task.name, "sessions");
         if (!existsSync(sessions)) continue;
-        const target = join(dir, "crewmates", task.name, "sessions");
+        const target = join(dir, "helpers", task.name, "sessions");
         mkdirSync(target, { recursive: true });
         try {
           // A link (a staged skill) points into the disposable scratch; copied, it
@@ -183,7 +183,7 @@ export function appThreads(root: number, proc = "/proc"): string {
   return lines.join("\n");
 }
 
-/** INF-1555 F16: Electron's context is not the runner's default traced browser context. */
+/** An earlier task F16: Electron's context is not the runner's default traced browser context. */
 export async function recordAppTrace(
   context: BrowserContext,
   path: string,

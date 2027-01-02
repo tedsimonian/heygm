@@ -9,19 +9,19 @@ import type { RecordInput } from "./writes";
 
 /**
  * The knowledge browser's reads through the one owner (docs/knowledge.md,
- * "The browser"): what the captain's window reads of each collection -
+ * "The browser"): what the person's window reads of each collection -
  * counted, drawn as a bounded graph, paged as lists and read whole - is
- * what the crew recorded there, scoped to one collection at a time, with
+ * what the studio recorded there, scoped to one collection at a time, with
  * every finding's standing as its checks and its sources say. Recorded
- * through `record`, as a crewmate or Firstmate records, never inserted.
+ * through `record`, as a helper or GM records, never inserted.
  */
 
 const ALPHA = { id: "repo-alpha", name: "alpha" };
 const BETA = { id: "repo-beta", name: "beta" };
 
 function fixture(options: { dir?: string } = {}) {
-  const alphaRoot = scratchDir("fm-knowledge-browse-alpha-");
-  const betaRoot = scratchDir("fm-knowledge-browse-beta-");
+  const alphaRoot = scratchDir("gm-knowledge-browse-alpha-");
+  const betaRoot = scratchDir("gm-knowledge-browse-beta-");
   const projects: KnowledgeProject[] = [
     { ...BETA, path: betaRoot },
     { ...ALPHA, path: alphaRoot },
@@ -47,15 +47,15 @@ function fixture(options: { dir?: string } = {}) {
       changes += 1;
     },
   });
-  const crew = (taskId = "task-a", repo = ALPHA.id, cwd = alphaRoot): KnowledgeActor => ({
-    kind: "crewmate",
+  const studio = (taskId = "task-a", repo = ALPHA.id, cwd = alphaRoot): KnowledgeActor => ({
+    kind: "helper",
     taskId,
     repoId: repo,
     cwd,
   });
-  const firstmate = (): KnowledgeActor => ({
-    kind: "firstmate",
-    origin: "captain-turn",
+  const gm = (): KnowledgeActor => ({
+    kind: "gm",
+    origin: "person-turn",
     canCreate: true,
   });
   let request = 0;
@@ -68,7 +68,7 @@ function fixture(options: { dir?: string } = {}) {
     if (!outcome.committed) throw new Error(outcome.text);
     return outcome.ids[0] as string;
   };
-  const concept = (title: string, extra: Partial<RecordInput> = {}, actor = firstmate()) =>
+  const concept = (title: string, extra: Partial<RecordInput> = {}, actor = gm()) =>
     record(actor, {
       action: "publish",
       kind: "concept",
@@ -81,8 +81,8 @@ function fixture(options: { dir?: string } = {}) {
     projects,
     alphaRoot,
     betaRoot,
-    crew,
-    firstmate,
+    studio,
+    gm,
     record,
     concept,
     changes: () => changes,
@@ -96,7 +96,7 @@ async function seedAlpha(f: ReturnType<typeof fixture>) {
   const retry = await f.concept("Retry policy", {
     links: [{ to: evidence, reason: "Inspect the evidence before retrying." }],
   });
-  const pins = await f.record(f.firstmate(), {
+  const pins = await f.record(f.gm(), {
     action: "publish",
     kind: "finding",
     statement: "A source reference pins the inspected version.",
@@ -246,7 +246,7 @@ describe("the knowledge browser's reads", () => {
     const f = fixture();
     const { evidence, pins } = await seedAlpha(f);
     writeFileSync(join(f.alphaRoot, "steady.ts"), "export const steady = 1;\n");
-    const steady = await f.record(f.firstmate(), {
+    const steady = await f.record(f.gm(), {
       action: "publish",
       kind: "finding",
       statement: "Steady things stay steady.",
@@ -255,7 +255,7 @@ describe("the knowledge browser's reads", () => {
       conditions: "Always.",
       sources: [{ kind: "quote", text: "export const steady = 1;", citation: "steady.ts" }],
     });
-    await f.record(f.firstmate(), {
+    await f.record(f.gm(), {
       action: "assess",
       id: steady,
       revision: 1,
@@ -264,7 +264,7 @@ describe("the knowledge browser's reads", () => {
       conditions: "main",
       sources: [{ kind: "quote", text: "export const steady = 1;", citation: "steady.ts" }],
     });
-    const disputed = await f.record(f.firstmate(), {
+    const disputed = await f.record(f.gm(), {
       action: "publish",
       kind: "finding",
       statement: "Every retry is safe.",
@@ -272,7 +272,7 @@ describe("the knowledge browser's reads", () => {
       about: [evidence],
       conditions: "Always.",
     });
-    await f.record(f.firstmate(), {
+    await f.record(f.gm(), {
       action: "assess",
       id: disputed,
       revision: 1,
@@ -341,12 +341,12 @@ describe("the knowledge browser's reads", () => {
       },
     ]);
 
-    await f.record(f.crew("task-b"), {
+    await f.record(f.studio("task-b"), {
       action: "use",
       id: pins,
       purpose: "Chose the pinned path.",
     });
-    await f.record(f.firstmate(), {
+    await f.record(f.gm(), {
       action: "revise",
       id: pins,
       expectedRevision: 1,
@@ -436,7 +436,7 @@ describe("the knowledge browser's reads", () => {
     // A saved quotation does not ask for a recheck: the app does not re-read it.
     const changed = f.service.window.refs({ ids: [pins] });
     expect(changed.state === "ready" && changed.refs[0]?.standing).toBe("unchecked");
-    // Removing a project does not hide the captain's own entries.
+    // Removing a project does not hide the person's own entries.
     f.projects.splice(
       f.projects.findIndex((project) => project.id === BETA.id),
       1,
@@ -451,13 +451,17 @@ describe("the knowledge browser's reads", () => {
   it("lists what one task's work declared it used, each revision once, beside the current revision", async () => {
     const f = fixture();
     const { evidence, versions, pins } = await seedAlpha(f);
-    await f.record(f.firstmate(), {
+    await f.record(f.gm(), {
       action: "use",
       id: pins,
       purpose: "Chose the pinned path.",
     });
-    await f.record(f.crew("task-b"), { action: "use", id: pins, purpose: "Kept the pinned path." });
-    await f.record(f.firstmate(), {
+    await f.record(f.studio("task-b"), {
+      action: "use",
+      id: pins,
+      purpose: "Kept the pinned path.",
+    });
+    await f.record(f.gm(), {
       action: "revise",
       id: pins,
       expectedRevision: 1,
@@ -469,9 +473,9 @@ describe("the knowledge browser's reads", () => {
       sources: [{ kind: "quote", text: "export const pinned = true;", citation: "pins.ts" }],
       reason: "More exact.",
     });
-    await f.record(f.crew("task-b"), { action: "use", id: evidence, purpose: "Named the idea." });
-    // Another task's use, and Firstmate's, are not this task's.
-    await f.record(f.crew("task-a"), { action: "use", id: pins, purpose: "Its own reason." });
+    await f.record(f.studio("task-b"), { action: "use", id: evidence, purpose: "Named the idea." });
+    // Another task's use, and GM's, are not this task's.
+    await f.record(f.studio("task-a"), { action: "use", id: pins, purpose: "Its own reason." });
     const before = f.changes();
     expect(f.service.window.uses({ task: "task-b" })).toEqual({
       state: "ready",
@@ -514,7 +518,7 @@ describe("the knowledge browser's reads", () => {
   });
 
   it("answers empty without making the file until the first write, and again after the purge", async () => {
-    const dir = join(scratchDir("fm-knowledge-browse-unmade-"), "knowledge");
+    const dir = join(scratchDir("gm-knowledge-browse-unmade-"), "knowledge");
     const f = fixture({ dir });
     const file = join(dir, "knowledge.db");
     expect(f.service.window.collections()).toMatchObject({ state: "ready" });
@@ -552,7 +556,7 @@ describe("the knowledge browser's reads", () => {
     const before = f.changes();
     f.service.window.collections();
     f.service.window.graph({ scope: PRIVATE_SCOPE });
-    const refused = await f.service.record(f.crew(), {
+    const refused = await f.service.record(f.studio(), {
       requestId: "bad",
       action: "publish",
       kind: "concept",
@@ -565,7 +569,7 @@ describe("the knowledge browser's reads", () => {
   });
 
   it("says why a collection cannot be read, and never answers it as empty", () => {
-    const dir = scratchDir("fm-knowledge-browse-unreadable-");
+    const dir = scratchDir("gm-knowledge-browse-unreadable-");
     writeFileSync(join(dir, "knowledge.db"), "this is not a database");
     const f = fixture({ dir });
     for (const read of [

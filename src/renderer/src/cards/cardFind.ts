@@ -52,7 +52,7 @@ const REGIONS = [
   "[data-card-body]",
   "[data-card-facts]",
   "[data-thread-messages]",
-  "[data-crew-log]",
+  "[data-studio-log]",
 ].join(",");
 /** Never read: code, a field's value, and the find field itself. */
 const SKIP = "script,style,textarea,select,option,input,noscript,template,[data-card-find]";
@@ -233,8 +233,8 @@ function countOf(part: Part): number {
 
 function clearWindow(): void {
   painted = null;
-  globalThis.CSS?.highlights?.delete("inf-find");
-  globalThis.CSS?.highlights?.delete("inf-find-current");
+  globalThis.CSS?.highlights?.delete("gm-find");
+  globalThis.CSS?.highlights?.delete("gm-find-current");
 }
 
 function clearFrames(keep: Set<HTMLIFrameElement> = new Set()): void {
@@ -325,12 +325,12 @@ function paint(current: number, reveal: boolean, from: number): void {
       const every = new Highlight();
       for (const part of parts)
         if (part.kind === "window") for (const r of part.ranges) every.add(r);
-      CSS.highlights.set("inf-find", every);
+      CSS.highlights.set("gm-find", every);
     }
     const highlight = new Highlight();
     if (lit) highlight.add(lit);
     highlight.priority = 1;
-    CSS.highlights.set("inf-find-current", highlight);
+    CSS.highlights.set("gm-find-current", highlight);
   }
   for (const part of parts) {
     if (part.kind !== "frame") continue;

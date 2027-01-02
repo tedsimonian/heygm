@@ -56,6 +56,6 @@ so it calls `work` for it (`GO_TO_REFUSALS`,
 `liveVoiceCall.ts`).
 The window finds the card by its id,
 or by its whole title from a home that sends no id,
-reads its place (`inf:cards:places`) and brings it forward wherever it stands instead of refusing:
+reads its place (`gm:cards:places`) and brings it forward wherever it stands instead of refusing:
 a card put aside comes back through the minus's own request and one the project focus holds back is let through.
 A card the window does not hold moves nothing, and the voice hears it is not among the cards on this screen.

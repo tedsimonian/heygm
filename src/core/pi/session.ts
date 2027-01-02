@@ -17,8 +17,8 @@ import {
   type ToolDefinition,
   type WriteToolInput,
 } from "@earendil-works/pi-coding-agent";
-import type { CrewSpeed } from "@shared/crewSpeed";
 import { isCustomApiProvider } from "@shared/customApi";
+import type { StudioSpeed } from "@shared/studioSpeed";
 import type { BashOutcome } from "../jobs/jobManager";
 import { requestTimeoutErrorMessage } from "../session/bounds";
 import { personalPluginSource, personalResources } from "../session/personalResources";
@@ -35,8 +35,8 @@ import { stagePluginTrees } from "../session/stagedPlugins";
 import { claimStagingFolder } from "../session/stagingFolders";
 import { createWebSearchTool, runCodexSearch, servesCodexSearch } from "./codexSearch";
 import { PI_CONTROL_PROFILE } from "./controlProfile";
-import { type PersistentState, persistentRuntime } from "./crewPersistent";
-import { speedRuntime } from "./crewSpeed";
+import { type PersistentState, persistentRuntime } from "./studioPersistent";
+import { speedRuntime } from "./studioSpeed";
 
 export { PI_CONTROL_PROFILE } from "./controlProfile";
 
@@ -45,7 +45,7 @@ import { fencedPiReadTools } from "./fencedTools";
 import { LOCAL_CONTEXT_RESERVE } from "./ollamaStream";
 import { PiOneShotSession } from "./oneShotSession";
 import { gatePiCalls } from "./piGate";
-import { createCrewmateResourceLoader } from "./piResourceLoader";
+import { createHelperResourceLoader } from "./piResourceLoader";
 import { sentRequests } from "./requestClock";
 import { observeRequests } from "./requestObserver";
 import { PiRollingSession, recordContract } from "./rollingSession";
@@ -62,18 +62,18 @@ export {
   stripFailedThinking,
 } from "./failedTurns";
 export { refuseUnreadablePictures, toImageContents } from "./promptImages";
-export { FIRSTMATE_CONTRACT_ENTRY, NO_HISTORY_ROOM_TEXT, PAST_WINDOW_TEXT } from "./rollingSession";
+export { GM_CONTRACT_ENTRY, NO_HISTORY_ROOM_TEXT, PAST_WINDOW_TEXT } from "./rollingSession";
 
 /**
  * Pi's implementation of the one session contract (`src/core/session/`):
  * the only place a Pi session is built from a `SessionSpec`. It serves the
  * three roles' shapes: the seat's rolling session and the adapted decision
- * model's one-shot question with no built-ins, and the crewmate's rolling
+ * model's one-shot question with no built-ins, and the helper's rolling
  * session with Pi's coding set.
  *
  * Every Pi session shares one construction discipline: the app-scoped
  * agentDir, a hand-built resource loader whose system prompt is the spec's
- * base prompt served byte for byte (with the captain's served text appended
+ * base prompt served byte for byte (with the person's served text appended
  * after it), and the spec's tools generated as Pi custom tools. With no
  * built-ins, Pi's own are off structurally (`noTools: "builtin"`); the
  * coding set is Pi's own tools beside the spec's, with the host's
@@ -94,14 +94,14 @@ export type PiSessionDeps = {
   speedCapabilities?: (
     accountId: string | undefined,
     modelId: string,
-  ) => readonly CrewSpeed[] | undefined | Promise<readonly CrewSpeed[] | undefined>;
+  ) => readonly StudioSpeed[] | undefined | Promise<readonly StudioSpeed[] | undefined>;
   /** Whether an account's own list here names Persistent for a model now (`ServedModels.persistent`). */
   persistentOffered?: (
     accountId: string | undefined,
     modelId: string,
   ) => boolean | Promise<boolean>;
-  /** Keeps what a reply to a faster crew request served, where replies are the provider's availability. */
-  onServedSpeed?: (accountId: string, modelId: string, speed: CrewSpeed) => void;
+  /** Keeps what a reply to a faster studio request served, where replies are the provider's availability. */
+  onServedSpeed?: (accountId: string, modelId: string, speed: StudioSpeed) => void;
   /**
    * The event-driven bash runner (R2), keyed by the spec's owner. Present,
    * the coding set's bash shadows Pi's blocking builtin: long commands
@@ -122,7 +122,7 @@ export type PiSessionDeps = {
   summaryTimeoutMs?: number;
 };
 
-/** Pi's coding set: the full toolset a crewmate gets - its worktree is the isolation. */
+/** Pi's coding set: the full toolset a helper gets - its worktree is the isolation. */
 export const PI_CODING_BUILTINS = ["read", "bash", "edit", "write", "grep", "find", "ls"] as const;
 
 /**
@@ -208,7 +208,7 @@ async function openOneShot(
     },
   });
 
-  const resourceLoader = createCrewmateResourceLoader(
+  const resourceLoader = createHelperResourceLoader(
     spec.instructions.base,
     () => spec.instructions.served?.text,
   );
@@ -244,7 +244,7 @@ async function openRolling(
   const sessionManager = sessionFile
     ? SessionManager.open(sessionFile, record.dir, spec.cwd)
     : SessionManager.create(spec.cwd, record.dir);
-  // A quit in the middle of a tool call leaves it unanswered (INF-3089).
+  // A quit in the middle of a tool call leaves it unanswered.
   if (sessionFile) answerUnansweredCalls(sessionManager);
 
   const settingsManager = SettingsManager.inMemory({
@@ -266,7 +266,7 @@ async function openRolling(
   // The served instructions are read through this holder at every rebuild,
   // so a re-serve only swaps what it holds (`serveInstructions`).
   const instructions = { current: spec.instructions.served };
-  const resourceLoader = createCrewmateResourceLoader(
+  const resourceLoader = createHelperResourceLoader(
     spec.instructions.base,
     () => instructions.current?.text,
   );
@@ -339,7 +339,7 @@ async function openCoding(
   const sessionManager = sessionFile
     ? SessionManager.open(sessionFile, record.dir, spec.cwd)
     : SessionManager.create(spec.cwd, record.dir);
-  // A quit in the middle of a tool call leaves it unanswered (INF-3089).
+  // A quit in the middle of a tool call leaves it unanswered.
   if (sessionFile) answerUnansweredCalls(sessionManager);
 
   const custom = Boolean(spec.model && isCustomApiProvider(spec.model.provider));
@@ -353,7 +353,7 @@ async function openCoding(
   });
 
   // The working copy's own AGENTS.md (or CLAUDE.md) and skills, from its
-  // root alone (FI3-789).
+  // root alone.
   const read = spec.personalResources
     ? personalResources(
         spec.personalRoot,
@@ -379,7 +379,7 @@ async function openCoding(
     spec.runbookSkills && staged
       ? await stageRunbookSkills(spec.runbookSkills, join(staged, "runbook-skills"))
       : [];
-  const resourceLoader = createCrewmateResourceLoader(spec.instructions.base, undefined, {
+  const resourceLoader = createHelperResourceLoader(spec.instructions.base, undefined, {
     runbookSkills,
     cwd: spec.cwd,
     ...(spec.noRepositorySkills ? { noRepositorySkills: true as const } : {}),
@@ -479,7 +479,7 @@ async function openCoding(
 
 /**
  * Pi's session factory. Its exact call shape into Pi is pinned by the
- * crewmate's, the seat's and the classifier's realSession contract tests;
+ * helper's, the seat's and the classifier's realSession contract tests;
  * change them together.
  */
 export function createPiSessionFactory(deps: PiSessionDeps): SessionFactory {
@@ -491,8 +491,8 @@ export function createPiSessionFactory(deps: PiSessionDeps): SessionFactory {
         throw new Error(`A Pi session cannot run on machine ${spec.machine}.`);
       }
       const originalBinding = spec.binding;
-      // A Codex crewmate's web search runs on its own account's runtime as
-      // it came, so the crewmate's speed choice never rides the search.
+      // A Codex helper's web search runs on its own account's runtime as
+      // it came, so the helper's speed choice never rides the search.
       const searchModel = servesCodexSearch(spec) ? spec.model : undefined;
       const searchTools =
         searchModel && originalBinding.backend === "pi"
@@ -544,8 +544,8 @@ export function createPiSessionFactory(deps: PiSessionDeps): SessionFactory {
           throw new Error("A Pi session serves the coding built-ins on a rolling session only.");
         }
         // The runbook skills and the person's plugins are staged in this
-        // session's own folder beside its record, held until it closes
-        // (INF-2054): Pi reads them where it was told they are for as long
+        // session's own folder beside its record, held until it closes:
+        // Pi reads them where it was told they are for as long
         // as it runs.
         const staging =
           spec.runbookSkills || spec.personalResources

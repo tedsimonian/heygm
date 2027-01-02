@@ -5,10 +5,10 @@ nonisolated(unsafe) private var sentSizes: [String: CGSize] = [:]
 
 /// The sent-rows part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-7521's approved plan, parts 2 and 3 (docs/composer.md, "Pictures you sent" and "Files you sent"), whose
-    /// captain said "there's no need to show the user what we told first mate behind the scenes": what the captain sent
+    /// An approved plan, parts 2 and 3 (docs/composer.md, "Pictures you sent" and "Files you sent"), whose
+    /// person said "there's no need to show the user what we told GM behind the scenes": what the person sent
     /// shows where they sent it, each picture small and opened large on a press, a paste as a row named Pasted text,
-    /// never its words. Data: the disposable test home's first mate card with a reply carrying two pictures and an 11 KB
+    /// never its words. Data: the disposable test home's GM card with a reply carrying two pictures and an 11 KB
     /// build log, a past card whose choice carried a picture and the log, a conversation message with words, the two
     /// pictures and the log, and one with a picture alone, and a task's steer with the two pictures and the log; the
     /// pictures are the project's own PNGs. The home holds back, fails or answers gone each picture's read on the test's
@@ -29,7 +29,7 @@ extension PhoneJourney {
         try await sentConversation(seeded, north: north, south: south, alone: alone, logLine: logLine)
         try await sentThread(seeded, north: north, south: south, logLine: logLine)
         try await sentPastCard(seeded, north: north)
-        try await sentCrewmateTab(seeded, north: north, south: south, logLine: logLine)
+        try await sentHelperTab(seeded, north: north, south: south, logLine: logLine)
     }
 
     /// The conversation: its message with words shows them above the two pictures and the paste row, and its picture
@@ -167,11 +167,11 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading(title).waitForAbsence(timeout: 10), app.debugDescription)
     }
 
-    /// The task's Crewmate tab: the steer shows its words, pictures and paste row. With the first picture's read
+    /// The task's Helper tab: the steer shows its words, pictures and paste row. With the first picture's read
     /// failing, the second opens alone, drawn in full, and is zoomed. The first's read, tried again once the computer
     /// is back, is held while the viewer is being read, then joins before the second, which stays drawn in full and
     /// zoomed throughout, the count coming in only as 2 of 2. Previous then opens the first.
-    private func sentCrewmateTab(_ seeded: [String: Any], north: String, south: String, logLine: String) async throws {
+    private func sentHelperTab(_ seeded: [String: Any], north: String, south: String, logLine: String) async throws {
         let task = try XCTUnwrap(seeded["task"] as? [String: Any])
         let steer = try XCTUnwrap((seeded["steer"] as? [String: Any])?["words"] as? String)
         _ = try await sentGate("steer", 1, "fail")
@@ -179,17 +179,17 @@ extension PhoneJourney {
         let row = app.buttons["task-\(try XCTUnwrap(task["id"] as? String))"]
         XCTAssertTrue(row.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(row)
-        let crewmateTab = app.buttons["record-tab-crewmate"]
-        XCTAssertTrue(crewmateTab.waitForPresence(timeout: 10), app.debugDescription)
-        tapOnPhone(crewmateTab)
-        let line = app.descendants(matching: .any).matching(identifier: "crew-line-sent").firstMatch
+        let helperTab = app.buttons["record-tab-helper"]
+        XCTAssertTrue(helperTab.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(helperTab)
+        let line = app.descendants(matching: .any).matching(identifier: "studio-line-sent").firstMatch
         XCTAssertTrue(line.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(line.staticTexts[steer].waitForPresence(timeout: 10), app.debugDescription)
         waitUntilEnabled(sentTile(south))
         _ = try await home("sent-reads", body: sentRead("steer", 1, atLeast: 1))
         XCTAssertFalse(sentTile(north).isEnabled, "A picture whose read failed waits unread")
         sentPasteRow(logLine)
-        picture("9-crewmate-tab-rows")
+        picture("9-helper-tab-rows")
 
         tapOnPhone(sentTile(south))
         sentViewerShows(south)

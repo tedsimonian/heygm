@@ -8,7 +8,7 @@ import type { TaskPlacement } from "./taskPlacement";
 type Holder = { readonly taskId: string; live: boolean; readonly over: Promise<void> };
 
 /**
- * The home's holder of each task's stay (docs/helper/stay-holder.md): the one
+ * The home's holder of each task's stay (docs/work-mode/stay-holder.md): the one
  * place every door asks (`door`), and the queue, per task, that an actor whose
  * row says `queue` waits in behind what took the stay (`enter`). The stay's
  * state itself is the task record's (`TaskPlacement.stayHold`), written by

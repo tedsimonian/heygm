@@ -26,7 +26,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // Integration budget (docs/test-cohorts.md): real git against a bare host, as practice.test.ts.
 vi.setConfig({ testTimeout: 10_000 });
 
-// Intent: the captain's ask why a line with "30+ changes already fit" read "52 not checked yet",
+// Intent: the person's ask why a line with "30+ changes already fit" read "52 not checked yet",
 // and the approved plan that answers it: the Batches panel keeps its last fit result through a
 // restart, a merged batch and a change that moves during a check, and gives a reason to a change
 // a finished check left out.

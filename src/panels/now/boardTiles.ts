@@ -129,7 +129,7 @@ export type BoardFilter = { query: string; projectId: string | null; tag?: TagFi
 
 /**
  * Where a task's tile is, or null when the board leaves it out: pinned work
- * closed before the week lists in Tasks' Pinned alone (INF-3127), and other
+ * closed before the week lists in Tasks' Pinned alone, and other
  * work closed before the week is never in Done · 7d or Dropped · 7d
  * (`closedPastWeek`), such as a plan the board holds as the parent of open
  * parts, which still name it. `at` is when the board was read.
@@ -143,16 +143,16 @@ export function boardLaneOf(task: PanelTaskRow, at: number): BoardLane | null {
 
 /**
  * A tile's one dim word: blocked or held open work first, then open work
- * assigned to the first mate, a crew filing's origin, then the parent of a child standing
+ * assigned to the GM, a studio filing's origin, then the parent of a child standing
  * alone. Priority is its own mark beside the key (`TaskPriorityMark`), never this word.
  */
 export function tileWordOf(task: PanelTaskRow, partOf: string | null): string {
   if (task.status === "open" && task.flags.blocked) return "blocked";
   if (task.status === "open" && task.flags.held) return "held";
-  // The list row's first-mate word (`wordOf`), so a tile says whose task it
-  // is (the captain's answer on INF-8452's review: "Show it under Working,
-  // marked first mate, Start off").
-  if (task.status === "open" && task.firstmate) return m.nowPanelRowFirstmate();
+  // The list row's gm word (`wordOf`), so a tile says whose task it
+  // is (the person's answer on a review: "Show it under Working,
+  // marked GM, Start off").
+  if (task.status === "open" && task.gm) return m.nowPanelRowGm();
   if (task.status === "open" && task.foundOn)
     return m.nowPanelBoardTileFoundOn({ key: task.foundOn });
   return partOf ? m.nowPanelBoardTilePartOf({ key: partOf }) : "";
@@ -182,7 +182,7 @@ export function boardTilesOf(
   for (const lane of ["waiting", ...BOARD_COLUMNS, "dropped"] as const) lists.set(lane, []);
   for (const task of board.tasks) {
     const lane = boardLaneOf(task, board.at);
-    // INF-1137 friction 8: only programs fold their parts. Find still
+    // Only programs fold their parts. Find still
     // reaches an individual part; ordinary parent/child tasks stay as-is.
     if (!filter.query.trim() && task.parentId && byId.get(task.parentId)?.program) continue;
     if (!lane || !boardMatches(task, filter)) continue;
@@ -330,7 +330,7 @@ export function failedInBacklog(tiles: ReadonlyMap<BoardLane, readonly BoardTile
   return failedStartCount((tiles.get("backlog") ?? []).map((tile) => tile.task));
 }
 
-/** Crew filings in the backlog the captain has not opened, for its "· N new". */
+/** Studio filings in the backlog the person has not opened, for its "· N new". */
 export function newInBacklog(tiles: ReadonlyMap<BoardLane, readonly BoardTile[]>): number {
   return (tiles.get("backlog") ?? []).filter((tile) => tile.task.filingNew).length;
 }

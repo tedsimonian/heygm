@@ -8,13 +8,13 @@ import type { TaskRecord } from "./taskRecordTypes";
 /**
  * Typed edges between tasks (task-system design section 4.3). `blocks`:
  * `to` does not start until `from` is done, and does not close while
- * `from` is open or active (INF-3167).
+ * `from` is open or active.
  * `holdsMerge` records that the writer promised the close hold, as a
- * `blocks_me` filing does (INF-416 piece E); it is kept as history and no
+ * `blocks_me` filing does; it is kept as history and no
  * reader branches on it. `related` is informational;
  * `discovered-from` is provenance with no readiness effect; `replaced-by`:
- * `to` does `from`'s work now (FI3-1189's rule 1), with no readiness effect
- * of its own; writing it moves `from`'s live waits to `to` (INF-1826). P0
+ * `to` does `from`'s work now (an earlier task's rule 1), with no readiness effect
+ * of its own; writing it moves `from`'s live waits to `to`. P0
  * carries the after-task wait on `blocks`; the full graph (cycle refusal,
  * parents, the ready query) is P2.
  */
@@ -189,7 +189,7 @@ export class TaskLinkStore {
 
   /**
    * Edges leaving a task (what it blocks, for type blocks). Compiled once, as
-   * `listTo` is: a tasks listing reads it several times for every row (INF-3412).
+   * `listTo` is: a tasks listing reads it several times for every row.
    */
   listFrom(fromId: string, type?: TaskLinkType): TaskLink[] {
     const shared = this.shared();

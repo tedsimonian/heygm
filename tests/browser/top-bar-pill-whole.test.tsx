@@ -32,12 +32,12 @@ test("the chosen game's button keeps its count and arrow in the smallest window"
     await seededHome({ projects: PROJECTS, work: WORK, waitsOn: ["moth-1", "web-1", "lab-1"] }),
   );
   const bridge = fakeBridge(home);
-  bridge.answer("inf:settings:layout:set", (layout) => layout);
+  bridge.answer("gm:settings:layout:set", (layout) => layout);
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   await openWindow(bridge);
-  const board = home["inf:tasks:board"];
+  const board = home["gm:tasks:board"];
   if (!board || typeof board === "function") throw new Error("The seeded home read no board");
-  bridge.push("inf:tasks", board);
+  bridge.push("gm:tasks", board);
 
   await expect.poll(() => all("[data-project-focus-pill]").length).toBe(1);
   await userEvent.click(all("[data-project-focus-pill]")[0] as HTMLElement);
@@ -50,7 +50,7 @@ test("the chosen game's button keeps its count and arrow in the smallest window"
 
   // Section: the name is cut short, and everything after it stays whole inside the button.
   const pill = all("[data-project-focus-pill]")[0] as HTMLElement;
-  const name = pill.querySelector<HTMLElement>(".fm-pf-name") as HTMLElement;
+  const name = pill.querySelector<HTMLElement>(".gm-pf-name") as HTMLElement;
   expect(name.textContent).toBe(GAME);
   await expect.poll(() => name.scrollWidth - name.clientWidth).toBeGreaterThan(0);
   const parts = [...pill.children].filter((part) => part !== name) as HTMLElement[];

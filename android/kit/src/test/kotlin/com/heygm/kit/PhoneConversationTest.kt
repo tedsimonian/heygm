@@ -10,7 +10,7 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * INF-6337's plan, on the phone (INF-6366): the conversation holds everything the captain did directly - messages,
+ * A plan, on the phone: the conversation holds everything the person did directly - messages,
  * presses of a card's own buttons, lines typed under cards - with what came back; the strip shows the last couple of
  * rounds, and the Conversation is the place to find recent cards. Each test replays the core's own readings
  * (`scripts/generate-phone-conversation.ts`). The iPhone's `PhoneConversationTests`, on the same recording.
@@ -38,7 +38,7 @@ class PhoneConversationTest {
         ), rounds.map { it.you })
         assertEquals(listOf(null, "Usage this week", "Your reminders", "Which chart reads best?", "A panel that charts your backlog", null),
             rounds.map { it.card?.title })
-        // A line typed under the first mate's own card was also a message; one under a crewmate's card was not.
+        // A line typed under the GM's own card was also a message; one under a helper's card was not.
         assertEquals(listOf(true, false, true, false, false, true), rounds.map { it.sentAsMessage })
         assertEquals("Moved to Monday.", rounds[2].reply?.text)
         assertEquals("Moved to Monday at 9:00 AM.", rounds[2].answer?.text)
@@ -79,8 +79,8 @@ class PhoneConversationTest {
     }
 
     /**
-     * The review of INF-6366: two card acts after a message, as the conversation stood once "Approve and build" and the
-     * line under the crewmate's chart card were the newest rounds and the newest message was the one before them.
+     * The review of an earlier task: two card acts after a message, as the conversation stood once "Approve and build" and the
+     * line under the helper's chart card were the newest rounds and the newest message was the one before them.
      */
     @Test fun twoCardActsAfterAMessageAreTheStripsTwoRounds() {
         val whole = reading.whole.rounds
@@ -97,7 +97,7 @@ class PhoneConversationTest {
     }
 
     /**
-     * The captain's ask that a project focus scope the conversation (docs/project-focus.md): a page read for one project
+     * The person's ask that a project focus scope the conversation (docs/project-focus.md): a page read for one project
      * left out the newest message, about another project. The strip shows the page's rounds alone, and the page's
      * message is the last turn's earlier one, sent at its time, with its id for a take back.
      */

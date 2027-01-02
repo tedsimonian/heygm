@@ -79,7 +79,7 @@ it("kills the emulator's programs when it answers its kill and never exits, and 
   ).toBe(true);
 });
 
-// INF-16550: on a Mac mini listing 2,721 processes in 1.4 MB, the stop's read of `ps` ended at spawnSync's
+// On a Mac mini listing 2,721 processes in 1.4 MB, the stop's read of `ps` ended at spawnSync's
 // 1 MiB default with 2,242 rows, and the newest processes, which come last, were not among them.
 it("finds and kills an emulator started after the process list passed 1 MiB", async () => {
   const list = await longProcessList();

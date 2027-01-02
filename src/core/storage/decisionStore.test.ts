@@ -3,15 +3,15 @@ import { describe, expect, it } from "vitest";
 import { CardStore } from "./cardStore";
 import { openInMemoryDatabase } from "./db";
 import { DecisionStore } from "./decisionStore";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "./inboxStore";
+import { GM_RECIPIENT, InboxStore } from "./inboxStore";
 
 const actedCard: Card = {
   id: "card-acted",
   taskId: "t-act",
-  author: "firstmate",
+  author: "gm",
   priority: 30,
   title: "Land the PR?",
-  meta: "firstmate",
+  meta: "gm",
   body: "CI is green.",
   actions: [
     { id: "land", label: "Land", variant: "primary" },
@@ -24,10 +24,10 @@ const actedCard: Card = {
 const dismissedCard: Card = {
   id: "card-dismissed",
   taskId: "t-dismiss",
-  author: "firstmate",
+  author: "gm",
   priority: 30,
   title: "Something happened",
-  meta: "firstmate",
+  meta: "gm",
   body: "A wake the user waved off.",
   actions: [
     { id: "look", label: "Look", variant: "primary" },
@@ -51,29 +51,29 @@ describe("DecisionStore sort provenance (migration 15)", () => {
     store.transaction(() => {
       store.recordSort({
         taskId: "t-act",
-        wake: "[fm-op] task t-act finished with a PR",
-        verdict: "captain",
+        wake: "[gm-op] task t-act finished with a PR",
+        verdict: "person",
         summary: "The PR is green.",
         cardId: "card-acted",
       });
       inbox.enqueue(
-        FIRSTMATE_RECIPIENT,
-        "[fm-op] fleet event escalated to you (task t-act): The PR is green.",
+        GM_RECIPIENT,
+        "[gm-op] fleet event escalated to you (task t-act): The PR is green.",
       );
       store.recordSort({
         taskId: "t-dismiss",
-        wake: "[fm-op] helper 1 reported on task t-dismiss: noise",
-        verdict: "captain",
+        wake: "[gm-op] helper 1 reported on task t-dismiss: noise",
+        verdict: "person",
         summary: "A wake the user can ignore.",
         cardId: "card-dismissed",
       });
       inbox.enqueue(
-        FIRSTMATE_RECIPIENT,
-        "[fm-op] fleet event escalated to you (task t-dismiss): A wake the user can ignore.",
+        GM_RECIPIENT,
+        "[gm-op] fleet event escalated to you (task t-dismiss): A wake the user can ignore.",
       );
     });
 
-    expect(inbox.allFor(FIRSTMATE_RECIPIENT)).toHaveLength(2);
+    expect(inbox.allFor(GM_RECIPIENT)).toHaveLength(2);
 
     const labelled = db
       .prepare(
@@ -84,8 +84,8 @@ describe("DecisionStore sort provenance (migration 15)", () => {
       )
       .all() as { verdict: string; card_id: string; chosen_action: string | null }[];
     expect(labelled).toEqual([
-      { verdict: "captain", card_id: "card-acted", chosen_action: "land" },
-      { verdict: "captain", card_id: "card-dismissed", chosen_action: "dismiss" },
+      { verdict: "person", card_id: "card-acted", chosen_action: "land" },
+      { verdict: "person", card_id: "card-dismissed", chosen_action: "dismiss" },
     ]);
     const acted = labelled.filter(
       (row) =>
@@ -106,19 +106,19 @@ describe("DecisionStore missed-escalation label (migration 16)", () => {
     const { store } = seed();
     store.recordSort({
       taskId: "t1",
-      wake: "[fm-op] helper 1 reported on task t1: tests green",
+      wake: "[gm-op] helper 1 reported on task t1: tests green",
       verdict: "routine",
       summary: "Tests are green.",
     });
     const newest = store.recordSort({
       taskId: "t1",
-      wake: "[fm-op] helper 1 reported on task t1: pushed a force-push",
+      wake: "[gm-op] helper 1 reported on task t1: pushed a force-push",
       verdict: "routine",
       summary: "The branch was rewritten.",
     });
     store.recordSort({
       taskId: "t2",
-      wake: "[fm-op] helper 2 reported on task t2: idle",
+      wake: "[gm-op] helper 2 reported on task t2: idle",
       verdict: "routine",
       summary: "Nothing happened.",
     });
@@ -145,17 +145,17 @@ describe("DecisionStore missed-escalation label (migration 16)", () => {
     }
   });
 
-  it("labels a named outcome id when the captain means an older wake", () => {
+  it("labels a named outcome id when the person means an older wake", () => {
     const { store } = seed();
     const older = store.recordSort({
       taskId: "t1",
-      wake: "[fm-op] helper 1 reported on task t1: skipped a test",
+      wake: "[gm-op] helper 1 reported on task t1: skipped a test",
       verdict: "routine",
       summary: "One test was skipped.",
     });
     store.recordSort({
       taskId: "t1",
-      wake: "[fm-op] helper 1 reported on task t1: done",
+      wake: "[gm-op] helper 1 reported on task t1: done",
       verdict: "routine",
       summary: "Work finished.",
     });
@@ -173,15 +173,15 @@ describe("DecisionStore missed-escalation label (migration 16)", () => {
 
   it("refuses without writing when there is no routine outcome, on another task, on an escalated verdict, or twice", () => {
     const { store } = seed();
-    const captain = store.recordSort({
+    const person = store.recordSort({
       taskId: "t1",
-      wake: "[fm-op] helper 1 reported on task t1: needs a decision",
-      verdict: "captain",
+      wake: "[gm-op] helper 1 reported on task t1: needs a decision",
+      verdict: "person",
       summary: "Land it?",
     });
     const other = store.recordSort({
       taskId: "t2",
-      wake: "[fm-op] helper 2 reported on task t2: quiet",
+      wake: "[gm-op] helper 2 reported on task t2: quiet",
       verdict: "routine",
       summary: "Quiet.",
     });
@@ -190,7 +190,7 @@ describe("DecisionStore missed-escalation label (migration 16)", () => {
       status: "no-outcome",
       taskId: "t1",
     });
-    expect(store.flagMissedEscalation({ taskId: "t1", note: "x", outcomeId: captain }).status).toBe(
+    expect(store.flagMissedEscalation({ taskId: "t1", note: "x", outcomeId: person }).status).toBe(
       "not-routine",
     );
     expect(store.flagMissedEscalation({ taskId: "t1", note: "x", outcomeId: other }).status).toBe(

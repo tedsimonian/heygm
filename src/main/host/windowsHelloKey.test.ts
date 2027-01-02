@@ -7,7 +7,7 @@ import {
   type WindowsHelloApi,
 } from "./windowsHelloKey";
 
-// Intent: INF-10078's approved plan, part windows-hello-approver: "A PC without
+// Intent: An approved plan, part windows-hello-approver: "A PC without
 // Windows Hello keeps no key, with no Windows password fallback", and the key
 // is the one Windows Hello holds. Windows Hello is a stand-in holding real
 // keys; the PC's Credential Manager item is a disposable custody.

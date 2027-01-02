@@ -12,9 +12,9 @@ import { addCardAppNote } from "./migration-steps/card-app-note";
 import { addCardRowEndings } from "./migration-steps/card-row-endings";
 
 /**
- * INF-8230's answer: plan chains saved before the careful review ticks take
+ * An answer: plan chains saved before the careful review ticks take
  * the tick reading once, so the two readings that came before them can go
- * and a saved card still files the parts its captain chose for careful
+ * and a saved card still files the parts its person chose for careful
  * review. The rows are what alphas 88 to 98 saved: a plan card's chain with
  * no `rowTicks`, its body's own careful checkbox list, and a part offering
  * careful review as an option of its question (`when.careful`).
@@ -39,7 +39,7 @@ const PHONE: PlanPart = {
   needs: [{ on: "guard", moment: "approved" }],
 };
 const CAREFUL_LIST =
-  '<fieldset data-inf-options-only><legend>Careful review</legend><label><input type="checkbox" name="review" value="guard"> The guard</label><label><input type="checkbox" name="review" value="privacy-page"> The page</label></fieldset>';
+  '<fieldset data-gm-options-only><legend>Careful review</legend><label><input type="checkbox" name="review" value="guard"> The guard</label><label><input type="checkbox" name="review" value="privacy-page"> The page</label></fieldset>';
 const PHONE_QUESTION =
   '<fieldset><legend>The phone</legend><label><input type="radio" name="build-phone" value="build"> Build it</label><label><input type="radio" name="build-phone" value="build-careful"> Build it with a careful review</label></fieldset>';
 
@@ -58,8 +58,8 @@ function savedProfile() {
       id: `${id}-card`,
       taskId: id,
       title: "Build the Gemini sign-in in parts",
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       priority: 30,
       createdAt: 1,
       status: "ready",
@@ -91,7 +91,7 @@ function reopened(dir: string) {
   return { db, tasks, cards, chain, answers, card, backfill };
 }
 
-describe("plan chains saved before the careful review ticks (INF-8230)", () => {
+describe("plan chains saved before the careful review ticks", () => {
   it("writes an answered card's careful reading as the ticks' answer, so its careful parts still read", () => {
     const saved = savedProfile();
     saved.plan(
@@ -149,7 +149,7 @@ describe("plan chains saved before the careful review ticks (INF-8230)", () => {
     ]);
   });
 
-  it("renames an open card's own careful list to the ticks' answer, so the captain's later ticks read", () => {
+  it("renames an open card's own careful list to the ticks' answer, so the person's later ticks read", () => {
     const saved = savedProfile();
     saved.plan("open", { parts: [GUARD, PRIVACY], stepNeeds: {} }, CAREFUL_LIST);
     saved.older.close();

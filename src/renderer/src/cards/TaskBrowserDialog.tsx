@@ -8,7 +8,7 @@ import { useId, useLayoutEffect, useRef, useState } from "react";
 import { Button, Input } from "../design";
 
 /**
- * A page's dialog the captain answers (docs/task-browser.md, "A page's
+ * A page's dialog the person answers (docs/task-browser.md, "A page's
  * dialog"), drawn over the page's picture, which takes no input while it
  * shows: its site and message, a prompt's answer field, then Cancel and OK.
  * Enter is OK and Escape is Cancel. Focus comes to it from the page, and goes
@@ -24,7 +24,7 @@ export function TaskBrowserDialog({
 }: {
   taskId: string;
   dialog: PageDialog;
-  /** Why the captain cannot answer from this window now, or null. */
+  /** Why the person cannot answer from this window now, or null. */
   off: string | null;
   offNote: string | undefined;
   /** The page's own area, which focus leaves for the dialog and comes back to. */

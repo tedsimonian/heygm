@@ -73,7 +73,7 @@ async function stopAndRemove(service: PersonalExtensions, cacheRoot: string): Pr
 
 const nextTurn = () => new Promise((resolve) => setImmediate(resolve));
 
-// Intent (INF-17501): once the panels service says it has stopped, nothing it
+// Intent: once the panels service says it has stopped, nothing it
 // was still rebuilding comes back, wherever in the rebuild the stop came. A
 // late rebuild put back the folder a finished test had removed, which failed a
 // run whose tests all passed.

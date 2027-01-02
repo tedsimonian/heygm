@@ -1,23 +1,23 @@
 /**
- * A merge the app sends with no kept approval - the first mate's
- * settle_task, or the captain's click on a first mate's merge card - that
+ * A merge the app sends with no kept approval - the GM's
+ * settle_task, or the person's click on a GM's merge card - that
  * the host's own merge queue takes, as the settle owners hold it once the
  * queue merges it.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts) on the kept merge fixture's real project
- * folder (tests/helpers/crewHarnessGit.ts), and reads what project files
- * count from the change records (`captainMergeCommits`).
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts) on the kept merge fixture's real project
+ * folder (tests/helpers/studioHarnessGit.ts), and reads what project files
+ * count from the change records (`personMergeCommits`).
  */
 
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewTimersEachTest,
+  fakeStudioTimersEachTest,
   SETTLE_MERGE,
   settleLines,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { APPROVED, approved, editPolicies } from "../../../tests/helpers/crewHarnessGit";
-import { captainMergeCommits } from "../projectFiles/captainMerges";
+} from "../../../tests/helpers/studioHarness";
+import { APPROVED, approved, editPolicies } from "../../../tests/helpers/studioHarnessGit";
+import { personMergeCommits } from "../projectFiles/personMerges";
 import { ChangeStore } from "../storage/changeStore";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -26,7 +26,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 type Harness = Awaited<ReturnType<typeof approved>>;
 
@@ -34,10 +34,10 @@ async function settle(times = 5): Promise<void> {
   for (let i = 0; i < times; i += 1) await tick();
 }
 
-/** The user's click on a merge card of the first mate's, and its settle run to its end. */
-async function clickFirstmateMerge(h: Harness): Promise<void> {
+/** The user's click on a merge card of the GM's, and its settle run to its end. */
+async function clickGmMerge(h: Harness): Promise<void> {
   const before = settleLines(h.tasks, h.taskId).length;
-  const card = h.supervisor.addFirstmateCard({
+  const card = h.supervisor.addGmCard({
     taskId: h.taskId,
     requiredActions: [],
     title: "Merge the meter",
@@ -57,11 +57,11 @@ async function clickFirstmateMerge(h: Harness): Promise<void> {
   await vi.waitFor(() => expect(h.supervisor.settling.locks.holder(h.taskId)).toBeUndefined());
 }
 
-// Intent: INF-15983, filed from INF-15371 in its crewmate's words: "A merge
+// Intent: Filed from an earlier task in its helper's words: "A merge
 // with no kept approval records nothing when the host answers queued", so
 // "the queue's later merge is read as one made outside the app" and "its
 // .heygm change waits for Apply". The goal: such a merge, "which the
-// queue then merges at the version handed over, counts as the captain's for
+// queue then merges at the version handed over, counts as the person's for
 // project files instead of waiting for Apply". A merge at another version, or
 // one nothing handed to the queue, still waits, and so does one after a kept
 // approval read that the host took that version out of the queue
@@ -70,13 +70,13 @@ async function clickFirstmateMerge(h: Harness): Promise<void> {
 // Bounded check: every sender with no kept approval, every way the app then
 // reads the queue's merge after the watch saw it, and every version found,
 // run on the real settle, merge and change records; and, beside the
-// crewmate's own card, a kept approval that sent the same version again, with
+// helper's own card, a kept approval that sent the same version again, with
 // and without reading its removal.
-describe("a merge with no kept approval that the host's merge queue took (INF-15983)", () => {
+describe("a merge with no kept approval that the host's merge queue took", () => {
   const LATER = "laterpush004";
   const senders = {
-    // Autonomy on approves from the crewmate's card; that approval is
-    // withdrawn, as a card taken down withdraws it, so the first mate's merge
+    // Autonomy on approves from the helper's card; that approval is
+    // withdrawn, as a card taken down withdraws it, so the GM's merge
     // keeps none. The checks fail while it stands, so it sends nothing.
     "the GM's settle_task": async (h: Harness, held: boolean) => {
       h.forge.states = ["failure"];
@@ -92,10 +92,10 @@ describe("a merge with no kept approval that the host's merge queue took (INF-15
       h.forge.states = ["success"];
     },
     "the user's click on a GM's merge card": async (h: Harness, held: boolean) => {
-      h.supervisor.closeCard(h.card.id, { kind: "crewmate", taskId: h.taskId }, "replaced");
+      h.supervisor.closeCard(h.card.id, { kind: "helper", taskId: h.taskId }, "replaced");
       await tick();
       if (held) h.forge.states = ["failure"];
-      await clickFirstmateMerge(h);
+      await clickGmMerge(h);
       h.forge.states = ["success"];
     },
     "the user's click on a GM's merge card beside the helper's": async (
@@ -103,7 +103,7 @@ describe("a merge with no kept approval that the host's merge queue took (INF-15
       held: boolean,
     ) => {
       if (held) h.forge.states = ["failure"];
-      await clickFirstmateMerge(h);
+      await clickGmMerge(h);
       h.forge.states = ["success"];
     },
   } as const;
@@ -112,15 +112,15 @@ describe("a merge with no kept approval that the host's merge queue took (INF-15
     "the GM's settle_task": async (h: Harness) => {
       await h.supervisor.settling.settle.settleTaskDetailed(h.taskId, "merge-pr");
     },
-    "the user's click on a new GM's merge card": clickFirstmateMerge,
+    "the user's click on a new GM's merge card": clickGmMerge,
     "the GM's close as merged on its helper's finished report": async (h: Harness) => {
-      await h.supervisor.steer.steerCrewmate(h.taskId, "report the merge");
-      // A merge card still up asks the captain, which holds a done close:
-      // its crewmate takes it down with the report.
+      await h.supervisor.steer.steerHelper(h.taskId, "report the merge");
+      // A merge card still up asks the person, which holds a done close:
+      // its helper takes it down with the report.
       if (h.cards().some((card) => card.id === h.card.id))
-        h.supervisor.closeCard(h.card.id, { kind: "crewmate", taskId: h.taskId }, "merged");
+        h.supervisor.closeCard(h.card.id, { kind: "helper", taskId: h.taskId }, "merged");
       await h.specs[0]?.onReport?.("The queue merged #7.", undefined, { finished: true });
-      h.crewmate.finishPrompt();
+      h.helper.finishPrompt();
       await settle(3);
       await h.supervisor.settling.done.close(h.taskId, { why: "merged", deliveredIn: "#7" });
     },
@@ -167,10 +167,10 @@ describe("a merge with no kept approval that the host's merge queue took (INF-15
       const held = found === "the version sent, with nothing handed to the queue";
       await senders[sender](h, held);
       expect(h.forge.sends).toBe(held ? 0 : 1);
-      h.crewmate.finishPrompt();
+      h.helper.finishPrompt();
       await tick();
       if (found.includes("kept approval")) {
-        // The user's click on the crewmate's own card: a kept approval of
+        // The user's click on the helper's own card: a kept approval of
         // the same version, which the queue takes once more.
         h.supervisor.cardActions.act(h.card.id, "merge");
         await vi.waitFor(() =>
@@ -179,13 +179,13 @@ describe("a merge with no kept approval that the host's merge queue took (INF-15
             handed: { head: APPROVED },
           }),
         );
-        h.crewmate.finishPrompt();
+        h.helper.finishPrompt();
         await tick();
         if (found.endsWith("read its removal")) {
           h.forge.inQueue = false;
           await h.supervisor.settling.kept.runMergeAuthorization(h.taskId);
           await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("host-removed"));
-          h.crewmate.finishPrompt();
+          h.helper.finishPrompt();
           await tick();
         }
       }
@@ -196,7 +196,7 @@ describe("a merge with no kept approval that the host's merge queue took (INF-15
       await h.supervisor.settling.settle.reconcileExternalMerge(h.taskId);
       await vi.waitFor(() => expect(h.supervisor.settling.locks.holder(h.taskId)).toBeUndefined());
       if (h.tasks.get(h.taskId)?.status !== "done") {
-        h.crewmate.finishPrompt();
+        h.helper.finishPrompt();
         await settle(3);
         await readers[reader](h);
       }
@@ -207,7 +207,7 @@ describe("a merge with no kept approval that the host's merge queue took (INF-15
       expect({
         status: record?.status,
         closedReason: record?.closedReason,
-        counted: captainMergeCommits(changes, record?.repoId ?? ""),
+        counted: personMergeCommits(changes, record?.repoId ?? ""),
       }).toEqual({
         status: "done",
         closedReason: "merged",

@@ -10,7 +10,7 @@ import type Database from "better-sqlite3";
 import { expect, vi } from "vitest";
 import type { scaleMeter } from "./scaleWork";
 
-// INF-15070: neither host discovery nor the standing directions need a whole project view.
+// Neither host discovery nor the standing directions need a whole project view.
 export async function measureProjects(
   { measure, catalogs }: ReturnType<typeof scaleMeter>,
   db: Database.Database,
@@ -70,7 +70,7 @@ export async function measureProjects(
     await measure("standing directions", () => {
       const applying = knowledge.directions.applying("repo-harbor");
       const standing = knowledge.directions.standing({
-        kind: "crewmate",
+        kind: "helper",
         taskId: "running-0",
         repoId: "repo-dock",
       });

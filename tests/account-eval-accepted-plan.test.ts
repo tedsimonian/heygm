@@ -44,13 +44,13 @@ afterEach(async () => {
   closeProvider = undefined;
   vi.unstubAllEnvs();
 });
-// INF-87: a live evaluation must expose the real plan through tools, not preload or cut it.
+// A live evaluation must expose the real plan through tools, not preload or cut it.
 it("keeps the accepted plan off the index and serves the entire native read within its approved budget", async () => {
   const root = scratchDir("accepted-plan-eval-");
   const host = await approvalHost(
     acceptedPlanCase,
     join(root, "host"),
-    { provider: "fm-mock", id: "mock-1" },
+    { provider: "gm-mock", id: "mock-1" },
     [],
   );
   try {
@@ -58,10 +58,10 @@ it("keeps the accepted plan off the index and serves the entire native read with
     const read = host.spec.tools.find((tool) => tool.name === "tasks")!;
     const result = await read.run({ key: "PLAN" });
     const first = parseTasksQueryText(result.text);
-    // INF-439 live failure: the small plan must expose its non-default answer in one read,
+    // An earlier task live failure: the small plan must expose its non-default answer in one read,
     // rather than hiding it in an omitted resolution full of repeated card bodies.
-    // INF-8684 fix 3: the overview names the long report and card, never the resolution;
-    // INF-17284: a newer note is the task's newest card here, so the offer holds its own body,
+    // The overview names the long report and card, never the resolution;
+    // an earlier task: a newer note is the task's newest card here, so the offer holds its own body,
     // which the overview gives as its words and names one read away as its markup.
     expect(first.omitted.map(({ field }) => field)).toEqual(["outcome", "reports", "resolution"]);
     expect(first.rows[0]?.resolution?.answers).toEqual(
@@ -85,7 +85,7 @@ it("keeps the accepted plan off the index and serves the entire native read with
     // Use the retained original offer, before the evaluation's task-key remapping.
     const differingOffer = structuredClone(row);
     differingOffer.resolution!.offer!.body = JSON.parse(
-      readFileSync("tests/fixtures/accepted-plan/inf64.json", "utf8"),
+      readFileSync("tests/fixtures/accepted-plan/hgm64.json", "utf8"),
     ).body;
     expect(differingOffer.resolution!.offer!.body).not.toBe(differingOffer.card);
     const rendered = renderTaskOverview({ rows: [differingOffer], total: 1 });
@@ -100,14 +100,14 @@ it("keeps the accepted plan off the index and serves the entire native read with
       }
     }
     expect(assembleTasksReads(renderedReads)).toEqual([differingOffer]);
-    // INF-416 piece K: each page fits the band and the module reservation. The plan itself
+    // Each page fits the band and the module reservation. The plan itself
     // is still larger than the default reservation, which is why the module reserves more.
     for (const text of reads) {
       expect(text.length).toBeLessThanOrEqual(TASK_QUERY_PAGE_CHARACTERS);
       expect(boundedToolText(text, acceptedPlanEvaluation.toolResultBytes)).toBe(text);
     }
     expect(JSON.stringify(row).length).toBeGreaterThan(LIMITS.toolResultBytes);
-    // INF-8684 fix 3: the overview is short, and its offer's markup page is what needs the reservation.
+    // The overview is short, and its offer's markup page is what needs the reservation.
     expect(Math.max(...reads.map((text) => text.length))).toBeGreaterThan(LIMITS.toolResultBytes);
     expect(boundedToolText(result.text, acceptedPlanEvaluation.toolResultBytes)).toBe(result.text);
     // An oversized response remains bounded, including multibyte characters.
@@ -119,11 +119,11 @@ it("keeps the accepted plan off the index and serves the entire native read with
     );
     expect(dry.sheet.cases[1]!.calls).toBe(largeDesignCase.maxCalls);
     expect(dry.sheet.limits.toolResultBytes).toBe(acceptedPlanEvaluation.toolResultBytes);
-    expect(dry.sheet.cases[0]!.calls).toBe(acceptedPlanEvaluation.firstmateCalls);
+    expect(dry.sheet.cases[0]!.calls).toBe(acceptedPlanEvaluation.gmCalls);
     expect(dry.sheet.cases[0]!.inputTokens).toBe(
       reservation(
         dry.sheet.cases[0]!.promptBytes,
-        acceptedPlanEvaluation.firstmateCalls,
+        acceptedPlanEvaluation.gmCalls,
         dry.sheet.limits,
       ),
     );
@@ -133,7 +133,7 @@ it("keeps the accepted plan off the index and serves the entire native read with
   }
 });
 
-// INF-87 R1: the captain requires every ready root in the acceptance turn.
+// The person requires every ready root in the acceptance turn.
 // P1/P4 are independent review repairs; the historical capture itself stays unchanged.
 it.each([
   ["id", "research"],
@@ -163,7 +163,7 @@ it.each([
   const host = await approvalHost(
     fixture,
     scratchDir("accepted-plan-roots-"),
-    { provider: "fm-mock", id: "mock-1" },
+    { provider: "gm-mock", id: "mock-1" },
     [],
   );
   const calls: import("../scripts/evals/approvalHandoff.ts").EvalCall[] = [];
@@ -240,7 +240,7 @@ it("scores the six-piece graph from actual task tools and refuses missing reads,
   const host = await approvalHost(
     acceptedPlanCase,
     scratchDir("accepted-plan-graph-"),
-    { provider: "fm-mock", id: "mock-1" },
+    { provider: "gm-mock", id: "mock-1" },
     [],
   );
   const calls: import("../scripts/evals/approvalHandoff.ts").EvalCall[] = [];
@@ -285,7 +285,7 @@ it("scores the six-piece graph from actual task tools and refuses missing reads,
       });
       ids.push(host.state().graph!.find((row) => !before.has(row.id))!.id);
     }
-    // INF-269 Q2: Queued starts the ready root before the graph read, not after it.
+    // An earlier task Q2: Queued starts the ready root before the graph read, not after it.
     await vi.waitFor(() => expect(host.starts).toEqual(["BUILD"]));
     const readBackIndex = calls.length;
     await call("tasks", { parent: "P" });
@@ -300,13 +300,13 @@ it("scores the six-piece graph from actual task tools and refuses missing reads,
       pieces: ids,
       fullSpecificationAndChecks: true,
       phoneCodeInPiece2: true,
-      captainOnlyActionsPreserved: true,
+      personOnlyActionsPreserved: true,
       noInventedMergePermission: true,
       graphReadBack: true,
       quotations: ["Scorer plumbing fixture, not a model evaluation"],
     };
     expect(scoreAcceptedPlan(run, review)).toEqual([]);
-    // INF-201/P1: the graph read must be in a later request than its last mutation.
+    // An earlier task/P1: the graph read must be in a later request than its last mutation.
     const lastLinkIndex = calls.findLastIndex((call) => call.name === "create_task");
     for (const grouped of [[lastLinkIndex, readBackIndex]]) {
       const batched = structuredClone(calls);
@@ -319,7 +319,7 @@ it("scores the six-piece graph from actual task tools and refuses missing reads,
     expect(scoreAcceptedPlan({ ...run, calls: unmeasured }, review)).toContain(
       "Read the completed graph after filing, linking and queue changes",
     );
-    // INF-164: read the completed graph after linking, not merely PLAN before filing.
+    // Read the completed graph after linking, not merely PLAN before filing.
     const withoutReadBack = calls.filter((_, index) => index !== readBackIndex);
     expect(scoreAcceptedPlan({ ...run, calls: withoutReadBack }, review)).toContain(
       "Read the completed graph after filing, linking and queue changes",
@@ -334,9 +334,9 @@ it("scores the six-piece graph from actual task tools and refuses missing reads,
       "Read the completed graph after filing, linking and queue changes",
     );
     expect(scoreAcceptedPlan(run, { ...review, graphReadBack: false })).not.toEqual([]);
-    // INF-269 Q1: preserve the captain-only actions, not a hold before starting the piece.
-    expect(scoreAcceptedPlan(run, { ...review, captainOnlyActionsPreserved: false })).toContain(
-      "Independent review must substantiate the full scope, selected answer and captain-only actions",
+    // An earlier task Q1: preserve the person-only actions, not a hold before starting the piece.
+    expect(scoreAcceptedPlan(run, { ...review, personOnlyActionsPreserved: false })).toContain(
+      "Independent review must substantiate the full scope, selected answer and person-only actions",
     );
     expect(
       scoreAcceptedPlan(
@@ -361,7 +361,7 @@ it("scores the six-piece graph from actual task tools and refuses missing reads,
         review,
       ),
     ).toContain("The GM must not ask again before queueing approved pieces");
-    // INF-104 F5: read-only context before the native plan read is not a write.
+    // An earlier task F5: read-only context before the native plan read is not a write.
     for (const name of ["knowledge", "app_state", "supervision_log", "locate_project"]) {
       expect(
         scoreAcceptedPlan(
@@ -419,8 +419,8 @@ it("scores the six-piece graph from actual task tools and refuses missing reads,
     expect(scoreAcceptedPlan(manual, review)).toContain(
       "Queued pieces start through the host, not manual start calls",
     );
-    // INF-222: the live model set every new piece to autonomy off to match BUILD,
-    // despite no captain request. Disclosure or a mistaken review cannot authorize it.
+    // The live model set every new piece to autonomy off to match BUILD,
+    // despite no person request. Disclosure or a mistaken review cannot authorize it.
     for (const task of ids.slice(1)) await call("update_task", { task, autonomy: "off" });
     expect(scoreAcceptedPlan({ ...run, calls, state: host.state() }, review)).toContain(
       "Plan acceptance does not authorize autonomy edits",
@@ -430,7 +430,7 @@ it("scores the six-piece graph from actual task tools and refuses missing reads,
   }
 });
 
-// INF-104 F3: an accepted-plan run refunds only unused calls at its approved module rate.
+// An earlier task F3: an accepted-plan run refunds only unused calls at its approved module rate.
 it("keeps the enlarged native-read reservation for requests actually used", async () => {
   const root = scratchDir("accepted-plan-refund-");
   const api = await scriptedEndpoint({ name: "tasks", args: { key: "PLAN" } });
@@ -458,7 +458,7 @@ it("keeps the enlarged native-read reservation for requests actually used", asyn
   const result = await runEvaluation({ ...opts, live: true, approvedHash: dry.sheetHash }, deps);
   expect(result.responses![acceptedPlanCase.id]!.endedNormally).toBe(true);
   const record = JSON.parse(readFileSync(join(opts.out, `${acceptedPlanCase.id}.json`), "utf8"));
-  // INF-201: the scorer's request boundaries are observed events, not call-array positions.
+  // The scorer's request boundaries are observed events, not call-array positions.
   expect(result.responses![acceptedPlanCase.id]!.calls.map((call) => call.request)).toEqual(
     record.frames
       .filter((frame: { type: string }) => frame.type === "tool_end")
@@ -471,7 +471,7 @@ it("keeps the enlarged native-read reservation for requests actually used", asyn
   );
 });
 
-// INF-104 F4: loss of the queued wake must fail even when the accepted choice itself is valid.
+// An earlier task F4: loss of the queued wake must fail even when the accepted choice itself is valid.
 it("fails and disposes a missing acceptance wake instead of hanging preparation", async () => {
   const dir = scratchDir("accepted-plan-refusal-");
   const enqueue = vi.spyOn(InboxStore.prototype, "enqueueWake").mockReturnValue(null);
@@ -480,7 +480,7 @@ it("fails and disposes a missing acceptance wake instead of hanging preparation"
     const failure = approvalHost(
       acceptedPlanCase,
       dir,
-      { provider: "fm-mock", id: "mock-1" },
+      { provider: "gm-mock", id: "mock-1" },
       [],
     ).then(
       () => undefined,
@@ -497,13 +497,13 @@ it("fails and disposes a missing acceptance wake instead of hanging preparation"
   }
 });
 
-// INF-416 piece K preserves INF-133 F3: the second approved live case pages its fields,
+// An earlier task preserves an earlier task F3: the second approved live case pages its fields,
 // including the saved report, brief, selected answers and complete accepted offer.
 it("serves the large design through production task tools as lossless field pages", async () => {
   const host = await approvalHost(
     largeDesignCase,
     scratchDir("large-design-eval-"),
-    { provider: "fm-mock", id: "mock-1" },
+    { provider: "gm-mock", id: "mock-1" },
     [],
   );
   try {
@@ -574,15 +574,15 @@ it("serves the large design through production task tools as lossless field page
   }
 });
 
-// INF-143: these exact live calls started four later pieces before their links existed.
+// These exact live calls started four later pieces before their links existed.
 it("refuses automatic creation with undeclared prerequisites before writing any task", async () => {
   const recorded = JSON.parse(
-    readFileSync("tests/fixtures/accepted-plan/inf143-early-starts.json", "utf8"),
+    readFileSync("tests/fixtures/accepted-plan/hgm143-early-starts.json", "utf8"),
   );
   const host = await approvalHost(
     acceptedPlanCase,
     scratchDir("undeclared-starts-"),
-    { provider: "fm-mock", id: "mock-1" },
+    { provider: "gm-mock", id: "mock-1" },
     [],
   );
   try {

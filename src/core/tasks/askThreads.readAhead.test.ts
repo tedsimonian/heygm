@@ -8,7 +8,7 @@ import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
 /**
- * The open threads read ahead (INF-11590's answer, the fix its card
+ * The open threads read ahead (an answer, the fix its card
  * specified): `openThreads` reads the walk's facts for every open message
  * at once, one statement per kind for each level of work, and must return
  * exactly the threads each message's own walk returns (`thread`, which
@@ -27,7 +27,7 @@ function fixture() {
   });
   const message = (id: string, taskId: string, options: { tie?: boolean } = {}) => {
     tasks.capture.openAsk({ id, text: `Message ${id}` });
-    tasks.capture.attachAsk(id, taskId, "tool:spawn_crewmate", !options.tie, options.tie);
+    tasks.capture.attachAsk(id, taskId, "tool:spawn_helper", !options.tie, options.tie);
     tasks.capture.closeAsk(id, "closed");
   };
   const keyOf = (id: string) => tasks.get(id)?.key;
@@ -44,7 +44,7 @@ const HOPS = {
     seedTask(f.tasks, { id, title: `Part ${id}`, status: "idle", parentId: earlier }),
   handed: (f: Fixture, earlier: string, id: string) => {
     seedTask(f.tasks, { id, title: `Replacement ${id}`, status: "idle" });
-    f.tasks.graph.link(earlier, id, "replaced-by", "firstmate");
+    f.tasks.graph.link(earlier, id, "replaced-by", "gm");
   },
   basis: (f: Fixture, earlier: string, id: string) =>
     seedTask(f.tasks, {
@@ -129,7 +129,7 @@ const ONE_TASK_READS = [
 ];
 
 describe("the open threads read ahead", () => {
-  // INF-11590's spec, step 4: one task's work goes on through every kind of
+  // An earlier task's spec, step 4: one task's work goes on through every kind of
   // link at once, so the read-ahead orders the work after it as the walk does.
   it("returns each message's own thread when one task's work goes on through every link", () => {
     const f = fixture();

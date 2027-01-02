@@ -69,7 +69,7 @@ export function seedStudio(
       id: string,
       title: string,
       body: string,
-      author: "firstmate" | "crewmate" | "host",
+      author: "gm" | "helper" | "host",
       actions: CardAction[],
       taskId?: string,
     ) => {
@@ -92,7 +92,7 @@ export function seedStudio(
         `studio-news-${index}`,
         title,
         "<p>It plays when the moth turns in the air. Try it in the first room.</p>",
-        "crewmate",
+        "helper",
         [],
         `studio-working-${index}`,
       );
@@ -101,7 +101,7 @@ export function seedStudio(
         "studio-second",
         STUDIO.second,
         "<p>Rain covers small sounds, such as a letter that falls.</p>",
-        "firstmate",
+        "gm",
         [
           { id: "soft", label: "Keep it soft", default: true, variant: "primary" },
           { id: "loud", label: "Make it loud" },
@@ -112,7 +112,7 @@ export function seedStudio(
         "studio-question",
         STUDIO.question,
         "<p>The whole game happens in one night, so its color is in every room.</p>",
-        "firstmate",
+        "gm",
         [
           { id: "blue", label: "Use the blue night", default: true, variant: "primary" },
           { id: "warm", label: "Use the warm night" },
@@ -142,4 +142,4 @@ export function seedStudio(
 
 /** The studio's helpers go on working, as real ones do for longer than a journey lasts. */
 export const studioAtWork: Scenario = () => (request) =>
-  request.isFirstmate ? undefined : { held: true };
+  request.isGm ? undefined : { held: true };

@@ -9,7 +9,7 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
-import { chooseWhereFirstMateLives } from "./firstLaunch";
+import { chooseWhereGmLives } from "./firstLaunch";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -34,10 +34,10 @@ test("the enterprise controls plan hides the Browser tab and a previously saved 
   tasks.close(task.id, {
     status: "done",
     reason: "answered",
-    actor: "captain",
+    actor: "person",
     text: "Review complete",
   });
-  keptPagesIn((id) => join(appPathsFor(userDataDir).crewmatesDir, id)).write(task.id, {
+  keptPagesIn((id) => join(appPathsFor(userDataDir).helpersDir, id)).write(task.id, {
     fact: {
       state: "stopped",
       stopped: "gone",
@@ -53,7 +53,7 @@ test("the enterprise controls plan hides the Browser tab and a previously saved 
     id: "site-review-note",
     taskId: task.id,
     title: "Website review",
-    author: "crewmate",
+    author: "helper",
     priority: 50,
     meta: "Website",
     body: '<p>The review is ready.</p><a href="https://example.com/">Reference site</a>',
@@ -136,7 +136,7 @@ test("the enterprise controls plan still hands a person’s account sign-in to t
       };
     });
     const gate = page.locator('[data-first-run-gate="open"]');
-    await chooseWhereFirstMateLives(page, "here");
+    await chooseWhereGmLives(page, "here");
     await gate.locator('[data-connect-provider="openai-codex"]').click();
     const step = gate.locator('[data-sign-in-step="openai-codex"]');
     await step.getByRole("button", { name: m.accountsConnectBrowser(), exact: true }).click();

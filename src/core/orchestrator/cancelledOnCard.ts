@@ -1,5 +1,5 @@
 import { CARD_REPLY_MAX_CHARS } from "@shared/cards";
-import { resolveFirstmateCardId } from "../pi/cardTool";
+import { resolveGmCardId } from "../pi/cardTool";
 import type { MergeAuthorization } from "../storage/taskRecordTypes";
 import type { TaskService } from "../tasks/taskService";
 import type { CardService } from "./cardService";
@@ -7,18 +7,18 @@ import type { TaskMoves } from "./taskMoves";
 
 export type CancelledLineCards = Pick<CardService, "stored" | "replyAs" | "thread">;
 
-/** The first mate's why on a card: written now, already the card's newest line, or neither. */
+/** The GM's why on a card: written now, already the card's newest line, or neither. */
 export type CancelledLine = "written" | "stands" | undefined;
 
 /**
- * The first mate cancelled an effect the captain chose on a card: the app
- * writes the first mate's why in that card's thread as its own reply, open
+ * The GM cancelled an effect the person chose on a card: the app
+ * writes the GM's why in that card's thread as its own reply, open
  * or closed (a closed card's line is a dated clarification). The line is the
- * first mate's words, never the app's, so it reads in the language the first
- * mate writes in. A why that is already the card's newest line, the first
- * mate's same words, stands and is not written again: one turn cancelling
+ * GM's words, never the app's, so it reads in the language the
+ * GM writes in. A why that is already the card's newest line, the
+ * GM's same words, stands and is not written again: one turn cancelling
  * five moves asked on one card with one why wrote five identical lines in
- * under a second (INF-16619).
+ * under a second.
  */
 export function writeCancelledLine(
   cards: CancelledLineCards,
@@ -29,14 +29,14 @@ export function writeCancelledLine(
   if (!cards.stored(id)) return undefined;
   const text = why.trim();
   const newest = cards.thread(id).messages.at(-1);
-  if (newest?.who === "firstmate" && newest.text === text) return "stands";
-  return cards.replyAs({ actor: "firstmate" }, { cardId: id, text }).effect !== "refused"
+  if (newest?.who === "gm" && newest.text === text) return "stands";
+  return cards.replyAs({ actor: "gm" }, { cardId: id, text }).effect !== "refused"
     ? "written"
     : undefined;
 }
 
 /**
- * Why the first mate's why cannot be written as a thread line, checked
+ * Why the GM's why cannot be written as a thread line, checked
  * before the effect it explains is cancelled.
  */
 export function cancelWhyRefusal(
@@ -47,27 +47,27 @@ export function cancelWhyRefusal(
   const on = cards.join(", ");
   const text = why?.trim() ?? "";
   if (!text)
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     return `the user chose it on card ${on}; pass ${param}, which the app writes in that card's thread as your line.`;
   if (text.length > CARD_REPLY_MAX_CHARS)
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     return `${param} is at most ${CARD_REPLY_MAX_CHARS} characters; say it shorter.`;
   return undefined;
 }
 
 /**
- * The cards whose captain clicks a merge approval holds: the standing one
+ * The cards whose person clicks a merge approval holds: the standing one
  * and the approvals of the task's other pull requests queued behind it,
- * which end with it. An approval from the captain's words has no card.
+ * which end with it. An approval from the person's words has no card.
  */
 export function clickedMergeCards(approval: MergeAuthorization | undefined): string[] {
   if (approval?.status !== "standing") return [];
   return [approval, ...(approval.queued ?? [])]
-    .filter((each) => each.issuer === "captain" && !each.fromWords && each.card?.id)
+    .filter((each) => each.issuer === "person" && !each.fromWords && each.card?.id)
     .map((each) => each.card.id);
 }
 
-/** Writes the first mate's why on each card; answers the cards whose newest line it is. */
+/** Writes the GM's why on each card; answers the cards whose newest line it is. */
 export function writeCancelledLines(
   cards: CancelledLineCards,
   cardIds: string[],
@@ -78,8 +78,8 @@ export function writeCancelledLines(
 }
 
 /**
- * The first mate's move_task: a move asked from the captain's choice on a
- * card keeps that card, so the first mate's cancel of it says why and the
+ * The GM's move_task: a move asked from the person's choice on a
+ * card keeps that card, so the GM's cancel of it says why and the
  * app writes that in the card's thread (`writeCancelledLine`).
  */
 export async function moveTaskAsked(
@@ -96,19 +96,19 @@ export async function moveTaskAsked(
   const why = asked?.why?.trim();
   if (ask.computer === null) {
     const refused = move?.card ? cancelWhyRefusal(why, [move.card]) : undefined;
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     if (refused) return { ok: false, text: `Not cancelled: ${refused}` };
-    const done = await supervisor.moves.cancelComputerMove(ask.taskId, "firstmate");
+    const done = await supervisor.moves.cancelComputerMove(ask.taskId, "gm");
     if (!done.ok || !move?.card || !why) return done;
     const line = writeCancelledLine(supervisor.cards, move.card, why);
     if (line === "written")
-      // i18n-exempt: a tool answer served to the first mate
+      // i18n-exempt: a tool answer served to the GM
       return {
         ...done,
         text: `${done.text} The app wrote your why as your line under card ${move.card}.`,
       };
     if (line === "stands")
-      // i18n-exempt: a tool answer served to the first mate
+      // i18n-exempt: a tool answer served to the GM
       return {
         ...done,
         text: `${done.text} Your why is already your newest line under card ${move.card}, so the app did not write it again.`,
@@ -116,18 +116,18 @@ export async function moveTaskAsked(
     return done;
   }
   const named = asked?.fromCard?.trim();
-  // The id the first mate gave emit_card, or the card's full id.
+  // The id the GM gave emit_card, or the card's full id.
   const fromCard = named
-    ? [named, resolveFirstmateCardId(named)].find((id) => supervisor.cards.stored(id))
+    ? [named, resolveGmCardId(named)].find((id) => supervisor.cards.stored(id))
     : undefined;
-  // i18n-exempt: a tool answer served to the first mate
+  // i18n-exempt: a tool answer served to the GM
   if (named && !fromCard) return { ok: false, text: `Not moved: there is no card ${named}.` };
   // The move keeps the card from its ask: its cancel is said there, and so is
   // a move that does not finish.
   return supervisor.moves.requestComputerMove(
     ask.taskId,
     ask.computer,
-    "firstmate",
+    "gm",
     ask.keep,
     ask.leaveBehind === true,
     fromCard,

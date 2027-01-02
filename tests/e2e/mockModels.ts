@@ -4,7 +4,7 @@
  * provider, or a real catalog provider moved onto the stand-in's port.
  */
 
-export const MOCK_PROVIDER_ID = "fm-mock";
+export const MOCK_PROVIDER_ID = "gm-mock";
 
 export const MOCK_MODEL_ID = "mock-1";
 
@@ -19,7 +19,7 @@ export const MOCK_MODEL_LABEL = "Mock model";
  * account's runtime - reading the same app-scoped file - sends every turn
  * to the mock. The hermetic way to connect an account through the UI.
  * `provider` names another catalog provider a key signs in the same way,
- * such as Grok (`xai`), whose models routing may give a crewmate.
+ * such as Grok (`xai`), whose models routing may give a helper.
  */
 export const MOCK_KEY_PROVIDER_ID = "openrouter";
 

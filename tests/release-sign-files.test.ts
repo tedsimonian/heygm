@@ -19,7 +19,7 @@ import { pickFrom, seededRandom } from "./helpers/seededRandom";
 const root = join(import.meta.dirname, "..");
 
 /**
- * INF-17887's approved plan, part 1: the release signs only code. The rule, over
+ * An approved plan, part 1: the release signs only code. The rule, over
  * a seeded generated app: codesign is asked to sign every Mach-O file, every
  * nested bundle and the app, once each however many links lead to it, and never
  * a data file, whatever any of them is called.

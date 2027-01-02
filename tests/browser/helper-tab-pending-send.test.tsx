@@ -1,0 +1,117 @@
+import { helperName } from "@shared/helperNames";
+import * as m from "@shared/i18n/messages.generated";
+import { expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { HELPER_FILES_TASK as TASK_ID } from "../fixtures/helperTabFiles";
+import { fakeBridge } from "./bridge";
+import { seededHome, subscribed } from "./freshHome";
+import { stageAtRest } from "./stack";
+import { openSize, openWindow } from "./window";
+
+/**
+ * A task keeps one draft and one send, whichever of its boxes is on screen, the Helper tab's or
+ * the one docked beside the task's browser page: a line still leaving from one box cannot leave
+ * again from the other, and a refusal comes back to both with the line's words, pictures, files and
+ * reason, so the box the person returns to never offers a second copy of a line already sent.
+ */
+
+const NOTES = "# Settings, Look and sound\n\n- The Theme row sits under Layout.\n";
+
+/** A real PNG: a small window drawn on a canvas, as a screenshot the person would hand over. */
+async function screenshotPng(): Promise<Uint8Array<ArrayBuffer>> {
+  const canvas = new OffscreenCanvas(320, 200);
+  const draw = canvas.getContext("2d");
+  if (!draw) throw new Error("No canvas to draw the picture on");
+  draw.fillStyle = "#14161c";
+  draw.fillRect(0, 0, 320, 200);
+  draw.fillStyle = "#3b82f6";
+  draw.fillRect(24, 24, 120, 28);
+  return new Uint8Array(await (await canvas.convertToBlob({ type: "image/png" })).arrayBuffer());
+}
+
+test("a line still leaving holds the one send in the Helper tab and the browser dock, and a refusal comes back to both whole", async () => {
+  const home = subscribed(await seededHome());
+  const bridge = fakeBridge(home);
+  const png = await screenshotPng();
+  bridge.answer("gm:files:choose", () => [
+    { kind: "image", name: "settings-dark.png", mimeType: "image/png", data: png },
+    { kind: "text", name: "notes.md", data: new TextEncoder().encode(NOTES) },
+  ]);
+  // The task's browser shows a page someone else drives, so its helper's box docks beside it.
+  const detailOf = home["gm:tasks:detail"];
+  if (typeof detailOf !== "function") throw new Error("The seeded home reads no task detail");
+  bridge.answer("gm:tasks:detail", async (id) => ({
+    ...(await detailOf(id)),
+    browser: {
+      state: "open",
+      site: "localhost:5173",
+      url: "http://localhost:5173/settings",
+      title: "Settings",
+    },
+  }));
+  let release: (answer: { ok: false; text: string }) => void = () => {};
+  bridge.answer(
+    "gm:task:steer",
+    () =>
+      new Promise((resolve) => {
+        release = resolve;
+      }),
+  );
+  await openSize();
+  await openWindow(bridge);
+  const { useShellStore } = await import("../../src/renderer/src/app/store");
+  useShellStore.getState().openHelperView(TASK_ID);
+  const tab = () => document.querySelector<HTMLElement>("[data-task-helper] .gm-studio-box");
+  const dock = () => document.querySelector<HTMLElement>("[data-browser-studio] .gm-studio-box");
+  const field = page.getByRole("textbox", {
+    name: m.helperFieldNamed({ helper: helperName("random") }),
+  });
+  await expect.element(field).toBeVisible();
+  await stageAtRest();
+  const pictures = (box: HTMLElement | null) =>
+    box?.querySelectorAll("[data-card-reply-picture]").length ?? 0;
+  const fileChips = (box: HTMLElement | null) =>
+    box?.querySelectorAll("[data-studio-files] > :not([data-card-reply-picture])").length ?? 0;
+  const steers = () => bridge.requests("gm:task:steer");
+
+  await userEvent.click(page.getByRole("button", { name: m.cardHelperAddFiles() }));
+  await expect.poll(() => fileChips(tab())).toBe(1);
+  await userEvent.fill(field, "Match this picture");
+  await userEvent.keyboard("{Enter}");
+  await expect.poll(() => steers().length).toBe(1);
+
+  // While the line is leaving, the same task's box beside its browser page holds it too.
+  useShellStore.getState().openBrowserView(TASK_ID);
+  const cue = () => document.querySelector<HTMLElement>("[data-browser-studio-folded] button");
+  // It says "Helper" until its page has read the task, then the helper's own name.
+  await expect.poll(() => cue()?.textContent).toMatch(new RegExp(`^${helperName("random")}`, "i"));
+  await userEvent.click(cue() as HTMLElement);
+  await expect.poll(dock).not.toBeNull();
+  await stageAtRest();
+  const docked = page.getByRole("textbox", {
+    name: m.helperFieldNamed({ helper: helperName("random") }),
+  });
+  await expect.element(docked).toHaveValue("Match this picture");
+  expect(pictures(dock())).toBe(1);
+  expect(fileChips(dock())).toBe(1);
+  // A second press from the other box sends nothing while the first line is still leaving.
+  await expect.element(docked).toHaveAttribute("readonly");
+  await userEvent.click(docked);
+  await userEvent.keyboard("{Enter}");
+
+  const why = "This task's helper has not started yet.";
+  release({ ok: false, text: why });
+  await expect.element(page.getByRole("alert")).toHaveTextContent(why);
+  await expect.element(docked).toHaveValue("Match this picture");
+  expect(pictures(dock())).toBe(1);
+  expect(fileChips(dock())).toBe(1);
+
+  // Back on the Helper tab the refused line waits whole, with its reason.
+  useShellStore.getState().openHelperView(TASK_ID);
+  await expect.poll(tab).not.toBeNull();
+  await expect.element(page.getByRole("alert")).toHaveTextContent(why);
+  await expect.element(field).toHaveValue("Match this picture");
+  expect(pictures(tab())).toBe(1);
+  expect(fileChips(tab())).toBe(1);
+  expect(steers()).toHaveLength(1);
+});

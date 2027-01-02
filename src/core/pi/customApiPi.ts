@@ -32,7 +32,7 @@ import {
   type UsageCount,
 } from "./usagePresence";
 
-const AVAILABILITY_KEY = "firstmate-custom-availability-only";
+const AVAILABILITY_KEY = "gm-custom-availability-only";
 const FRAME_ALLOWANCE = 16_384;
 const PI_TIMEOUT_MS = 60 * 60_000 + 5_000;
 
@@ -70,7 +70,7 @@ export async function readCustomApiWithPi(
     input.reasoning &&
     !getSupportedThinkingLevels(model).includes(input.reasoning)
   ) {
-    // Pi may clamp upward; the connection must never raise Firstmate's requested care.
+    // Pi may clamp upward; the connection must never raise GM's requested care.
     throw new CustomApiError("incompatible");
   }
   const options: SimpleStreamOptions = {
@@ -152,7 +152,7 @@ export async function readCustomApiWithPi(
   }
   // Pi trimmed the reply and the server stopped there. Raise the refusal Pi
   // already compacts and retries, and do not publish the cut text. A retry
-  // that fails the same way is the refusal the person sees (INF-202).
+  // that fails the same way is the refusal the person sees.
   if (isRecoverableLength(message, output) && sentMax < output)
     throw new CustomApiError("context-limit");
   validateReply(message, input);

@@ -1,8 +1,8 @@
 import type { ConversationPageRequest, ConversationRound } from "@shared/conversation";
-import { CREWMATE_WORDS } from "@shared/crewTranscript";
+import { HELPER_WORDS } from "@shared/studioTranscript";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { CREWMATE_FILES_TASK as TASK_ID } from "../fixtures/crewmateTabFiles";
+import { HELPER_FILES_TASK as TASK_ID } from "../fixtures/helperTabFiles";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import { stageAtRest } from "./stack";
@@ -45,7 +45,7 @@ const rounds: ConversationRound[] = Array.from({ length: ROUNDS }, (_, i) => {
     kind: "reply",
     card: { id: `card-${n}`, title: `Gauge reading ${n}`, presentation: "note" },
     you: `Keep reading ${n} in the log.`,
-    answer: { who: "firstmate", text: replyOf(n), at: at + 1_000 },
+    answer: { who: "gm", text: replyOf(n), at: at + 1_000 },
   };
 });
 
@@ -56,7 +56,7 @@ test("a long conversation draws the rounds near its box and keeps Find and the r
   const bridge = fakeBridge(subscribed(await seededHome()));
   // Older pages never come, so the hundred newest stay the rounds read and most are never drawn.
   const older = new Promise<void>(() => {});
-  bridge.answer("inf:conversation:thread", async (request?: ConversationPageRequest) => {
+  bridge.answer("gm:conversation:thread", async (request?: ConversationPageRequest) => {
     const from = request?.before ? rounds.findIndex((r) => r.id === request.before?.id) + 1 : 0;
     if (from > 0) await older;
     return { rounds: rounds.slice(from, from + PAGE), more: from + PAGE < ROUNDS };
@@ -136,10 +136,10 @@ test("a long conversation draws the rounds near its box and keeps Find and the r
   await frames();
   await frames();
   const left = anchor();
-  useShellStore.getState().openCrewmateView(TASK_ID);
-  await expect.element(page.getByRole("textbox", { name: CREWMATE_WORDS.field })).toBeVisible();
+  useShellStore.getState().openHelperView(TASK_ID);
+  await expect.element(page.getByRole("textbox", { name: HELPER_WORDS.field })).toBeVisible();
   await expect.poll(list).toBeNull();
-  useShellStore.getState().closeCrewmateView(TASK_ID);
+  useShellStore.getState().closeHelperView(TASK_ID);
   await expect.poll(() => roundAt(left.id) !== null).toBe(true);
   await stageAtRest();
   await frames();

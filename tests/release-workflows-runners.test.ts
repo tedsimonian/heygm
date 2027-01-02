@@ -5,7 +5,7 @@ import { sharesOneApp } from "../scripts/e2e-alone.ts";
 import { FAR_LINUX_JOURNEYS } from "./e2e/lanes.ts";
 import { loadYamlFile, root, workflowString, workflowValue } from "./helpers/releaseWorkflows";
 
-// INF-2267: portable workflow contracts keep the integration cohort and its isolation;
+// Portable workflow contracts keep the integration cohort and its isolation;
 // native executable and bundle checks remain in the Mac-listed release-contract file.
 
 // Preserve the original release-contract budget; discovery keeps its explicit budget.
@@ -14,10 +14,10 @@ vi.setConfig({ testTimeout: 10_000 });
 /** Which machine each job runs on: the real Mac, the queues and hosted machines. */
 
 /**
- * The captain's INF-603 answer to question 7: production signing (the TestFlight
+ * The person's an earlier task answer to question 7: production signing (the TestFlight
  * upload and release) runs on the real Mac through one configured label.
- * INF-643 separately authorizes disposable signing for installer verification,
- * and INF-816 moves its build/arm64 jobs into placement-service virtual Macs.
+ * An earlier task separately authorizes disposable signing for installer verification,
+ * and an earlier task moves its build/arm64 jobs into placement-service virtual Macs.
  * Neither publishes. Until REAL_MAC_RUNNER is set, production signing does not move.
  */
 describe("the jobs that ask for the real Mac", () => {
@@ -61,7 +61,7 @@ describe("the jobs that ask for the real Mac", () => {
 });
 
 /**
- * INF-2112, the captain's approved design ("design a way for the user to
+ * The person's approved design ("design a way for the user to
  * configure how much resource each type of job needs, and the placement
  * service coordinates which ones can go in parallel vs not"): each kind of Mac job
  * asks for the queue the MAC_QUEUES variable names for it, so the placement
@@ -174,20 +174,20 @@ describe("each Mac job's kind", () => {
 });
 
 /**
- * INF-1720's approved plan: every Linux job of every workflow runs where the
+ * An approved plan: every Linux job of every workflow runs where the
  * repository variable LINUX_RUNNER sends it, the PC's shell-pc-linux places,
  * and on GitHub's hosted Ubuntu when it is unset.
  * The package check's Ubuntu 26.04 leg takes the PC's 26.04 image's label.
  * DOP-157's approved plan (direction A): the gate job - the one that opens
  * a request's journeys run - takes the PC's gate label, LINUX_RUNNER plus
  * -gate, whose runners take no other job, so a runner started for one runs
- * one. INF-2430's plan, piece 1: a release's own Linux
+ * one. A plan, piece 1: a release's own Linux
  * jobs run on GitHub's hosted Ubuntu whatever the variable says ("a release's
  * hosted machines" below). Each job's runner is evaluated both ways, for
  * every matrix entry, as a request or pull request starts it.
  */
 it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, unless LINUX_QUEUES names its kind", () => {
-  // INF-5387's plan, piece 1: the phone request's chooser takes the journeys' chooser's fast line.
+  // A plan, piece 1: the phone request's chooser takes the journeys' chooser's fast line.
   const gate = ["phone.yml:request"];
   const hostedAlways = [
     "ios-release.yml:resolve",
@@ -195,7 +195,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "ios-release.yml:preflight",
     "ios-release.yml:availability",
     "ios-release.yml:external",
-    // Its token alone may write, so it never reaches the fleet (INF-7716's plan, part 4).
+    // Its token alone may write, so it never reaches the fleet (a plan, part 4).
     "ios-release.yml:tag",
     // The Android app's Play release (docs/android.md, "Releases on Google Play"): the upload key and Play's
     // service account never reach the fleet, and its tag job's token alone may write.
@@ -211,7 +211,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     // The AppImage restart check needs FUSE, which a container has none of.
     "appimage-relaunch.yml:restart",
     // The Android check, on GitHub's free hosted Ubuntu by the approved Android
-    // plan (INF-10335): its emulator needs the hosted image's KVM, and the
+    // plan: its emulator needs the hosted image's KVM, and the
     // batch's reading of its Android files is plain Node, as the Windows one is.
     "android.yml:replace-older-request",
     "android.yml:checks",
@@ -243,7 +243,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "registry-upkeep.yml:sweep",
     "registry-upkeep.yml:gone",
   ];
-  // INF-9050 (arm64-build-check): ARM64 Linux package jobs always run on
+  // An earlier task (arm64-build-check): ARM64 Linux package jobs always run on
   // GitHub's free ubuntu-24.04-arm runner, never on x64 LINUX_RUNNER.
   const hostedAlwaysArm64 = ["linux-packages.yml:build-arm64", "linux-packages.yml:check-arm64"];
   // The check images' fill: one matrix job fills each chip's images, x64 and ARM64, on GitHub's free hosted runners
@@ -253,7 +253,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
   // mini's Linux guests (docs/testing.md, "Each Linux job's kind").
   const queues: Record<string, string[]> = {
     light: [
-      // INF-7175: a dealt phone check's join of its jobs' part times reads small JSON files with plain Node.
+      // A dealt phone check's join of its jobs' part times reads small JSON files with plain Node.
       "phone.yml:part-times",
       // The daily phone check's choice reads run records and git history with plain Node.
       "phone-daily.yml:choose",
@@ -286,7 +286,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
       for (const entry of entries) {
         const runner = (vars: Record<string, string>) =>
           evaluate(job["runs-on"] ?? "", {
-            // INF-2202: phone is required, even while this inventory varies Linux labels.
+            // Phone is required, even while this inventory varies Linux labels.
             vars: { MAC_QUEUES: '{"phone":"mini-mac-phone"}', ...vars },
             // A run of this project itself; an outside pull request takes
             // hosted machines first (release-workflows-pr-checks.test.ts).
@@ -314,7 +314,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
           expect(runner({ LINUX_RUNNER: "shell-pc-linux" }), name).toBe("ubuntu-24.04-arm");
           continue;
         }
-        // INF-2539's audit: one hosted image everywhere, never the moving `ubuntu-latest`.
+        // An earlier task's audit: one hosted image everywhere, never the moving `ubuntu-latest`.
         expect(hosted, name).toMatch(/^ubuntu-2\d\.04$/);
         expect(runner({ LINUX_RUNNER: "shell-pc-linux" }), name).toBe(
           gate.includes(`${file}:${id}`)
@@ -362,7 +362,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
 });
 
 /**
- * INF-5171: a requested fresh-start sweep (suite alone) runs alone only the
+ * A requested fresh-start sweep (suite alone) runs alone only the
  * later tests of a spec file that shares one app (scripts/e2e-alone.ts), and
  * no journey whose far computer is this one shares one, so its four jobs
  * hold none and may take the journeys kind's queue. A far journey that comes
@@ -377,7 +377,7 @@ it("leaves every journey whose far computer is this one out of the fresh-start s
 });
 
 /**
- * INF-2430's plan, piece 1 (captain: "move the linux jobs to hosted now"):
+ * A plan, piece 1 (person: "move the linux jobs to hosted now"):
  * a caller that passes `hosted` runs the Linux package jobs on GitHub's hosted
  * ubuntu-24.04, and the Ubuntu 26.04 package check on ubuntu-26.04, whatever
  * LINUX_RUNNER says, and one that names a release runner runs them there. A
@@ -431,7 +431,7 @@ describe("the Linux package jobs' machines", () => {
 });
 
 /**
- * INF-6155's answer: the unsigned Windows installer reads no secret, so its build
+ * An answer: the unsigned Windows installer reads no secret, so its build
  * runs on GitHub's hosted Windows, while the fresh Windows 11 check stays on the
  * project's own machine.
  */
@@ -482,7 +482,7 @@ describe("windows.yml's runners", () => {
     },
   );
 
-  // The captain's "i want the full priority order to be respected, not just one urgent lane": a request names its
+  // The person's "i want the full priority order to be respected, not just one urgent lane": a request names its
   // task's priority, and each priority but normal has a queue of its own.
   it.each(["check", "update"])("sends %s to its request's own priority queue", (id) => {
     const MAC_QUEUES = JSON.stringify({

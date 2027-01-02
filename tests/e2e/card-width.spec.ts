@@ -15,11 +15,11 @@ import { cardSurface, pager, showCard, shownCard } from "./stack";
 import { pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
- * Real crewmate emits through the mock provider and the host's width rule:
+ * Real helper emits through the mock provider and the host's width rule:
  * wide content stays reachable whole, and a card that folds the docks gives
  * them back on the edge tab, with the Tasks dock's own frame putting it on
  * its rail; a panel asked into sight, such as Find a task's Tasks search,
- * comes back the same way. The captain's drag is `tests/browser/card-width.test.tsx`'s; the
+ * comes back the same way. The person's drag is `tests/browser/card-width.test.tsx`'s; the
  * widths themselves are `cardGeometry.test.ts`'s.
  */
 
@@ -81,7 +81,7 @@ test("a wide card's table is reachable whole at the smallest window, and the rai
     expect(await overflows(panel)).toBe(0);
     await closeAdvanced(page);
     // Returning to regular still cannot fit beside the docks here. Do not
-    // offer an edge action that leaves the panels folded (FI3-530).
+    // offer an edge action that leaves the panels folded.
     await expect(page.locator("[data-rail-tab]")).toHaveCount(0);
     await showCard(page, WIDTH_CARD_TITLES.regular);
     await expect(page.locator("[data-rail-tab]")).toHaveCount(0);
@@ -109,7 +109,7 @@ test("a wide card's table is reachable whole at the smallest window, and the rai
   await expect(page.locator('[data-rail="right"]')).toBeVisible();
 });
 
-// INF-3707: Find a task opens the Tasks dock, and in the default window a
+// Find a task opens the Tasks dock, and in the default window a
 // wide card folded it away once its slide ended, taking the search's caret
 // to the main message; the keyboard page promises the search in sight with
 // the caret in it.

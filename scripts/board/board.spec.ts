@@ -13,9 +13,9 @@ import { RUN_MARKER, RunMarkerSchema } from "../../src/main/runCommand";
 import { providerMessages } from "../../tests/e2e/providerRequest";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { launchClaudeSeat } from "../../tests/e2e/claudeSeat";
-import { waitForFirstmateIdle } from "../../tests/e2e/crew";
+import { waitForGmIdle } from "../../tests/e2e/studio";
 import { type LaunchedApp, launchApp } from "../../tests/e2e/launch";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import {
   isReplyCheck,
   type MockProviderServer,
@@ -206,11 +206,11 @@ async function restReading(app: ElectronApplication, roots: { window: number; ru
   return { pageHidden: await pageHidden(app), total: totalOf(readings), processes: readings };
 }
 
-/** A note from the first mate, as the window draws any card it is told of. */
+/** A note from the GM, as the window draws any card it is told of. */
 const BOARD_CARD: Card = {
   id: "board-card",
-  author: "firstmate",
-  meta: "firstmate",
+  author: "gm",
+  meta: "gm",
   priority: 50,
   title: "Nightly backup",
   body: "<p>The nightly backup finished.</p>",
@@ -220,8 +220,8 @@ const BOARD_CARD: Card = {
 };
 
 /**
- * The processes at rest with a card up in front of the first mate and the
- * crew, as a person reading a card has them; the card goes again after.
+ * The processes at rest with a card up in front of the GM and the
+ * studio, as a person reading a card has them; the card goes again after.
  */
 async function behindCardReading(launched: LaunchedApp, roots: { window: number; run: number }) {
   await pushCards(launched.app, [BOARD_CARD]);
@@ -339,25 +339,25 @@ const PLAYWRIGHT_BACKGROUND_SWITCHES = [
 ];
 
 /**
- * The first mate idle once it has drawn. With `HEYGM_PRESENCE=system`
+ * The GM idle once it has drawn. With `HEYGM_PRESENCE=system`
  * on a locked screen nobody is present, so the figures never draw
  * (docs/renderer.md, "When the figures can be seen"); there only the state
  * name, which stays current, is waited on.
  */
-async function firstmateIdle(page: Page): Promise<void> {
+async function gmIdle(page: Page): Promise<void> {
   if (settingFrom(process.env, "PRESENCE") !== "system") {
-    await waitForFirstmateIdle(page, 60_000);
+    await waitForGmIdle(page, 60_000);
     return;
   }
   await expect
     .poll(
       () =>
         page
-          .getByRole("img", { name: /^First mate - /, includeHidden: true })
+          .getByRole("img", { name: /^GM - /, includeHidden: true })
           .getAttribute("aria-label"),
       { timeout: 60_000 },
     )
-    .toBe("First mate - idle");
+    .toBe("GM - idle");
 }
 
 /** The launch times, and the processes at rest with the window in front, behind a card and covered. */
@@ -388,7 +388,7 @@ async function launchAndRest() {
   try {
     // A first launch makes the profile and warms the disk; it is not counted.
     const warm = await open()();
-    await firstmateIdle(warm.page);
+    await gmIdle(warm.page);
     await warm.close();
     endRun();
 
@@ -397,7 +397,7 @@ async function launchAndRest() {
     for (let n = 0; n < LAUNCHES; n += 1) {
       const { launched, reading } = await timedLaunch(open());
       cold.push(reading);
-      await firstmateIdle(launched.page);
+      await gmIdle(launched.page);
       await launched.close();
       endRun();
     }
@@ -405,7 +405,7 @@ async function launchAndRest() {
     // Relaunch: the run kept from the window before, as quitting the window leaves it.
     const kept = open();
     const first = await kept();
-    await firstmateIdle(first.page);
+    await gmIdle(first.page);
     await first.close();
     const relaunch: LaunchReading[] = [];
     let last: LaunchedApp | undefined;
@@ -417,7 +417,7 @@ async function launchAndRest() {
     }
     if (!last) throw new Error("no relaunch to read at rest");
     try {
-      await firstmateIdle(last.page);
+      await gmIdle(last.page);
       const roots = { window: last.app.process().pid ?? 0, run: runPid(userDataDir) };
       // In front and behind a card the window keeps Playwright's focus
       // emulation, so its message box holds the keys and draws its cursor as
@@ -475,7 +475,7 @@ function seedReadProject(userDataDir: string): void {
   seedRepoProject(userDataDir, { id: READ_PROJECT_ID, name: READ_PROJECT_NAME, files: READ_FILES });
 }
 
-/** Waits until no request has arrived for QUIET_MS and the first mate is idle. */
+/** Waits until no request has arrived for QUIET_MS and the GM is idle. */
 async function quiet(page: Page, provider: MockProviderServer): Promise<void> {
   let count = -1;
   await expect
@@ -485,7 +485,7 @@ async function quiet(page: Page, provider: MockProviderServer): Promise<void> {
         const settled = now === count;
         count = now;
         if (!settled) return false;
-        await firstmateIdle(page);
+        await gmIdle(page);
         return provider.allRequestBodies().length === now;
       },
       { timeout: 180_000, intervals: [QUIET_MS] },
@@ -516,9 +516,9 @@ async function requestsFor(
 }
 
 /**
- * The read question is answered once the first mate has ended the turn that
+ * The read question is answered once the GM has ended the turn that
  * read the files and showed its answer; the requests it caused are those
- * until then, so a later wake of the first mate is not counted.
+ * until then, so a later wake of the GM is not counted.
  */
 async function readAnswered(
   provider: MockProviderServer,
@@ -533,11 +533,11 @@ async function readAnswered(
   throw new Error(`The read question's answer never finished. Requests: ${asked.join(", ")}.`);
 }
 
-/** The first mate's commands on, as an alpha build serves them (docs/axi-commands.md, "The switch"). */
+/** The GM's commands on, as an alpha build serves them (docs/axi-commands.md, "The switch"). */
 const COMMANDS_ON = { HEYGM_APP_TOOL_COMMANDS: "all" };
 
 /**
- * The requests a hello and the read question cost, with the first mate on
+ * The requests a hello and the read question cost, with the GM on
  * the seat named: Claude through its own client, or the stand-in's own
  * provider through Pi, its commands on, since only then does it read a
  * project itself.
@@ -563,7 +563,7 @@ async function messages(seat: "claude" | "pi") {
     const first = await open();
     const userDataDir = first.userDataDir;
     const homeDir = first.homeDir;
-    await firstmateIdle(first.page);
+    await gmIdle(first.page);
     await first.close();
     seedReadProject(userDataDir);
     const launched =
@@ -595,7 +595,7 @@ type FirstWordReading = {
 
 /**
  * Marks, on the wall clock, when Enter goes down in the message box
- * and when the first mate's first words are drawn on the reply line
+ * and when the GM's first words are drawn on the reply line
  * (`data-state="writing"` with words), at the frame after the change.
  */
 async function markFirstWord(page: Page): Promise<void> {
@@ -617,7 +617,7 @@ async function markFirstWord(page: Page): Promise<void> {
       const watch = new MutationObserver(() => {
         if (mark.boardWord || mark.boardEnter === undefined) return;
         const words = document.querySelector(
-          '[data-last-turn] [data-last-turn-bubble="firstmate"][data-state="writing"] [data-last-turn-words]',
+          '[data-last-turn] [data-last-turn-bubble="gm"][data-state="writing"] [data-last-turn-words]',
         );
         if (!words?.textContent?.trim()) return;
         watch.disconnect();
@@ -638,9 +638,9 @@ async function markFirstWord(page: Page): Promise<void> {
 }
 
 /**
- * From a typed message's Enter to the first mate's request at the stand-in,
+ * From a typed message's Enter to the GM's request at the stand-in,
  * and from that request to its first words on the reply line, with the
- * first mate on the stand-in's provider through Pi. The stand-in sends the
+ * GM on the stand-in's provider through Pi. The stand-in sends the
  * first words at once and holds the rest back (`./firstWord`).
  */
 async function firstWords() {
@@ -649,8 +649,8 @@ async function firstWords() {
   const arrived = new Map<number, number>();
   const stop = provider.recordRequests((body) => {
     const at = Date.now();
-    // The first mate's own request, never the reply check beside it.
-    if (isReplyCheck(body) || !body.includes(FIRSTMATE_PERSONA)) return;
+    // The GM's own request, never the reply check beside it.
+    if (isReplyCheck(body) || !body.includes(GM_PERSONA)) return;
     const said =
       providerMessages(body)
         .filter((message) => message.role === "user")
@@ -662,7 +662,7 @@ async function firstWords() {
     const launched = await launchApp({ reuseMockProvider: provider });
     try {
       const { page } = launched;
-      await waitForFirstmateIdle(page, 60_000);
+      await waitForGmIdle(page, 60_000);
       const readings: FirstWordReading[] = [];
       for (let n = 1; n <= FIRST_WORDS; n += 1) {
         await quiet(page, provider);

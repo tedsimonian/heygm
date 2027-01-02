@@ -11,23 +11,23 @@ import {
 } from "react";
 import { projectFocus } from "../../app/projectFocus";
 import { useModelNames } from "../../app/useModelNames";
-import { CrewSummary } from "../../character/crew/CrewSummary";
 import {
   type Box,
-  CREW_HOVER,
   placeKeySummary,
   placeRowSummary,
+  STUDIO_HOVER,
   type SummaryPlacement,
   type SummaryRoom,
-} from "../../character/crew/hover";
+} from "../../character/studio/hover";
+import { StudioSummary } from "../../character/studio/StudioSummary";
 import {
   moveSummary,
   openSummary,
   poseOf,
   useSummaryFade,
   useSummaryPresence,
-} from "../../character/crew/summaryMotion";
-import { useBoardProjects, useBoardTasks } from "../../character/crew/useCrewBoard";
+} from "../../character/studio/summaryMotion";
+import { useBoardProjects, useBoardTasks } from "../../character/studio/useStudioBoard";
 import { RAIL_CONTENTS_SELECTOR } from "../railRoom";
 import { appReadExecutor } from "../reads/appExecutor";
 import { LineSummary } from "./LineSummary";
@@ -36,10 +36,10 @@ import { panelPeekBox, projectOfPeek, type TaskPeek, taskPeek, useTaskPeek } fro
 
 /**
  * The summary beside a task a panel rests on, or a task key
- * (FI3-565 piece 3, FI3-594, FI3-1271; the design skill's NowPanel, Row
+ * (the design skill's NowPanel, Row
  * hover, the core rule Task keys, and TaskBoard): resting on any of them
- * opens the crew summary for that task - the same panel, facts and beat a
- * crewmate opens on the stage - with the same hairline joining them. A
+ * opens the studio summary for that task - the same panel, facts and beat a
+ * helper opens on the stage - with the same hairline joining them. A
  * task in a panel on its rail - a Tasks row - sits outside the panel on the
  * stage's side, level with the task; a task in a panel's card - a task
  * board tile - and a key sit outside their card, level with the task or the
@@ -57,7 +57,7 @@ import { panelPeekBox, projectOfPeek, type TaskPeek, taskPeek, useTaskPeek } fro
  * carries the frame, a resize, and the window losing focus - and, for a
  * card's key, any other key press in the window, which may page the card
  * away, and its frame leaving the window or taking a new document. The
- * stage is not told: no crewmate is pointed at.
+ * stage is not told: no helper is pointed at.
  */
 
 /** Clear air between the summary and the edge of where it may sit, px, as on the stage. */
@@ -142,7 +142,7 @@ const kindOf = (peek: NonNullable<TaskPeek>): PeekKind => ("page" in peek ? "pag
 export function PeekSummary() {
   const pointed = useTaskPeek();
   // The summary opens a beat after the pointer lands, moves to the next task
-  // or key at once, and fades as it goes (../../character/crew/summaryMotion).
+  // or key at once, and fades as it goes (../../character/studio/summaryMotion).
   const { shown: peek, leaving } = useSummaryPresence(pointed);
   const rested = useRestedTask(pointed?.taskId ?? peek?.taskId ?? null);
   const modelName = useModelNames();
@@ -164,7 +164,7 @@ export function PeekSummary() {
   const openRef = useRef(open);
   openRef.current = open;
   const resting = pointed === null ? null : kindOf(pointed);
-  // Resting on a project part lights that project's crew on the stage, as a
+  // Resting on a project part lights that project's studio on the stage, as a
   // project pill's rest does, from the instant the rest begins to its end.
   const litProject = projectOfPeek(pointed);
   useEffect(() => {
@@ -277,7 +277,7 @@ export function PeekSummary() {
     window.addEventListener("pointermove", onMove, { passive: true });
     // The pointer leaving the window: macOS hands the exit to this page
     // alone, never to a frame under the pointer, so a panel's row or key it
-    // left from never hears it go (INF-702).
+    // left from never hears it go.
     document.addEventListener("pointerleave", letGo);
     window.addEventListener("keydown", onKey, { capture: true });
     document.addEventListener("scroll", onScroll, { capture: true, passive: true });
@@ -374,17 +374,17 @@ export function PeekSummary() {
   return (
     <div
       ref={layerRef}
-      className="fm-row-summary-layer"
+      className="gm-row-summary-layer"
       data-key-summary={kind === "key" && !projectId ? peek.taskId : undefined}
       data-project-summary={projectId ?? undefined}
       data-point-summary={kind === "page" && !feedLine ? peek.taskId : undefined}
       data-line-summary={feedLine ? String(feedLine.at) : undefined}
       aria-hidden={leaving || undefined}
-      style={{ "--crew-summary-max": `${CREW_HOVER.maxWidthPx}px` } as CSSProperties}
+      style={{ "--studio-summary-max": `${STUDIO_HOVER.maxWidthPx}px` } as CSSProperties}
     >
       <div
         ref={lineRef}
-        className="fm-crew-summary-line"
+        className="gm-studio-summary-line"
         data-key-summary-tie={kind === "key" ? "" : undefined}
         data-point-summary-tie={kind === "page" ? "" : undefined}
         aria-hidden="true"
@@ -395,7 +395,7 @@ export function PeekSummary() {
         ) : feedLine ? (
           <LineSummary line={feedLine} task={task} />
         ) : (
-          task && <CrewSummary taskId={task.id} facts={{ task, modelName }} />
+          task && <StudioSummary taskId={task.id} facts={{ task, modelName }} />
         )}
       </div>
     </div>

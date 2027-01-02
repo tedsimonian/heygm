@@ -21,7 +21,7 @@ public struct PhoneTailscaleReading: Equatable, Sendable {
         return PhoneTailscaleReading(inApp: state.isRunning, privateNetwork: privateNetwork)
     }
 
-    /// The one argument of `inf:devices:phone-tailscale`.
+    /// The one argument of `gm:devices:phone-tailscale`.
     public var argument: [String: Any] { ["inApp": inApp, "privateNetwork": privateNetwork] }
 }
 

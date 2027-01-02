@@ -1,12 +1,12 @@
 /** Shared model-free host wiring for replay and developer evaluations. */
 import { createHash } from "node:crypto";
 import { join } from "node:path";
-import { CrewSupervisor } from "../../src/core/orchestrator/crewSupervisor.ts";
-import type { CrewSupervisorOptions } from "../../src/core/orchestrator/crewSupervisorOptions.ts";
+import { StudioSupervisor } from "../../src/core/orchestrator/studioSupervisor.ts";
+import type { StudioSupervisorOptions } from "../../src/core/orchestrator/studioSupervisorOptions.ts";
 import {
-  FirstmateAgent,
-  type FirstmateAgentOptions,
-} from "../../src/core/orchestrator/firstmateAgent.ts";
+  GmAgent,
+  type GmAgentOptions,
+} from "../../src/core/orchestrator/gmAgent.ts";
 import type { HostChildProcess, HostChildSpawner } from "../../src/core/host.ts";
 import type { AppPaths } from "../../src/core/paths.ts";
 import { Runbooks } from "../../src/core/runbooks/runbooks.ts";
@@ -21,7 +21,7 @@ export function isolatedWorkspace(paths: AppPaths, allowReplayMerge = false): Wo
     createTaskWorktree: async (taskId: string) => ({
       taskId,
       cwd: allowReplayMerge ? join(paths.worktreesDir, taskId) : paths.defaultWorkspaceDir,
-      branch: `fm/task-${taskId}`,
+      branch: `heygm/task-${taskId}`,
       repoDir: paths.defaultWorkspaceDir,
     }),
     removeTaskWorktree: async () => {},
@@ -67,8 +67,8 @@ export function isolatedWorkspace(paths: AppPaths, allowReplayMerge = false): Wo
 }
 
 /**
- * A program's script, never run (INF-799 piece 3): a script's parts are
- * crewmates that neither a replay's recording nor an evaluation's approved
+ * A program's script, never run: a script's parts are
+ * helpers that neither a replay's recording nor an evaluation's approved
  * run holds turns for, so running it would only add turns nobody recorded or
  * approved, and the script is a model's own code, which the program
  * process's realm does not fence off from the signed-in runner's files and
@@ -97,17 +97,17 @@ export const unplayedProgram: HostChildSpawner = {
 };
 
 export function wireIsolatedHost(
-  crew: CrewSupervisorOptions,
-  seat: Omit<FirstmateAgentOptions, "supervisor">,
-): { supervisor: CrewSupervisor; firstmate: FirstmateAgent } {
+  studio: StudioSupervisorOptions,
+  seat: Omit<GmAgentOptions, "supervisor">,
+): { supervisor: StudioSupervisor; gm: GmAgent } {
   // The guidance the app serves: the bundled runbooks under this host's own switches,
-  // never the built-in copy a first mate or crew without runbooks falls back to.
+  // never the built-in copy a GM or studio without runbooks falls back to.
   const runbooks = new Runbooks(BUNDLED_RUNBOOKS, seat.settings);
-  const supervisor = new CrewSupervisor({ ...crew, runbooks });
+  const supervisor = new StudioSupervisor({ ...studio, runbooks });
   // The answer-delivery check only observes here: a replayed or evaluated turn
   // is never given a retry or a notice it did not record.
   return {
     supervisor,
-    firstmate: new FirstmateAgent({ ...seat, runbooks, answerDelivery: "observe", supervisor }),
+    gm: new GmAgent({ ...seat, runbooks, answerDelivery: "observe", supervisor }),
   };
 }

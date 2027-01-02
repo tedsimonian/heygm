@@ -6,7 +6,7 @@ import type { MergeWait } from "../storage/taskRecordTypes";
  * own"): the task whose approved version it was built on (`after`), or, for a pull request
  * stacked on another branch (`base` without `after`), the task whose change among `changes` has
  * that branch. A stacked change whose branch is no such change's goes behind none: the combine
- * judges whether that branch's work is in (INF-15989).
+ * judges whether that branch's work is in.
  */
 export function goesBehind(
   change: Pick<BatchChange, "taskId" | "after" | "base">,
@@ -89,8 +89,8 @@ export type LineBehind = { taskId: string; via?: string[]; wait?: MergeWait };
  * is carried or that task closed, so a built-on task with no change in the line or the open batch holds
  * it, and every change behind it, until that task's change comes back. Undefined while the
  * walk reaches a closed task, the open batch, a task a batch merged, or a loop (`lineLoops`
- * names that). A merged task's receipt stands until its kept merge reads it and closes the task
- * (INF-14929): that close releases the change, so the task is not out of the line meanwhile.
+ * names that). A merged task's receipt stands until its kept merge reads it and closes the task:
+ * that close releases the change, so the task is not out of the line meanwhile.
  */
 export function lineBehind(
   record: BatchRecord,
@@ -117,7 +117,7 @@ export function lineBehind(
 
 /**
  * Why a task's kept merge waits, from its typed wait: why the task a change waits behind is
- * out of the line, and the crewmate's own stop in its idle nudge (`mergeWaitWords`).
+ * out of the line, and the helper's own stop in its idle nudge (`mergeWaitWords`).
  */
 const BEHIND_WAIT_WORDS: Record<MergeWait, string> = {
   // i18n-exempt: a batch check's status words are served to models, which read English.
@@ -160,16 +160,16 @@ const BEHIND_WAIT_WORDS: Record<MergeWait, string> = {
 
 /**
  * The batch check's words for a change waiting behind a task out of the line, such as
- * "Waiting for INF-123, which is not in line: its checks have not all passed".
+ * "Waiting for HGM-123, which is not in line: its checks have not all passed".
  */
 export function behindNoteWords(behind: LineBehind): string {
   // i18n-exempt: a batch check's status words are served to models, which read English.
   return `Waiting for ${behindChain(behind)}`;
 }
 
-/** The same note inside a sentence, as a merge answer reads it: "it waits for INF-123, ...". */
+/** The same note inside a sentence, as a merge answer reads it: "it waits for HGM-123, ...". */
 export function behindNotePlain(behind: LineBehind): string {
-  // i18n-exempt: served to the crewmate in the merge answer, stays English
+  // i18n-exempt: served to the helper in the merge answer, stays English
   return `it waits for ${behindChain(behind)}`;
 }
 

@@ -1,5 +1,5 @@
 /**
- * A repository's `.heygm` files as the app parses them (INF-8221's
+ * A repository's `.heygm` files as the app parses them (an earlier task's
  * approved plan, the project-file-rules part; docs/project-files.md). The
  * plan's words: an unknown key or a grant makes that file invalid by name,
  * an invalid or unpaired rule file holds back only its own rule, an invalid
@@ -73,7 +73,7 @@ describe("project files", () => {
     ]);
   });
 
-  // INF-11058 fix 4, the captain's pick "wrapping never delays a command placing itself":
+  // The person's pick "wrapping never delays a command placing itself":
   // a project lists the commands that take their own place, which only the load wrapper
   // reads, so the list is no fault and sets none of the settings the app lays over its own.
   it("reads listed self-placing commands for the load wrapper alone, never as a setting", () => {

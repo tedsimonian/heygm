@@ -1,5 +1,5 @@
 /**
- * A message that reaches a crewmate while its waiting client exits starts
+ * A message that reaches a helper while its waiting client exits starts
  * no second client until the first has exited (docs/claude-client.md, "A
  * waiting client lets go"): both would hold the account's store and write
  * the same transcript. The client here keeps running after its input ends,

@@ -14,7 +14,7 @@ import type {
   WordGesture,
 } from "./browserProvided";
 import { GRADES_BUDGETS } from "./budgets";
-import { firstmateIdleReadings, layoutReadings } from "./journeyHelperPages";
+import { gmIdleReadings, layoutReadings } from "./journeyHelperPages";
 import { processorShare } from "./loadClock";
 import { pageGuardCopies } from "./pageGuardCopies";
 import { pageGuardHolds } from "./pageGuardHolds";
@@ -347,7 +347,7 @@ async function pointsOnPage(
  * The browser's own mouse moved through `points` over the element `selector`
  * in a card body, one move per point, pressed from the first point to the
  * last when `pressed`, as a person's hover or drag over a Before and After
- * pair is (INF-16998).
+ * pair is.
  */
 const mousePathInFrame: BrowserCommand<
   [frame: string, selector: string, points: { x: number; y: number }[], pressed?: boolean]
@@ -364,7 +364,7 @@ const mousePathInFrame: BrowserCommand<
  * A finger put down at the first of `points` over the element `selector` in a
  * card body, moved through the rest and lifted, through the browser's own
  * touch input (the DevTools protocol's touch events, which a page cannot
- * make), as a phone's drag across a Before and After pair is (INF-16998).
+ * make), as a phone's drag across a Before and After pair is.
  */
 const touchPathInFrame: BrowserCommand<
   [frame: string, selector: string, points: { x: number; y: number }[]]
@@ -485,7 +485,7 @@ const seededHome: BrowserCommand<[input?: unknown]> = async (
  * and the page's limits stop counting. It answers whether the run grades
  * budgets, which keeps the wall clock, and the share of a processor this
  * computer's load leaves: none while the page's seeded home waits in line
- * behind another page's boot, as its test does not run then (INF-4644).
+ * behind another page's boot, as its test does not run then.
  */
 const loadReading: BrowserCommand<[]> = ({ sessionId }): LoadReading => ({
   grades: GRADES_BUDGETS,
@@ -564,7 +564,7 @@ export const browserCommands = {
   collectGarbage,
   seededHome,
   layoutReadings,
-  firstmateIdleReadings,
+  gmIdleReadings,
   pageGuardCopies,
   pageGuardHolds,
   pageGuardMedia,

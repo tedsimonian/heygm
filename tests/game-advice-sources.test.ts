@@ -89,7 +89,7 @@ describe("the sources of HeyGM's game advice", () => {
   });
 
   it("hold for what the GM and its helpers look up themselves", () => {
-    for (const page of ["guide.md", "crew.md"]) {
+    for (const page of ["guide.md", "studio.md"]) {
       const served = readFileSync(join(skills, "..", page), "utf8");
       for (const trusted of [
         "people who shipped such games",

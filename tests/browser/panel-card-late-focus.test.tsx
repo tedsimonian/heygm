@@ -11,7 +11,7 @@ import { openSize, openWindow } from "./window";
  * A panel's card a command puts up takes the keyboard once it is drawn
  * (docs/ui-plugins.md, "A panel's cards"), however late its page starts: the
  * window once stopped trying after 120 frames, so on a slow computer the
- * card came up with the keyboard still elsewhere (INF-17759, first seen as
+ * card came up with the keyboard still elsewhere (first seen as
  * knowledge-references.spec.ts losing the inspector's focus on hosted
  * Linux). A press begun meanwhile keeps the keyboard where it put it, as for
  * a card the person pointed at (docs/keyboard.md, "Cards and frames").
@@ -38,7 +38,7 @@ async function drawCardPage(document: string): Promise<void> {
   const said = [
     { type: "ready", document },
     { type: "resize", document, initialized: true, width: 640, height: 320 },
-  ].map((message) => ({ fm: FRAME_BRIDGE_VERSION, ...message }));
+  ].map((message) => ({ gm: FRAME_BRIDGE_VERSION, ...message }));
   await commands.evaluateInFrame(
     { title: CARD },
     `(said) => { for (const message of said) parent.postMessage(message, "*"); }`,
@@ -66,11 +66,11 @@ test("a panel card whose page starts late takes the keyboard once drawn, and lea
   );
   // No page here boots to answer the frame watchdog, so its question stays
   // open, which counts no tick against a frame (frameController's `tick`).
-  bridge.answer("inf:frames:alive", () => new Promise(() => {}));
+  bridge.answer("gm:frames:alive", () => new Promise(() => {}));
   /** The card shown with its page's frame there and not yet drawn, long after the command. */
   const openLate = async (meanwhile: () => Promise<void>) => {
     await userEvent.click(messageBoxLocator());
-    bridge.push("inf:keyboard:command", { command: "panel:notes/open" });
+    bridge.push("gm:keyboard:command", { command: "panel:notes/open" });
     await expect.poll(() => waiting.length).toBeGreaterThan(0);
     await frames(LATE_FRAMES);
     expect(cardPage()).toBeNull();

@@ -38,7 +38,7 @@ describe("what the record says of a task's start", () => {
     }
   });
 
-  it("times a crewmate still starting with no attempt from when the task started", () => {
+  it("times a helper still starting with no attempt from when the task started", () => {
     const starting = (startedAt: number | null) => task({ activity: "starting", startedAt });
     expect(recordStartOf(starting(NOW - 20_000), NOW).reason).toBe(
       "Still starting. You can keep working.",
@@ -65,7 +65,7 @@ describe("what the record says of a task's start", () => {
     );
   });
 
-  // INF-13309's finding 3: a start that failed for want of room says, once, that it starts again by itself.
+  // A start that failed for want of room says, once, that it starts again by itself.
   it("says a start that failed for want of room starts again by itself", () => {
     const reason =
       "This Mac has no subscription of its own that can take this task now. Sign it in to one in Settings → AI and spending.";

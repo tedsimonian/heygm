@@ -160,10 +160,10 @@ export class PanelLiveBuilds {
    * The task building a panel right now, which refuses its removal
    * (outside issue #318): the panel's own task (its builder, else the task
    * its manifest names) while that task is live and its turn underway,
-   * saved yet or not, since the crewmate would write into a deleted folder;
+   * saved yet or not, since the helper would write into a deleted folder;
    * or, for a panel with uncommitted changes, the live task whose underway
    * turn's commit would take them - the one holding them (`panelHolder`),
-   * else any. A task idle between turns, waiting on the captain, or done,
+   * else any. A task idle between turns, waiting on the person, or done,
    * dropped or not started builds nothing, since every turn ends in a
    * commit. Stamps first, as a reconcile does, so a save that landed since
    * the last pass already names its task.
@@ -195,13 +195,13 @@ export class PanelLiveBuilds {
   }
 
   /**
-   * The end of a live crewmate turn: stamp the task onto what it touched,
+   * The end of a live helper turn: stamp the task onto what it touched,
    * lint those extensions, commit the workspace with the report as the
    * message, and reload. A panel the task does not hold (`holder`) stays out
    * of the commit and out of `touched`, even one saved after the read, and
    * so does any other folder another live task's tools wrote and this one's
    * did not (`othersWrote`). A workspace that did not change commits nothing.
-   * Two turns can end together - a captain's choice queued behind a turn
+   * Two turns can end together - a person's choice queued behind a turn
    * starts the next one while the last one's commit runs - so the commit
    * waits for any git write still going (`serialWrite`).
    */
@@ -248,7 +248,7 @@ export class PanelLiveBuilds {
   }
 
   /**
-   * The extensions a crewmate is building now, each with the task that is
+   * The extensions a helper is building now, each with the task that is
    * ("Built apart"). While a live task is on, every extension with
    * uncommitted changes - its saves are stamped as they land, and a
    * directory it deleted has no manifest left to stamp. Otherwise one whose

@@ -9,9 +9,9 @@ import { githubIntegration, IntegrationSettingsStore, IntegrationsService } from
 import type { IntegrationActionSpec } from "./binding";
 
 /**
- * Always allow here (INF-7339 piece 2, the captain's pick "The same place
+ * Always allow here (the person's pick "The same place
  * only; the whole action stays a Settings choice"): a lasting yes for one
- * connection, action and place, which any task, the first mate and a panel
+ * connection, action and place, which any task, the GM and a panel
  * then run inside without a card.
  */
 function fixture() {
@@ -64,7 +64,7 @@ function fixture() {
       keep: (_taskId, ask) => {
         kept.set(ask.id, ask);
       },
-      keepForFirstmate: (ask) => {
+      keepForGm: (ask) => {
         kept.set(ask.id, ask);
         return `integration-ask-${ask.id}`;
       },
@@ -89,7 +89,7 @@ function fixture() {
     openAllowances: () =>
       [...allowances].map(([task, held]) => ({
         task,
-        key: `INF-${task.slice(-1)}`,
+        key: `HGM-${task.slice(-1)}`,
         title: "Publish the meter readings",
         allowances: held,
       })),
@@ -99,8 +99,8 @@ function fixture() {
     service
       .forTask(taskId)
       .call("GitHub", "write", { method, path, body: "{}" }, undefined, reason);
-  const firstmate = (method: string, path: string) =>
-    service.call({ kind: "firstmate" }, "GitHub", "write", { method, path, body: "{}" }, reason);
+  const gm = (method: string, path: string) =>
+    service.call({ kind: "gm" }, "GitHub", "write", { method, path, body: "{}" }, reason);
   const panel = service.forPanel({
     key: "workspace:meter-board",
     title: "Meter board",
@@ -120,7 +120,7 @@ function fixture() {
     kept,
     allowances,
     write,
-    firstmate,
+    gm,
     panel,
     latest,
   };
@@ -128,8 +128,8 @@ function fixture() {
 
 const PLACE = "changes /repos/octo/meterlab";
 
-describe("Always allow here (INF-7339 piece 2)", () => {
-  it("runs later adds and changes in the same project from any task, the first mate and a panel", async () => {
+describe("Always allow here", () => {
+  it("runs later adds and changes in the same project from any task, the GM and a panel", async () => {
     const f = fixture();
     expect((await f.write("task-1", "PUT", "/repos/octo/meterlab/contents/a.csv")).refused).toBe(
       "refused",
@@ -142,9 +142,7 @@ describe("Always allow here (INF-7339 piece 2)", () => {
     expect(await f.write("task-2", "POST", "/repos/octo/meterlab/pulls")).not.toHaveProperty(
       "refused",
     );
-    expect(await f.firstmate("PATCH", "/repos/octo/meterlab/issues/1")).not.toHaveProperty(
-      "refused",
-    );
+    expect(await f.gm("PATCH", "/repos/octo/meterlab/issues/1")).not.toHaveProperty("refused");
     expect(
       await f.panel.call("GitHub", "write", {
         method: "POST",
@@ -191,7 +189,7 @@ describe("Always allow here (INF-7339 piece 2)", () => {
     expect(await f.write("task-2", ...inPlace)).not.toHaveProperty("refused");
     expect((await f.write("task-answer", ...inPlace)).refused).toBe("refused");
     expect(f.writes.slice(sent)).toEqual(["task-2 POST /repos/octo/meterlab/issues"]);
-    // The captain's own yes for this very task lets its later changes there go.
+    // The person's own yes for this very task lets its later changes there go.
     await f.service.sendAsk("task-answer", f.latest().id, "task");
     expect(await f.write("task-answer", ...inPlace)).not.toHaveProperty("refused");
     expect(f.writes.slice(sent + 1)).toEqual([
@@ -236,7 +234,7 @@ describe("Always allow here (INF-7339 piece 2)", () => {
     expect(f.service.view().integrations[0]?.actions.map((a) => a.rule)).toEqual(["ask", "ask"]);
   });
 
-  // The captain's answer to INF-7455's F1, "Let Always allow here cover that
+  // The person's answer to an earlier task's F1, "Let Always allow here cover that
   // exact account request": outside a project the place is the request itself.
   it("keeps a request outside a project as that exact method and path", async () => {
     const f = fixture();
@@ -255,19 +253,19 @@ describe("Always allow here (INF-7339 piece 2)", () => {
     expect(f.service.places().places.map((place) => place.scope)).toEqual(["POST /user/repos"]);
   });
 
-  it("offers the first mate's and a panel's change the same place, and keeps it from their answer", async () => {
+  it("offers the GM's and a panel's change the same place, and keeps it from their answer", async () => {
     const f = fixture();
-    await f.firstmate("PUT", "/repos/octo/meterlab/contents/a.csv");
-    expect(f.latest()).toMatchObject({ by: "firstmate", always: "place", scope: { key: PLACE } });
+    await f.gm("PUT", "/repos/octo/meterlab/contents/a.csv");
+    expect(f.latest()).toMatchObject({ by: "gm", always: "place", scope: { key: PLACE } });
     await f.panel.call("GitHub", "write", {
       method: "DELETE",
       path: "/repos/octo/meterlab/contents/a.csv",
       body: "{}",
     });
     expect(f.latest()).toMatchObject({ by: "panel", always: "none" });
-    const firstmateAsk = [...f.kept.values()].find((ask) => ask.by === "firstmate");
-    if (!firstmateAsk) throw new Error("the GM's call kept no ask");
-    await f.service.sendAsk("firstmate", firstmateAsk.id, "always");
+    const gmAsk = [...f.kept.values()].find((ask) => ask.by === "gm");
+    if (!gmAsk) throw new Error("the GM's call kept no ask");
+    await f.service.sendAsk("gm", gmAsk.id, "always");
     expect(
       await f.write("task-9", "PUT", "/repos/octo/meterlab/contents/b.csv"),
     ).not.toHaveProperty("refused");
@@ -324,7 +322,7 @@ describe("Always allow here (INF-7339 piece 2)", () => {
     });
   });
 
-  // INF-13018 Fix 3: a moved first mate's GitHub is signed out until the captain signs in
+  // An earlier task Fix 3: a moved GM's GitHub is signed out until the person signs in
   // there again, and the panel's Always allow must not ask once more when it is back.
   it("stays while the connection is only signed out, and ends once it is removed", async () => {
     const f = fixture();
@@ -352,7 +350,7 @@ describe("Always allow here (INF-7339 piece 2)", () => {
     expect((await read()).refused).toBe("refused");
   });
 
-  // INF-13018 Fix 3, as one rule over every order: a yes outlives signing out and back in as the
+  // An earlier task Fix 3, as one rule over every order: a yes outlives signing out and back in as the
   // same account, and ends for good once the connection is removed or answers for another account.
   it("holds the rule for every sequence of up to three sign-outs, sign-ins and removals", async () => {
     type Step = "out" | "same" | "other" | "remove";
@@ -401,7 +399,7 @@ describe("Always allow here (INF-7339 piece 2)", () => {
     expect(f.service.places().tasks).toEqual([
       {
         task: "task-1",
-        key: "INF-1",
+        key: "HGM-1",
         title: "Publish the meter readings",
         yeses: [
           {
@@ -424,7 +422,7 @@ describe("Always allow here (INF-7339 piece 2)", () => {
   });
 });
 
-// INF-7455 review: a place's words have no bound of their own (a Gmail place
+// An earlier task review: a place's words have no bound of their own (a Gmail place
 // names every recipient), so one too long to read back must cost only itself.
 describe("a saved place too long to read back", () => {
   it("loses only itself, and Always allow here keeps no such place", async () => {

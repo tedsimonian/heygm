@@ -1,16 +1,15 @@
 /**
- * A step on a crewmate's card is never invisible (INF-13003, finding 3, which
- * the captain chose to start; docs/required-actions.md, "A step the captain
+ * A step on a helper's card is never invisible (which
+ * the person chose to start; docs/required-actions.md, "A step the person
  * needs now"). A disk look kept its administrator script as a plan's step:
  * the card drew only the step's title, the tool said only that the card was
- * shown, and the captain asked "where's the script??". Now the card shows a
+ * shown, and the person asked "where's the script??". Now the card shows a
  * kept step under its body with when it asks and its command, the tool's
  * answer says it waits for approval, and a step marked now is filed at once
  * with a card of its own.
  */
 import type { RequiredAction } from "@shared/requiredActions";
 import { describe, expect, it } from "vitest";
-import { fakeCrewTimersEachTest, intentOf, tick } from "../../../tests/helpers/crewHarness";
 import {
   GOOGLE_REQUEST,
   GUARD,
@@ -21,14 +20,15 @@ import {
   stepsOf,
   strip,
 } from "../../../tests/helpers/planCards";
+import { fakeStudioTimersEachTest, intentOf, tick } from "../../../tests/helpers/studioHarness";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
 import { checkStepsNow } from "./cardSteps";
-import type { CrewmateSpec } from "./crewSession";
+import type { HelperSpec } from "./studioSession";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-/** The disk look's step as its crewmate declared it on Dec 12, its command shortened. */
+/** The disk look's step as its helper declared it on Dec 12, its command shortened. */
 const DISK_REPORT = {
   id: "run-deep-disk-report",
   target: "this Mac",
@@ -46,15 +46,15 @@ const DISK_REPORT = {
   },
 } satisfies RequiredAction;
 
-const panelOf = (body = "") => body.slice(body.indexOf("data-inf-plan-steps"));
+const panelOf = (body = "") => body.slice(body.indexOf("data-gm-plan-steps"));
 
 const COMMAND_HTML = "sudo du -xak /System/Volumes/Data | awk '$1 &gt;= 2097152' | sort -rn";
 
-describe("a crewmate card's steps", () => {
+describe("a helper card's steps", () => {
   it("kept for the plan's approval show under the body, saying when each asks, with the command folded", async () => {
     const h = await plannerWithPlanCard({ required_actions: [DISK_REPORT] });
     const body = h.plan.body;
-    const panel = body.indexOf("data-inf-plan-steps");
+    const panel = body.indexOf("data-gm-plan-steps");
     expect(panel).toBeGreaterThan(body.indexOf("Part 3 adds the sign-in"));
     expect(lines(body.slice(panel))).toEqual([
       "Steps only you can do",
@@ -62,8 +62,8 @@ describe("a crewmate card's steps", () => {
       "Asks you once you approve",
       "The command it runs",
     ]);
-    expect(body.slice(panel)).toContain(`<pre class="inf-mono">${COMMAND_HTML}`);
-    // Kept, never filed, until the first mate starts the approved plan.
+    expect(body.slice(panel)).toContain(`<pre class="gm-mono">${COMMAND_HTML}`);
+    // Kept, never filed, until the GM starts the approved plan.
     expect(h.steps()).toEqual([]);
     expect(h.tasks.get(h.taskId)?.delivery?.requiredActionOffer?.actions).toEqual([DISK_REPORT]);
   });
@@ -86,7 +86,7 @@ describe("a crewmate card's steps", () => {
     const [step, ...more] = h.steps();
     expect(more).toEqual([]);
     expect(step?.status).toBe("open");
-    expect(step?.delivery?.captainAction?.requirements.map((one) => one.action)).toEqual([
+    expect(step?.delivery?.personAction?.requirements.map((one) => one.action)).toEqual([
       DISK_REPORT,
     ]);
     const stepCard = h.cardStore.listOpen().find((card) => card.taskId === step?.id);
@@ -98,7 +98,7 @@ describe("a crewmate card's steps", () => {
     expect(answer.text).toContain(`report with waits_on naming ${step?.key}`);
     expect(answer.text).toContain("Step google-request waits for the user's approval");
     const plan = h.cardStore.listOpen().find((card) => card.taskId === h.taskId);
-    const panel = plan?.body.slice(plan.body.indexOf("data-inf-plan-steps")) ?? "";
+    const panel = plan?.body.slice(plan.body.indexOf("data-gm-plan-steps")) ?? "";
     expect(lines(panel)).toContain("Its own card is up now");
     expect(lines(panel)).toContain("Asks you once you approve");
     expect(h.tasks.get(h.taskId)?.delivery?.requiredActionOffer?.actions).toEqual([GOOGLE_REQUEST]);
@@ -118,10 +118,10 @@ describe("a crewmate card's steps", () => {
     await tick();
     const [step] = h.steps();
     if (!step) throw new Error("the step was not filed");
-    // The captain's terminal ran the report to exit 0.
-    const generation = step.delivery?.captainAction?.generation ?? 0;
+    // The person's terminal ran the report to exit 0.
+    const generation = step.delivery?.personAction?.generation ?? 0;
     expect(
-      h.tasks.delivery.completeCaptainAction(step.id, generation, "ran", {
+      h.tasks.delivery.completePersonAction(step.id, generation, "ran", {
         runId: "disk-report-run",
         computer: "this-mac",
       }),
@@ -195,7 +195,7 @@ describe("a crewmate card's steps", () => {
     expect(h.tasks.get(change)?.shape?.deliverable).not.toBe("answer");
     const merged = { cardId: "card-merge", offerId: "offer-merge", actions: [GOOGLE_REQUEST] };
     h.tasks.delivery.declareRequiredActions(change, merged);
-    const spec = h.specs.findLast((one) => one.taskId === change) as CrewmateSpec;
+    const spec = h.specs.findLast((one) => one.taskId === change) as HelperSpec;
     await bindTool(EMIT_CARD_TOOL, spec).run({
       id: "disk-report",
       title: "Run the disk report before I free anything",
@@ -208,7 +208,7 @@ describe("a crewmate card's steps", () => {
     } as never);
     await tick();
     expect(
-      h.steps().flatMap((row) => row.delivery?.captainAction?.requirements ?? []),
+      h.steps().flatMap((row) => row.delivery?.personAction?.requirements ?? []),
     ).toMatchObject([{ source: change, action: DISK_REPORT }]);
     expect(h.tasks.get(change)?.delivery?.requiredActionOffer).toMatchObject(merged);
   });

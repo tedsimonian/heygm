@@ -15,7 +15,7 @@ import type {
  * app's own record. The views are the published contract - the tables keep
  * migrating underneath, and only `src/core/storage/views.ts` writes view
  * SQL - and a plugin names them exactly (`v_usage_v1`): there is no plain
- * name and no aliasing (captain's B5 b). A view whose shape has to break
+ * name and no aliasing (person's B5 b). A view whose shape has to break
  * ships as the next `_vN` beside the old one, which stays published for two
  * releases; an additive change keeps the name and bumps `v_version_v1`'s
  * minor.
@@ -46,13 +46,13 @@ export const SQL_VIEWS = [
   "v_cards_v1",
   "v_card_answers_v1",
   "v_card_threads_v1",
-  "v_captain_messages_v1",
+  "v_person_messages_v1",
 ] as const satisfies readonly SqlViewName[];
 
 /**
- * The views the first mate and crewmates may query with `heygm-task-axi
+ * The views the GM and helpers may query with `heygm-task-axi
  * sql` (docs/ui-plugins.md, "Agents' queries"): every published view but
- * `v_feed_v1`, which holds the captain's recent messages to the first mate
+ * `v_feed_v1`, which holds the person's recent messages to the GM
  * among its activity lines and whose task lines repeat `v_task_events_v1`.
  * An agent reads each through its agent form, which holds back a reader's
  * words (`src/core/storage/views.ts`, `agentViewSql`).
@@ -64,7 +64,7 @@ export const SQL_AGENT_VIEWS = SQL_VIEWS.filter(
 export type SqlAgentViewName = (typeof SQL_AGENT_VIEWS)[number];
 
 /**
- * The bits an agents' query reads for a task id (`fm_reader_hold`,
+ * The bits an agents' query reads for a task id (`gm_reader_hold`,
  * `TaskGraph.readerHeld`): which of its values the agents' views hold back.
  */
 export const READER_HOLD = {

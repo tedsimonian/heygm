@@ -3,7 +3,7 @@
  * the real core (README.md beside this file). Each request the core makes is
  * written to `req/<n>-<who>.json`. The GM's answers are read from
  * `ans/<n>.json` (`seat.ts gm`). A helper's turn hands its own shell to the
- * outside AI (`seat.ts crew`) and waits for it to finish.
+ * outside AI (`seat.ts studio`) and waits for it to finish.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -15,7 +15,7 @@ export type RelayAnswer = {
   text?: string;
   calls?: { name: string; args: Record<string, unknown> }[];
 };
-type Who = "gm" | "crew" | "side";
+type Who = "gm" | "studio" | "side";
 
 /** Only what the task's commands need: a shell's environment can hold sign-ins. */
 const KEPT_ENV =
@@ -26,7 +26,7 @@ const USAGE = { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 };
 function whoAsks(body: string, stream: boolean): Who {
   if (!stream) return "side";
   // A small job's helper is served the plain text (`plainJobPrompt`).
-  if (/You are a helper|You are helping a person with their project/.test(body)) return "crew";
+  if (/You are a helper|You are helping a person with their project/.test(body)) return "studio";
   return body.includes("You are the GM aboard") ? "gm" : "side";
 }
 
@@ -34,10 +34,10 @@ function whoAsks(body: string, stream: boolean): Who {
 function helperAnswer(dir: string, body: string): RelayAnswer {
   const messages = (JSON.parse(body) as { messages: { role: string }[] }).messages;
   if (messages.at(-1)?.role === "tool") {
-    const closing = join(dir, "crew.final");
+    const closing = join(dir, "studio.final");
     return { text: existsSync(closing) ? readFileSync(closing, "utf8") : "The work is done." };
   }
-  const wait = `env | grep -E '${KEPT_ENV}' > ${dir}/crew.env; pwd > ${dir}/crew.cwd; while [ ! -f ${dir}/done ]; do sleep 1; done; rm -f ${dir}/done; echo finished`;
+  const wait = `env | grep -E '${KEPT_ENV}' > ${dir}/studio.env; pwd > ${dir}/studio.cwd; while [ ! -f ${dir}/done ]; do sleep 1; done; rm -f ${dir}/done; echo finished`;
   return { calls: [{ name: "bash", args: { command: wait } }] };
 }
 
@@ -59,7 +59,7 @@ export async function startRelay(
       writeFileSync(join(dir, "req", `${id}-${who}.json`), body);
       let answer: RelayAnswer | undefined;
       if (who === "side") answer = { text: "ordinary" };
-      if (who === "crew") answer = helperAnswer(dir, body);
+      if (who === "studio") answer = helperAnswer(dir, body);
       const saved = join(dir, "ans", `${id}.json`);
       while (!answer) {
         if (existsSync(saved)) answer = JSON.parse(readFileSync(saved, "utf8")) as RelayAnswer;

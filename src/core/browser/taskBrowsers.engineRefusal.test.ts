@@ -8,8 +8,8 @@ import type { ProjectServer } from "./projectServer";
 /**
  * Under the organization's policy key disableBuiltInBrowserEngine the
  * browser opens only in an installed Chrome or Edge, and when none can the
- * refusal names the organization and the reason, in the crewmate's tool
- * answer and in the browser view (INF-10824's goal; docs/task-browser.md,
+ * refusal names the organization and the reason, in the helper's tool
+ * answer and in the browser view (an earlier task's goal; docs/task-browser.md,
  * "Under the organization's policy").
  */
 
@@ -23,7 +23,7 @@ const serve = async (folder: string): Promise<ProjectServer> => ({
 });
 
 describe("a browser under the organization's installed-browser policy", () => {
-  it("tells the crewmate the organization allows only an installed Chrome or Edge, and none is installed", async () => {
+  it("tells the helper the organization allows only an installed Chrome or Edge, and none is installed", async () => {
     const { browsers, pages } = harness({
       installedOnly: () => true,
       installedRefusal: new HostEngineRefused("not-installed"),
@@ -51,7 +51,7 @@ describe("a browser under the organization's installed-browser policy", () => {
     );
   });
 
-  it("tells the captain why in the browser view when a project page cannot open", async () => {
+  it("tells the person why in the browser view when a project page cannot open", async () => {
     const { browsers } = harness({
       serve,
       installedOnly: () => true,
@@ -73,7 +73,7 @@ describe("a browser under the organization's installed-browser policy", () => {
     expect(pages[0]?.opened.installedOnly).toBe(true);
   });
 
-  // The captain's choice on INF-10824: the installed browser's extension
+  // The person's choice on an earlier task: the installed browser's extension
   // installer never answers the guard's sign-in, so the guard carries it
   // unsigned while the browser opens, for at most the extension wait.
   it("lets the guard carry the opening browser unsigned for at most 30 seconds, and closes that once it opened", async () => {

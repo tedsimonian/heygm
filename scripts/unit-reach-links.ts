@@ -61,7 +61,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   {
     owns: (path) => path === "src/core/workspace/reviewRevision.ts",
     readers: [
-      "src/core/helper/workingCopies.test.ts",
+      "src/core/workMode/workingCopies.test.ts",
       "src/core/orchestrator/reviews.version.test.ts",
       "src/core/workspace/workspaceService.test.ts",
     ],
@@ -88,52 +88,52 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     ],
   },
   // The tests that route a task again off a model that left every level reach
-  // its owner three hops away, through crewHarness or placedHome and CrewSupervisor.
+  // its owner three hops away, through studioHarness or placedHome and StudioSupervisor.
   {
     owns: (path) => path === "src/core/orchestrator/modelReroutes.ts",
     readers: [
-      "src/core/orchestrator/crewSessions.leftModel.test.ts",
-      "src/core/orchestrator/crewSessions.leftModelThere.test.ts",
-      "src/core/orchestrator/crewSessions.useOnWait.test.ts",
+      "src/core/orchestrator/studioSessions.leftModel.test.ts",
+      "src/core/orchestrator/studioSessions.leftModelThere.test.ts",
+      "src/core/orchestrator/studioSessions.useOnWait.test.ts",
       "src/core/placed/placedRestartRecovery.test.ts",
     ],
   },
-  // The tests that import crewTurns.ts reach what the owners split out of it import,
+  // The tests that import studioTurns.ts reach what the owners split out of it import,
   // which sits one import further from them.
   {
     owns: (path) =>
-      path === "src/core/orchestrator/crewSupervisorOptions.ts" ||
+      path === "src/core/orchestrator/studioSupervisorOptions.ts" ||
       path === "src/core/orchestrator/reportSort.ts",
     readers: [
-      "src/core/orchestrator/crewSteer.test.ts",
-      "src/core/orchestrator/crewTurns.failures.test.ts",
-      "src/core/orchestrator/crewWatch.quiet.test.ts",
+      "src/core/orchestrator/studioSteer.test.ts",
+      "src/core/orchestrator/studioTurns.failures.test.ts",
+      "src/core/orchestrator/studioWatch.quiet.test.ts",
       "src/core/placed/placedReach.test.ts",
     ],
   },
   {
     owns: (path) => path === "src/core/workspace/git.ts",
     readers: [
-      "src/core/orchestrator/crewSteer.test.ts",
-      "src/core/orchestrator/crewToolHooks.test.ts",
-      "src/core/orchestrator/crewTurns.failures.test.ts",
-      "src/core/orchestrator/crewWatch.quiet.test.ts",
+      "src/core/orchestrator/studioSteer.test.ts",
+      "src/core/orchestrator/studioToolHooks.test.ts",
+      "src/core/orchestrator/studioTurns.failures.test.ts",
+      "src/core/orchestrator/studioWatch.quiet.test.ts",
       "src/core/orchestrator/idleLadder.served.test.ts",
       "src/core/placed/placedReach.test.ts",
     ],
   },
-  // The tests that reach the completion card's checks gate through CrewmateCards, a hub over
+  // The tests that reach the completion card's checks gate through HelperCards, a hub over
   // TWO_HOP_IMPORTER_CAP, keep reaching it from its own file.
   {
-    owns: (path) => path === "src/core/orchestrator/crewmateCardChecks.ts",
+    owns: (path) => path === "src/core/orchestrator/helperCardChecks.ts",
     readers: [
       "src/core/claude/claudeSession.integration.test.ts",
       "src/core/orchestrator/cardActions.merge.test.ts",
-      "src/core/orchestrator/crewCounts.reads.test.ts",
-      "src/core/orchestrator/crewTurns.crashHeld.test.ts",
+      "src/core/orchestrator/studioCounts.reads.test.ts",
+      "src/core/orchestrator/studioTurns.crashHeld.test.ts",
       "src/core/orchestrator/externalMerge.test.ts",
-      "src/core/orchestrator/firstmateAgent.lane.test.ts",
-      "src/core/orchestrator/firstmateSpentAttempt.test.ts",
+      "src/core/orchestrator/gmAgent.lane.test.ts",
+      "src/core/orchestrator/gmSpentAttempt.test.ts",
       "src/core/orchestrator/handedResult.test.ts",
       "src/core/orchestrator/holdRules.test.ts",
       "src/core/orchestrator/idleLadder.served.test.ts",
@@ -154,47 +154,47 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   },
   {
     owns: (path) =>
-      path === "src/core/helper/sessionHost.ts" || path === "src/core/helper/sessionHostOutbox.ts",
+      path === "src/core/workMode/sessionHost.ts" || path === "src/core/workMode/sessionHostOutbox.ts",
     readers: [
-      "src/core/helper/sessionHost.test.ts",
-      "src/core/helper/sessionHostCardFiles.test.ts",
-      "src/core/helper/sessionHostDeadlines.test.ts",
-      "src/core/helper/sessionHostOutbox.test.ts",
-      "src/core/helper/sessionHostRestarts.test.ts",
-      "src/core/helper/sessionHostUpdateSave.test.ts",
+      "src/core/workMode/sessionHost.test.ts",
+      "src/core/workMode/sessionHostCardFiles.test.ts",
+      "src/core/workMode/sessionHostDeadlines.test.ts",
+      "src/core/workMode/sessionHostOutbox.test.ts",
+      "src/core/workMode/sessionHostRestarts.test.ts",
+      "src/core/workMode/sessionHostUpdateSave.test.ts",
       "src/core/placed/placedUpdateSave.test.ts",
     ],
   },
   {
     owns: (path) =>
-      path === "src/core/orchestrator/crewHandover.ts" ||
-      path === "src/core/orchestrator/crewSessions.ts" ||
+      path === "src/core/orchestrator/studioHandover.ts" ||
+      path === "src/core/orchestrator/studioSessions.ts" ||
       path === "src/core/orchestrator/messageHandover.ts",
     readers: [
       "src/core/orchestrator/attachedFiles.test.ts",
-      "src/core/orchestrator/crewSessions.lifecycle.test.ts",
-      "src/core/orchestrator/crewSteer.pictures.test.ts",
-      "src/core/orchestrator/crewSteer.test.ts",
+      "src/core/orchestrator/studioSessions.lifecycle.test.ts",
+      "src/core/orchestrator/studioSteer.pictures.test.ts",
+      "src/core/orchestrator/studioSteer.test.ts",
       "src/core/orchestrator/handedResult.test.ts",
       "src/core/placed/placedCallbacks.test.ts",
       "src/core/placed/placedOutside.test.ts",
     ],
   },
-  // Timing refreshes broke the repeats tests, which read both ledgers at run time (INF-11291, INF-12322).
+  // Timing refreshes broke the repeats tests, which read both ledgers at run time.
   {
     owns: (path) =>
       path === "tests/helpers/reachTimings.json" || path === "tests/helpers/shardTimings.json",
     readers: ["tests/unit-repeats.test.ts"],
   },
-  // Tool-surface moves broke the first mate tests whose stand-ins answer these channels (INF-10458, INF-11301).
+  // Tool-surface moves broke the GM tests whose stand-ins answer these channels.
   {
-    owns: (path) => path === "src/core/pi/appTools.ts" || path === "src/shared/crewActionsActions.ts",
+    owns: (path) => path === "src/core/pi/appTools.ts" || path === "src/shared/studioActionsActions.ts",
     readers: [
-      "src/core/orchestrator/firstmateAgent.handoffs.test.ts",
-      "src/core/orchestrator/firstmateAgent.addressWay.test.ts",
+      "src/core/orchestrator/gmAgent.handoffs.test.ts",
+      "src/core/orchestrator/gmAgent.addressWay.test.ts",
     ],
   },
-  // The work split broke the aggregate action and IPC inventories without touching channels/ (INF-11372).
+  // The work split broke the aggregate action and IPC inventories without touching channels/.
   {
     owns: (path) =>
       path.startsWith("src/shared/channels/") ||
@@ -207,8 +207,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) => path.startsWith("src/shared/channels/"),
     readers: ["src/shared/panelChangePlace.test.ts"],
   },
-  // Thread and reply changes broke tests that reach these owners three hops through the card service harness
-  // (INF-12238, INF-10421).
+  // Thread and reply changes broke tests that reach these owners three hops through the card service harness.
   {
     owns: (path) =>
       path === "src/core/orchestrator/cardThreads.ts" ||
@@ -218,7 +217,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/cardService.threads.test.ts",
     ],
   },
-  // Moving asar from 3 to 4 broke how the installed-update fixture reads the package (INF-12522).
+  // Moving asar from 3 to 4 broke how the installed-update fixture reads the package.
   {
     owns: (path, _root, lockfilePatch) =>
       path === PNPM_LOCKFILE &&
@@ -237,7 +236,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   // The wake words pins read every wake's words byte for byte through
   // tests/helpers/wakeWords.ts and wakes.ts, which takes them from its
   // `*Wakes.ts` modules, and the waiting messages' words they quote: a
-  // changed wake reached the merge batch unread (INF-3614).
+  // changed wake reached the merge batch unread.
   {
     owns: (path) =>
       /^src\/core\/orchestrator\/(wakes|[a-z]+Wakes|waitingWords)\.ts$/.test(path),
@@ -245,20 +244,20 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/wakes.words.batches.test.ts",
       "src/core/orchestrator/wakes.words.cards.test.ts",
       "src/core/orchestrator/wakes.words.corrections.test.ts",
-      "src/core/orchestrator/wakes.words.crewmate.captain.test.ts",
-      "src/core/orchestrator/wakes.words.crewmate.checks.test.ts",
-      "src/core/orchestrator/wakes.words.crewmate.forge.test.ts",
-      "src/core/orchestrator/wakes.words.crewmate.jobs.test.ts",
-      "src/core/orchestrator/wakes.words.crewmate.test.ts",
+      "src/core/orchestrator/wakes.words.helper.person.test.ts",
+      "src/core/orchestrator/wakes.words.helper.checks.test.ts",
+      "src/core/orchestrator/wakes.words.helper.forge.test.ts",
+      "src/core/orchestrator/wakes.words.helper.jobs.test.ts",
+      "src/core/orchestrator/wakes.words.helper.test.ts",
       "src/core/orchestrator/wakes.words.finishedOpen.test.ts",
-      "src/core/orchestrator/wakes.words.firstmate.captain.test.ts",
-      "src/core/orchestrator/wakes.words.firstmate.idle.test.ts",
-      "src/core/orchestrator/wakes.words.firstmate.notices.test.ts",
-      "src/core/orchestrator/wakes.words.firstmate.outages.test.ts",
-      "src/core/orchestrator/wakes.words.firstmate.reports.test.ts",
-      "src/core/orchestrator/wakes.words.firstmate.starts.test.ts",
-      "src/core/orchestrator/wakes.words.firstmate.test.ts",
-      "src/core/orchestrator/wakes.words.firstmate.turns.test.ts",
+      "src/core/orchestrator/wakes.words.gm.person.test.ts",
+      "src/core/orchestrator/wakes.words.gm.idle.test.ts",
+      "src/core/orchestrator/wakes.words.gm.notices.test.ts",
+      "src/core/orchestrator/wakes.words.gm.outages.test.ts",
+      "src/core/orchestrator/wakes.words.gm.reports.test.ts",
+      "src/core/orchestrator/wakes.words.gm.starts.test.ts",
+      "src/core/orchestrator/wakes.words.gm.test.ts",
+      "src/core/orchestrator/wakes.words.gm.turns.test.ts",
     ],
   },
   // Failed-turn events reach these tests through the Pi session entry point,
@@ -268,7 +267,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     readers: [
       "src/core/pi/codingSession.realSession.test.ts",
       "src/core/pi/codingSession.roomCut.test.ts",
-      "src/core/pi/firstmateSession.realSession.test.ts",
+      "src/core/pi/gmSession.realSession.test.ts",
       "src/core/pi/requestObserver.test.ts",
       "src/core/pi/roomCutHold.test.ts",
     ],
@@ -334,23 +333,23 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   // Entry folders a test loads by listing them (scripts/entries.ts), which the
   // import walk does not follow.
   {
-    owns: (path) => path.startsWith("tests/firstmate-ledger/"),
-    readers: ["tests/firstmate-fixed-context.test.ts"],
+    owns: (path) => path.startsWith("tests/gm-ledger/"),
+    readers: ["tests/gm-fixed-context.test.ts"],
   },
   {
     owns: (path) => /^scripts\/live-voice\/(calls|cards)\//.test(path),
     readers: ["tests/live-voice-score.test.ts", "tests/live-voice-words.test.ts"],
   },
-  // The fixed-context ledgers pin the tool words served to the first mate
-  // and a crewmate, through the supervisor and its tool modules (widened to
-  // `*Tool.ts` in INF-9437 so single-tool files such as personalizeTool.ts
+  // The fixed-context ledgers pin the tool words served to the GM
+  // and a helper, through the supervisor and its tool modules (widened to
+  // `*Tool.ts` in an earlier task so single-tool files such as personalizeTool.ts
   // select the ledgers too).
   {
     owns: (path) => /^src\/core\/pi\/[a-zA-Z]+Tools?\.ts$/.test(path),
-    readers: ["tests/crewmate-fixed-context.test.ts", "tests/firstmate-fixed-context.test.ts"],
+    readers: ["tests/helper-fixed-context.test.ts", "tests/gm-fixed-context.test.ts"],
   },
-  // The task service's close and drop, a crewmate's own filings and the read of
-  // the captain's task card clicks sit behind TaskService's own methods, a hub
+  // The task service's close and drop, a helper's own filings and the read of
+  // the person's task card clicks sit behind TaskService's own methods, a hub
   // over TWO_HOP_IMPORTER_CAP, so the tests that drive them reach them only
   // through it.
   {
@@ -365,9 +364,9 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     ],
   },
   {
-    owns: (path) => path === "src/core/tasks/crewFilings.ts",
+    owns: (path) => path === "src/core/tasks/studioFilings.ts",
     readers: [
-      "src/core/orchestrator/crewStarted.automation.test.ts",
+      "src/core/orchestrator/studioStarted.automation.test.ts",
       "src/core/tasks/taskProtocol.view.test.ts",
       "src/core/tasks/taskService.graph.test.ts",
       "src/core/tasks/taskService.test.ts",
@@ -381,7 +380,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     ],
   },
   // The answers to a device's link at /pair and to a request for the app at
-  // /firstmate sit behind startConnection's listener, a hub over
+  // /gm sit behind startConnection's listener, a hub over
   // TWO_HOP_IMPORTER_CAP, so the tests that post to them reach them only
   // through it.
   {
@@ -437,25 +436,25 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/devices/packageWorkerUpdate.test.ts",
       "src/core/devices/relay.test.ts",
       "src/core/devices/windowsWorkCopy.test.ts",
-      "src/core/helper/helper.test.ts",
-      "src/core/helper/helperSsh.test.ts",
-      "src/core/helper/policyReport.test.ts",
-      "src/core/helper/sessionHost.idleLetGo.test.ts",
-      "src/core/helper/sessionHost.test.ts",
-      "src/core/helper/sessionHostAppCommands.test.ts",
-      "src/core/helper/sessionHostCardFiles.test.ts",
-      "src/core/helper/sessionHostDeadlines.test.ts",
-      "src/core/helper/sessionHostImages.test.ts",
-      "src/core/helper/sessionHostJobs.test.ts",
-      "src/core/helper/sessionHostPersonal.test.ts",
-      "src/core/helper/sessionHostPolicy.test.ts",
-      "src/core/helper/sessionHostRestarts.test.ts",
-      "src/core/helper/sessionHostUpdateSave.test.ts",
-      "src/core/helper/sessionHostWebSearch.test.ts",
-      "src/core/helper/signIns.forges.test.ts",
-      "src/core/helper/signIns.test.ts",
-      "src/core/helper/stoppingLink.test.ts",
-      "src/core/helper/workRecordHeld.test.ts",
+      "src/core/workMode/workMode.test.ts",
+      "src/core/workMode/workModeSsh.test.ts",
+      "src/core/workMode/policyReport.test.ts",
+      "src/core/workMode/sessionHost.idleLetGo.test.ts",
+      "src/core/workMode/sessionHost.test.ts",
+      "src/core/workMode/sessionHostAppCommands.test.ts",
+      "src/core/workMode/sessionHostCardFiles.test.ts",
+      "src/core/workMode/sessionHostDeadlines.test.ts",
+      "src/core/workMode/sessionHostImages.test.ts",
+      "src/core/workMode/sessionHostJobs.test.ts",
+      "src/core/workMode/sessionHostPersonal.test.ts",
+      "src/core/workMode/sessionHostPolicy.test.ts",
+      "src/core/workMode/sessionHostRestarts.test.ts",
+      "src/core/workMode/sessionHostUpdateSave.test.ts",
+      "src/core/workMode/sessionHostWebSearch.test.ts",
+      "src/core/workMode/signIns.forges.test.ts",
+      "src/core/workMode/signIns.test.ts",
+      "src/core/workMode/stoppingLink.test.ts",
+      "src/core/workMode/workRecordHeld.test.ts",
       "src/core/placed/managedBrowserOpen.integration.test.ts",
       "src/core/placed/placedAccounts.test.ts",
       "src/core/placed/placedActionReview.integration.test.ts",
@@ -532,9 +531,9 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/devices/remoteLoginUpdate.test.ts",
       "src/core/devices/resetFarewellsRemoteLogin.test.ts",
       "src/core/devices/sshConnections.test.ts",
-      "src/core/helper/connect.test.ts",
-      "src/core/helper/helper.test.ts",
-      "src/core/helper/helperSsh.test.ts",
+      "src/core/workMode/connect.test.ts",
+      "src/core/workMode/workMode.test.ts",
+      "src/core/workMode/workModeSsh.test.ts",
       "src/core/placed/placedComputers.test.ts",
       "src/core/placed/placedUpdateSave.test.ts",
     ],
@@ -563,21 +562,21 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/devices/remoteLoginUbuntu.test.ts",
       "src/core/devices/resetFarewells.test.ts",
       "src/core/devices/sshConnections.test.ts",
-      "src/core/helper/helper.test.ts",
-      "src/core/helper/helperSsh.test.ts",
-      "src/core/helper/policyReport.test.ts",
-      "src/core/helper/sessionHost.idleLetGo.test.ts",
-      "src/core/helper/sessionHost.test.ts",
-      "src/core/helper/sessionHostAppCommands.test.ts",
-      "src/core/helper/sessionHostCardFiles.test.ts",
-      "src/core/helper/sessionHostDeadlines.test.ts",
-      "src/core/helper/sessionHostJobs.test.ts",
-      "src/core/helper/sessionHostPersonal.test.ts",
-      "src/core/helper/sessionHostRestarts.test.ts",
-      "src/core/helper/sessionHostUpdateSave.test.ts",
-      "src/core/helper/signIns.forges.test.ts",
-      "src/core/helper/signIns.test.ts",
-      "src/core/helper/stoppingLink.test.ts",
+      "src/core/workMode/workMode.test.ts",
+      "src/core/workMode/workModeSsh.test.ts",
+      "src/core/workMode/policyReport.test.ts",
+      "src/core/workMode/sessionHost.idleLetGo.test.ts",
+      "src/core/workMode/sessionHost.test.ts",
+      "src/core/workMode/sessionHostAppCommands.test.ts",
+      "src/core/workMode/sessionHostCardFiles.test.ts",
+      "src/core/workMode/sessionHostDeadlines.test.ts",
+      "src/core/workMode/sessionHostJobs.test.ts",
+      "src/core/workMode/sessionHostPersonal.test.ts",
+      "src/core/workMode/sessionHostRestarts.test.ts",
+      "src/core/workMode/sessionHostUpdateSave.test.ts",
+      "src/core/workMode/signIns.forges.test.ts",
+      "src/core/workMode/signIns.test.ts",
+      "src/core/workMode/stoppingLink.test.ts",
       "src/core/placed/placedAccounts.test.ts",
       "src/core/placed/placedCallbacks.test.ts",
       "src/core/placed/placedClaude.contract.test.ts",
@@ -602,7 +601,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/tailscale/admissionEquivalence.test.ts",
       "src/main/shell.beside.restart.test.ts",
       "src/main/shell.beside.test.ts",
-      "src/main/shell.firstMates.test.ts",
+      "src/main/shell.gms.test.ts",
       "src/main/shell.signIn.test.ts",
       "src/main/shell.test.ts",
     ],
@@ -614,8 +613,8 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/devices/pairing.test.ts",
       "src/core/devices/pairingRecords.test.ts",
       "src/core/devices/remoteLoginFound.test.ts",
-      "src/core/helper/helper.test.ts",
-      "src/core/helper/helperSsh.test.ts",
+      "src/core/workMode/workMode.test.ts",
+      "src/core/workMode/workModeSsh.test.ts",
       "src/core/placed/placedComputers.test.ts",
       "src/main/shell.test.ts",
     ],
@@ -634,7 +633,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   {
     owns: (path) =>
       path === "src/core/tasks/homeTaskProtocol.ts" ||
-      path === "src/core/tasks/homeCrewRecords.ts" ||
+      path === "src/core/tasks/homeStudioRecords.ts" ||
       path === "src/core/tasks/workPresentation.ts" ||
       path === "src/core/notifications.ts",
     readers: ["src/core/core.intelligence.test.ts", "src/core/core.projects.test.ts"],
@@ -675,7 +674,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/cardActions.merge.test.ts",
       "src/core/orchestrator/cardActions.test.ts",
       "src/core/orchestrator/cardAnnotations.test.ts",
-      "src/core/orchestrator/cardCaptainInput.test.ts",
+      "src/core/orchestrator/cardPersonInput.test.ts",
       "src/core/orchestrator/cardDrafts.test.ts",
       "src/core/orchestrator/cardEmit.test.ts",
       "src/core/orchestrator/cardEvidence.quiet.test.ts",
@@ -693,22 +692,22 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/cardSignOff.test.ts",
       "src/core/orchestrator/cardThreads.test.ts",
       "src/core/orchestrator/chosenAnswer.test.ts",
-      "src/core/orchestrator/crewSessions.reopen.test.ts",
-      "src/core/orchestrator/crewSupervisor.doors.test.ts",
-      "src/core/orchestrator/crewSupervisor.ended.test.ts",
-      "src/core/orchestrator/crewTurns.workspace.test.ts",
-      "src/core/orchestrator/crewmateCards.test.ts",
+      "src/core/orchestrator/studioSessions.reopen.test.ts",
+      "src/core/orchestrator/studioSupervisor.doors.test.ts",
+      "src/core/orchestrator/studioSupervisor.ended.test.ts",
+      "src/core/orchestrator/studioTurns.workspace.test.ts",
+      "src/core/orchestrator/helperCards.test.ts",
       "src/core/orchestrator/doneClose.test.ts",
-      "src/core/orchestrator/firstmateAgent.actions.test.ts",
-      "src/core/orchestrator/firstmateAgent.context.test.ts",
-      "src/core/orchestrator/firstmateAgent.flagship.test.ts",
-      "src/core/orchestrator/firstmateAgent.lane.test.ts",
-      "src/core/orchestrator/firstmateAgent.reply.test.ts",
-      "src/core/orchestrator/firstmateAgent.seat.test.ts",
-      "src/core/orchestrator/firstmateAgent.tools.test.ts",
-      "src/core/orchestrator/firstmateAgent.turns.test.ts",
-      "src/core/orchestrator/firstmateRunout.test.ts",
-      "src/core/orchestrator/firstmateSpentAttempt.test.ts",
+      "src/core/orchestrator/gmAgent.actions.test.ts",
+      "src/core/orchestrator/gmAgent.context.test.ts",
+      "src/core/orchestrator/gmAgent.flagship.test.ts",
+      "src/core/orchestrator/gmAgent.lane.test.ts",
+      "src/core/orchestrator/gmAgent.reply.test.ts",
+      "src/core/orchestrator/gmAgent.seat.test.ts",
+      "src/core/orchestrator/gmAgent.tools.test.ts",
+      "src/core/orchestrator/gmAgent.turns.test.ts",
+      "src/core/orchestrator/gmRunout.test.ts",
+      "src/core/orchestrator/gmSpentAttempt.test.ts",
       "src/core/orchestrator/hostCards.test.ts",
       "src/core/orchestrator/idleLadder.served.test.ts",
       "src/core/orchestrator/idleLadder.waits.test.ts",
@@ -758,7 +757,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "tests/eval-host-runbooks.test.ts",
       "tests/export-human-supervision.test.ts",
       "tests/reader-offer-eval.test.ts",
-      "tests/replay-captain-session.test.ts",
+      "tests/replay-person-session.test.ts",
       "tests/replay-claude-session.test.ts",
       "tests/replay-command-calls.test.ts",
       "tests/replay-gate-catches-lint.test.ts",
@@ -787,7 +786,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/cardActions.merge.test.ts",
       "src/core/orchestrator/cardActions.test.ts",
       "src/core/orchestrator/cardAnnotations.test.ts",
-      "src/core/orchestrator/cardCaptainInput.test.ts",
+      "src/core/orchestrator/cardPersonInput.test.ts",
       "src/core/orchestrator/cardDrafts.test.ts",
       "src/core/orchestrator/cardEmit.test.ts",
       "src/core/orchestrator/cardEvidence.quiet.test.ts",
@@ -809,29 +808,29 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/carefulRepair.test.ts",
       "src/core/orchestrator/changePresentations.test.ts",
       "src/core/orchestrator/chosenAnswer.test.ts",
-      "src/core/orchestrator/crewCounts.reads.test.ts",
-      "src/core/orchestrator/crewSessions.leftModel.test.ts",
-      "src/core/orchestrator/crewSessions.leftModelThere.test.ts",
-      "src/core/orchestrator/crewSessions.reopen.test.ts",
-      "src/core/orchestrator/crewSessions.reopenUseOn.test.ts",
-      "src/core/orchestrator/crewSessions.useOnWait.test.ts",
-      "src/core/orchestrator/crewSupervisor.doors.test.ts",
-      "src/core/orchestrator/crewSupervisor.ended.test.ts",
-      "src/core/orchestrator/crewTurns.crashHeld.test.ts",
-      "src/core/orchestrator/crewTurns.workspace.test.ts",
-      "src/core/orchestrator/crewmateCards.test.ts",
+      "src/core/orchestrator/studioCounts.reads.test.ts",
+      "src/core/orchestrator/studioSessions.leftModel.test.ts",
+      "src/core/orchestrator/studioSessions.leftModelThere.test.ts",
+      "src/core/orchestrator/studioSessions.reopen.test.ts",
+      "src/core/orchestrator/studioSessions.reopenUseOn.test.ts",
+      "src/core/orchestrator/studioSessions.useOnWait.test.ts",
+      "src/core/orchestrator/studioSupervisor.doors.test.ts",
+      "src/core/orchestrator/studioSupervisor.ended.test.ts",
+      "src/core/orchestrator/studioTurns.crashHeld.test.ts",
+      "src/core/orchestrator/studioTurns.workspace.test.ts",
+      "src/core/orchestrator/helperCards.test.ts",
       "src/core/orchestrator/doneClose.test.ts",
       "src/core/orchestrator/externalMerge.test.ts",
-      "src/core/orchestrator/firstmateAgent.actions.test.ts",
-      "src/core/orchestrator/firstmateAgent.context.test.ts",
-      "src/core/orchestrator/firstmateAgent.flagship.test.ts",
-      "src/core/orchestrator/firstmateAgent.lane.test.ts",
-      "src/core/orchestrator/firstmateAgent.reply.test.ts",
-      "src/core/orchestrator/firstmateAgent.seat.test.ts",
-      "src/core/orchestrator/firstmateAgent.tools.test.ts",
-      "src/core/orchestrator/firstmateAgent.turns.test.ts",
-      "src/core/orchestrator/firstmateRunout.test.ts",
-      "src/core/orchestrator/firstmateSpentAttempt.test.ts",
+      "src/core/orchestrator/gmAgent.actions.test.ts",
+      "src/core/orchestrator/gmAgent.context.test.ts",
+      "src/core/orchestrator/gmAgent.flagship.test.ts",
+      "src/core/orchestrator/gmAgent.lane.test.ts",
+      "src/core/orchestrator/gmAgent.reply.test.ts",
+      "src/core/orchestrator/gmAgent.seat.test.ts",
+      "src/core/orchestrator/gmAgent.tools.test.ts",
+      "src/core/orchestrator/gmAgent.turns.test.ts",
+      "src/core/orchestrator/gmRunout.test.ts",
+      "src/core/orchestrator/gmSpentAttempt.test.ts",
       "src/core/orchestrator/holdRules.test.ts",
       "src/core/orchestrator/hostCards.test.ts",
       "src/core/orchestrator/idleLadder.served.test.ts",
@@ -889,10 +888,10 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "tests/direction-lifecycle-eval.test.ts",
       "tests/eval-host-runbooks.test.ts",
       "tests/export-human-supervision.test.ts",
-      "tests/firstmate-fixed-context.test.ts",
+      "tests/gm-fixed-context.test.ts",
       "tests/generate-self-source.test.ts",
       "tests/reader-offer-eval.test.ts",
-      "tests/replay-captain-session.test.ts",
+      "tests/replay-person-session.test.ts",
       "tests/replay-claude-session.test.ts",
       "tests/replay-command-calls.test.ts",
       "tests/replay-gate-catches-lint.test.ts",
@@ -911,10 +910,10 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) => path === "src/core/placed/placedLedger.ts",
     readers: ["src/core/placed/placedClaude.contract.test.ts"],
   },
-  // A program's parts get their briefs through tests/helpers/crewHarness.ts.
+  // A program's parts get their briefs through tests/helpers/studioHarness.ts.
   {
     owns: (path) => path === "src/core/program/programRunner.ts",
-    readers: ["src/core/orchestrator/crewPrograms.test.ts"],
+    readers: ["src/core/orchestrator/studioPrograms.test.ts"],
   },
   // A placed computer's copies and sessions run under tests/helpers/placedHome.ts.
   {
@@ -926,7 +925,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) => path === "src/core/placed/placedCopies.ts",
     readers: ["src/core/placed/placedSignIns.test.ts"],
   },
-  // A batch's last look, which waits for a crewmate's answer to the captain's words, runs
+  // A batch's last look, which waits for a helper's answer to the person's words, runs
   // under tests/helpers/ownBatchesHome.ts, three hops from the tests of those words.
   {
     owns: (path) => path === "src/core/batches/merge.ts",
@@ -962,11 +961,11 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/devices/pairingPresentation.test.ts",
       "src/core/devices/reachAnother.test.ts",
       "src/core/devices/relay.test.ts",
-      "src/core/helper/fromHome.test.ts",
-      "src/core/helper/helper.test.ts",
-      "src/core/helper/helperSsh.test.ts",
-      "src/core/helper/signIns.test.ts",
-      "src/core/helper/windowKept.test.ts",
+      "src/core/workMode/fromHome.test.ts",
+      "src/core/workMode/workMode.test.ts",
+      "src/core/workMode/workModeSsh.test.ts",
+      "src/core/workMode/signIns.test.ts",
+      "src/core/workMode/windowKept.test.ts",
       "src/core/homeMove/homeMove.test.ts",
       "src/core/homeMove/reach.test.ts",
       "src/core/homeMove/resume.test.ts",
@@ -1002,9 +1001,9 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "tests/browser/devices-ubuntu-update-questions.test.tsx",
       "tests/browser/devices-ubuntu-update-uncertain.test.tsx",
       "tests/browser/devices-ubuntu-update.test.tsx",
-      "tests/browser/first-mates-cannot-control.test.tsx",
-      "tests/browser/first-mates-row-take-over.test.tsx",
-      "tests/browser/first-mates-shown-row.test.tsx",
+      "tests/browser/gms-cannot-control.test.tsx",
+      "tests/browser/gms-row-take-over.test.tsx",
+      "tests/browser/gms-shown-row.test.tsx",
       "tests/browser/settings-tabs-still.test.tsx",
       "tests/browser/welcome-set-up-there-leave.test.tsx",
       "tests/browser/welcome-set-up-there.test.tsx",
@@ -1016,31 +1015,31 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/devices/computerUpdate.test.ts",
       "src/core/devices/computerUpdateDownload.test.ts",
       "src/core/devices/computerUpdateTrial.test.ts",
-      "src/core/devices/firstMates.test.ts",
+      "src/core/devices/gms.test.ts",
       "src/core/devices/homeRoutes.test.ts",
       "src/core/devices/joinCommand.test.ts",
       "src/core/devices/joinedHome.test.ts",
       "src/core/devices/reachAnother.test.ts",
       "src/core/devices/remoteLoginUbuntu.test.ts",
       "src/core/devices/sshConnections.test.ts",
-      "src/core/helper/background.test.ts",
-      "src/core/helper/cleanUp.test.ts",
-      "src/core/helper/connect.test.ts",
-      "src/core/helper/fromHome.test.ts",
-      "src/core/helper/fromWindow.test.ts",
-      "src/core/helper/helper.test.ts",
-      "src/core/helper/helperSsh.test.ts",
-      "src/core/helper/moveWork.test.ts",
-      "src/core/helper/words.test.ts",
-      "src/core/helper/workRecordHeld.test.ts",
-      "src/core/helper/workSetup.test.ts",
+      "src/core/workMode/background.test.ts",
+      "src/core/workMode/cleanUp.test.ts",
+      "src/core/workMode/connect.test.ts",
+      "src/core/workMode/fromHome.test.ts",
+      "src/core/workMode/fromWindow.test.ts",
+      "src/core/workMode/workMode.test.ts",
+      "src/core/workMode/workModeSsh.test.ts",
+      "src/core/workMode/moveWork.test.ts",
+      "src/core/workMode/words.test.ts",
+      "src/core/workMode/workRecordHeld.test.ts",
+      "src/core/workMode/workSetup.test.ts",
       "src/core/homeMove/homeMove.test.ts",
       "src/core/homeMove/secrets.test.ts",
       "src/core/homeMove/space.test.ts",
       "src/core/placed/placedComputers.test.ts",
       "src/core/standby/stepDown.test.ts",
       "src/main/reset/workHome.test.ts",
-      "src/main/shell.firstMates.test.ts",
+      "src/main/shell.gms.test.ts",
       "src/main/shell.localWindow.test.ts",
       "src/main/shell.signIn.test.ts",
       "src/main/shell.test.ts",
@@ -1051,8 +1050,8 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/main/view/viewTakeOver.test.ts",
       "src/renderer/src/app/LastTurn.test.tsx",
       "src/renderer/src/app/WorkSetupNotice.test.tsx",
-      "src/renderer/src/app/firstMateSearchRows.test.ts",
-      "src/renderer/src/app/firstMateWords.test.ts",
+      "src/renderer/src/app/gmSearchRows.test.ts",
+      "src/renderer/src/app/gmWords.test.ts",
       "src/renderer/src/app/store.minimize.test.ts",
       "src/renderer/src/app/store.reconnect.test.ts",
       "src/renderer/src/attachments/viewFiles.property.test.ts",
@@ -1063,7 +1062,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "tests/browser/card-overlay-arm.test.tsx",
       "tests/browser/card-overlay-shape.test.tsx",
       "tests/browser/card-press-input.test.tsx",
-      "tests/browser/crew-remote-away.test.tsx",
+      "tests/browser/studio-remote-away.test.tsx",
       "tests/browser/devices-tab-add-pending.test.tsx",
       "tests/browser/devices-tab-add-windows.test.tsx",
       "tests/browser/devices-tab-add.test.tsx",
@@ -1088,9 +1087,9 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "tests/browser/devices-ubuntu-update-uncertain.test.tsx",
       "tests/browser/devices-ubuntu-update.test.tsx",
       "tests/browser/first-launch-choices.test.tsx",
-      "tests/browser/first-mates-cannot-control.test.tsx",
-      "tests/browser/first-mates-row-take-over.test.tsx",
-      "tests/browser/first-mates-shown-row.test.tsx",
+      "tests/browser/gms-cannot-control.test.tsx",
+      "tests/browser/gms-row-take-over.test.tsx",
+      "tests/browser/gms-shown-row.test.tsx",
       "tests/browser/integrations-mcp-refill-late.test.tsx",
       "tests/browser/integrations-mcp-refill-left-settings.test.tsx",
       "tests/browser/integrations-mcp-refill-older-home.test.tsx",
@@ -1104,24 +1103,24 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "tests/browser/work-notice-folds.test.tsx",
     ],
   },
-  // Card lifecycle cases drive the delivery judgment through the first-mate harness.
+  // Card lifecycle cases drive the delivery judgment through the gm harness.
   {
     owns: (path) => path === "src/core/orchestrator/answerDelivery.ts",
-    readers: ["src/core/orchestrator/firstmateAgent.deliveryCards.test.ts"],
+    readers: ["src/core/orchestrator/gmAgent.deliveryCards.test.ts"],
   },
-  // These tests pin refusals that cardLint.ts words and reach it only through the first
-  // mate's or the crew's harness, past the import walk: a reworded refusal of a first
-  // mate's card beside a crewmate's card passed its branch check and failed merge batch
-  // #2659 (INF-16917). Its own test pins only some of the same words.
+  // These tests pin refusals that cardLint.ts words and reach it only through the 
+  // GM's or the studio's harness, past the import walk: a reworded refusal of a 
+  // GM's card beside a helper's card passed its branch check and failed merge batch
+  // #2659. Its own test pins only some of the same words.
   {
     owns: (path) => path === "src/core/pi/cardLint.ts",
     readers: [
       "src/core/orchestrator/cardActions.merge.test.ts",
-      "src/core/orchestrator/crewmateCards.completion.test.ts",
-      "src/core/orchestrator/firstmateAgent.actions.test.ts",
-      "src/core/orchestrator/firstmateAgent.capture.test.ts",
-      "src/core/orchestrator/firstmateAgent.delivery.test.ts",
-      "src/core/orchestrator/firstmateAgent.deliveryCards.test.ts",
+      "src/core/orchestrator/helperCards.completion.test.ts",
+      "src/core/orchestrator/gmAgent.actions.test.ts",
+      "src/core/orchestrator/gmAgent.capture.test.ts",
+      "src/core/orchestrator/gmAgent.delivery.test.ts",
+      "src/core/orchestrator/gmAgent.deliveryCards.test.ts",
     ],
   },
   // src/shared/cards.ts re-exports what a card's footer click carries from
@@ -1131,7 +1130,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   {
     owns: (path) => path === "src/shared/cardAnswers.ts",
     readers: [
-      "src/core/axi/captainCommands.test.ts",
+      "src/core/axi/personCommands.test.ts",
       "src/core/claude/claudeToolSurface.test.ts",
       "src/core/connection/cardCompatibility.test.ts",
       "src/core/connection/livePushes.test.ts",
@@ -1142,11 +1141,11 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/decisions/correctionCases.test.ts",
       "src/core/firstRun.test.ts",
       "src/core/orchestrator/answeredQuestion.bounded.test.ts",
-      "src/core/orchestrator/answeredQuestion.crew.test.ts",
+      "src/core/orchestrator/answeredQuestion.studio.test.ts",
       "src/core/orchestrator/answeredQuestion.test.ts",
       "src/core/orchestrator/attachedFiles.test.ts",
-      "src/core/orchestrator/captainAllowances.test.ts",
-      "src/core/orchestrator/captainOverrides.checks.test.ts",
+      "src/core/orchestrator/personAllowances.test.ts",
+      "src/core/orchestrator/personOverrides.checks.test.ts",
       "src/core/orchestrator/cardActions.automatic.test.ts",
       "src/core/orchestrator/cardActions.browser.test.ts",
       "src/core/orchestrator/cardActions.carried.test.ts",
@@ -1156,7 +1155,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/cardActions.test.ts",
       "src/core/orchestrator/cardActions.wordsReader.test.ts",
       "src/core/orchestrator/cardAnnotations.test.ts",
-      "src/core/orchestrator/cardCaptainInput.test.ts",
+      "src/core/orchestrator/cardPersonInput.test.ts",
       "src/core/orchestrator/cardDecline.test.ts",
       "src/core/orchestrator/cardDrafts.test.ts",
       "src/core/orchestrator/cardEmit.test.ts",
@@ -1168,40 +1167,40 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/cardThreads.test.ts",
       "src/core/orchestrator/chosenAnswer.test.ts",
       "src/core/orchestrator/costLimits.test.ts",
-      "src/core/orchestrator/crewBrief.context.test.ts",
-      "src/core/orchestrator/crewSteer.test.ts",
-      "src/core/orchestrator/crewSupervisor.doors.test.ts",
-      "src/core/orchestrator/crewSupervisor.ended.test.ts",
-      "src/core/orchestrator/crewToolHooks.test.ts",
-      "src/core/orchestrator/crewTurns.failures.test.ts",
-      "src/core/orchestrator/crewWatch.quiet.test.ts",
-      "src/core/orchestrator/crewmateCards.completion.test.ts",
-      "src/core/orchestrator/crewmateCards.emit.test.ts",
-      "src/core/orchestrator/crewmateCards.mergeCard.test.ts",
-      "src/core/orchestrator/crewmateCards.reworkHold.test.ts",
-      "src/core/orchestrator/crewmateCards.storyNote.test.ts",
-      "src/core/orchestrator/crewmateCards.test.ts",
+      "src/core/orchestrator/studioBrief.context.test.ts",
+      "src/core/orchestrator/studioSteer.test.ts",
+      "src/core/orchestrator/studioSupervisor.doors.test.ts",
+      "src/core/orchestrator/studioSupervisor.ended.test.ts",
+      "src/core/orchestrator/studioToolHooks.test.ts",
+      "src/core/orchestrator/studioTurns.failures.test.ts",
+      "src/core/orchestrator/studioWatch.quiet.test.ts",
+      "src/core/orchestrator/helperCards.completion.test.ts",
+      "src/core/orchestrator/helperCards.emit.test.ts",
+      "src/core/orchestrator/helperCards.mergeCard.test.ts",
+      "src/core/orchestrator/helperCards.reworkHold.test.ts",
+      "src/core/orchestrator/helperCards.storyNote.test.ts",
+      "src/core/orchestrator/helperCards.test.ts",
       "src/core/orchestrator/declaredCloses.reader.test.ts",
       "src/core/orchestrator/directionsHeard.test.ts",
       "src/core/orchestrator/endedCardAnswers.test.ts",
       "src/core/orchestrator/feedbackReply.test.ts",
-      "src/core/orchestrator/firstmateAgent.actions.test.ts",
-      "src/core/orchestrator/firstmateAgent.answerCount.test.ts",
-      "src/core/orchestrator/firstmateAgent.capture.test.ts",
-      "src/core/orchestrator/firstmateAgent.cardHeldStart.test.ts",
-      "src/core/orchestrator/firstmateAgent.context.test.ts",
-      "src/core/orchestrator/firstmateAgent.delivery.test.ts",
-      "src/core/orchestrator/firstmateAgent.deliveryCards.test.ts",
-      "src/core/orchestrator/firstmateAgent.flagship.test.ts",
-      "src/core/orchestrator/firstmateAgent.handoffs.test.ts",
-      "src/core/orchestrator/firstmateAgent.knowledge.test.ts",
-      "src/core/orchestrator/firstmateAgent.lane.test.ts",
-      "src/core/orchestrator/firstmateAgent.provenance.test.ts",
-      "src/core/orchestrator/firstmateAgent.seat.test.ts",
-      "src/core/orchestrator/firstmateAgent.tools.test.ts",
-      "src/core/orchestrator/firstmateAgent.turns.test.ts",
-      "src/core/orchestrator/firstmatePictures.test.ts",
-      "src/core/orchestrator/firstmateSpentAttempt.test.ts",
+      "src/core/orchestrator/gmAgent.actions.test.ts",
+      "src/core/orchestrator/gmAgent.answerCount.test.ts",
+      "src/core/orchestrator/gmAgent.capture.test.ts",
+      "src/core/orchestrator/gmAgent.cardHeldStart.test.ts",
+      "src/core/orchestrator/gmAgent.context.test.ts",
+      "src/core/orchestrator/gmAgent.delivery.test.ts",
+      "src/core/orchestrator/gmAgent.deliveryCards.test.ts",
+      "src/core/orchestrator/gmAgent.flagship.test.ts",
+      "src/core/orchestrator/gmAgent.handoffs.test.ts",
+      "src/core/orchestrator/gmAgent.knowledge.test.ts",
+      "src/core/orchestrator/gmAgent.lane.test.ts",
+      "src/core/orchestrator/gmAgent.provenance.test.ts",
+      "src/core/orchestrator/gmAgent.seat.test.ts",
+      "src/core/orchestrator/gmAgent.tools.test.ts",
+      "src/core/orchestrator/gmAgent.turns.test.ts",
+      "src/core/orchestrator/gmPictures.test.ts",
+      "src/core/orchestrator/gmSpentAttempt.test.ts",
       "src/core/orchestrator/hostOps.test.ts",
       "src/core/orchestrator/idleLadder.mergeLine.test.ts",
       "src/core/orchestrator/idleLadder.test.ts",
@@ -1312,7 +1311,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "tests/phone-card-readiness.test.ts",
       "tests/phone-reading-note.test.ts",
       "tests/phone-scene-projection.test.ts",
-      "tests/replay-captain-session.test.ts",
+      "tests/replay-person-session.test.ts",
       "tests/replay-claude-session.test.ts",
       "tests/replay-gate-catches-lint.test.ts",
       "tests/replay-gate-catches-lock-refusal.test.ts",
@@ -1345,11 +1344,11 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       path === "src/core/storage/computerDictation.ts",
     readers: ["src/main/shell.dictation.test.ts"],
   },
-  // The crewmate wake words quote the override sentences the wakes take
+  // The helper wake words quote the override sentences the wakes take
   // from the shared holds module.
   {
     owns: (path) => path === "src/shared/holds.ts",
-    readers: ["src/core/orchestrator/wakes.words.crewmate.test.ts"],
+    readers: ["src/core/orchestrator/wakes.words.helper.test.ts"],
   },
   // The GitLab review runs through tests/helpers/prCiHarness.ts, which
   // reaches the publication's repository three hops away.
@@ -1369,11 +1368,11 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/storage/settingsMigrations.test.ts",
     ],
   },
-  // These four tests pin the exact arguments a card reply passes to the first
-  // mate, through tests/helpers/crewHarness.ts (a hub over TWO_HOP_IMPORTER_CAP).
+  // These four tests pin the exact arguments a card reply passes to the 
+  // GM, through tests/helpers/studioHarness.ts (a hub over TWO_HOP_IMPORTER_CAP).
   {
     owns: (path) =>
-      /^src\/core\/orchestrator\/(cardActions|crewSupervisorOptions|firstmateAgent|firstmateContext|projectFilter)\.ts$/.test(
+      /^src\/core\/orchestrator\/(cardActions|studioSupervisorOptions|gmAgent|gmContext|projectFilter)\.ts$/.test(
         path,
       ),
     readers: [
@@ -1383,28 +1382,28 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/starts.queued.test.ts",
     ],
   },
-  // The automatic decision tests reach the decision owner through the crew harness.
+  // The automatic decision tests reach the decision owner through the studio harness.
   {
     owns: (path) => path === "src/core/orchestrator/cardDecisionActions.ts",
     readers: ["src/core/orchestrator/cardActions.automatic.test.ts"],
   },
-  // INF-9437's audit, the captain's pick "1. Four reach rows" (the `*Tool.ts`
-  // widening sits above): firstmateTools.ts reaches firstmateAgent.actions.test.ts
+  // An earlier task's audit, the person's pick "1. Four reach rows" (the `*Tool.ts`
+  // widening sits above): gmTools.ts reaches gmAgent.actions.test.ts
   // through three hops, mac-unit-gates.test.ts globs every test file, and
   // core.capture.test.ts boots the whole core.
   {
-    owns: (path) => path === "src/core/orchestrator/firstmateTools.ts",
-    readers: ["src/core/orchestrator/firstmateAgent.actions.test.ts"],
+    owns: (path) => path === "src/core/orchestrator/gmTools.ts",
+    readers: ["src/core/orchestrator/gmAgent.actions.test.ts"],
   },
-  // The first mate's line without a body, and its write on someone else's card, are checked on the
-  // real host, through tests/helpers/firstmateHarness.ts (a hub over TWO_HOP_IMPORTER_CAP).
+  // The GM's line without a body, and its write on someone else's card, are checked on the
+  // real host, through tests/helpers/gmHarness.ts (a hub over TWO_HOP_IMPORTER_CAP).
   {
     owns: (path) =>
       path === "src/core/orchestrator/cardThreads.ts" ||
-      path === "src/core/orchestrator/firstmateLine.ts" ||
-      path === "src/core/orchestrator/firstmateTools.ts" ||
+      path === "src/core/orchestrator/gmLine.ts" ||
+      path === "src/core/orchestrator/gmTools.ts" ||
       path === "src/core/orchestrator/cardMutationText.ts",
-    readers: ["src/core/orchestrator/firstmateLine.bounded.test.ts"],
+    readers: ["src/core/orchestrator/gmLine.bounded.test.ts"],
   },
   {
     owns: (path) => VITEST_FILE.test(path),
@@ -1422,7 +1421,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   {
     owns: (path, root) => moduleImports(root, CORE_INDEX).has(path),
     readers: [
-      "src/core/axi/captainCommands.test.ts",
+      "src/core/axi/personCommands.test.ts",
       "src/core/core.boot.projectFiles.test.ts",
       "src/core/core.boot.test.ts",
       "src/core/core.computersReadingsName.test.ts",
@@ -1457,12 +1456,12 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "tests/window-loads-no-core.test.ts",
     ],
   },
-  // INF-10224's audit, the captain's pick "1. Six reach rows for tests that read
+  // An earlier task's audit, the person's pick "1. Six reach rows for tests that read
   // files at run time" (repo rule). Each row names the late fault it answers.
   //
   // The appearance save test reaches the look's slice only through the shell
   // store, a hub over TWO_HOP_IMPORTER_CAP: a change to when a save settles
-  // passed its branch check and failed merge batch #626 (INF-9347).
+  // passed its branch check and failed merge batch #626.
   {
     owns: (path) => path === "src/renderer/src/app/appearance.ts",
     readers: ["src/renderer/src/app/appearance.test.ts"],
@@ -1470,26 +1469,26 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   // The Linux native modules test loads electron-builder, whose builder-util
   // installs source-map-support for its whole worker, after which the statement
   // census names compiled lines: merge batch #626 failed on statement-check.test.ts
-  // after a change edited only the first (INF-9098). vitest.config.ts now runs the
+  // after a change edited only the first. vitest.config.ts now runs the
   // first in a process of its own, so a change to that config reaches the census too.
   {
     owns: (path) => path === "tests/linux-native-modules.test.ts" || path === "vitest.config.ts",
     includeTests: true,
     readers: ["tests/statement-check.test.ts"],
   },
-  // The first mate capture test pins refusal words its tools build through
+  // The GM capture test pins refusal words its tools build through
   // askAttribution.ts and refusalList.ts, three hops or more away: a reworded
-  // origin refusal failed merge batch #626 (INF-9109).
+  // origin refusal failed merge batch #626.
   {
     owns: (path) =>
       path === "src/shared/refusalList.ts" ||
       path === "src/core/orchestrator/askAttribution.ts" ||
       /^src\/core\/pi\/[a-zA-Z]+Tools?\.ts$/.test(path),
-    readers: ["src/core/orchestrator/firstmateAgent.capture.test.ts"],
+    readers: ["src/core/orchestrator/gmAgent.capture.test.ts"],
   },
   // The secret task folder and ask status tests build the command process into one bundle and
   // forks it, so every file the bundle inlines is read at run time: a change that
-  // pulled SQLite into the bundle failed merge batch #338 (INF-8265, repaired by INF-8390).
+  // pulled SQLite into the bundle failed merge batch #338 (repaired by an earlier task).
   {
     owns: (path, root) => axiProcessBundle(root).has(path),
     readers: ["src/core/axi/secretTaskFolder.test.ts", "src/core/axi/secretAskStatus.test.ts"],
@@ -1555,9 +1554,9 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) => path === "src/core/secrets/vault.ts",
     readers: ["src/core/secrets/settings.test.ts"],
   },
-  // The Dec 21 audit (INF-16338): late faults in tests the import walk drops. @shared/keyboard
+  // The Dec 21 audit: late faults in tests the import walk drops. @shared/keyboard
   // has 26 test importers, one over TWO_HOP_IMPORTER_CAP, so the command table's own tests are
-  // linked by name (INF-14512, INF-15064).
+  // linked by name.
   {
     owns: (path) => path === "src/shared/keyboardCommands.ts",
     readers: [
@@ -1565,19 +1564,19 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/renderer/src/settings/keyboardLayers.test.ts",
     ],
   },
-  // CrewmateCards' own test reaches it only through a helper 263 tests import (INF-14947).
+  // HelperCards' own test reaches it only through a helper 263 tests import.
   {
-    owns: (path) => path === "src/core/orchestrator/crewmateCards.ts",
-    readers: ["src/core/orchestrator/crewmateCards.test.ts"],
+    owns: (path) => path === "src/core/orchestrator/helperCards.ts",
+    readers: ["src/core/orchestrator/helperCards.test.ts"],
   },
   // A started core serves the words the command switch chooses, four imports away through
-  // index.ts and services.ts, and this test pins one of them (INF-16309, merge batch #2794).
+  // index.ts and services.ts, and this test pins one of them (merge batch #2794).
   {
     owns: (path) => path === "src/core/axi/appToolSwitch.ts",
     readers: ["src/core/core.lineWait.test.ts"],
   },
   // The card tool refuses an unknown Settings section by listing the ones this file names,
-  // three imports away through settingsPlaces.ts (INF-17177, merge batch #2794).
+  // three imports away through settingsPlaces.ts (merge batch #2794).
   {
     owns: (path) => path === "src/shared/showActions.ts",
     readers: ["src/core/pi/cardTool.test.ts"],

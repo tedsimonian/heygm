@@ -12,7 +12,7 @@ import { INTEGRATIONS_MCP_WORDS } from "../../src/shared/integrations";
 import { DISCORD_STAND_IN as S, serveDiscord } from "../helpers/discordStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import { handoverCard, leaveSettings, offeredCard } from "./handoverCards";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { launchSecrets } from "./secretsHarness";
@@ -33,7 +33,7 @@ test.afterEach(async () => {
  * the token goes only to the home and into Secrets, the setup offers the
  * invite link and Check now, the row lists the bot's servers, a refused
  * token signs the row out until a new one is pasted, removal says
- * to reset the token in Discord, and the first mate's offer opens the setup
+ * to reset the token in Discord, and the GM's offer opens the setup
  * with nothing started).
  *
  * - Promised result: the Discord chip opens the setup, which states what
@@ -45,8 +45,8 @@ test.afterEach(async () => {
  *   link with the plan's permissions; Check now lists the server the bot
  *   was added to; the token is in no file Integrations writes; a token
  *   Discord stops taking signs the row out, and a new one typed under the
- *   row brings it back; the first
- *   mate's card opens the setup with nothing started; removing the row
+ *   row brings it back; the
+ *   GM's card opens the setup with nothing started; removing the row
  *   leaves the note that opens the Developer Portal.
  * - Data: the stand-in Discord (`tests/helpers/discordStandIn.ts`),
  *   reached in Discord's place through `HEYGM_DISCORD_URL`, for one
@@ -69,13 +69,13 @@ test("Discord connects a bot of the person's own from its setup by keys, and its
     const { app, page } = launched;
     await app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
     });
     const opened = () =>
-      app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+      app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
     const tab = settingsSection(page, "integrations");
     const setup = tab.locator("[data-integration-discord-setup]");
     const row = tab.locator('[data-integration-row="discord"]');
@@ -229,12 +229,12 @@ test("Discord connects a bot of the person's own from its setup by keys, and its
       expect(discord.requests.at(-1)?.authorization).toBe(`Bot ${next}`);
     });
 
-    await test.step("the first mate's card opens the setup with nothing started", async () => {
+    await test.step("the GM's card opens the setup with nothing started", async () => {
       const value = { kind: "discord" };
       const current = await page.evaluate(() => window.heygm.integrations.list());
       const offer = offeredCard("integration-add", value, current);
       await leaveSettings(page);
-      await askFirstmate(
+      await askGm(
         page,
         APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action: "integration-add", value }),
       );

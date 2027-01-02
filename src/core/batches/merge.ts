@@ -162,7 +162,7 @@ export class BatchMerges {
         this.host.label(repo, open),
         this.host.options.forgeFor(repo).place,
       );
-    // While the captain paused new batches, only the waited batch's own changes go up again. The
+    // While the person paused new batches, only the waited batch's own changes go up again. The
     // rest are named to the combine, never saved out of the line: whoever reads the record
     // meanwhile, a story confirmed for one of them included, still finds them waiting.
     await this.host.recombine(
@@ -176,7 +176,7 @@ export class BatchMerges {
 
   /**
    * Close the open batch's pull request where the project lives and read it back, for Try
-   * again on a merge still running (`replaceWaited`) and the captain's Stop (`control`).
+   * again on a merge still running (`replaceWaited`) and the person's Stop (`control`).
    * Once it reads closed, its branch goes and `after` saves the record without it, which is
    * answered. A pull request that merged meanwhile is followed as merged, and one gone from
    * this batch's address answers `ended`; a close the host refused or did not take keeps the
@@ -286,7 +286,7 @@ export class BatchMerges {
         this.host.save(repo.id, this.host.withCurrentApprovals(repo, record)),
         "none",
       );
-    // ...and no member's crewmate still owes an answer to the captain's newer words.
+    // ...and no member's helper still owes an answer to the person's newer words.
     const held = open.members.filter(
       (member) => this.host.options.guidanceHolds?.(member.taskId, member.head, repo) === true,
     );
@@ -405,12 +405,12 @@ export class BatchMerges {
   }
 
   /**
-   * The batch is ready to merge, and `held` are its members whose crewmates have not yet
-   * answered the captain's newer words (docs/forge.md, "Words to a change's crewmate"): nothing
+   * The batch is ready to merge, and `held` are its members whose helpers have not yet
+   * answered the person's newer words (docs/forge.md, "Words to a change's helper"): nothing
    * is sent, the batch keeps its version and records since when each waits, and the feed says
-   * so once. A member still waiting `WORDS_WAIT_MS` after that leaves the batch, the captain's
+   * so once. A member still waiting `WORDS_WAIT_MS` after that leaves the batch, the person's
    * answer on the plan (wait up to 30 minutes, then leave that change out), and the rest combine
-   * again without it; its kept merge puts it back in line once its crewmate answers.
+   * again without it; its kept merge puts it back in line once its helper answers.
    */
   private async waitForWords(
     repo: RepoView,
@@ -602,7 +602,7 @@ export class BatchMerges {
         );
     }
     await forge.deleteBranch?.(open.branch).catch(() => {});
-    // A change left out of this batch whose crewmate was told to rebuild on it, and whose
+    // A change left out of this batch whose helper was told to rebuild on it, and whose
     // rebuild does not stand since the batch merged without a change it was told about, reads
     // its place again: its left-out reason stands alone.
     this.host.options.settle([

@@ -10,13 +10,13 @@ import {
 } from "./i18n/said.ts";
 
 /**
- * Where a way names the crewmate's write where the project lives, which
- * `softHoldWords` fills with its reader's name for that write: a crewmate
+ * Where a way names the helper's write where the project lives, which
+ * `softHoldWords` fills with its reader's name for that write: a helper
  * served commands reads it as a command, everyone else as `github_write`.
  */
 const WRITE_SLOT = "{write}";
 
-export type HoldOwner = "captain" | "firstmate" | "crewmate" | "outside" | "nobody";
+export type HoldOwner = "person" | "gm" | "helper" | "outside" | "nobody";
 export type HoldAction =
   | "close"
   | "start"
@@ -31,11 +31,11 @@ export type HoldAction =
 
 /**
  * Every hold the app places on work, in one list, each with its level
- * (INF-242's plan, moves 2 and 3 of INF-484; docs/delivery-rigor.md, "The
- * holds"). A hold is `fixed` only when no word of the captain's changes
+ * (a plan, moves 2 and 3 of an earlier task; docs/delivery-rigor.md, "The
+ * holds"). A hold is `fixed` only when no word of the person's changes
  * what it rests on - a physical limit or a fact outside the app. One that
  * rests on a fact the app holds, on his own consent or on a number the app
- * made up is `soft`: his words, relayed by the first mate as one recorded
+ * made up is `soft`: his words, relayed by the GM as one recorded
  * override (`HoldOverride`), pass it. Which level a hold takes is a
  * judgment its author and reviewer make by the four questions, never a
  * lint; `scripts/holds.ts` in `pnpm check` only keeps this list, its sites
@@ -43,35 +43,35 @@ export type HoldAction =
  *
  * Each site cites its hold through `overridePasses`, `softHoldWords` or
  * `fixedHoldWords`, so a refusal names its kind and every kind here has a
- * site. A soft hold with `way` is passed by the captain's words another
+ * site. A soft hold with `way` is passed by the person's words another
  * way, which the refusal already names; every other soft hold is passed by
  * the override.
  */
 export const HOLDS = {
   "asks-first": {
     appliesWhen: ["merge"],
-    endedBy: ["captain"],
+    endedBy: ["person"],
     level: "soft",
     restsOn: "consent",
     name: "asking first",
   },
   decisions: {
     appliesWhen: ["close", "merge"],
-    endedBy: ["captain", "outside"],
+    endedBy: ["person", "outside"],
     level: "soft",
     restsOn: "record",
     name: "the open decisions",
   },
   waits: {
     appliesWhen: ["close", "merge"],
-    endedBy: ["crewmate", "outside", "firstmate"],
+    endedBy: ["helper", "outside", "gm"],
     level: "soft",
     restsOn: "record",
     name: "the waits",
   },
   parts: {
     appliesWhen: ["close", "merge"],
-    endedBy: ["crewmate"],
+    endedBy: ["helper"],
     level: "soft",
     restsOn: "record",
     name: "the open parts",
@@ -85,14 +85,14 @@ export const HOLDS = {
   },
   proof: {
     appliesWhen: ["close", "merge"],
-    endedBy: ["crewmate"],
+    endedBy: ["helper"],
     level: "soft",
     restsOn: "record",
     name: "the delivery proof",
   },
   "game-check": {
     appliesWhen: ["merge"],
-    endedBy: ["crewmate"],
+    endedBy: ["helper"],
     level: "soft",
     restsOn: "record",
     // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
@@ -100,14 +100,14 @@ export const HOLDS = {
   },
   story: {
     appliesWhen: ["publish", "merge"],
-    endedBy: ["crewmate"],
+    endedBy: ["helper"],
     level: "soft",
     restsOn: "consent",
     name: "the saved story",
   },
   escalation: {
     appliesWhen: ["escalate"],
-    endedBy: ["captain"],
+    endedBy: ["person"],
     level: "soft",
     restsOn: "made-up number",
     name: "the stronger-model limit",
@@ -115,7 +115,7 @@ export const HOLDS = {
   },
   "program-bound": {
     appliesWhen: ["file"],
-    endedBy: ["firstmate", "crewmate"],
+    endedBy: ["gm", "helper"],
     level: "soft",
     restsOn: "consent",
     name: "the program's bound",
@@ -123,7 +123,7 @@ export const HOLDS = {
   },
   "start-waits": {
     appliesWhen: ["start", "move"],
-    endedBy: ["firstmate", "crewmate", "outside", "captain"],
+    endedBy: ["gm", "helper", "outside", "person"],
     level: "soft",
     restsOn: "record",
     name: "a start's waits",
@@ -132,7 +132,7 @@ export const HOLDS = {
   // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
   "card-question": {
     appliesWhen: ["start"],
-    endedBy: ["captain", "firstmate"],
+    endedBy: ["person", "gm"],
     level: "soft",
     restsOn: "consent",
     name: "the open question card",
@@ -147,7 +147,7 @@ export const HOLDS = {
   },
   "cost-limit": {
     appliesWhen: ["run"],
-    endedBy: ["captain"],
+    endedBy: ["person"],
     level: "soft",
     restsOn: "consent",
     name: "the cost limit",
@@ -155,7 +155,7 @@ export const HOLDS = {
   // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
   "model-levels": {
     appliesWhen: ["start", "move"],
-    endedBy: ["captain"],
+    endedBy: ["person"],
     level: "soft",
     restsOn: "record",
     name: "the model levels",
@@ -164,7 +164,7 @@ export const HOLDS = {
   // i18n-exempt: hold words served to the agents in their soft-hold sentence, not shown to a person
   "kept-write": {
     appliesWhen: ["write"],
-    endedBy: ["captain"],
+    endedBy: ["person"],
     level: "soft",
     restsOn: "consent",
     name: "the kept write",
@@ -173,7 +173,7 @@ export const HOLDS = {
   // i18n-exempt: the merge refusal is served to agents in English
   "draft-review-only": {
     appliesWhen: ["merge"],
-    endedBy: ["captain"],
+    endedBy: ["person"],
     level: "soft",
     restsOn: "consent",
     name: "the review-only merge hold",
@@ -195,7 +195,7 @@ export const HOLDS = {
   },
   "sign-in": {
     appliesWhen: ["run"],
-    endedBy: ["captain"],
+    endedBy: ["person"],
     level: "fixed",
     restsOn: "outside fact",
     name: "the sign-in",
@@ -256,9 +256,9 @@ export type BranchCheckTarget = {
 };
 
 /**
- * The captain's one recorded override on a task: his own words, the soft
- * holds the first mate declared they pass, and how long - this version or
- * the task's life, the first mate's reading of his words. The app keeps the
+ * The person's one recorded override on a task: his own words, the soft
+ * holds the GM declared they pass, and how long - this version or
+ * the task's life, the GM's reading of his words. The app keeps the
  * words and never reads them; it checks only that each hold is soft and
  * that the turn carried his words.
  */
@@ -280,7 +280,7 @@ export type HoldOverride = {
   /** The verified request page when the exception was given. */
   prUrl?: string;
   /**
-   * The words are the captain's click on a merge (INF-1966): the completion
+   * The words are the person's click on a merge: the completion
    * card's merge, Merge when checks pass among its words, or an ordinary
    * request_merge card's. That click is his approval of the merge, kept
    * until the checks pass, not a general override. Older saved overrides
@@ -288,12 +288,12 @@ export type HoldOverride = {
    */
   mergeClick?: true;
   /**
-   * The words are the text of the captain's standing direction of the
-   * task's project, cited by its id (INF-7021), at the revision that was
-   * current and heard when the first mate cited it. The override stands
+   * The words are the text of the person's standing direction of the
+   * task's project, cited by its id, at the revision that was
+   * current and heard when the GM cited it. The override stands
    * only while that revision does: the host ends it once the direction is
-   * revised or retired (`CaptainOverrides.directionsChanged`), and the
-   * captain's own words replace it but never the other way round.
+   * revised or retired (`PersonOverrides.directionsChanged`), and the
+   * person's own words replace it but never the other way round.
    */
   direction?: { id: string; revision: number };
   at: number;
@@ -301,7 +301,7 @@ export type HoldOverride = {
 
 /**
  * An ordinary merge click approves only its scoped merge, never an
- * override (INF-3284). Explicit words and exception clicks remain separate.
+ * override. Explicit words and exception clicks remain separate.
  */
 export function mergeClickRefusal(words: string): string {
   return `Override refused: nothing was recorded. The words cited, "${words}", are the user's click on a merge: approval of that change at that version, not a general override. The app keeps that scoped approval and its accepted repairs until the checks pass; the click never passes the checks or any other hold. Only separately given words or an explicit exception choice can declare an override.`;
@@ -354,25 +354,25 @@ export function overridePasses(
 }
 
 /**
- * What `from` names to reuse the words of the override standing on a task
- * (INF-1582 finding 2): the first mate names more holds with the captain's
+ * What `from` names to reuse the words of the override standing on a task:
+ * the GM names more holds with the person's
  * one recorded sentence, so a second sentence is never asked for the same
  * go-ahead.
  */
 export const STANDING_WORDS_FROM = "standing";
 
 /**
- * The captain's click on a card's button as the words it records (INF-1582
+ * The person's click on a card's button as the words it records (an earlier task
  * finding 2): the button's words, the card they were on, and anything they
- * wrote beside the click. The same on every card, the first mate's and a
- * crewmate's, Merge anyway included.
+ * wrote beside the click. The same on every card, the GM's and a
+ * helper's, Merge anyway included.
  */
 export function choiceWords(label: string, cardTitle: string, written?: string): string {
   const said = written?.trim();
   return `${label}, on the card "${cardTitle}"${said ? `: ${said}` : ""}`;
 }
 
-/** The holds an override passes, in the captain's words: `the review and the checks`. */
+/** The holds an override passes, in the person's words: `the review and the checks`. */
 export function holdNames(kinds: readonly HoldKind[]): string {
   const names = kinds.flatMap((kind) => (HOLDS[kind] ? [HOLDS[kind].name] : []));
   return names.length <= 1
@@ -391,13 +391,13 @@ export function overrideWords(override: Pick<HoldOverride, "words" | "holds" | "
 }
 
 /**
- * The captain's standing override as a crewmate on the task is served it
- * (INF-1216): his words, what they pass and for how long. His words also
- * stand in for the crewmate's own consent asks they reach - the crewmate
+ * The person's standing override as a helper on the task is served it:
+ * his words, what they pass and for how long. His words also
+ * stand in for the helper's own consent asks they reach - the helper
  * judges which - while the asks that reach outside the task or need him
- * in person keep their own. `write` is the crewmate's name for its write
+ * in person keep their own. `write` is the helper's name for its write
  * where the project lives, `appTool("github_write")` from the core caller,
- * since a crewmate served commands reads that write as a command and this
+ * since a helper served commands reads that write as a command and this
  * shared module cannot import the words helper.
  */
 export function standingOverrideWords(
@@ -411,10 +411,10 @@ export function standingOverrideWords(
 
 /**
  * An override standing on a task this one is part of, as this task's
- * crewmate is served it (INF-1939 friction 5): a labeled fact, never this
- * task's own ask or consent. The captain's words reach the tasks they cover
- * through the first mate recording them on each (the captain's pick "Fact
- * only; first mate passes your words to each covered step").
+ * helper is served it: a labeled fact, never this
+ * task's own ask or consent. The person's words reach the tasks they cover
+ * through the GM recording them on each (the person's pick "Fact
+ * only; GM passes your words to each covered step").
  */
 export function inheritedOverrideWords(
   override: Pick<HoldOverride, "words" | "holds" | "until">,
@@ -424,7 +424,7 @@ export function inheritedOverrideWords(
   return `Inherited, not this task's ask: the user's standing override on ${from.key} "${from.title}", the task this one is part of${passes ? ` (it passes ${passes} on that task)` : ""}: "${override.words}". It passes no hold and stands in for no consent ask on this task. Where their words cover this task, the GM records them on it.`;
 }
 
-/** What the reviewer of a change is served while the captain's override stands on it (INF-1216). */
+/** What the reviewer of a change is served while the person's override stands on it. */
 export function reviewerOverrideWords(
   override: Pick<HoldOverride, "words" | "holds" | "until">,
 ): string {
@@ -434,31 +434,31 @@ export function reviewerOverrideWords(
 }
 
 /**
- * What a crewmate is served beside a standing override whose words are a
- * direction's (INF-7021): it lasts only while that direction's revision does.
+ * What a helper is served beside a standing override whose words are a
+ * direction's: it lasts only while that direction's revision does.
  */
 export function directionOverrideWords(direction: NonNullable<HoldOverride["direction"]>): string {
-  // i18n-exempt: served to a crewmate, never shown to a person
+  // i18n-exempt: served to a helper, never shown to a person
   return `These words are the user's direction d:${direction.id}, revision ${direction.revision}: the override ends when that direction is revised or retired.`;
 }
 
-/** What a crewmate is served when the direction its standing override cited changes (INF-7021). */
+/** What a helper is served when the direction its standing override cited changes. */
 export function directionOverrideEndedWords(
   override: Pick<HoldOverride, "holds"> & { direction: NonNullable<HoldOverride["direction"]> },
 ): string {
-  // i18n-exempt: served to a crewmate, never shown to a person
+  // i18n-exempt: served to a helper, never shown to a person
   return `The user's direction d:${override.direction.id} was revised or retired, so the standing override on this task that cited it ended: ${holdNames(override.holds)} hold again, and its words no longer stand in for your consent asks.`;
 }
 
-/** What a crewmate is served when the captain takes his override back (INF-1216). */
+/** What a helper is served when the person takes his override back. */
 export function overrideTakenBackWords(override: Pick<HoldOverride, "holds">): string {
   return `The user took back their standing override on this task: ${holdNames(override.holds)} hold again, and their earlier words no longer stand in for your consent asks.`;
 }
 
 /**
- * Each hold an override can pass, as the captain reads it on the task's
- * record and a merge card's strip in their own language (INF-7021);
- * `HOLDS`' names stay the words the crew is served. A kind a later version
+ * Each hold an override can pass, as the person reads it on the task's
+ * record and a merge card's strip in their own language;
+ * `HOLDS`' names stay the words the studio is served. A kind a later version
  * retired, still on a saved override, reads as a retired hold.
  */
 const HOLD_SAID = {
@@ -507,7 +507,7 @@ export function overrideCellWords(holds: readonly OverridableHold[]): string {
 
 /**
  * `overrideWords` as the strip's override cell keeps it for rest, a fact
- * each window words in its own language; the captain's words stay as they
+ * each window words in its own language; the person's words stay as they
  * wrote them. Its list leaves out a retired hold beside one that still
  * holds, as `holdNames` does.
  */
@@ -523,21 +523,21 @@ export function overrideRestSaid(override: Pick<HoldOverride, "words" | "holds" 
 
 /**
  * The sentence a soft refusal ends with, naming the override for whoever
- * reads it: the first mate declares one on the captain's words; a crewmate
+ * reads it: the GM declares one on the person's words; a helper
  * only passes his words on. A hold with its own way names that way. A way
  * that names the write where the project lives names it as `write`: a
- * crewmate's site passes `appTool("github_write")`, while the first mate
- * reads the crewmate's tool by the name every record gives it.
+ * helper's site passes `appTool("github_write")`, while the GM
+ * reads the helper's tool by the name every record gives it.
  */
 export function softHoldWords(
   kind: Exclude<HoldKind, FixedHold>,
-  audience: "firstmate" | "crewmate",
+  audience: "gm" | "helper",
   write = "github_write",
 ): string {
   const hold = HOLDS[kind];
   if ("way" in hold)
     return `Soft hold ${kind}: it passes when ${hold.way.replace(WRITE_SLOT, write)}.`;
-  return audience === "firstmate"
+  return audience === "gm"
     ? `Soft hold ${kind}: the user's own words pass it; when their words in this turn, or their reply or click on a card of the task or Helper tab line, pass it, declare it with update_task override (from cites one not in this turn).`
     : `Soft hold ${kind}: only the user's words pass it, relayed by the GM; if they gave them, in a reply, a click on your card's button or the Helper tab, report them, naming the card or the Helper tab they came in.`;
 }
@@ -548,10 +548,10 @@ export function fixedHoldWords(kind: FixedHold): string {
 }
 
 /**
- * The refusal of an override that names a hold it cannot pass (INF-762): a
- * fixed limit, which no one's word passes, or a soft hold the captain's
+ * The refusal of an override that names a hold it cannot pass: a
+ * fixed limit, which no one's word passes, or a soft hold the person's
  * words pass another way. Nothing is recorded, and the refusal ends with
- * each such hold's own sentence, so the first mate reads the fact that
+ * each such hold's own sentence, so the GM reads the fact that
  * holds it. `undefined` when the override passes every hold named.
  */
 export function overrideRefusal(kinds: readonly HoldKind[]): string | undefined {
@@ -563,7 +563,7 @@ export function overrideRefusal(kinds: readonly HoldKind[]): string | undefined 
       ? `${kind} is a retired hold: nothing holds on it now, so leave it out.`
       : HOLDS[kind].level === "fixed"
         ? fixedHoldWords(kind as FixedHold)
-        : softHoldWords(kind as Exclude<HoldKind, FixedHold>, "firstmate"),
+        : softHoldWords(kind as Exclude<HoldKind, FixedHold>, "gm"),
   );
   return `Override refused: nothing was recorded. ${sentences.join(" ")}`;
 }
@@ -578,7 +578,7 @@ export function holdNamedIn(text: string): HoldKind | undefined {
 }
 
 /**
- * `text` with every hold sentence taken out, for a line the captain reads:
+ * `text` with every hold sentence taken out, for a line the person reads:
  * the sentences speak to the agents who act on a refusal, and his own line
  * says what happened in his words. Only the exact sentences above are taken.
  */
@@ -590,8 +590,8 @@ export function withoutHoldWords(text: string): string {
       hold.level === "fixed"
         ? [fixedHoldWords(kind as FixedHold)]
         : [
-            softHoldWords(kind as Exclude<HoldKind, FixedHold>, "firstmate"),
-            softHoldWords(kind as Exclude<HoldKind, FixedHold>, "crewmate"),
+            softHoldWords(kind as Exclude<HoldKind, FixedHold>, "gm"),
+            softHoldWords(kind as Exclude<HoldKind, FixedHold>, "helper"),
           ];
     for (const sentence of sentences)
       out = out.split(` ${sentence}`).join("").split(sentence).join("");

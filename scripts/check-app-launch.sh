@@ -75,7 +75,7 @@ profile_writers() {
       awk '$3 !~ /^Z/ && ($2 == ENVIRON["GROUP"] || index($0, ENVIRON["PROFILE"])) { print $1 }'
 }
 
-# INF-1768: removing the profile while anything still writes into it fails
+# Removing the profile while anything still writes into it fails
 # with "Directory not empty" after the gate has passed, and leaves the app's
 # processes running on the runner. So the app is asked to quit and given
 # its own lifecycle's time, whatever is left is stopped outright and reaped,

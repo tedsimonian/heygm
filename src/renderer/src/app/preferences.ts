@@ -8,7 +8,7 @@ import { useShellStore } from "./store";
  * The renderer's side of the persisted preferences (src/shared/preferences.ts):
  * read them from the core once, apply them, let each surface write its own
  * change through, and apply every push the core sends back - because since
- * talk-to-personalize Step 1 the Firstmate writes them too ("switch to
+ * talk-to-personalize Step 1 the GM writes them too ("switch to
  * light", "hide tasks"), and the window has to follow without a relaunch.
  */
 
@@ -34,7 +34,7 @@ export function applyPreferences(preferences: ShellPreferences): void {
 }
 
 /**
- * Adopt the captain's persisted choices before the first render, then keep
+ * Adopt the person's persisted choices before the first render, then keep
  * following them. Reading them here, rather than letting each surface fetch
  * its own on mount, is what keeps the app from painting a default it is
  * about to replace - a light-theme window never flashes dark, and a

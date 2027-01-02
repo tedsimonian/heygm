@@ -29,10 +29,10 @@ import { pressKey, pressKeyEndingApp } from "./windowKeys";
 /**
  * The window opened beside HeyGM started by a command (docs/run.md,
  * "The window opened beside it" and "When the command stops"): one rule
- * splits the work, the captain's answers on the plan for it. The first mate
- * keeps the settings, the records and the crew, and only this computer's
+ * splits the work, the person's answers on the plan for it. The GM
+ * keeps the settings, the records and the studio, and only this computer's
  * window touches the desktop; once the command no longer runs the window
- * says so over itself and never starts a first mate by itself. Data: a
+ * says so over itself and never starts a GM by itself. Data: a
  * throwaway data folder with one card in the command's record, the mock
  * provider's model list, and, where a journey needs a start entry, a
  * stand-in file for it, so no test reads or writes a real one. Each
@@ -93,12 +93,12 @@ const ended = (opened: LaunchedApp) =>
   new Promise<void>((resolve) => opened.app.process().once("exit", () => resolve()));
 
 /**
- * INF-1352's plan, piece 6, the captain's answer window_joins=join ("it
- * joins the run as a view"), and INF-3660's plan, restart=wait-for-entry:
+ * A plan, piece 6, the person's answer window_joins=join ("it
+ * joins the run as a view"), and a plan, restart=wait-for-entry:
  * "offer it at once when none will restart the run". Promised result: the
  * window opened beside a command shows the command's own card, as this
  * computer's own window with nothing to leave; once the command is stopped
- * the window starts no first mate by itself, says so over the whole window
+ * the window starts no GM by itself, says so over the whole window
  * and offers Start it here beside Quit at once, by keys, with Escape
  * closing nothing. Completion: the card, the notice in its own words, and
  * the window's process ending when Start it here starts the app again,
@@ -117,7 +117,7 @@ test("HeyGM's window opened while a command runs joins it, and offers Start it h
       const { page } = opened;
       await showCard(page, RUN_CARD_TITLE);
       await expect(shownCard(page, RUN_CARD_TITLE)).toBeVisible();
-      // This computer's own window, not a device of the first mate's: it has nothing to leave.
+      // This computer's own window, not a device of the GM's: it has nothing to leave.
       expect(await page.evaluate(() => window.heygm.devices.thisMac())).toEqual({
         role: "home",
         left: null,
@@ -164,7 +164,7 @@ test("HeyGM's window opened while a command runs joins it, and offers Start it h
 });
 
 /**
- * INF-3660's plan: "The run records why it stopped only on a clean stop. So
+ * A plan: "The run records why it stopped only on a clean stop. So
  * the window checks the record belongs to the run it joined; if not, the
  * run crashed." Promised result: a command killed under its window, with an
  * earlier command's clean stop still on record, is told as stopped without
@@ -203,11 +203,11 @@ test("a command killed under its window is told as stopped without saying why, w
 });
 
 /**
- * INF-3660's plan, the captain's answers restart=wait-for-entry ("Wait for
+ * A plan, the person's answers restart=wait-for-entry ("Wait for
  * the start entry when one is in place") and update=window-installs (the
  * command replaces the program and exits 75, and the window follows the new
  * program). Promised result: under a start entry, a command that ends for
- * its update leaves the window waiting, with no way to start a first mate
+ * its update leaves the window waiting, with no way to start a GM
  * here; when the command is back on the new program the window starts again
  * on it, and the window opened again shows the command's card with no
  * notice. Data: a stand-in file for the installed program, which both
@@ -264,7 +264,7 @@ test("under a start entry, the window waits for a command that ended for its upd
 });
 
 /**
- * INF-3660's plan: Start it here "appears after the entry's own 10-second
+ * A plan: Start it here "appears after the entry's own 10-second
  * restart wait, plus the time a window already allows to join", and the
  * window "never starts again while the run it joined is still alive".
  * Promised result: under a start entry that does not start a killed command
@@ -357,10 +357,10 @@ test("a slow start shows the current step until the window connects", async () =
 });
 
 /**
- * INF-4622: after an update from an old version, a person's window never
+ * After an update from an old version, a person's window never
  * opened beside a command that ran and did not answer. Promised result: a
  * window opened beside a command that is alive and does not answer still
- * draws, says over itself that the first mate is not answering, and offers
+ * draws, says over itself that the GM is not answering, and offers
  * Start it here; once the command answers, the notice goes and the window
  * shows its card. Freeze the command only after its listener is open: a
  * silent listener must not be mistaken for a refused connection.
@@ -406,13 +406,13 @@ test("a window opened beside a command that does not answer draws under a notice
 });
 
 /**
- * INF-3660's plan: "The same rule applies when you open the window while
+ * A plan: "The same rule applies when you open the window while
  * the run is between stops", and Start it here "takes the same data-folder
  * lock the run takes". Promised result: with a start entry in place and a
  * killed command on record, the app started as Start it here starts it
- * opens as this computer's own first mate, and no later launch waits for
+ * opens as this computer's own GM, and no later launch waits for
  * that same end again; after another command is killed, a window opened
- * then opens under the waiting notice with no first mate of its own, and
+ * then opens under the waiting notice with no GM of its own, and
  * joins the command the entry starts. Data: a stand-in start entry.
  * Completion: what each window says it is, and the card in the last one.
  */
@@ -428,7 +428,7 @@ test("a window opened between two starts of a command waits for the next one, un
     first.child.kill("SIGKILL");
     await first.exited;
 
-    // Start it here: this computer's own first mate, whatever entry is in place.
+    // Start it here: this computer's own GM, whatever entry is in place.
     const own = await launchApp({ userDataDir, env, args: [START_HERE_ARG] });
     try {
       await showCard(own.page, RUN_CARD_TITLE);
@@ -455,7 +455,7 @@ test("a window opened between two starts of a command waits for the next one, un
     try {
       const { page } = opened;
       await expectNotice(page, { state: "waiting", ending: "crashed" });
-      // No first mate of its own holds the folder: the command the entry starts takes it.
+      // No GM of its own holds the folder: the command the entry starts takes it.
       const next = run(await runEnv(userDataDir));
       await next.started();
       await expect(noticeOver(page)).toHaveCount(0, { timeout: 60_000 });
@@ -469,16 +469,16 @@ test("a window opened between two starts of a command waits for the next one, un
 });
 
 /**
- * INF-3660's plan, the captain's answers look_here=follow and
- * extras=same-piece (a change the first mate makes reaches this window).
- * Promised result: a theme changed at the first mate by another program
- * than the window, as the first mate's own change of it is, shows in the
- * window at once, and a theme changed in the window is the first mate's.
+ * A plan, the person's answers look_here=follow and
+ * extras=same-piece (a change the GM makes reaches this window).
+ * Promised result: a theme changed at the GM by another program
+ * than the window, as the GM's own change of it is, shows in the
+ * window at once, and a theme changed in the window is the GM's.
  * Data: a second client of the command's local door in this test's own
- * process. Completion: the theme the window draws, and the one the first
- * mate answers.
+ * process. Completion: the theme the window draws, and the one the
+ * GM answers.
  */
-test("a look changed at the first mate reaches the window opened beside it, and one changed in the window is the first mate's", async () => {
+test("a look changed at the GM reaches the window opened beside it, and one changed in the window is the GM's", async () => {
   // A command and a window of it, each a launch of the built app.
   test.setTimeout(120_000);
   const provider = await startMockProvider();
@@ -497,8 +497,8 @@ test("a look changed at the first mate reaches the window opened beside it, and 
       const drawn = page.locator("body");
       await expect(drawn).toHaveAttribute("data-theme", "dark");
       await other.ready();
-      const theirs = await other.dispatch("inf:settings:appearance:get", []);
-      await other.dispatch("inf:settings:appearance:set", [{ ...theirs, theme: "light" }]);
+      const theirs = await other.dispatch("gm:settings:appearance:get", []);
+      await other.dispatch("gm:settings:appearance:set", [{ ...theirs, theme: "light" }]);
       await expect(drawn).toHaveAttribute("data-theme", "light");
 
       await page.evaluate(async () => {
@@ -506,7 +506,7 @@ test("a look changed at the first mate reaches the window opened beside it, and 
         await window.heygm.settings.setAppearance({ ...appearance, theme: "dark" });
       });
       await expect(drawn).toHaveAttribute("data-theme", "dark");
-      expect((await other.dispatch("inf:settings:appearance:get", [])).theme).toBe("dark");
+      expect((await other.dispatch("gm:settings:appearance:get", [])).theme).toBe("dark");
     } finally {
       other.close();
       await opened.close();

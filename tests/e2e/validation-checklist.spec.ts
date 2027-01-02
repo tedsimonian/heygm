@@ -21,16 +21,16 @@ import { expectNoCard, showCard, shownCard, shownEntry } from "./stack";
 import { focusOn, pressKey, pressWindowKey, untilFocused } from "./windowKeys";
 
 /**
- * INF-1824, the captain's accepted plan: a review's gaps from one version
+ * The person's accepted plan: a review's gaps from one version
  * arrive on one card as a checklist. Each row starts unticked, Check all
  * ticks every row, and the approval accepts exactly the ticked rows and
  * keeps the rest held, all from the keyboard. Accept waits until a row is
- * ticked (INF-4497 finding 3). The checklist is a card of questions, so
- * Vim's } and Cmd+J step to its first row (INF-8755).
+ * ticked. The checklist is a card of questions, so
+ * Vim's } and Cmd+J step to its first row.
  *
  * Real: the repository and the task's working copy, the validation record
  * and its one writer, the host-drawn checklist, the card frame's answers and
- * the captain's chrome click. Stand-ins: the models (`gapChecklist`) and
+ * the person's chrome click. Stand-ins: the models (`gapChecklist`) and
  * GitHub (`./githubStub.ts`), which the record never reaches.
  */
 
@@ -81,14 +81,14 @@ test("a version's gaps share one checklist card, and the keys accept exactly the
   await expect(shownCard(page, GAP_CHECKLIST_TITLE)).toBeVisible({ timeout: 60_000 });
   await showCard(page, GAP_CHECKLIST_TITLE);
   const frame = cardBody(page, GAP_CHECKLIST_TITLE);
-  const rows = frame.locator('input[name="inf-accepted-gaps"]');
+  const rows = frame.locator('input[name="gm-accepted-gaps"]');
   await expect(rows).toHaveCount(GAP_CHECKS.length);
   for (const [, action] of GAP_CHECKS) await expect(frame.getByLabel(action)).not.toBeChecked();
   const checkAll = frame.getByLabel("Check all");
   const firstRow = frame.getByLabel(GAP_CHECKS[0][1]);
   const accept = page.getByRole("button", { name: GAP_CHECKLIST_ACCEPT.label, exact: true });
 
-  // INF-8755: the frame bridge runs Check all, so no script of the body's
+  // The frame bridge runs Check all, so no script of the body's
   // makes the card a preview. Vim's } from the card reaches the first row;
   // past the only question Cmd+J goes to the main button, then back to it.
   await focusOn(shownEntry(page));
@@ -105,7 +105,7 @@ test("a version's gaps share one checklist card, and the keys accept exactly the
   await pressKey(checkAll, "Space");
   for (const [, action] of GAP_CHECKS) await expect(frame.getByLabel(action)).not.toBeChecked();
 
-  // INF-4497 finding 3: with no row ticked the card holds Accept, and
+  // With no row ticked the card holds Accept, and
   // pressing it moves to the first row instead of answering the card.
   await expect(accept).toHaveAttribute("aria-disabled", "true");
   await focusOn(accept);

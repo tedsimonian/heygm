@@ -13,8 +13,8 @@ import { mockModelsJson } from "../../tests/e2e/mockModels";
 import { type MockProviderServer, startMockProvider } from "../../tests/e2e/mockProvider";
 import { latestContext } from "../../tests/e2e/providerRequest";
 import { fakeHost, quotaFixture, waitFor } from "../../tests/helpers/bootedCore";
-import { followCrewWatches } from "../../tests/helpers/crewWatches";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
+import { followStudioWatches } from "../../tests/helpers/studioWatches";
 import { interruptedJobNote } from "./bootRecovery";
 import { createKeyIdentity } from "./devices/identity";
 import { DevicePairing } from "./devices/pairing";
@@ -26,7 +26,7 @@ import { catalogRefreshesSettled } from "./pi/modelRuntime";
 import { openDatabase } from "./storage/db";
 import { DecisionStore } from "./storage/decisionStore";
 import { JobStore } from "./storage/jobStore";
-import { FIRSTMATE_USAGE_TASK_ID, UsageStore } from "./storage/usageStore";
+import { GM_USAGE_TASK_ID, UsageStore } from "./storage/usageStore";
 import { seedTask } from "./tasks/seedTask";
 import { BOARD_PUSH_COALESCE_MS } from "./tasks/taskProtocol";
 import { TaskService } from "./tasks/taskService";
@@ -41,13 +41,13 @@ vi.mock("./utilityQos", async (importOriginal) =>
 /**
  * What the app wiring (`src/core/services.ts`) answers with logic of its
  * own, held through the whole booted core before the wiring is split into
- * its owners (INF-2625's plan): the boot notes for background jobs the last
+ * its owners (a plan): the boot notes for background jobs the last
  * run left, the open changes and projects read from every signed-in forge,
- * the names Usage gives what it counts, the first mate's quota line, the
+ * the names Usage gives what it counts, the GM's quota line, the
  * board push a minute sweep holds, the ledger its seat's decisions go on, the
  * heavy run a task's time counts, and the core's stop taking the presentation
  * pass with it.
- * Each is read the way the window or the first mate reads it, so the same
+ * Each is read the way the window or the GM reads it, so the same
  * cases hold whichever module the logic moves to.
  */
 
@@ -134,7 +134,7 @@ function forgeStandIn(): Promise<{ server: Server; url: string; gitlabFails: { n
 }
 
 describe("the app wiring's own answers, through the booted core", () => {
-  const CUSTOM_PROVIDER = "fm-custom-0123456789abcdef";
+  const CUSTOM_PROVIDER = "gm-custom-0123456789abcdef";
   const LONG_COMMAND = `pnpm vitest run ${"src/core/a-long-path/".repeat(6)}`;
   let userDataDir: string;
   let quotaDir: string;
@@ -156,13 +156,13 @@ describe("the app wiring's own answers, through the booted core", () => {
       status: "completed",
     });
     const jobs = new JobStore(db);
-    jobs.keep({ id: "job-1", ownerId: "firstmate", command: "pnpm dev", startedAt: 1 });
-    jobs.markStopped("job-1", "firstmate", 3);
+    jobs.keep({ id: "job-1", ownerId: "gm", command: "pnpm dev", startedAt: 1 });
+    jobs.markStopped("job-1", "gm", 3);
     jobs.keep({ id: "job-2", ownerId: "build-task", command: LONG_COMMAND, startedAt: 2 });
     const usage = new UsageStore(db);
     for (const provider of [CUSTOM_PROVIDER, "anthropic", "nobody-knows"])
       usage.record({
-        taskId: FIRSTMATE_USAGE_TASK_ID,
+        taskId: GM_USAGE_TASK_ID,
         model: { provider, id: `${provider}-model` },
         usage: { input: 10, output: 5 },
         at: Date.now(),
@@ -217,7 +217,7 @@ describe("the app wiring's own answers, through the booted core", () => {
   }, 30_000);
 
   it("says once at boot which background job the last quit stopped, and which it may have left running", async () => {
-    const notes = ((await core.dispatch("inf:feed:recent", [])) as FeedLine[]).filter((line) =>
+    const notes = ((await core.dispatch("gm:feed:recent", [])) as FeedLine[]).filter((line) =>
       line.text.includes("background job"),
     );
     const key = core.services.tasks.get("build-task")?.key;
@@ -236,14 +236,14 @@ describe("the app wiring's own answers, through the booted core", () => {
         taskKey: key,
       },
       {
-        text: note({ ownerId: "firstmate", command: "pnpm dev", interrupted: "quit" }),
+        text: note({ ownerId: "gm", command: "pnpm dev", interrupted: "quit" }),
         taskKey: null,
       },
     ]);
   });
 
   it("lists open changes from every signed-in GitHub and GitLab host newest first, and says when a host could not be read", async () => {
-    expect(await core.dispatch("inf:forges:changes", [])).toEqual({
+    expect(await core.dispatch("gm:forges:changes", [])).toEqual({
       signedIn: false,
       reachable: true,
       changes: [],
@@ -255,7 +255,7 @@ describe("the app wiring's own answers, through the booted core", () => {
         login: "fixture",
         createdAt: 1,
       });
-    const read = await core.dispatch("inf:forges:changes", []);
+    const read = await core.dispatch("gm:forges:changes", []);
     expect(read.signedIn).toBe(true);
     expect(read.reachable).toBe(true);
     expect(read.changes.map((row) => [row.host, row.label, row.project, row.checks])).toEqual([
@@ -265,7 +265,7 @@ describe("the app wiring's own answers, through the booted core", () => {
     ]);
 
     forge.gitlabFails.now = true;
-    const partial = await core.dispatch("inf:forges:changes", []);
+    const partial = await core.dispatch("gm:forges:changes", []);
     forge.gitlabFails.now = false;
     expect(partial.reachable).toBe(false);
     expect(partial.changes.map((row) => row.label)).toEqual(["#9", "#7"]);
@@ -279,16 +279,16 @@ describe("the app wiring's own answers, through the booted core", () => {
       createdAt: 1,
     });
     expect(
-      (await core.dispatch("inf:forges:projects", ["github.com"])).map((row) => row.fullName),
+      (await core.dispatch("gm:forges:projects", ["github.com"])).map((row) => row.fullName),
     ).toEqual(["acme/newest"]);
-    await expect(core.dispatch("inf:forges:projects", ["git.example.org"])).rejects.toThrow(
+    await expect(core.dispatch("gm:forges:projects", ["git.example.org"])).rejects.toThrow(
       "This app does not know that project host yet. Ask your GM to add it.",
     );
   });
 
   it("names each model's provider in Usage as Settings does: a custom API's by its kind, any other by its name", async () => {
-    const summary = await core.dispatch("inf:usage:summary", [{ period: "all", scope: "all" }]);
-    // The first mate's own turns on the stand-in model may add a row of their own.
+    const summary = await core.dispatch("gm:usage:summary", [{ period: "all", scope: "all" }]);
+    // The GM's own turns on the stand-in model may add a row of their own.
     const seeded = new Set<string | null>([CUSTOM_PROVIDER, "anthropic", "nobody-knows"]);
     const names = Object.fromEntries(
       summary.models
@@ -302,33 +302,33 @@ describe("the app wiring's own answers, through the booted core", () => {
     });
   });
 
-  // The turn-end stalls recorded in 0.8.16-alpha.135: a crewmate's turn end read every active
-  // task's posture to send the crew counts, twice, and the presentation pass after it read them
-  // all again. A crew change asks for that pass, whose counts are the ones that go out.
-  it("sends a crew change's counts from the presentation pass and reads none where the change happens", async () => {
+  // The turn-end stalls recorded in 0.8.16-alpha.135: a helper's turn end read every active
+  // task's posture to send the studio counts, twice, and the presentation pass after it read them
+  // all again. A studio change asks for that pass, whose counts are the ones that go out.
+  it("sends a studio change's counts from the presentation pass and reads none where the change happens", async () => {
     // The boot hands the job the last run left running to its task, which starts a turn and ends
-    // it idle. That start moves the crew counts too, so it must be over before they are read here:
+    // it idle. That start moves the studio counts too, so it must be over before they are read here:
     // otherwise it lands inside the pass's wait (PRESENTATION_WAIT_MS) and the pass counts it.
     await waitFor(() => core.services.tasks.get("build-task")?.activity === "idle", 10_000);
     const counts: unknown[] = [];
     const stop = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:event" && (payload as { type?: string }).type === "crew_counts")
+      if (channel === "gm:event" && (payload as { type?: string }).type === "studio_counts")
         counts.push(payload);
     });
     // The planned task adds one to the open work.
-    const before = core.services.supervisor.facts.crewCounts();
-    const read = vi.spyOn(core.services.supervisor.facts, "crewCounts");
+    const before = core.services.supervisor.facts.studioCounts();
+    const read = vi.spyOn(core.services.supervisor.facts, "studioCounts");
     try {
       seedTask(core.services.tasks, {
         id: "planned-task",
         title: "Plan the release",
         status: "queued",
       });
-      core.services.supervisor.facts.broadcastCrewCounts();
+      core.services.supervisor.facts.broadcastStudioCounts();
       expect(counts).toEqual([]);
       await waitFor(() => counts.length > 0);
       await new Promise((resolve) => setImmediate(resolve));
-      expect(counts).toEqual([{ type: "crew_counts", ...before, queued: before.queued + 1 }]);
+      expect(counts).toEqual([{ type: "studio_counts", ...before, queued: before.queued + 1 }]);
       expect(read).not.toHaveBeenCalled();
     } finally {
       read.mockRestore();
@@ -347,7 +347,7 @@ describe("the app wiring's own answers, through the booted core", () => {
     });
     const pushed: string[] = [];
     const stop = core.events.subscribe((channel, payload) => {
-      if (channel === "inf:tasks" || channel === "inf:tasks:delta")
+      if (channel === "gm:tasks" || channel === "gm:tasks:delta")
         pushed.push(JSON.stringify(payload));
     });
     const titles = ["Read the north tables", "Read the south tables", "Check every tide table"];
@@ -376,8 +376,8 @@ describe("the app wiring's own answers, through the booted core", () => {
     }
   }, 30_000);
 
-  // docs/architecture.md, the one decision ledger: why the first mate runs on an account is a row there.
-  it("keeps the first mate's account decisions on the ledger routing reads", () => {
+  // docs/architecture.md, the one decision ledger: why the GM runs on an account is a row there.
+  it("keeps the GM's account decisions on the ledger routing reads", () => {
     core.services.flagship.record("pinned", "acct_seat", ["the setting names Work"]);
     const db = openDatabase(userDataDir);
     try {
@@ -396,7 +396,7 @@ describe("the app wiring's own answers, through the booted core", () => {
       startPolicy: "on-request",
     });
     const checksMs = async () => {
-      const { time } = await core.dispatch("inf:tasks:detail", ["sounding-task"]);
+      const { time } = await core.dispatch("gm:tasks:detail", ["sounding-task"]);
       return time?.lanes.find((each) => each.lane === "checks")?.totalMs;
     };
     expect(await checksMs()).toBe(0);
@@ -406,7 +406,7 @@ describe("the app wiring's own answers, through the booted core", () => {
       stdio: "ignore",
       env: hostEnv(),
     });
-    // Nor from a program no shell of the task's leads to, so this one stands for its crewmate's shell.
+    // Nor from a program no shell of the task's leads to, so this one stands for its helper's shell.
     core.services.shellGroups.add(run.pid ?? 0, "sounding-task");
     try {
       const line = core.services.loadLine.forTask("sounding-task");
@@ -420,9 +420,9 @@ describe("the app wiring's own answers, through the booted core", () => {
     }
   }, 15_000);
 
-  it("tells the first mate each readable account's quota left in one line", async () => {
+  it("tells the GM each readable account's quota left in one line", async () => {
     const before = mock.requestBodies().length;
-    await core.dispatch("inf:converse", ["hello there, all well?"]);
+    await core.dispatch("gm:converse", ["hello there, all well?"]);
     let quota: unknown;
     await waitFor(() => {
       quota = mock
@@ -431,27 +431,27 @@ describe("the app wiring's own answers, through the booted core", () => {
         // What the model holds on that request: a fact goes again only when it changed.
         .map((body) => (latestContext(body) as Record<string, unknown> | undefined)?.quota)
         .find((line) => line !== undefined);
-      return quota !== undefined && !core.services.firstmate.isBusy();
+      return quota !== undefined && !core.services.gm.isBusy();
     }, 60_000);
     expect(quota).toBe("codex/work 62%; claude 40%");
   }, 120_000);
 
-  // INF-6043's change 4: a user pressed Add it on the first mate's card, the add was refused,
-  // and the first mate never heard. Its card's click and the add it opens are wired here, so the
-  // first mate hears the refusal's own words on its next request. A Windows PC adds no computer
+  // An earlier task's change 4: a user pressed Add it on the GM's card, the add was refused,
+  // and the GM never heard. Its card's click and the add it opens are wired here, so the
+  // GM hears the refusal's own words on its next request. A Windows PC adds no computer
   // by its address: its card makes a link instead.
   it.skipIf(process.platform === "win32")(
-    "tells the first mate how the add its card began ended, in the refusal's own words",
+    "tells the GM how the add its card began ended, in the refusal's own words",
     async () => {
       const address = "sam@mini.local";
-      // The card the first mate's app_change puts up, from the catalog line's own offer.
+      // The card the GM's app_change puts up, from the catalog line's own offer.
       const offer = ACTIONS["device-invite"].offer?.(
         { how: "address", address, name: "Mac mini" },
         undefined,
         { platform: process.platform },
       );
       if (!offer || !("arrival" in offer)) throw new Error("No card offered.");
-      const cardId = core.services.supervisor.addFirstmateCard({
+      const cardId = core.services.supervisor.addGmCard({
         id: core.services.supervisor.cards.offerCardId(offer.cardId),
         title: offer.title,
         body: offer.paragraphs.map((text) => `<p>${text}</p>`).join(""),
@@ -465,12 +465,12 @@ describe("the app wiring's own answers, through the booted core", () => {
           { id: "not-now", label: offer.decline, declines: true },
         ],
       });
-      const chosen = await core.dispatch("inf:cards:act", [cardId, "open", "chrome"]);
+      const chosen = await core.dispatch("gm:cards:act", [cardId, "open", "chrome"]);
       expect(chosen.effect).toMatchObject({ kind: "open", target: "devices", add: address });
       const before = mock.requestBodies().length;
       // The copy a test runs cannot send itself, so the add Settings -> Devices runs is refused.
       const refused = await core
-        .dispatch("inf:devices:add", [address])
+        .dispatch("gm:devices:add", [address])
         .catch((error: unknown) => error as Error);
       const lines = String((refused as Error).message).split("\n");
       expect(lines).toHaveLength(2);
@@ -480,7 +480,7 @@ describe("the app wiring's own answers, through the booted core", () => {
           .requestBodies()
           .slice(before)
           .find((body) => body.includes(`to add the computer at ${address}, and it was not added`));
-        return heard !== undefined && !core.services.firstmate.isBusy();
+        return heard !== undefined && !core.services.gm.isBusy();
       }, 60_000);
       for (const line of lines) expect(heard).toContain(JSON.stringify(`"${line}"`).slice(1, -1));
     },
@@ -530,13 +530,13 @@ describe("the core's stop", () => {
     }
   }, 60_000);
 
-  // INF-15013: the home's crew memory watch looks every five seconds until it
+  // The home's studio memory watch looks every five seconds until it
   // is stopped, so the core's stop ends it with the rest of the home.
-  it("stops the home's crew memory watch", async () => {
+  it("stops the home's studio memory watch", async () => {
     vi.stubEnv("PI_OFFLINE", "1");
-    const userDataDir = scratchDir("heygm-core-crew-watch-");
-    const quotaDir = quotaFixture("heygm-core-crew-watch-quota-");
-    const watches = await followCrewWatches();
+    const userDataDir = scratchDir("heygm-core-studio-watch-");
+    const quotaDir = quotaFixture("heygm-core-studio-watch-quota-");
+    const watches = await followStudioWatches();
     const core = await startCore(fakeHost(userDataDir).host);
     try {
       expect(watches.started()).toBe(1);
@@ -558,7 +558,7 @@ describe("the core's stop", () => {
 describe("stopping a copy outside the row", () => {
   // The #341 plan: "A listed computer keeps at least one of control, take work or can run.
   // Turning off the last one asks to remove it." Stopping a copy outside the row, as the
-  // first mate's or a panel's copy-stop does, holds the same rule (docs/devices.md, "What a
+  // GM's or a panel's copy-stop does, holds the same rule (docs/devices.md, "What a
   // computer can do").
   it("keeps the copy of a computer whose copy is its last switch on, and says to remove it instead", async () => {
     const userData = scratchDir("heygm-core-copy-last-");
@@ -595,11 +595,11 @@ describe("stopping a copy outside the row", () => {
     seeded.dispose();
     const movable = await startCore(fakeHost(userData).host, { onHomeMoved: () => {} });
     try {
-      expect(await movable.dispatch("inf:standby:name", [id, false])).toEqual({
+      expect(await movable.dispatch("gm:standby:name", [id, false])).toEqual({
         ok: false,
         text: "Build box would have nothing left to do, so it keeps its copy. Remove it instead.",
       });
-      const listed = await movable.dispatch("inf:standby:list", []);
+      const listed = await movable.dispatch("gm:standby:list", []);
       expect(listed.standbys.map((one: { deviceId: string }) => one.deviceId)).toEqual([id]);
     } finally {
       await movable.dispose();

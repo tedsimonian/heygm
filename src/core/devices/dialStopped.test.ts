@@ -5,13 +5,13 @@ import { claimedPort } from "../../../tests/helpers/claimedPort";
 import { DialStoppedError, dialHome } from "./dial";
 import { createKeyIdentity } from "./identity";
 
-// Outside request #386 (INF-10489's approved plan, part reach-another-address),
-// and the captain's choice on its review: a window given another address cuts
+// Outside request #386 (an approved plan, part reach-another-address),
+// and the person's choice on its review: a window given another address cuts
 // its running dial short at whatever step it is on, the local-network search
 // and the Tailscale dial included, so it dials the new address at once.
 
 async function grantNothingAnswers(also: string[] = []): Promise<DeviceGrant> {
-  const own = createKeyIdentity("Firstmate device");
+  const own = createKeyIdentity("GM device");
   return {
     // A claimed port nobody listens on: refused at once.
     at: `127.0.0.1:${await claimedPort()}`,

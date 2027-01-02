@@ -93,7 +93,7 @@ const REPLACED_BY_NEWER_RUN = "Canceling since a higher priority waiting request
 /**
  * How long after a cancel GitHub's own word that a newer run replaced the check
  * keeps it pending while no newer run is listed. A held batch
- * read a replaced check as cancelled for about two and a half minutes (INF-17475).
+ * read a replaced check as cancelled for about two and a half minutes.
  * The bound is needed because the newer run can belong to another version or event, which never
  * decides this check: past it the check counts as cancelled.
  */
@@ -108,7 +108,7 @@ type BranchRequest = {
   merged_at?: string | null;
 };
 
-/** The events whose runs are a pull request's own checks (INF-1891). */
+/** The events whose runs are a pull request's own checks. */
 const REQUEST_EVENTS = new Set(["pull_request", "pull_request_target"]);
 
 function repositoryMatch(
@@ -151,7 +151,7 @@ export class GitHubChecks {
     // reason with the partial facts; existing sign-in/transient boundaries stay intact.
     let workflowRuns: { total_count?: number; workflow_runs?: SuiteRunJson[] } | null = null;
     let problem: string | undefined;
-    // i18n-exempt: served to the crew in a check reading, as the reasons below are
+    // i18n-exempt: served to the studio in a check reading, as the reasons below are
     const unattributed = `${this.options.place} did not identify the pull request for some workflow runs.`;
     let scoped: SuiteRunJson[] = [];
     try {
@@ -218,8 +218,8 @@ export class GitHubChecks {
     for (const run of scoped) {
       // A later run that passed decides an unfinished one, as it sets aside a
       // job that never started: GitHub can leave a run it created during an
-      // outage queued with no job for good, refusing to cancel or delete it
-      // (INF-16066). Only a pass stands behind the drop: a later run cancelled
+      // outage queued with no job for good, refusing to cancel or delete it.
+      // Only a pass stands behind the drop: a later run cancelled
       // before any job holds no check that would hold the version in its place.
       if (run.status !== "completed" && !laterRuns(run, scoped).some(passed)) {
         read.push({
@@ -270,7 +270,7 @@ export class GitHubChecks {
           state: "neutral",
           manual: true,
           expected: true,
-          // i18n-exempt: served to the crew in a check reading
+          // i18n-exempt: served to the studio in a check reading
           detail: `A rule on ${base} requires this check, and no check run or status of this name has reported at this version.`,
         });
       }
@@ -286,7 +286,7 @@ export class GitHubChecks {
         state: "neutral",
         manual: true,
         expected: true,
-        // i18n-exempt: served to the crew in a check reading
+        // i18n-exempt: served to the studio in a check reading
         detail: `A code scanning rule on ${base} waits for ${tool}'s results, ${this.options.place} reads the pull request blocked, and no check run of this name has reported at this version.`,
       });
     return held;
@@ -329,8 +329,8 @@ export class GitHubChecks {
   }
 
   /**
-   * A pull request's checks are the runs GitHub started for it (INF-1891, the
-   * captain: "for merge we only care about the PR checks"): a `pull_request`
+   * A pull request's checks are the runs GitHub started for it (the
+   * person: "for merge we only care about the PR checks"): a `pull_request`
    * or `pull_request_target` run of this request, never a run a person or a
    * tool started on the branch by hand, or a schedule. A batch's branch is one
    * the app itself pushed, so the run its push started counts as much as its
@@ -421,7 +421,7 @@ export class GitHubChecks {
 
   /**
    * A branch's own checks leave out the runs a pull request closed without a
-   * merge started at this version (INF-11140): a crewmate's mistaken pull
+   * merge started at this version: a helper's mistaken pull
    * request, once closed, must not hold its batched branch red after the
    * branch's own push run passed. GitHub links a run only to its open pull
    * requests, so a request run with no link is looked up by its source
@@ -579,13 +579,13 @@ export class GitHubChecks {
    * A later run of the same workflow, started by the same event at this
    * version, decides each check of the same name an earlier run left,
    * whatever that earlier check read: a duplicate the later run cancelled
-   * (captain F26), or a failed request retried by a new one (INF-4584), as a
+   * (person F26), or a failed request retried by a new one, as a
    * rerun's newest attempt decides inside one run. While the later run has
    * not created that check it reads pending; finished without one, the
    * earlier check counts as it reads, except a cancelled job that never
    * started once a later run passed: GitHub names a matrix job it cancelled
-   * before expanding by its unexpanded template, which no later run makes
-   * (INF-12323). A job cancelled after it started, such as one past its
+   * before expanding by its unexpanded template, which no later run makes.
+   * A job cancelled after it started, such as one past its
    * timeout-minutes, which GitHub reads cancelled, still holds. One GitHub
    * says a newer run replaced reads pending while that run is not listed
    * yet (`awaitsNewerRun`). A check the app cannot place in a workflow run
@@ -691,7 +691,7 @@ export class GitHubChecks {
   /**
    * Whether a cancelled check still waits for a newer run GitHub has not
    * listed: GitHub annotates each check its concurrency group cancelled for a
-   * newer request, even before a reading lists that run (INF-17475). A person's
+   * newer request, even before a reading lists that run. A person's
    * cancel and a time limit carry other words. GitHub annotates no job still
    * waiting for the jobs it needs, such as an unexpanded matrix, so that one
    * takes the word of the run's other cancelled checks. A run that did not end

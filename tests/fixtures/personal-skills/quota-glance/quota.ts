@@ -1,4 +1,4 @@
-import type { PanelQuotaProvider, PanelQuotaSnapshot } from "@firstmate/contracts";
+import type { PanelQuotaProvider, PanelQuotaSnapshot } from "@gm/contracts";
 
 /** The rows worth a line: a real reading, a carried-forward one, or a sensor that said why not. */
 export function rowsOf(snapshot: PanelQuotaSnapshot): PanelQuotaProvider[] {

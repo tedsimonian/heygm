@@ -95,9 +95,9 @@ export const claimWith = (
   link: string,
   kind = "view",
   name = "Studio Mac",
-  device: KeyIdentity | null = createKeyIdentity("Firstmate device"),
+  device: KeyIdentity | null = createKeyIdentity("GM device"),
   // A device that may run work says its user; a view does not. `window`:
-  // Firstmate at its first launch rather than its work mode.
+  // GM at its first launch rather than its work mode.
   options: { user?: DeviceUser; from?: string; window?: true } = {},
 ) =>
   pairing.claim(

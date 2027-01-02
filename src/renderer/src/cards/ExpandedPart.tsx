@@ -9,7 +9,7 @@ import { HtmlCardBody } from "./PrototypeBody";
 /**
  * A part of a card's body full screen (docs/card-authoring.md, "A part full
  * screen"; the design skill's PictureViewer, "A part full screen"): the
- * part's own body asked (`inf.expand`), and the same body opens again,
+ * part's own body asked (`gm.expand`), and the same body opens again,
  * live, in a frame of its own on the viewers' shared overlay, stamped with
  * which part and the state it opens at. The copy says where it stands as it
  * moves; Close or Escape hands the last of it back to the part in the card
@@ -33,7 +33,7 @@ export function ExpandedPart({ title, body, index, state, theme, onClose }: Expa
   const latest = useRef(state);
   const dialogRef = useRef<HTMLDivElement>(null);
   // The body is the one it opened with: a revision of the card while it is
-  // open does not move the copy under the captain.
+  // open does not move the copy under the person.
   const [opened] = useState(() => ({ body, index, state }));
   const handBack = useCallback(() => onClose(latest.current), [onClose]);
   const { shown, leaving, open, close } = useViewerFade(dialogRef, handBack);

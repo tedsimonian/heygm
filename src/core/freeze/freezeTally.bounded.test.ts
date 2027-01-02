@@ -14,10 +14,10 @@ import {
   type VersionTally,
 } from "./freezeTally";
 
-// INF-17426 read one saved freeze report of 13.46 million characters, with 6,500 locations.
-// INF-17439's ask: the report "keeps a bounded number of call locations, and the freeze tally is
+// An earlier task read one saved freeze report of 13.46 million characters, with 6,500 locations.
+// An earlier task's ask: the report "keeps a bounded number of call locations, and the freeze tally is
 // saved without building one text of the whole file each time". Rules, from those words,
-// docs/freeze-recorder.md and INF-3044's ask that a summary "cover all" of a version's freezes:
+// docs/freeze-recorder.md and an earlier task's ask that a summary "cover all" of a version's freezes:
 //
 // 1. A saved tally reads back as exactly what it held.
 // 2. A summary's listed locations and the totals of the ones it leaves out add up to the
@@ -108,7 +108,7 @@ describe("a tally with thousands of locations", () => {
 
   it("saves a report of its 200 locations with the most time, under a million characters", async () => {
     const locations = manyLocations();
-    // The size INF-17426 read: about 2,070 characters a location.
+    // The size an earlier task read: about 2,070 characters a location.
     expect(JSON.stringify(locations).length).toBeGreaterThan(13_000_000);
     const [summary] = await summariesOf(savedTally([versionOf("0.8.21-alpha.257", locations)]));
     if (!summary) throw new Error("no summary");

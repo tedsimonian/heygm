@@ -40,11 +40,11 @@ import {
   selectRepeats,
   summaryLines,
 } from "../scripts/unit-repeats.ts";
-import { crewCeiling } from "../src/core/crewGroups";
 import { emptyCapacity } from "../src/core/placed/resourceCapacity";
+import { studioCeiling } from "../src/core/studioGroups";
 import { scratchDir } from "./helpers/scratchDirs";
 
-/** The three local rounds, which INF-17739's ruling leaves to the edited files
+/** The three local rounds, which an earlier task's ruling leaves to the edited files
  * hosted Linux cannot prove. */
 describe("a change's local unit-file rounds", () => {
   // A changed list shaped like a real pull request's: product code, docs, a
@@ -61,7 +61,7 @@ describe("a change's local unit-file rounds", () => {
       "src/renderer/src/cards/CardStack.test.tsx",
       gone,
       macOnly,
-      "tests/fixtures/accepted-plan/inf64.json",
+      "tests/fixtures/accepted-plan/hgm64.json",
     ];
     const selection = selectRepeats(changed, (path) => path !== gone);
     expect(selection.repeat).toEqual([
@@ -73,13 +73,13 @@ describe("a change's local unit-file rounds", () => {
     expect(selection.onMac).toEqual([macOnly]);
   });
 
-  // INF-2203, separated from INF-1109: its 37-file workload reached round ten
+  // Separated from an earlier task: its 37-file workload reached round ten
   // but exceeded the CI deadline. Keep every file, ten fresh rounds and retry 0.
   it.each([undefined, "1/2", "2/2"])(
     "passes every candidate and the chosen shard %s to Vitest without retries",
     (shard) => {
       const files = [
-        "src/core/orchestrator/crewSupervisor.test.ts",
+        "src/core/orchestrator/studioSupervisor.test.ts",
         "src/core/placed/placedSessions.test.ts",
       ];
       expect(repetitionArgs(files, shard)).toEqual([
@@ -105,7 +105,7 @@ describe("a change's local unit-file rounds", () => {
   });
 
   it("keeps a one-file change on the first shard without allowing missing tests", () => {
-    const files = ["src/core/helper/sessionHost.test.ts"];
+    const files = ["src/core/workMode/sessionHost.test.ts"];
     expect(repetitionArgs(files, "1/2")).toEqual(repetitionArgs(files));
     expect(repetitionArgs(files, "2/2")).toBeUndefined();
   });
@@ -123,13 +123,13 @@ describe("a change's local unit-file rounds", () => {
     "includes ordinary coverage in three fresh complete rounds for shard %s",
     (shard) => {
       const files = [
-        "src/core/orchestrator/crewSupervisor.test.ts",
+        "src/core/orchestrator/studioSupervisor.test.ts",
         "src/core/placed/placedSessions.test.ts",
       ];
       const run = vi.fn((_args: string[]) => 0);
       const report = vi.fn();
       expect(runRepetitions(files, shard, run, report)).toBe(0);
-      // INF-2259 accepted override: ordinary run plus two more, not ten.
+      // An earlier task accepted override: ordinary run plus two more, not ten.
       expect(run).toHaveBeenCalledTimes(3);
       for (const [args] of run.mock.calls) expect(args).toEqual(repetitionArgs(files, shard));
       expect(report).toHaveBeenLastCalledWith([`All ${REPEATS} rounds passed.`]);
@@ -168,7 +168,7 @@ describe("a change's local unit-file rounds", () => {
   });
 });
 
-// INF-2394 measure 3 preserves the edited-file rule and adds disjoint once-only proof.
+// An earlier task measure 3 preserves the edited-file rule and adds disjoint once-only proof.
 describe("direct-reader local execution", () => {
   const selection = {
     repeat: ["tests/unit-repeats.test.ts"],
@@ -199,7 +199,7 @@ describe("direct-reader local execution", () => {
   });
 });
 
-// INF-15404: one place holds every round, so it asks for the widest round's memory, which grows with the files.
+// One place holds every round, so it asks for the widest round's memory, which grows with the files.
 describe("the local rounds' place in the load line", () => {
   const files = (count: number, folder: string) =>
     Array.from({ length: count }, (_, at) => `tests/${folder}/file-${at}.test.ts`);
@@ -212,7 +212,7 @@ describe("the local rounds' place in the load line", () => {
     expect(localRunNeeds(readers, 1)).toEqual(vitestRunNeeds(40, 1));
   });
 
-  // INF-17598: a run of INF-17716's on the Mac mini on Dec 24 held two files that start the whole core among its 7
+  // A run of an earlier task's on the Mac mini on Dec 24 held two files that start the whole core among its 7
   // edited ones and measured 10,762 MiB; core.boot.test.ts alone measured 6,298.
   it("asks for the whole cores a round runs, whichever round is wider", () => {
     const pair = [
@@ -234,7 +234,7 @@ describe("the local rounds' place in the load line", () => {
   });
 
   // Peaks on the Mac mini since each start runs the test config once, beside the widest round's files and workers, none
-  // of which starts a whole core: whole runs as the line's end line named them on Dec 24, and INF-17803's rounds of files
+  // of which starts a whole core: whole runs as the line's end line named them on Dec 24, and an earlier task's rounds of files
   // drawn at random, two of 32, one of 128 and one of 320 quick ones, that a sampler read the same way.
   const measured = [
     { files: 3, workers: 2, peakMib: 4750 },
@@ -275,36 +275,37 @@ describe("the local rounds' place in the load line", () => {
     expect(vitestRunNeeds(2000, undefined, undefined, 2).needs).toEqual(most);
   });
 
-  // INF-16199: the line refuses at once a run that declares more memory than its computer can ever give one run, so
+  // The line refuses at once a run that declares more memory than its computer can ever give one run, so
   // the widest round's 8 GiB could never start on an 8 GiB computer.
   describe("on a computer whose line gives one run less than the widest round asks", () => {
     const GIB = 1024 ** 3;
     const MIB = 1024 ** 2;
-    // INF-15350's run of 323 direct readers, the widest round measured.
+    // An earlier task's run of 323 direct readers, the widest round measured.
     const wide = { repeat: files(3, "edited"), once: files(323, "readers"), onMac: [] };
     // A task program's own group on Linux where the person's systemd holds task programs, laid out as
-    // src/core/crewGroups.ts makes it, with the crew slice's limit and "max" in every other group's memory.max.
-    const crewSlice = "/user.slice/user-1000.slice/user@1000.service/heygm.slice/heygm-crew.slice";
+    // src/core/studioGroups.ts makes it, with the studio slice's limit and "max" in every other group's memory.max.
+    const studioSlice =
+      "/user.slice/user-1000.slice/user@1000.service/heygm.slice/heygm-studio.slice";
     const linux =
-      (crewMaxBytes: number) =>
+      (studioMaxBytes: number) =>
       (path: string): string | undefined =>
         path === "/proc/self/cgroup"
-          ? `0::${crewSlice}/heygm-crew-INF_16199.slice/heygm-task-INF_16199-3.scope\n`
-          : path === `/sys/fs/cgroup${crewSlice}/memory.max`
-            ? `${crewMaxBytes}\n`
+          ? `0::${studioSlice}/heygm-studio-HGM_16199.slice/heygm-task-HGM_16199-3.scope\n`
+          : path === `/sys/fs/cgroup${studioSlice}/memory.max`
+            ? `${studioMaxBytes}\n`
             : path.endsWith("/memory.max") && path !== "/sys/fs/cgroup/memory.max"
               ? "max\n"
               : undefined;
     // A Mac has no control groups to read.
     const mac = () => undefined;
-    // The line's own most: installed memory less its margin, never past the crew's ceiling (docs/heavy-runs.md).
+    // The line's own most: installed memory less its margin, never past the studio's ceiling (docs/heavy-runs.md).
     const lineMostBytes = (totalBytes: number, ceilingBytes?: number) =>
       Math.min(emptyCapacity(8, totalBytes).memoryBytes, ceilingBytes ?? Number.POSITIVE_INFINITY);
 
     it("asks no more than an 8 GiB Mac or Linux computer's line gives one run, as much of it as fits", () => {
       const total = 8 * GIB;
-      // An app that peaked at 3 GiB raises the crew's reserve past a fifth of memory.
-      const ceiling = crewCeiling(total, 3 * GIB).ceilingBytes;
+      // An app that peaked at 3 GiB raises the studio's reserve past a fifth of memory.
+      const ceiling = studioCeiling(total, 3 * GIB).ceilingBytes;
       for (const [read, most] of [
         [mac, lineMostBytes(total)],
         [linux(ceiling), lineMostBytes(total, ceiling)],
@@ -321,7 +322,7 @@ describe("the local rounds' place in the load line", () => {
     });
 
     // Formal verification, bounded check: every file count up to 2000 on one and two workers, none, one or two of the
-    // files starting the whole core, on computers of 8 to 64 GiB, each with no crew ceiling, the crew's ceiling for a
+    // files starting the whole core, on computers of 8 to 64 GiB, each with no studio ceiling, the studio's ceiling for a
     // small app and for an app at its largest share.
     it("never asks past what the line gives one run, and asks a round's whole measure wherever it fits", () => {
       const widest = HEAVY_RUN_NEEDS["unit-repeats"].memoryMib;
@@ -330,8 +331,8 @@ describe("the local rounds' place in the load line", () => {
         const total = gib * GIB;
         for (const ceiling of [
           undefined,
-          crewCeiling(total).ceilingBytes,
-          crewCeiling(total, total).ceilingBytes,
+          studioCeiling(total).ceilingBytes,
+          studioCeiling(total, total).ceilingBytes,
         ]) {
           const mostMib = oneRunMostMib(
             total,
@@ -367,7 +368,7 @@ describe("the local rounds' place in the load line", () => {
   });
 });
 
-// INF-2394: native prerequisites still apply to unedited direct importers.
+// Native prerequisites still apply to unedited direct importers.
 it("identifies native direct readers in the once-only local selection", () => {
   const native = "src/main/host/darwinFreshAuthentication.test.ts";
   const selection = selectLocalUnits(["src/main/host/darwinFreshAuthentication.ts"]);
@@ -376,9 +377,9 @@ it("identifies native direct readers in the once-only local selection", () => {
   expect(selection.repeat).toEqual([]);
 });
 
-// INF-17739, the captain's pick "Repeat on GitHub, start now": edited tests repeat in the branch check on hosted Linux,
+// The person's pick "Repeat on GitHub, start now": edited tests repeat in the branch check on hosted Linux,
 // so finished changes stop waiting in the Mac mini's line; only a file that check cannot prove or leaves out runs here.
-// It widens INF-16598's pick, which left wide rounds of unedited readers to the branch check, to every round.
+// It widens an earlier task's pick, which left wide rounds of unedited readers to the branch check, to every round.
 describe("what stays local beside the branch check", () => {
   const root = resolve(import.meta.dirname, "..");
   const portable = "tests/unit-repeats.test.ts";
@@ -446,9 +447,9 @@ describe("what stays local beside the branch check", () => {
   });
 });
 
-// INF-2441, the captain's choice: the pull request's build check runs the
+// The person's choice: the pull request's build check runs the
 // tests that read each changed file. actions.ts is imported by actions.test.ts.
-// INF-2478: the round once listed integration readers and never ran them.
+// The round once listed integration readers and never ran them.
 describe("the pull request's direct-reader round", () => {
   const root = resolve(import.meta.dirname, "..");
   const ran = (files: readonly string[]) => ({
@@ -464,19 +465,19 @@ describe("the pull request's direct-reader round", () => {
     expect(run).not.toContain("src/main/host/darwinFreshAuthentication.test.ts");
     expect(elsewhere).toContainEqual({
       file: "src/main/host/darwinFreshAuthentication.test.ts",
-      where: "needs a Mac: the crewmate's local round",
+      where: "needs a Mac: the helper's local round",
     });
     for (const file of run) expect(MAC_UNIT_FILES).not.toContain(file);
   });
 
-  // INF-2473's break: a ci.yml change broke the Linux gate's workflow test, an
+  // An earlier task's break: a ci.yml change broke the Linux gate's workflow test, an
   // integration file the round listed and never ran.
   it("runs an integration reader of a changed workflow", () => {
     const { run } = selectLinuxReach([".github/upstream-workflows/windows.yml"]);
     expect(run).toContain("tests/release-workflows-runners.test.ts");
   });
 
-  // INF-17739: every change adds a release note, which this probe reads, so a
+  // Every change adds a release note, which this probe reads, so a
   // probe left to a local round kept every change in the Mac's line. The paths
   // are joined so this file does not read them itself.
   it("runs an unedited probe that reads a changed file, once", () => {
@@ -489,7 +490,7 @@ describe("the pull request's direct-reader round", () => {
     expect(elsewhere.map(({ file }) => file)).not.toContain(probe);
   });
 
-  // INF-17739: a version pushed before owes only what its own branch check left out.
+  // A version pushed before owes only what its own branch check left out.
   it("asks of an earlier version its edited files' rounds and the probes it reaches", () => {
     const edited = "src/shared/actions.test.ts";
     const whole = selectLinuxReach([edited, ["scripts", "release-notes.ts"].join("/")]);
@@ -500,7 +501,7 @@ describe("the pull request's direct-reader round", () => {
     expect(whole.run.length).toBeGreaterThan(owed.run.length);
   });
 
-  // The captain's pick "Keep one run on a Mac": read from another folder, a change's list left out
+  // The person's pick "Keep one run on a Mac": read from another folder, a change's list left out
   // tests/cask-consumers.test.ts, which reaches the edited file through a module's aliased import.
   it("finds a Mac reader behind an import alias in a checkout other than the folder it started in", () => {
     const words = ["src", "shared", "updateWords.ts"].join("/");
@@ -517,7 +518,7 @@ describe("the pull request's direct-reader round", () => {
     expect(selectLocalUnits([words], checkout).once).toEqual([macReader]);
   });
 
-  // INF-2999: two changes on main edited src/shared/cards.ts and no renderer
+  // Two changes on main edited src/shared/cards.ts and no renderer
   // file, so the browser step skipped and the browser tests that import it,
   // such as card-threads, ran nowhere on the pull request.
   const cards = ["src", "shared", "cards.ts"].join("/");
@@ -542,9 +543,9 @@ describe("the pull request's direct-reader round", () => {
     });
   });
 
-  // INF-3690's gap 3 (the captain's "Yes: start it now"): PRs #1398, #1455 and
+  // An earlier task (the person's "Yes: start it now"): PRs #1398, #1455 and
   // #1420 edited tests that passed their local Mac rounds and first failed on
-  // Linux in the merge batch. INF-17739: that check now holds their three rounds.
+  // Linux in the merge batch. That check now holds their three rounds.
   it("repeats an edited test file on Linux, beside its unedited readers' one round", () => {
     // #1420's edited test; the path is joined so this file does not read it.
     const edited = ["tests", "run-temp-root.test.ts"].join("/");
@@ -559,7 +560,7 @@ describe("the pull request's direct-reader round", () => {
   it("runs an edited Mac-listed test on Linux too", () => {
     const mac = "src/main/host/darwinFreshAuthentication.test.ts";
     expect(MAC_UNIT_FILES).toContain(mac);
-    // INF-9437: any edited test file also selects tests/mac-unit-gates.test.ts.
+    // Any edited test file also selects tests/mac-unit-gates.test.ts.
     expect(selectLinuxReach([mac])).toEqual({
       run: ["tests/mac-unit-gates.test.ts"],
       repeat: [mac],
@@ -568,7 +569,7 @@ describe("the pull request's direct-reader round", () => {
     });
   });
 
-  // INF-17739's constraint: the branch check once left an edited probe, such as
+  // An earlier task's constraint: the branch check once left an edited probe, such as
   // tests/release-notes.test.ts, to main, and an edited browser test to one run.
   it("repeats an edited probe or browser test too, whatever else runs it", () => {
     const [probe = ""] = PROBE_FILES;
@@ -595,7 +596,7 @@ describe("the pull request's direct-reader round", () => {
     });
   });
 
-  // INF-16142's fix 3: bf9c0f3b05 changed the policy reader and broke
+  // Bf9c0f3b05 changed the policy reader and broke
   // readPolicy.registry.integration.test.ts, which only windows.yml's tests job runs, and
   // its branch check passed with that file's Windows cases skipped on Linux.
   it("names a reached Windows-only test for the branch check's Windows job, and still runs it here", () => {
@@ -631,7 +632,7 @@ describe("the pull request's direct-reader round", () => {
     expect(args.at(-1)).toBe("src/shared/actions.test.ts");
   });
 
-  // INF-4305: the pull request check's failed reader named its reason only in
+  // The pull request check's failed reader named its reason only in
   // the log, since naming reporters drops Vitest's own GitHub one.
   it("keeps Vitest's GitHub error lines inside GitHub Actions, beside the console and JSON reports", () => {
     const reporters = (env: Record<string, string>) =>
@@ -693,7 +694,7 @@ describe("the pull request's direct-reader round", () => {
     expect(report).not.toHaveBeenCalled();
   });
 
-  // INF-4163: a branch whose selection reached 454 files ran two unit workers
+  // A branch whose selection reached 454 files ran two unit workers
   // at 3.2 and 2.4 GB on the check's 7.9 GB runner, and a sibling branch's
   // runner stopped answering in this step, since a worker keeps what every
   // file it ran leaves behind until its run ends.
@@ -760,7 +761,7 @@ describe("the pull request's direct-reader round", () => {
     });
   });
 
-  // INF-17739: the edited files' three rounds, "with no retries and stopping at the first failed round".
+  // The edited files' three rounds, "with no retries and stopping at the first failed round".
   describe("the edited files' rounds on Linux", () => {
     const portable = "src/shared/actions.test.ts";
     // Vitest's report of a round: each file with one case of the given status.
@@ -826,7 +827,7 @@ describe("the pull request's direct-reader round", () => {
     expect(run).not.toHaveBeenCalled();
   });
 
-  // INF-5493: a change to the shared orchestrator and forge files reached 334
+  // A change to the shared orchestrator and forge files reached 334
   // files, which one machine ran in about 20 minutes and, on a slower one,
   // not inside the step's 30, so a wide selection runs as parts on a machine
   // each. The fixture is the committed records: every file they measured, as
@@ -858,7 +859,7 @@ describe("the pull request's direct-reader round", () => {
       expect(reachParts(run, timings)).toEqual([run]);
     });
 
-    // INF-8949's velocity review, the captain's pick "Split a branch check's
+    // An earlier task's velocity review, the person's pick "Split a branch check's
     // reached tests across the four part machines it already starts, with a
     // floor per part, instead of up to 900 seconds in part 1 alone": parts 2
     // to 4 start on every change, so a selection under 900 measured seconds
@@ -894,7 +895,7 @@ describe("the pull request's direct-reader round", () => {
         expect(laterParts(parts)).toBe("");
       });
 
-      // INF-10719's velocity review, the captain's pick "start branch-check
+      // An earlier task's velocity review, the person's pick "start branch-check
       // parts 5 to 8 with 2 to 4": a selection of six parts of
       // REACH_PART_SECONDS runs every part on a machine that starts at once,
       // so the code checks start none.
@@ -934,7 +935,7 @@ describe("the pull request's direct-reader round", () => {
       });
     });
 
-    // INF-17739: three waiting changes held up to 56 recorded minutes of
+    // Three waiting changes held up to 56 recorded minutes of
     // repeats, so an edited file weighs its three rounds and a long set splits.
     it("weighs an edited file three times, so a long edited set spreads over more machines", () => {
       const edited = files.filter((file) => (timings[file] ?? 0) >= 60).slice(0, 12);
@@ -961,7 +962,7 @@ describe("the pull request's direct-reader round", () => {
         expect(() => reachPart(parts, unrun), unrun).toThrow();
     });
 
-    // INF-8593's velocity review, the captain's pick "Start later test parts
+    // An earlier task's velocity review, the person's pick "Start later test parts
     // together with part 1; each part counts the parts itself and ends at
     // once when the change needs fewer": a machine started for a part past
     // the version's count has nothing to run, every counted part has a

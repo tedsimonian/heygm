@@ -18,7 +18,7 @@ function link(held: (string | null)[]): WorkDeviceLink {
   };
 }
 
-describe("the hold a moving first mate puts on its connection", () => {
+describe("the hold a moving GM puts on its connection", () => {
   // A home that stopped mid-move and launched again holds before its
   // connection starts (docs/devices.md, "The stop").
   it("holds a connection attached after the hold from its start, and lets it go on null", () => {
@@ -51,7 +51,7 @@ describe("a computer welcomed before the connection is attached", () => {
       heard.push({ contact, version: devices.version(contact.deviceId) }),
     );
     // What listens for versions hears it too: the one way a hold for that
-    // computer's app update learns it is installed (INF-5578).
+    // computer's app update learns it is installed.
     const versions: [string, WorkDeviceVersion | null][] = [];
     devices.onVersion((deviceId, reported) => versions.push([deviceId, reported]));
     devices.attach(at.connection);
@@ -63,7 +63,7 @@ describe("a computer welcomed before the connection is attached", () => {
     ]);
     expect(devices.inReach(workGrant.deviceId)).toBe(true);
     expect(devices.controlling(viewGrant.deviceId)).toBe(true);
-    await expect(devices.ask(workGrant.deviceId, "inf:session:roster", [])).resolves.toEqual([]);
+    await expect(devices.ask(workGrant.deviceId, "gm:session:roster", [])).resolves.toEqual([]);
     await work.close();
     await view.close();
     await expect.poll(() => devices.inReach(workGrant.deviceId)).toBe(false);

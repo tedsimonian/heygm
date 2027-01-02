@@ -21,7 +21,7 @@ import { TIMELINE_CAP } from "./timelineCompaction";
  */
 
 describe("the task protocol (task-system P3)", () => {
-  it("folds what the crewmate did into the record's Activity at each read, writing nothing to the task", () => {
+  it("folds what the helper did into the record's Activity at each read, writing nothing to the task", () => {
     const did: import("@shared/tasks").TaskActionLine[] = [];
     const f = taskProtocolFixture({ actions: () => did });
     f.tasks.create({ id: "t", title: "Work", prompt: "p", repoId: "r1" });
@@ -44,7 +44,7 @@ describe("the task protocol (task-system P3)", () => {
     f.db.close();
   });
 
-  it("reads the newest plan a progress note carried, each item since it first read its state (FI3-734)", () => {
+  it("reads the newest plan a progress note carried, each item since it first read its state", () => {
     const f = taskProtocolFixture();
     f.tasks.create({ id: "t", title: "Work", prompt: "p", repoId: "r1" });
     expect(f.protocol.detail("t").plan).toBeNull();
@@ -54,7 +54,7 @@ describe("the task protocol (task-system P3)", () => {
       state,
     });
     f.tick();
-    f.tasks.noteProgress("t", "Briefed", "crewmate", [
+    f.tasks.noteProgress("t", "Briefed", "helper", [
       item("Reproduce", "current"),
       item("Fix", "next"),
     ]);
@@ -62,14 +62,14 @@ describe("the task protocol (task-system P3)", () => {
     f.tick();
     f.tasks.noteProgress("t", "Halfway");
     f.tick();
-    f.tasks.noteProgress("t", "Reproduced", "crewmate", [
+    f.tasks.noteProgress("t", "Reproduced", "helper", [
       item("Reproduce", "done"),
       item("Fix", "current"),
     ]);
     const second = f.tasks.timeline("t").at(-1)?.at ?? 0;
     f.tick();
     // Folded: one item stands for the two before it, since the note that folded them.
-    f.tasks.noteProgress("t", "Folded", "crewmate", [
+    f.tasks.noteProgress("t", "Folded", "helper", [
       item("Reproduce", "done"),
       item("Fix", "current"),
       item("Ship", "next"),
@@ -90,7 +90,7 @@ describe("the task protocol (task-system P3)", () => {
     f.db.close();
   });
 
-  it("keeps the newest plan when compaction folds the note that carried it (INF-866 K2)", () => {
+  it("keeps the newest plan when compaction folds the note that carried it (HGM-866 K2)", () => {
     const f = taskProtocolFixture();
     f.tasks.create({ id: "t", title: "Work", prompt: "p", repoId: "r1" });
     const plan = [
@@ -149,7 +149,7 @@ describe("the task protocol (task-system P3)", () => {
     f.db.close();
   });
 
-  it("carries why a crewmate runs on its model in the record's detail, never on the board", () => {
+  it("carries why a helper runs on its model in the record's detail, never on the board", () => {
     const { db, tasks, protocol } = taskProtocolFixture();
     const model = { provider: "openai-codex", id: "gpt-5.5" };
     const plan = seedTask(tasks, {
@@ -186,7 +186,7 @@ describe("the task protocol (task-system P3)", () => {
       asked: "medium",
       served: "medium",
       basis: plan.key,
-      // The kind of work the row was routed as, which Why this model names (INF-11730).
+      // The kind of work the row was routed as, which Why this model names.
       work: "implement",
     });
     expect(taskDetailSchema.safeParse(detail).success).toBe(true);
@@ -196,7 +196,7 @@ describe("the task protocol (task-system P3)", () => {
     );
   });
 
-  it("carries the reasoning a crewmate's session opened at while it is still on that model", () => {
+  it("carries the reasoning a helper's session opened at while it is still on that model", () => {
     const { tasks, protocol } = taskProtocolFixture();
     const model = { provider: "anthropic-claude", id: "claude-opus-5-5" };
     seedTask(tasks, {
@@ -216,7 +216,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(detail.reasoning).toEqual({ level: "high", lower: "quick" });
     expect(taskDetailSchema.safeParse(detail).success).toBe(true);
     expect(protocol.detail("unsaid")).not.toHaveProperty("reasoning");
-    // The board's row says the same: a cartridge shows it (docs/crew-stage.md).
+    // The board's row says the same: a cartridge shows it (docs/studio-stage.md).
     const row = (id: string) => protocol.board().tasks.find((task) => task.id === id);
     expect(row("quick")?.reasoning).toEqual({ level: "high", lower: "quick" });
     expect(row("unsaid")).toBeDefined();
@@ -226,7 +226,7 @@ describe("the task protocol (task-system P3)", () => {
     tasks.starts.dispatch("quick", {
       workspace: { repoDir: "", worktreeDir: "", branch: "" },
       accountId: null,
-      assignee: "crewmate",
+      assignee: "helper",
       model: { provider: "openai-codex", id: "gpt-6-sol" },
     });
     expect(protocol.detail("quick")).not.toHaveProperty("reasoning");
@@ -234,7 +234,7 @@ describe("the task protocol (task-system P3)", () => {
     tasks.starts.dispatch("quick", {
       workspace: { repoDir: "", worktreeDir: "", branch: "" },
       accountId: null,
-      assignee: "crewmate",
+      assignee: "helper",
       model: { provider: "openai-codex", id: "gpt-6-sol" },
       reasoning: { level: "medium", lower: "capped" },
     });
@@ -334,7 +334,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(found[0]?.id).toBe("old-54");
   });
 
-  it("finds a title with a curly apostrophe or quote from the plain one typed (FI3-930)", async () => {
+  it("finds a title with a curly apostrophe or quote from the plain one typed", async () => {
     const { tasks, protocol } = taskProtocolFixture();
     const titles = {
       note: "What’s new in 0.1.28",
@@ -370,7 +370,7 @@ describe("the task protocol (task-system P3)", () => {
     expect((await protocol.search("gauge")).map((task) => task.id)).toEqual(["q"]);
   });
 
-  // INF-3896: the window looked up each earlier key it draws with a search of
+  // The window looked up each earlier key it draws with a search of
   // the whole closed history, and the search skips work closed this week.
   it("finds tasks by exact key in one read, live or closed at any age, this week's included", async () => {
     const { tasks, protocol, tick } = taskProtocolFixture();
@@ -436,7 +436,7 @@ describe("the task protocol (task-system P3)", () => {
       text: "ship it",
       images: [{ mimeType: "image/png" }],
     });
-    tasks.capture.attachAsk("turn-1", "a", "tool:spawn_crewmate");
+    tasks.capture.attachAsk("turn-1", "a", "tool:spawn_helper");
     tasks.capture.closeAsk("turn-1", "closed");
     tasks.turns.recordReport("a", { text: "Shipped." });
     const detail = protocol.detail("a");
@@ -452,7 +452,7 @@ describe("the task protocol (task-system P3)", () => {
           id: "turn-1",
           text: "ship it",
           images: 1,
-          attachedVia: "tool:spawn_crewmate",
+          attachedVia: "tool:spawn_helper",
           turnState: "closed",
         },
       ],
@@ -465,7 +465,7 @@ describe("the task protocol (task-system P3)", () => {
     });
   });
 
-  // INF-6805: "there's no way to see children parts, and \"waiting for start\" is also misleading".
+  // "there's no way to see children parts, and \"waiting for start\" is also misleading".
   it("lists a parent's parts on its record, and a parent never waits for a Start of its own", () => {
     const f = taskProtocolFixture();
     const unstarted = { status: "queued", startPolicy: "on-request" } as const;
@@ -498,7 +498,7 @@ describe("the task protocol (task-system P3)", () => {
     f.db.close();
   });
 
-  // INF-3908 (INF-3896's piece 2): on the captain's record these three made
+  // On the person's record these three made
   // 16.1 MB of a 21.5 MB board, and no view draws them from a row.
   it("sends no change story, live validation or check repair record on a board row or a record's delivery", () => {
     const { tasks, protocol } = taskProtocolFixture();
@@ -549,7 +549,7 @@ describe("the task protocol (task-system P3)", () => {
       headSha: head,
       ci: "green",
       presentation: story as never,
-      presentations: [{ ...story, branch: "fm/older" } as never],
+      presentations: [{ ...story, branch: "heygm/older" } as never],
       liveValidation: noSurfaceProof(head),
       ciRepair,
     });
@@ -574,7 +574,7 @@ describe("the task protocol (task-system P3)", () => {
     });
   });
 
-  // INF-15578's plan, part slim-board: on a copy of a real record goal text was 7.9 MB and
+  // A plan, part slim-board: on a copy of a real record goal text was 7.9 MB and
   // delivery 8.4 MB of a 22.0 MB board, and its 4 terminal marks rode in delivery.
   it("leaves the goal and all but the delivery summary off a board row, and the record carries both whole", async () => {
     const { tasks, protocol } = taskProtocolFixture();
@@ -586,7 +586,7 @@ describe("the task protocol (task-system P3)", () => {
       repoId: "r1",
     });
     const head = "b".repeat(40);
-    const captainAction = {
+    const personAction = {
       requirements: [],
       generation: 1,
       state: "deferred",
@@ -611,13 +611,13 @@ describe("the task protocol (task-system P3)", () => {
       reviewVerdict: "findings",
       reviewSha: head,
       reviewRounds: 2,
-      captainAction: captainAction as never,
+      personAction: personAction as never,
     });
 
     // The raw board, as the push frame carries it: a schema parse would strip the bulk under test.
     const board = protocol.board();
     const row = board.tasks.find((task) => task.id === "a");
-    // The captain's pick on the review: a null goal keeps the published row shape.
+    // The person's pick on the review: a null goal keeps the published row shape.
     expect(row?.goal).toBeNull();
     expect(row?.delivery).toEqual({
       mode: "direct-pr",
@@ -642,7 +642,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(detail.goal).toBe("Color the chart's bars by the team that owns each check.");
     expect(detail.delivery).toMatchObject({
       reviewRounds: 2,
-      captainAction: { opened: { runId: "run-1", computer: "dev-1" } },
+      personAction: { opened: { runId: "run-1", computer: "dev-1" } },
     });
     expect(detail.parts ?? []).toEqual([]);
     // A reader that matched goals on the board asks the home to (`{ board: true }`).
@@ -652,7 +652,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(await protocol.search("team that owns")).toEqual([]);
   });
 
-  // INF-15578's plan, part slim-board: views draw a row's checks only while its work is live.
+  // A plan, part slim-board: views draw a row's checks only while its work is live.
   it("leaves the check readings off a done task's board row, and its record keeps them", () => {
     const { tasks, protocol } = taskProtocolFixture();
     tasks.create({ id: "d", title: "Shade the legend", prompt: "p", repoId: "r1" });
@@ -686,7 +686,7 @@ describe("the task protocol (task-system P3)", () => {
     });
   });
 
-  // INF-15624's review, finding board-search-duplicates: a dropped task closed
+  // A review, finding board-search-duplicates: a dropped task closed
   // this week is on the board and in the closed search, and is listed once.
   it("lists a board row the closed search also finds once when searching the board by goal", async () => {
     const { tasks, protocol } = taskProtocolFixture();
@@ -705,7 +705,7 @@ describe("the task protocol (task-system P3)", () => {
     ]);
   });
 
-  it("keeps a captain drop of unstarted work as a dropped record, not done", () => {
+  it("keeps a person drop of unstarted work as a dropped record, not done", () => {
     const { tasks, protocol } = taskProtocolFixture();
     tasks.create({
       id: "a",
@@ -722,7 +722,7 @@ describe("the task protocol (task-system P3)", () => {
     });
     expect(before.dropEffects && dropReviewKeys(before.dropEffects).parts).toEqual([]);
     tasks.starts.dropUnstarted("a", {
-      actor: "captain",
+      actor: "person",
       review: dropReviewKeys(before.dropEffects ?? { parts: [], waiting: [], underway: [] }),
     });
     const detail = protocol.detail("a");
@@ -736,11 +736,11 @@ describe("the task protocol (task-system P3)", () => {
     expect(taskDetailSchema.parse(detail)).toEqual(detail);
   });
 
-  // INF-3169's plan, piece 3: "the facts on the record" - each delivery fact
+  // A plan, piece 3: "the facts on the record" - each delivery fact
   // a close as done recorded, marked checked, as stated or unread, and the
-  // captain's word when it asked the close. The facts are the ones the one
+  // person's word when it asked the close. The facts are the ones the one
   // close as done records for a task with an open pull request and work it saved.
-  it("carries a close as done's delivery facts and the captain's word on its closing, and drops a note's repeat of the reason", () => {
+  it("carries a close as done's delivery facts and the person's word on its closing, and drops a note's repeat of the reason", () => {
     const { tasks, protocol } = taskProtocolFixture();
     tasks.create({
       id: "a",
@@ -751,11 +751,11 @@ describe("the task protocol (task-system P3)", () => {
     tasks.close("a", {
       status: "done",
       reason: "finished",
-      actor: "captain",
+      actor: "person",
       text: "finished on the user's word",
       data: {
         why: "word",
-        captainWords: "Close as done, pressed on the task's record.",
+        personWords: "Close as done, pressed on the task's record.",
         onWord: true,
         deliveryFacts: [
           {
@@ -819,7 +819,7 @@ describe("the task protocol (task-system P3)", () => {
     tasks.close("b", {
       status: "done",
       reason: "finished",
-      actor: "firstmate",
+      actor: "gm",
       text: "finished: The shoal is sounded.",
       data: { why: "finished", deliveryFacts: [] },
     });
@@ -839,7 +839,7 @@ describe("the task protocol (task-system P3)", () => {
       workspace: {
         repoDir: "/fleet/nimbus-api",
         worktreeDir: "/wt/a",
-        branch: "fm/a",
+        branch: "heygm/a",
       },
       accountId: null,
       assignee: "helper 21",
@@ -927,7 +927,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(protocol.detail("a").problem).toBe(
       "The provider did not accept your sign-in - sign in again.",
     );
-    // INF-14931: a failure the honest retry did not take says who heard it, as
+    // A failure the honest retry did not take says who heard it, as
     // its Activity line does; one it took says the app tries again.
     tick();
     tasks.turns.recordTurnFailure("a", "Connection error.");
@@ -945,7 +945,7 @@ describe("the task protocol (task-system P3)", () => {
     tick();
     tasks.dropWithChildren("b", {
       reason: "Duplicate of NIA-1.",
-      actor: "firstmate",
+      actor: "gm",
     });
     const dropped = protocol.detail("b");
     expect(dropped.closing).toEqual({
@@ -1016,14 +1016,14 @@ describe("the task protocol (task-system P3)", () => {
 
   it("reads the feed as a view: timeline lines merged with task-less lines by time, keyed", () => {
     const { tasks, activity, tick } = taskProtocolFixture();
-    activity.record({ kind: "you", text: "Captain: build it" });
+    activity.record({ kind: "you", text: "Person: build it" });
     tick();
     tasks.create({ id: "a", title: "Build it", prompt: "p", repoId: "r1" });
     tasks.starts.dispatch("a", {
       workspace: {
         repoDir: "/fleet/nimbus-api",
         worktreeDir: "/wt/a",
-        branch: "fm/a",
+        branch: "heygm/a",
       },
       accountId: null,
       assignee: "helper 1",
@@ -1039,7 +1039,7 @@ describe("the task protocol (task-system P3)", () => {
     tasks.turns.recordReport("a", { text: "Built. Tests green." });
     const feed = recentFeed(tasks, activity, 200);
     expect(feed.map((line) => [line.text, line.taskKey ?? null])).toEqual([
-      ["Captain: build it", null],
+      ["Person: build it", null],
       ["Started", "NIA-1"],
       ["GM · remembered: squash merges", null],
       ["Reported: Built.", "NIA-1"],
@@ -1055,7 +1055,7 @@ describe("the task protocol (task-system P3)", () => {
     ]);
   });
 
-  // INF-1845, the captain's pick: one keyed line, "Merging #709", which becomes "Merged #709 on GitHub" or "Cannot merge: …".
+  // The person's pick: one keyed line, "Merging #709", which becomes "Merged #709 on GitHub" or "Cannot merge: …".
   it("shows one line per settle: the click gives way to its outcome, and the record keeps both", () => {
     const { tasks, activity, tick } = taskProtocolFixture();
     tasks.create({ id: "a", title: "Ship it", prompt: "p", repoId: "r1" });
@@ -1079,7 +1079,7 @@ describe("the task protocol (task-system P3)", () => {
     tasks.close("a", {
       status: "done",
       reason: "merged",
-      actor: "captain",
+      actor: "person",
       text: "Merged #709 on GitHub. https://github.com/o/r/pull/709",
       data: { line: "Merged #709 on GitHub" },
     });
@@ -1087,7 +1087,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(tasks.timeline("a").filter((event) => event.kind === "note")).toHaveLength(3);
   });
 
-  it("folds only programs into one feed row before the recent limit (INF-1137 friction 8)", () => {
+  it("folds only programs into one feed row before the recent limit", () => {
     const { tasks, activity, tick } = taskProtocolFixture();
     tasks.create({
       id: "ordinary",

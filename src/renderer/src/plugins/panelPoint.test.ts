@@ -7,7 +7,7 @@ import { useShellStore } from "../app/store";
  * Pointing at the app's own tasks and cards from a panel (docs/ui-plugins.md,
  * "A panel's cards", piece 3): only a task or a card the board on screen
  * lists - or, for a panel that searches, closed work a search found - only
- * from the captain's own click or key for anything that moves his focus or
+ * from the person's own click or key for anything that moves his focus or
  * his words, and the view the app pushes into a panel.
  */
 
@@ -17,7 +17,7 @@ const board = {
   projects: [{ id: "p-site", key: "WEB" }],
   links: [],
   tasks: [
-    { id: "t-open", key: "FM-1", projectId: "p-fm", waitingCardId: null },
+    { id: "t-open", key: "FM-1", projectId: "p-gm", waitingCardId: null },
     { id: "t-waits", key: "FM-2", waitingCardId: "card-decide" },
   ],
 } as unknown as TaskBoard;
@@ -63,7 +63,7 @@ const page = (asked: boolean, card?: string) => ({
 });
 
 describe("point", () => {
-  it("opens a task the board lists, its waiting card forward, only from the captain's click or key", async () => {
+  it("opens a task the board lists, its waiting card forward, only from the person's click or key", async () => {
     await expect(panelPoint("desk", page(false)).openTask("t-waits")).resolves.toBe(false);
     expect(opened).not.toHaveBeenCalled();
     const point = panelPoint("desk", page(true));
@@ -74,7 +74,7 @@ describe("point", () => {
     await expect(point.openTask("t-gone")).resolves.toBe(false);
   });
 
-  it("opens a task's record, its waiting card or not, only from the captain's click or key", async () => {
+  it("opens a task's record, its waiting card or not, only from the person's click or key", async () => {
     const real = shell().openRecord;
     const openRecord = vi.fn();
     useShellStore.setState({ openRecord } as never);
@@ -100,7 +100,7 @@ describe("point", () => {
     expect(() => point.peekTask(null)).toThrow('name "tasks.board"');
   });
 
-  it("rests on a task in its page, adds the frame's current place, and lets go (INF-1605)", () => {
+  it("rests on a task in its page, adds the frame's current place, and lets go", () => {
     // The page in the window the panel draws in: its panel on its rail.
     const where = { isConnected: true } as HTMLElement;
     const asked: string[] = [];
@@ -123,7 +123,7 @@ describe("point", () => {
     const rested = taskPeek.get();
     if (!rested || !("page" in rested)) throw new Error("The panel did not report its rested row");
     expect(panelPeekBox(rested)).toEqual({ top: 110, right: 90, bottom: 130, left: 45 });
-    // The captain's compact Backlog shortens the bottom-aligned rail after the report.
+    // The person's compact Backlog shortens the bottom-aligned rail after the report.
     const before = frameAt.getBoundingClientRect();
     const rise = rested.box.bottom - rested.box.top;
     const frameReading = vi.spyOn(frameAt, "getBoundingClientRect").mockReturnValue({
@@ -158,7 +158,7 @@ describe("point", () => {
     vi.unstubAllGlobals();
   });
 
-  // #311, the captain's "the project key part hover previews the project".
+  // #311, the person's "the project key part hover previews the project".
   it("rests on a key's project part as the project the board gives its task, never one the page names", () => {
     const where = { isConnected: true } as HTMLElement;
     vi.stubGlobal("CSS", { escape: (text: string) => text });
@@ -168,7 +168,7 @@ describe("point", () => {
     point.peekTask({ taskId: "t-open", box, part: "project" });
     expect(taskPeek.get()).toEqual({
       taskId: null,
-      projectId: "p-fm",
+      projectId: "p-gm",
       box,
       page: where,
       pageFrame: frameAt,
@@ -184,7 +184,7 @@ describe("point", () => {
     vi.unstubAllGlobals();
   });
 
-  it("focuses the window on a project the board lists, or on every project, only from the captain's click or key (INF-1091: one focus)", async () => {
+  it("focuses the window on a project the board lists, or on every project, only from the person's click or key (HGM-1091: one focus)", async () => {
     await expect(panelPoint("desk", page(false)).focusProject("p-site")).resolves.toBe(false);
     await expect(panelPoint("desk", page(true)).focusProject("p-gone")).resolves.toBe(false);
     expect(picked).not.toHaveBeenCalled();
@@ -218,7 +218,7 @@ describe("point", () => {
     expect(entry()?.panelCard?.aim).toBeNull();
   });
 
-  it("starts the captain's next message from any panel's click or key, and sends nothing", async () => {
+  it("starts the person's next message from any panel's click or key, and sends nothing", async () => {
     const real = shell().submit;
     const submit = vi.fn();
     const { firstRunSettled, firstRun } = shell();
@@ -255,8 +255,8 @@ describe("point", () => {
   });
 });
 
-// INF-5355's review, settings-gate-race: a section's own check can be slow, and a later
-// pointing - a panel's, or the first mate's show-task or show-settings - wins over it.
+// A review, settings-gate-race: a section's own check can be slow, and a later
+// pointing - a panel's, or the GM's show-task or show-settings - wins over it.
 describe("opening a place in Settings", () => {
   const slowGate = () => {
     let open: (offered: boolean) => void = () => {};
@@ -287,7 +287,7 @@ describe("opening a place in Settings", () => {
     expect(await slow).toBe(false);
     expect(shell().settingsSection).toBe("fast-place");
 
-    // The first mate's show-settings, then its show-task before that check answers.
+    // The GM's show-settings, then its show-task before that check answers.
     const later = slowGate();
     onTestFinished(section("slow-asked", () => later.answer));
     shell().setView("home");
@@ -334,7 +334,7 @@ describe("the view a panel that reads the board is handed", () => {
     });
   });
 
-  it("carries the lit task, so every panel draws the rest anywhere in the window (INF-237)", () => {
+  it("carries the lit task, so every panel draws the rest anywhere in the window", () => {
     expect(panelViewOf(panelViewKey(shell(), "t-lit")).litTaskId).toBe("t-lit");
     expect(panelViewKey(shell(), "t-lit")).not.toBe(panelViewKey(shell()));
   });

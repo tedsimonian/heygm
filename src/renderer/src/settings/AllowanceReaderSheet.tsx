@@ -29,7 +29,7 @@ export const useReaderSheet = create<{ open: string | null; draft?: string; fill
 
 /**
  * Opens an account's sheet. `draft` fills its command field for review - a
- * crewmate's card's reader (docs/quota.md, "Offering a reader") - and saves
+ * helper's card's reader (docs/quota.md, "Offering a reader") - and saves
  * nothing: only Run it and save does. Each fill counts up, so a later card's
  * command replaces the draft of a sheet already open, even on its approve
  * view or after an edit.
@@ -150,7 +150,7 @@ export function AllowanceReaderSheet({
 
   return (
     <section
-      className="fm-subs-reader"
+      className="gm-subs-reader"
       data-reader-sheet={account.id}
       aria-label={m.settingsReaderTitle()}
       onKeyDown={(event) => {

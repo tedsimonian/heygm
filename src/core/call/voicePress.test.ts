@@ -24,7 +24,7 @@ import {
 import { VoiceStandIn } from "./voiceStandIn";
 
 /**
- * INF-15533's approved plan, part voice-card-moves: "Add a second voice tool,
+ * An approved plan, part voice-card-moves: "Add a second voice tool,
  * press, beside work, in every adapter that calls tools (Grok Voice, Gemini,
  * GPT-Realtime, Nova Sonic, Grok through OpenRouter) ... GPT-Live calls no
  * tool and keeps talking only." Each adapter runs against a stand-in, so this
@@ -204,7 +204,7 @@ describe("Gemini Live", () => {
     ]);
   });
 
-  it("answers a call made again before the captain spoke without running it", async () => {
+  it("answers a call made again before the person spoke without running it", async () => {
     const traced: string[] = [];
     session = await openGeminiVoice({
       url: gemini,
@@ -253,7 +253,7 @@ describe("Gemini Live", () => {
     expect(work.map((one) => one.id)).toEqual(["g-3"]);
     expect(traced.filter((type) => type === GEMINI_REPEATED_CALL)).toHaveLength(3);
 
-    // Gemini 3 and later say when the captain starts talking; Gemini 2.5 only writes out their words.
+    // Gemini 3 and later say when the person starts talking; Gemini 2.5 only writes out their words.
     client?.send(JSON.stringify({ voiceActivity: { type: "ACTIVITY_START" } }));
     call("g-5", "press", { move: "card.press", button: "save", version: "offer/1" });
     await vi.waitFor(() => expect(pressed).toHaveLength(2), { timeout: 4_000 });
@@ -352,9 +352,9 @@ describe("a call whose event names no tool", () => {
 });
 
 /**
- * INF-15545, part voice-picks-buttons: the voice answers the card in front
+ * Part voice-picks-buttons: the voice answers the card in front
  * with the same press tool, says the button as it presses, asks when unsure
- * which one, and leaves a button held for the captain's click to them.
+ * which one, and leaves a button held for the person's click to them.
  */
 describe("answering the card in front", () => {
   it("carries what an act on the card names, and nothing it left out", () => {

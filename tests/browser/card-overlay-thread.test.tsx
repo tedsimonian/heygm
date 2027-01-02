@@ -10,7 +10,7 @@ import { openWindow } from "./window";
 
 /**
  * A reply sent through a card in the card overlay shows in the card's thread
- * (docs/card-overlay.md, "The panel"). The captain: "the chat thread on cards
+ * (docs/card-overlay.md, "The panel"). The person: "the chat thread on cards
  * don't show when i reply through the card in the overlay". The overlay's
  * narrow panel holds a card's thread in place, behind the card's `card` ·
  * `thread · N` control, which stayed on the card after a reply. Escape still
@@ -33,16 +33,16 @@ test("a reply in the overlay shows in the card's thread, and so does its answer"
   const home = await seededHome({ titles: TITLES });
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  // The core keeps the captain's words on the card's thread and answers the thread as it stands.
-  const captain: CardMessage = { id: 1, cardId: CARD_ID, who: "captain", text: REPLY, at: 1 };
-  const answer: CardMessage = { id: 2, cardId: CARD_ID, who: "firstmate", text: ANSWER, at: 2 };
-  bridge.answer("inf:cards:reply", () => ({ cardId: CARD_ID, messages: [captain] }));
-  bridge.answer("inf:cards:draft", draftStandIn([]).change);
-  bridge.answer("inf:overlay:start", { cardId: null });
-  bridge.answer("inf:overlay:ready", { ok: true });
-  bridge.answer("inf:overlay:pointer", { ok: true });
-  bridge.answer("inf:overlay:wide", { ok: true });
-  bridge.answer("inf:overlay:hide", { ok: true });
+  // The core keeps the person's words on the card's thread and answers the thread as it stands.
+  const person: CardMessage = { id: 1, cardId: CARD_ID, who: "person", text: REPLY, at: 1 };
+  const answer: CardMessage = { id: 2, cardId: CARD_ID, who: "gm", text: ANSWER, at: 2 };
+  bridge.answer("gm:cards:reply", () => ({ cardId: CARD_ID, messages: [person] }));
+  bridge.answer("gm:cards:draft", draftStandIn([]).change);
+  bridge.answer("gm:overlay:start", { cardId: null });
+  bridge.answer("gm:overlay:ready", { ok: true });
+  bridge.answer("gm:overlay:pointer", { ok: true });
+  bridge.answer("gm:overlay:wide", { ok: true });
+  bridge.answer("gm:overlay:hide", { ok: true });
   document.documentElement.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
   await page.viewport(PANEL.width, PANEL.height);
   await openWindow(bridge);
@@ -54,12 +54,12 @@ test("a reply in the overlay shows in the card's thread, and so does its answer"
   await userEvent.click(field);
   await userEvent.keyboard(REPLY);
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => bridge.requests("inf:cards:reply").length).toBe(1);
+  await expect.poll(() => bridge.requests("gm:cards:reply").length).toBe(1);
   await expect.poll(shownMessages).toEqual([expect.stringContaining(REPLY)]);
   await expect.element(page.getByRole("button", { name: "thread · 1", exact: true })).toBeVisible();
 
   // Section: Point at in the card's head shows the card first, whose body it points at (the
-  // captain's ask, INF-9039, Point at in the head in every state), and turns on.
+  // person's ask, an earlier task, Point at in the head in every state), and turns on.
   const pointAt = page.getByRole("button", { name: POINT_AT, exact: true });
   await userEvent.click(pointAt);
   await expect.element(pointAt).toHaveAttribute("aria-pressed", "true");
@@ -73,17 +73,17 @@ test("a reply in the overlay shows in the card's thread, and so does its answer"
   // Section: back on the card, the author's answer brings the thread into view again.
   await userEvent.click(page.getByRole("button", { name: "card", exact: true }));
   await expect.poll(shownMessages).toEqual([]);
-  bridge.push("inf:cards:thread", { cardId: CARD_ID, messages: [captain, answer] });
+  bridge.push("gm:cards:thread", { cardId: CARD_ID, messages: [person, answer] });
   await expect
     .poll(shownMessages)
     .toEqual([expect.stringContaining(REPLY), expect.stringContaining(ANSWER)]);
 
   // Section: Escape, once out of the field, sends the overlay away with the card still waiting.
   await stageAtRest();
-  expect(bridge.requests("inf:overlay:hide")).toEqual([]);
+  expect(bridge.requests("gm:overlay:hide")).toEqual([]);
   await userEvent.keyboard("{Escape}");
   await userEvent.keyboard("{Escape}");
-  await expect.poll(() => bridge.requests("inf:overlay:hide").length).toBe(1);
-  expect(bridge.requests("inf:cards:act")).toEqual([]);
+  await expect.poll(() => bridge.requests("gm:overlay:hide").length).toBe(1);
+  expect(bridge.requests("gm:cards:act")).toEqual([]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

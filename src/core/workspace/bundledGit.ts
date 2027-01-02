@@ -10,7 +10,7 @@ import { isExecutable } from "../userBin";
  * side (`scripts/ensure-bundled-git.ts` vendors them; `electron-builder.yml`
  * ships them outside the archive), so a Mac with no developer tools - and
  * a Dock launch that sees none of the person's - still clones, commits and
- * sends up a change. Every host git runs it (`git.ts`), and a crewmate's
+ * sends up a change. Every host git runs it (`git.ts`), and a helper's
  * shell finds it first on its search path through the one-file directory
  * `git-bin/` (`hostEnv.ts`), whose `git` is the compiled launcher
  * `scripts/git-launcher.c`.
@@ -29,7 +29,7 @@ export type BundledGitApp = {
 
 /**
  * Where this build keeps the app's git for `arch`, and the directory whose
- * only file is the `git` a crewmate's shell runs: next to the archive in a
+ * only file is the `git` a helper's shell runs: next to the archive in a
  * packaged app, the checkout's `vendor/` otherwise, where `pnpm install`
  * built that launcher (`scripts/build-git-launcher.ts`).
  */
@@ -80,7 +80,7 @@ export function resolveBundledGit(
  * every child's search path finds first (`configureBundledGit`), and notes
  * which git that is. Each composition takes it once, before anything runs
  * git: the app's own (`createServices`) and the work mode's (`runCli`,
- * docs/helper.md "Running").
+ * docs/work-mode.md "Running").
  */
 export function adoptBundledGit(
   app: BundledGitApp,

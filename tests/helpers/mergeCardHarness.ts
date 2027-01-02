@@ -1,6 +1,6 @@
 /**
- * A task whose saved story is ready for its merge card, over the crew harness
- * (tests/helpers/crewHarness.ts), and the same task once a standing direction
+ * A task whose saved story is ready for its merge card, over the studio harness
+ * (tests/helpers/studioHarness.ts), and the same task once a standing direction
  * took the merge from that card and a newer version was pushed. The merge
  * question's answers are scripted; the cards, approvals and record are real.
  */
@@ -17,18 +17,18 @@ import { seedProject } from "@core/workspace/seedProject";
 import type { ChangePresentation, MergeCardRequest } from "@shared/changePresentation";
 import type { MergeReview } from "@shared/mergeReview";
 import { expect, vi } from "vitest";
+import { readingsNone } from "./mergeReadings";
+import { scratchDir } from "./scratchDirs";
 import {
   completionBody,
   endTurn,
-  fakeCrewmate,
+  fakeHelper,
   intentOf,
   METER_RISK,
   type SetupExtras,
   setup,
   tick,
-} from "./crewHarness";
-import { readingsNone } from "./mergeReadings";
-import { scratchDir } from "./scratchDirs";
+} from "./studioHarness";
 import { seedDelivery } from "./taskDelivery";
 
 export const HEAD = "5ca2d466ee21f9733827383f23df81f3874e0d10";
@@ -46,7 +46,7 @@ export async function ready(
     "mergeDecision" | "copiesOf" | "mergePullRequest" | "mergeReview" | "gameChecks"
   > = {},
 ) {
-  const crewmate = fakeCrewmate();
+  const helper = fakeHelper();
   let story: ChangePresentation | undefined;
   /** The pull request's checks as the next read finds them. */
   let reading = checks;
@@ -68,7 +68,7 @@ export async function ready(
   const mergeCardSteps = vi.fn(async () => structuredClone(next));
   const openChange = vi.fn(async () => "Opened #7.");
   const prepareChange = vi.fn(async () => "Prepared presentation 1.");
-  const at = setup(crewmate, {
+  const at = setup(helper, {
     checkCi: async () => reading,
     completionPresentation,
     prepareChange,
@@ -143,7 +143,7 @@ export async function ready(
   }));
   seedDelivery(at.tasks, taskId, { headSha: HEAD, prNumber: 7, ci: checks });
   /**
-   * The crewmate's next story revision at `head`, published and read back as
+   * The helper's next story revision at `head`, published and read back as
    * the walk leaves it: saved and confirmed in one write, or, `inTwo`, saved
    * while its publication is sent, returning the later write that confirms
    * it, as a hosted project's walk does.
@@ -187,7 +187,7 @@ export async function ready(
   };
   return {
     ...at,
-    crewmate,
+    helper,
     taskId,
     call,
     publish,
@@ -203,7 +203,7 @@ export const TEST_DIRECTION = {
   id: "d-meter-tests",
   text: "In meter, a pull request that changes only tests (adds or repairs tests, never weakening, skipping or deleting one) merges on its own once all checks pass.",
   revision: 5,
-  origin: "captain-turn" as const,
+  origin: "person-turn" as const,
   heard: { from: "turn" as const },
   scope: "meter",
 };
@@ -211,7 +211,7 @@ export const SWEEP_DIRECTION = {
   id: "d-meter-sweep",
   text: 'In meter, a fix started by the daily 2 AM backlog fix sweep merges on its own once all checks pass, "unless any risk assessment dimension is high".',
   revision: 1,
-  origin: "captain-turn" as const,
+  origin: "person-turn" as const,
   heard: { from: "turn" as const },
   scope: "meter",
 };
@@ -291,7 +291,7 @@ export const LABEL_REVIEW: MergeReview = {
   number: 8,
   headSha: LABEL,
   base: "main",
-  branch: "fm/task-label",
+  branch: "heygm/task-label",
   method: "squash",
   title: "fix: label the meter",
   at: Date.UTC(2026, 11, 24),
@@ -337,7 +337,7 @@ export const approvedThenPushed = async (later: string[], use?: () => boolean) =
     await at.supervisor.settling.kept.runMergeAuthorization(at.taskId);
     await tick();
   };
-  await endTurn(at.crewmate, at.taskId);
+  await endTurn(at.helper, at.taskId);
   expect(place()).toEqual(FOR_MERGE);
   return {
     ...offered,
@@ -348,16 +348,16 @@ export const approvedThenPushed = async (later: string[], use?: () => boolean) =
       at.setChecks("pending");
       seedDelivery(at.tasks, at.taskId, { headSha: PUSHED, prNumber: 7, ci: "pending" });
     },
-    /** One more turn of the crewmate, which ends in a report as its close-out. */
+    /** One more turn of the helper, which ends in a report as its close-out. */
     turn: async (during?: () => Promise<unknown>) => {
-      await at.supervisor.steer.steerCrewmate(at.taskId, "Go on with the meter fix.");
+      await at.supervisor.steer.steerHelper(at.taskId, "Go on with the meter fix.");
       await tick();
       const answer = await during?.();
       await at.specs[0]?.onReport?.("The meter fix waits for its checks.");
-      await endTurn(at.crewmate, at.taskId);
+      await endTurn(at.helper, at.taskId);
       return answer;
     },
-    /** The crewmate's merge card for the pushed version, once its checks pass. */
+    /** The helper's merge card for the pushed version, once its checks pass. */
     offerPushed: async (id = "merge-meter") => {
       at.setChecks("green");
       // Publishing the task's own story makes its own change the current one again, as open_change does.
@@ -378,11 +378,11 @@ export const approvedThenPushed = async (later: string[], use?: () => boolean) =
       green = true;
       await run();
     },
-    /** The captain's own click on the merge card of the task's other pull request, #8. */
+    /** The person's own click on the merge card of the task's other pull request, #8. */
     approveLabel: async () => {
       const own = at.tasks.get(at.taskId)?.delivery;
       seedDelivery(at.tasks, at.taskId, { mergeReviews: [LABEL_REVIEW] });
-      await at.supervisor.steer.steerCrewmate(at.taskId, "Offer the label's merge too.");
+      await at.supervisor.steer.steerHelper(at.taskId, "Offer the label's merge too.");
       await tick();
       await at.specs[0]?.onCard?.({
         requiredActions: [],
@@ -398,7 +398,7 @@ export const approvedThenPushed = async (later: string[], use?: () => boolean) =
         ],
       });
       await tick();
-      await endTurn(at.crewmate, at.taskId);
+      await endTurn(at.helper, at.taskId);
       const card = at.cards().find((entry) => entry.title === "Ready to merge the label");
       at.supervisor.cardActions.act(card?.id ?? "", "merge");
       await tick();
@@ -408,7 +408,7 @@ export const approvedThenPushed = async (later: string[], use?: () => boolean) =
       labelGreen = true;
       await run();
     },
-    /** Each time the captain's stack first showed one of the change's cards. */
+    /** Each time the person's stack first showed one of the change's cards. */
     raised: () =>
       at.tasks
         .timeline(at.taskId)
@@ -447,7 +447,7 @@ export const changeAfter = (
     "the merge question turned off": turnOff,
     "the task set to ask first": () => {
       const before = record.policiesOf(record.get(taskId));
-      record.updateFields(taskId, { policies: { autonomy: false } }, "firstmate");
+      record.updateFields(taskId, { policies: { autonomy: false } }, "gm");
       supervisor.policiesChanged(taskId, { autonomy: false }, before);
     },
   })[change]();

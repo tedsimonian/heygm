@@ -4,7 +4,7 @@
  * subscriptions, so a cost here is what the same tokens would cost at these prices, never a charge.
  * Typed here and not read from the model catalog, so a recorded round reads the same cost after a
  * price changes. GPT-6.2 Sol's higher price applies to a request past 272,000 input tokens, which no
- * crew evaluation case reaches.
+ * studio evaluation case reaches.
  */
 export type ListPrice = { input: number; output: number; cacheRead: number; cacheWrite: number };
 

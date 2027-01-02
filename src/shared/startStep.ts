@@ -13,9 +13,9 @@ export const START_STEPS = [
   "devices",
   "personal-workspace",
   "task-channel",
-  "crew-plugins",
+  "studio-plugins",
   "local-orchestrator",
-  "firstmate-wiring",
+  "gm-wiring",
   "door",
   "connected",
 ] as const;

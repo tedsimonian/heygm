@@ -6,20 +6,20 @@ import type { HomeRead } from "../browserFreshHome";
 
 /**
  * The card-list-room test's story: the decisions waiting on the stage, the
- * crewmates' cards put aside, and the first mate's own card put aside about
- * a task, which its row names by that task's project before First mate.
+ * helpers' cards put aside, and the GM's own card put aside about
+ * a task, which its row names by that task's project before GM.
  */
-type Input = { waiting: string[]; aside: string[]; firstmate: string };
+type Input = { waiting: string[]; aside: string[]; gm: string };
 
 const waitingId = (index: number) => `room-waiting-${index + 1}`;
 
 /** Each waiting card's thread, read when the stage under the list shows or prepares it. */
 export const asked: HomeRead[] = Array.from({ length: 12 }, (_, index) => [
-  "inf:cards:thread",
+  "gm:cards:thread",
   [waitingId(index)],
 ]);
 
-export default function seed(userDataDir: string, { waiting, aside, firstmate }: Input): void {
+export default function seed(userDataDir: string, { waiting, aside, gm }: Input): void {
   if (waiting.length !== asked.length)
     throw new Error(`The seed stacks exactly ${asked.length} waiting cards`);
   const db = openDatabase(userDataDir);
@@ -38,8 +38,8 @@ export default function seed(userDataDir: string, { waiting, aside, firstmate }:
       });
       cards.upsert({
         id: waitingId(index),
-        author: "crewmate",
-        meta: "crewmate",
+        author: "helper",
+        meta: "helper",
         taskId: task.id,
         priority: 20,
         title,
@@ -57,8 +57,8 @@ export default function seed(userDataDir: string, { waiting, aside, firstmate }:
       });
       cards.upsert({
         id: `room-aside-${index + 1}`,
-        author: "crewmate",
-        meta: "crewmate",
+        author: "helper",
+        meta: "helper",
         taskId: task.id,
         priority: 20,
         title,
@@ -70,18 +70,18 @@ export default function seed(userDataDir: string, { waiting, aside, firstmate }:
       });
     }
     const about = seedTask(tasks, {
-      id: "room-firstmate-task",
+      id: "room-gm-task",
       title: "Work behind the font",
       status: "idle",
     });
     cards.upsert({
-      id: "room-firstmate",
-      author: "firstmate",
-      meta: "firstmate",
+      id: "room-gm",
+      author: "gm",
+      meta: "gm",
       taskId: about.id,
       priority: 20,
-      title: firstmate,
-      body: `<p>${firstmate}?</p>`,
+      title: gm,
+      body: `<p>${gm}?</p>`,
       actions: decision,
       status: "ready",
       minimized: true,

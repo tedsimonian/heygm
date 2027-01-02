@@ -11,8 +11,8 @@ import { DevicePairing } from "./pairing";
 import { hoursHandedOver } from "./pairingHours";
 
 /**
- * INF-16603's plan, part 1, item 1: each computer that runs work, the first
- * mate's own included, holds optional hours for work the app places on its
+ * A plan, part 1, item 1: each computer that runs work, the
+ * GM's own included, holds optional hours for work the app places on its
  * own, saved with their time zone in a file of their own under devices/.
  */
 
@@ -44,7 +44,7 @@ function pairingIn(dir: string) {
 
 /** Joins a computer under `name` with `kind`, as Settings → Devices' invite does. */
 function joinDevice(pairing: DevicePairing, name: string, kind: "work" | "view" = "work"): string {
-  const key = createKeyIdentity("Firstmate device");
+  const key = createKeyIdentity("GM device");
   const outcome = pairing.claim(
     {
       code: parsePairingLink(pairing.invite({ kind }).link).code,
@@ -67,7 +67,7 @@ function joinDevice(pairing: DevicePairing, name: string, kind: "work" | "view" 
 }
 
 describe("a computer's work hours", () => {
-  it("keeps a computer's and the first mate's own hours in work-hours.json across a restart", () => {
+  it("keeps a computer's and the GM's own hours in work-hours.json across a restart", () => {
     const dir = join(scratchDir("pairing-hours-"), "devices");
     const { pairing } = pairingIn(dir);
     const id = joinDevice(pairing, "Mac mini");

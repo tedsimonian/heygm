@@ -5,10 +5,10 @@ import { type Options, query } from "@anthropic-ai/claude-agent-sdk";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { writeMockClaudeClient } from "../../../tests/e2e/mockClaudeClient";
 import { type StubApi, startStubApi } from "../../../tests/helpers/anthropicDialect";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seatSpec } from "../../../tests/helpers/seatSession";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
+import { helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import { questionSessionSpec } from "../session/questionSession";
 import { LOCAL_MACHINE_ID, type SessionSpec } from "../session/session";
@@ -18,7 +18,7 @@ import { claudeSessionOptions } from "./claudeSessionOptions";
 import { locateClaudeTranscriptAsync } from "./claudeTranscript";
 
 /**
- * INF-1627's accepted workaround for Claude Code issue 97074: identify
+ * An earlier task's accepted workaround for Claude Code issue 97074: identify
  * HeyGM truthfully, even when the host inherited another entrypoint.
  * Real client requests and persisted messages, not just SDK options, own
  * the transport fact. Dummy credentials and a local API keep this check
@@ -37,7 +37,7 @@ afterAll(async () => {
   await api.close();
 });
 
-type Shape = "crewmate" | "seat" | "question";
+type Shape = "helper" | "seat" | "question";
 function boxed(shape: Shape) {
   const home = scratchDir("heygm-claude-entrypoint-");
   const cwd = join(home, "repo");
@@ -48,10 +48,10 @@ function boxed(shape: Shape) {
   });
   const binding = { backend: "claude" as const, accountId: "acct_claude_entrypoint" };
   const spec: SessionSpec =
-    shape === "crewmate"
-      ? crewmateSessionSpec(
+    shape === "helper"
+      ? helperSessionSpec(
           appPathsFor(scratchDir("heygm-entrypoint-app-")),
-          { ...crewmateToolDelegate(), machineId: LOCAL_MACHINE_ID, cwd },
+          { ...helperToolDelegate(), machineId: LOCAL_MACHINE_ID, cwd },
           binding,
         )
       : shape === "seat"
@@ -148,7 +148,7 @@ async function expectTranscript(box: ReturnType<typeof boxed>, entrypoint: strin
 }
 
 describe("HeyGM's Claude launch identity on the real client", () => {
-  for (const shape of ["crewmate", "seat", "question"] as const) {
+  for (const shape of ["helper", "seat", "question"] as const) {
     it(`identifies the ${shape}'s requests and persisted messages as heygm`, async () => {
       const box = boxed(shape);
       expectIdentity(await turn(box.options(), "Say left."), "heygm");

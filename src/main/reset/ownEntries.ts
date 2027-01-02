@@ -1,7 +1,7 @@
 import { rmSync } from "node:fs";
 import { homedir } from "node:os";
-import { forgetRunAgentFiles, sessionAgentFile } from "@core/helper/runAgent";
-import { userUnitsDir } from "@core/helper/serviceLifecycle";
+import { forgetRunAgentFiles, sessionAgentFile } from "@core/workMode/runAgent";
+import { userUnitsDir } from "@core/workMode/serviceLifecycle";
 import { runLabelOf } from "@shared/codeNames";
 import type { BuildFlavor } from "@shared/userDataFolders";
 
@@ -34,8 +34,8 @@ export function forgetOwnRunEntries(
  * Linux a stop through it (launchctl bootout, systemctl stop) also ends a run
  * it started, which would end a run's own reset partway; so a run takes the
  * entry's files away instead and goes on, ends with 0, which nothing starts
- * again, and the next start turns the entry off (docs/reset.md, "A first
- * mate with no window"). On Windows the task is removed through Task
+ * again, and the next start turns the entry off (docs/reset.md, "A
+ * GM with no window"). On Windows the task is removed through Task
  * Scheduler, after the mark that lets the next start finish the reset.
  */
 export async function bootEntryOff(

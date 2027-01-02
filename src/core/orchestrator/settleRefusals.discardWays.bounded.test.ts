@@ -1,5 +1,5 @@
 /**
- * The first mate's discard of a task holding unmerged work, refused with
+ * The GM's discard of a task holding unmerged work, refused with
  * its ways (`unlandedWorkRefusal`). Rule: Discard anyway is always offered,
  * and a merge or land way instead only on work that has a merge - a change
  * that is not a review - in the mode its project's delivery sends; an
@@ -78,7 +78,7 @@ const DELIVERIES = [
 
 const CASES = SHAPES.flatMap((shape) => DELIVERIES.map((delivery) => ({ shape, delivery })));
 
-describe("the first mate's discard of unmerged work offers only ways the settle takes", () => {
+describe("the GM's discard of unmerged work offers only ways the settle takes", () => {
   it.each(CASES.map((c) => [`${c.shape.name} under ${c.delivery.delivery}`, c] as const))(
     "%s",
     async (_name, { shape, delivery }) => {
@@ -93,7 +93,7 @@ describe("the first mate's discard of unmerged work offers only ways the settle 
         repoId: "project",
         repoDir: "/not-mounted/project",
         worktreeDir: "/not-mounted/meter-work",
-        branch: "fm/task-meter-work",
+        branch: "heygm/task-meter-work",
         shape: shape.shape,
         ...(shape.builder ? { parentId: TASK } : {}),
       });

@@ -31,7 +31,7 @@ export type ReaderDoor = {
  * What an unsafe data reader reaches (docs/agents-reach.md, "An unsafe
  * data reader"): every integration but those where projects live, under
  * its task's rules (`call`), with each action's rule as it holds for the
- * reader: allow only where the call would run without the captain's click.
+ * reader: allow only where the call would run without the person's click.
  * Neither its list nor a show names the account a connection signed in as.
  */
 export function readerIntegrations(taskId: string, door: ReaderDoor): TaskIntegrations {
@@ -51,7 +51,7 @@ export function readerIntegrations(taskId: string, door: ReaderDoor): TaskIntegr
           (row) => !READER_REFUSED_KINDS.has(row.binding.kind) && !door.useOn.refused(caller, row),
         )
         .map((row) => {
-          // The signed-in account is the captain's own, which a reader could carry off.
+          // The signed-in account is the person's own, which a reader could carry off.
           const { account: _account, ...entry } = door.rosterEntry(row);
           return {
             ...entry,
@@ -94,7 +94,7 @@ function readerRule(
   row: Row,
   spec: IntegrationActionSpec,
 ): ReaderRule {
-  // A file-saving action is refused for a reader (`fileRefusal`) whatever the captain set.
+  // A file-saving action is refused for a reader (`fileRefusal`) whatever the person set.
   if (spec.delivers === "file") return "closed";
   if (row.settings.off?.includes(spec.name)) return integrationRule(false, false);
   const reader: OutsideCaller = {

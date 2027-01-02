@@ -1,35 +1,32 @@
 /**
- * INF-7521's approved plan, part 1 (the captain's Approve and build): each
- * picture the captain sends stays linked to the record that sent it - a
- * reply under a card on either route, a message to the first mate and a
- * line in a task's Crewmate tab - and one core read answers it, or says its
+ * An approved plan, part 1 (the person's Approve and build): each
+ * picture the person sends stays linked to the record that sent it - a
+ * reply under a card on either route, a message to the GM and a
+ * line in a task's Helper tab - and one core read answers it, or says its
  * kept copy is gone or changed, without a view ever learning where it lives.
- * Each case drives the real supervisor or first mate through its harness
- * and reads back through `inf:pictures:sent`'s own method.
+ * Each case drives the real supervisor or GM through its harness
+ * and reads back through `gm:pictures:sent`'s own method.
  */
 import { createHash } from "node:crypto";
 import { rmSync, writeFileSync } from "node:fs";
 import type { SentPictureOwner } from "@shared/attachments";
 import { describe, expect, it } from "vitest";
+import { setup as setupGm, tick as tickGm } from "../../tests/helpers/gmHarness";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../tests/helpers/crewHarness";
-import {
-  setup as setupFirstmate,
-  tick as tickFirstmate,
-} from "../../tests/helpers/firstmateHarness";
+} from "../../tests/helpers/studioHarness";
 import { taskProtocolFixture } from "../../tests/helpers/taskProtocol";
 import { attachmentPath, keepImages } from "./attachments";
-import type { CrewmateSpec } from "./orchestrator/crewSession";
+import type { HelperSpec } from "./orchestrator/studioSession";
 import { EMIT_CARD_TOOL } from "./pi/cardTool";
 import { bindTool } from "./session/tools";
 import { seedTask } from "./tasks/seedTask";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 // Two real PNGs: one transparent pixel, and one red pixel.
 const CLEAR =
@@ -41,16 +38,16 @@ const bytesOf = (data: string) => Buffer.from(data, "base64").length;
 const sha = (data: string) =>
   createHash("sha256").update(Buffer.from(data, "base64")).digest("hex");
 
-/** A started crewmate task with one card of its own up. */
-async function crewmateCard() {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate);
+/** A started helper task with one card of its own up. */
+async function helperCard() {
+  const helper = fakeHelper();
+  const h = setup(helper);
   const { taskId } = await h.supervisor.intake.commission({
     title: "Redesign the settings page",
     intent: intentOf("redesign the settings page"),
   });
   await tick();
-  const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+  const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
   await emitCard.run({
     title: "Which layout should the settings page use",
     body: "<p>Keep the current layout, or move to two columns.</p>",
@@ -59,17 +56,17 @@ async function crewmateCard() {
       { id: "keep", label: "Keep it" },
     ],
   });
-  crewmate.emit({ type: "turn_end", taskId });
-  crewmate.finishPrompt();
+  helper.emit({ type: "turn_end", taskId });
+  helper.finishPrompt();
   await tick();
   const card = h.cardStore.listOpen().find((entry) => entry.taskId === taskId);
   if (!card) throw new Error("the helper's card did not go up");
-  return { ...h, crewmate, taskId, card };
+  return { ...h, helper, taskId, card };
 }
 
-describe("a picture the captain sent reads back from the record that sent it", () => {
-  it("links a reply under a crewmate's card to one kept copy, which its steer names too", async () => {
-    const h = await crewmateCard();
+describe("a picture the person sent reads back from the record that sent it", () => {
+  it("links a reply under a helper's card to one kept copy, which its steer names too", async () => {
+    const h = await helperCard();
     const thread = h.supervisor.cardActions.replyToCard(h.card.id, "This one, on my phone", [
       picture(RED, "IMG_2041.png"),
     ]);
@@ -93,9 +90,9 @@ describe("a picture the captain sent reads back from the record that sent it", (
     expect(h.supervisor.cards.thread(h.card.id).messages.at(-1)?.sent).toEqual(line?.sent);
   });
 
-  it("links a reply under the first mate's card and its message to the same one kept copy", async () => {
-    const h = setupFirstmate({ silent: true });
-    const id = h.supervisor.cards.addFirstmateCard({
+  it("links a reply under the GM's card and its message to the same one kept copy", async () => {
+    const h = setupGm({ silent: true });
+    const id = h.supervisor.cards.addGmCard({
       title: "Pick the plan picker",
       body: "<p>Which picker do you mean?</p>",
       actions: [],
@@ -103,7 +100,7 @@ describe("a picture the captain sent reads back from the record that sent it", (
     const thread = h.supervisor.cardActions.replyToCard(id, "This one", [
       picture(CLEAR, "picker.png"),
     ]);
-    await tickFirstmate();
+    await tickGm();
     const line = thread.messages.at(-1);
     const [ask] = h.tasks.capture.listAsks();
     expect(ask?.attachments.map((ref) => ref.id)).toEqual([line?.sent?.pictures[0]?.id]);
@@ -121,12 +118,12 @@ describe("a picture the captain sent reads back from the record that sent it", (
   });
 
   it("reads each of a message's pictures back in the order it sent them", async () => {
-    const h = setupFirstmate({ silent: true });
+    const h = setupGm({ silent: true });
     await h.agent.converse({
       text: "The total jumps on yearly, see this",
       images: [picture(CLEAR, "before.png"), picture(RED, "after.png")],
     });
-    await tickFirstmate();
+    await tickGm();
     const [round] = h.tasks.capture.conversation().rounds;
     if (round?.kind !== "message" || !round.sent)
       throw new Error("the message carries no pictures");
@@ -135,15 +132,15 @@ describe("a picture the captain sent reads back from the record that sent it", (
     expect(h.tasks.capture.sentPicture(round.sent.owner, 2)).toMatchObject({ data: RED });
   });
 
-  it("keeps a Crewmate tab line's picture on its steer once the lane has delivered it", async () => {
-    const h = await crewmateCard();
-    const sent = await h.supervisor.steer.steerFromCrewmateTab(h.taskId, "Match this spacing", {
+  it("keeps a Helper tab line's picture on its steer once the lane has delivered it", async () => {
+    const h = await helperCard();
+    const sent = await h.supervisor.steer.steerFromHelperTab(h.taskId, "Match this spacing", {
       images: [picture(RED, "spacing.png")],
     });
     expect(sent).toEqual({ ok: true });
     await tick();
     const steer = h.tasks.timeline(h.taskId).findLast((event) => event.kind === "steered");
-    expect(steer?.actor).toBe("captain");
+    expect(steer?.actor).toBe("person");
     expect(h.tasks.capture.sentPicture({ kind: "steer", id: steer?.id ?? 0 }, 1)).toEqual({
       state: "ready",
       mimeType: "image/png",
@@ -152,7 +149,7 @@ describe("a picture the captain sent reads back from the record that sent it", (
   });
 
   it("says gone for a missing copy and changed for an altered one, and refuses a picture never sent", async () => {
-    const h = await crewmateCard();
+    const h = await helperCard();
     const thread = h.supervisor.cardActions.replyToCard(h.card.id, "Both screens", [
       picture(CLEAR, "first.png"),
       picture(RED, "second.png"),
@@ -174,8 +171,8 @@ describe("a picture the captain sent reads back from the record that sent it", (
     expect(() => h.tasks.capture.sentPicture({ kind: "ask", id: "no-such-message" }, 1)).toThrow(
       "No picture was sent there.",
     );
-    // A line the crewmate wrote names no picture of the captain's.
-    const answer = h.supervisor.cards.addMessage(h.card.id, "crewmate", "Thanks.");
+    // A line the helper wrote names no picture of the person's.
+    const answer = h.supervisor.cards.addMessage(h.card.id, "helper", "Thanks.");
     expect(() => h.tasks.capture.sentPicture({ kind: "card-message", id: answer.id }, 1)).toThrow(
       "No picture was sent there.",
     );
@@ -188,9 +185,9 @@ describe("a picture the captain sent reads back from the record that sent it", (
     if (!ref) throw new Error("no copy was kept");
     f.tasks.turns.recordSteer("t1", {
       text: "This reading is wrong",
-      actor: "captain",
+      actor: "person",
       outcome: "mid-turn",
-      via: "crewmate-tab",
+      via: "helper-tab",
       decision: null,
       cardId: null,
       inboxId: 7,
@@ -200,7 +197,7 @@ describe("a picture the captain sent reads back from the record that sent it", (
     const steer = detail.events.find((event) => event.kind === "steered");
     expect(steer?.data).toEqual({
       outcome: "mid-turn",
-      via: "crewmate-tab",
+      via: "helper-tab",
       decision: null,
       cardId: null,
       inboxId: 7,

@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { root } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-16958: the request a task branch runs reads the lines a change to a
+// The request a task branch runs reads the lines a change to a
 // built-in runbook's panel adds or removes, not only the files it names. The
 // counts line edit to the Batches panel (35499f2a2be) adds data-batches-line-practice,
 // which batch-panel reads; that reason comes only from the diff the command line takes.

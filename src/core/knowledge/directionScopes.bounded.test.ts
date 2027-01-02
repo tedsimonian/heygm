@@ -1,32 +1,32 @@
 /**
  * Who reads each direction scope, and which directions count as a yes
  * (#395's approved plan, part B; docs/knowledge.md, "Collections and who
- * reads them" and "Heard from the captain"), checked on the real
- * `StandingDirections`, `keptYeses` and `CaptainOverrides.citedDirection`
+ * reads them" and "Heard from the person"), checked on the real
+ * `StandingDirections`, `keptYeses` and `PersonOverrides.citedDirection`
  * over every case up to the bound below.
  *
- * The rules, from the plan and the captain's answers, never from the code:
- * 1. The first mate reads every direction. A crewmate reads an Everywhere
+ * The rules, from the plan and the person's answers, never from the code:
+ * 1. The GM reads every direction. A helper reads an Everywhere
  *    direction whatever its project, one added after the direction was
  *    kept included, and its own project's; never a GM only one or
- *    another project's. A crewmate on a task with no project reads the
+ *    another project's. A helper on a task with no project reads the
  *    Everywhere directions alone.
  * 2. A direction is a yes on a task - a kept yes and a cited override alike -
- *    exactly when the task's crewmate reads it and its current revision was
- *    heard from the captain (the captain's pick: "Yes: it is a yes in every
+ *    exactly when the task's helper reads it and its current revision was
+ *    heard from the person (the person's pick: "Yes: it is a yes in every
  *    project, like a project direction", and on this change's review for a
  *    task with no project: "count a heard one as yes").
  * 3. A revise may move a direction to any scope, keeping its id and history;
- *    widening it to Everywhere needs the captain's words cited, and without
+ *    widening it to Everywhere needs the person's words cited, and without
  *    them nothing is saved.
  *
  * Bound: the scopes Everywhere, GM only and two projects; heard or
- * not; crewmates of those two projects, of a third registered before or
+ * not; helpers of those two projects, of a third registered before or
  * after the directions were kept, and of a task with no project; and every
  * move between the four scopes, cited or not.
  */
 import { describe, expect, it } from "vitest";
-import { CaptainOverrides } from "../orchestrator/captainOverrides";
+import { PersonOverrides } from "../orchestrator/personOverrides";
 import { openInMemoryDatabase } from "../storage/db";
 import { keptYeses } from "../tasks/alreadyAllowed";
 import { seedTask } from "../tasks/seedTask";
@@ -42,15 +42,15 @@ const LIGHTHOUSE: KnowledgeProject = {
   path: "/projects/lighthouse",
 };
 
-/** A task with no project, such as one in the default workspace: its crew is served with no project id. */
+/** A task with no project, such as one in the default workspace: its studio is served with no project id. */
 const NO_PROJECT = { id: "", name: "no project" };
 
 const SCOPES = [EVERYWHERE_SCOPE, PRIVATE_SCOPE, HARBOR.id, DOCK.id] as const;
 type Scope = (typeof SCOPES)[number];
 
 /** Rule 1, as the plan words it. */
-function reads(reader: "firstmate" | string, scope: Scope): boolean {
-  return reader === "firstmate" || scope === EVERYWHERE_SCOPE || scope === reader;
+function reads(reader: "gm" | string, scope: Scope): boolean {
+  return reader === "gm" || scope === EVERYWHERE_SCOPE || scope === reader;
 }
 
 function world(lighthouseFirst: boolean) {
@@ -88,17 +88,17 @@ describe("who reads each direction scope, and which count as a yes", () => {
       if (!lighthouseFirst) addLighthouse();
 
       const tasks = new TaskService({ db: openInMemoryDatabase(), strict: true });
-      const overrides = new CaptainOverrides(
-        { tasks, knowledge } as unknown as ConstructorParameters<typeof CaptainOverrides>[0],
-        {} as ConstructorParameters<typeof CaptainOverrides>[1],
+      const overrides = new PersonOverrides(
+        { tasks, knowledge } as unknown as ConstructorParameters<typeof PersonOverrides>[0],
+        {} as ConstructorParameters<typeof PersonOverrides>[1],
       );
 
-      const firstmate = new Set(
+      const gm = new Set(
         knowledge.directions
-          .standing({ kind: "firstmate", origin: "captain-turn", canCreate: true })
+          .standing({ kind: "gm", origin: "person-turn", canCreate: true })
           .map((row) => row.id),
       );
-      expect([...firstmate].sort()).toEqual(cases.map((c) => idOf(c.scope, c.heard)).sort());
+      expect([...gm].sort()).toEqual(cases.map((c) => idOf(c.scope, c.heard)).sort());
 
       for (const project of [HARBOR, DOCK, LIGHTHOUSE, NO_PROJECT]) {
         const taskId = `t-${project.name}`;
@@ -110,9 +110,9 @@ describe("who reads each direction scope, and which count as a yes", () => {
         });
         const record = tasks.get(taskId);
         if (!record) throw new Error("No task.");
-        const crew = new Set(
+        const studio = new Set(
           knowledge.directions
-            .standing({ kind: "crewmate", taskId, repoId: project.id })
+            .standing({ kind: "helper", taskId, repoId: project.id })
             .map((row) => row.id),
         );
         const yeses = new Set(
@@ -121,7 +121,7 @@ describe("who reads each direction scope, and which count as a yes", () => {
         for (const { scope, heard } of cases) {
           const id = idOf(scope, heard);
           const label = `${id} for a helper in ${project.name}`;
-          expect(crew.has(id), label).toBe(reads(project.id, scope));
+          expect(studio.has(id), label).toBe(reads(project.id, scope));
           const yes = reads(project.id, scope) && heard;
           expect(yeses.has(`d:${id}`), label).toBe(yes);
           expect(overrides.citedDirection(taskId, `d:${id}`).ok, label).toBe(yes);
@@ -163,7 +163,7 @@ describe("who reads each direction scope, and which count as a yes", () => {
           for (const project of [HARBOR, DOCK, LIGHTHOUSE])
             expect(
               knowledge.directions
-                .standing({ kind: "crewmate", taskId: "t", repoId: project.id })
+                .standing({ kind: "helper", taskId: "t", repoId: project.id })
                 .some((row) => row.id === "moving"),
               `${label}, read in ${project.name}`,
             ).toBe(reads(project.id, refused ? from : to));

@@ -20,7 +20,7 @@ import { Badge, Button, IconButton, PinGlyph, pinActionLabel } from "../design";
 import { useCardFindField } from "../design/cards/CardFind";
 import { CardCorner } from "../design/cards/CardSize";
 import { TaskStatusMark } from "../design/core/TaskStatusMark";
-import { useFirstMateName, useHereAs, useSaidAs } from "../devices/useFirstMatePlace";
+import { useGmName, useHereAs, useSaidAs } from "../devices/useGmPlace";
 import { retryFailedReads } from "../plugins/reads/resync";
 import {
   EffortSwitchLine,
@@ -61,9 +61,9 @@ function ReadAgain({ failures }: { failures: number }) {
  * lifecycle mark for the task, and the key gives way when the row is tight.
  * The title sits alone beneath, at the decision card's title size. Both
  * start on the card's one left edge, 20px in, where its facts, sections and
- * buttons start and where a decision card starts its own (FI3-1159). The
- * model is not here: it is in the fact strip just above the action bar
- * (FI3-565 piece 2), read the way the crew summary reads it.
+ * buttons start and where a decision card starts its own. The
+ * model is not here: it is in the fact strip just above the action bar,
+ * read the way the studio summary reads it.
  *
  * A record whose first read failed says so in the pill's place and beside
  * it, with Try again, rather than reading Loading for a read nobody is making.
@@ -88,7 +88,7 @@ export function RecordPaneChrome({
   taskKey: string | null;
   title: string;
   /**
-   * The record's Pin or Unpin (INF-3127): a pin icon beside the card's
+   * The record's Pin or Unpin: a pin icon beside the card's
    * corner, filled while the task is pinned to the top of Tasks.
    */
   pin?: { pinned: boolean; onToggle: () => void } | undefined;
@@ -128,7 +128,7 @@ export function RecordPaneChrome({
           display: "flex",
           alignItems: "center",
           gap: 10,
-          // The card's one left edge, the decision card's own (FI3-1159).
+          // The card's one left edge, the decision card's own.
           padding: "12px 10px 0 20px",
           flexShrink: 0,
           minWidth: 0,
@@ -223,7 +223,7 @@ export function RecordPaneChrome({
 }
 
 /**
- * The record's Close as done (INF-3169's plan, piece 3): whether it is
+ * The record's Close as done (a plan, piece 3): whether it is
  * offered, and the close itself, whose answer is the close's own words or
  * a refusal.
  */
@@ -233,11 +233,11 @@ export type RecordCloseDone = {
 };
 
 /**
- * A started task's Move to a computer on its record (docs/helper.md,
+ * A started task's Move to a computer on its record (docs/work-mode.md,
  * "Moving a started task"): whether it may move now, the move that stands,
  * where it could go and the ask itself, which `null` cancels. `leaveBehind`
  * moves it off a computer out of reach, after the picker said what stays
- * behind (docs/helper.md, "Moving a task off a computer that is out of
+ * behind (docs/work-mode.md, "Moving a task off a computer that is out of
  * reach").
  */
 export type RecordMove = {
@@ -248,7 +248,7 @@ export type RecordMove = {
 };
 
 /**
- * The record's action bar (FI3-565 direction A, piece 4; FI3-948 layout B):
+ * The record's action bar (piece 4; an earlier task layout B):
  * the host's own row of buttons, read only from the task's typed state
  * (`recordBarOf`) - the end slot (Drop task) at its left edge and the next
  * slot (Start, Continue, Show the card, or nothing) at its right, so neither
@@ -266,7 +266,7 @@ export type RecordMove = {
  * both buttons are type="button". Show the card only points at the waiting
  * decision. Tab reaches the buttons in the order shown.
  *
- * Close as done (INF-3169's plan, piece 3) sits in its own slot just left
+ * Close as done (a plan, piece 3) sits in its own slot just left
  * of the next slot on started work, and asks once the same way: Cancel
  * takes the end slot and focus, the confirm sentence says what the close
  * does to the work, and a primary Close as done takes the next slot. The
@@ -288,7 +288,7 @@ export function RecordPaneFooter({
 }: {
   bar: RecordBar | null;
   effects: DropEffects | null;
-  /** Its task: the one key a refusal names that stays text (FI3-1271). */
+  /** Its task: the one key a refusal names that stays text. */
   taskId: string;
   taskKey: string;
   /** Changes whenever the record does: a pending click clears on it. */
@@ -747,7 +747,7 @@ export function RecordPaneFooter({
   );
 }
 
-/** A sentence of a move as the first mate's computer sends it: its English, and the fact it was worded from. */
+/** A sentence of a move as the GM's computer sends it: its English, and the fact it was worded from. */
 type MoveSentence = { text: string; said?: Said | undefined };
 
 /** Words a move's sentence for this window; one without a fact, or with one this build cannot word, stays as sent. */
@@ -776,7 +776,7 @@ function MovePicker({
   onChoose: (id: string) => void;
 }) {
   const group = useRef<HTMLDivElement>(null);
-  const firstMateName = useFirstMateName();
+  const gmName = useGmName();
   const sentence = useMoveSentence();
   const takers = destinations.filter((destination) => !destination.unavailable);
   const first = takers[0]?.id ?? destinations[0]?.id;
@@ -841,7 +841,7 @@ function MovePicker({
                 : undefined
             }
           >
-            {moveDestinationName(destination.name, firstMateName)}
+            {moveDestinationName(destination.name, gmName)}
           </Button>
         );
       })}

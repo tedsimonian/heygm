@@ -14,7 +14,7 @@ export type AccountArrival = {
   providerId?: string;
 };
 
-/** The first mate's own computer's group, in an arrival's `group`. */
+/** The GM's own computer's group, in an arrival's `group`. */
 export const HOME_GROUP = "home";
 
 /**

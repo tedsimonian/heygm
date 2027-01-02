@@ -13,10 +13,10 @@ export type EditorChangedFacts = {
 
 export function renderEditorChanged(facts: EditorChangedFacts): string {
   const files = facts.files.map((file) => `\`${file}\``).join(", ");
-  // i18n-exempt: a wake served to the crewmate, never shown to a person
+  // i18n-exempt: a wake served to the helper, never shown to a person
   const where = facts.commit
     ? `Commit ${facts.commit} on the project's own branch holds it, in ${files}.`
     : `It is in ${files} in the project's own folder, not committed yet.`;
-  // i18n-exempt: a wake served to the crewmate, never shown to a person
+  // i18n-exempt: a wake served to the helper, never shown to a person
   return `The person just changed their game on its editor "${facts.editor}", while you work:\n${facts.lines.map((line) => `- ${line}`).join("\n")}\n${where} Your working copy still holds the old values. These are their decisions: if your work touches them, make the same change in your working copy and keep it. If it does not, carry on.`;
 }

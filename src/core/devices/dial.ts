@@ -95,8 +95,8 @@ export type DialOptions = {
   target?: DialTarget;
   relay?: string | null;
   /**
-   * Ends a Firstmate fetch at once, as when the run that asked for it stops
-   * (`fetchFirstmate`), and a dial at whatever step it is on: each pinned
+   * Ends a GM fetch at once, as when the run that asked for it stops
+   * (`fetchGm`), and a dial at whatever step it is on: each pinned
    * dial, the local-network search and the Tailscale dial (`dialHome`, as
    * when a window was given another address while it dials).
    * After TLS succeeds it still closes the socket.
@@ -306,7 +306,7 @@ export function pinnedSocket(
  * Whether the home a link or grant names answers where it dials with its own
  * key: TLS pinned as for a request, closed at once, with nothing written and
  * no key of the device's shown. A computer that runs work asks this before
- * its person is asked to agree (docs/helper.md). Rejects as `pinnedSocket`
+ * its person is asked to agree (docs/work-mode.md). Rejects as `pinnedSocket`
  * does: the home did not answer, or another computer did; and, for one that
  * reaches its home only through the home's SSH connection, with no socket to
  * dial (`HomeRouteMissingError`).
@@ -539,13 +539,13 @@ type PairingDevice = {
   name: string;
   user?: DeviceUser;
   found?: FoundTools;
-  /** Firstmate at its own first launch, with its window, rather than its work mode. */
+  /** GM at its own first launch, with its window, rather than its work mode. */
   window?: true;
   /** The system it runs; a phone (`ios` or `android`) joins as a view whichever link it used (docs/devices.md, "Joining"). */
   system?: DeviceSystem;
   /**
    * It joins as a computer that only controls, whatever the link was made
-   * for: it already hosts its own first mate or runs work for another
+   * for: it already hosts its own GM or runs work for another
    * (docs/devices.md, "A computer that only controls").
    */
   controls?: true;
@@ -576,7 +576,7 @@ export async function claimLink(
         : `This link is for another ${COMPUTER.one}.`,
     );
   checkDialStop(options.signal);
-  const own = createKeyIdentity("Firstmate device");
+  const own = createKeyIdentity("GM device");
   const { grant, at } = await pair(link, own, device, false, options);
   return deviceGrantSchema.parse({
     at,
@@ -747,11 +747,11 @@ function pairedAs(device: PairingDevice, kind: DeviceKind, again: boolean): bool
 }
 
 /**
- * Gets its home's Firstmate as a computer that runs work already on its
+ * Gets its home's GM as a computer that runs work already on its
  * list, to update itself (docs/devices.md, "Updating over the connection"):
  * `POST FETCH_APP_PATH` with no code, on TLS pinned to the home's key and
  * showing the device's own, which is what proves it. With `want`, its own
- * system and chip, the home answers the Firstmate for them (docs/devices.md,
+ * system and chip, the home answers the GM for them (docs/devices.md,
  * "HeyGM for another system"). The answer goes into `sink`, or the one
  * `sink` opens for the answer's `Content-Type` (`FETCH_APP_TYPES`), which it
  * ends; resolves once all of it came, and rejects with the home's refusal
@@ -760,7 +760,7 @@ function pairedAs(device: PairingDevice, kind: DeviceKind, again: boolean): bool
  * has the whole app, still has the answer read to its end.
  * `timeoutMs` bounds each quiet stretch, never the whole copy.
  */
-export async function fetchFirstmate(
+export async function fetchGm(
   grant: DeviceGrant,
   sink: Writable | ((contentType: string) => Writable),
   options: DialOptions = {},
@@ -774,7 +774,7 @@ export async function fetchFirstmate(
 
 /**
  * Asks the home for something it sends a computer on its list, by the key
- * that computer shows, as `fetchFirstmate` asks for its app: `ask` names the
+ * that computer shows, as `fetchGm` asks for its app: `ask` names the
  * path and the body. The home's source (`FETCH_SOURCE_PATH`) is asked this way.
  */
 export async function fetchFromHome(

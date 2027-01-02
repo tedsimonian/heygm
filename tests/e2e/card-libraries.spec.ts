@@ -17,7 +17,7 @@ import {
 import { showCard, shownCard } from "./stack";
 
 /**
- * INF-17658's plan, section 3, approved by the captain so a card's own code
+ * A plan, section 3, approved by the person so a card's own code
  * can track a face, hands or a body as a website's code does: a card brings
  * its own library and compiled engine, WebAssembly runs only in a card that
  * names such a file, and the network, workers and eval stay refused.

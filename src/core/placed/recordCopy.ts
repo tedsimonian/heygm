@@ -2,7 +2,7 @@ import { type Dirent, readdirSync, rmSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { speaksRecordRefresh } from "@shared/contractFeatures";
 import { SESSION_COPY_FROM_MAX, type WorkOrderResponse } from "@shared/work";
-import { CREW_HOME_NAME, isCrewSignIn } from "../antigravity/antigravityHomes";
+import { isStudioSignIn, STUDIO_HOME_NAME } from "../antigravity/antigravityHomes";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { moveInside, plainFiles, writeInside } from "../files/noFollow";
 import { dueIn, rewriteOutsideData, textFilesUnder } from "../integrations";
@@ -15,15 +15,15 @@ import type { WorkDevices } from "./workDevices";
 
 /**
  * This Mac's copy of one task's conversation record held on a computer that
- * runs work (docs/helper.md, "The record's copy"): brought up to that
+ * runs work (docs/work-mode.md, "The record's copy"): brought up to that
  * computer's from where each file's copy ends, one copy at a time, its
  * orders sharing one lane per computer with every other record's there
  * (`WorkDevices.askCopy`, #1958), with live copies during a turn coalesced
  * to at most one start per second, and a file that computer wrote again
  * shorter copied whole. A copy that fails stops the live copies until a
  * copy that is not live brings the record home, and a copy too large for
- * one order forgets the staged skills that computer no longer holds
- * (INF-4240). A computer whose copy leaves staged skills out
+ * one order forgets the staged skills that computer no longer holds.
+ * A computer whose copy leaves staged skills out
  * (`record-copy-leaves-staged.md`) has this Mac's staged copies removed
  * instead, and none named (#1997).
  */
@@ -78,7 +78,7 @@ export class RecordCopy {
    * session's folder under `staged`: walked once when the folder is first
    * seen, then kept up to date from what each copy writes, since only the
    * copy writes there. A copy then walks the record's own files and lists
-   * `staged` once, never every skill file in it (INF-4224: staged skills were
+   * `staged` once, never every skill file in it (staged skills were
    * 97% of what each walk read, and dozens of walks in one turn stalled the app).
    */
   private staged: { dir: string; folders: Map<string, Map<string, number>> } | undefined;
@@ -86,7 +86,7 @@ export class RecordCopy {
    * The last copy failed: live copies wait until a copy that is not live - a
    * turn's end, a reconnect or the session's release - brings the record
    * home, so a copy that computer refused is not asked again every second
-   * while a call's result is missing here (INF-4240).
+   * while a call's result is missing here.
    */
   private failed = false;
 
@@ -113,7 +113,7 @@ export class RecordCopy {
    * that result to its transcript afterwards, even after its next request
    * has started, so a finished call can lack its result here until a later
    * copy. The copy is read once for the whole set, however many calls a
-   * turn has ended (INF-3705).
+   * turn has ended.
    */
   awaitsAnyResult(callIds: ReadonlySet<string>): boolean {
     if (callIds.size === 0) return false;
@@ -253,7 +253,7 @@ export class RecordCopy {
   async copyAgain(): Promise<void> {
     const names = textFilesUnder(this.dir)
       .map((file) => relative(this.dir, file).split(sep).join("/"))
-      .filter((name) => ![STAGED_FOLDER, CREW_HOME_NAME].includes(name.split("/")[0] ?? ""));
+      .filter((name) => ![STAGED_FOLDER, STUDIO_HOME_NAME].includes(name.split("/")[0] ?? ""));
     if (names.length > 0) {
       const { short } = await this.copyWhole(names);
       // i18n-exempt: kept in this Mac's log until the next contact tries again
@@ -440,7 +440,7 @@ export class RecordCopy {
  * record's own files and only the staged skills that came back in this copy,
  * so that computer sends whole each session's skills it still holds; once
  * such a copy runs to its end, the staged skills that never came back are
- * the ones that computer removed (INF-4240: a home's copy kept every earlier
+ * the ones that computer removed (a home's copy kept every earlier
  * session's skills and passed the most one order may name).
  */
 class CopyNames {
@@ -485,7 +485,7 @@ class CopyNames {
     return this.refusals.has(name);
   }
 
-  took(answer: WorkOrderResponse<"inf:session:copy">): void {
+  took(answer: WorkOrderResponse<"gm:session:copy">): void {
     for (const file of answer.files) {
       const set = stagedSet(file.name);
       if (set !== undefined) this.back.add(set);
@@ -557,7 +557,7 @@ async function fileEnd(path: string): Promise<number[]> {
 /**
  * Writes a piece of a file that computer sent into this Mac's copy, never
  * through a link (`writeInside`) and never at the Antigravity sign-in's
- * path (`isCrewSignIn`): a computer whose copy still sends it would keep the
+ * path (`isStudioSignIn`): a computer whose copy still sends it would keep the
  * account's token here, or write it into the file a run here hard-linked to
  * this Mac's own account on Windows.
  */
@@ -565,6 +565,6 @@ function writeAt(
   dir: string,
   file: { name: string; size: number; offset: number; data: string },
 ): Promise<boolean> {
-  if (isCrewSignIn(file.name)) return Promise.resolve(false);
+  if (isStudioSignIn(file.name)) return Promise.resolve(false);
   return writeInside(dir, file.name, file);
 }

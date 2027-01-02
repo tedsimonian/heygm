@@ -20,11 +20,11 @@ import {
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { ResolveClaudeSettings } from "../claude/claudeAccess";
 import { HomeHooks } from "./homeHooks";
-import { afterCall, afterWords, beforeCall, type CrewHooks } from "./hookStep";
+import { afterCall, afterWords, beforeCall, type StudioHooks } from "./hookStep";
 import { organizationRuns } from "./organizationHooks";
 
 /**
- * INF-11292's approved plan, part organization-hooks: "The organization's
+ * An approved plan, part organization-hooks: "The organization's
  * hooks run in the gate's hook step ahead of the person's, whether or not
  * Hooks is on, shown read-only in the Hooks list with their source; same
  * answers and fail-closed rule as part 1", and "allowManagedHooksOnly, true
@@ -40,7 +40,7 @@ let order: string;
 let saved: SavedHooks;
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), "inf-org-hooks-"));
+  root = mkdtempSync(join(tmpdir(), "gm-org-hooks-"));
   home = join(root, "home");
   work = join(root, "work");
   installed = join(root, "opt", "company", "hooks");
@@ -103,7 +103,7 @@ function store(personal: unknown, policy: () => ManagedPolicy): HomeHooks {
   });
 }
 
-function crewHooks(hooks: HomeHooks, policy: ManagedPolicy): CrewHooks {
+function studioHooks(hooks: HomeHooks, policy: ManagedPolicy): StudioHooks {
   return {
     runs: () => hooks.runsFor(null, policy.effective),
     context: { copies: hooks.copies(), owner: "task-1" },
@@ -124,7 +124,7 @@ describe("an organization's hooks at the gate", () => {
     const policy = policyOf([source("/policy.json", { hooks: pre(deny) })]);
     const hooks = store({}, () => policy);
     expect(saved.enabled).toBe(false);
-    const stopped = await beforeCall(crewHooks(hooks, policy), "pi", work, "bash", {
+    const stopped = await beforeCall(studioHooks(hooks, policy), "pi", work, "bash", {
       command: "git push --force",
     });
     expect(stopped.stop?.answer).toBe("deny");
@@ -141,7 +141,7 @@ describe("an organization's hooks at the gate", () => {
       () => policy,
     );
     await turnOnPersonal(hooks);
-    const went = await beforeCall(crewHooks(hooks, policy), "claude", work, "Bash", {
+    const went = await beforeCall(studioHooks(hooks, policy), "claude", work, "Bash", {
       command: "ls",
     });
     expect(went.stop).toBeUndefined();
@@ -150,7 +150,7 @@ describe("an organization's hooks at the gate", () => {
     rmSync(order);
     const deny = script(installed, "org-deny.sh", "exit 2");
     policy = policyOf([source("/policy.json", { hooks: pre(deny) })]);
-    const stopped = await beforeCall(crewHooks(hooks, policy), "claude", work, "Bash", {
+    const stopped = await beforeCall(studioHooks(hooks, policy), "claude", work, "Bash", {
       command: "ls",
     });
     expect(stopped.stop?.answer).toBe("deny");
@@ -171,7 +171,7 @@ describe("an organization's hooks at the gate", () => {
     );
     await turnOnPersonal(hooks);
     const after = await afterCall(
-      crewHooks(hooks, policy),
+      studioHooks(hooks, policy),
       "claude",
       work,
       "Bash",
@@ -220,7 +220,7 @@ describe("an organization's hooks at the gate", () => {
       source("/policy.json", { hooks: pre(named, matcher ?? "Bash", hook) }),
     ]);
     const stopped = await beforeCall(
-      crewHooks(
+      studioHooks(
         store({}, () => policy),
         policy,
       ),
@@ -259,7 +259,7 @@ describe("allowManagedHooksOnly", () => {
     expect(hooks.setFiles().length).toBeGreaterThan(0);
 
     policy = policyOf([source("/policy.json", { hooks: pre(org), allowManagedHooksOnly: true })]);
-    const went = await beforeCall(crewHooks(hooks, policy), "claude", work, "Bash", {
+    const went = await beforeCall(studioHooks(hooks, policy), "claude", work, "Bash", {
       command: "ls",
     });
     expect(went.stop).toBeUndefined();
@@ -308,7 +308,7 @@ describe("the Hooks list", () => {
     const hooks = store({}, () => policy);
     const [row] = (await hooks.view()).organization;
     expect(row?.if).toBe("Bash(git push *)");
-    const stopped = await beforeCall(crewHooks(hooks, policy), "claude", work, "Bash", {
+    const stopped = await beforeCall(studioHooks(hooks, policy), "claude", work, "Bash", {
       command: "ls",
     });
     expect(stopped.stop?.answer).toBe("deny");

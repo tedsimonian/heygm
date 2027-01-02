@@ -3,19 +3,19 @@ import { describe, expect, it } from "vitest";
 import { ContextDelivery, type ContextSection } from "./contextDelivery";
 
 /**
- * INF-1712 (the captain's "a wake carries only what changed"): a model
+ * An earlier task (the person's "a wake carries only what changed"): a model
  * context reads the saved facts whole once, then only what changed, and its
  * view moves only when the backend witnesses the read.
  */
 
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 
-const crew = (rows: Array<{ task_id: string; status: string }>): ContextSection => ({
+const studio = (rows: Array<{ task_id: string; status: string }>): ContextSection => ({
   kind: "rows",
   rows: rows.map((row) => ({ id: row.task_id, value: row })),
 });
 
-/** Serve one context the way the first mate does, and say whether the model read it. */
+/** Serve one context the way the GM does, and say whether the model read it. */
 function serve(
   delivery: ContextDelivery,
   sections: Record<string, ContextSection>,
@@ -34,11 +34,11 @@ describe("ContextDelivery", () => {
   it("serves every section once, then nothing for an unchanged wake", () => {
     const delivery = new ContextDelivery();
     const sections = {
-      crew: crew([{ task_id: "t1", status: "running" }]),
+      studio: studio([{ task_id: "t1", status: "running" }]),
       directions: { kind: "whole", value: "Always squash." } as const,
     };
     expect(serve(delivery, sections)).toEqual({
-      crew: [{ task_id: "t1", status: "running" }],
+      studio: [{ task_id: "t1", status: "running" }],
       directions: "Always squash.",
     });
     expect(serve(delivery, sections)).toEqual({});
@@ -47,24 +47,24 @@ describe("ContextDelivery", () => {
   it("serves one changed row as one update, and names removals until the set is empty", () => {
     const delivery = new ContextDelivery();
     serve(delivery, {
-      crew: crew([
+      studio: studio([
         { task_id: "t1", status: "running" },
         { task_id: "t2", status: "idle" },
       ]),
     });
     expect(
       serve(delivery, {
-        crew: crew([
+        studio: studio([
           { task_id: "t1", status: "idle" },
           { task_id: "t2", status: "idle" },
         ]),
       }),
-    ).toEqual({ crew: { changed: [{ task_id: "t1", status: "idle" }] } });
-    expect(serve(delivery, { crew: crew([{ task_id: "t1", status: "idle" }]) })).toEqual({
-      crew: { removed: ["t2"] },
+    ).toEqual({ studio: { changed: [{ task_id: "t1", status: "idle" }] } });
+    expect(serve(delivery, { studio: studio([{ task_id: "t1", status: "idle" }]) })).toEqual({
+      studio: { removed: ["t2"] },
     });
-    expect(serve(delivery, { crew: crew([]) })).toEqual({ crew: { removed: ["t1"] } });
-    expect(serve(delivery, { crew: crew([]) })).toEqual({});
+    expect(serve(delivery, { studio: studio([]) })).toEqual({ studio: { removed: ["t1"] } });
+    expect(serve(delivery, { studio: studio([]) })).toEqual({});
   });
 
   it("names a whole section that emptied, and serves a direction's new text", () => {
@@ -80,13 +80,13 @@ describe("ContextDelivery", () => {
 
   it("sends a change again while no read of it was witnessed", () => {
     const delivery = new ContextDelivery();
-    serve(delivery, { crew: crew([{ task_id: "t1", status: "running" }]) });
-    const moved = { crew: crew([{ task_id: "t1", status: "idle" }]) };
+    serve(delivery, { studio: studio([{ task_id: "t1", status: "running" }]) });
+    const moved = { studio: studio([{ task_id: "t1", status: "idle" }]) };
     expect(serve(delivery, moved, false)).toEqual({
-      crew: { changed: [{ task_id: "t1", status: "idle" }] },
+      studio: { changed: [{ task_id: "t1", status: "idle" }] },
     });
     expect(serve(delivery, moved)).toEqual({
-      crew: { changed: [{ task_id: "t1", status: "idle" }] },
+      studio: { changed: [{ task_id: "t1", status: "idle" }] },
     });
     expect(serve(delivery, moved)).toEqual({});
   });
@@ -114,19 +114,19 @@ describe("ContextDelivery", () => {
 
   it("serves everything again after a reset, and ignores a read of an input built before it", () => {
     const delivery = new ContextDelivery();
-    const sections = { crew: crew([{ task_id: "t1", status: "running" }]) };
+    const sections = { studio: studio([{ task_id: "t1", status: "running" }]) };
     serve(delivery, sections);
-    const stale = delivery.render({ crew: crew([{ task_id: "t1", status: "idle" }]) });
+    const stale = delivery.render({ studio: studio([{ task_id: "t1", status: "idle" }]) });
     const staleBody = JSON.stringify(stale.payload);
     delivery.offer(staleBody, stale.offer);
     delivery.expect(staleBody);
     delivery.reset();
     delivery.read(sha(staleBody));
     expect(delivery.completeNext).toBe(true);
-    expect(serve(delivery, sections)).toEqual({ crew: [{ task_id: "t1", status: "running" }] });
+    expect(serve(delivery, sections)).toEqual({ studio: [{ task_id: "t1", status: "running" }] });
   });
 
-  // INF-16819 (part 3 of INF-16813's plan, the captain's "needs to be a drastic improvement"):
+  // An earlier task (part 3 of a plan, the person's "needs to be a drastic improvement"):
   // a changed row carries its key and only its changed fields.
   const task = (fields: Record<string, unknown>, same?: Record<string, unknown>) => ({
     id: "t1",
@@ -141,25 +141,25 @@ describe("ContextDelivery", () => {
   it("sends a changed row's id fields and changed fields alone, and an emptied field as empty", () => {
     const delivery = new ContextDelivery();
     serve(delivery, {
-      crew: roster(task({ status: "running", title: "Fix the meter", graph: "under INF-2" })),
+      studio: roster(task({ status: "running", title: "Fix the meter", graph: "under HGM-2" })),
     });
     expect(
       serve(delivery, {
-        crew: roster(task({ status: "idle", title: "Fix the meter", graph: "under INF-2" })),
+        studio: roster(task({ status: "idle", title: "Fix the meter", graph: "under HGM-2" })),
       }),
-    ).toEqual({ crew: { changed: [{ task_id: "t1", status: "idle" }] } });
+    ).toEqual({ studio: { changed: [{ task_id: "t1", status: "idle" }] } });
     expect(
-      serve(delivery, { crew: roster(task({ status: "idle", title: "Fix the meter" })) }),
-    ).toEqual({ crew: { changed: [{ task_id: "t1", graph: "" }] } });
+      serve(delivery, { studio: roster(task({ status: "idle", title: "Fix the meter" })) }),
+    ).toEqual({ studio: { changed: [{ task_id: "t1", graph: "" }] } });
   });
 
   it("sends a row whole when the model has not read it since its complete context", () => {
     const delivery = new ContextDelivery();
-    serve(delivery, { crew: roster() });
+    serve(delivery, { studio: roster() });
     const row = task({ status: "running", title: "Fix the meter" });
-    expect(serve(delivery, { crew: roster(row) })).toEqual({ crew: { changed: [row.value] } });
+    expect(serve(delivery, { studio: roster(row) })).toEqual({ studio: { changed: [row.value] } });
     delivery.reset();
-    expect(serve(delivery, { crew: roster(row) })).toEqual({ crew: [row.value] });
+    expect(serve(delivery, { studio: roster(row) })).toEqual({ studio: [row.value] });
   });
 
   it("keeps a field whose only move is its time, and sends its time again when its words move", () => {
@@ -170,21 +170,21 @@ describe("ContextDelivery", () => {
         { reported_at: null, check_back: back.slice(back.indexOf(": ") + 2) },
       );
     serve(delivery, {
-      crew: roster(at("2026-12-22T08:43:41.544Z", "2026-12-22T09:03:41.544Z: the unit tests")),
+      studio: roster(at("2026-12-22T08:43:41.544Z", "2026-12-22T09:03:41.544Z: the unit tests")),
     });
     expect(
       serve(delivery, {
-        crew: roster(at("2026-12-22T08:44:05.458Z", "2026-12-22T09:04:05.458Z: the unit tests")),
+        studio: roster(at("2026-12-22T08:44:05.458Z", "2026-12-22T09:04:05.458Z: the unit tests")),
       }),
     ).toEqual({});
     expect(
       serve(delivery, {
-        crew: roster(
+        studio: roster(
           at("2026-12-22T08:51:10.002Z", "2026-12-22T09:11:10.002Z: the replay gate", "idle"),
         ),
       }),
     ).toEqual({
-      crew: {
+      studio: {
         changed: [
           {
             task_id: "t1",

@@ -9,7 +9,7 @@ import { kindAt } from "../files/noFollow";
 import {
   dueAmong,
   dueRule,
-  FIRSTMATE_READER,
+  GM_READER,
   type OutsideDue,
   removeSavedFiles,
   sessionIdsIn,
@@ -23,7 +23,7 @@ import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { COMMAND_OUTPUT_DIR_NAME } from "../tasks/keptFilesStore";
 import { TEMP_DIR_NAME } from "../tasks/taskTemp";
 import { arriveUnderWay } from "./arriving";
-import { firstMateLivesIn, MOVED_AWAY_DIR } from "./record";
+import { gmLivesIn, MOVED_AWAY_DIR } from "./record";
 import {
   type ClaudeClient,
   LeftClaudeFiles,
@@ -50,7 +50,7 @@ const READ_FILE = "outside-words.json";
 /** Read since: the Claude client's own files, and what panels saved, which a note kept before says nothing of. */
 const READ_SINCE = ["claude-client", "panels"];
 
-/** A task folder or a first mate's record as a pass left it: its files' count, size and newest change, when the earliest words of each kind still in it were read, or a panel's entry that may hold them was written, and the Claude sessions it left to their own pass. */
+/** A task folder or a GM's record as a pass left it: its files' count, size and newest change, when the earliest words of each kind still in it were read, or a panel's entry that may hold them was written, and the Claude sessions it left to their own pass. */
 const folderReadSchema = z.object({
   files: z.number(),
   bytes: z.number(),
@@ -68,7 +68,7 @@ const readFileSchema = z.object({
 
 /**
  * The words from outside in what moves and joins set aside on one computer
- * (docs/task-retention.md, "Words from outside"): each first mate's own
+ * (docs/task-retention.md, "Words from outside"): each GM's own
  * record, each task folder, and what the Claude client keeps of both. No run
  * opens those copies and no ledger names them, so the first pass reads each
  * whole and keeps when what it left there is due; a later one reads only a
@@ -85,7 +85,7 @@ export class SetAsideWords {
 
   /**
    * Replaces what is due in every folder, and answers whose copies changed:
-   * each task's id, and `FIRSTMATE_READER` for a first mate's. A folder it could not finish keeps no note, so the next pass
+   * each task's id, and `GM_READER` for a GM's. A folder it could not finish keeps no note, so the next pass
    * reads it again.
    */
   delete(due: OutsideDue): Promise<string[]> {
@@ -106,7 +106,7 @@ export class SetAsideWords {
       const client = new LeftClaudeFiles(this.homeData, this.client);
       for (const folder of folders) {
         await nextTurn();
-        const reader = folder.taskId ?? FIRSTMATE_READER;
+        const reader = folder.taskId ?? GM_READER;
         try {
           const done = await readFolder(folder, due, last[folder.at], client);
           if (done.changed) changed.add(reader);
@@ -183,7 +183,7 @@ const UNANSWERED_FILES = ["outbox.jsonl", "jobs.json"];
  * The text files a set-aside task's words are in: its conversations, the
  * callbacks' answers of one that ran on another computer, the outputs saved
  * apart from a conversation, and what its home never answered. A file its
- * crewmate made is none of them.
+ * helper made is none of them.
  */
 async function wordFiles(dir: string): Promise<string[]> {
   const temp = join(dir, TEMP_DIR_NAME);
@@ -204,7 +204,7 @@ async function wordFiles(dir: string): Promise<string[]> {
 
 /**
  * Where the Claude client keeps its background commands' output, in the
- * scratch a crewmate's session gives it (docs/claude-client.md):
+ * scratch a helper's session gives it (docs/claude-client.md):
  * `claude-<uid>/<project>/<session>/tasks`.
  */
 async function clientOutputs(temp: string): Promise<string[]> {
@@ -299,7 +299,7 @@ async function readFolder(
     if (stays) throw stays.error;
   }
   if (found.due.length > 0) {
-    // A first mate can come back, or a task run here again, while the folder is read.
+    // A GM can come back, or a task run here again, while the folder is read.
     const taken = () => client.taken(cleaned, taskId);
     const written = await writeDueOutsideData(found.due, rule, due.legacy, taken);
     if (!written.finished)
@@ -335,19 +335,17 @@ async function keepingTimes<T>(dir: string, run: () => Promise<T>): Promise<T> {
 
 /**
  * Whether the folders set aside beside this work folder are the work run's to
- * clean: a first mate that lives there has its own app do it, and one
+ * clean: a GM that lives there has its own app do it, and one
  * arriving is moving them now.
  */
 function cleansSetAside(workDir: string): boolean {
-  return (
-    basename(workDir) === "work" && !arriveUnderWay(workDir) && !firstMateLivesIn(dirname(workDir))
-  );
+  return basename(workDir) === "work" && !arriveUnderWay(workDir) && !gmLivesIn(dirname(workDir));
 }
 
 /**
- * What is set aside on a computer that runs work, such as the one a first
- * mate left: the task folders' sign-ins go as its run starts, and their words from
- * outside when the home sends `inf:computer:set-aside-words`.
+ * What is set aside on a computer that runs work, such as the one a
+ * GM left: the task folders' sign-ins go as its run starts, and their words from
+ * outside when the home sends `gm:computer:set-aside-words`.
  */
 export function setAsideWordsOnWork(
   workDir: string,
@@ -357,7 +355,7 @@ export function setAsideWordsOnWork(
   const homeData = dirname(workDir);
   const words = new SetAsideWords(homeData, log, {
     ...client,
-    firstMateHere: () => !cleansSetAside(workDir),
+    gmHere: () => !cleansSetAside(workDir),
   });
   if (cleansSetAside(workDir)) void removeSetAsideSignIns(homeData);
   return async (args) => {

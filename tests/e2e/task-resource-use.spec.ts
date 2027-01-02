@@ -16,7 +16,7 @@ import {
 } from "./scenarios/resourceUse";
 
 /**
- * INF-1621 piece 1: a background job's share is visible on its task, even after the model turn ends.
+ * A background job's share is visible on its task, even after the model turn ends.
  * Fixture: a real disposable Node job holds resident bytes until its release file arrives.
  * Signal: the record shows the shared observation's words; after natural exit it shows no attributed processes.
  * Prerequisites: the hermetic desktop launcher on macOS/Linux. No accounts, sign-in or shared external resource.

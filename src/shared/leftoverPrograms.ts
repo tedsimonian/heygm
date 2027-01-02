@@ -4,7 +4,7 @@ import { loadDemandSchema } from "./load";
 
 /**
  * What a task leaves running after it closes, and how its close stops it
- * (docs/leftover-programs.md): the stops a crewmate registers with
+ * (docs/leftover-programs.md): the stops a helper registers with
  * `heygm-stops-axi`, and the report the close keeps on the task's
  * timeline once it ran them and ended the programs still holding the task's
  * folders. The report is a typed fact other work reads (`leftoversOf`),
@@ -12,9 +12,9 @@ import { loadDemandSchema } from "./load";
  */
 
 /**
- * The closes that keep a task's keeps running: the captain took the work,
- * by a merge, a release, an answer or the captain's word. A discard, cancel
- * or failure removes them (the captain's answer on INF-4381), and a task
+ * The closes that keep a task's keeps running: the person took the work,
+ * by a merge, a release, an answer or the person's word. A discard, cancel
+ * or failure removes them (the person's answer on an earlier task), and a task
  * carried on by another hands them on, as it hands its stops.
  */
 export const KEEPING_CLOSES = [
@@ -30,19 +30,19 @@ export function keepsAtClose(reason: string | null | undefined): "keep" | "remov
   return (KEEPING_CLOSES as readonly string[]).includes(reason ?? "") ? "keep" : "remove";
 }
 
-/** The command in a crewmate's shell (docs/axi-commands.md, "The stops command"). */
+/** The command in a helper's shell (docs/axi-commands.md, "The stops command"). */
 export const STOPS_COMMAND = "heygm-stops-axi";
 
-/** A stop's label: what it stops, in the crewmate's words, as the timeline names it. */
+/** A stop's label: what it stops, in the helper's words, as the timeline names it. */
 export const stopLabelSchema = z.string().trim().min(1).max(120);
-/** The shell command a stop runs, as the crewmate wrote it. */
+/** The shell command a stop runs, as the helper wrote it. */
 export const stopCommandSchema = z.string().trim().min(1).max(4000);
 
 export const taskStopSchema = z.object({
   id: z.string().regex(/^s[1-9][0-9]*$/),
   label: stopLabelSchema,
   command: stopCommandSchema,
-  /** The folder the crewmate's shell was in when it registered the stop. */
+  /** The folder the helper's shell was in when it registered the stop. */
   cwd: z.string().max(4096).optional(),
   /** When it was registered, in ms since the epoch. */
   at: z.number().int().nonnegative(),
@@ -50,10 +50,10 @@ export const taskStopSchema = z.object({
 export type TaskStop = z.infer<typeof taskStopSchema>;
 
 /**
- * One job the captain asked to keep running past the task's close
- * (docs/leftover-programs.md, "A job the captain asked to keep"; INF-4381's
+ * One job the person asked to keep running past the task's close
+ * (docs/leftover-programs.md, "A job the person asked to keep"; an earlier task's
  * approved plan, direction A): what it is, the command that checks it runs
- * and the one that removes it, as the crewmate declared them - the app never
+ * and the one that removes it, as the helper declared them - the app never
  * reads the job's own files - and the kept folder its files live in, outside
  * the task's folders, which no close removes. Its id shares the stops' count.
  */
@@ -63,7 +63,7 @@ export const taskKeepSchema = z.object({
   check: stopCommandSchema,
   remove: stopCommandSchema,
   folder: z.string().min(1).max(4096),
-  /** The system account the job runs as: the one the crewmate's shell runs as there. */
+  /** The system account the job runs as: the one the helper's shell runs as there. */
   account: z.string().max(256),
   cwd: z.string().max(4096).optional(),
   at: z.number().int().nonnegative(),
@@ -281,7 +281,7 @@ export function leftoversPartsSaid(report: LeftoversReport): SaidPart[] {
 }
 
 /**
- * What `inf:session:close` carries for a task's leftovers
+ * What `gm:session:close` carries for a task's leftovers
  * (docs/leftover-programs.md): the task on the same computer that carries
  * its work on and takes its stops (`carriedTo`), and the report of what
  * the close did there (`leftovers`), which the home writes on the task's
@@ -378,7 +378,7 @@ export function leftAnything(left: LeftBehind): boolean {
 }
 
 /** The order the home asks a computer that runs work for its list (`leftBehindSchema`). */
-export const LEFT_BEHIND_ORDER = "inf:computer:left-behind";
+export const LEFT_BEHIND_ORDER = "gm:computer:left-behind";
 export const leftBehindOrders = {
   [LEFT_BEHIND_ORDER]: {
     effect: "read",

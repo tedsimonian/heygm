@@ -2,12 +2,12 @@ import type { BrowserViewer } from "@core/browser/browserViews";
 import { contractChange, listsChange } from "@core/connection/contractChanges";
 import { type HomeLinkConnection, HomeOutOfReachError } from "@core/devices/homeLink";
 import type { JoinedHome } from "@core/devices/joinedHome";
-import { STOPPED_RUN_WAIT_MS } from "@core/helper/lock";
-import type { KickOutcome } from "@core/helper/runAgent";
 import type { HostNotifications, HostPanelCapture, HostPresence } from "@core/host";
 import type { SecretClipboard } from "@core/secrets/clipboard";
 import { AskedInstall } from "@core/update/homeUpdate";
 import type { UpdateChecker } from "@core/update/updateChecker";
+import { STOPPED_RUN_WAIT_MS } from "@core/workMode/lock";
+import type { KickOutcome } from "@core/workMode/runAgent";
 import type { CommandNotice } from "@shared/commandNotice";
 import { dictationSettingsSchema } from "@shared/dictation";
 import { replayedPointing } from "@shared/events";
@@ -53,25 +53,25 @@ import { ViewNotices } from "./view/viewNotices";
 import type { PreferenceSource } from "./windowSize";
 
 /**
- * The window opened beside a first mate a command started (docs/run.md,
- * "The window opened beside it"), under one rule: that first mate keeps
- * the settings, the records and the crew, and only this window touches
- * the desktop. The first mate stores each setting once and tells the
+ * The window opened beside a GM a command started (docs/run.md,
+ * "The window opened beside it"), under one rule: that GM keeps
+ * the settings, the records and the studio, and only this window touches
+ * the desktop. The GM stores each setting once and tells the
  * window; the window applies it to its own program. So the window joins
- * the first mate over its local door with no core of its own, follows its
+ * the GM over its local door with no core of its own, follows its
  * look and keys, applies its Dock choice, answers what only a program in
  * the person's session can (such as a file picker), posts its cards'
  * notifications, and installs an update for it where only a window can.
  * The command manages its own start entry; only one without an eligible
  * starter needs the window's native login item. Once the command no longer
- * runs the window says so over itself and never starts a first mate by itself.
+ * runs the window says so over itself and never starts a GM by itself.
  */
 
-/** Join by its address asked of the command's first mate (`join-by-address-beside.md`). */
+/** Join by its address asked of the command's GM (`join-by-address-beside.md`). */
 const JOIN_BY_ADDRESS_BESIDE = contractChange("join-by-address-beside");
 /** Where a join by address could not reach (`join-by-address-reach.md`). */
 const JOIN_BY_ADDRESS_REACH = contractChange("join-by-address-reach");
-/** The one list of own styles and themes the first mate keeps (`shared-own-list.md`). */
+/** The one list of own styles and themes the GM keeps (`shared-own-list.md`). */
 const SHARED_OWN_LIST = contractChange("shared-own-list");
 
 /** How often the window reads whether the command still runs while it is out of reach. */
@@ -87,9 +87,9 @@ const ANSWER_WAIT_MS = 30_000;
 export type BesideOptions = {
   /** The command's local door, which the window dials. */
   door: string;
-  /** Where the command's first mate keeps its card pictures. */
-  crewmatesDir: string;
-  /** Keeps the copy of the first mate's look and keys this window draws with before it answers. */
+  /** Where the command's GM keeps its card pictures. */
+  helpersDir: string;
+  /** Keeps the copy of the GM's look and keys this window draws with before it answers. */
   look: JoinedHome;
   /** The command's own records in the data folder, read without starting anything. */
   status: () => Pick<RunStatus, "running" | "run" | "lastStop">;
@@ -97,7 +97,7 @@ export type BesideOptions = {
   startEntry: () => StartEntry;
   /**
    * Whether a reset another program took waits for the next start to
-   * finish it (docs/reset.md, "A first mate with no window"): once the
+   * finish it (docs/reset.md, "A GM with no window"): once the
    * command ends, the window starts again, which finishes it. A reset this
    * program runs itself reads as none (./reset/ownReset.ts).
    */
@@ -124,20 +124,20 @@ export type BesideOptions = {
   capturePanel?: HostPanelCapture["capturePanel"];
   /**
    * This program's own Copy value writer (`HostCapabilities.secrets.clipboard`),
-   * which writes on the person's own display for a first mate that cannot
+   * which writes on the person's own display for a GM that cannot
    * (`window-secret-copy.md`); absent, such a copy writes nothing.
    */
   secretClipboard?: SecretClipboard;
   /**
-   * Lets the first mate's Windows prompt take the front from this program,
+   * Lets the GM's Windows prompt take the front from this program,
    * and answers the native handle of the window it belongs to
    * (`window-confirmation-owner.md`); absent or null where none is open.
    */
   confirmationWindow?: () => number | null;
   /**
-   * Whether this window installs an update itself, for a first mate that
+   * Whether this window installs an update itself, for a GM that
    * cannot replace the copy with no window (docs/alpha.md, "Saving work
-   * before an update"); otherwise the first mate's own updater answers.
+   * before an update"); otherwise the GM's own updater answers.
    */
   installsUpdates: boolean;
   programReplaced: () => boolean;
@@ -153,11 +153,11 @@ export type BesideOptions = {
    * The start the window asked of the service manager as it opened, which it
    * did not wait for (docs/run.md, "The window starts it"): true once the
    * service manager took the command. On false the window lets the agent go
-   * and starts again as Start it here does, running its first mate itself.
+   * and starts again as Start it here does, running its GM itself.
    */
   starting?: Promise<boolean>;
   /**
-   * Stops the command's first mate and its crew cleanly, as a signal does;
+   * Stops the command's GM and its studio cleanly, as a signal does;
    * with `only`, just that run. False when none runs, or another one does.
    */
   stopCommand?: (only?: OwnedRun) => boolean;
@@ -174,10 +174,10 @@ export type BesideWindowOptions = {
   notifications: HostNotifications;
   /** This program's own update checker. */
   updates: UpdateChecker;
-  /** This computer's key reminder, which the first mate asks of this window (`src/shared/windowAnswer.ts`). */
+  /** This computer's key reminder, which the GM asks of this window (`src/shared/windowAnswer.ts`). */
   keyReminders?: () => WindowKeyReminders | null;
   openPage?: (url: string) => Promise<void>;
-  /** Starts the app again; `startHere` as this computer's own first mate, whatever start entry is in place. */
+  /** Starts the app again; `startHere` as this computer's own GM, whatever start entry is in place. */
   relaunch: (how?: { startHere?: boolean; letGoJob?: boolean }) => void;
   /** The window reads everything again, as a view does after a gap. */
   readAgain: () => void;
@@ -188,7 +188,7 @@ export type BesideWindowOptions = {
   /** What this app is changed: every window hears it. */
   changed: () => void;
   localWindow?: Pick<LocalWindowOptions, "link"> & { readyMs?: number };
-  /** The first mate said the captain acted on a phone (`inf:window:captain-on-phone`). */
+  /** The GM said the person acted on a phone (`gm:window:person-on-phone`). */
   phoneActed?: () => void;
   now: () => number;
 };
@@ -206,9 +206,9 @@ export class BesideWindow {
   private readonly window: LocalWindow;
   private readonly look: ViewLook;
   private readonly notices: ViewNotices;
-  /** An update a paired view started through the first mate, installed here (`ownUpdate`). */
+  /** An update a paired view started through the GM, installed here (`ownUpdate`). */
   private readonly asked: AskedInstall;
-  /** The first mate's dictation switch, as last read or told. */
+  /** The GM's dictation switch, as last read or told. */
   private dictation = false;
   /** Whether this window is in front, as it last said; said again at each welcome. */
   private inFront = false;
@@ -233,11 +233,11 @@ export class BesideWindow {
   /** The notice asked for last, which `shown` stands in for while Restart it's starter has not answered. */
   private wanted: CommandNotice | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
-  /** What the window takes from its first mate on a welcome, while it is being read; true once answered. */
+  /** What the window takes from its GM on a welcome, while it is being read; true once answered. */
   private reading: Promise<boolean> | null = null;
   /**
-   * While the window waits for its first welcome: what it asks the first
-   * mate meanwhile, a message typed before the welcome among them, waits
+   * While the window waits for its first welcome: what it asks the
+   * GM meanwhile, a message typed before the welcome among them, waits
    * here and goes once the welcome was read, in the order it was asked.
    */
   private held: Promise<void> | null = null;
@@ -288,15 +288,15 @@ export class BesideWindow {
   /** Restart it ended a command that did not answer: the window waits under its notice for the one started again. */
   private restarting = false;
   /**
-   * The first mate moved to another computer (docs/devices.md, "Moving the
-   * first mate"): once its command ends, the window starts over as a window
+   * The GM moved to another computer (docs/devices.md, "Moving the
+   * GM"): once its command ends, the window starts over as a window
    * of the new home, which the command left for it.
    */
   private moved = false;
   /**
-   * The Copy value this window wrote for its first mate, which it clears
-   * after `SECRET_COPY_SECONDS`, on the first mate's ask and as the window
-   * closes, even when the first mate can no longer ask (docs/secrets.md,
+   * The Copy value this window wrote for its GM, which it clears
+   * after `SECRET_COPY_SECONDS`, on the GM's ask and as the window
+   * closes, even when the GM can no longer ask (docs/secrets.md,
    * "Copying a value").
    */
   private readonly secretCopy: PairedClipboard | undefined;
@@ -313,7 +313,7 @@ export class BesideWindow {
    * which stops no run; `{ owned }` while the run its own agent started runs
    * (`BesideOptions.ownedRun`); "starting" while a command this window
    * started or restarted has not welcomed it yet, whose run may still open
-   * this computer's first mate, however long it takes; "outside" only while
+   * this computer's GM, however long it takes; "outside" only while
    * the records say a command runs that this window does not own or does not
    * start; and "unknown" while they cannot be read.
    */
@@ -336,23 +336,23 @@ export class BesideWindow {
     const { beside } = options;
     this.asked = new AskedInstall(options.updates);
     this.startedAt = beside.startedAt ?? null;
-    // The first mate's own view says what is copied; the window's clear has nothing to tell.
+    // The GM's own view says what is copied; the window's clear has nothing to tell.
     this.secretCopy = beside.secretClipboard
       ? new PairedClipboard(beside.secretClipboard, () => {})
       : undefined;
     this.joined = joinedRun(beside.status());
     this.look = new ViewLook(beside.look, (value) =>
-      options.broadcast("inf:shell:preferences", value),
+      options.broadcast("gm:shell:preferences", value),
     );
     this.preferences = {
       get: () => this.look.get(),
       subscribe: (listener) => this.look.subscribe(listener),
       keymap: (): SavedKeymapRead => this.look.keymap(),
-      // The first mate keeps the keys; this window installs them.
+      // The GM keeps the keys; this window installs them.
       setKeymap: (keymap: SavedKeymap) => {
         this.look.setKeymap(keymap);
-        void this.ask("inf:settings:keys:set", [keymap]).catch(() => {
-          // The copy here stands until the first mate is read again.
+        void this.ask("gm:settings:keys:set", [keymap]).catch(() => {
+          // The copy here stands until the GM is read again.
         });
       },
     };
@@ -385,7 +385,7 @@ export class BesideWindow {
   }
 
   /**
-   * Returns at once, so the window draws before its first mate answers,
+   * Returns at once, so the window draws before its GM answers,
    * with the look kept here (docs/run.md, "The window opened beside it").
    * The door may open only after the window: the link dials until it does,
    * and what the window asks meanwhile waits for the first welcome
@@ -408,8 +408,8 @@ export class BesideWindow {
   /**
    * Follows the start the window did not wait for: one the service manager
    * could not take lets the agent go, so a start it gives later never runs
-   * beside this window's own first mate, and the app starts again with its
-   * own first mate.
+   * beside this window's own GM, and the app starts again with its
+   * own GM.
    */
   private async followStart(): Promise<void> {
     const { starting, starter } = this.options.beside;
@@ -419,8 +419,8 @@ export class BesideWindow {
   }
 
   /**
-   * Waits for the first welcome as the window of a first mate run here
-   * does, then lets what the window asked meanwhile go. A first mate that
+   * Waits for the first welcome as the window of a GM run here
+   * does, then lets what the window asked meanwhile go. A GM that
    * never welcomes it leaves the window under its notice, and what waited
    * is refused as out of reach.
    */
@@ -435,7 +435,7 @@ export class BesideWindow {
       this.letHeldGo();
     }
     if (this.closed) return;
-    console.warn("[shell] the command's first mate has not welcomed the window yet");
+    console.warn("[shell] the command's GM has not welcomed the window yet");
     // Failed dials can already have started the reader during the initial wait.
     if (this.timer) this.read();
     else this.away();
@@ -451,7 +451,7 @@ export class BesideWindow {
     this.release();
   }
 
-  /** One request to the first mate, once the first welcome was read. */
+  /** One request to the GM, once the first welcome was read. */
   private async ask<C extends CoreInvokeChannel>(
     channel: C,
     rawArgs: unknown[],
@@ -484,11 +484,11 @@ export class BesideWindow {
     return this.dictation;
   }
 
-  crewmatesDir(): string {
-    return this.options.beside.crewmatesDir;
+  helpersDir(): string {
+    return this.options.beside.helpersDir;
   }
 
-  /** The window came to the front: the first mate refreshes a stale allowance reading. */
+  /** The window came to the front: the GM refreshes a stale allowance reading. */
   focused(): void {
     // A window that came to the front before its first welcome says so once welcomed.
     if (this.held) {
@@ -496,13 +496,13 @@ export class BesideWindow {
       return;
     }
     if (!this.window.inReach()) return;
-    void this.window.dispatch("inf:own-window:focused", []).catch(() => {});
+    void this.window.dispatch("gm:own-window:focused", []).catch(() => {});
   }
 
   /**
-   * The window came to the front or left it: a first mate from before
-   * `inf:window:someone-here` holds a card's push to a phone while it is in
-   * front (docs/phone-push.md); a newer one goes by `here`. A first mate that
+   * The window came to the front or left it: a GM from before
+   * `gm:window:someone-here` holds a card's push to a phone while it is in
+   * front (docs/phone-push.md); a newer one goes by `here`. A GM that
    * forgot it as the connection dropped hears it again at the next welcome.
    */
   front(inFront: boolean): void {
@@ -511,15 +511,15 @@ export class BesideWindow {
     this.sayFront(inFront);
   }
 
-  /** A first mate from before this request refuses it, and its phone pushes as it did. */
+  /** A GM from before this request refuses it, and its phone pushes as it did. */
   private sayFront(inFront: boolean): void {
-    void this.window.dispatch("inf:window:front", [inFront]).catch(() => {});
+    void this.window.dispatch("gm:window:front", [inFront]).catch(() => {});
   }
 
   /**
    * Whether someone is at this computer changed (../attendance.ts): the
-   * first mate holds a card's push to a phone while someone is
-   * (docs/phone-push.md). A first mate that forgot it as the connection
+   * GM holds a card's push to a phone while someone is
+   * (docs/phone-push.md). A GM that forgot it as the connection
    * dropped hears it again at the next welcome.
    */
   here(someoneHere: boolean): void {
@@ -528,9 +528,9 @@ export class BesideWindow {
     this.sayHere(someoneHere);
   }
 
-  /** A first mate from before this request refuses it, and holds the phone only on the front. */
+  /** A GM from before this request refuses it, and holds the phone only on the front. */
   private sayHere(someoneHere: boolean): void {
-    void this.window.dispatch("inf:window:someone-here", [someoneHere]).catch(() => {});
+    void this.window.dispatch("gm:window:someone-here", [someoneHere]).catch(() => {});
   }
 
   /** A step can advance between the last poll and a press that would end the run. */
@@ -557,8 +557,8 @@ export class BesideWindow {
   }
 
   /**
-   * Start it here: this window starts again as the computer's own first
-   * mate. Only once the notice offers it, and never while a command runs
+   * Start it here: this window starts again as the computer's own
+   * GM. Only once the notice offers it, and never while a command runs
    * or its records cannot be read.
    */
   startHere(): boolean {
@@ -577,7 +577,7 @@ export class BesideWindow {
     }
     if (this.options.beside.status().running !== false) return false;
     const { starter } = this.options.beside;
-    // A command that could not start is not started again: this window runs the first mate itself.
+    // A command that could not start is not started again: this window runs the GM itself.
     if (!starter || this.shown.ending === "start-failed") {
       this.options.relaunch({ startHere: true });
       return true;
@@ -665,7 +665,7 @@ export class BesideWindow {
         // the records times a run there, which has not been asked anything.
         if (this.window.inReach()) this.stopReading();
         else this.away();
-        // A first mate that answered or welcomed meanwhile keeps its answer, or its own wait for one.
+        // A GM that answered or welcomed meanwhile keeps its answer, or its own wait for one.
         if (this.wanted?.ending !== "restart") {
           this.show(this.wanted);
           return;
@@ -691,7 +691,7 @@ export class BesideWindow {
           this.wanted = this.notAnswering(status);
         }
       }
-      // The notice asked for while the starter had not answered shows now: none for a first mate
+      // The notice asked for while the starter had not answered shows now: none for a GM
       // that answered meanwhile, Restart it again for one that welcomed and has not.
       this.settleRestart(status);
       if (this.restart === restart) this.redraw(status);
@@ -701,7 +701,7 @@ export class BesideWindow {
 
   /**
    * Stop, in Settings → General (docs/run.md, "Quit and Stop"): the
-   * command's first mate and its crew stop cleanly, and nothing starts
+   * command's GM and its studio stop cleanly, and nothing starts
    * them again until the person does. False while none runs.
    */
   stop(): boolean {
@@ -710,9 +710,9 @@ export class BesideWindow {
   }
 
   /**
-   * The copy is about to be replaced by this window's update: the first
-   * mate ends with its crew's work saved, for whatever started it to start
-   * the new copy. A first mate that kept no work saved changes nothing.
+   * The copy is about to be replaced by this window's update: the
+   * GM ends with its studio's work saved, for whatever started it to start
+   * the new copy. A GM that kept no work saved changes nothing.
    * The starter this window started it with then lets it go: its agent
    * starts the run again after an update's exit, which would start the old
    * copy before the installer replaced it, and macOS's installer refuses
@@ -720,47 +720,47 @@ export class BesideWindow {
    */
   async replacing(): Promise<void> {
     if (!this.options.beside.installsUpdates || !this.window.inReach()) return;
-    await this.window.dispatch("inf:update:hold", ["replaced"]);
+    await this.window.dispatch("gm:update:hold", ["replaced"]);
     await this.options.beside.starter?.stop({ forget: false });
   }
 
-  /** One core channel the window asked: the first mate's, but for what only this program holds. */
+  /** One core channel the window asked: the GM's, but for what only this program holds. */
   async dispatch<C extends CoreInvokeChannel>(
     channel: C,
     rawArgs: unknown[],
     viewer?: BrowserViewer,
   ): Promise<InvokeResponse<C>> {
     switch (channel) {
-      // Read from the copy kept here, so the window draws right before the first mate answers.
-      case "inf:shell:preferences":
-      case "inf:settings:appearance:get":
-      case "inf:settings:layout:get": {
+      // Read from the copy kept here, so the window draws right before the GM answers.
+      case "gm:shell:preferences":
+      case "gm:settings:appearance:get":
+      case "gm:settings:layout:get": {
         await this.answering;
         const look = this.look.get();
         return (
-          channel === "inf:shell:preferences"
+          channel === "gm:shell:preferences"
             ? look
-            : channel === "inf:settings:appearance:get"
+            : channel === "gm:settings:appearance:get"
               ? look.appearance
               : look.layout
         ) as InvokeResponse<C>;
       }
-      // Changed at the first mate, which keeps it; the copy follows its answer at once,
+      // Changed at the GM, which keeps it; the copy follows its answer at once,
       // so a held size key steps from the size just set.
-      case "inf:settings:appearance:set": {
-        const appearance = await this.ask("inf:settings:appearance:set", rawArgs);
+      case "gm:settings:appearance:set": {
+        const appearance = await this.ask("gm:settings:appearance:set", rawArgs);
         return this.look.followAppearance(appearance) as InvokeResponse<C>;
       }
-      case "inf:settings:layout:set": {
-        const layout = await this.ask("inf:settings:layout:set", rawArgs);
+      case "gm:settings:layout:set": {
+        const layout = await this.ask("gm:settings:layout:set", rawArgs);
         return this.look.followLayout(layout) as InvokeResponse<C>;
       }
-      // A first mate from before the one list keeps its own in its look, so Remove
+      // A GM from before the one list keeps its own in its look, so Remove
       // takes nothing there: the appearance save that follows carries the shorter list.
-      case "inf:settings:own-list:remove": {
+      case "gm:settings:own-list:remove": {
         if (this.held) await this.held;
         if (listsChange(this.window.homeChanges(), SHARED_OWN_LIST)) break;
-        const [removal] = parseInvokeRequest("inf:settings:own-list:remove", rawArgs);
+        const [removal] = parseInvokeRequest("gm:settings:own-list:remove", rawArgs);
         return removeFromOwnList(this.look.ownList(), removal) as InvokeResponse<C>;
       }
       default:
@@ -768,24 +768,24 @@ export class BesideWindow {
     if (OWN_APP.has(channel) && this.options.beside.installsUpdates) {
       // A status names the view that started an update under way (`ownUpdate`).
       const answer =
-        channel === "inf:update:status"
+        channel === "gm:update:status"
           ? await this.asked.status()
           : await answerOwnApp(this.options.updates, channel, rawArgs);
       return (
-        channel === "inf:update:status" || channel === "inf:update:check"
+        channel === "gm:update:status" || channel === "gm:update:check"
           ? await this.withResuming(answer as UpdateStatus)
           : answer
       ) as InvokeResponse<C>;
     }
     const answer = await this.ask(channel, rawArgs, viewer);
-    if (channel === "inf:settings:dictation:get" || channel === "inf:settings:dictation:set")
-      this.dictation = (answer as InvokeResponse<"inf:settings:dictation:get">).enabled;
+    if (channel === "gm:settings:dictation:get" || channel === "gm:settings:dictation:set")
+      this.dictation = (answer as InvokeResponse<"gm:settings:dictation:get">).enabled;
     return answer;
   }
 
   /**
    * One step of Join by its address (docs/run.md, "Joining another
-   * computer"): the command's first mate keeps this computer's SSH trust
+   * computer"): the command's GM keeps this computer's SSH trust
    * and HeyGM's own key, so it signs in there and answers this
    * program, never the window's page. One from before the request answers
    * as a step that could not ask.
@@ -794,17 +794,17 @@ export class BesideWindow {
     if (this.held) await this.held;
     const changes = this.window.homeChanges();
     if (!listsChange(changes, JOIN_BY_ADDRESS_BESIDE)) return { refused: "failed" };
-    // A first mate from before reads its options strictly, so it is asked no `reach`.
+    // A GM from before reads its options strictly, so it is asked no `reach`.
     const { reach: _, ...asked } = options;
-    return this.window.dispatch("inf:devices:link-at", [
+    return this.window.dispatch("gm:devices:link-at", [
       address,
       listsChange(changes, JOIN_BY_ADDRESS_REACH) ? { ...asked, reach: true } : asked,
     ]);
   }
 
   /**
-   * The window joins a first mate on another computer: it closes, and the
-   * command's first mate stops with nothing set to start it again; with
+   * The window joins a GM on another computer: it closes, and the
+   * command's GM stops with nothing set to start it again; with
    * `only`, the window stops just that run, the one it joined or followed
    * along from, by a stop asked through the folder that names its process
    * and start, never a signal, so a run started by hand in its place keeps
@@ -836,54 +836,54 @@ export class BesideWindow {
     this.window.close();
   }
 
-  /** One push from the first mate. */
+  /** One push from the GM. */
   private heard(channel: PushChannel, payload: unknown, replayed: boolean): void {
     switch (channel) {
       // Its look is this window's: followed, kept, and told to the window from the copy.
-      case "inf:shell:preferences": {
+      case "gm:shell:preferences": {
         const theirs = shellPreferencesSchema.safeParse(payload);
         if (theirs.success) this.look.follow(theirs.data);
         return;
       }
-      // The captain acted on a phone: this program reads whether this computer was touched just before.
-      case "inf:window:captain-on-phone":
+      // The person acted on a phone: this program reads whether this computer was touched just before.
+      case "gm:window:person-on-phone":
         if (!replayed) this.options.phoneActed?.();
         return;
       // Its Dock choice, applied to this program.
-      case "inf:presence:dock": {
+      case "gm:presence:dock": {
         const dock = dockPresenceSchema.safeParse(payload);
         if (dock.success) this.options.beside.presence.setShowInDock(dock.data.showInDock);
         return;
       }
       // What only a program in the person's session can do; an ask a welcome sent again is old.
-      case "inf:own-window:ask": {
+      case "gm:own-window:ask": {
         const asked = ownWindowAskedSchema.safeParse(payload);
         if (asked.success && !replayed) void this.answer(asked.data.id, asked.data.ask);
         return;
       }
-      // A command's first mate opens no page itself: it sends each to the
+      // A command's GM opens no page itself: it sends each to the
       // computers that control it, and this window is on the computer the
-      // person is at, where a sign-in's return port is the first mate's
+      // person is at, where a sign-in's return port is the GM's
       // own. A page a welcome sent again after a drop is old news.
-      case "inf:app:open-page":
-      case "inf:app:sign-in-page": {
-        const page = (
-          channel === "inf:app:open-page" ? openPageSchema : signInPageSchema
-        ).safeParse(payload);
+      case "gm:app:open-page":
+      case "gm:app:sign-in-page": {
+        const page = (channel === "gm:app:open-page" ? openPageSchema : signInPageSchema).safeParse(
+          payload,
+        );
         if (!replayed && page.success && this.options.openPage)
           void this.options.openPage(page.data.url).catch(() => {
             // The sign-in's own steps still offer its page to open by hand.
           });
         break;
       }
-      // The microphone here follows the first mate's switch, wherever it was turned.
-      case "inf:settings:dictation": {
+      // The microphone here follows the GM's switch, wherever it was turned.
+      case "gm:settings:dictation": {
         const settings = dictationSettingsSchema.safeParse(payload);
         if (settings.success) this.dictation = settings.data.enabled;
         break;
       }
-      // The first mate never posts: its cards' notifications are posted here.
-      case "inf:cards":
+      // The GM never posts: its cards' notifications are posted here.
+      case "gm:cards":
         this.notices.observe(payload);
         break;
       default:
@@ -891,7 +891,7 @@ export class BesideWindow {
     if (!replayedPointing(channel, payload, replayed)) this.options.broadcast(channel, payload);
   }
 
-  /** Answers one thing the first mate asked of this computer's window, from this program. */
+  /** Answers one thing the GM asked of this computer's window, from this program. */
   private async answer(id: string, ask: OwnWindowAsk): Promise<void> {
     const { presence, chooseFiles } = this.options.beside;
     let answer: OwnWindowAnswer;
@@ -925,16 +925,16 @@ export class BesideWindow {
     } catch (error) {
       answer = { kind: "failed", message: (error as Error).message };
     }
-    await this.window.dispatch("inf:own-window:answer", [id, answer]).catch(() => {
-      // The first mate left: its ask ended with the connection.
+    await this.window.dispatch("gm:own-window:answer", [id, answer]).catch(() => {
+      // The GM left: its ask ended with the connection.
     });
   }
 
   /**
-   * Copy value's write or clear for the first mate, with this program's own
+   * Copy value's write or clear for the GM, with this program's own
    * writer (`window-secret-copy.md`): the value is taken once by the ask's
    * token, written, and zero-filled. A write that may have changed the
-   * clipboard throws, so the first mate ends the copy `unknown`.
+   * clipboard throws, so the GM ends the copy `unknown`.
    */
   private async writeSecretCopy(
     ask: Extract<OwnWindowAsk, { kind: "secret-copy" }>,
@@ -944,7 +944,7 @@ export class BesideWindow {
       return false;
     }
     if (!this.secretCopy || !ask.token) return false;
-    const { value } = await this.window.dispatch("inf:own-window:secret-copy", [ask.token]);
+    const { value } = await this.window.dispatch("gm:own-window:secret-copy", [ask.token]);
     const bytes = Buffer.from(value, "base64");
     try {
       const failed = await this.secretCopy.write("beside", bytes);
@@ -956,7 +956,7 @@ export class BesideWindow {
   }
 
   /**
-   * One panel's picture for the first mate's crewmate: only this program
+   * One panel's picture for the GM's helper: only this program
    * draws the panels, so the capture is taken here (docs/personal-panels.md,
    * "Placed on the rail"). Its PNG goes as base64, which the answer's
    * connection sends in parts when it is longer than a frame.
@@ -973,19 +973,19 @@ export class BesideWindow {
   }
 
   /**
-   * This Mac's own update, asked by its first mate for a paired view
-   * (docs/view.md, "Updating the first mate's computer"): this window
-   * installs it as its own Update button does, saving the crew's work first,
+   * This Mac's own update, asked by its GM for a paired view
+   * (docs/view.md, "Updating the GM's computer"): this window
+   * installs it as its own Update button does, saving the studio's work first,
    * and its notice opens, naming the view, so someone here can still choose
-   * Update later. A window that does not install updates answers its first
-   * mate's own status, which never offers one from here.
+   * Update later. A window that does not install updates answers its
+   * GM's own status, which never offers one from here.
    */
   private async ownUpdate(ask: Extract<OwnWindowAsk, { kind: "update" }>): Promise<UpdateStatus> {
     const { step, from } = ask;
     const { updates } = this.options;
     if (step === "install") {
       this.asked.start(from);
-      if (from) this.options.broadcast("inf:update:asked", { from });
+      if (from) this.options.broadcast("gm:update:asked", { from });
     }
     if (step === "later") await this.asked.later();
     if (step === "check") await updates.checkNow();
@@ -998,12 +998,12 @@ export class BesideWindow {
   }
 
   /**
-   * Waits for the first mate's answers after each welcome, for as long as
+   * Waits for the GM's answers after each welcome, for as long as
    * a running command gets to answer. A command that welcomed the window
    * and never answers would leave the window waiting with no end and no
-   * word why (INF-4622): past the wait it draws from the copy kept here,
+   * word why: past the wait it draws from the copy kept here,
    * lets what it asked meanwhile go (`held`), and says under its notice
-   * that its first mate is not answering. Every welcome
+   * that its GM is not answering. Every welcome
    * waits so, the first and any after Restart it or a reconnect.
    */
   private async firstAnswers(reading: Promise<boolean>): Promise<void> {
@@ -1033,7 +1033,7 @@ export class BesideWindow {
       // Its notice names no run, so it offers no Restart it, and its Start it here ends nothing:
       // the app starting again finds the folder held and joins whichever run holds it again.
       console.warn(
-        "[shell] a first mate whose door named no run welcomed the window, and has not answered it",
+        "[shell] a GM whose door named no run welcomed the window, and has not answered it",
       );
       this.unansweredSince = since;
       this.unansweredRun = null;
@@ -1043,7 +1043,7 @@ export class BesideWindow {
     // Where another run holds the folder now, this one is leaving, and the one there gets a wait
     // of its own.
     if (status.running === true && !sameRun(on.run, joinedRun(status))) return;
-    console.warn("[shell] the command's first mate welcomed the window and has not answered it");
+    console.warn("[shell] the command's GM welcomed the window and has not answered it");
     // Counted from the welcome, so every later reading agrees it has not answered.
     this.unansweredSince = since;
     this.unansweredRun = on.run;
@@ -1163,7 +1163,7 @@ export class BesideWindow {
    * window started it with where the notice is the window's own (it never
    * acts on a polite stop), otherwise asked to stop as Stop asks one, and
    * once it let the folder go the app starts again as this computer's own
-   * first mate. The agent stays in place, so a later launch starts the
+   * GM. The agent stays in place, so a later launch starts the
    * command again as before. A command that did not let the folder go in
    * time is never joined in its own place: the notice offers Start it here
    * again. Only the run its notice names is stopped, by its process and
@@ -1251,10 +1251,10 @@ export class BesideWindow {
     }
   }
 
-  /** The first mate welcomes the window: the notice goes, and the window takes what is the first mate's. */
+  /** The GM welcomes the window: the notice goes, and the window takes what is the GM's. */
   private back(): void {
     if (this.closed) return;
-    launchMarks.mark("firstMateConnected");
+    launchMarks.mark("gmConnected");
     this.stopReading();
     // A run that welcomed the window: its next end gets a direct start of its own.
     this.kick = null;
@@ -1277,7 +1277,7 @@ export class BesideWindow {
     if (under) this.options.restartWindows();
     this.joined = joinedRun(this.options.beside.status()) ?? this.joined;
     const reading = this.readTheirs().then((answered) => {
-      // Only a first mate that answered is back; asks refused as its link dropped say nothing.
+      // Only a GM that answered is back; asks refused as its link dropped say nothing.
       if (!answered || this.reading !== reading) return answered;
       // A later drop of this same command is counted anew, and one that answered is read no more.
       this.reading = null;
@@ -1285,7 +1285,7 @@ export class BesideWindow {
       this.lastStall = null;
       this.unansweredSince = null;
       if (this.window.inReach() && !this.moved) this.stopReading();
-      // A first mate that answered after its notice went up, or after Restart it was pressed over
+      // A GM that answered after its notice went up, or after Restart it was pressed over
       // it, on this same connection: the window stops counting it and starts over on it.
       const under = this.wanted?.ending === "not-answering" || this.wanted?.ending === "restart";
       if (under && this.window.inReach()) {
@@ -1301,28 +1301,28 @@ export class BesideWindow {
   }
 
   /**
-   * What the window takes from its first mate at each welcome: it says it
+   * What the window takes from its GM at each welcome: it says it
    * is open, on this connection, then reads the look, the keys, the Dock
-   * choice and the dictation switch, and what the first mate shows now.
+   * choice and the dictation switch, and what the GM shows now.
    * False when its asks were refused because the link dropped before the
-   * first mate answered them.
+   * GM answered them.
    */
   private async readTheirs(): Promise<boolean> {
     const ask = <C extends CoreInvokeChannel>(channel: C) => this.window.dispatch(channel, []);
     const first = !this.welcomed;
     this.welcomed = true;
     try {
-      await ask("inf:own-window:here");
+      await ask("gm:own-window:here");
       if (this.inFront) this.sayFront(true);
       if (this.someoneHere !== null) this.sayHere(this.someoneHere);
       const [look, keys, presence, dictation] = await Promise.all([
-        ask("inf:shell:preferences"),
-        ask("inf:settings:keys:get"),
-        ask("inf:presence:get"),
-        ask("inf:settings:dictation:get"),
+        ask("gm:shell:preferences"),
+        ask("gm:settings:keys:get"),
+        ask("gm:presence:get"),
+        ask("gm:settings:dictation:get"),
       ]);
       const theirs: ShellPreferences = shellPreferencesSchema.parse(look);
-      // Keys the first mate could not read are never installed over the copy here.
+      // Keys the GM could not read are never installed over the copy here.
       this.look.follow(theirs, keys.unreadable ? undefined : keys.saved);
       this.options.beside.presence.setShowInDock(presence.showInDock);
       this.dictation = dictation.enabled;
@@ -1401,7 +1401,7 @@ export class BesideWindow {
     );
   }
 
-  /** The first mate is out of reach: read whether its command still runs, until it is back. */
+  /** The GM is out of reach: read whether its command still runs, until it is back. */
   private away(): void {
     if (this.closed || this.timer) return;
     this.stopOwnerLater();
@@ -1514,7 +1514,7 @@ export class BesideWindow {
     });
     // A run that ended without a clean stop, or a start, that nothing started in its wait: launchd
     // may hold the start it owes the job, as in its on-demand-only mode, so the window asks it once
-    // to start the run directly before it says the first mate stopped. Once a start comes, the
+    // to start the run directly before it says the GM stopped. Once a start comes, the
     // window waits for it to welcome it as for any start; one that never ran says so.
     const kickStarter = beside.starter?.kick;
     if (notice?.state === "stopped" && kickStarter && KICKED_ENDINGS.has(notice.ending)) {
@@ -1556,7 +1556,7 @@ export class BesideWindow {
       neverStarted && this.macStartDiagnostic?.startedAt === started
         ? this.macStartDiagnostic.result
         : null;
-    // Beside the program this window starts, the notice speaks of the person's first mate.
+    // Beside the program this window starts, the notice speaks of the person's GM.
     this.show(
       notice && beside.starter
         ? { ...notice, byWindow: true, ...(diagnostic ? { macStartDiagnostic: diagnostic } : {}) }
@@ -1594,11 +1594,11 @@ export class BesideWindow {
     this.options.changed();
   }
 
-  /** This window's own update status, with the work the first mate still resumes after one. */
+  /** This window's own update status, with the work the GM still resumes after one. */
   private async withResuming(status: UpdateStatus): Promise<UpdateStatus> {
     if (status.work || !this.window.inReach()) return status;
     try {
-      const hold = await this.window.dispatch("inf:update:hold", ["status"]);
+      const hold = await this.window.dispatch("gm:update:hold", ["status"]);
       return hold.work ? { ...status, work: hold.work } : status;
     } catch {
       return status;

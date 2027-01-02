@@ -262,34 +262,34 @@ export function UsageWrapped({
   return (
     <section
       ref={root}
-      className="fm-wrapped"
+      className="gm-wrapped"
       data-wrapped-view=""
       aria-label={m.settingsUsageWrappedHeading()}
       onKeyDown={onKeyDown}
     >
-      <div className="fm-wrapped-head">
+      <div className="gm-wrapped-head">
         <div>
           <h3>{m.settingsUsageWrappedHeading()}</h3>
-          <p className="fm-usage-muted">{m.settingsUsageWrappedLead()}</p>
+          <p className="gm-usage-muted">{m.settingsUsageWrappedLead()}</p>
         </div>
         <Button variant="secondary" size="sm" onClick={() => onClose("back")} data-wrapped-back="">
           {m.settingsUsageWrappedBack()}
         </Button>
       </div>
-      <div className="fm-wrapped-body">
-        <div className="fm-wrapped-stage">
+      <div className="gm-wrapped-body">
+        <div className="gm-wrapped-stage">
           {failed && !shownRead ? (
-            <p className="fm-usage-muted" data-tone="warn" data-wrapped-failed="">
+            <p className="gm-usage-muted" data-tone="warn" data-wrapped-failed="">
               {m.settingsUsageWrappedReadFailed()}
             </p>
           ) : !shownRead || !faces ? (
-            <p className="fm-usage-muted">{m.settingsUsageWrappedReading()}</p>
+            <p className="gm-usage-muted">{m.settingsUsageWrappedReading()}</p>
           ) : figures.length === 0 ? (
-            <p className="fm-usage-muted fm-wrapped-empty" data-wrapped-empty="">
+            <p className="gm-usage-muted gm-wrapped-empty" data-wrapped-empty="">
               {m.settingsUsageWrappedEmpty()}
             </p>
           ) : null}
-          <div className="fm-wrapped-picture" hidden={!ready}>
+          <div className="gm-wrapped-picture" hidden={!ready}>
             <canvas
               ref={canvas}
               width={PICTURE_WIDTH}
@@ -307,7 +307,7 @@ export function UsageWrapped({
               data-wrapped-days={shownRead ? drawnDays(shownRead).length : 0}
             />
             <ul
-              className="fm-wrapped-visually-hidden"
+              className="gm-wrapped-visually-hidden"
               aria-label={m.settingsUsageWrappedNumbersList()}
               data-wrapped-list=""
             >
@@ -331,9 +331,9 @@ export function UsageWrapped({
               ))}
           </div>
         </div>
-        <div className="fm-wrapped-options">
-          <div className="fm-wrapped-option" ref={first}>
-            <span className="fm-wrapped-option-label">{m.settingsUsageWrappedLook()}</span>
+        <div className="gm-wrapped-options">
+          <div className="gm-wrapped-option" ref={first}>
+            <span className="gm-wrapped-option-label">{m.settingsUsageWrappedLook()}</span>
             <GroupedPills<WrappedLook>
               name={m.settingsUsageWrappedLook()}
               htmlName="wrapped-look"
@@ -345,8 +345,8 @@ export function UsageWrapped({
               }}
             />
           </div>
-          <div className="fm-wrapped-option">
-            <span className="fm-wrapped-option-label">{m.settingsUsageWrappedColors()}</span>
+          <div className="gm-wrapped-option">
+            <span className="gm-wrapped-option-label">{m.settingsUsageWrappedColors()}</span>
             <GroupedPills<WrappedColors>
               name={m.settingsUsageWrappedColors()}
               htmlName="wrapped-colors"
@@ -355,8 +355,8 @@ export function UsageWrapped({
               onChange={setColors}
             />
           </div>
-          <div className="fm-wrapped-option">
-            <span className="fm-wrapped-option-label">{m.settingsUsageWrappedPeriod()}</span>
+          <div className="gm-wrapped-option">
+            <span className="gm-wrapped-option-label">{m.settingsUsageWrappedPeriod()}</span>
             <GroupedPills<UsageWrappedQuery["period"]>
               name={m.settingsUsageWrappedPeriod()}
               htmlName="wrapped-period"
@@ -371,11 +371,11 @@ export function UsageWrapped({
               }}
             />
           </div>
-          <label className="fm-wrapped-option">
-            <span className="fm-wrapped-option-label">{m.settingsUsageWrappedName()}</span>
+          <label className="gm-wrapped-option">
+            <span className="gm-wrapped-option-label">{m.settingsUsageWrappedName()}</span>
             <input
               type="text"
-              className="fm-wrapped-name"
+              className="gm-wrapped-name"
               data-wrapped-name=""
               value={name}
               maxLength={NAME_MAX}
@@ -383,9 +383,9 @@ export function UsageWrapped({
               onChange={(event) => setName(event.target.value)}
             />
           </label>
-          <div className="fm-wrapped-option">
-            <span className="fm-wrapped-option-label">{m.settingsUsageWrappedNumbers()}</span>
-            <p className="fm-usage-muted" data-wrapped-room={room}>
+          <div className="gm-wrapped-option">
+            <span className="gm-wrapped-option-label">{m.settingsUsageWrappedNumbers()}</span>
+            <p className="gm-usage-muted" data-wrapped-room={room}>
               {look === "orbit"
                 ? m.settingsUsageWrappedRoomOrbit({ look: LOOK_WORDS[look], count: room })
                 : m.settingsUsageWrappedRoom({ look: LOOK_WORDS[look], count: room })}
@@ -404,7 +404,7 @@ export function UsageWrapped({
               </Button>
             </div>
           </div>
-          <div className="fm-wrapped-actions">
+          <div className="gm-wrapped-actions">
             <Button
               variant="primary"
               size="sm"
@@ -425,7 +425,7 @@ export function UsageWrapped({
             </Button>
           </div>
           <p
-            className="fm-usage-muted"
+            className="gm-usage-muted"
             data-wrapped-status=""
             aria-live="polite"
             {...(status?.tone ? { "data-tone": status.tone } : {})}
@@ -489,7 +489,7 @@ function Place({
     <>
       <button
         type="button"
-        className="fm-wrapped-place"
+        className="gm-wrapped-place"
         data-wrapped-place={place.place}
         data-wrapped-number={place.number}
         aria-haspopup="menu"
@@ -506,7 +506,7 @@ function Place({
       {open && (
         <div
           ref={menu}
-          className="fm-wrapped-menu"
+          className="gm-wrapped-menu"
           role="menu"
           aria-label={m.settingsUsageWrappedShowHere()}
           data-wrapped-menu={place.place}
@@ -522,7 +522,7 @@ function Place({
             if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onLeave();
           }}
         >
-          <span className="fm-wrapped-menu-head" aria-hidden="true">
+          <span className="gm-wrapped-menu-head" aria-hidden="true">
             {m.settingsUsageWrappedShowHere()}
           </span>
           {items.map((number) => (

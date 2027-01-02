@@ -27,7 +27,7 @@ export type LitellmGatewayOptions = {
   /**
    * Passes every top-level field OpenAI's format does not name through to
    * Claude's own request, where Anthropic's validator refuses a key it does not
-   * know with "<key>: Extra inputs are not permitted", as INF-9893's lab found
+   * know with "<key>: Extra inputs are not permitted", as an earlier task's lab found
    * a company gateway in front of Claude on Bedrock doing. Absent, the gateway
    * drops such fields.
    */
@@ -41,7 +41,7 @@ export type LitellmGatewayOptions = {
   refusesMarks?: "any" | "tool-result";
   /**
    * The reply to a request that is not Save's check. Absent, every request is
-   * answered as Save's check is: a firstmate_echo call, then the check text.
+   * answered as Save's check is: a gm_echo call, then the check text.
    */
   reply?: (body: ChatBody) => { call: { name: string; args: string } } | { text: string };
 };
@@ -76,7 +76,7 @@ const OPENAI_FIELDS = new Set([
 /** What Claude's own request takes, so a strict gateway passes it through unrefused. */
 const CLAUDE_FIELDS = new Set(["system", "thinking", "output_config", "metadata", "top_k"]);
 
-export const CHECK_TEXT = "FIRSTMATE_CUSTOM_API_OK";
+export const CHECK_TEXT = "GM_CUSTOM_API_OK";
 export const THOUGHT_PIECES = ["The check asks me ", "to call the echo tool."] as const;
 
 export const MARK_REFUSAL = (index: number) =>
@@ -246,7 +246,7 @@ function decide(
   if (text.includes("synthetic API connection check") || !options.reply) {
     if (text.includes("image_url")) return { text: "unknown" };
     if (text.includes('"role":"tool"')) return { text: CHECK_TEXT };
-    return { call: { name: "firstmate_echo", args: JSON.stringify({ text: CHECK_TEXT }) } };
+    return { call: { name: "gm_echo", args: JSON.stringify({ text: CHECK_TEXT }) } };
   }
   return options.reply(body);
 }

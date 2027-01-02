@@ -102,13 +102,13 @@ export async function mergeInFolder(input: MergeInput): Promise<void> {
 function refusedMerge({ branch, into }: MergeInput, caught: unknown): Error {
   const { stderr, message } = caught as { stderr?: unknown; message?: unknown };
   const words = String(stderr ?? "").trim() || String(message ?? caught).trim();
-  // i18n-exempt: Git's words, for the record and the first mate; Activity reads its catalog line.
+  // i18n-exempt: Git's words, for the record and the GM; Activity reads its catalog line.
   return new Error(`Git did not merge ${branch} into ${into}: ${words}`, { cause: caught });
 }
 
 /**
  * Lands `head` on the branch `into` of `repoDir` while the folder has
- * another branch checked out (INF-7250's finding 4), never touching the
+ * another branch checked out, never touching the
  * folder's files: a fast-forward or a merge commit written with
  * `merge-tree` and `commit-tree`, and the branch moves only from `target`,
  * the commit read (`update-ref` with its old value), never forced. `check`

@@ -36,11 +36,7 @@ export function callOutcome(answer: IntegrationAnswer, unknown: true | undefined
   return answer.refused ? "refused" : "ran";
 }
 
-/** The captain's pick on an ask's card as the yes that let its call run. */
+/** The person's pick on an ask's card as the yes that let its call run. */
 export function takenApproval(choice: IntegrationApprovalChoice): CallApproval {
-  return choice === "always"
-    ? "captain-always"
-    : choice === "task"
-      ? "captain-task"
-      : "captain-once";
+  return choice === "always" ? "person-always" : choice === "task" ? "person-task" : "person-once";
 }

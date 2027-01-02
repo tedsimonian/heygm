@@ -1,28 +1,28 @@
 /**
- * The work a captain's reply under a card started is named in that card's
- * thread (INF-3071's plan, its second change; the captain picked "Yes, as a
- * second change that starts once this one merges"). INF-3060's finding 5:
- * three replies on crewmate cards (DOP-357, INF-3020, HEAD-6) went to the
- * first mate, and nothing in their threads said what became of them. The
- * case replays INF-3020's: the captain asked under a plan card for a
- * planning crewmate, its crewmate passed the words on and ended the card,
- * and the first mate then started the work naming that card.
+ * The work a person's reply under a card started is named in that card's
+ * thread (a plan, its second change; the person picked "Yes, as a
+ * second change that starts once this one merges"). An earlier task:
+ * three replies on helper cards (DOP-357, an earlier task, HEAD-6) went to the
+ * GM, and nothing in their threads said what became of them. The
+ * case replays an earlier task's: the person asked under a plan card for a
+ * planning helper, its helper passed the words on and ended the card,
+ * and the GM then started the work naming that card.
  */
 
 import { startedLineWords } from "@shared/threadLines";
 import { describe, expect, it } from "vitest";
+import { gmSeat } from "../../../tests/helpers/gmTools";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { firstmateSeat } from "../../../tests/helpers/firstmateTools";
+} from "../../../tests/helpers/studioHarness";
 import { writeStartedLine } from "./startedFromCard";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const PLAN = {
   id: "program-starts-plan",
@@ -36,9 +36,9 @@ const PLAN = {
 };
 
 describe("the line naming the work a reply started", () => {
-  it("lands under a crewmate's ended card, which stays on the stack", async () => {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+  it("lands under a helper's ended card, which stays on the stack", async () => {
+    const helper = fakeHelper();
+    const h = setup(helper);
     const { taskId } = await h.supervisor.intake.commission({
       title: "Plan how a program starts its helpers",
       intent: intentOf("plan how a program starts its helpers"),
@@ -47,7 +47,7 @@ describe("the line naming the work a reply started", () => {
     const spec = h.specs[0];
     if (!spec?.onCard || !spec.onCloseCard || !spec.onReply) throw new Error("no helper doors");
     await spec.onCard(PLAN);
-    await endTurn(crewmate, taskId, "I put up the plan card.");
+    await endTurn(helper, taskId, "I put up the plan card.");
     const card = h.supervisor.cards.snapshot().find((entry) => entry.taskId === taskId);
     if (!card?.offerId) throw new Error("the plan card did not go up");
     h.supervisor.cards.seen(card.id, card.offerId);
@@ -58,16 +58,16 @@ describe("the line naming the work a reply started", () => {
     });
     await spec.onCloseCard({ cardId: card.id, reason: "Your words went to the GM." });
 
-    const answer = writeStartedLine(h.supervisor.cards, card.id, { key: "INF-3022" }, false);
+    const answer = writeStartedLine(h.supervisor.cards, card.id, { key: "HGM-3022" }, false);
 
-    expect(answer.text).toContain("INF-3022");
+    expect(answer.text).toContain("HGM-3022");
     const thread = h.supervisor.cards.thread(card.id).messages;
     expect(thread.at(-1)).toMatchObject({
       who: "host",
-      text: startedLineWords("INF-3022", false),
+      text: startedLineWords("HGM-3022", false),
     });
     expect(answer.reply).toMatchObject({
-      who: "captain",
+      who: "person",
       cardId: card.id,
       text: "start a planning helper for this",
     });
@@ -75,28 +75,28 @@ describe("the line naming the work a reply started", () => {
     expect(h.cards().find((entry) => entry.id === card.id)?.ended).toBeDefined();
   });
 
-  it("writes nothing under a card the captain never replied under", async () => {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+  it("writes nothing under a card the person never replied under", async () => {
+    const helper = fakeHelper();
+    const h = setup(helper);
     const { taskId } = await h.supervisor.intake.commission({
       title: "Plan how a program starts its helpers",
       intent: intentOf("plan how a program starts its helpers"),
     });
     await tick();
     await h.specs[0]?.onCard?.(PLAN);
-    await endTurn(crewmate, taskId, "I put up the plan card.");
+    await endTurn(helper, taskId, "I put up the plan card.");
     const card = h.supervisor.cards.snapshot().find((entry) => entry.taskId === taskId);
     if (!card) throw new Error("the plan card did not go up");
 
-    const answer = writeStartedLine(h.supervisor.cards, card.id, { key: "INF-3022" }, false);
+    const answer = writeStartedLine(h.supervisor.cards, card.id, { key: "HGM-3022" }, false);
 
     expect(answer.text).toContain("has not replied under it");
     expect(answer.reply).toBeUndefined();
     expect(h.supervisor.cards.thread(card.id).messages).toEqual([]);
   });
 
-  it("is written by the first mate's spawn_crewmate when it names the card, as filed for a later start", async () => {
-    const { tools, supervisor, tasks } = await firstmateSeat();
+  it("is written by the GM's spawn_helper when it names the card, as filed for a later start", async () => {
+    const { tools, supervisor, tasks } = await gmSeat();
     const tool = (name: string) => {
       const found = tools.find((candidate) => candidate.name === name);
       if (!found) throw new Error(`the GM has no ${name}`);
@@ -111,11 +111,11 @@ describe("the line naming the work a reply started", () => {
         { id: "defer", label: "Save and defer" },
       ],
     } as never);
-    const card = supervisor.cards.shown("card-fm-meter-plan");
+    const card = supervisor.cards.shown("card-gm-meter-plan");
     if (!card) throw new Error("the GM's card did not go up");
-    supervisor.cards.addMessage(card.id, "captain", "start someone on the meter now");
+    supervisor.cards.addMessage(card.id, "person", "start someone on the meter now");
 
-    const { text } = await tool("spawn_crewmate").run({
+    const { text } = await tool("spawn_helper").run({
       title: "Read the meter in kWh",
       goal: "The meter reads kilowatt-hours.",
       user_words: "start someone on the meter now",
@@ -130,7 +130,7 @@ describe("the line naming the work a reply started", () => {
     const line = supervisor.cards.thread(card.id).messages.at(-1);
     expect(line?.who).toBe("host");
     expect(line?.text).toBe(startedLineWords(started.key, true));
-    // INF-4526: the started task keeps which card's reply started it, so
+    // The started task keeps which card's reply started it, so
     // that card's own answer task can close as carried on by it.
     expect(tasks.capture.startedFromCardsOf(started.id)).toEqual([card.id]);
   });

@@ -6,7 +6,7 @@ import SwiftUI
 @MainActor private final class PhoneCardsKnown {
     var previous: [String] = []
     /// The cards the project focus held off the row at its last change: one it brings back returns to its place and is
-    /// no arrival, so a held `holdsPlace` card never jumps forward on All projects (INF-2820 piece 3, the Mac's
+    /// no arrival, so a held `holdsPlace` card never jumps forward on All projects (the Mac's
     /// `reconcileStack`).
     var held: Set<String> = []
 }
@@ -16,7 +16,7 @@ struct PhoneCards<Content: View>: View {
     let sharedFoot: Bool
     @ViewBuilder let layout: (AnyView, AnyView) -> Content
     @Environment(PhoneMessageContext.self) var messageContext
-    /// INF-3830 piece 3: the computer's panels, whose own cards wait on Home after the computer's.
+    /// The computer's panels, whose own cards wait on Home after the computer's.
     @Environment(PhonePanelsModel.self) private var panels: PhonePanelsModel?
     @Environment(PhoneAppearance.self) var appearance: PhoneAppearance?
     @Environment(\.layoutDirection) var layoutDirection
@@ -26,13 +26,13 @@ struct PhoneCards<Content: View>: View {
     @State var past: PhoneCard?
     @State private var known = PhoneCardsKnown()
     @State var sent = 0
-    /// The crew scene's last scroll reading, kept here because the scene is drawn fresh each time the last card leaves.
+    /// The studio scene's last scroll reading, kept here because the scene is drawn fresh each time the last card leaves.
     @State private var scenePan = PanReading()
     /// Each card's side, field photos and draft, which its pane reads and writes.
     @State var desks = PhoneCardDesks()
-    /// INF-3110: where the row of cards stands while a finger or a page turn moves it.
+    /// Where the row of cards stands while a finger or a page turn moves it.
     @State var row = PhoneCardRow()
-    /// INF-9611: deck drag, bookmark, popover menu, and 4-second Undo hold when Swipe to decide is on.
+    /// Deck drag, bookmark, popover menu, and 4-second Undo hold when Swipe to decide is on.
     @State var deck = PhoneCardDeckState()
     @State var deckBridge = PhoneDeckBridge()
     /// The shown card's scroller and minus, which a call's voice moves reach (`voiceMove`).
@@ -45,16 +45,16 @@ struct PhoneCards<Content: View>: View {
     @State private var built: Set<String> = []
     /// Counts the row's moves, so a move that another one cut short does not end the newer one.
     @State var moves = 0
-    /// INF-3460: the card the row is built around while a page turn glides on to the card the count already names. The
+    /// The card the row is built around while a page turn glides on to the card the count already names. The
     /// lift only starts the glide; the row is built again around the new card once the glide ends, or a finger touches it.
     @State private var base: String?
-    /// INF-4541: the way the glide from `base` heads, so a turn round the ring counts one card, not the whole row.
+    /// The way the glide from `base` heads, so a turn round the ring counts one card, not the whole row.
     @State private var baseHeading = 1
-    /// INF-3460: moves the row frame by frame through a release, a chevron's slide or a page key's.
+    /// Moves the row frame by frame through a release, a chevron's slide or a page key's.
     @State var driver = PhoneCardRowDriver()
-    /// INF-3460: the bodies of the shown card and the cards beside it, kept loaded while the row is still.
+    /// The bodies of the shown card and the cards beside it, kept loaded while the row is still.
     @State private var bodies = PhoneCardBodies()
-    /// INF-4541: with two cards the row's other card sits on one side only, the side the last move came from or the one a
+    /// With two cards the row's other card sits on one side only, the side the last move came from or the one a
     /// swipe heads to: 1 after the shown card, -1 before it. Nil leaves it on its side in the stack.
     @State private var ringSide: Int?
     /// The card updates "N new" left or showed that were still new, which later presses pass over (`showNew`).
@@ -77,7 +77,7 @@ struct PhoneCards<Content: View>: View {
 
     private var hasPager: Bool {
         (!visibleStack.isEmpty || deck.heldEntry != nil) && !messageContext.composerAside && !(messageContext.keyboardUp && phoneOnItsSide(verticalSize))
-            // The captain's full-screen cards: the message box takes the whole row while it holds the keyboard.
+            // The person's full-screen cards: the message box takes the whole row while it holds the keyboard.
             && !(messageContext.besideRow && messageContext.composerFocused)
     }
 
@@ -100,17 +100,17 @@ struct PhoneCards<Content: View>: View {
             } else if session.showsStageGreeting {
                 PhoneStageGreeting(session: session, pan: scenePan)
             } else {
-                // INF-1060 keeps the empty stage free of placeholder words; INF-1066 adds its native crew.
-                PhoneCrewScene(session: session, pan: scenePan)
+                // An earlier task keeps the empty stage free of placeholder words; an earlier task adds its native studio.
+                PhoneStudioScene(session: session, pan: scenePan)
                     .frame(maxWidth: .infinity, maxHeight: .infinity).padding(.vertical, PhoneTheme.space5)
             }
-            // INF-589 item 11: with no card to page, the pager hides. INF-1517: cards put aside wait in Tasks, as on the Mac.
-            // INF-2095: the count and its menu take the stack in the same update, so it never draws a count its menu lacks.
-            // INF-2568: on a phone on its side the keyboard leaves about two lines of room, which the field typed in needs.
-            // INF-3468: on any device, while a text box in the card holds the keyboard, the pager steps aside for the card.
+            // With no card to page, the pager hides. cards put aside wait in Tasks, as on the Mac.
+            // The count and its menu take the stack in the same update, so it never draws a count its menu lacks.
+            // On a phone on its side the keyboard leaves about two lines of room, which the field typed in needs.
+            // On any device, while a text box in the card holds the keyboard, the pager steps aside for the card.
             if hasPager && !sharedFoot { pager }
         }
-        // INF-3110, the captain's "widen the card only": the card takes the stage's whole width less its gutters on any width,
+        // The person's "widen the card only": the card takes the stage's whole width less its gutters on any width,
         // so a card beside it shows the same 8-point edge on an iPad as on an iPhone; the message box keeps the column.
         .padding(.horizontal, PhoneTheme.space4).frame(maxWidth: .infinity)
     }
@@ -119,10 +119,10 @@ struct PhoneCards<Content: View>: View {
         let _ = PhoneDraws.drew("cards")
         layout(AnyView(stage), AnyView(Group { if hasPager { if messageContext.besideRow { pagerPill } else { pager } } }))
         .onChange(of: hasPager, initial: true) { _, shown in messageContext.pagerShown = shown }
-        // INF-3462: no fill of its own, so the crew scene Home draws under the stage shows past the stage's edges.
-        // INF-589 item 12: a soft tap once the computer accepts an answer or a reply; never on a page turn.
+        // No fill of its own, so the studio scene Home draws under the stage shows past the stage's edges.
+        // A soft tap once the computer accepts an answer or a reply; never on a page turn.
         .sensoryFeedback(.phone, trigger: sent)
-        // INF-9611: one light selection tick each time a throw crosses the decide line.
+        // One light selection tick each time a throw crosses the decide line.
         .sensoryFeedback(.selection, trigger: deck.tickCount)
         .onAppear {
             PhoneHoldProbe.shared?.throwCard = { throwForProbe() }
@@ -163,11 +163,11 @@ struct PhoneCards<Content: View>: View {
         .onChange(of: stack.map(\.id), initial: true) { _, ids in
             if ids.isEmpty && CharacterCues.clearedByPress(known.previous) { CharacterCues.fidgetOnNextSight() } // The last-card fidget.
             let decks = swipeToDecide && past == nil
-            // INF-11143: the deck's next card for a shown card that closed on another computer: the card drawn under it
+            // The deck's next card for a shown card that closed on another computer: the card drawn under it
             // while a finger or a throw held the deck, read before the deck lets go of it.
             let drawn = decks && deck.holdsDeck ? deck.under.first : nil
             // A card closed on another computer mid-swipe: the swipe lets go and the stack's own rule picks the card. In the
-            // deck the throw, tapped fly-off or menu on it ends too, and the deck rests (INF-11143).
+            // deck the throw, tapped fly-off or menu on it ends too, and the deck rests.
             if swipedFrom != nil && !ids.contains(swipedFrom!) {
                 swipedFrom = nil
                 if decks { releaseDeck() }
@@ -184,15 +184,15 @@ struct PhoneCards<Content: View>: View {
             // new, as on the Mac (docs/card-authoring.md, "Declared continuity").
             let typing = messageContext.keyboardUp && (messageContext.replyFocused || messageContext.panelCardTyping)
             if !typing, let marked = stack.first(where: { !known.previous.contains($0.id) && !known.held.contains($0.id) && $0.value["holdsPlace"].flag }) {
-                // INF-11143: while a finger or a throw holds the deck it waits, and shows once the deck rests.
+                // While a finger or a throw holds the deck it waits, and shows once the deck rests.
                 if decks && deck.holdsDeck { deck.pendingShow = marked.id } else { selected = marked.id; past = nil }
             } else if decks {
-                // INF-11143: the deck's one order: the shown card stays while it is on the deck, else the card drawn under
-                // it comes up; unread cards wait for "N new" (the captain's answer to the plan's next-card question).
+                // The deck's one order: the shown card stays while it is on the deck, else the card drawn under
+                // it comes up; unread cards wait for "N new" (the person's answer to the plan's next-card question).
                 selected = PhoneCardDeckOrder.keeps(selected, drawn: drawn, previous: known.previous, ids: ids,
                                                     hidden: deck.hold.hidden)
             } else if selected == nil || !ids.contains(selected!) {
-                // FI3-711 and INF-3155: an unread card first, else the card after the one that left, as on the Mac.
+                // An unread card first, else the card after the one that left, as on the Mac.
                 let unread = Set(stack.filter { !hasSeen($0) }.map(\.id))
                 selected = PhoneCardDeparture.comesUp(after: selected, previous: known.previous, ids: ids, unread: unread.contains)
             }
@@ -212,7 +212,7 @@ struct PhoneCards<Content: View>: View {
             if let id { session.pointAt(id) }
             showRestored(stack.map(\.id))
         }
-        // INF-3830 piece 3: a card a panel brought forward from the captain's tap, or a header button's card.
+        // A card a panel brought forward from the person's tap, or a header button's card.
         .onChange(of: messageContext.showOnHome, initial: true) { _, id in
             guard let id else { return }
             session.pointAt(id)
@@ -220,32 +220,32 @@ struct PhoneCards<Content: View>: View {
             messageContext.showOnHome = nil
             if !deckWaits(toShow: id) { selected = id; past = nil }
         }
-        // INF-3460: a card shown from the count's menu, or by the stack's own rule, leaves the row still: the card that
+        // A card shown from the count's menu, or by the stack's own rule, leaves the row still: the card that
         // showed before sits beside it again, its body set aside with the rest.
         .onChange(of: selected) { _, _ in
             if !moving && swipedFrom == nil && !stack.isEmpty { bodies.keep(only: keptCards); bodies.setAside(except: card) }
         }
-        // INF-5531 piece 2: each kept body's live reads follow its card, so one its author ended stops updating at once,
+        // Each kept body's live reads follow its card, so one its author ended stops updating at once,
         // shown or loaded beside the shown one.
         .onChange(of: stack.map { CardWebHost.liveReads($0, part: .body) }) { _, _ in bodies.declare(stack) }
-        // INF-3460: a revision draws a new body, so the row lets the old one go once it is still.
+        // A revision draws a new body, so the row lets the old one go once it is still.
         .onChange(of: stack.map(PhoneCardBodies.key)) { _, _ in
             if !moving && swipedFrom == nil && !stack.isEmpty { bodies.keep(only: keptCards) }
             reconcileDeckStack()
         }
         .onChange(of: session.showCardID, initial: true) { _, id in
             guard let id else { return }
-            // A notification's or the notice's tap and the first mate showing a card point at it.
+            // A notification's or the notice's tap and the GM showing a card point at it.
             session.pointAt(id)
             if stack.contains(where: { $0.id == id }) { if !deckWaits(toShow: id) { selected = id; past = nil } }
             else { past = session.pastCards.first { $0.id == id } }
             session.showCardID = nil
         }
     }
-    /// INF-3110, the captain's row: the shown card with the cards beside it in the stack, whose edges show at its sides.
-    /// They are plain edges while the row is still, their bodies loading behind them (INF-3460), and real cards while it
+    /// The person's row: the shown card with the cards beside it in the stack, whose edges show at its sides.
+    /// They are plain edges while the row is still, their bodies loading behind them, and real cards while it
     /// moves. A past card stands alone.
-    /// INF-4541: the row is a ring, so at either end the far card's edge shows.
+    /// The row is a ring, so at either end the far card's edge shows.
     private var rowCards: [PhoneCardRowSlot] {
         if let past { return [PhoneCardRowSlot(card: past, slot: 0)] }
         let at = rowIndex
@@ -255,8 +255,8 @@ struct PhoneCards<Content: View>: View {
         }
     }
 
-    /// The cards whose bodies stay loaded: the row's neighbours, or with Swipe to decide on the deck's own next cards
-    /// (INF-11143), which are the cards a throw brings up, with the card held for Undo, which Undo brings back, and the
+    /// The cards whose bodies stay loaded: the row's neighbours, or with Swipe to decide on the deck's own next cards,
+    /// which are the cards a throw brings up, with the card held for Undo, which Undo brings back, and the
     /// card before the shown one, which the back chevron brings up.
     private var keptCards: [PhoneCard] {
         guard swipeToDecide && past == nil else { return rowCards.map(\.card) }
@@ -268,7 +268,7 @@ struct PhoneCards<Content: View>: View {
         return cards
     }
 
-    /// INF-11143: the deck's next cards keep their bodies loaded, and the rest are let go, once the deck rests.
+    /// The deck's next cards keep their bodies loaded, and the rest are let go, once the deck rests.
     func keepDeckBodies() {
         guard !moving, !deck.holdsDeck, !stack.isEmpty else { return }
         bodies.keep(only: keptCards)
@@ -295,8 +295,8 @@ struct PhoneCards<Content: View>: View {
                 replyLeaves: replyLeaves,
                 row: row,
                 onTask: { messageContext.openTask = $0 },
-                onCrewmate: { id, key in
-                    messageContext.voiceTab = .init(task: id, tab: "crewmate"); messageContext.openTask = key
+                onHelper: { id, key in
+                    messageContext.voiceTab = .init(task: id, tab: "helper"); messageContext.openTask = key
                 },
                 onDraft: { messageContext.draft = $0 },
                 deckBridge: deckBridge, voice: shown ? voiceHooks : nil))
@@ -304,7 +304,7 @@ struct PhoneCards<Content: View>: View {
         }
     }
 
-    /// INF-9611: deck view when Swipe to decide is on: up to two peeking cards behind the shown card,
+    /// Deck view when Swipe to decide is on: up to two peeking cards behind the shown card,
     /// bottom-anchored lean, bookmark, Reduce Motion darkening + side chip, and throw gesture.
     private var cardDeck: some View {
         let peekCount = min(max(visibleStack.count - 1, 0), 2)
@@ -312,7 +312,7 @@ struct PhoneCards<Content: View>: View {
             ForEach(deckSlots) { place in
                 let c = place.card
                 let leaves = !c.value["holdsPlace"].flag && visibleStack.count > 1
-                // INF-11143: the card underneath is a built pane from the touch that starts a drag until the deck rests,
+                // The card underneath is a built pane from the touch that starts a drag until the deck rests,
                 // in the same branch as the shown card, so the pane drawn underneath is the view that comes up.
                 if place.depth == 0 || (place.depth == 1 && deck.holdsDeck) {
                     let shown = place.depth == 0
@@ -378,7 +378,7 @@ struct PhoneCards<Content: View>: View {
         }, moved: { swiped($0) }, ended: { released($0, $1) }))
     }
 
-    /// INF-3460: the body of a card beside the shown one, loading behind its edge with its fact strip.
+    /// The body of a card beside the shown one, loading behind its edge with its fact strip.
     @ViewBuilder private func loading(_ card: PhoneCard) -> some View {
         if !card.isPast && card.panelEntryID == nil {
             let page = bodies.body(card) { PhoneCardPane.bodyHost(card, session, session.cardDrafts.fill(card.id)) }
@@ -397,7 +397,7 @@ struct PhoneCards<Content: View>: View {
         return Set(zip(cards, bodies.drawn(cards)).filter(\.1).map(\.0.id))
     }
 
-    /// INF-3460: the row is built again around the card the count names, every card staying where it stands on the screen.
+    /// The row is built again around the card the count names, every card staying where it stands on the screen.
     private func rebase() {
         guard let from = base else { return }
         let steps = PhoneCardRing.steps(from: stack.firstIndex { $0.id == from } ?? index, to: index, count: stack.count,
@@ -412,7 +412,7 @@ struct PhoneCards<Content: View>: View {
         }
     }
 
-    /// INF-3460: the row glides to `aim` on the release spring from where it stands, at the finger's speed, frame by frame.
+    /// The row glides to `aim` on the release spring from where it stands, at the finger's speed, frame by frame.
     private func glide(to aim: CGFloat, speed: CGFloat?) {
         let move = moves
         let glide = PhoneCardRowGlide(from: row.offset, to: aim, speed: speed ?? 0, lean: row.lean)
@@ -427,7 +427,7 @@ struct PhoneCards<Content: View>: View {
         }
     }
 
-    /// Typing a reply keeps the card where it is until the keyboard closes (the captain's pick); a past card stays put.
+    /// Typing a reply keeps the card where it is until the keyboard closes (the person's pick); a past card stays put.
     private var swipeAllowed: Bool { past == nil && !stack.isEmpty && !messageContext.keyboardUp && !deck.inFlight }
 
     /// How far the row has moved with the finger: the first points decide the swipe and move nothing, and with no card
@@ -490,7 +490,7 @@ struct PhoneCards<Content: View>: View {
     /// Changes the card the count names now, and moves the row there from where it stands: the rest of a swipe's slide at
     /// the finger's speed, a chevron's whole slide, or under Reduce Motion a fade into the new row.
     private func turn(_ delta: Int, speed: CGFloat? = nil) {
-        // INF-4541: the turn goes round past either end, as the Mac's arrows do.
+        // The turn goes round past either end, as the Mac's arrows do.
         guard past == nil, stack.count > 1 else { return }
         let next = PhoneCardRing.index(index + delta, count: stack.count)
         let heading = delta > 0 ? 1 : -1
@@ -509,7 +509,7 @@ struct PhoneCards<Content: View>: View {
             afterDrawn { withAnimation(PhoneCardRowMotion.fade) { row.fade = 1 } completion: { [moves] in stopped(moves) } }
             return
         }
-        // INF-3460: the count moves on now and the row keeps every card where it is, so the glide starts in the very next
+        // The count moves on now and the row keeps every card where it is, so the glide starts in the very next
         // frame; the row is built again around the new card once it rests.
         withTransaction(still) { base = card?.id; baseHeading = heading; selected = stack[next].id }
         glide(to: -CGFloat(delta) * (row.width + PhoneCardRowMotion.gap), speed: speed)
@@ -525,7 +525,7 @@ struct PhoneCards<Content: View>: View {
     private var pager: some View {
         let newShift = messageContext.besideRow ? PhoneLayout.pillNewShift : 0
         return HStack(spacing: PhoneTheme.space2) {
-            // INF-4541: each chevron carries the new-card dot while a new card lies that way before the stack's end.
+            // Each chevron carries the new-card dot while a new card lies that way before the stack's end.
             Button { page(-1) } label: {
                 Label(PhoneMessages.uiCardStackPrevious(), systemImage: "chevron.left").labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44)
                     .overlay(alignment: .topTrailing) {
@@ -541,7 +541,7 @@ struct PhoneCards<Content: View>: View {
                                           duration: PhoneSwipeDecideMotion.undoHoldSeconds,
                                           reduceMotion: reduceMotion, undo: undoHeld)
                 } else if let words = deck.notSent {
-                    // INF-11143: a held choice that was not sent says why, in the count's place, for the length of a hold.
+                    // A held choice that was not sent says why, in the count's place, for the length of a hold.
                     Text(words).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted).lineLimit(1).minimumScaleFactor(0.8)
                         .frame(minHeight: 44).accessibilityIdentifier("swipe-not-sent")
                 } else {
@@ -570,8 +570,8 @@ struct PhoneCards<Content: View>: View {
                 .disabled(!canPageNext).accessibilityIdentifier("next-card")
                 // In the pill "N new" reaches 2 points into this touch area, which stays whole on top.
                 .zIndex(1)
-            // INF-1524, the captain's pick: on Home a new card is counted here rather than in a pill over the stage.
-            // INF-4541: in the desktop's badge look, a press showing the first new card in the stack's order.
+            // The person's pick: on Home a new card is counted here rather than in a pill over the stage.
+            // In the desktop's badge look, a press showing the first new card in the stack's order.
             if !unshown.isEmpty {
                 Button { showNew() } label: {
                     let words = PhoneMessages.uiCardStackNew(count: fresh.count)
@@ -616,14 +616,14 @@ struct PhoneCards<Content: View>: View {
     /// A card's place in `newShown` is its update, so an update that comes later is new to "N new" again.
     private static func newKey(_ card: PhoneCard) -> String { card.id + "\u{1F}" + (card.currentUpdateID ?? card.offerID ?? "") }
     private var index: Int { stack.firstIndex { $0.id == (selected ?? stack.first?.id) } ?? 0 }
-    /// INF-4541: the chevrons go round past either end, so only a lone card stops them.
+    /// The chevrons go round past either end, so only a lone card stops them.
     private var canPagePrevious: Bool { past == nil && visibleStack.count > 1 }
     private var canPageNext: Bool { past == nil && visibleStack.count > 1 }
     /// "N new": the first new card in the stack's order besides the shown one, so each later press shows the next. It
     /// passes over the cards earlier presses left or showed (`newShown`), whether or not those sightings reached the
-    /// computer, and once each new card has been shown it goes away rather than going round again (INF-7399): a card
+    /// computer, and once each new card has been shown it goes away rather than going round again: a card
     /// whose sighting the computer did not take stayed new, so going round showed the same cards without end. A card it
-    /// passed before its body drew at rest was never read, so it comes back to that card once (the captain's pick).
+    /// passed before its body drew at rest was never read, so it comes back to that card once (the person's pick).
     func showNew() {
         guard let next = unshown.first else { return }
         let still = Set(stack.filter { !hasSeen($0) }.map(Self.newKey))
@@ -640,7 +640,7 @@ struct PhoneCards<Content: View>: View {
         messageContext.restoring = nil
         if !deckWaits(toShow: id) { selected = id; past = nil }
     }
-    /// The chevrons and Shift-Command-[ and ] slide the row one card, as a swipe does (the captain's pick).
+    /// The chevrons and Shift-Command-[ and ] slide the row one card, as a swipe does (the person's pick).
     func page(_ delta: Int) {
         if swipeToDecide {
             guard past == nil, visibleStack.count > 1 else { return }

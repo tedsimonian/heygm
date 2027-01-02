@@ -55,7 +55,7 @@ describe("keeping a file through the process a file is set aside in", () => {
     expect(piece.sha256).toBe(createHash("sha256").update(readFileSync(report)).digest("hex"));
 
     // The app's own kind of record, open here as the core holds its own.
-    const record = join(folder, "firstmate.db");
+    const record = join(folder, "gm.db");
     const db = new Database(record);
     db.pragma("journal_mode = WAL");
     db.exec("CREATE TABLE notes (body TEXT); INSERT INTO notes VALUES ('kept open')");

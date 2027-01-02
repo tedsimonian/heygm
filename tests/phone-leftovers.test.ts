@@ -8,7 +8,7 @@ import {
   runningGates,
 } from "../scripts/phone-leftovers";
 
-// INF-1596 (the captain's "clean up both one-off and automatically moving forward", DOP-119): a phone check
+// An earlier task (the person's "clean up both one-off and automatically moving forward", DOP-119): a phone check
 // that was killed left its simulator and scratch folder behind; the next gate removes them, and never what a
 // running check may still use. Readings taken on the Mac mini: the process list with a gate, a part and a
 // starved part running, and the simulator list with a gate's simulator beside two of the person's own.
@@ -51,7 +51,7 @@ describe("a killed phone check's leftovers", () => {
         udid: "32ADB0DE-C4F5-4E4E-8A90-37952DA9B29B",
         state: "Shutdown",
         folder:
-          "/Users/captain/Library/Developer/CoreSimulator/Devices/32ADB0DE-C4F5-4E4E-8A90-37952DA9B29B",
+          "/Users/person/Library/Developer/CoreSimulator/Devices/32ADB0DE-C4F5-4E4E-8A90-37952DA9B29B",
       },
     ]);
   });

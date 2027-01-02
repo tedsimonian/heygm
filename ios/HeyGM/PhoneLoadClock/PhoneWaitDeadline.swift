@@ -1,9 +1,9 @@
 import Foundation
 
 // One load clock for both test targets: the UI journeys' observations and the app-hosted
-// display samples (INF-1506) read the same deadline, never a second clock of their own.
+// display samples read the same deadline, never a second clock of their own.
 
-/// INF-1083: the launcher writes the shared budget reading into every test target's plan.
+/// The launcher writes the shared budget reading into every test target's plan.
 let gradesBudgets = ProcessInfo.processInfo.environment["HEYGM_PERF_BUDGETS"] == "1"
 
 /// Mirrors tests/helpers/budgets.ts: the load clock samples every 25 ms, counts at most

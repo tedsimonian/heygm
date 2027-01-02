@@ -5,7 +5,7 @@ import { memoryUsedBytes } from "./memoryUsed";
 import type { WorkDevices } from "./workDevices";
 
 /**
- * INF-396, the plan the captain approved: one memory-used figure, by
+ * The plan the person approved: one memory-used figure, by
  * Automatic's rule, and nothing counts as free once macOS warns. The pages
  * are the real 11:32:53 PM MacBook reading (16,384-byte pages).
  */

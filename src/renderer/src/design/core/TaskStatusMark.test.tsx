@@ -3,7 +3,7 @@ import type { TaskView } from "@shared/tasks";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { RecordPaneChrome } from "../../cards/RecordPaneChrome";
-import { CrewSummary } from "../../character/crew/CrewSummary";
+import { StudioSummary } from "../../character/studio/StudioSummary";
 import { TaskStatusMark } from "./TaskStatusMark";
 
 const base: TaskStatusInput = {
@@ -34,7 +34,7 @@ const examples: Partial<TaskStatusInput>[] = [
   { status: "active", activity: "idle", workPosture: { state: "active", reason: "checks" } },
   { status: "active", activity: "idle" },
   { status: "active", activity: "interrupted" },
-  { captainWait: true },
+  { personWait: true },
   { status: "done" },
   { status: "dropped", closedReason: "failed" },
 ];
@@ -54,7 +54,7 @@ describe("the shared task mark", () => {
         />,
       );
       const summary = renderToStaticMarkup(
-        <CrewSummary
+        <StudioSummary
           taskId="example"
           facts={{
             task: { ...view, ...base, ...example } as TaskView,
@@ -72,7 +72,7 @@ describe("the shared task mark", () => {
       }
     },
   );
-  // INF-676, the captain's direction A, and INF-1777, the captain's answer:
+  // The person's direction A, and an earlier task, the person's answer:
   // "make the symbol look similar to the animation ... perhaps it's the
   // 'ring' that needs to look different from a full ring". A background wait
   // is Working drawn as a dot in a dashed accent ring - the accent for checks,

@@ -29,7 +29,7 @@ type Open = (input: HostBrowserOpen) => Promise<HostBrowserPage>;
  * instead, `not-installed` when this computer tries no installed browser.
  * Under it an installed browser missing an extension its policy forces
  * also ends the choice, so no later browser opens the page without that
- * extension (the captain's answer to INF-10824's review).
+ * extension (the person's answer to a review).
  */
 export async function openInEngine(
   input: HostBrowserOpen,

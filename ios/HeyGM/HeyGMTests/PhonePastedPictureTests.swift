@@ -3,7 +3,7 @@ import SwiftUI
 import XCTest
 @testable import HeyGM
 
-/// INF-14089: on an iOS 27 simulator, the first paste after it started put a copied picture inside the message box's
+/// On an iOS 27 simulator, the first paste after it started put a copied picture inside the message box's
 /// words, with no photo chip. That paste's item listed only UIKit's own type for an image, `com.apple.uikit.image`, so
 /// the field's paste delegate handed it back to the field, which inserted the picture. Such a picture joins the box's
 /// photos and the field inserts nothing.
@@ -87,7 +87,7 @@ import XCTest
         XCTAssertEqual(box.photos.count, 1, "The pasted picture joins the box's photos")
     }
 
-    /// The paste fix's own rule (INF-10513): copied words paste as words, also when a picture was copied with them.
+    /// The paste fix's own rule: copied words paste as words, also when a picture was copied with them.
     func testWordsCopiedWithAPicturePasteAsTheFieldPastesThem() async {
         let provider = NSItemProvider(object: Self.screenshot)
         provider.registerObject("The garden club's home page" as NSString, visibility: .all)

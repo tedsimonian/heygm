@@ -4,14 +4,14 @@ import * as m from "@shared/i18n/messages.generated";
 
 /** Who wrote a thread's message, in the words the thread shows (`CardThread.tsx`, and the phone's card). */
 export const THREAD_WHO_LABELS: Readonly<Record<CardMessageWho, string>> = {
-  get captain() {
-    return m.cardThreadWhoCaptain();
+  get person() {
+    return m.cardThreadWhoPerson();
   },
-  get crewmate() {
-    return m.cardThreadWhoCrewmate();
+  get helper() {
+    return m.cardThreadWhoHelper();
   },
-  get firstmate() {
-    return m.cardThreadWhoFirstmate();
+  get gm() {
+    return m.cardThreadWhoGm();
   },
   get host() {
     return m.cardThreadWhoHost();
@@ -41,13 +41,13 @@ export function threadCueLabel(count: string, working: boolean): string {
   return working ? m.cardThreadCueWorking() : m.cardThreadCue({ count });
 }
 
-/** The replies that came while the card showed its face: the phone's latest line (INF-1919). */
+/** The replies that came while the card showed its face: the phone's latest line. */
 export function newCountWords(count: number): string {
   return m.cardThreadNewCount({ count: formatNumber(count) });
 }
 
 /**
- * The thread's jump down while the captain reads above its foot (INF-3124):
+ * The thread's jump down while the person reads above its foot:
  * a plain arrow until messages arrive below, then how many came, on the Mac
  * and the phone's card back.
  */
@@ -68,14 +68,14 @@ export function threadCountWords(count: number): string {
 /** The way back from the thread to the card's face: the in-place rung's segment, and the phone card's back. */
 export const THREAD_CARD = m.cardThreadCard();
 
-/** The card changed while its thread showed: what the mark beside the phone card back's Card says (INF-2565). */
+/** The card changed while its thread showed: what the mark beside the phone card back's Card says. */
 export const THREAD_CARD_UPDATED = m.cardThreadCardUpdated();
 
 /**
  * Who really wrote a thread line that is not the card's own answerer's, and
  * whether it is a clarification on a closed card (docs/card-threads.md,
  * "Shared cards"): the same words on the Mac and the phone. `label` is the
- * host's own name for the writer, such as "the crewmate on INF-12".
+ * host's own name for the writer, such as "the helper on HGM-12".
  */
 export function contributorWords(line: {
   host: boolean;

@@ -3,11 +3,11 @@ import { writeFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { startComputerAccounts } from "../../src/core/helper/accounts";
-import { joinHome } from "../../src/core/helper/join";
-import { startSignIns } from "../../src/core/helper/signIns";
 import { configureGitRoute } from "../../src/core/hostEnv";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
+import { startComputerAccounts } from "../../src/core/workMode/accounts";
+import { joinHome } from "../../src/core/workMode/join";
+import { startSignIns } from "../../src/core/workMode/signIns";
 import {
   DEVICE_SETUP_ACTIONS,
   deviceForgeWaitLine,
@@ -23,7 +23,7 @@ import { showEveryAi } from "./connectList";
 import { cardBody } from "./frames";
 import { type GitHubStub, STUB_USER_CODE, startGitHubStub } from "./githubStub";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { openProject } from "./projects";
 import { feedLine } from "./rails";
@@ -55,7 +55,7 @@ const PLACE = signInPlace({ name: "Mac mini", user: BUILDER.name, onThisMac: tru
 const CARD = deviceSetupTitle(PLACE);
 
 let github: GitHubStub | undefined;
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 const apps: LaunchedApp[] = [];
 test.afterEach(async () => {
   await Promise.all(runs.splice(0).map((run) => run.stop()));
@@ -99,7 +99,7 @@ async function homeAndComputer() {
   });
   if (!joined.ok) throw new Error(joined.reason);
   const startWork = async () => {
-    const started = startHelper({
+    const started = startWorkMode({
       dataDir,
       say: () => {},
       retryMs: [50],
@@ -218,7 +218,7 @@ test("a computer that joins gets its setup card, whose buttons open each step, r
     await page
       .getByRole("button", { name: `Sign in to GitHub ${PLACE.where}`, exact: true })
       .click();
-    // The computer's own GitHub sign-in is only in Integrations (the captain's word).
+    // The computer's own GitHub sign-in is only in Integrations (the person's word).
     await expect(settingsTab(page, "links")).toHaveAttribute("aria-selected", "true");
     const forgeRow = page.locator(`[data-device-forge-row="${deviceId}"]`);
     const aside = page.locator('[data-sign-in-step="github.com"]');
@@ -239,7 +239,7 @@ test("a computer that joins gets its setup card, whose buttons open each step, r
   });
 });
 
-// INF-4843: only a changed setup need, not a connection change, returns an answered card.
+// Only a changed setup need, not a connection change, returns an answered card.
 test("an answered setup card stays closed across reconnect until a setup need changes", async () => {
   const { page, deviceId, work, startWork } = await homeAndComputer();
   const signIns = () =>

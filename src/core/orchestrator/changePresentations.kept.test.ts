@@ -9,8 +9,8 @@ import { ForgeWriteError, presentationContentHash } from "../forge";
 import { stageChangePresentation } from "../pi/changePresentation";
 import { keptRevisions } from "./storyRevisions";
 
-// INF-14959: a batched change later opened as a pull request of its own keeps its
-// confirmation on the pushed branch beside the publication, as INF-14726's did
+// A batched change later opened as a pull request of its own keeps its
+// confirmation on the pushed branch beside the publication, as an earlier task's did
 // (docs/forge.md, "Saved change stories": the last complete revision remains).
 describe("a story confirmed on its pushed branch, then published on a pull request of its own", () => {
   it("resumes a republication at a pushed version that stopped partway", async () => {

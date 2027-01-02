@@ -5,7 +5,7 @@ import { arrange, BRANCH, HEAD, TASK } from "../../../tests/helpers/changePresen
 import { stageChangePresentation } from "../pi/changePresentation";
 import { atVersion } from "./storyRevisions";
 
-// INF-14580: INF-13692's approved story fitted, and the app's own note on each
+// An earlier task's approved story fitted, and the app's own note on each
 // of its 19 After pictures, added when an accepted repair moved it, pushed it
 // past this limit and stopped the merge.
 const STORY_LIMIT = 60000;
@@ -33,7 +33,7 @@ function transcript(units: number): string[] {
 }
 
 describe("a story the host moves to a repaired version", () => {
-  it("confirms an approved branch story with 19 After pictures at the accepted repair's version (INF-13692)", async () => {
+  it("confirms an approved branch story with 19 After pictures at the accepted repair's version", async () => {
     const at = await arrange();
     const root = { taskId: TASK, worktree: at.worktree, dir: at.media };
     const [view] = at.draft.views;

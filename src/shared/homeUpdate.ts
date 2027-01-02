@@ -3,8 +3,8 @@ import { type UpdateStatus, updateLetGoSchema } from "./update";
 import { UPDATE_PROBLEMS, updateWorded } from "./updateWords";
 
 /**
- * The first mate's computer's own update, as a paired phone or Mac reads and
- * starts it (docs/view.md, "Updating the first mate's computer"; INF-4012's
+ * The GM's computer's own update, as a paired phone or Mac reads and
+ * starts it (docs/view.md, "Updating the GM's computer"; an earlier task's
  * direction 1). A view and its home on opposite sides of a release that
  * changed how they talk only read, so these requests are answered on every
  * major, past the read-only gate (`READ_ONLY_ASKS`): their names and this
@@ -84,7 +84,7 @@ export const HOME_STOPS_MAX = 200;
  *   updates, as an unconfirmed copy; `problem` says why.
  * - `starting`: the update was started and the updater has not moved yet, or the home opens its window to install it.
  * - `downloading`: `percent` says how far.
- * - `saving`: the crew's running work finishes first; `waitingFor` names each task.
+ * - `saving`: the studio's running work finishes first; `waitingFor` names each task.
  * - `restarting`: the copy is being replaced, and the home starts again.
  * - `resuming`: after the restart, `waitingFor` names each task not started again.
  * - `failed`: `problem` says what happened; Update tries again while `offered` is set.
@@ -221,10 +221,10 @@ export function homeUpdateOf(
 }
 
 /** The update requests a view asks, by their frozen names. */
-export const HOME_UPDATE_STATUS = "inf:home-update:status";
-export const HOME_UPDATE_INSTALL = "inf:home-update:install";
-export const HOME_UPDATE_LATER = "inf:home-update:later";
+export const HOME_UPDATE_STATUS = "gm:home-update:status";
+export const HOME_UPDATE_INSTALL = "gm:home-update:install";
+export const HOME_UPDATE_LATER = "gm:home-update:later";
 /** Reads the home's release source now (`home-update-check.md`). */
-export const HOME_UPDATE_CHECK = "inf:home-update:check";
+export const HOME_UPDATE_CHECK = "gm:home-update:check";
 /** Sets the home's update channel (`home-update-check.md`). */
-export const HOME_UPDATE_CHANNEL = "inf:home-update:channel";
+export const HOME_UPDATE_CHANNEL = "gm:home-update:channel";

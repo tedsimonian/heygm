@@ -6,7 +6,7 @@ import type { TaskQueryRow } from "../tasks/taskQuery";
 
 /**
  * The by-key fields that hold a history, each a list saved oldest first.
- * Read with no offset they answer whole entries, newest first (INF-17261:
+ * Read with no offset they answer whole entries, newest first (an earlier task:
  * a read asking for 3 timeline entries got the oldest 50,000 characters);
  * an offset still pages the field's JSON from its first character.
  */
@@ -38,7 +38,7 @@ const HEADING =
   /^field ([A-Za-z0-9_]+), entries (\d+) to (\d+) of (\d+), newest first, length \d+\n/;
 const MORE = /\nMore: read with next "([^"]*)" for the older entries\.$/;
 
-/** Both bands an answer is read whole through: the typed tool's, and the smaller one of a crewmate's shell. */
+/** Both bands an answer is read whole through: the typed tool's, and the smaller one of a helper's shell. */
 function fitsBands(text: string, most = ANSWER_WHOLE_MAX_CHARACTERS): boolean {
   return (
     text.length <= most &&
@@ -67,7 +67,7 @@ function entryThatFits(
   const omitted: string[] = [];
   const size = (part: string) => JSON.stringify(kept[part])?.length ?? 0;
   for (const part of Object.keys(kept).sort((a, b) => size(b) - size(a))) {
-    // i18n-exempt: served to the first mate and crew in English
+    // i18n-exempt: served to the GM and studio in English
     omitted.push(`${part} (${size(part)} characters): read ${where}`);
     delete kept[part];
     if (fitsBands(render({ ...kept, omitted }))) break;
@@ -91,23 +91,23 @@ export function renderTaskEntries(input: {
 }): { text: string; shown: number; cut: boolean } {
   const { field, entries, skip, limit } = input;
   const total = entries.length;
-  // i18n-exempt: served to the first mate and crew in English
+  // i18n-exempt: served to the GM and studio in English
   if (total === 0) return { text: `field ${field}, no entries`, shown: 0, cut: false };
   const { length } = JSON.stringify(entries);
   const draw = (page: readonly unknown[]) => {
     const to = skip + page.length;
-    // i18n-exempt: served to the first mate and crew in English
+    // i18n-exempt: served to the GM and studio in English
     const heading = `field ${field}, entries ${skip + 1} to ${to} of ${total}, newest first, length ${length}\n`;
     const more =
       to < total
-        ? // i18n-exempt: served to the first mate and crew in English
+        ? // i18n-exempt: served to the GM and studio in English
           `\nMore: read with next "${input.next(to)}" for the older entries.`
         : "";
     return heading + JSON.stringify(page) + more;
   };
   const left = total - skip;
   const page = entries.slice(limit === undefined ? 0 : Math.max(0, left - limit), left).reverse();
-  // i18n-exempt: served to the first mate and crew in English
+  // i18n-exempt: served to the GM and studio in English
   const where = `this field with offset ${entryOffset(entries, left - 1)}`;
   const newest = entryThatFits(page[0], where, (entry) => draw([entry]));
   page[0] = newest.entry;
@@ -158,7 +158,7 @@ export function listCursor(next: string): { cut: string; skip: number } | undefi
   return undefined;
 }
 
-/** Cuts of histories kept to continue, the newest: a first mate reads several tasks in one line. */
+/** Cuts of histories kept to continue, the newest: a GM reads several tasks in one line. */
 const KEPT_CUTS = 4;
 
 /** A page and the copy it was drawn from, whose offsets a cut entry names. */
@@ -223,7 +223,7 @@ export function taskEntryReads() {
         (asked.field === undefined || asked.field === cut.field) &&
         asked.offset === undefined;
       if (!same)
-        // i18n-exempt: served to the first mate and crew in English
+        // i18n-exempt: served to the GM and studio in English
         return { text: `This next continues ${cut.row.key}'s ${cut.field}; give it alone.` };
       return page(at.cut, cut, at.skip, asked.limit);
     },

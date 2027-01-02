@@ -33,12 +33,12 @@ import { type MarkedThrough, markedThroughOf } from "@shared/through";
 import { throughNow } from "../askedFromTheCommand";
 import {
   ACTION_OBSERVATIONS,
-  type CaptainCardInput,
   CardEvidenceStore,
   closingAction,
   type ObservationRow,
   OFFER_OBSERVATION,
   observationOf,
+  type PersonCardInput,
 } from "./cardEvidenceStore";
 import { type CardRowEnded, type CardRowEnding, declaredChoice, rowEnding } from "./cardRowEnding";
 import {
@@ -57,7 +57,7 @@ import { presentationRead } from "./presentationReads";
 import { QuietUpdates } from "./quietUpdates";
 import { prepared } from "./statements";
 
-export { type CaptainCardInput, updateSightingId } from "./cardEvidenceStore";
+export { type PersonCardInput, updateSightingId } from "./cardEvidenceStore";
 export type { CardRevision } from "./cardRowReaders";
 export type { ThreadSummary } from "./cardThreadStore";
 
@@ -68,7 +68,7 @@ export type { ThreadSummary } from "./cardThreadStore";
  *
  * Two interaction P1 additions ride the same rows: a card revised in place
  * keeps its history in `card_revisions` (WI-12, migration 24), and the
- * captain's confirmed duplicate label lives on `cards` (WI-14, migration 25).
+ * person's confirmed duplicate label lives on `cards` (WI-14, migration 25).
  *
  * One card shape since cards/tasks/agents P1 (migration 29): the `kind`
  * columns stay for the schema's sake and every new row writes `card`; what
@@ -142,7 +142,7 @@ export type DuplicateCardRef = { id: string; title: string; resolved: boolean };
 
 /**
  * A resolved card, the action that resolved it and how it ended, with the
- * captain's answers to the body's own questions when the click
+ * person's answers to the body's own questions when the click
  * carried any (`cards.answers_json`, migration 54).
  */
 export type CardResolution = {
@@ -152,11 +152,11 @@ export type CardResolution = {
   ending: CardRowEnding;
   resolvedAt: number;
   answers?: CardAnswer[];
-  /** What the captain sent with this closing press. */
+  /** What the person sent with this closing press. */
   carried?: ChoiceCarriedRecord;
   /** Exact offer dispatched at the closing interaction, when capture exists. */
   offer?: CardObservationPayload<"offer">;
-  /** The choice came from the captain's own command, `heygm-axi`, or a call's voice, not the window. */
+  /** The choice came from the person's own command, `heygm-axi`, or a call's voice, not the window. */
   through?: MarkedThrough;
   by?: "host"; // The app's Decision cards choice: `host:<id>` on the row, `action` its id.
 };
@@ -243,7 +243,7 @@ export class CardStore {
     });
     this.evidence = new CardEvidenceStore(db, {
       get: (cardId) => this.get(cardId),
-      captainCaption: (cardId, messageId) => this.captainCaption(cardId, messageId),
+      personCaption: (cardId, messageId) => this.personCaption(cardId, messageId),
       quietThrough: (cardId, lifecycleId, updateId) =>
         this.quiet.through(cardId, lifecycleId, updateId),
       observationById: (id) => this.observationById(id),
@@ -258,8 +258,8 @@ export class CardStore {
   }
 
   /** Factual new-input notification inside the enclosing write, not a history scan. */
-  onCaptainInteraction(listener: (observation: string) => void): () => void {
-    return this.evidence.onCaptainInteraction(listener);
+  onPersonInteraction(listener: (observation: string) => void): () => void {
+    return this.evidence.onPersonInteraction(listener);
   }
 
   upsert(card: Card): void {
@@ -382,7 +382,7 @@ export class CardStore {
             previous.created_at,
             Date.now(),
             card.id,
-            previous.author === "firstmate" ? previous.model : null,
+            previous.author === "gm" ? previous.model : null,
             previous.model_effort,
           );
       }
@@ -414,8 +414,8 @@ export class CardStore {
   }
 
   /**
-   * A withdrawn card the stack keeps drawing, ended, until the captain
-   * closes it (INF-3071), with how it ended; `undefined` clears it.
+   * A withdrawn card the stack keeps drawing, ended, until the person
+   * closes it, with how it ended; `undefined` clears it.
    */
   markEnded(cardId: string, ended: CardEnded | undefined): void {
     this.db
@@ -424,7 +424,7 @@ export class CardStore {
   }
 
   /**
-   * The put-off a captain's click left on a closed card (INF-3846 piece 3),
+   * The put-off a person's click left on a closed card,
    * kept until the card is raised again; `undefined` clears it.
    */
   keepPutOff(cardId: string, putOff: KeptPutOff | undefined): void {
@@ -489,7 +489,7 @@ export class CardStore {
   }
 
   /**
-   * The resolution that closes a card; one the captain's command or a call's
+   * The resolution that closes a card; one the person's command or a call's
    * voice made is marked so (`throughNow`). Every ending the app records
    * saves `ended`, how it ended and who ended it (`CardRowEnded`); a row
    * written without it reads by its spelling, as one saved before it does.
@@ -525,9 +525,9 @@ export class CardStore {
     keep: (resolution: CardResolution) => boolean = () => true,
     taskId?: string,
   ): CardResolution[] {
-    // Every task's read picks from the narrow heads, the selection the first
-    // mate's context build reads (INF-3957); one task's read seeks its own
-    // cards through `cards_task_id` instead (INF-3641). Either reads each
+    // Every task's read picks from the narrow heads, the selection the
+    // GM's context build reads; one task's read seeks its own
+    // cards through `cards_task_id` instead. Either reads each
     // card whole only until `limit` are kept.
     const reads: (() => CardResolution | undefined)[] =
       taskId === undefined
@@ -559,8 +559,8 @@ export class CardStore {
    * The cards resolved at or after `since`, newest first, each without its
    * words: what choosing among them reads. A reader that shows only some of
    * them reads those whole with `resolutionsOf`, so the words of the rest -
-   * every card the captain answered in a busy few hours - are never read
-   * (the first mate's context build, INF-3957).
+   * every card the person answered in a busy few hours - are never read
+   * (the GM's context build).
    */
   resolutionHeadsSince(since: number): ResolutionHead[] {
     const rows = this.db
@@ -681,7 +681,7 @@ export class CardStore {
       row.resolved_at,
     );
     const offerId = closing?.offerId;
-    const carried = closing?.actor === "captain" ? closing.payload.carried : undefined;
+    const carried = closing?.actor === "person" ? closing.payload.carried : undefined;
     const offerRow = offerId
       ? (prepared(this.db, OFFER_OBSERVATION).get(offerId, card.id) as ObservationRow | undefined)
       : undefined;
@@ -702,17 +702,17 @@ export class CardStore {
 
   /**
    * Whether a completion card was ever emitted on a task - any card of its
-   * crewmate's carrying a merge effect, or the story note the app's own
+   * helper's carrying a merge effect, or the story note the app's own
    * merge left of one, open or resolved (contract
-   * v3.6, captain lock 3). It answers one question: does the crewmate still
-   * owe the captain the one merge decision on its task, or has it already
+   * v3.6, person lock 3). It answers one question: does the helper still
+   * owe the person the one merge decision on its task, or has it already
    * written it? Read off the DECLARED effect, the way the host dispatches,
    * never off an action id or a label.
    */
   hasCompletionCard(taskId: string): boolean {
     const rows = this.db
       .prepare(
-        "SELECT actions_json, risk_json, body FROM cards WHERE task_id = ? AND author = 'crewmate'",
+        "SELECT actions_json, risk_json, body FROM cards WHERE task_id = ? AND author = 'helper'",
       )
       .all(taskId) as { actions_json: string; risk_json: string | null; body: string }[];
     return rows.some((row) => {
@@ -722,10 +722,10 @@ export class CardStore {
       } catch {
         return false;
       }
-      // A merge card the app merges from keeps no buttons (INF-2744): its
-      // risk with no actions still says the crewmate wrote it.
+      // A merge card the app merges from keeps no buttons: its
+      // risk with no actions still says the helper wrote it.
       if (row.risk_json && Array.isArray(actions) && actions.length === 0) return true;
-      // A merge card whose Merge the app holds is one too (INF-4031).
+      // A merge card whose Merge the app holds is one too.
       if (heldMerges(row.body)) return true;
       return (
         Array.isArray(actions) &&
@@ -744,7 +744,7 @@ export class CardStore {
    * task's card IS its deliverable, so the builder that names it as `basis`
    * is handed that card's body in its brief, and the `tasks` query by key
    * hands it back on demand. Newest by creation, so a revision - which
-   * replaces the row under the same id - reads as the version the captain
+   * replaces the row under the same id - reads as the version the person
    * last saw.
    */
   newestForTask(taskId: string, author?: Card["author"]): Card | undefined {
@@ -760,7 +760,7 @@ export class CardStore {
     return row ? fromRow(row) : undefined;
   }
 
-  /** One slice of the first mate's card search (`searchCards`), read in this process. */
+  /** One slice of the GM's card search (`searchCards`), read in this process. */
   searchSlice(slice: CardSearchSlice): CardSearchSliceAnswer {
     return selectCardSlice(this.db, slice);
   }
@@ -770,7 +770,7 @@ export class CardStore {
    * it is a saved answer note (`CardService.answerNoteForTask`), read
    * without its body or a parse of the whole card: the presentation refresh
    * asks this of every started answer task each time it runs, and the whole
-   * row's read and parse was a measured share of its time (INF-10903).
+   * row's read and parse was a measured share of its time.
    */
   newestHeadForTask(taskId: string, author: Card["author"]): CardHead | undefined {
     const row = prepared(
@@ -797,17 +797,17 @@ export class CardStore {
 
   /**
    * The card a task answered with: what a builder grounded on it is handed
-   * as its basis. Only its own crewmate's cards count, never a Firstmate or
+   * as its basis. Only its own helper's cards count, never a GM or
    * host card filed under the task, and never a merge decision. A basis that
    * prototyped and then built shows the prototype, sometimes a note, and a
-   * completion card; the builder needs the one the captain chose on. So the
-   * newest card the captain chose one of its actions on, else the newest
+   * completion card; the builder needs the one the person chose on. So the
+   * newest card the person chose one of its actions on, else the newest
    * card, and the merge decision only when it is all there is.
    */
   newestAnswerForTask(taskId: string): Card | undefined {
     const rows = this.db
       .prepare(
-        "SELECT * FROM cards WHERE task_id = ? AND author = 'crewmate' ORDER BY created_at DESC, id DESC",
+        "SELECT * FROM cards WHERE task_id = ? AND author = 'helper' ORDER BY created_at DESC, id DESC",
       )
       .all(taskId) as (Row & { chosen_action: string | null })[];
     const cards = rows.flatMap((row) => {
@@ -824,9 +824,9 @@ export class CardStore {
   }
 
   /**
-   * Every card a task showed, newest first, for the record's Cards row
-   * (FI3-579 piece 1): the rows filed under the task plus any `extraIds` its
-   * timeline names (a Firstmate decision's card carries no task of its own).
+   * Every card a task showed, newest first, for the record's Cards row:
+   * the rows filed under the task plus any `extraIds` its
+   * timeline names (a GM decision's card carries no task of its own).
    * A closed card reads as the version last seen, with how it ended in
    * English beside the fact it was worded from, which a window or phone words
    * in its own language (docs/i18n.md, "Saved facts"); a purged card is
@@ -845,7 +845,7 @@ export class CardStore {
       if (own) own.push(observation);
       else byCard.set(observation.cardId, [observation]);
     }
-    // A card's rows can sit outside the task's (a first mate decision filed
+    // A card's rows can sit outside the task's (a GM decision filed
     // under no task, a host card raised again for another task), so a card
     // reads from the shared ones only when they are every row it has.
     const ownEvidence = (cardId: string) => {
@@ -899,13 +899,13 @@ export class CardStore {
   }
 
   /**
-   * A task's cards the captain closed or chose on, as they stand on their
-   * rows (INF-2461): what they already read about the work. A card closed
-   * by its author, the first mate or the host is not theirs, unless
+   * A task's cards the person closed or chose on, as they stand on their
+   * rows: what they already read about the work. A card closed
+   * by its author, the GM or the host is not theirs, unless
    * `settled` asks for those its author ended as settled by their reply
    * too (#454). Pure read.
    */
-  closedByCaptain(taskId: string, settled = false): Card[] {
+  closedByPerson(taskId: string, settled = false): Card[] {
     const ids = (
       this.db
         .prepare("SELECT id FROM cards WHERE task_id = ? AND resolved_at IS NOT NULL")
@@ -914,7 +914,7 @@ export class CardStore {
     return ids.flatMap((id) => {
       const ending = this.past(id)?.ending;
       const reply = settled && ending?.actionId === SETTLED_BY_REPLY_ACTION_ID;
-      if (ending?.by !== "captain" && !reply) return [];
+      if (ending?.by !== "person" && !reply) return [];
       const card = this.get(id);
       return card ? [card] : [];
     });
@@ -939,7 +939,7 @@ export class CardStore {
   }
 
   /**
-   * A closed card as the captain last saw it (FI3-579 piece 2): the version
+   * A closed card as the person last saw it: the version
    * the stage showed him - the newest `seen` offer on the card's lifecycle,
    * else the offer its closing interaction chose from, else the newest
    * offer, else the row itself - how it ended, the answers he submitted and
@@ -991,7 +991,7 @@ export class CardStore {
       if (closing.payload.answers?.length) answers = closing.payload.answers;
       const sent = closing.payload.carried;
       const pictures =
-        closing.actor === "captain"
+        closing.actor === "person"
           ? sentPicturesOf({ kind: "choice", id: closing.seq }, sent?.pictures)
           : undefined;
       if (sent?.notes?.length || sent?.pictures?.length || sent?.sentFiles?.length)
@@ -1008,7 +1008,7 @@ export class CardStore {
       // A card saved without its closing observation reads its ending off
       // the row (`rowEnding`), never off the spelling of its action alone.
       const ending = rowEnding({ ...row, chosen_action: row.chosen_action }, actions);
-      const chosen = declaredChoice(ending, actions, ["captain", "firstmate", "crewmate", "host"]);
+      const chosen = declaredChoice(ending, actions, ["person", "gm", "helper", "host"]);
       if (chosen !== undefined) {
         how = "chose";
         actionId = chosen;
@@ -1016,15 +1016,14 @@ export class CardStore {
       } else if (ending.how === "note-read" || ending.how === "answer-done") how = "dismissed";
       else if (ending.how !== "chose" && ending.how !== "signed-off" && ending.how !== "settled")
         how = ending.how;
-      if (how !== "unknown" && ending.by && ending.by !== "captain") by = ending.by;
+      if (how !== "unknown" && ending.by && ending.by !== "person") by = ending.by;
     }
     const labelSaid =
       closing?.kind === "action"
         ? closing.payload.labelSaid
         : actions.find((action) => action.id === actionId)?.labelSaid;
     const reviewTaskId = offer ? offer.reviewTaskId : card.reviewTaskId;
-    const model =
-      card.author === "firstmate" ? (offer ?? card).model : (offer?.model ?? card.model);
+    const model = card.author === "gm" ? (offer ?? card).model : (offer?.model ?? card.model);
     return {
       id: card.id,
       ...(card.taskId ? { taskId: card.taskId } : {}),
@@ -1070,7 +1069,7 @@ export class CardStore {
   }
 
   /**
-   * The captain's confirmed duplicate label (WI-14): write-once on the
+   * The person's confirmed duplicate label (WI-14): write-once on the
    * duplicate's row, naming the card it repeats. The label is data for the
    * eval, never a user surface; closing the card is the caller's.
    */
@@ -1120,8 +1119,8 @@ export class CardStore {
     return this.threads.answerTo(cardId, messageId);
   }
 
-  newestCaptainMessage(cardId: string): CardMessage | undefined {
-    return this.threads.newestCaptainMessage(cardId);
+  newestPersonMessage(cardId: string): CardMessage | undefined {
+    return this.threads.newestPersonMessage(cardId);
   }
 
   contribution(operationId: string): { cardId: string; result: unknown } | undefined {
@@ -1168,7 +1167,7 @@ export class CardStore {
    * survive resolution and reopening and cannot establish a new obligation.
    */
   awaitingAuthor(cardId: string): boolean {
-    // Posture reads it for each crewmate card of every active task on each
+    // Posture reads it for each helper card of every active task on each
     // presentation pass: compiling it each time cost more than running it.
     const row = presentationRead(this.db, "cards", cardId, "awaiting", () =>
       prepared(this.db, "SELECT awaiting FROM cards WHERE id = ? AND resolved_at IS NULL").get(
@@ -1240,12 +1239,12 @@ export class CardStore {
     return this.threads.originalMessagesBefore(cardId, cursor);
   }
 
-  captainCaption(cardId: string, messageId: number): string | undefined {
-    return this.threads.captainCaption(cardId, messageId);
+  personCaption(cardId: string, messageId: number): string | undefined {
+    return this.threads.personCaption(cardId, messageId);
   }
 
-  captainInput(observationId: string): CaptainCardInput | undefined {
-    return this.evidence.captainInput(observationId);
+  personInput(observationId: string): PersonCardInput | undefined {
+    return this.evidence.personInput(observationId);
   }
 
   observations(cardId: string): CardObservation[] {
@@ -1276,8 +1275,8 @@ export class CardStore {
     return this.evidence.updateSeen(cardId, lifecycleId, updateId);
   }
 
-  interimSinceCaptain(cardId: string): boolean {
-    return this.evidence.interimSinceCaptain(cardId);
+  interimSincePerson(cardId: string): boolean {
+    return this.evidence.interimSincePerson(cardId);
   }
 
   unreleasedAnswer(cardId: string, lifecycleId: string): boolean {

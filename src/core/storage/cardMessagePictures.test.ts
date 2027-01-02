@@ -6,9 +6,9 @@ import { CardStore } from "./cardStore";
 import { openDatabase } from "./db";
 import { MIGRATIONS } from "./migrations";
 
-// INF-7521's approved plan, part 1, item 4: a reply typed under the first
-// mate's own card before its line kept its pictures takes them from the
-// message that names that line; a reply to a crewmate saved before has no
+// An approved plan, part 1, item 4: a reply typed under the
+// GM's own card before its line kept its pictures takes them from the
+// message that names that line; a reply to a helper saved before has no
 // record naming its copy and keeps its words line alone.
 
 const RED =
@@ -16,16 +16,16 @@ const RED =
 const LINE = "Which one\n[attached 1 picture: IMG_2041.png]";
 
 describe("linking older card replies to their pictures", () => {
-  it("links a first mate reply from its message and leaves a crewmate reply as it was", () => {
+  it("links a GM reply from its message and leaves a helper reply as it was", () => {
     const dir = tmpUserData();
     const older = openDatabase(dir, MIGRATIONS.indexOf(addCardMessagePictures));
     const add = older.prepare(
       "INSERT INTO card_messages (card_id, who, text, at) VALUES (?, ?, ?, ?)",
     );
-    const toFirstmate = Number(add.run("card-fm-1", "captain", LINE, 1).lastInsertRowid);
-    const toCrewmate = Number(add.run("card-t1-1", "captain", LINE, 2).lastInsertRowid);
+    const toGm = Number(add.run("card-gm-1", "person", LINE, 1).lastInsertRowid);
+    const toHelper = Number(add.run("card-t1-1", "person", LINE, 2).lastInsertRowid);
     const answer = Number(
-      add.run("card-fm-1", "firstmate", "That is the plan picker.", 3).lastInsertRowid,
+      add.run("card-gm-1", "gm", "That is the plan picker.", 3).lastInsertRowid,
     );
     const [ref] = keepImages("older-reply-1", [
       { mimeType: "image/png", data: RED, name: "IMG_2041.png" },
@@ -40,27 +40,27 @@ describe("linking older card replies to their pictures", () => {
     };
     older
       .prepare(
-        `INSERT INTO captain_asks (id, at, text, images_json, turn_state, typed_card_id, typed_line)
+        `INSERT INTO person_asks (id, at, text, images_json, turn_state, typed_card_id, typed_line)
          VALUES (?, ?, ?, ?, 'done', ?, ?)`,
       )
-      .run("ask-1", 1, LINE, JSON.stringify([ref, pasted]), "card-fm-1", toFirstmate);
+      .run("ask-1", 1, LINE, JSON.stringify([ref, pasted]), "card-gm-1", toGm);
     older.close();
 
     const db = openDatabase(dir);
     const store = new CardStore(db);
-    const [line, reply] = store.messages("card-fm-1");
-    expect(line).toMatchObject({ id: toFirstmate, text: LINE });
+    const [line, reply] = store.messages("card-gm-1");
+    expect(line).toMatchObject({ id: toGm, text: LINE });
     expect(line?.sent).toEqual({
-      owner: { kind: "card-message", id: toFirstmate },
+      owner: { kind: "card-message", id: toGm },
       pictures: [{ id: ref?.id, name: "IMG_2041.png", mimeType: "image/png", bytes: ref?.bytes }],
     });
     expect(reply).toMatchObject({ id: answer });
     expect(reply?.sent).toBeUndefined();
-    const [crewmateLine] = store.messages("card-t1-1");
-    expect(crewmateLine).toEqual({
-      id: toCrewmate,
+    const [helperLine] = store.messages("card-t1-1");
+    expect(helperLine).toEqual({
+      id: toHelper,
       cardId: "card-t1-1",
-      who: "captain",
+      who: "person",
       text: LINE,
       at: 2,
     });

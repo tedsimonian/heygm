@@ -29,8 +29,8 @@ const REFUSED: CustomApiAddress = {
 test("a press on Add by hand held while a refused address's answer arrives adds a model line", async () => {
   const answers: ((answer: CustomApiAddress) => void)[] = [];
   const bridge = fakeBridge({
-    "inf:accounts:custom:profiles": [],
-    "inf:accounts:custom:address": () =>
+    "gm:accounts:custom:profiles": [],
+    "gm:accounts:custom:address": () =>
       new Promise<CustomApiAddress>((resolve) => {
         answers.push(resolve);
       }),
@@ -43,7 +43,7 @@ test("a press on Add by hand held while a refused address's answer arrives adds 
     root.render(<CustomApiForm onClose={() => root.render(null)} />);
     const address = await shown("[data-custom-api-form] input[id$='-address']");
     await userEvent.fill(address, TYPED);
-    await expect.poll(() => bridge.requests("inf:accounts:custom:address").at(-1)).toEqual([TYPED]);
+    await expect.poll(() => bridge.requests("gm:accounts:custom:address").at(-1)).toEqual([TYPED]);
     await commands.pressMouseOn('[data-custom-api-form] >> role=button[name="+ Add by hand"]');
     answers.at(-1)?.(REFUSED);
     await afterNextFrame();

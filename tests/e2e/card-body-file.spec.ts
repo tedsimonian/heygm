@@ -37,7 +37,7 @@ function revisedPattern(added: number, removed: number): RegExp {
 }
 
 // One test owns the whole journey, including its initial card and the file edit.
-test("a crewmate emits a file snapshot and shows an edit only on its next explicit call", async () => {
+test("a helper emits a file snapshot and shows an edit only on its next explicit call", async () => {
   const launched = await launchApp({ scenarios: [fileCard], withMockProvider: true });
   try {
     const { page, userDataDir } = launched;
@@ -45,18 +45,18 @@ test("a crewmate emits a file snapshot and shows an edit only on its next explic
     await input.fill(`${SPAWN_PROMPT_MARKER} ${FILE_CARD_PROMPT_MARKER}`);
     await input.press("Enter");
     const frame = cardBody(page, FILE_CARD_TITLE);
-    // The first card comes after the first mate's turn, the crewmate's start
-    // and its first turn: the 30 s other journeys give a crewmate's card.
+    // The first card comes after the GM's turn, the helper's start
+    // and its first turn: the 30 s other journeys give a helper's card.
     await expect(frame.locator("body")).toContainText(ORIGINAL_ANSWER, { timeout: 30_000 });
     if (process.env.HEYGM_TASK_EVIDENCE_DIR) {
       await page.screenshot({
         path: join(process.env.HEYGM_TASK_EVIDENCE_DIR, "file-card-before.png"),
       });
     }
-    const tasks = await readdir(join(userDataDir, "crewmates"));
+    const tasks = await readdir(join(userDataDir, "helpers"));
     let path: string | undefined;
     for (const id of tasks) {
-      const candidate = join(userDataDir, "crewmates", id, "card-bodies", "answer.html");
+      const candidate = join(userDataDir, "helpers", id, "card-bodies", "answer.html");
       if ((await readFile(candidate, "utf8").catch(() => "")) === FILE_CARD_INITIAL)
         path = candidate;
     }
@@ -67,13 +67,13 @@ test("a crewmate emits a file snapshot and shows an edit only on its next explic
     const reply = cardReply(page).field;
     await reply.fill(FILE_CARD_REVISE_MARKER);
     await cardReply(page).send.click();
-    // The revision comes after the crewmate's next turn.
+    // The revision comes after the helper's next turn.
     await expect(frame.locator("body")).toContainText(UPDATED_ANSWER, { timeout: 30_000 });
     await expect(frame.locator("body")).toContainText(UNCHANGED_EVIDENCE);
     // The new drawing appears on the explicit revision, never on a file edit.
     await expect(frame.getByRole("img", { name: "Revised answer drawing" })).toBeVisible();
     await expect(cardBodyElement(page, FILE_CARD_TITLE)).toHaveCount(1);
-    // The edit is what the captain has not seen: the line counts it and its
+    // The edit is what the person has not seen: the line counts it and its
     // changed paragraph and added drawing carry bars; untouched parts do not.
     await expect(revisedLine(page)).toHaveText(revisedPattern(2, 1));
     const marks = changeMarks(frame);

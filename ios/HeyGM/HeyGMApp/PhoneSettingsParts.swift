@@ -97,7 +97,7 @@ struct PhoneDot: View {
         case .danger: PhoneTheme.danger
         case .idle, .ring: PhoneTheme.idle
         case .busy: PhoneTheme.hot
-        case .captain: PhoneTheme.captain
+        case .person: PhoneTheme.person
         }
     }
 }
@@ -198,7 +198,7 @@ enum PhoneSegment: Equatable {
 
 /// Apple's segmented control drawn through UIKit, for every segmented choice on the phone. SwiftUI's segmented Picker
 /// reports a press a moment after the finger lifts, and a redraw anywhere in the window in that moment, such as a
-/// computer's cards arriving, makes it report its old choice instead, so the press is lost (INF-15275, INF-16280). This
+/// computer's cards arriving, makes it report its old choice instead, so the press is lost. This
 /// control writes its choice only when the choice it is given changes, so a redraw leaves a press alone until UIKit
 /// reports it.
 struct PhoneSegmentedControl: UIViewRepresentable {
@@ -302,7 +302,7 @@ struct PhoneSegmentedControl: UIViewRepresentable {
     }
 
     /// A symbol segment's image at the size SwiftUI's segmented Picker drew it: the system's own for the default
-    /// type size, whatever the person's, so the tab strip's icons keep their size (INF-1334). UIKit reads the
+    /// type size, whatever the person's, so the tab strip's icons keep their size. UIKit reads the
     /// segment's words from the image, so it is made for this segment alone and must not reach another view.
     private static func image(_ symbol: String, title: String) -> UIImage? {
         guard let image = UIImage(systemName: symbol, compatibleWith: UITraitCollection(preferredContentSizeCategory: .large))

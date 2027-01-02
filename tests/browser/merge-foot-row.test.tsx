@@ -9,8 +9,8 @@ import { openSize, openWindow } from "./window";
 
 /**
  * A merge card's facts share the buttons' row when every fact fits there, and
- * otherwise keep the card's full width above the buttons (INF-17677; the
- * captain: "sometime we have a lot more facts - how does this work"). What
+ * otherwise keep the card's full width above the buttons (the
+ * person: "sometime we have a lot more facts - how does this work"). What
  * decides is the drawn width, so the same card moves its facts as it narrows,
  * and as the host writes a longer reference into the strip. That the merge
  * closes the task waits on the merge button's rest.
@@ -19,7 +19,7 @@ import { openSize, openWindow } from "./window";
 const TITLE = "The meter test reads after the write";
 /** A pushed branch's name, its line counts and those of its generated files, as this project's own merge cards carry. */
 const LONG_REFERENCE =
-  '<span data-fact="lines"><span class="inf-foot-v">heygm/keep-search-filters +1,530 -214 +6,023 -290 generated</span></span>';
+  '<span data-fact="lines"><span class="gm-foot-v">heygm/keep-search-filters +1,530 -214 +6,023 -290 generated</span></span>';
 
 const box = (selector: string) => inShown(selector).getBoundingClientRect();
 
@@ -57,11 +57,11 @@ const facts = () => inFrameTitled(`${TITLE} facts`, drawnFacts);
 test("a merge card's facts start the buttons' row while every fact fits, and take rows of their own otherwise", async () => {
   const home = subscribed(await seededHome({ title: TITLE, merge: "Merge" }));
   // Facts stand on the card while one of them is for the person to read before a yes.
-  const cards = (home["inf:cards:list"] as Card[]).map((card) => ({
+  const cards = (home["gm:cards:list"] as Card[]).map((card) => ({
     ...card,
     body: card.body.replace(/data-level="[a-z]+"/, 'data-level="warn"'),
   }));
-  home["inf:cards:list"] = cards;
+  home["gm:cards:list"] = cards;
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
   await openSize();
@@ -93,25 +93,25 @@ test("a merge card's facts start the buttons' row while every fact fits, and tak
     if (at < 0) throw new Error("The card's strip has no reference");
     return `${body.slice(0, at)}${LONG_REFERENCE}${body.slice(at)}`;
   };
-  bridge.push("inf:cards", rewritten(longer));
+  bridge.push("gm:cards", rewritten(longer));
   await expect.poll(place).toBe("above");
   expect((await facts()).cut).toEqual([]);
-  bridge.push("inf:cards", cards);
+  bridge.push("gm:cards", cards);
   await expect.poll(place).toBe("beside");
 
-  // Section: something that needs the captain takes lines of its own, so the facts stand above however short they are.
-  const needs = '<section class="inf-foot-needs"><p class="inf-foot-why">Paused.</p></section>';
+  // Section: something that needs the person takes lines of its own, so the facts stand above however short they are.
+  const needs = '<section class="gm-foot-needs"><p class="gm-foot-why">Paused.</p></section>';
   bridge.push(
-    "inf:cards",
+    "gm:cards",
     rewritten((body) =>
-      body.replace(/<\/p>(<\/div>|<p class="inf-merge-closes")/, `</p>${needs}$1`),
+      body.replace(/<\/p>(<\/div>|<p class="gm-merge-closes")/, `</p>${needs}$1`),
     ),
   );
   await expect
     .poll(() => inFrameTitled(`${TITLE} facts`, () => document.body.innerText))
     .toContain("Paused.");
   await expect.poll(place).toBe("above");
-  bridge.push("inf:cards", cards);
+  bridge.push("gm:cards", cards);
   await expect.poll(place).toBe("beside");
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

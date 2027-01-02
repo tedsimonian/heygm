@@ -52,7 +52,7 @@ A result is `passed`, `failed`, `could-not-tell` or `not-tested`.
 Any failure fails the run, then any doubt makes it `could-not-tell`; only all passed is a pass.
 
 Each run has a folder of its own in the game's `.heygm/playtests/`, with `report.json`, its pictures and `game.log`.
-A report is written in English for the crew; Settings shows each run's result in the person's language, and the GM tells them the reason.
+A report is written in English for the studio; Settings shows each run's result in the person's language, and the GM tells them the reason.
 The folder is kept out of git through the repository's own exclude file, never through the project's `.gitignore`.
 The report names the commit, whether the working copy was clean, and a fingerprint of the build, so a proof belongs to one build.
 

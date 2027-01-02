@@ -25,21 +25,21 @@ import { factsStrip, shownCard } from "./stack";
 
 /**
  * Autonomy as a repository default with a per-task ask, and the hold the
- * HOST places on it (contract v3.9; captain ruling of 2026-09-20: "this
+ * HOST places on it (contract v3.9; person ruling of 2026-09-20: "this
  * should actually be the same - repo default, per-task ask allowed").
  *
- * Until v3.9 the flag was enforced by the Firstmate's prompt alone, so a
- * Firstmate that reached for `settle_task merge-pr` on an ask-first
+ * Until v3.9 the flag was enforced by the GM's prompt alone, so a
+ * GM that reached for `settle_task merge-pr` on an ask-first
  * repository merged. What this spec proves end to end is the difference:
- * on the SAME repository, with the same scripted Firstmate turn, a task the
- * captain said nothing about is held - nothing merges, the merge card
+ * on the SAME repository, with the same scripted GM turn, a task the
+ * person said nothing about is held - nothing merges, the merge card
  * stays on the stack with its own "Merge the pull request" button - and a task he said
  * "merge it yourself when it's green" about merges.
- * INF-2744 (the captain's plan answer, "autonomy control should all be
+ * An earlier task (the person's plan answer, "autonomy control should all be
  * consistent"): every merge is asked on the same merge card, and with
  * autonomy on the app merges from that card itself as it goes up, with no
- * first mate turn, unless the crewmate declared that a standing direction
- * leaves this merge to the captain. The local GitHub
+ * GM turn, unless the helper declared that a standing direction
+ * leaves this merge to the person. The local GitHub
  * stand-in (`./githubStub.ts`) records every merge the app asks for through
  * its own sign-in, so "nothing merged" is read off the forge, not off prose.
  * Each test starts from its own fresh app, repository and stand-in.
@@ -71,7 +71,7 @@ test.beforeEach(async ({ directedMerge }) => {
   repoDir = seedRepo(userDataDir).repoDir;
   github = await startGitHubStub();
   github.servePull(CHANGE);
-  // The change's head is the task branch's own commit: the crewmate's save point.
+  // The change's head is the task branch's own commit: the helper's save point.
   github.headOf((branch) => git("rev-parse", `refs/heads/${branch}`));
   seedGitHubSignIn(userDataDir);
   // Direct-pr, autonomy OFF (0), rigor quick: the repository asks before
@@ -97,7 +97,7 @@ test.beforeEach(async ({ directedMerge }) => {
         id: "d-meter",
         scope: "repo-meterlab",
         text: DIRECTION,
-        origin: "captain-turn",
+        origin: "person-turn",
         revision: 1,
         retired: false,
         createdAt: now,
@@ -152,25 +152,25 @@ async function send(text: string): Promise<void> {
   await input.press("Enter");
 }
 
-test("the host holds a Firstmate merge where autonomy is off, and the captain's card keeps the decision", async () => {
+test("the host holds a GM merge where autonomy is off, and the person's card keeps the decision", async () => {
   const { page } = launched;
   await send(`${SPAWN_PROMPT_MARKER} ${HELD_TITLE}`);
   const cardTitle = MOCK_AUTONOMY_CARD_TITLE(HELD_TITLE);
   await expect(shownCard(page, cardTitle)).toBeVisible({ timeout: 30_000 });
 
   // The strip gives the task's care without the old autonomy cell; the
-  // captain still gets the actual merge decision in the footer.
+  // person still gets the actual merge decision in the footer.
   const frame = cardBody(page, cardTitle);
   await openAdvancedTab(page, "ai");
   await expect(factsStrip(frame).care).toHaveText("Quick rigor");
   await expect(page.getByRole("button", { name: MERGE_WORDS["merge-pr"] })).toBeVisible();
-  // INF-2744: the merge closes the task and drops its own working copy, so
+  // The merge closes the task and drops its own working copy, so
   // Discard sits beside it, and Not now does not.
   const card = shownCard(page, cardTitle);
   await expect(card.getByRole("button", { name: "Discard", exact: true })).toBeVisible();
   await expect(card.getByRole("button", { name: MERGE_NOT_NOW_WORDS, exact: true })).toHaveCount(0);
 
-  // The Firstmate reaches for the merge, and the host refuses. The refusal
+  // The GM reaches for the merge, and the host refuses. The refusal
   // is a tool result, not a feed line - there is nothing to announce, since
   // the decision it hands back is the button already on screen.
   await send(`${MERGE_PROMPT_MARKER}${HELD_TITLE}`);
@@ -208,14 +208,14 @@ async function taskDetail(title: string) {
   return task ? page.evaluate((id) => window.heygm.tasks.detail(id), task.id) : null;
 }
 
-// INF-2744: with autonomy on, the app merges from the crewmate's merge card
-// as it goes up - no first mate turn and no click - and the card then shows
+// With autonomy on, the app merges from the helper's merge card
+// as it goes up - no GM turn and no click - and the card then shows
 // once, without buttons, saying it merged on its own.
-test("a task the captain said to merge on green merges from its own merge card, on the same ask-first repository (INF-2744)", async () => {
+test("a task the person said to merge on green merges from its own merge card, on the same ask-first repository", async () => {
   const { page } = launched;
   await send(`${SPAWN_PROMPT_MARKER} ${ASKED_TITLE}`);
   const cardTitle = MOCK_AUTONOMY_CARD_TITLE(ASKED_TITLE);
-  // Nothing more is asked of the first mate: the merge goes at the checked
+  // Nothing more is asked of the GM: the merge goes at the checked
   // head. The app merges as soon as the checks pass and the close drops the
   // task's branch, so the head is read from the task's record, which keeps it.
   await expect.poll(() => github.merges().length, { timeout: 30_000 }).toBe(1);
@@ -240,10 +240,10 @@ test("a task the captain said to merge on green merges from its own merge card, 
   await page.screenshot({ path: test.info().outputPath("autonomy-on-card.png") });
 });
 
-// INF-2744: a crewmate whose standing direction leaves the merge to the
-// captain declares asks_first, and the merge card keeps its buttons on a
+// A helper whose standing direction leaves the merge to the
+// person declares asks_first, and the merge card keeps its buttons on a
 // task that otherwise merges on its own.
-test("a merge card that asks first waits for the captain's click on a task that merges on its own (INF-2744)", async () => {
+test("a merge card that asks first waits for the person's click on a task that merges on its own", async () => {
   const { page } = launched;
   await send(`${SPAWN_PROMPT_MARKER} ${ASKS_FIRST_TITLE}`);
   const cardTitle = MOCK_AUTONOMY_CARD_TITLE(ASKS_FIRST_TITLE);
@@ -262,18 +262,18 @@ test("a merge card that asks first waits for the captain's click on a task that 
     .toMatchObject({ status: "done", closedReason: "merged" });
 });
 
-test("a pull request the captain merged on GitHub himself closes its task as merged, with nothing merged twice", async () => {
+test("a pull request the person merged on GitHub himself closes its task as merged, with nothing merged twice", async () => {
   const { page } = launched;
   await send(`${SPAWN_PROMPT_MARKER} ${HELD_TITLE}`);
   const cardTitle = MOCK_AUTONOMY_CARD_TITLE(HELD_TITLE);
   await expect(shownCard(page, cardTitle)).toBeVisible({ timeout: 30_000 });
   await checkedHead(HELD_TITLE);
 
-  // The captain merges the change on GitHub's own page instead of the card:
+  // The person merges the change on GitHub's own page instead of the card:
   // GitHub no longer lists it among the branch's open pull requests.
   github.mergeByHand(CHANGE.number);
 
-  // The Firstmate's settle on this ask-first repository is not held: there
+  // The GM's settle on this ask-first repository is not held: there
   // is no merge left to hold, and the task closes as merged.
   await send(`${MERGE_PROMPT_MARKER}${HELD_TITLE}`);
   await expect(putInLine(page, await taskKey(page, HELD_TITLE))).toBeVisible({
@@ -294,7 +294,7 @@ test("a pull request the captain merged on GitHub himself closes its task as mer
   await page.screenshot({ path: test.info().outputPath("merged-by-hand-closed.png") });
 });
 
-// The merge-offer ruling: a heard direction can approve one version without changing the task's policy or receiving a captain click.
+// The merge-offer ruling: a heard direction can approve one version without changing the task's policy or receiving a person click.
 test.describe("direction at the merge offer", () => {
   test.use({ directedMerge: true });
   test("keeps the project's ask-first setting and records the direction that merged this head", async () => {

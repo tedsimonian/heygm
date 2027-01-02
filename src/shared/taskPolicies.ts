@@ -9,11 +9,11 @@ import { rigorFor, rigorSchema } from "./rigor";
  * Every accepted edit advances revision, even a repeated ask-first request.
  */
 /**
- * The captain's heard standing direction, and its numbered item when it lists
- * several, that the first mate cited to set a task to merge by itself as it
- * starts (INF-15301): its merge card is still held when that direction's risk
+ * The person's heard standing direction, and its numbered item when it lists
+ * several, that the GM cited to set a task to merge by itself as it
+ * starts: its merge card is still held when that direction's risk
  * rule or the merge question says to ask (`startHold`). Kept at the revision
- * cited, so a revised or retired direction holds the merge for the captain.
+ * cited, so a revised or retired direction holds the merge for the person.
  */
 export const startDirectionSchema = z.object({
   id: z.string(),
@@ -25,12 +25,12 @@ export type StartDirection = z.infer<typeof startDirectionSchema>;
 export const taskPolicyEditsSchema = z.object({
   delivery: repoDeliverySchema.nullable().optional(),
   autonomy: z.boolean().nullable().optional(),
-  /** With `autonomy` true: the direction that set it at start; absent for the captain's own words. */
+  /** With `autonomy` true: the direction that set it at start; absent for the person's own words. */
   autonomyDirection: startDirectionSchema.nullable().optional(),
   rigor: rigorSchema.nullable().optional(),
   /**
    * The task's own Decision cards (docs/fleet.md, "Decision cards"), on the
-   * captain's words; null follows the repository again. It is no merge
+   * person's words; null follows the repository again. It is no merge
    * policy: it moves no revision and holds on an answer task too.
    */
   decisionCards: decisionCardsSchema.nullable().optional(),
@@ -86,8 +86,8 @@ export function mergeQuestionDecides(
 }
 
 /**
- * Whether a task merges by itself from a standing direction the first mate
- * cited at its start, rather than the captain's own words or the project's
+ * Whether a task merges by itself from a standing direction the GM
+ * cited at its start, rather than the person's own words or the project's
  * setting: the merge question then reads its merge card only to hold it
  * (`startHold`), never to grant it.
  */
@@ -103,7 +103,7 @@ export function startSetDirection(
 /**
  * The direction behind a task's own autonomy ask, read from the record alone:
  * the latest edit's when an edit set autonomy, else the one the task was
- * started with. Nothing when the ask is off or was the captain's own words.
+ * started with. Nothing when the ask is off or was the person's own words.
  */
 export function autonomyDirectionOf(record: PolicyRecord): StartDirection | undefined {
   const shape = record.shape;
@@ -174,7 +174,7 @@ export function effectiveTaskPolicies(
 }
 
 /**
- * Where a task runs, as its record's Details reads it (docs/helper.md, "A
+ * Where a task runs, as its record's Details reads it (docs/work-mode.md, "A
  * task's own Runs on"): the place's label ("Mac mini", "Running as
  * Builder", "This Mac") and where the setting came from - the task's own,
  * its parent's, or its project's.
@@ -245,7 +245,7 @@ const CARE_RANK = { quick: 0, standard: 1, reviewed: 2 } as const;
 /**
  * What the host did because of a policy edit, said in `update_task`'s answer
  * and only for the edit that happened. The tool description no longer
- * restates it on every turn (INF-416 piece H).
+ * restates it on every turn.
  */
 export function policyEditConsequences(input: {
   edits: TaskPolicyEdits;

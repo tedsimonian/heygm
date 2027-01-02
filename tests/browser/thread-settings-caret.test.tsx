@@ -8,7 +8,7 @@ import { answerStack, SHOWN_ENTRY } from "./stack";
 import { openWindow } from "./window";
 
 /**
- * The settings a captain's reply carried fold under one line whose caret
+ * The settings a person's reply carried fold under one line whose caret
  * points at the words while closed and down while open (the design skill's
  * CardThread.prompt.md). Right to left the closed caret points left, so the
  * open one turns the other way to point down, as the card frame's fold
@@ -73,7 +73,7 @@ test("a thread's settings caret points down when open, left to right and right t
   const home = subscribed(
     await seededHome({ title: TITLE, reply: REPLY, answer: ANSWER, settings: SETTINGS }),
   );
-  const prefs = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = home["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
   await page.viewport(1280, 820);
@@ -89,7 +89,7 @@ test("a thread's settings caret points down when open, left to right and right t
   await press(true, "right");
   await press(false, "right");
 
-  bridge.push("inf:shell:preferences", {
+  bridge.push("gm:shell:preferences", {
     ...prefs,
     appearance: { ...prefs.appearance, language: "ar" },
   });

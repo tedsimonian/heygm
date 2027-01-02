@@ -36,7 +36,7 @@ export type CardNotifierOptions = {
   /**
    * Shows one notification (Electron Notification behind this, or a phone's
    * push, `./phonePush.ts`); its click opens `cardId`. `kind` says whether
-   * the card is new or its author answered the captain's reply.
+   * the card is new or its author answered the person's reply.
    */
   show: (notification: CardNotice) => void;
   /**
@@ -51,7 +51,7 @@ export type CardNotifierOptions = {
  * Typed facts a notification's words need from the record, never from the
  * card's words: the project of the card's task, the task's title when the
  * card was drawn from its saved change story, and on a reply the author's
- * newest thread message since the captain's reply (`authorAnswer`).
+ * newest thread message since the person's reply (`authorAnswer`).
  */
 export type NoticeFacts = {
   project?: string | undefined;
@@ -60,7 +60,7 @@ export type NoticeFacts = {
 };
 
 /**
- * One card-worthy moment, as every notifier shows it (INF-5030's plan,
+ * One card-worthy moment, as every notifier shows it (a plan,
  * arrangement A): the title is the ask line, what the card asks and its
  * project; the body is the work's name, a line break, then what it does.
  */
@@ -84,12 +84,12 @@ export const NOTICE_BODY_LIMIT = 600;
 export class CardNotifier {
   /**
    * Whether each last-seen card was waiting on its author
-   * (the captain replied under it); also the "already notified" record.
+   * (the person replied under it); also the "already notified" record.
    */
   private readonly seen = new Map<string, { waiting: boolean }>();
   /**
    * Cards that were on the stage and left it to await their author's answer
-   * to the captain's reply: their return is a reply, not a new card.
+   * to the person's reply: their return is a reply, not a new card.
    */
   private away = new Set<string>();
   private primed = false;
@@ -101,7 +101,7 @@ export class CardNotifier {
    * cards restored from a previous run are old news, not notifications.
    * A card off the stage, awaiting its author, is not there yet: it
    * notifies when it reaches the stage, the moment the window shows it. A
-   * kept card the captain replied under stays on the stage: its
+   * kept card the person replied under stays on the stage: its
    * author's answer notifies when the wait ends.
    */
   observe(cards: Card[]): void {
@@ -112,7 +112,7 @@ export class CardNotifier {
         .map((entry) => entry.id)
         .filter((id) => this.seen.has(id) || this.away.has(id)),
     );
-    // An ended card is not news: its author closed it (INF-3071).
+    // An ended card is not news: its author closed it.
     for (const card of cards.filter((entry) => onStage(entry) && !entry.ended)) {
       live.add(card.id);
       const before = this.seen.get(card.id);
@@ -123,7 +123,7 @@ export class CardNotifier {
       if (!becameReady) continue;
       const kind = before === undefined && !this.away.has(card.id) ? "card" : "reply";
       // HeyGM's own note asks nothing of the person when it arrives
-      // (#656), though the first mate's answer to a reply under it does:
+      // (#656), though the GM's answer to a reply under it does:
       // every surface reads these moments, so skipping it here quiets them all.
       if (card.appNote && kind === "card") continue;
       if (!this.options.enabled() || this.options.focused()) continue;
@@ -194,15 +194,15 @@ function askWord(card: Card, kind: CardNotice["kind"]): string {
 }
 
 /**
- * The author's newest thread message since the captain's newest reply,
+ * The author's newest thread message since the person's newest reply,
  * undefined when the author answered only by revising the card. Host lines
  * and revision lines are not an answer.
  */
 export function authorAnswer(messages: readonly CardMessage[]): string | undefined {
-  const lastCaptain = messages.findLastIndex((message) => message.who === "captain");
-  if (lastCaptain < 0) return undefined;
+  const lastPerson = messages.findLastIndex((message) => message.who === "person");
+  if (lastPerson < 0) return undefined;
   return messages
-    .slice(lastCaptain + 1)
+    .slice(lastPerson + 1)
     .findLast((message) => message.who !== "host" && !message.revision && message.text.trim())
     ?.text;
 }
@@ -228,14 +228,14 @@ const NOT_GIST = new Set([
 /**
  * The app's own lines on a card: its facts strip, its follow-ups, its merge
  * line, and a plan card's "When each part and step starts" and its steps
- * only the captain can do, which sit among the author's words.
+ * only the person can do, which sit among the author's words.
  */
 const HOST_MARKS = [
   "data-facts",
   "data-followups",
   "data-merge-line",
-  "data-inf-plan-parts",
-  "data-inf-plan-steps",
+  "data-gm-plan-parts",
+  "data-gm-plan-steps",
 ];
 /** Elements whose text is one prose block. */
 const BLOCKS = new Set(["p", "li", "blockquote", "dd", "dt", "pre", "figcaption"]);

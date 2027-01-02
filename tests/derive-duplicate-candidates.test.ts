@@ -52,7 +52,7 @@ describe("duplicate candidates from the mixed fleet replay", () => {
         candidate.first.card_id,
         candidate.second.card_id,
       ]),
-    ).toEqual([["8c200003", "card-greenhouse-repeat-1", "card-fm-greenhouse-repeat"]]);
+    ).toEqual([["8c200003", "card-greenhouse-repeat-1", "card-gm-greenhouse-repeat"]]);
     const [pair] = candidates;
     expect(pair?.first.title).toBe("North manifold pressure is stable");
     expect(pair?.similarity).toBe(1);
@@ -62,9 +62,9 @@ describe("duplicate candidates from the mixed fleet replay", () => {
       confirmed: false,
       confidence: "unconfirmed",
     });
-    expect(pair?.captain_stamped).toBe(false);
+    expect(pair?.person_stamped).toBe(false);
     expect(pair?.first.author).toBe("other");
-    expect(pair?.second.author).toBe("firstmate");
+    expect(pair?.second.author).toBe("gm");
   });
 });
 
@@ -109,14 +109,14 @@ describe("the derivation", () => {
     expect(deriveFromTables(tables).map((candidate) => candidate.id)).toEqual(["pair:plan|again"]);
   });
 
-  it("observes a captain stamp without treating the pair as confirmed", () => {
+  it("observes a person stamp without treating the pair as confirmed", () => {
     const tables = emptyTables();
     tables.cards = [
       row("a", "t1", "Delivered keeps its worktree", 0),
       row("b", "t1", "Delivered keeps its worktree", MIN, { duplicate_of: "a" }),
     ];
     const [candidate] = deriveFromTables(tables);
-    expect(candidate?.captain_stamped).toBe(true);
+    expect(candidate?.person_stamped).toBe(true);
     expect(candidate?.label.confirmed).toBe(false);
   });
 });
@@ -127,13 +127,13 @@ describe("reading a real database", () => {
 
   beforeEach(() => {
     dir = scratchDir("heygm-dupes-");
-    dbPath = join(dir, "firstmate.db");
+    dbPath = join(dir, "gm.db");
     const db = openDatabase(dir);
     const cards = new CardStore(db);
     const card = (id: string, title: string, createdAt: number): Card => ({
       id,
       taskId: "t1",
-      author: "crewmate",
+      author: "helper",
       priority: 30,
       title,
       meta: "helper 1",
@@ -143,7 +143,7 @@ describe("reading a real database", () => {
       createdAt,
     });
     cards.upsert(card("card-t1-1", "Delivered keeps its worktree", 1_000));
-    cards.upsert(card("card-fm-1", "Delivered keeps its worktree", 2 * MIN));
+    cards.upsert(card("card-gm-1", "Delivered keeps its worktree", 2 * MIN));
     db.close();
   });
 
@@ -156,7 +156,7 @@ describe("reading a real database", () => {
     const result = deriveDuplicateCandidates(dbPath);
     expect(result.cardCount).toBe(2);
     expect(result.candidates.map((candidate) => candidate.id)).toEqual([
-      "pair:card-t1-1|card-fm-1",
+      "pair:card-t1-1|card-gm-1",
     ]);
     expect(createHash("sha256").update(readFileSync(dbPath)).digest("hex")).toBe(before);
   });

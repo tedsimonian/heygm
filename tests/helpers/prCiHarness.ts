@@ -1,6 +1,6 @@
 /**
  * The shared stand-in for where a project lives in the change delivery tests
- * (INF-2625's plan): one fake forge whose change, checks and failures a test
+ * (a plan): one fake forge whose change, checks and failures a test
  * moves between calls, and the service wired as the app wires it over a
  * fresh database and a scratch project folder.
  */
@@ -42,7 +42,7 @@ export class FakeForge implements Forge {
   change: ForgeChange | null = {
     number: 23,
     url: "https://github.com/x/y/pull/23",
-    branch: "fm/task-ab12cd34",
+    branch: "heygm/task-ab12cd34",
     headSha: "feedbeef",
     title: "fix: ship it",
   };
@@ -201,7 +201,7 @@ export function setup(
     forge?: FakeForge;
     now?: () => number;
     onNote?: (text: string) => void;
-    /** The steer to a task's crewmate, as the app wires it to the inbox. */
+    /** The steer to a task's helper, as the app wires it to the inbox. */
     steer?: (taskId: string, wake: TypedWake) => void;
     /** Resolve the actual Git range, including its target branch and any held repair base. */
     realRange?: boolean;
@@ -262,7 +262,7 @@ export function insertTask(tasks: TaskService, overrides: Partial<TaskSeed> = {}
     repoId: null,
     repoDir: tmpdir(),
     worktreeDir: tmpdir(),
-    branch: "fm/task-ab12cd34",
+    branch: "heygm/task-ab12cd34",
     sessionFile: null,
     accountId: null,
     status: "idle",

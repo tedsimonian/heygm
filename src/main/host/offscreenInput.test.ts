@@ -6,7 +6,7 @@ import { PageFrames, type SessionSend } from "./taskBrowserFrames";
 /**
  * Pointer input on a task page drawn offscreen (docs/task-browser.md,
  * "Frames"), where the browser leaves every event in the page's own
- * document. Intent, INF-17507: under Wayland the built-in browser's pictures
+ * document. Intent, an earlier task: under Wayland the built-in browser's pictures
  * and wheel answer, "with clicks into frames from another site still
  * reaching them". Two rules, each run on the real routing:
  *

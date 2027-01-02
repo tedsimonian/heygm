@@ -2,19 +2,19 @@ import type { UpdateStatus, UpdateWork } from "@shared/update";
 import { UPDATE_SAVE_LIMIT_MS } from "@shared/workUpdate";
 
 /**
- * How a save for an update ended; `let-go` only from a first mate older
+ * How a save for an update ended; `let-go` only from a GM older
  * than the cut at the save's limit (`UPDATE_SAVE_LIMIT_MS`), whose own
  * limit let its update go, read as Update later.
  */
 export type UpdateSaveEnd = "saved" | "withdrawn" | "let-go";
 
 /**
- * What an update of this computer's own copy asks of the crew's work here
- * (docs/alpha.md, "Saving work before an update"); the core's crew answers
- * it (`CrewUpdates.saveForUpdate`). An app with no crew of its own, such
+ * What an update of this computer's own copy asks of the studio's work here
+ * (docs/alpha.md, "Saving work before an update"); the core's studio answers
+ * it (`StudioUpdates.saveForUpdate`). An app with no studio of its own, such
  * as one controlling another computer, has none and saves nothing.
  */
-export type CrewWorkForUpdate = {
+export type StudioWorkForUpdate = {
   /**
    * Stops every turn running here where nothing is lost, telling `waiting`
    * which tasks' running work it waits for; past the save's limit it cuts
@@ -38,7 +38,7 @@ export type CrewWorkForUpdate = {
 export type UpdateSaving = {
   status: () => UpdateWork | undefined;
   /**
-   * Saves the crew's work for the update; false when Update later let the
+   * Saves the studio's work for the update; false when Update later let the
    * update go first. Past its limit the save cuts what still runs and is saved.
    */
   save: () => Promise<boolean>;
@@ -49,7 +49,7 @@ export type UpdateSaving = {
 };
 
 export function createUpdateSaving(
-  work: CrewWorkForUpdate | undefined,
+  work: StudioWorkForUpdate | undefined,
   now: () => number = Date.now,
 ): UpdateSaving {
   let saving:
@@ -72,7 +72,7 @@ export function createUpdateSaving(
     save: async () => {
       if (!work) return true;
       if (saving) return false;
-      // The crew counts the same limit from this same moment (`CrewUpdates.saveForUpdate`).
+      // The studio counts the same limit from this same moment (`StudioUpdates.saveForUpdate`).
       const own = {
         controller: new AbortController(),
         tasks: [] as string[],
@@ -112,12 +112,12 @@ export function withUpdateWork(status: UpdateStatus, saving: UpdateSaving): Upda
   return { ...status, ...(work ? { work } : {}) };
 }
 
-/** The core's crew (`CrewUpdates`) as this computer's work for an update. */
-export function crewWorkFor(updates: {
-  saveForUpdate: CrewWorkForUpdate["save"];
+/** The core's studio (`StudioUpdates`) as this computer's work for an update. */
+export function studioWorkFor(updates: {
+  saveForUpdate: StudioWorkForUpdate["save"];
   releaseUpdate: () => void;
   resumingAfterUpdate: () => string[];
-}): CrewWorkForUpdate {
+}): StudioWorkForUpdate {
   return {
     save: (options) => updates.saveForUpdate(options),
     release: () => updates.releaseUpdate(),

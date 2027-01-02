@@ -61,7 +61,7 @@ describe("railStore", () => {
     expect(railStore.isCollapsed("activity")).toBe(true);
   });
 
-  it("records only the panels the captain moved, so a default can still change", () => {
+  it("records only the panels the person moved, so a default can still change", () => {
     railStore.toggleCollapsed("activity");
     expect(core.layout).toEqual({
       collapsedPanels: { activity: false },
@@ -87,7 +87,7 @@ describe("railStore", () => {
     expect(railStore.bodyFocusAsk("now")).toBe(before + 2);
     expect(railStore.bodyFocusAsk("activity")).toBe(0);
     expect(heard).toHaveBeenCalledTimes(2);
-    // Focus is not a choice the captain made: nothing is written.
+    // Focus is not a choice the person made: nothing is written.
     expect(railStore.isCollapsed("now")).toBe(true);
     expect(core.layout).toEqual(DEFAULT_LAYOUT);
     stop();

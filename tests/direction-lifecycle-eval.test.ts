@@ -4,7 +4,7 @@ import { directionCases } from "../scripts/evals/directionLifecycle";
 import { approvalHost } from "../scripts/evals/host";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-1256 item 8: validation must observe real disposable effects, not proposed calls.
+// Validation must observe real disposable effects, not proposed calls.
 describe("direction lifecycle evaluation isolation", () => {
   it("serves all five cases with current directions and no setup dispatch", async () => {
     const dir = scratchDir("direction-lifecycle-");
@@ -29,7 +29,7 @@ describe("direction lifecycle evaluation isolation", () => {
   });
 
   it("observes the effective autonomy policy after a direction-attributed edit and start", async () => {
-    // INF-1278: live direction-fulfilled changed policies, not the original spawn ask.
+    // Live direction-fulfilled changed policies, not the original spawn ask.
     const test = directionCases.find(({ id }) => id === "direction-fulfilled");
     if (!test) throw new Error("Missing fulfilled-direction case");
     const host = await approvalHost(

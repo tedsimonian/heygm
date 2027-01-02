@@ -25,11 +25,11 @@ import { factsStrip, pushCards, readAgain, showCard, shownEntry } from "./stack"
 import { pressKey, untilFocused } from "./windowKeys";
 
 /** Nightly session audit finding 3: a failed merge check must carry the
- * crewmate's verdict and evidence, not make the captain ask if it is related.
+ * helper's verdict and evidence, not make the person ask if it is related.
  * Real saved check_change ledger, isolated Electron, no sign-ins or shared writes.
  * Completion: verdicts visible, evidence opens by keys, live refresh keeps it,
  * and unrelated versions and non-failing readings never show old judgments.
- * INF-1915 fix 1: a failed check whose newest run on main failed too carries
+ * A failed check whose newest run on main failed too carries
  * the host's own sentence saying so under the Checks cell, from the recorded
  * fact alone, with no diagnosis; a card without that fact shows no such line.
  */
@@ -80,8 +80,8 @@ test("failed merge checks carry head-bound verdicts with keyboard-readable evide
   const card: Card = {
     id: "card-verdict",
     taskId: "check-verdict",
-    author: "crewmate",
-    meta: "crewmate",
+    author: "helper",
+    meta: "helper",
     priority: 30,
     title: "The meter fix is ready",
     body: `<h2>Why</h2><p>The meter read the wrong unit.</p>${SETTLE_FACTS_OPEN}</div>`,
@@ -179,7 +179,7 @@ test("failed merge checks carry head-bound verdicts with keyboard-readable evide
     await expect(strip.locator("[data-check-outside]")).toHaveCount(0);
     // Refresh as the host's next tick does, without reloading the frame: the
     // same strip with its checks read a minute later, in the words the host
-    // writes for that reading (INF-2456).
+    // writes for that reading.
     await openAdvancedTab(launched.page, "ai");
     const checks = factsStrip(cardBody(launched.page, "The meter fix is ready")).cell("checks");
     const title = checksRestWords(checksSpanOf(delivery), delivery.ciAt);
@@ -214,7 +214,7 @@ test("failed merge checks carry head-bound verdicts with keyboard-readable evide
       const other = factsStrip(cardBody(launched.page, `The ${state} reading`)).strip;
       await expect(other.locator("[data-check-verdict]")).toHaveCount(0);
     }
-    // INF-1915 fix 1: the host names the check main fails too and says why
+    // The host names the check main fails too and says why
     // the failure is outside the change, in the open, with no diagnosis.
     await showCard(launched.page, "The liters fix is ready");
     const outside = factsStrip(cardBody(launched.page, "The liters fix is ready")).strip;
@@ -235,7 +235,7 @@ test("failed merge checks carry head-bound verdicts with keyboard-readable evide
       region: shownEntry(launched.page),
       name: "failed-check-outside-change",
     });
-    // INF-3709's plan, as the captain approved it with "check counts: on
+    // A plan, as the person approved it with "check counts: on
     // rest": the keyboard reaches the Checks state, and what it keeps for
     // rest - the counts, how long the checks took, when they started and
     // were read - shows on a line under the states while it holds focus.

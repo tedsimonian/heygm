@@ -127,23 +127,23 @@ export type RunCardsHost = {
   task(id: string): TaskRecord | undefined;
   /** The run a task's work came from and when that was kept, in one read (`TaskCapture.automationRunKept`). */
   runOf(taskId: string): { run: AutomationOrigin; at: number } | undefined;
-  /** Whether a captain's validation question is this card (`LiveValidation`): it keeps its own card. */
+  /** Whether a person's validation question is this card (`LiveValidation`): it keeps its own card. */
   validationCard(task: TaskRecord, cardId: string): boolean;
   put(card: Card, options: { revise?: boolean }): void;
   takeDown(id: string, resolution: string): void;
 };
 
 /**
- * Whether the run card takes a card as a row (INF-7712 part 2): a decision
- * the captain answers with one of its buttons and the fields of its own
- * body, from the crew's own work an automation run led to. The task is the crew's (its
+ * Whether the run card takes a card as a row: a decision
+ * the person answers with one of its buttons and the fields of its own
+ * body, from the studio's own work an automation run led to. The task is the studio's (its
  * `internal_step`, which the host sets from an automation's origin or the
- * first mate declares) and keeps a run; a task the captain started, or the
- * one the first mate kept as a run's answer, keeps its own cards.
+ * GM declares) and keeps a run; a task the person started, or the
+ * one the GM kept as a run's answer, keeps its own cards.
  *
  * A merge, a plan, a playable preview, a validation question, a required action, a
  * put-off, a browser or a picture keeps its own card: those decide a change
- * or need the card's own frame. A crewmate's decision joins with a body the
+ * or need the card's own frame. A helper's decision joins with a body the
  * run card can draw as it is - words, and a question's own choices, ticks,
  * selects and written-in fields under the row's aliases (`rowForm`), its
  * own style sheet left out - but no script, button, picture or media. Whether it
@@ -171,7 +171,7 @@ export function takesRow(card: Card, task: TaskRecord | undefined): boolean {
     return card.actions.every(
       (action) => action.effect?.kind === "request_write" && action.effect.integration,
     );
-  return card.author === "crewmate" && !OWN_CONTROLS.test(card.body);
+  return card.author === "helper" && !OWN_CONTROLS.test(card.body);
 }
 
 /**
@@ -180,7 +180,7 @@ export function takesRow(card: Card, task: TaskRecord | undefined): boolean {
  * are drawn in its row under the row's aliases (`rowForm`).
  */
 const OWN_CONTROLS =
-  /<script\b|<(?:button|iframe|img|video|audio|object|embed|form)\b|<input\b[^>]*\btype=["']?(?:file|password|image|submit|reset|button)\b|data-inf-(?:demo|sound)/i;
+  /<script\b|<(?:button|iframe|img|video|audio|object|embed|form)\b|<input\b[^>]*\btype=["']?(?:file|password|image|submit|reset|button)\b|data-gm-(?:demo|sound)/i;
 
 /** The action Not now answers a row with: its own way to say no, or a Not now on an approval card. */
 export function decliningAction(card: Pick<Card, "actions">): CardAction | undefined {
@@ -192,8 +192,8 @@ export function decliningAction(card: Pick<Card, "actions">): CardAction | undef
   );
 }
 
-/** The action a row comes picked with: the crew's pick, its card's default. */
-function crewPick(card: Pick<Card, "actions">): CardAction | undefined {
+/** The action a row comes picked with: the studio's pick, its card's default. */
+function studioPick(card: Pick<Card, "actions">): CardAction | undefined {
   return card.actions.find((action) => action.default) ?? card.actions[0];
 }
 
@@ -211,7 +211,7 @@ export class RunCards {
   private readonly listed = new Map<string, Map<string, ListedRow>>();
   /** The rows each offer of a rule's card drew, for the offers the stack may still show. */
   private readonly drawn = new Map<string, Map<string, DrawnRow[]>>();
-  /** Rows the captain answered on the run card itself, by card id, with the answer's label. */
+  /** Rows the person answered on the run card itself, by card id, with the answer's label. */
   private readonly answered = new Map<string, string>();
   /** While the run card's answer reaches its rows, the cards stay as they were. */
   private held: Set<string> | undefined;
@@ -250,7 +250,7 @@ export class RunCards {
   rows(): Map<string, RunRow[]> {
     const byRule = new Map<string, RunRow[]>();
     for (const open of this.host.cards()) {
-      if (isRunCard(open.id) || !open.taskId || open.author === "firstmate") continue;
+      if (isRunCard(open.id) || !open.taskId || open.author === "gm") continue;
       const task = this.host.task(open.taskId);
       if (task?.shape?.internal_step !== true) continue;
       const card = this.host.shown(open.id);
@@ -275,7 +275,7 @@ export class RunCards {
   /**
    * The rows a click on an offer of a rule's card answers: those that offer
    * drew whose own card still shows the offer drawn there. A card that
-   * joined, or changed, since the captain read it is left open, and the run
+   * joined, or changed, since the person read it is left open, and the run
    * card raised next lists it again. An offer the host kept no rows for
    * answers none.
    */
@@ -311,7 +311,7 @@ export class RunCards {
   }
 
   /**
-   * Answer rows with no reconcile under way: the run card the captain
+   * Answer rows with no reconcile under way: the run card the person
    * answered is gone and its rows still open, and one raised in between
    * would list them again only to be revised at once.
    */
@@ -324,7 +324,7 @@ export class RunCards {
     }
   }
 
-  /** A row the captain answered on the run card, with the label of the answer it got. */
+  /** A row the person answered on the run card, with the label of the answer it got. */
   noteAnswered(cardId: string, label: string): void {
     this.answered.set(cardId, label);
   }
@@ -435,7 +435,7 @@ function same(open: Card | undefined, card: Card): boolean {
  * A rule's card and the rows it draws: its name and the time of its
  * earliest run still asking, one row per card it lists - the task that
  * asks, its card's title and body under the row's aliases, and its buttons
- * as one choice with the crew's pick chosen - the rows past what one card
+ * as one choice with the studio's pick chosen - the rows past what one card
  * may hold or send (`RUN_CARD_ROWS`, `fits`) named in a fold to answer
  * next, and the rows that finished while it stood counted in another.
  * Nothing when not even the first row fits beside its folds' counts.
@@ -485,44 +485,44 @@ function composed(
       fields: own.fields,
       held: row.card.author === "host",
     });
-    const pick = crewPick(row.card);
+    const pick = studioPick(row.card);
     return [
       // The offer drawn is part of the body, so a row whose own card changes revises the run card.
-      `<li class="inf-build" data-inf-run-row="${text(row.card.id)}" data-inf-run-offer="${text(row.card.offerId ?? "")}">`,
-      '<div class="inf-ask-head">',
-      `<span class="inf-ask-n">${index + 1}</span>`,
-      `<span class="inf-ask-name">${text(row.card.title)}</span>`,
-      `<span class="inf-mono inf-muted">${text(row.task.key || row.task.id)}</span>`,
+      `<li class="gm-build" data-gm-run-row="${text(row.card.id)}" data-gm-run-offer="${text(row.card.offerId ?? "")}">`,
+      '<div class="gm-ask-head">',
+      `<span class="gm-ask-n">${index + 1}</span>`,
+      `<span class="gm-ask-name">${text(row.card.title)}</span>`,
+      `<span class="gm-mono gm-muted">${text(row.task.key || row.task.id)}</span>`,
       "</div>",
       row.task.shape?.unsafe_data_reader === true
-        ? `<p class="inf-muted" ${RUN_READER_ROW}>${text(m.cardRunRowUnsafe())}</p>`
+        ? `<p class="gm-muted" ${RUN_READER_ROW}>${text(m.cardRunRowUnsafe())}</p>`
         : "",
-      `<div class="inf-build-facts">${own.body}</div>`,
-      `<fieldset class="inf-build-choice" data-inf-options-only><legend>${text(m.cardRunRowChoice({ task: row.task.key || row.task.id }))}</legend>`,
+      `<div class="gm-build-facts">${own.body}</div>`,
+      `<fieldset class="gm-build-choice" data-gm-options-only><legend>${text(m.cardRunRowChoice({ task: row.task.key || row.task.id }))}</legend>`,
       ...row.card.actions.map(
         (action) =>
-          `<label><input type="radio" name="${field}" value="${text(action.id)}"${action.id === pick?.id ? " data-inf-recommended" : ""}> ${text(action.label)}</label>`,
+          `<label><input type="radio" name="${field}" value="${text(action.id)}"${action.id === pick?.id ? " data-gm-recommended" : ""}> ${text(action.label)}</label>`,
       ),
       "</fieldset>",
       "</li>",
     ].join("");
   });
   const nameRow = (row: ListedRow, how?: string) =>
-    `<li${row.reader ? ` ${RUN_READER_ROW}` : ""}><span class="inf-mono">${text(row.key)}</span> ${text(row.title)}${how ? `: ${text(how)}` : ""}</li>`;
+    `<li${row.reader ? ` ${RUN_READER_ROW}` : ""}><span class="gm-mono">${text(row.key)}</span> ${text(row.title)}${how ? `: ${text(how)}` : ""}</li>`;
   const card = {
     id: runCardIdOf(ruleId),
     author: "host" as const,
     priority: Math.max(...rows.map((row) => row.card.priority)),
     title: m.cardRunTitle({ rule, time: formatTime(at, { hour: "numeric", minute: "2-digit" }) }),
     meta: m.cardRunMeta(),
-    answeredBy: "firstmate" as const,
+    answeredBy: "gm" as const,
     body: [
       `<p>${text(m.cardRunLead({ count: rows.length }))}</p>`,
       `<p>${text(m.cardRunHow())}</p>`,
-      `<ol class="inf-asks inf-run-rows">${rowLines.join("")}</ol>`,
+      `<ol class="gm-asks gm-run-rows">${rowLines.join("")}</ol>`,
       ...(waiting.length > 0
         ? [
-            `<details class="inf-run-waiting"><summary>${text(m.cardRunWaiting({ count: waiting.length }))}</summary>`,
+            `<details class="gm-run-waiting"><summary>${text(m.cardRunWaiting({ count: waiting.length }))}</summary>`,
             `<p>${text(m.cardRunWaitingHow())}</p>`,
             `<ul>${waiting
               .slice(0, detail)
@@ -533,7 +533,7 @@ function composed(
         : []),
       ...(finished.length > 0
         ? [
-            `<details class="inf-run-finished"><summary>${text(m.cardRunFinished({ count: finished.length }))}</summary>`,
+            `<details class="gm-run-finished"><summary>${text(m.cardRunFinished({ count: finished.length }))}</summary>`,
             `<ul>${finished
               .slice(detail === 0 ? finished.length : -Math.min(detail, finished.length))
               .map((row) => nameRow(row, row.how))
@@ -541,7 +541,7 @@ function composed(
             "</details>",
           ]
         : []),
-      '<dl class="inf-asks-buttons">',
+      '<dl class="gm-asks-buttons">',
       `<dt>${text(m.cardRunSend())}</dt><dd>${text(m.cardRunSendWords())}</dd>`,
       `<dt>${text(m.cardRunDecline())}</dt><dd>${text(m.cardRunDeclineWords())}</dd>`,
       "</dl>",

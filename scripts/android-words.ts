@@ -3,7 +3,7 @@ import { changedMessages, changedSides, hostCalls, hostLines, quietLine } from "
 
 /**
  * Which journey parts a regenerated Android words file reaches (docs/testing.md, "The Android check on request"), as
- * the iPhone chooser reads its own (INF-6223's answer, the captain's "Run only the phone parts that read a changed
+ * the iPhone chooser reads its own (an answer, the person's "Run only the phone parts that read a changed
  * word"): the catalog's Kotlin messages and their fills, which scripts/generate-messages.ts writes, and the card and
  * panel hosts scripts/generate-phone-cards.ts bundles with the whole catalog inside. A change to one reaches what a
  * change to each file calling a changed message reaches, and a host's change reaches its own reach only when the host's

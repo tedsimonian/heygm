@@ -86,7 +86,7 @@ describe("PluginHost.registerPlugin", () => {
     const host = new PluginHost();
     const manifest = parsePluginManifest({
       ...manifestWithPanels("jira", []),
-      // INF-2334: a host that serves no integrations refuses a plugin naming one.
+      // A host that serves no integrations refuses a plugin naming one.
       capabilities: {
         integrations: [{ integration: "jira", actions: ["read"], why: "Shows your issues." }],
         reads: ["feed.recent"],
@@ -104,7 +104,7 @@ describe("PluginHost.registerPlugin", () => {
       capabilities: { reads: ["feed.recent"] },
     });
     expect(() =>
-      new PluginHost({ reads: new Set(["crew.counts"]) }).registerPlugin(manifest),
+      new PluginHost({ reads: new Set(["studio.counts"]) }).registerPlugin(manifest),
     ).toThrow("reads:feed.recent");
     expect(() =>
       new PluginHost({ reads: new Set(["feed.recent"]) }).registerPlugin(manifest),
@@ -112,14 +112,14 @@ describe("PluginHost.registerPlugin", () => {
   });
 
   it("keeps the capabilities a plugin was admitted with, until it is removed", () => {
-    const host = new PluginHost({ reads: new Set(["feed.recent", "crew.counts"]) });
+    const host = new PluginHost({ reads: new Set(["feed.recent", "studio.counts"]) });
     const manifest = parsePluginManifest({
       ...manifestWithPanels("acme", []),
-      capabilities: { reads: ["crew.counts"] },
+      capabilities: { reads: ["studio.counts"] },
     });
     const remove = host.registerPlugin(manifest);
-    expect(host.capabilitiesOf("acme")).toEqual({ reads: ["crew.counts"] });
-    expect(host.declaredReads("acme")).toEqual(["crew.counts"]);
+    expect(host.capabilitiesOf("acme")).toEqual({ reads: ["studio.counts"] });
+    expect(host.declaredReads("acme")).toEqual(["studio.counts"]);
     expect(host.declaredReads("nobody")).toEqual([]);
     expect(() => host.registerPlugin(manifest)).toThrow('plugin "acme" is already registered');
     remove();
@@ -239,7 +239,7 @@ describe("describeCardKind", () => {
   });
 });
 
-describe("placement under the captain's layout (talk-to-personalize Step 1)", () => {
+describe("placement under the person's layout (talk-to-personalize Step 1)", () => {
   it("keeps a hidden panel off both rails and moves a placed one, with the applied placement on it", () => {
     const host = new PluginHost();
     const manifest = manifestWithPanels("acme", [
@@ -263,7 +263,7 @@ describe("placement under the captain's layout (talk-to-personalize Step 1)", ()
   });
 });
 
-describe("INF-609's lasting More move", () => {
+describe("HGM-609's lasting More move", () => {
   it("keeps chosen panels nearest their anchored ends while preserving groups and declared defaults", () => {
     const host = new PluginHost();
     const input = manifestWithPanels("rail-order", [

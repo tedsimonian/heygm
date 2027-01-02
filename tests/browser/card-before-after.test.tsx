@@ -18,7 +18,7 @@ import { openWindow } from "./window";
 /**
  * A completion card shows each changed view as it stood under Before and as
  * it is under After, as many pictures as the change needs (contract v4.69).
- * Each picture is a file the crewmate wrote, verified and kept by the core;
+ * Each picture is a file the helper wrote, verified and kept by the core;
  * this test reads where the person finds each picture, never how the card
  * looks, and that the facts in Advanced information stay whole while the
  * long body scrolls.
@@ -88,7 +88,7 @@ test("a completion card's pictures are reachable in order and its facts stand be
         return {
           alt: image.alt,
           section: heading,
-          fresh: image.closest("[data-inf-new]") !== null,
+          fresh: image.closest("[data-gm-new]") !== null,
         };
       }),
     );
@@ -99,7 +99,7 @@ test("a completion card's pictures are reachable in order and its facts stand be
   ]);
 
   // Each one is reachable: scrolled to, it shows inside what holds it,
-  // decoded to the size the crewmate wrote, each below the one before.
+  // decoded to the size the helper wrote, each below the one before.
   for (const [frameTitle, views, holder] of [
     [`${TITLE} body`, [first], "[data-card-body]"],
     [REST, [...BEFORE, ...after], '[data-advanced-shown="more"]'],
@@ -137,7 +137,7 @@ test("a completion card's pictures are reachable in order and its facts stand be
   }
 
   const marked = await inFrameTitled(REST, () => {
-    const figures = [...document.querySelectorAll("[data-inf-new]")];
+    const figures = [...document.querySelectorAll("[data-gm-new]")];
     const tag = (el: Element) => {
       const generated = getComputedStyle(el, "::before");
       if (generated.content === "none" || generated.display === "none") return null;

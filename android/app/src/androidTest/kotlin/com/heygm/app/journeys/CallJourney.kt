@@ -23,13 +23,13 @@ import kotlin.math.PI
 import kotlin.math.sin
 
 /**
- * The `call` part (scripts/android-test-plan.ts), what the iPhone's `testCallTheFirstMate` checks: calls on the phone,
- * from the approved call plan, where the person's phone and tablet "start the same call with the home computer's first
- * mate, using the live voice model picked on the home computer", and it "should feel like a phone call with the first
- * mate", which knows "what card I'm looking at".
+ * The `call` part (scripts/android-test-plan.ts), what the iPhone's `testCallTheGm` checks: calls on the phone,
+ * from the approved call plan, where the person's phone and tablet "start the same call with the home computer's 
+ * GM, using the live voice model picked on the home computer", and it "should feel like a phone call with the 
+ * GM", which knows "what card I'm looking at".
  *
  * Data: the test home with Grok Voice picked, whose voice is the stand-in for xAI's realtime address
- * (tests/helpers/phoneCall.ts), and two first mate cards. The captain's speech is a steady tone this journey hands the
+ * (tests/helpers/phoneCall.ts), and two GM cards. The person's speech is a steady tone this journey hands the
  * app in place of its microphone, until the last call, which opens the emulator's own; what the voice says is fixed, so
  * this shows what the phone and its computer send and draw, never what a real voice says or how a room sounds.
  * Completion: Android's microphone question, refused and then allowed; the voice hears the tone, reads the card in
@@ -40,7 +40,7 @@ import kotlin.math.sin
 class CallJourney : TalkJourney() {
     @After fun ownSoundAgain() { phoneCallSound = ::PhoneCallSound }
 
-    @Test fun callsTheFirstMate() {
+    @Test fun callsTheGm() {
         phoneCallSound = { _, ask -> Tone(ask) }
         launchJoined()
         val other = home("call-card").getString("title")
@@ -62,9 +62,9 @@ class CallJourney : TalkJourney() {
 
         // What is said shows as the newest lines above the box.
         home("call-heard", body = "Which card needs me first?")
-        requireWords(By.res("call-caption-you"), "Which card needs me first?", "The captain's words on the call")
+        requireWords(By.res("call-caption-you"), "Which card needs me first?", "The person's words on the call")
         home("call-say", body = "The harbour card does.")
-        requireWords(By.res("call-caption-mate"), "The harbour card does.", "The first mate's words on the call")
+        requireWords(By.res("call-caption-gm"), "The harbour card does.", "The GM's words on the call")
         appearances("call-live", By.res("call-row"), "the call's row")
 
         // Another card in front is the one the voice knows now.
@@ -162,7 +162,7 @@ class CallJourney : TalkJourney() {
     }
 
     /**
-     * Each end the captain did not ask for says so, and closes the voice: the voice's own, leaving the app, and a lost
+     * Each end the person did not ask for says so, and closes the voice: the voice's own, leaving the app, and a lost
      * connection.
      */
     private fun callEndsItself() {
@@ -205,7 +205,7 @@ class CallJourney : TalkJourney() {
         callReads("The voice is closed") { it.opened == 5 && it.closed == 5 }
     }
 
-    /** With no card up the first mate is in sight, and listens for as long as the call is on, as on the desktop. */
+    /** With no card up the GM is in sight, and listens for as long as the call is on, as on the desktop. */
     private fun callFromAnEmptyHome() {
         home("character-fixture")
         requireCharacter("idle", 20_000)
@@ -226,7 +226,7 @@ class CallJourney : TalkJourney() {
         tap(START)
         callIsOn()
         home("call-say", body = "Aye.")
-        requireWords(By.res("call-caption-mate"), "Aye.", "The first mate's words on the call")
+        requireWords(By.res("call-caption-gm"), "Aye.", "The GM's words on the call")
         callReads("The phone's own microphone is sent") { it.pieces >= before.pieces + 10 }
         tap(By.res("call-end"))
         callIsOver()
@@ -273,7 +273,7 @@ class CallJourney : TalkJourney() {
         requireThat(holds(state), "$what: $state")
     }
 
-    /** The captain's speech as one steady tone, and a loudspeaker that plays to nobody; the microphone's question is Android's own. */
+    /** The person's speech as one steady tone, and a loudspeaker that plays to nobody; the microphone's question is Android's own. */
     private class Tone(private val ask: suspend () -> Boolean) : PhoneCallAudio {
         private val main = Handler(Looper.getMainLooper())
         private var playedOutAt = 0L

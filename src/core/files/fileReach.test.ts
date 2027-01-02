@@ -72,7 +72,7 @@ async function readWhole(reach: FileReach, id: string, size: number): Promise<Bu
   const pieces: Buffer[] = [];
   let offset = 0;
   while (offset < size) {
-    const piece = await reach.answer("inf:files:read", [{ id, offset }]);
+    const piece = await reach.answer("gm:files:read", [{ id, offset }]);
     expect(piece.offset).toBe(offset);
     const bytes = Buffer.from(piece.data, "base64");
     expect(bytes.length).toBeGreaterThan(0);
@@ -93,7 +93,7 @@ describe("one computer's files", () => {
     writeFileSync(join(home, "Documents", "notes.txt"), "hello");
     mkdirSync(join(home, "Documents", "drafts"));
     symlinkSync(join(home, "Documents", "notes.txt"), join(home, "Documents", "latest"));
-    const docs = await reach.answer("inf:files:list", [{ path: "~/Documents" }]);
+    const docs = await reach.answer("gm:files:list", [{ path: "~/Documents" }]);
     expect(docs.entries.map(({ name, kind, size }) => ({ name, kind, size }))).toEqual([
       { name: "drafts", kind: "folder", size: undefined },
       { name: "latest", kind: "link", size: undefined },
@@ -107,15 +107,15 @@ describe("one computer's files", () => {
     const { home, reach } = computer();
     const bytes = Buffer.alloc(FILE_PIECE_BYTES + 1234, 7);
     writeFileSync(join(home, "Documents", "big.bin"), bytes);
-    const snapshot = await reach.answer("inf:files:snapshot", [{ path: "~/Documents/big.bin" }]);
+    const snapshot = await reach.answer("gm:files:snapshot", [{ path: "~/Documents/big.bin" }]);
     expect(snapshot).toMatchObject({ size: bytes.length, sha256: sha256(bytes) });
     expect(snapshot.database).toBeUndefined();
     const staged = reach.stagedPath(snapshot.id);
     expect(statSync(staged).mode & 0o777).toBe(0o600);
     expect(sha256(await readWhole(reach, snapshot.id, snapshot.size))).toBe(snapshot.sha256);
-    await reach.answer("inf:files:release", [{ id: snapshot.id }]);
+    await reach.answer("gm:files:release", [{ id: snapshot.id }]);
     expect(existsSync(staged)).toBe(false);
-    await expect(reach.answer("inf:files:read", [{ id: snapshot.id, offset: 0 }])).rejects.toThrow(
+    await expect(reach.answer("gm:files:read", [{ id: snapshot.id, offset: 0 }])).rejects.toThrow(
       "That copy was let go; ask for the file again.",
     );
   });
@@ -129,10 +129,10 @@ describe("one computer's files", () => {
       writer.pragma("wal_autocheckpoint = 0");
       writer.exec("create table tasks (key text)");
       const add = writer.prepare("insert into tasks (key) values (?)");
-      for (let at = 1; at <= 50; at += 1) add.run(`INF-${at}`);
+      for (let at = 1; at <= 50; at += 1) add.run(`HGM-${at}`);
       // The rows are still only in the write-ahead log beside the file.
       expect(existsSync(`${file}-wal`)).toBe(true);
-      const snapshot = await reach.answer("inf:files:snapshot", [{ path: file }]);
+      const snapshot = await reach.answer("gm:files:snapshot", [{ path: file }]);
       expect(snapshot.database).toBe(true);
       const copy = join(scratchDir("heygm-file-reach-copy-"), "record.db");
       writeFileSync(copy, await readWhole(reach, snapshot.id, snapshot.size));
@@ -161,19 +161,19 @@ describe("one computer's files", () => {
       "~/.claude/.credentials.json",
     ];
     for (const path of refusals)
-      await expect(reach.answer("inf:files:snapshot", [{ path }])).rejects.toThrow(
+      await expect(reach.answer("gm:files:snapshot", [{ path }])).rejects.toThrow(
         "is protected. The files command never copies the app's own sign-ins or keys.",
       );
-    await expect(
-      reach.answer("inf:files:list", [{ path: "~/Documents/innocent" }]),
-    ).rejects.toThrow("never copies");
+    await expect(reach.answer("gm:files:list", [{ path: "~/Documents/innocent" }])).rejects.toThrow(
+      "never copies",
+    );
     expect(existsSync(stagingDir) ? readdirSync(stagingDir) : []).toEqual([]);
   });
 
   it("refuses the sign-ins in every app folder the app has had, and in one made after the first look", async () => {
     const { home, userData, reach, stagingDir } = computer();
-    // The one-time move leaves the Firstmate 3000 folder in place, its sign-ins still in it.
-    const older = join(dirname(userData), "firstmate-3000");
+    // The one-time move leaves the GM 3000 folder in place, its sign-ins still in it.
+    const older = join(dirname(userData), "gm-3000");
     mkdirSync(join(older, "forges"), { recursive: true });
     writeFileSync(join(older, "forges", "github.com.json"), "{}");
     mkdirSync(join(older, "work"), { recursive: true });
@@ -182,23 +182,23 @@ describe("one computer's files", () => {
     writeFileSync(join(older, "devices", "key.json"), "{}");
     // The first look reads where the refused places are; a sign-in folder made after it is refused too,
     // here reached through a link and so named by its real path, under any linked folder above it.
-    await reach.answer("inf:files:list", [{ path: "~/Documents" }]);
+    await reach.answer("gm:files:list", [{ path: "~/Documents" }]);
     mkdirSync(join(userData, "integrations"));
     writeFileSync(join(userData, "integrations", "secrets.json"), "{}");
     symlinkSync(join(userData, "integrations"), join(home, "Documents", "later"));
     const refusals = [
       join(older, "forges", "github.com.json"),
       join(older, "work", "home.json"),
-      "~/Library/Application Support/firstmate-3000/devices/key.json",
-      "~/Library/Application Support/firstmate-3000-dev/accounts/a1/auth.json",
+      "~/Library/Application Support/gm-3000/devices/key.json",
+      "~/Library/Application Support/gm-3000-dev/accounts/a1/auth.json",
       "~/Documents/later/secrets.json",
     ];
     for (const path of refusals)
-      await expect(reach.answer("inf:files:snapshot", [{ path }])).rejects.toThrow(
+      await expect(reach.answer("gm:files:snapshot", [{ path }])).rejects.toThrow(
         "is protected. The files command never copies the app's own sign-ins or keys.",
       );
     await expect(reach.list(older)).rejects.toThrow(
-      "In app data, name firstmate.db, logs/update-failures.jsonl, or a file in fleet/, crewmates/, worktrees/, default-workspace/ or kept-files/. In the work folder, use tasks/, worktrees/, default-workspace/ or kept-files/.",
+      "In app data, name gm.db, logs/update-failures.jsonl, or a file in fleet/, helpers/, worktrees/, default-workspace/ or kept-files/. In the work folder, use tasks/, worktrees/, default-workspace/ or kept-files/.",
     );
     expect(existsSync(stagingDir) ? readdirSync(stagingDir) : []).toEqual([]);
   });
@@ -210,11 +210,11 @@ describe("one computer's files", () => {
     // A second name for the very same file, outside every refused place.
     linkSync(join(userData, "work", "home.json"), join(home, "Documents", "home-copy.json"));
     await expect(
-      reach.answer("inf:files:snapshot", [{ path: "~/Documents/home-copy.json" }]),
+      reach.answer("gm:files:snapshot", [{ path: "~/Documents/home-copy.json" }]),
     ).rejects.toThrow(
       "is protected. The files command never copies the app's own sign-ins or keys.",
     );
-    const listing = await reach.answer("inf:files:list", [{ path: "~/Documents" }]);
+    const listing = await reach.answer("gm:files:list", [{ path: "~/Documents" }]);
     expect(listing.entries).toEqual([{ name: "home-copy.json", kind: "protected" }]);
     expect(existsSync(stagingDir) ? readdirSync(stagingDir) : []).toEqual([]);
   });
@@ -235,11 +235,11 @@ describe("one computer's files", () => {
         join(aliasOf(userData), "forges", "github.com.json"),
         join(aliasOf(userData), "accounts", "a1", "auth.json"),
       ])
-        await expect(reach.answer("inf:files:snapshot", [{ path }])).rejects.toThrow(
+        await expect(reach.answer("gm:files:snapshot", [{ path }])).rejects.toThrow(
           "is protected. The files command never copies the app's own sign-ins or keys.",
         );
       await expect(
-        reach.answer("inf:files:list", [{ path: join(aliasOf(userData), "forges") }]),
+        reach.answer("gm:files:list", [{ path: join(aliasOf(userData), "forges") }]),
       ).rejects.toThrow("never copies");
       await expect(reach.list(aliasOf(userData))).rejects.toThrow("never copies");
       // Another user on this Mac is refused them, and the private folders, by that path too.
@@ -254,7 +254,7 @@ describe("one computer's files", () => {
       // A file outside them still copies by that path.
       const plan = join(aliasOf(home), "Projects", "plan.txt");
       expect(await reach.closedToAnotherUser(plan)).toBeUndefined();
-      const snapshot = await reach.answer("inf:files:snapshot", [{ path: plan }]);
+      const snapshot = await reach.answer("gm:files:snapshot", [{ path: plan }]);
       expect(snapshot).toMatchObject({ path: plan, size: 6 });
     },
   );
@@ -283,7 +283,7 @@ describe("one computer's files", () => {
       swapForLink(join(docs, "notes.txt"), secret),
     );
     await expect(
-      reach.answer("inf:files:snapshot", [{ path: "~/Documents/notes.txt" }]),
+      reach.answer("gm:files:snapshot", [{ path: "~/Documents/notes.txt" }]),
     ).rejects.toThrow(`~/Documents/notes.txt ${changed}`);
     // A folder on its path, swapped for a link to the sign-ins' folder, where a file of the same name is.
     writer.before.set(
@@ -291,7 +291,7 @@ describe("one computer's files", () => {
       swapForLink(join(docs, "stage"), dirname(secret)),
     );
     await expect(
-      reach.answer("inf:files:snapshot", [{ path: "~/Documents/stage/auth.json" }]),
+      reach.answer("gm:files:snapshot", [{ path: "~/Documents/stage/auth.json" }]),
     ).rejects.toThrow(`~/Documents/stage/auth.json ${changed}`);
     // A database, swapped once it was opened and checked, before SQLite opens it by name.
     writer.before.set(
@@ -299,14 +299,14 @@ describe("one computer's files", () => {
       swapForLink(join(docs, "takes.db"), realpathSync(vault)),
     );
     await expect(
-      reach.answer("inf:files:snapshot", [{ path: "~/Documents/takes.db" }]),
+      reach.answer("gm:files:snapshot", [{ path: "~/Documents/takes.db" }]),
     ).rejects.toThrow(`~/Documents/takes.db ${changed}`);
     // A folder being listed, swapped for a link to the sign-ins' folder before its names are read.
     writer.before.set(
       `readdir:${join(docs, "shelf")}`,
       swapForLink(join(docs, "shelf"), dirname(secret)),
     );
-    await expect(reach.answer("inf:files:list", [{ path: "~/Documents/shelf" }])).rejects.toThrow(
+    await expect(reach.answer("gm:files:list", [{ path: "~/Documents/shelf" }])).rejects.toThrow(
       `~/Documents/shelf ${changed}`,
     );
     expect(writer.before.size).toBe(0);
@@ -322,7 +322,7 @@ describe("one computer's files", () => {
     // A log beside it that is another database's, which SQLite would read as this one's.
     symlinkSync(join(userData, "accounts", "a1", "vault.db-wal"), `${file}-wal`);
     await expect(
-      reach.answer("inf:files:snapshot", [{ path: "~/Documents/mine.db" }]),
+      reach.answer("gm:files:snapshot", [{ path: "~/Documents/mine.db" }]),
     ).rejects.toThrow(
       "~/Documents/mine.db is a database whose mine.db-wal beside it is a link, which the files command does not follow.",
     );
@@ -349,9 +349,9 @@ describe("one computer's files", () => {
       ],
     ];
     for (const [path, words] of cases)
-      await expect(reach.answer("inf:files:snapshot", [{ path }])).rejects.toThrow(words);
+      await expect(reach.answer("gm:files:snapshot", [{ path }])).rejects.toThrow(words);
     await expect(
-      reach.answer("inf:files:list", [{ path: "~/Documents/empty.txt" }]),
+      reach.answer("gm:files:list", [{ path: "~/Documents/empty.txt" }]),
     ).rejects.toThrow("~/Documents/empty.txt is a file, not a folder: copy it with get.");
   });
 

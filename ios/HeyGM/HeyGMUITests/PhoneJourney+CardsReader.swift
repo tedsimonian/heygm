@@ -2,7 +2,7 @@ import XCTest
 
 /// The cards-reader part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-6388, the approved plan's piece 1: a card from an unsafe data reader, a crewmate that reads words anyone can
+    /// The approved plan's piece 1: a card from an unsafe data reader, a helper that reads words anyone can
     /// write, says so under its title on the phone as on the Mac. Data: one decision from a reader task. Completion: the
     /// card shows the unsafe data line in the app's words, photographed in both appearances.
     func testReaderCardUnsafeLine() async throws {

@@ -27,10 +27,10 @@ const bridge = (): AuthInteractionBridge => ({
   openExternal: async () => {},
 });
 
-// INF-9071 part 1: the first account connected for a one-active provider becomes
+// The first account connected for a one-active provider becomes
 // active by itself (the only time the app picks one); pausing or removing the
 // active account leaves none active.
-describe("AccountVault one-active lifecycle (INF-9071 part 1)", () => {
+describe("AccountVault one-active lifecycle", () => {
   it("activates the first connected one-active account by itself and clears on pause or remove", async () => {
     const paths = appPathsFor(scratchDir("heygm-one-active-vault-"));
     const vault = AccountVault.create(paths, {
@@ -92,14 +92,14 @@ describe("AccountVault one-active lifecycle (INF-9071 part 1)", () => {
     vault.setEnabled("acct_ag1", false);
     expect(vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID)).toBeUndefined();
 
-    // Captain explicitly activates Work; removing Work also leaves none active.
+    // Person explicitly activates Work; removing Work also leaves none active.
     vault.setPin(ANTIGRAVITY_PROVIDER_ID, "acct_ag2");
     expect(vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID)).toBe("acct_ag2");
     await vault.remove("acct_ag2");
     expect(vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID)).toBeUndefined();
   });
 
-  // INF-9510 finding: pre-update Antigravity accounts with no pin migrate once to
+  // An earlier task finding: pre-update Antigravity accounts with no pin migrate once to
   // pin the earliest-created enabled account, and stay unpinned after pause/remove.
   it("migrates pre-update unpinned one-active accounts once without re-pinning after pause", () => {
     const paths = appPathsFor(scratchDir("heygm-one-active-migrate-"));

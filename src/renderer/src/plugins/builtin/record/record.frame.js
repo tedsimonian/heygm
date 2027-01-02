@@ -1,28 +1,28 @@
 // @ts-check
 /**
- * The task record's three tabs (INF-2261), the shown one named by the host's
+ * The task record's three tabs, the shown one named by the host's
  * `view` state. On Info the host draws the attention sentence, the goal with
- * the captain's words, the shared task facts (the crew summary's own,
- * FI3-565 piece 2) and the row of facts above this body, which ends the tab
+ * the person's words, the shared task facts (the studio summary's own,
+ * an earlier task) and the row of facts above this body, which ends the tab
  * with one closed More row: the record's remaining facts, Knowledge used and
  * live validation. Cards lists every card the task showed; Activity is its
  * timeline. The host owns identity/state/close, the tabs and the action bar:
- * every button, Show the card included, is the bar's (FI3-565 piece 4), and
- * the bar says nothing of its own (FI3-948) but why a start could not begin.
+ * every button, Show the card included, is the bar's, and
+ * the bar says nothing of its own but why a start could not begin.
  * Its
- * actions are `open-card`, a Cards row link (FI3-579 piece 1); and, where
+ * actions are `open-card`, a Cards row link; and, where
  * the window has knowledge, `open-knowledge`, a Knowledge used row that
  * opens the revision the work used in the Knowledge browser's inspector
  * (docs/knowledge.md, "Knowledge used on a task"). Every other task's key it
  * writes - what it waits on, its parent, the key on an Activity line another
  * task wrote (docs/task-record.md, "Whom an event concerns") - is plain
- * text the bridge links, as in a card's body (FI3-1271). Native
+ * text the bridge links, as in a card's body. Native
  * disclosures stay mounted across pushes, preserving open state and focus;
  * Activity keeps unchanged lines and disclosure summaries mounted so a
- * pointer press survives an update (INF-1140). A changed line opens as the
- * reader left it, read from the line itself, never its toggle event
- * (INF-1138), and a control a push rebuilds keeps the keyboard's focus
- * (FI3-1279). Times read relative,
+ * pointer press survives an update. A changed line opens as the
+ * reader left it, read from the line itself, never its toggle event,
+ * and a control a push rebuilds keeps the keyboard's focus.
+ * Times read relative,
  * the exact time on rest, the pointer's or the keyboard's focus, in the
  * app's label drawn in this page (`restLabel`). A pull request a line
  * names links to its page, where the host says which words name it. All
@@ -99,7 +99,7 @@
    * Each Activity line that opens, by its event, as the page shows it now.
    * A push keeps unchanged lines; a replacement opens where its old line is open:
    * a click opens a line at once but fires its toggle event a task later,
-   * so a push between the two reads the line, never the event (INF-1138).
+   * so a push between the two reads the line, never the event.
    * @type {Map<number, HTMLDetailsElement>}
    */
   let lines = new Map();
@@ -575,10 +575,10 @@
 
   /**
    * Activity's lines. A line opens beneath when it says less than there is:
-   * to the events folded under it and what the crewmate did that led to it,
+   * to the events folded under it and what the helper did that led to it,
    * in time order with what came after it last (docs/task-record.md, "What
-   * Activity holds" and "A crewmate's actions"), and to a whole text that
-   * says more than the line, in the line's text column (FI3-901: there is no
+   * Activity holds" and "A helper's actions"), and to a whole text that
+   * says more than the line, in the line's text column (there is no
    * Full report row).
    * @param {Row[]} rows
    * @param {Map<number, string>} wholeText
@@ -910,10 +910,10 @@
     if (current.deliverable === "operation")
       facts.push(...fact("deliverable", word("recordFactResult"), word("recordFactOperation")));
     if (current.assignee) {
-      const crewmate = current.modelLabel
-        ? word("recordCrewmateOnModel", { crewmate: current.assignee, model: current.modelLabel })
+      const helper = current.modelLabel
+        ? word("recordHelperOnModel", { helper: current.assignee, model: current.modelLabel })
         : current.assignee;
-      facts.push(...fact("crewmate", word("recordFactCrewmate"), crewmate));
+      facts.push(...fact("helper", word("recordFactHelper"), helper));
     }
     // The project is the Info tab's own row, above.
     if (current.repo?.branch)
@@ -992,7 +992,7 @@
           : word("recordDecisionCardsChoose"),
         current.decisionCards.source,
       );
-    // Where it runs (docs/helper.md, "A task's own Runs on"), once another Mac runs work.
+    // Where it runs (docs/work-mode.md, "A task's own Runs on"), once another Mac runs work.
     if (current.runsOn) {
       policy("runs-on", word("recordFactRunsOn"), current.runsOn.label, current.runsOn.source);
       if (current.runsOn.reason) {
@@ -1055,7 +1055,7 @@
         ? [word("recordHelperLocalCare")]
         : []),
       ...(closed && policies ? [word("recordHelperClosed")] : []),
-      ...(!closed && (policies || current.runsOn) ? [word("recordHelperAskFirstMate")] : []),
+      ...(!closed && (policies || current.runsOn) ? [word("recordHelperAskGm")] : []),
     ].join(" ");
     // Part of, Waits on, Holds up and Parts are the Info tab's rows of keys, above the goal.
     factsEl.replaceChildren(...facts);
@@ -1073,7 +1073,7 @@
   }
 
   /**
-   * Where the keyboard is in the record (FI3-1279). A push draws Activity's
+   * Where the keyboard is in the record. A push draws Activity's
    * lines, the Cards and Knowledge used rows, the Details and every key the
    * bridge linked in them anew, so the control that held focus leaves the
    * page with the line it was in. Its place is the part of the record it
@@ -1084,7 +1084,7 @@
     const focused = document.activeElement;
     if (!focused || focused === document.body || !document.hasFocus()) return null;
     const tag = focused.tagName;
-    const key = focused.getAttribute("data-inf-task");
+    const key = focused.getAttribute("data-gm-task");
     const text = focused.textContent;
     const scenario = focused
       .closest("[data-validation-scenario]")
@@ -1102,7 +1102,7 @@
             ? node
                 .closest("[data-record-source-details]")
                 ?.getAttribute("data-record-source-details") === source
-            : node.getAttribute("data-inf-task") === key && node.textContent === text,
+            : node.getAttribute("data-gm-task") === key && node.textContent === text,
       );
     return { controls, turn: controls().indexOf(focused) };
   }
@@ -1111,7 +1111,7 @@
    * Gives the control at `place` focus again when drawing the record anew
    * took it, once the bridge has linked the keys the drawing wrote: it links
    * them as the page changes, before this runs. Only while the frame holds
-   * the window's focus: for a few seconds after the captain's last key here
+   * the window's focus: for a few seconds after the person's last key here
    * the frame may still take focus, and it never takes it from the message
    * box (docs/ui-plugins.md, "Focus and the frames").
    * @param {ReturnType<typeof keyboardPlace>} place
@@ -1213,9 +1213,9 @@
           } else if (proof.media && proof.picture) {
             // The shared bridge opens recordings in the host's viewer, never
             // the opaque frame, where Chromium refuses their served URL.
-            figure.setAttribute("data-inf-demo", proof.media);
+            figure.setAttribute("data-gm-demo", proof.media);
             if (proof.durationMs)
-              figure.setAttribute("data-inf-demo-duration", String(proof.durationMs));
+              figure.setAttribute("data-gm-demo-duration", String(proof.durationMs));
             const image = document.createElement("img");
             image.src = proof.picture;
             image.alt = proof.description;
@@ -1243,8 +1243,8 @@
     noteEl.hidden = true;
     contentEl.hidden = false;
 
-    // The filing, the attention sentence, the goal and the captain's words
-    // are the window's, above this body (INF-2261).
+    // The filing, the attention sentence, the goal and the person's words
+    // are the window's, above this body.
     paintValidation(current);
     paintCards(current.cards);
     paintUses();
@@ -1348,7 +1348,7 @@
       },
     );
   }
-  // The sections the captain opened outlive this document: the host keeps
+  // The sections the person opened outlive this document: the host keeps
   // them per task and hands them back at birth, so a record paged away from
   // and back to reads as it was left.
   const sections = /** @type {HTMLDetailsElement[]} */ ([
@@ -1365,7 +1365,7 @@
     }
   };
   /**
-   * The shown tab, as the host's state names it (INF-2261). Timeline and
+   * The shown tab, as the host's state names it. Timeline and
    * Files are the window's own (docs/task-card-tabs.md, "The Timeline tab"
    * and "The Files tab"): this body then shows none of its parts.
    * @param {unknown} state
@@ -1392,4 +1392,4 @@
       bridge.action("record-sections", { open }).catch(() => {});
     });
   }
-})(/** @type {any} */ (window).inf);
+})(/** @type {any} */ (window).gm);

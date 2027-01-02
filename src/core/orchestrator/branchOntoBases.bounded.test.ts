@@ -80,7 +80,7 @@ describe("a branch offered onto several bases keeps one request and story for ea
         for (const [index, step] of steps.entries()) {
           let answer: string;
           const before = new Map(host.requests.map(({ number, body }) => [number, body]));
-          if (step === "read") answer = (await at.service.checks.run(id, "crewmate")).text;
+          if (step === "read") answer = (await at.service.checks.run(id, "helper")).text;
           else {
             if (step.fresh) {
               newest = `Wording ${index + 1}`;

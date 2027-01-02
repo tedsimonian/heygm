@@ -5,7 +5,7 @@ import type { RepoRegistry } from "../workspace/repoRegistry";
 import { WorkflowEvidenceService } from "./workflowEvidence";
 
 /**
- * INF-18500's approved plan, part logs-once: "the home keeps a finished
+ * An approved plan, part logs-once: "the home keeps a finished
  * job's log, by sign-in, project and job number", and "confirm that a rerun
  * gives a job a new number". Its rule: however reads, a job's end and reruns
  * follow each other, a read answers the log the host holds then for the

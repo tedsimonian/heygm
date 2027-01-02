@@ -4,9 +4,9 @@ import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { STARTER_SLOTS } from "@shared/modelSlots";
 import { describe, expect, it, vi } from "vitest";
 import { codingSpec } from "../../../tests/helpers/codingSession";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
+import { HELPER_TOOLS } from "../pi/helperTaskTools";
 import type { SessionEvent } from "../session/session";
 import { bindTools } from "../session/tools";
 import { readSession, sessionToolCalls } from "../storage/sessionReader";
@@ -18,17 +18,17 @@ import { agyServedTool, agyTokens } from "./toolBudget";
 import { familyOf } from "./usageReport";
 
 /**
- * Intent: issue #324 and the captain's words on INF-9197, "we should make it
+ * Intent: issue #324 and the person's words on an earlier task, "we should make it
  * so that we can NEVER silently drop a tool when we're exceeding budget".
  * The installed Antigravity program, on the sign-in it already holds, is
- * served the app's real crewmate tool list, never a one-tool stand-in, and
+ * served the app's real helper tool list, never a one-tool stand-in, and
  * calls the largest of them and emit_card. The program cuts the largest of
  * the app's tools first, so a call of the largest that the program runs
  * shows it cut none (docs/antigravity-client.md, "The tool budget").
  *
  * OPT-IN ONLY (`HEYGM_ANTIGRAVITY_TOOLS_LIVE=1`), never in CI: it spends
- * one turn of the person's Google AI plan, so a crewmate asks the person
- * first. The program runs in the crewmate's own folder beside its record,
+ * one turn of the person's Google AI plan, so a helper asks the person
+ * first. The program runs in the helper's own folder beside its record,
  * as the app runs it (`--gemini-dir`), here inside a scratch folder, so none
  * of the person's own skills or servers share the budget, and every tool
  * answers through a stand-in, so nothing reaches the person's cards,
@@ -37,12 +37,12 @@ import { familyOf } from "./usageReport";
  *
  * With `HEYGM_ANTIGRAVITY_LIVE_FAMILY` set, such as `claude`, the turn
  * runs on a model of that family the sign-in offers, as #982 asks of a
- * Claude crewmate; a sign-in that offers none fails naming what it offers.
+ * Claude helper; a sign-in that offers none fails naming what it offers.
  *
  * With `HEYGM_ANTIGRAVITY_LIVE_ACCOUNT_DIR` set to an app account's
  * Antigravity folder (`accounts/google-antigravity/<id>/home/.gemini`), the
- * turn runs on that account's sign-in the way the app runs a crewmate on it,
- * in a crew folder of its own linked to the account's token, so the person
+ * turn runs on that account's sign-in the way the app runs a helper on it,
+ * in a studio folder of its own linked to the account's token, so the person
  * signs in from the app alone.
  */
 
@@ -54,11 +54,11 @@ const ACCOUNT_DIR = process.env.HEYGM_ANTIGRAVITY_LIVE_ACCOUNT_DIR;
 vi.setConfig({ testTimeout: 300_000 });
 
 describe.runIf(LIVE)("Antigravity on this computer's own sign-in", () => {
-  it("runs the largest of the app's crewmate tools and emit_card, cutting none", async () => {
+  it("runs the largest of the app's helper tools and emit_card, cutting none", async () => {
     const home = scratchDir("heygm-antigravity-live-");
     const cwd = join(home, "project");
     mkdirSync(cwd, { recursive: true });
-    const tools = bindTools(CREWMATE_TOOLS, crewmateToolDelegate());
+    const tools = bindTools(HELPER_TOOLS, helperToolDelegate());
     const largest = tools
       .map((tool) => ({ name: tool.name, tokens: agyTokens(agyServedTool(tool)) }))
       .sort((a, b) => b.tokens - a.tokens || (a.name < b.name ? -1 : 1))[0]?.name;
@@ -127,7 +127,7 @@ describe.runIf(LIVE)("Antigravity on this computer's own sign-in", () => {
     expect(called).toEqual(expect.arrayContaining([largest, "emit_card"]));
     expect(readFileSync(path as string, "utf8")).not.toMatch(/is not enabled for server/);
     expect(failures).toEqual([]);
-    // The program kept its state in the crewmate's own folder, not the person's.
+    // The program kept its state in the helper's own folder, not the person's.
     expect(readdirSync(join(home, "record", "antigravity")).length).toBeGreaterThan(0);
   });
 });

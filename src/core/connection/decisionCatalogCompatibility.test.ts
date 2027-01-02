@@ -5,7 +5,7 @@ import { home } from "../../../tests/helpers/connectionHome";
 import type { CoreDispatch } from "../dispatcher";
 
 // Intent: every decision provider in the Decisions list, signed in or not
-// (`decision-catalog.md`, INF-16365): a view from before the change reads the
+// (`decision-catalog.md`): a view from before the change reads the
 // Decisions view strictly, so it gets the view without `catalog` and still
 // reads its signed-in providers, while a current view gets every provider.
 
@@ -41,9 +41,9 @@ it("leaves every provider out for an older view, which still reads its signed-in
   const current = await connectClient(grant, { changes: [...before, "decision-catalog"] });
   try {
     const asks = [
-      ["inf:settings:decisions", []],
-      ["inf:settings:decisions:set", [{ answerer: { kind: "adapted", offering: "auto" } }]],
-      ["inf:decisions:key:remove", ["jev"]],
+      ["gm:settings:decisions", []],
+      ["gm:settings:decisions:set", [{ answerer: { kind: "adapted", offering: "auto" } }]],
+      ["gm:decisions:key:remove", ["jev"]],
     ] as const;
     for (const [channel, args] of asks) {
       const read = await older.invoke(channel, [...args] as never);

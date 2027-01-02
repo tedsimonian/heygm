@@ -35,7 +35,7 @@ import { SignInStep } from "../accounts/SignInStep";
 import { forgeFlow } from "../accounts/signInFlow";
 import { useShellStore } from "../app/store";
 import { Button, Input, type InputProps, type StatusDotTone } from "../design";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 import { ForgeBrowserAside } from "./ForgeBrowserAside";
 import { landOnForge } from "./forgeLanding";
 import { GitHubCliLine } from "./GitHubCliLine";
@@ -43,7 +43,7 @@ import "../accounts/connectChips.css";
 import "./forges.css";
 
 /**
- * The shared host sign-in forms Settings -> Integrations draws (INF-1007
+ * The shared host sign-in forms Settings -> Integrations draws (an earlier task
  * direction A): host chips, the key and browser asides, and the device-code
  * aside. Settings -> Projects holds no sign-in; each other computer's own
  * GitHub row is in Integrations too (`DeviceForgeRows.tsx`).
@@ -313,7 +313,7 @@ export function HostChip({
   return (
     <button
       type="button"
-      className="fm-connect-chip"
+      className="gm-connect-chip"
       data-forge-chip={chip}
       aria-label={label}
       title={label}
@@ -391,7 +391,7 @@ export function KeyAside({
   };
   return (
     <form
-      className="fm-connect-aside fm-forges-aside"
+      className="gm-connect-aside gm-forges-aside"
       data-forge-key-form={form.host || form.server.kind}
       aria-label={m.settingsForgeSignInTo({ host: form.host || form.server.name })}
       onSubmit={(event) => void submit(event)}
@@ -407,7 +407,7 @@ export function KeyAside({
           {scopes}
         </div>
       )}
-      <div className="fm-forges-field">
+      <div className="gm-forges-field">
         <label htmlFor={`${ids}-address`}>{FORGE_SECTION_WORDS.address}</label>
         <KeyFormInput
           id={`${ids}-address`}
@@ -419,7 +419,7 @@ export function KeyAside({
           onChange={(event) => setAddress(event.target.value)}
         />
       </div>
-      <div className="fm-forges-aside-actions">
+      <div className="gm-forges-aside-actions">
         <Button
           variant="secondary"
           size="sm"
@@ -433,7 +433,7 @@ export function KeyAside({
           })}
         </Button>
       </div>
-      <div className="fm-forges-field">
+      <div className="gm-forges-field">
         <label htmlFor={`${ids}-key`}>{FORGE_SECTION_WORDS.key}</label>
         <KeyFormInput
           id={`${ids}-key`}
@@ -454,7 +454,7 @@ export function KeyAside({
       >
         {problem}
       </span>
-      <div className="fm-forges-aside-actions">
+      <div className="gm-forges-aside-actions">
         <Button
           type="submit"
           variant="primary"

@@ -4,7 +4,7 @@ import type { IntegrationEventItem, IntegrationEventSpec, IntegrationLook } from
 /**
  * GitHub's events (docs/integrations.md, "GitHub's events"): a workflow
  * run that fails, one that finishes, and one that succeeds, in one repository, read on the
- * app's tick through the captain's GitHub sign-in. Each item is one run by
+ * app's tick through the person's GitHub sign-in. Each item is one run by
  * its id, with the run's typed facts in its summary; what to do about it is
  * the rule's own words, never this file's.
  */

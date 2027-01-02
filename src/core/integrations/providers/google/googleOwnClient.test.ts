@@ -26,7 +26,7 @@ afterEach(async () => {
 const fixture = (...args: GoogleWorldOptions) => googleWorld(cleanup, ...args);
 
 /**
- * INF-5549's plan, piece 2: "Google sign-in and renewal take the person's
+ * A plan, piece 2: "Google sign-in and renewal take the person's
  * own client (id in a client record, secret in Secrets via the
  * google-sign-in broker), with GOOGLE_OAUTH_CLIENT still serving when none
  * exists"; "invalid_grant keeps today's Sign in again; invalid_client or
@@ -105,7 +105,7 @@ describe("the person's own Google client", () => {
     expect(new GoogleSignInStore(world.dir).read()?.endsAt).toBeUndefined();
   });
 
-  // INF-7012's approved plan, piece 1: "a row line with a link appears when
+  // An approved plan, piece 1: "a row line with a link appears when
   // Google refuses an unmarked client".
   it("links the row's line for a client not marked for agents to that client in its own Google Cloud project", async () => {
     const { google, integrations } = await signedInOwn();

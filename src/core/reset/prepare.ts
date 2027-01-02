@@ -1,7 +1,7 @@
 import type { ResetScope } from "@shared/reset";
 
 /**
- * What the first mate's own side undoes before a reset wipes its folder
+ * What the GM's own side undoes before a reset wipes its folder
  * (docs/reset.md, "Before it quits"): everything the folder's deletion alone
  * would leave answering, running or listed somewhere else. Each step is
  * capped, so nothing remote holds the reset up, and none stops the next: the
@@ -14,7 +14,7 @@ export type ResetPrepareDeps = {
   removeDevice: (id: string) => unknown;
   /**
    * Keeps a removal-only record of each paired computer no connection
-   * reaches now, but `keep`, beside the folder, so the fresh first mate tells
+   * reaches now, but `keep`, beside the folder, so the fresh GM tells
    * it it was removed once it is back (docs/reset.md, "Computers out of reach").
    */
   keepOutOfReach?: (keep: string | undefined) => unknown;
@@ -66,7 +66,7 @@ export function resetScope(deps: ResetPrepareDeps): ResetScope {
  * Undoes each kind in turn; a step that fails or times out never stops the
  * next. `keep` names a paired computer left on the list: the one that asked
  * this reset, which resets itself (docs/reset.md, "From a computer that
- * controls the first mate").
+ * controls the GM").
  */
 export async function prepareReset(
   deps: ResetPrepareDeps,
@@ -87,7 +87,7 @@ export async function prepareReset(
   if (deps.cardLinks) await attempt(() => deps.cardLinks?.endAll(), RESET_LINKS_MS);
 
   // Devices next, while the connection still runs: a phone or computer
-  // that hears it was removed stops dialing a first mate that is going. The
+  // that hears it was removed stops dialing a GM that is going. The
   // record of those out of reach is read before any is taken off the list.
   if (deps.keepOutOfReach) await attempt(() => deps.keepOutOfReach?.(options.keep), RESET_STEP_MS);
   for (const device of deps.devices()) {

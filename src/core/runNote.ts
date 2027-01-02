@@ -19,7 +19,7 @@ export type RunNote = {
  * Notes that a process started, in its own data folder, and tells whether the
  * previous run there stopped in order (docs/inbox.md, "A turn the app stops
  * under twice"). The home's `createServices` and the work mode's
- * `startHelper` each call it once, before anything they hold can deliver a
+ * `startWorkMode` each call it once, before anything they hold can deliver a
  * turn, and call `end` once what they hold has let go, so the note means the
  * same on every computer. Each data folder has one process at a time (the
  * single-instance lock, `running.lock`), so the note has one writer.

@@ -25,7 +25,7 @@ export type EngineRow = {
   next: (assets: readonly AssetRecord[], project: string) => Promise<string[]> | string[];
 };
 
-// i18n-exempt: every sentence below is read by a crewmate, in English
+// i18n-exempt: every sentence below is read by a helper, in English
 
 const some = (assets: readonly AssetRecord[], ending: string) =>
   assets.some((asset) => asset.file.endsWith(`.${ending}`));

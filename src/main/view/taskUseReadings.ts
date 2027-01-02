@@ -13,6 +13,6 @@ export function taskUseReadArgsFor(
   rawArgs: unknown[],
   homeChanges: readonly string[] | null,
 ): unknown[] {
-  if (channel !== "inf:computers:resources" || rawArgs.length === 0) return rawArgs;
+  if (channel !== "gm:computers:resources" || rawArgs.length === 0) return rawArgs;
   return listsChange(homeChanges, TASK_USE_READINGS) ? rawArgs : [];
 }

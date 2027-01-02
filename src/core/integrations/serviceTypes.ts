@@ -46,13 +46,13 @@ export type IntegrationsServiceOptions = {
   audit?: (caller: IntegrationCaller, call: IntegrationCallAudit) => void;
   /**
    * An unapproved action is kept with its reason and exact input - on the
-   * caller's task, or for the first mate on the row the host files - the
-   * host presents its card and the captain's choice takes it once.
+   * caller's task, or for the GM on the row the host files - the
+   * host presents its card and the person's choice takes it once.
    */
   asks?: IntegrationAskStore;
   /**
    * Which conversation received fenced words, and when (`OutsideReads`):
-   * a call's caller, and the first mate for a rule's events.
+   * a call's caller, and the GM for a rule's events.
    */
   reads?: {
     note: (reader: string, at: number) => void;
@@ -62,7 +62,7 @@ export type IntegrationsServiceOptions = {
   /**
    * A panel received fenced words of a kind kept for a while
    * (`IntegrationBinding.kept`), by the fence's label: its store keys not
-   * rewritten in that kind's days go, and the captain's delete empties its
+   * rewritten in that kind's days go, and the person's delete empties its
    * store (`PanelOutsideData`).
    */
   panelReads?: (panel: string, label: string, at: number) => void;
@@ -80,7 +80,7 @@ export type IntegrationsServiceOptions = {
   /**
    * Unsafe data readers (docs/agents-reach.md, "An unsafe data reader"):
    * which tasks are readers, and the host's record of the first time one
-   * held something of the captain's (`TaskDeliveries.markReaderHolds`),
+   * held something of the person's (`TaskDeliveries.markReaderHolds`),
    * named by the integration it came from. Absent, no task is a reader.
    */
   readers?: {
@@ -94,7 +94,7 @@ export type IntegrationsServiceOptions = {
    */
   onlyAnswers?: (taskId: string) => boolean;
   /**
-   * The captain's delete of words from outside (`SavedOutsideData.deleteNow`),
+   * The person's delete of words from outside (`SavedOutsideData.deleteNow`),
    * which a removed connection whose kind keeps them for days starts: what
    * agents read through it may not outlive the connection (docs/integrations.md,
    * "Google"). It covers only the removed row's kind, by its label; the
@@ -108,8 +108,8 @@ export type IntegrationsServiceOptions = {
   keysReady?: Pick<KeysReady, "wait" | "end">;
   now?: () => number;
   /**
-   * A request inside a job the captain allowed (INF-7339 piece 6,
-   * `insideJob.ts`): the decision models, read only once a crewmate's call
+   * A request inside a job the person allowed (an earlier task,
+   * `insideJob.ts`): the decision models, read only once a helper's call
    * would raise a card, and the task's timeline, which names each call a
    * model placed inside a job. Absent, every such call raises its card.
    */
@@ -118,19 +118,19 @@ export type IntegrationsServiceOptions = {
     note: (taskId: string, line: string | Said) => void;
   };
   /**
-   * The crew's mode on the computer a task runs on, and the action gate's
-   * reviewer for a crewmate's write under Automatic review, which the one
+   * The studio's mode on the computer a task runs on, and the action gate's
+   * reviewer for a helper's write under Automatic review, which the one
    * check reads (`coverReviewed`, docs/action-gate.md). Absent, every
-   * crewmate's call is checked as under Full access.
+   * helper's call is checked as under Full access.
    */
-  crew?: CrewModeReach;
+  studio?: StudioModeReach;
   /** The person's limit for paid jobs (`SettingsStore.getPaidJobLimit`); absent, every paid action asks. */
   paidJobLimit?: () => PaidJobLimit;
-  /** Each open task's Allow for this task, for Settings' list (INF-7339 piece 2). */
+  /** Each open task's Allow for this task, for Settings' list. */
   openAllowances?: () => readonly OpenTaskAllowances[];
   /** Where heard directions can let a write go, for Settings' list (`IntegrationPlacesView.directions`). */
   directionYeses?: () => NonNullable<IntegrationPlacesView["directions"]>;
-  /** The whole view, after every change (`inf:integrations`). */
+  /** The whole view, after every change (`gm:integrations`). */
   push?: (view: IntegrationsView) => void;
   /**
    * The project a task is in, by its id, which Use on reads
@@ -139,21 +139,21 @@ export type IntegrationsServiceOptions = {
    */
   projectOf?: (taskId: string) => string | null;
   /**
-   * The captain changed an action's rule: a place's question up on a card
+   * The person changed an action's rule: a place's question up on a card
    * reads it, so its card is drawn again (`IntegrationAsks.redrawQuestions`).
    */
   ruleChanged?: () => void;
 };
 
-/** What the one check reads of the crew's mode for a task's write (`IntegrationsServiceOptions.crew`). */
-export type CrewModeReach = {
+/** What the one check reads of the studio's mode for a task's write (`IntegrationsServiceOptions.studio`). */
+export type StudioModeReach = {
   mode: (taskId: string) => ApprovalMode;
   /** The reviewer's answer for one write, named as a tool and its exact input. */
   review: (taskId: string, call: { tool: string; input: string }) => Promise<ReviewVerdict>;
 };
 
 /**
- * One task's reach, as its crewmate's command asks it
+ * One task's reach, as its helper's command asks it
  * (`heygm-integrations-axi`): this service's `forTask` on this Mac, and
  * on a computer that runs work the home asked each time (`SessionHost`,
  * docs/integrations.md "On a computer that runs work"); or, for an unsafe
@@ -178,7 +178,7 @@ export type TaskIntegrations = {
 };
 
 /**
- * One panel's reach (`forPanel`): the verbs a crewmate's command has, over
+ * One panel's reach (`forPanel`): the verbs a helper's command has, over
  * only the connections, actions and events its manifest names, plus `look`
  * for the events it hears.
  */

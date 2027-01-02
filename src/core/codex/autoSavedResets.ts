@@ -16,11 +16,11 @@ import { effectiveFromProvider } from "../quota/catalog";
 
 /**
  * Use saved resets on their own (docs/quota.md "Saved resets on their own",
- * INF-5478's plan, piece 2): an account whose switch is on may have one of
+ * a plan, piece 2): an account whose switch is on may have one of
  * its saved Codex resets used without a click, only when work waits on its
- * spent allowance and no account at that level has room - a committed crew
+ * spent allowance and no account at that level has room - a committed studio
  * decision that waits or drops a level, or keeps going on credits, and the
- * first mate's ladder after its sibling move. Whether a reset beats waiting
+ * GM's ladder after its sibling move. Whether a reset beats waiting
  * for the refill is a judgment, so one decision question weighs it, asked
  * once per spent allowance of an account; an abstention, a failure, that
  * use switched off or the account's switch off all mean wait, and the
@@ -47,7 +47,7 @@ export const SAVED_RESET_QUESTION: DecisionQuestion = {
 };
 
 /** The work that waits on the spent allowance, as the question names it. */
-export type WaitingWork = "crew task" | "first mate";
+export type WaitingWork = "studio task" | "GM";
 
 const HOUR_MS = 3600_000;
 
@@ -120,11 +120,11 @@ export class AutoSavedResets {
     await Promise.all(rows.map((row) => this.weigh(row, waiting, deviceId)));
   }
 
-  /** The first mate's own account is spent and no sibling has room: weigh that account. */
+  /** The GM's own account is spent and no sibling has room: weigh that account. */
   async spentHere(accountId: string): Promise<void> {
     const row = this.options.latest()?.providers.find((each) => each.accountId === accountId);
     // i18n-exempt: a fact served to the decision model, not shown to a person
-    if (row) await this.weigh(row, "first mate");
+    if (row) await this.weigh(row, "GM");
   }
 
   /**

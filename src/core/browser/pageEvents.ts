@@ -13,43 +13,43 @@ import {
   toldApp,
   withoutFragment,
 } from "./browserRecord";
-import { attachPick } from "./captainFiles";
 import { browserCommand } from "./commandWords";
 import { decideRequest } from "./destinations";
 import { PageDiagnostics } from "./diagnostics";
+import { attachPick } from "./personFiles";
 import { isPageNoise } from "./reading";
 
-/** The page's place as the crewmate names it, from 1. */
+/** The page's place as the helper names it, from 1. */
 const PAGE_WORDS = ["", "first", "second"];
 
 /**
  * What each page of a task's browser does (docs/task-browser.md, "A second
  * page" and "A page that asks for a file"): where it moves, what it logs,
  * says or asks, a file it asks for, a second page it opens, and its going,
- * kept for the crewmate's next answer unless the captain holds the page.
+ * kept for the helper's next answer unless the person holds the page.
  */
 export class PageEvents {
   constructor(private readonly core: BrowsersCore) {}
 
   /**
-   * A page the captain holds asked for a file: the app's own picker opens
-   * over the controlling window, and the page gets what the captain picks.
+   * A page the person holds asked for a file: the app's own picker opens
+   * over the controlling window, and the page gets what the person picks.
    * On a separate work computer, the request waits for the
-   * crewmate, which may attach a file from its working copy.
+   * helper, which may attach a file from its working copy.
    */
-  private async captainFiles(
+  private async personFiles(
     taskId: string,
     browser: Browser,
     entry: PageEntry,
     chooser: HostFileChooser,
   ): Promise<void> {
-    entry.captainChooser = chooser;
+    entry.personChooser = chooser;
     const live = () =>
       this.core.browsers.get(taskId) === browser &&
       browser.current === entry &&
       browser.pages.includes(entry) &&
-      entry.captainChooser === chooser &&
-      (browser.control === "captain" || browser.control === "taking");
+      entry.personChooser === chooser &&
+      (browser.control === "person" || browser.control === "taking");
     const picker = browser.picker;
     if (picker) {
       await attachPick(
@@ -78,7 +78,7 @@ export class PageEvents {
       .catch(() => undefined);
   }
 
-  /** One page's doings, kept for the crewmate's next answer unless the captain holds the page. */
+  /** One page's doings, kept for the helper's next answer unless the person holds the page. */
   pageEvents(taskId: string, browser: Browser, entry: PageEntry): HostPageEvents {
     const live = (): boolean => this.core.browsers.get(taskId) === browser;
     const notices = browser.notices;
@@ -95,36 +95,36 @@ export class PageEvents {
         entry.refs = this.core.newBook(taskId);
         entry.answered = undefined;
         // A new document has none of the old one's file fields.
-        entry.captainChooser = undefined;
+        entry.personChooser = undefined;
         entry.chooser = undefined;
         entry.lastUrl = url;
-        if (!entry.loading && browser.control !== "captain") entry.moved = url;
-        // A sign-in page the captain passes through in the kept profile is the task's to open too.
-        if (browser.kept && browser.control === "captain") {
+        if (!entry.loading && browser.control !== "person") entry.moved = url;
+        // A sign-in page the person passes through in the kept profile is the task's to open too.
+        if (browser.kept && browser.control === "person") {
           this.core.grants.passedThrough(browser, url);
           void this.core.grants.readKeepAs(taskId, browser);
         } else if (browser.kept) this.core.grants.openedKept(browser, url);
         if (live()) this.core.options.onChange?.(taskId);
       },
       onLoadFailed: () => {
-        // The captain's view reads the page's address again, and says why it is blocked.
+        // The person's view reads the page's address again, and says why it is blocked.
         if (live()) this.core.options.onChange?.(taskId);
       },
       onConsole: (level, text) => {
-        if (live() && browser.control === "crewmate")
+        if (live() && browser.control === "helper")
           entry.diagnostics.log(level, text, signedIn(browser));
       },
       onNetwork: (event) => {
-        if (live() && browser.control === "crewmate") entry.diagnostics.request(event);
+        if (live() && browser.control === "helper") entry.diagnostics.request(event);
       },
       onDialog: (dialog) => this.core.dialogs.pageDialog(taskId, browser, entry, dialog),
       onFileChooser: (chooser) => {
         if (!live()) return;
-        if (browser.control === "captain" || browser.control === "taking") {
-          void this.captainFiles(taskId, browser, entry, chooser);
+        if (browser.control === "person" || browser.control === "taking") {
+          void this.personFiles(taskId, browser, entry, chooser);
           return;
         }
-        // The crewmate's next answer says so, until it attaches a file or the page moves.
+        // The helper's next answer says so, until it attaches a file or the page moves.
         entry.chooser = chooser;
       },
       onPicker: (kind) =>
@@ -167,7 +167,7 @@ export class PageEvents {
   /**
    * A page asked to open another window: it opens as this browser's next
    * page while there is room and it goes somewhere a page may, and the
-   * crewmate's commands move to it; otherwise it is refused and said so.
+   * helper's commands move to it; otherwise it is refused and said so.
    */
   private popup(taskId: string, browser: Browser, url: string): HostPopup | undefined {
     if (this.core.browsers.get(taskId) !== browser) return undefined;
@@ -178,7 +178,7 @@ export class PageEvents {
     if (url && url !== "about:blank") {
       const decision = decideRequest(url, browser.origins, (host) => this.core.listed(host));
       if (!decision.allowed) {
-        if (browser.control !== "captain") browser.notices.block(decision.host, decision.kind);
+        if (browser.control !== "person") browser.notices.block(decision.host, decision.kind);
         else if (
           toldApp(browser, { url, topLevel: false }, this.core.options.host.openApp !== undefined)
         ) {
@@ -212,8 +212,8 @@ export class PageEvents {
         }
         entry.page = page;
         browser.pages.push(entry);
-        // Opened while the captain holds the browser, its sites may copy for the captain too.
-        if (browser.control === "captain") page.allowCopies();
+        // Opened while the person holds the browser, its sites may copy for the person too.
+        if (browser.control === "person") page.allowCopies();
         // A resize while it opened went to the pages it found; this one follows.
         if (!sameSize(viewport, browser.size)) {
           void page.resize({ ...browser.size }).catch(() => undefined);
@@ -230,7 +230,7 @@ export class PageEvents {
     };
   }
 
-  /** A page another page opened goes: closed by itself, stopped, or by the crewmate. */
+  /** A page another page opened goes: closed by itself, stopped, or by the helper. */
   private leave(taskId: string, browser: Browser, entry: PageEntry, how: string): void {
     const place = browser.pages.indexOf(entry) + 1;
     if (place <= 1) return;

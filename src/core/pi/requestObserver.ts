@@ -158,7 +158,7 @@ export function observeRequests(
     const response = () =>
       (selected ??= first.result().then((message) =>
         // A larger limit fits no prompt the window refused and wakes no silent server
-        // (docs/firstmate-runaway-hardening.md), so those two end with the capped attempt.
+        // (docs/gm-runaway-hardening.md), so those two end with the capped attempt.
         (message.stopReason === "length" || message.stopReason === "error") &&
         !request.overflowed &&
         !request.timedOut &&

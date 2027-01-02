@@ -8,7 +8,7 @@ import { phoneTextRule } from "../../ios/HeyGM/CardRuntime/textSize";
 import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 
 /**
- * The captain's photo of an "Allow writes on GitHub?" card on an iPhone: the row that joined while the card waited
+ * The person's photo of an "Allow writes on GitHub?" card on an iPhone: the row that joined while the card waited
  * drew its request one character per line, squeezed beside its "Joined while this card waited" tag and its Allow box.
  * A joined row's request keeps the width of a row without the tag. The card's real body and stylesheet with the
  * phone's rule at its default Text Size, in the 329-pixel body an iPhone 16 gives a card.
@@ -48,7 +48,7 @@ function requestWidths(): Promise<{ plain: number; joined: number }> {
     (() => {
       const width = (row: string) =>
         (
-          document.querySelector(`[data-inf-ask-row="${row}"] .inf-ask-call`) as Element
+          document.querySelector(`[data-gm-ask-row="${row}"] .gm-ask-call`) as Element
         ).getBoundingClientRect().width;
       return { plain: width("write-1"), joined: width("write-2") };
     }).toString(),
@@ -65,7 +65,7 @@ test("on the phone a row that joined while the card waited keeps its request as 
     const data = event.data as { type?: string; document?: string };
     if (event.source !== frame.contentWindow || data.type !== "ready") return;
     frame.contentWindow?.postMessage(
-      { fm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
+      { gm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
       "*",
     );
   });

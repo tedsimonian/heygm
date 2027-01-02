@@ -12,7 +12,7 @@ import { DEVICE_ABILITIES_CHANGE } from "./controlOff";
 /**
  * Turning off a computer's Can control your GM (docs/devices.md,
  * "What a computer can do"; outside request #341, a computer added to run
- * work only): the first mate's computer cuts that computer's open windows at
+ * work only): the GM's computer cuts that computer's open windows at
  * once, refuses its next window, keeps it on the list, and leaves its work
  * running and told its switches. The real connection and pairing over a
  * scratch folder (tests/helpers/connectionHome.ts).
@@ -42,7 +42,7 @@ describe("a computer whose Can control is turned off", () => {
     expect(at.pairing.setAbility(grant.deviceId, "control", false)).toEqual({ ok: true });
 
     // A window that reads the switch hears control-off; an older one reads the
-    // first mate out of reach. Neither is told it was removed.
+    // GM out of reach. Neither is told it was removed.
     expect(await window.closed).toBe(CONNECTION_CLOSE.controlOff);
     expect(await olderWindow.closed).toBe(CONNECTION_CLOSE.protocol);
     await expect
@@ -65,7 +65,7 @@ describe("a computer whose Can control is turned off", () => {
     expect(at.asked).toEqual([]);
 
     // Its work is still asked and answers; turned back on, a window is admitted again.
-    await expect(at.connection.ask(grant.deviceId, "inf:session:roster", [])).resolves.toEqual([]);
+    await expect(at.connection.ask(grant.deviceId, "gm:session:roster", [])).resolves.toEqual([]);
     expect(at.pairing.setAbility(grant.deviceId, "control", true)).toEqual({ ok: true });
     await expect
       .poll(() => work.lives.filter((live) => live.channel === OWN_ABILITIES_LIVE).length)
@@ -77,8 +77,8 @@ describe("a computer whose Can control is turned off", () => {
 });
 
 /**
- * INF-10846's approved plan: where this computer's own policy asks for a
- * yes, a window on another computer, or a phone, controls its first mate
+ * An approved plan: where this computer's own policy asks for a
+ * yes, a window on another computer, or a phone, controls its GM
  * only after the person here allows that device; the window is refused as
  * control-off while it waits, admitted once allowed, and cut when the yes
  * ends. Its work is never held by this gate: a home's orders are gated where

@@ -6,7 +6,7 @@ import { type LoadLarge, PASSING_WINDOW_MS } from "./loadLine";
 const MIB = 1024 ** 2;
 
 export function loadWaitWords(): string {
-  return softHoldWords("load-line", "crewmate");
+  return softHoldWords("load-line", "helper");
 }
 
 /** The warning a waiting wrapper prints for a run whose ask only a nearly empty computer gives. */

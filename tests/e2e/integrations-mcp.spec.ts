@@ -25,7 +25,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { serveSlack } from "../helpers/slackStandIn";
 import { cardBody } from "./frames";
 import { handoverCard, leaveSettings, offeredCard } from "./handoverCards";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { APP_CATALOG_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -35,9 +35,9 @@ import { feedLineOf, openCardRest } from "./rails";
 import {
   MCP_NOTES_ACTION,
   MCP_NOTES_CHANGE_MARKER,
-  MCP_NOTES_FIRSTMATE_MARKER,
-  MCP_NOTES_FIRSTMATE_REASON,
-  MCP_NOTES_FIRSTMATE_REMINDER,
+  MCP_NOTES_GM_MARKER,
+  MCP_NOTES_GM_REASON,
+  MCP_NOTES_GM_REMINDER,
   MCP_NOTES_NAME,
   MCP_NOTES_PROMPT_MARKER,
   MCP_NOTES_REASON,
@@ -47,9 +47,9 @@ import {
   MCP_NOTES_THREE,
   MCP_NOTES_THREE_MARKER,
   MCP_NOTES_TWICE_MARKER,
-  type McpNotesFirstmateSeen,
+  type McpNotesGmSeen,
   mcpNotes,
-  mcpNotesFirstmate,
+  mcpNotesGm,
   mcpNotesThree,
   mcpNotesTwice,
 } from "./scenarios/mcpNotes";
@@ -59,33 +59,33 @@ import { showCard, shownCard } from "./stack";
 import { pressKey, runFromSearch, typeInto, untilFocused } from "./windowKeys";
 
 /**
- * An MCP server as an integration (INF-781; the captain's "a MCP server
- * should also be treated as an integration", and INF-775's plan check: "a
+ * An MCP server as an integration (the person's "a MCP server
+ * should also be treated as an integration", and HGM-775's plan check: "a
  * journey that adds a stand-in server from Settings and calls one of its
- * actions from a crewmate's shell").
+ * actions from a helper's shell").
  *
  * - Promised result: the "MCP server" chip's form, filled and sent by keys
  *   alone, connects the server and opens its new row on the server's own
- *   tools (the captain's q7, "trust the server's list and show it after"),
- *   every action asking; a crewmate's reasoned read raises the host's card,
+ *   tools (the person's q7, "trust the server's list and show it after"),
+ *   every action asking; a helper's reasoned read raises the host's card,
  *   Always allow saves its grant, Not now runs nothing, Only this time adds
  *   a reminder without a grant, and keyboard Settings changes the read's rule.
- *   In the second test, the first mate's own reasoned change raises the same
+ *   In the second test, the GM's own reasoned change raises the same
  *   host card with no task of its own, Only this time highlighted; that
- *   click adds its reminder once and the first mate hears it (INF-1108).
- *   In the third, a crewmate's change card offers Allow for the rest of this
- *   task; that choice by keys runs its call, and the crewmate's next call of
- *   the same action runs with no card while the rule stays Ask (INF-2993).
- *   In the fourth, a crewmate's three calls, the second and third made
+ *   click adds its reminder once and the GM hears it.
+ *   In the third, a helper's change card offers Allow for the rest of this
+ *   task; that choice by keys runs its call, and the helper's next call of
+ *   the same action runs with no card while the rule stays Ask.
+ *   In the fourth, a helper's three calls, the second and third made
  *   while the first one's card waits, fold into one card that lists them;
- *   one unticked by keys is refused and two run, and the crewmate hears all
- *   three outcomes in one message (INF-2993 piece 2).
+ *   one unticked by keys is refused and two run, and the helper hears all
+ *   three outcomes in one message.
  * - Data: the stand-in notes server (`tests/helpers/mcpStandIn.ts`) in the
  *   2026-07-28 protocol era, run as a program on this computer over stdio,
  *   reading a notes file in this test's folder.
  * - Completion signal: the task's report carries the notes the server
  *   listed, and `window.heygm.integrations.list()` holds the row; the
- *   first mate's `write-answered` wake reaches its scripted model; the third
+ *   GM's `write-answered` wake reaches its scripted model; the third
  *   task's report carries the server's answer to its second call; the
  *   fourth's report carries the one message naming all three outcomes.
  * - Platform prerequisites: Node running the stand-in from its TypeScript
@@ -97,7 +97,7 @@ import { pressKey, runFromSearch, typeInto, untilFocused } from "./windowKeys";
 const STAND_IN = join(process.cwd(), "tests", "helpers", "mcpStandIn.ts");
 
 async function approval(page: Page, title: string) {
-  // INF-950: crew startup and its shell call precede the host's approval.
+  // Studio startup and its shell call precede the host's approval.
   // Wait for that fact before showCard checks the presentation transition.
   await expect
     .poll(
@@ -126,7 +126,7 @@ test.afterEach(async () => {
   await launched?.close();
 });
 
-test("an MCP server added from Settings by keys alone shows its own tools, and a crewmate reads through it", async () => {
+test("an MCP server added from Settings by keys alone shows its own tools, and a helper reads through it", async () => {
   const { notes, runs } = notesServer("heygm-mcp-notes-");
   launched = await launchApp({ withMockProvider: true, scenarios: [mcpNotes] });
   const { app, page } = launched;
@@ -143,7 +143,7 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
     await untilFocused(name);
     const runsField = form.getByLabel(INTEGRATIONS_MCP_WORDS.runs);
     const connect = form.getByRole("button", { name: INTEGRATIONS_MCP_WORDS.connect });
-    // INF-7147: a name over its 64 characters, or Runs over 2,048, was sent
+    // A name over its 64 characters, or Runs over 2,048, was sent
     // and refused as "malformed request"; the form names the field first.
     await name.fill("n".repeat(INTEGRATION_NAME_MAX + 1));
     await runsField.fill(runs);
@@ -220,21 +220,21 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
     await expect(trigger).toBeFocused();
   });
 
-  await test.step("a crewmate calls one of its reads from its shell and reports the answer", async () => {
+  await test.step("a helper calls one of its reads from its shell and reports the answer", async () => {
     await page.keyboard.press("Escape");
     await expect(page.locator("[data-screen-label]")).not.toHaveAttribute(
       "data-screen-label",
       "Settings",
     );
-    // INF-1110: the Settings addition names the server in its completed record
-    // and in the Activity the captain returns to, not the integration list.
+    // The Settings addition names the server in its completed record
+    // and in the Activity the person returns to, not the integration list.
     const addition = ACTIONS["integration-add-mcp"].done({ name: MCP_NOTES_NAME });
     const board = await page.evaluate(() => window.heygm.tasks.board());
     expect(
       board.tasks.filter((task) => task.kind === "operation" && task.title === addition),
     ).toMatchObject([{ status: "done", outcomeSummary: addition }]);
     await expect(
-      feedLineOf(page, { type: "personalized", actor: "captain", text: addition }),
+      feedLineOf(page, { type: "personalized", actor: "person", text: addition }),
     ).toBeVisible();
     const title = `${MCP_NOTES_PROMPT_MARKER} for the week`;
     const input = promptInput(page);
@@ -265,7 +265,7 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
       }, title);
     await expect.poll(outcome, { timeout: 60_000 }).toContain(MCP_NOTES_REPORT_PREFIX);
     const report = await outcome();
-    // Keep the server's actual answer in the successful CI log too (INF-1124).
+    // Keep the server's actual answer in the successful CI log too.
     console.info(`[mcp-notes report]\n${report}`);
     for (const [index, note] of SAMPLE_NOTES.entries())
       expect(report).toContain(`${index + 1}. ${note}`);
@@ -340,12 +340,12 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
   });
 });
 
-test("the first mate's own change on an MCP server waits for the app's card, then runs once", async () => {
-  const { notes, runs } = notesServer("heygm-mcp-firstmate-");
-  const firstmateSeen: McpNotesFirstmateSeen = { wakes: [] };
+test("the GM's own change on an MCP server waits for the app's card, then runs once", async () => {
+  const { notes, runs } = notesServer("heygm-mcp-gm-");
+  const gmSeen: McpNotesGmSeen = { wakes: [] };
   launched = await launchApp({
     withMockProvider: true,
-    scenarios: [mcpNotesFirstmate(firstmateSeen)],
+    scenarios: [mcpNotesGm(gmSeen)],
   });
   const { page } = launched;
   const view = () => page.evaluate(() => window.heygm.integrations.list());
@@ -360,11 +360,11 @@ test("the first mate's own change on an MCP server waits for the app's card, the
 
   const input = promptInput(page);
   await input.click();
-  await input.fill(MCP_NOTES_FIRSTMATE_MARKER);
+  await input.fill(MCP_NOTES_GM_MARKER);
   await input.press("Enter");
   const title = integrationApprovalTitle(NOTES_ADD_TOOL, MCP_NOTES_NAME);
   const card = await approval(page, title);
-  await expect(cardBody(page, title).locator("body")).toContainText(MCP_NOTES_FIRSTMATE_REASON);
+  await expect(cardBody(page, title).locator("body")).toContainText(MCP_NOTES_GM_REASON);
   const held = (await page.evaluate(() => window.heygm.cards.list())).find(
     (shown) => shown.title === title,
   );
@@ -372,30 +372,30 @@ test("the first mate's own change on an MCP server waits for the app's card, the
   expect(held?.actions.find((action) => action.default)?.label).toBe(
     INTEGRATION_APPROVAL_WORDS.once,
   );
-  expect(JSON.parse(readFileSync(notes, "utf8")).notes).not.toContain(MCP_NOTES_FIRSTMATE_REMINDER);
+  expect(JSON.parse(readFileSync(notes, "utf8")).notes).not.toContain(MCP_NOTES_GM_REMINDER);
   await pressKey(
     card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.once, exact: true }),
     "Enter",
   );
   await expect
     .poll(async () => JSON.parse(readFileSync(notes, "utf8")).notes)
-    .toContain(MCP_NOTES_FIRSTMATE_REMINDER);
-  await expect.poll(() => firstmateSeen.wakes.length, { timeout: 60_000 }).toBe(1);
+    .toContain(MCP_NOTES_GM_REMINDER);
+  await expect.poll(() => gmSeen.wakes.length, { timeout: 60_000 }).toBe(1);
   const kept: string[] = JSON.parse(readFileSync(notes, "utf8")).notes;
-  expect(firstmateSeen.wakes[0]).toContain(WRITE_ANSWERED_LEAD);
-  // The stand-in's own answer to the call, carried back to the first mate.
-  expect(firstmateSeen.wakes[0]).toContain(addedNote(kept.length));
+  expect(gmSeen.wakes[0]).toContain(WRITE_ANSWERED_LEAD);
+  // The stand-in's own answer to the call, carried back to the GM.
+  expect(gmSeen.wakes[0]).toContain(addedNote(kept.length));
   expect((await view()).integrations[0]?.actions.find((a) => a.name === NOTES_ADD_TOOL)?.rule).toBe(
     "ask",
   );
 });
 
-// INF-2993, the captain's picks: Allow for the rest of this task covers "The
-// same action, kind of request and place" for that task's crewmate, so its
+// The person's picks: Allow for the rest of this task covers "The
+// same action, kind of request and place" for that task's helper, so its
 // later call of the same action runs without another card. Same data as
 // above; the completion signal is both reminders in the notes file and the
 // task's report carrying the server's answer to the second call.
-test("a crewmate's change allowed for the rest of its task runs its next call without another card", async () => {
+test("a helper's change allowed for the rest of its task runs its next call without another card", async () => {
   const { notes, runs } = notesServer("heygm-mcp-task-allow-");
   launched = await launchApp({ withMockProvider: true, scenarios: [mcpNotesTwice] });
   const { app, page } = launched;
@@ -414,7 +414,7 @@ test("a crewmate's change allowed for the rest of its task runs its next call wi
   // An MCP server's action is covered whole (src/core/integrations/scopes.ts).
   await expect(
     (await openCardRest(page))
-      .locator("[data-inf-ask-reach] dt")
+      .locator("[data-gm-ask-reach] dt")
       .filter({ hasText: new RegExp(`^${INTEGRATION_APPROVAL_WORDS.task}$`) })
       .locator("xpath=following-sibling::dd[1]"),
   ).toHaveText(INTEGRATION_ASK_WORDS.taskWhole);
@@ -463,13 +463,13 @@ test("a crewmate's change allowed for the rest of its task runs its next call wi
   );
 });
 
-// INF-2993 piece 2, the captain's pick "Every ask that arrives while the
-// card waits": a crewmate's three calls to one connection raise one card
+// The person's pick "Every ask that arrives while the
+// card waits": a helper's three calls to one connection raise one card
 // listing them, a row unticked by keys is refused with the app's words, the
-// other two run once, and one message tells the crewmate every outcome. Same
+// other two run once, and one message tells the helper every outcome. Same
 // data as above; the completion signal is the notes file holding the two
 // reminders and the task's report carrying that one message.
-test("a crewmate's asks to one connection fold into one card, and a row unticked by keys is refused", async () => {
+test("a helper's asks to one connection fold into one card, and a row unticked by keys is refused", async () => {
   const { notes, runs } = notesServer("heygm-mcp-fold-");
   launched = await launchApp({ withMockProvider: true, scenarios: [mcpNotesThree] });
   const { app, page } = launched;
@@ -485,7 +485,7 @@ test("a crewmate's asks to one connection fold into one card, and a row unticked
   const title = integrationApprovalsTitle(MCP_NOTES_THREE.length, MCP_NOTES_NAME);
   const card = await approval(page, title);
   const frame = cardBody(page, title);
-  const rows = frame.locator("[data-inf-ask-row]");
+  const rows = frame.locator("[data-gm-ask-row]");
   await expect(rows).toHaveCount(MCP_NOTES_THREE.length);
   for (const [index, note] of MCP_NOTES_THREE.entries()) {
     await expect(rows.nth(index)).toContainText(note.text);
@@ -575,13 +575,13 @@ test("an MCP server that asks for a sign-in signs in from Settings by keys", asy
     const { app, page } = launched;
     await app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
     });
     const opened = () =>
-      app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+      app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
 
     await test.step("Connect opens the sign-in page and the form says to finish in the browser", async () => {
       await runFromSearch(app, page, "settings.integrations");
@@ -655,7 +655,7 @@ test("an MCP server that asks for a sign-in signs in from Settings by keys", asy
  * A web MCP server whose sign-in lets no app register itself, connected
  * with an app the person registered there (docs/integrations.md, "An app of
  * the person's own"; the goal: "let the person enter their own app's ID and
- * secret, kept in Secrets, and sign in with it"; and the captain's answer to
+ * secret, kept in Secrets, and sign in with it"; and the person's answer to
  * question 1 of the X integration plan, "Any pair; the waiting form names
  * the token host").
  *
@@ -692,13 +692,13 @@ test("an MCP server that needs an app of your own signs in with its ID and secre
     const { app, page } = launched;
     await app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
     });
     const opened = () =>
-      app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+      app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
     const tab = settingsSection(page, "integrations");
     const form = tab.locator("[data-integration-mcp-form]");
 
@@ -788,13 +788,13 @@ test("an MCP server that needs an app of your own signs in with its ID and secre
 /**
  * Slack through the team's own Slack app (docs/integrations.md, "Slack";
  * the approved plan's part 1: a Slack button opens a setup that works from
- * the keyboard, and the first mate's offer opens it with nothing started).
+ * the keyboard, and the GM's offer opens it with nothing started).
  *
  * - Promised result: the Slack chip opens the setup; its button opens
  *   Slack's create page with the manifest; the Client ID and Client Secret
  *   typed by keys and Connect sign in with that app; the row keeps Slack's
  *   address, its send tools send and its read tools read, and the secret is
- *   in no file or view; the first mate's card for a second workspace opens
+ *   in no file or view; the GM's card for a second workspace opens
  *   the setup by that name, with no page opened and no sign-in waiting.
  * - Data: the stand-in Slack (`tests/helpers/slackStandIn.ts`), reached in
  *   Slack's address's place through `HEYGM_SLACK_URL`, behind a
@@ -805,7 +805,7 @@ test("an MCP server that needs an app of your own signs in with its ID and secre
  *   the system browser is a recorder, and the test follows the page itself.
  * - Shared resources: the fixed return port, for the sign-in's few seconds.
  */
-test("Slack connects through the team's own app from its setup by keys, and the first mate's card opens the setup", async () => {
+test("Slack connects through the team's own app from its setup by keys, and the GM's card opens the setup", async () => {
   const userDataDir = scratchDir("heygm-slack-");
   const appId = "30783181203.12823211213939";
   const appSecret = "slack-app-secret-7d41c0";
@@ -818,13 +818,13 @@ test("Slack connects through the team's own app from its setup by keys, and the 
     const { app, page } = launched;
     await app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
     });
     const opened = () =>
-      app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+      app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
     const tab = settingsSection(page, "integrations");
     const setup = tab.locator("[data-integration-slack-setup]");
 
@@ -908,12 +908,12 @@ test("Slack connects through the team's own app from its setup by keys, and the 
       expect(JSON.stringify(view)).not.toContain(appSecret);
     });
 
-    await test.step("the first mate's card for a second workspace opens the setup by its name, with nothing started", async () => {
+    await test.step("the GM's card for a second workspace opens the setup by its name, with nothing started", async () => {
       const value = { kind: "mcp", name: "Slack Harbour", runs: SLACK_MCP_ADDRESS };
       const current = await page.evaluate(() => window.heygm.integrations.list());
       const offer = offeredCard("integration-add", value, current);
       await leaveSettings(page);
-      await askFirstmate(
+      await askGm(
         page,
         APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action: "integration-add", value }),
       );

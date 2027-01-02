@@ -6,7 +6,7 @@ import kotlinx.serialization.json.JsonObject
 
 /**
  * What a card's own script may read live (docs/ui-plugins.md, "A card's reads"; docs/android.md, "Home"), the iPhone's
- * `CardWebHost.liveReads` and its `ask`: the reads and views the card's author, the crewmate or the first mate, declared,
+ * `CardWebHost.liveReads` and its `ask`: the reads and views the card's author, the helper or the GM, declared,
  * only while the card is neither past nor ended and never in a cover, and an ask only on a read's channel. The page holds
  * the grant per read and view; native code holds it to reads.
  */

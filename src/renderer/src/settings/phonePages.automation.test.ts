@@ -26,7 +26,7 @@ describe("the phone's Automation page in Arabic", () => {
       revision: 1,
       nextFire: null,
       lastFired: null,
-      captainRequested: true,
+      personRequested: true,
       ...extra,
     });
   const running = rule("running", "enabled", { nextFire: NOW + 3_600_000 });
@@ -88,7 +88,7 @@ describe("the phone's Automation page for a waiting event rule", () => {
       revision: 2,
       nextFire: null,
       lastFired: null,
-      captainRequested: true,
+      personRequested: true,
       stopped,
       stoppedBy,
     });

@@ -18,17 +18,17 @@ import { pluginHost } from "./host";
 import { holdTypedAhead } from "./typedAhead";
 
 /**
- * A panel's cards on the main card stack, the host's side (FI3-1014 piece
+ * A panel's cards on the main card stack, the host's side (an earlier task piece
  * 1; docs/ui-plugins.md "A panel's cards"). One way for a card to appear,
  * whoever made the panel: `cards.emit`, which a panel's code calls in
  * either realm, and which the app calls itself for a header button or a
  * command that names a card. The card is a shell-held stack entry
  * (`{ panelCard }` in ../app/stack.ts) that its panel's card view draws.
  *
- * A card the captain asked for - his click on the app's own chrome, his
+ * A card the person asked for - his click on the app's own chrome, his
  * key, or his own click or key inside the panel or the card that called -
  * comes to the front. One put up otherwise waits behind the entry he is
- * reading, marked new (the captain's answer on FI3-1014: "Yes, behind the
+ * reading, marked new (the person's answer on an earlier task: "Yes, behind the
  * card you are reading, marked new").
  *
  * The asks are the other way in: a header button that puts up no card is
@@ -105,7 +105,7 @@ export function openPanelCards(panel: string): PanelOpenCard[] {
 
 /**
  * A card a header button or a command names, put up by the app itself: the
- * captain's click or key, so it comes to the front. Its id is its name, so
+ * person's click or key, so it comes to the front. Its id is its name, so
  * a second press brings the same card forward; `data` stands in for the
  * card's own. Returns null when the panel or the card is not there.
  */
@@ -137,7 +137,7 @@ export function emitNamedCard(panel: string, name: string, data?: StoreValue): s
 
 /**
  * `PanelProps.cards` for a panel drawn in the app's own window, the
- * captain's own: a card it puts up comes to the front while the window
+ * person's own: a card it puts up comes to the front while the window
  * holds his click or key (`windowGesture`), and otherwise waits behind,
  * marked new.
  */
@@ -152,7 +152,7 @@ export function windowPanelCards(panel: string): PanelCards {
 /**
  * The host's answers to a frame's card actions (`PANEL_CARD_ACTIONS`): a
  * card a frame puts up comes to the front only while that frame holds the
- * window's focus, which only the captain's own click or key gives it
+ * window's focus, which only the person's own click or key gives it
  * (`frameHoldsFocus`); otherwise it waits behind, marked new.
  */
 export function framePanelCardAction(

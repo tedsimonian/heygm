@@ -51,7 +51,7 @@ import {
  * for it, so the refused launch shows no box itself: it starts a copy of this
  * program that shows the one word and says which button was pressed
  * (`askPersonWord`). That copy asks for no lock on the folder, opens no
- * first mate and keeps a profile of its own in it (`wordProfileIn`), which
+ * GM and keeps a profile of its own in it (`wordProfileIn`), which
  * it holds alone, so it touches nothing else there: one the app made and
  * recorded as its own, never one it found.
  */

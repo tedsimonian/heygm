@@ -7,10 +7,10 @@ import type { CardService } from "./cardService";
 
 /**
  * Saying you are done under an answer closes it, and no card comes back
- * (INF-2845, the captain's direction A: "the crewmate marks a reply that
+ * (the person's direction A: "the helper marks a reply that
  * says you are done, in any words, as closing, and a seen answer is never
- * asked for again"). Each test replays the order INF-2790's answer met -
- * a message, a crewmate's answering decision, the captain's line under it -
+ * asked for again"). Each test replays the order an answer met -
+ * a message, a helper's answering decision, the person's line under it -
  * over a real task record, card store and message ending, with one clock so
  * "seen since the message" is an order, never a wall-clock window.
  */
@@ -33,7 +33,7 @@ function fixture() {
   let ending: AskEnding | undefined;
   const cards: CardService = f.make(
     undefined,
-    (card, response, action) => ending?.captainResponded(card, response, action),
+    (card, response, action) => ending?.personResponded(card, response, action),
     { closeAnsweredTask: closesAnswerTask(f.tasks) },
   );
   ending = askEndingOf(f.tasks, cards);
@@ -48,13 +48,13 @@ function fixture() {
     id: "m1",
     text: "these 4 plans - is any of them unlikely to overlap?",
   });
-  f.tasks.capture.attachAsk("m1", "overlap", "tool:spawn_crewmate");
+  f.tasks.capture.attachAsk("m1", "overlap", "tool:spawn_helper");
   f.tasks.capture.closeAsk("m1", "closed");
   later();
   const answer = (
     input: Partial<Pick<Card, "actions" | "asking" | "title">> & { id?: string } = {},
   ): Card => {
-    const id = cards.emitCrewmateCard(
+    const id = cards.emitHelperCard(
       "overlap",
       {
         ...(input.id ? { id: input.id } : {}),
@@ -67,12 +67,12 @@ function fixture() {
       "Check which four plans stay clear of the restructure",
       "model",
     );
-    cards.closeOut({ kind: "crewmate", taskId: "overlap" }, "idle");
+    cards.closeOut({ kind: "helper", taskId: "overlap" }, "idle");
     later();
     return cards.get(id) as Card;
   };
   /**
-   * The window had the card's current version in front of the captain, and
+   * The window had the card's current version in front of the person, and
    * reports it as a window does (`reportDrawnUpdate`): the exact released
    * update once there is one, else the offer.
    */
@@ -85,9 +85,9 @@ function fixture() {
     }
     later();
   };
-  /** The captain's line under the card, as the thread steer carries it to its crewmate. */
-  const captainLine = (card: Card, text: string) => {
-    const line = cards.addMessage(card.id, "captain", text);
+  /** The person's line under the card, as the thread steer carries it to its helper. */
+  const personLine = (card: Card, text: string) => {
+    const line = cards.addMessage(card.id, "person", text);
     later();
     return line.id;
   };
@@ -96,16 +96,16 @@ function fixture() {
     if (!found) throw new Error("No thread for m1");
     return found;
   };
-  return { ...f, cards, ending, answer, see, captainLine, thread, later };
+  return { ...f, cards, ending, answer, see, personLine, thread, later };
 }
 
-describe("signing an answer off from its thread (INF-2845)", () => {
-  it("ends the message answered on the crewmate's mark, with the card off the stack and no ask after", () => {
+describe("signing an answer off from its thread", () => {
+  it("ends the message answered on the helper's mark, with the card off the stack and no ask after", () => {
     const f = fixture();
     const card = f.answer();
     f.see(card);
-    const said = f.captainLine(card, "i'll take it from here");
-    const text = f.cards.replyFromCrewmate("overlap", {
+    const said = f.personLine(card, "i'll take it from here");
+    const text = f.cards.replyFromHelper("overlap", {
       cardId: card.id,
       text: "Understood; nothing more is needed from me.",
       answersMessage: said,
@@ -116,23 +116,23 @@ describe("signing an answer off from its thread (INF-2845)", () => {
     expect(f.cardStore.listOpen().map((open) => open.id)).not.toContain(card.id);
     expect(f.tasks.get("overlap")).toMatchObject({ status: "done", closedReason: "answered" });
     expect(f.ending?.state(f.thread())).toEqual({ kind: "accepted", cardId: card.id });
-    expect(f.ending?.crewmateStep("overlap")).toEqual([]);
+    expect(f.ending?.helperStep("overlap")).toEqual([]);
     expect(f.ending?.closingPlace("overlap").kind).not.toBe("note");
   });
 
   it("refuses the mark on a merge card or a card still asking, and writes nothing", () => {
     const f = fixture();
     const merge = f.answer({ actions: [MERGE] });
-    const said = f.captainLine(merge, "fine, done here");
+    const said = f.personLine(merge, "fine, done here");
     expect(
-      f.cards.replyFromCrewmate("overlap", {
+      f.cards.replyFromHelper("overlap", {
         cardId: merge.id,
         text: "Noted.",
         answersMessage: said,
         signsOff: true,
       }),
     ).toMatch(/^Nothing was written: /);
-    expect(f.cards.messages(merge.id).map((line) => line.who)).toEqual(["captain"]);
+    expect(f.cards.messages(merge.id).map((line) => line.who)).toEqual(["person"]);
     expect(f.cards.get(merge.id)).toBeDefined();
     expect(f.tasks.get("overlap")?.status).toBe("active");
   });
@@ -140,9 +140,9 @@ describe("signing an answer off from its thread (INF-2845)", () => {
   it("refuses the mark on a card still asking and on an interim line", () => {
     const f = fixture();
     const asking = f.answer({ asking: true });
-    const said = f.captainLine(asking, "that's all I needed");
+    const said = f.personLine(asking, "that's all I needed");
     const reply = (interim: boolean) =>
-      f.cards.replyFromCrewmate("overlap", {
+      f.cards.replyFromHelper("overlap", {
         cardId: asking.id,
         text: "Noted.",
         answersMessage: said,
@@ -151,52 +151,52 @@ describe("signing an answer off from its thread (INF-2845)", () => {
       });
     expect(reply(true)).toMatch(/^Nothing was written: /);
     expect(reply(false)).toMatch(/^Nothing was written: /);
-    expect(f.cards.messages(asking.id).map((line) => line.who)).toEqual(["captain"]);
+    expect(f.cards.messages(asking.id).map((line) => line.who)).toEqual(["person"]);
     expect(f.cards.get(asking.id)).toBeDefined();
     expect(f.tasks.get("overlap")?.status).toBe("active");
   });
 });
 
-describe("an answer the captain saw (INF-2845)", () => {
-  it("is the message's answer once its work ends: the crewmate is not asked and no closing note goes up", () => {
+describe("an answer the person saw", () => {
+  it("is the message's answer once its work ends: the helper is not asked and no closing note goes up", () => {
     const f = fixture();
     const card = f.answer();
     f.see(card);
-    // The captain puts it aside without a choice: the answer was in front of them.
+    // The person puts it aside without a choice: the answer was in front of them.
     f.cards.dismiss(f.cards.get(card.id) as Card);
-    expect(f.ending?.crewmateStep("overlap")).toEqual([]);
+    expect(f.ending?.helperStep("overlap")).toEqual([]);
     f.cards.retireTaskCards("overlap", "answered");
-    f.tasks.close("overlap", { status: "done", reason: "finished", actor: "firstmate" });
+    f.tasks.close("overlap", { status: "done", reason: "finished", actor: "gm" });
     expect(f.ending?.state(f.thread())).toEqual({ kind: "accepted", cardId: card.id });
     expect(f.ending?.closingPlace("overlap")).toEqual({ kind: "quiet" });
   });
 
-  it("does not count once its own author withdrew it, so that crewmate is asked once", () => {
+  it("does not count once its own author withdrew it, so that helper is asked once", () => {
     const f = fixture();
     const card = f.answer();
     f.see(card);
-    f.cards.close(card.id, { kind: "crewmate", taskId: "overlap" });
-    expect(f.ending?.crewmateStep("overlap").map((thread) => thread.ask.id)).toEqual(["m1"]);
-    expect(f.ending?.crewmateStep("overlap")).toEqual([]);
-    f.tasks.close("overlap", { status: "done", reason: "finished", actor: "firstmate" });
+    f.cards.close(card.id, { kind: "helper", taskId: "overlap" });
+    expect(f.ending?.helperStep("overlap").map((thread) => thread.ask.id)).toEqual(["m1"]);
+    expect(f.ending?.helperStep("overlap")).toEqual([]);
+    f.tasks.close("overlap", { status: "done", reason: "finished", actor: "gm" });
     expect(f.ending?.state(f.thread())).toEqual({ kind: "missing" });
   });
 
-  it("counts only when the captain saw it: an answer never in front of them is still asked for", () => {
+  it("counts only when the person saw it: an answer never in front of them is still asked for", () => {
     const f = fixture();
     const card = f.answer();
     f.cards.retireTaskCards("overlap", "answered");
     expect(f.cards.get(card.id)).toBeUndefined();
-    expect(f.ending?.crewmateStep("overlap").map((thread) => thread.ask.id)).toEqual(["m1"]);
+    expect(f.ending?.helperStep("overlap").map((thread) => thread.ask.id)).toEqual(["m1"]);
   });
 
-  it("counts only the version the captain saw: a revision they never saw is still asked for", () => {
+  it("counts only the version the person saw: a revision they never saw is still asked for", () => {
     const f = fixture();
     const first = f.answer({ id: "plans" });
     f.see(first);
     const revised = f.answer({ id: "plans", title: "Two of the four plans can be built now" });
     expect(revised.id).toBe(first.id);
     f.cards.retireTaskCards("overlap", "answered");
-    expect(f.ending?.crewmateStep("overlap").map((thread) => thread.ask.id)).toEqual(["m1"]);
+    expect(f.ending?.helperStep("overlap").map((thread) => thread.ask.id)).toEqual(["m1"]);
   });
 });

@@ -9,8 +9,8 @@ import { dockSummaryLine, dockTitle, expandDock, startedLine, taskKey } from "./
 
 /**
  * A one-line row centres its letters on its dot and its chevron (design
- * skill readme, Type: "one line beside a dot or an icon"). The captain saw
- * the collapsed Activity line sit off its centre (INF-855): the words, an
+ * skill readme, Type: "one line beside a dot or an icon"). The person saw
+ * the collapsed Activity line sit off its centre: the words, an
  * 11px mono age, a 5px dot and a 24px chevron were each centred by their
  * box, so on a 2x screen the 12.5px words' baseline rounded 0.84 px below
  * the age's and their lowercase sat 1.26 px below the dot.
@@ -41,13 +41,13 @@ type Centres = Record<string, number>;
  * Chromium on Linux gives a glyph's canvas bounds in whole pixels: at the
  * run's own size a 12.5px "x", 6.07 px tall, read 6 px at 1x and 7 px at 2x,
  * so the measured centre sat up to half a pixel from letters a picture shows
- * on the dot (INF-969). At 64 times the size, that rounding is under 0.01 px.
+ * on the dot. At 64 times the size, that rounding is under 0.01 px.
  *
  * It reads only once nothing in the row moves: no motion plays on a box in it
  * or on a box it sits in, and no summary line is leaving it. A newer Activity
  * line rises in from `--move-stack` below while the one it replaces lifts
  * out, and on a hosted Mac both held their first frame through two reads, so
- * `settled` took the rising dot, 8 px low, beside the leaving words (INF-15886).
+ * `settled` took the rising dot, 8 px low, beside the leaving words.
  * The last check and the read run in one page task, so no line arrives
  * between them. A motion that never ends is not waited for, as in `atRest`.
  */

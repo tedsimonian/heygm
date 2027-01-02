@@ -1,7 +1,7 @@
 /**
  * What a protected served sentence decides (docs/testing.md, "The protected
  * sentences"). A sentence on one of these lists changes only with the
- * captain's approval, the same as weakening a test, so a trim never
+ * person's approval, the same as weakening a test, so a trim never
  * shortens one to make room.
  */
 export const PROTECTED_INTENTS = [

@@ -24,7 +24,7 @@ import { QuotaSnapshotStore } from "./quotaSnapshotStore";
  * account on this computer (on or paused), on a computer that runs work, or
  * removed since the reading before, or a Codex account: 781 vaults. Each
  * writes its lines through the app's own writers (the credits watch, a
- * crewmate's run-out move, the first mate's way back), lays the names the
+ * helper's run-out move, the GM's way back), lays the names the
  * home lays on a reading, and reads the published views on one database.
  */
 
@@ -159,7 +159,7 @@ describe("every vault of up to four accounts", () => {
           const fromPlace = group[index - 1] ?? 0;
           const toPlace = group[index] ?? 0;
           const moved = saidLine(
-            said("crewmateClaudeRanOutMoved", {
+            said("helperClaudeRanOutMoved", {
               from: emailOf(fromPlace),
               account: emailOf(toPlace),
             }),
@@ -192,7 +192,7 @@ describe("every vault of up to four accounts", () => {
       });
       activity.record({
         kind: "you",
-        ...saidLine(said("feedCaptainSaid", { preview: "Send the summary to alex@example.net" })),
+        ...saidLine(said("feedPersonSaid", { preview: "Send the summary to alex@example.net" })),
       });
 
       const feed = all<{ text: string }>(

@@ -4,7 +4,7 @@ import { checkCustomApiModel, customModelProofMatches } from "./customApiCheck";
 import { customStatedCapabilities } from "./customApiModels";
 import type { CustomApiTransport } from "./customApiTransport";
 
-const token = "FIRSTMATE_CUSTOM_API_OK";
+const token = "GM_CUSTOM_API_OK";
 const candidate = {
   protocol: "openai-completions",
   model: "qwen3:4b",
@@ -38,7 +38,7 @@ function qwen(
         );
       }
       const result = JSON.stringify(body.messages).includes('"role":"tool"');
-      const call = customChatCall("firstmate_echo", JSON.stringify({ text: token }));
+      const call = customChatCall("gm_echo", JSON.stringify({ text: token }));
       const reply = result
         ? customChatText(token)
         : baseline === "plain-length" && requests.length === 1
@@ -65,7 +65,7 @@ function fields(requests: Record<string, unknown>[]) {
   ]);
 }
 
-describe("Save discovery for an unlisted model (INF-7872 part 2)", () => {
+describe("Save discovery for an unlisted model", () => {
   it("compares against an unmodified baseline, skips refusal and ignored ways, and binds the first working switch to the proof", async () => {
     const { requests, makeTransport } = qwen(
       (body) => body.enable_thinking !== false,

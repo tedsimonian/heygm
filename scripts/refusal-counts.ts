@@ -1,5 +1,5 @@
 /**
- * Counts refused HeyGM app-tool calls in crewmate sessions for the weekly
+ * Counts refused HeyGM app-tool calls in helper sessions for the weekly
  * reach audit (`docs/agents-reach.md`, "The weekly audit", step 4).
  *
  * Reads session JSONL files in both the Claude (`tool_use` / `tool_result`) and
@@ -7,9 +7,9 @@
  * the next call to the same tool, and tallies how many were refused again on
  * the retry or read the task record or a file before retrying. Ranks the
  * costliest refusals so the audit can file each that leaves out what passes
- * (`docs/principles.md`, "A refusal carries what passes (captain, 2026-12-04)").
+ * (`docs/principles.md`, "A refusal carries what passes (person, 2026-12-04)").
  *
- * A crewmate served the app's tools as commands (`docs/axi-commands.md`, "The
+ * A helper served the app's tools as commands (`docs/axi-commands.md`, "The
  * switch") calls a tool through a shell line or the `app_command` tool, and a
  * refusal reaches its session as that call's output, never as a failed call of
  * the tool. So each bridged command a line runs counts as a call of the tool
@@ -496,7 +496,7 @@ const JOB_RECEIPT =
   /^Still running as background job ([0-9a-f]{8}); you will receive the result when it exits\.(?: To stop it early, run `[^`\n]*`\.)?(?: Output so far:\n([\s\S]*))?$/;
 
 /** A job's exit wake as its owner hears it (`renderJobExit`, src/core/orchestrator/jobWakes.ts). */
-const JOB_EXIT_HEAD = /^\[(?:job|fm-op)\] background job ([0-9a-f]{8}) (?:finished|stopped): /gm;
+const JOB_EXIT_HEAD = /^\[(?:job|gm-op)\] background job ([0-9a-f]{8}) (?:finished|stopped): /gm;
 const JOB_EXIT_STATUS =
   /(?:" exited|, and it exited) (\d+|by signal)(?: after (?:\d+h \d+m|\d+m \d+s|\d+s))?(\. Output tail:\n| with no output)/;
 /** The line a capped tail opens with (`capWithOverflow`, src/core/overflow.ts, or the job's own). */
@@ -1039,7 +1039,7 @@ export function normalizeRefusal(text: string): string {
   const firstLine = trimmed.split(/\r?\n/).find((line) => line.trim()) ?? trimmed;
   return firstLine
     .replace(/"[^"]{0,200}"/g, '"<val>"')
-    .replace(/\bINF-\d+\b/g, "<task>")
+    .replace(/\bHGM-\d+\b/g, "<task>")
     .replace(/\bcard-[a-z0-9-]+\b/gi, "<card>")
     .replace(/\b[0-9a-f]{7,64}\b/g, "<sha>")
     .replace(/\b\d+\b/g, "<n>")
@@ -1218,7 +1218,7 @@ export function discoverSessionFiles(roots: readonly string[], sinceMs?: number)
 }
 
 export function defaultSessionRoots(userDataDir = defaultUserDataDir()): string[] {
-  return [join(userDataDir, "crewmates"), join(userDataDir, "work", "tasks")];
+  return [join(userDataDir, "helpers"), join(userDataDir, "work", "tasks")];
 }
 
 export function scanSessionDirectories(
@@ -1376,7 +1376,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         "  --all               Scan all timestamps with no cutoff",
         "  --top <n>           Number of costliest refusals to list (default: 10)",
         "  --dir <path>        Session root directory to scan (repeatable)",
-        "  --user-data <path>  HeyGM userData directory (scans crewmates/ and work/tasks/)",
+        "  --user-data <path>  HeyGM userData directory (scans helpers/ and work/tasks/)",
         "  --json              Print the report as JSON",
       ].join("\n"),
     );

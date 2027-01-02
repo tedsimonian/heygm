@@ -12,7 +12,7 @@ import { GitHubForge } from "./providers/github/githubForge";
 import { GitLabForge } from "./providers/gitlab/gitlabForge";
 
 // Bounded check of what ends the watch of a pushed branch that never had a
-// pull request (INF-17480: watches ended several at a time, each told its pull
+// pull request (watches ended several at a time, each told its pull
 // request had closed, while the branches stood). The rule, from the task's
 // goal: the watch ends as gone only when the host says the branch does not
 // exist, on two reads with no found branch between them; any other failed read
@@ -94,7 +94,7 @@ function watching(host: Host, tasks: readonly string[] = [TASK]) {
   forge.branchHead = async (branch) => (await real.branchHead?.(branch)) ?? "";
   const at = home({ forge });
   for (const id of tasks) {
-    if (id !== TASK) insertTask(at.tasks, { id, branch: `fm/task-${id}`, repoId: REPO });
+    if (id !== TASK) insertTask(at.tasks, { id, branch: `heygm/task-${id}`, repoId: REPO });
     at.tasks.delivery.recordChangeEvidence(id, { ciWatch: armWatch(undefined, HEAD, 1_000_000) });
   }
   const steers: TypedWake[] = [];
@@ -186,7 +186,7 @@ describe("what ends the check watch of a pushed branch with no pull request", ()
     });
   }
 
-  // INF-17480's wrong notices: several tasks were told at once that
+  // An earlier task's wrong notices: several tasks were told at once that
   // their change was gone, and the same tasks again at an unchanged version.
   it("keeps every watch when one failed look hits many branches, and again at the same version", async () => {
     const github = HOSTS.GitHub as Host;

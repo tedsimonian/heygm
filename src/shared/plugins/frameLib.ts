@@ -3,9 +3,9 @@ import type { HostModuleKey } from "../personal/manifest";
 import { panelCardViewModule } from "./panelCards";
 
 /**
- * The frame realm's library (one plugin vehicle, Phase A item 4; captain's
+ * The frame realm's library (one plugin vehicle, Phase A item 4; person's
  * A1a and A4a; docs/ui-plugins.md "The frame realm"). A panel that does not
- * run in the app's own window - one the captain added from elsewhere, and
+ * run in the app's own window - one the person added from elsewhere, and
  * the app's own Tasks and Activity panels - runs in a sandboxed frame, and
  * the frame needs what the app's window gives a panel in-process: React,
  * the JSX runtime, the design library (`@heygm/ui`), and a runtime that
@@ -18,9 +18,9 @@ import { panelCardViewModule } from "./panelCards";
  * panel document drawing from it carries the same pins as its import map's
  * `integrity`, so a lib module is pinned twice: by the server that will not
  * serve anything else, and by the frame that will not run anything else. A
- * panel built for another version draws from the first mate's library at
+ * panel built for another version draws from the GM's library at
  * that version's own host instead (`FRAME_LIB_VERSION_HOST_PREFIX`), pinned
- * the same two ways by the pins the first mate's answer names.
+ * the same two ways by the pins the GM's answer names.
  *
  * The file names are the contract between the build, the compiler (which
  * rewrites an added panel's host imports to these URLs) and the shell.
@@ -31,8 +31,8 @@ export const FRAME_LIB_HOST = "lib";
 
 /**
  * The host prefix of another version's panel library, which a window on a
- * different version from its first mate serves for a panel built for the
- * first mate's (docs/view.md, "Panels in every window"): the rest of the
+ * different version from its GM serves for a panel built for the
+ * GM's (docs/view.md, "Panels in every window"): the rest of the
  * host is 16 hex of the SHA-256 of that version, minted by the main process
  * (`frameMounts.ts`), so each version has a site of its own and none is
  * `lib/`, whose files only this build made.

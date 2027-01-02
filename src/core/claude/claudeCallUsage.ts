@@ -1,4 +1,4 @@
-import type { CacheLifetime, FmEvent, FmModelUsage, FmUsage } from "@shared/events";
+import type { CacheLifetime, GmEvent, GmModelUsage, GmUsage } from "@shared/events";
 
 /** The only fields kept from a local Claude cost report; no content or identity metadata. */
 export type ClaudeCallCost = {
@@ -52,8 +52,8 @@ export class ClaudeCallUsage {
   private readonly requests = new Map<string, string>();
   private readonly waiting = new Map<string, ClaudeCallCost>();
   private readonly charged = new Set<string>();
-  private readonly live = new Map<string, FmModelUsage>();
-  private readonly queued: FmModelUsage[] = [];
+  private readonly live = new Map<string, GmModelUsage>();
+  private readonly queued: GmModelUsage[] = [];
   private readonly streams = new Map<
     string,
     {
@@ -72,7 +72,7 @@ export class ClaudeCallUsage {
   private lifetime: CacheLifetime | undefined;
 
   constructor(
-    private readonly emit: (usage: FmUsage) => void,
+    private readonly emit: (usage: GmUsage) => void,
     private readonly modelId: (model: string) => string = (model) => model,
   ) {}
 
@@ -158,7 +158,7 @@ export class ClaudeCallUsage {
     if (model !== report.model) return;
     this.waiting.delete(report.requestId);
     this.charged.add(report.requestId);
-    const part: FmModelUsage = { model, costSource: "claude" };
+    const part: GmModelUsage = { model, costSource: "claude" };
     for (const field of COUNTS) {
       const value = report[field];
       if (value !== undefined) part[field] = value;
@@ -166,7 +166,7 @@ export class ClaudeCallUsage {
     this.queued.push(part);
   }
 
-  private drain(): FmUsage[] {
+  private drain(): GmUsage[] {
     return this.queued.splice(0).map((part) => {
       const sum = this.live.get(part.model) ?? { model: part.model, costSource: "claude" };
       for (const field of COUNTS) {
@@ -178,20 +178,20 @@ export class ClaudeCallUsage {
     });
   }
 
-  private lifetimeFact(): Pick<FmUsage, "cacheLifetime"> {
+  private lifetimeFact(): Pick<GmUsage, "cacheLifetime"> {
     return this.lifetime ? { cacheLifetime: this.lifetime } : {};
   }
 
   /** Consume the ordinary turn delta, charging only what local reports did not already record. */
-  settle(events: FmEvent[], cumulative?: ReadonlyMap<string, { costUsd?: number }>): FmEvent[] {
+  settle(events: GmEvent[], cumulative?: ReadonlyMap<string, { costUsd?: number }>): GmEvent[] {
     const end = events.find((event) => event.type === "turn_end");
     // Return result-boundary charges to the caller, rather than emitting
     // them during normalization: a failed result must announce its failure
-    // before any turn_end reaches the first mate's runaway guard.
-    const queued: FmEvent[] = end
+    // before any turn_end reaches the GM's runaway guard.
+    const queued: GmEvent[] = end
       ? this.drain().map((usage) => ({ type: "turn_end", taskId: end.taskId, usage }))
       : [];
-    const settled = events.map((event): FmEvent => {
+    const settled = events.map((event): GmEvent => {
       if (event.type !== "turn_end" || !event.usage) return event;
       if (!event.usage.models || this.live.size === 0)
         return { ...event, usage: { ...event.usage, ...this.lifetimeFact() } };
@@ -224,7 +224,7 @@ export class ClaudeCallUsage {
         .filter((part) => COUNTS.some((field) => (part[field] ?? 0) > 0));
       const { usage: _usage, ...end } = event;
       if (parts.length === 0) return end;
-      const usage: FmUsage = { models: parts };
+      const usage: GmUsage = { models: parts };
       for (const part of parts)
         for (const field of COUNTS) {
           if (part[field] !== undefined) usage[field] = (usage[field] ?? 0) + part[field];

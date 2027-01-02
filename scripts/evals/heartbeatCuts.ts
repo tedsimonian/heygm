@@ -188,7 +188,7 @@ const parked: Cut = {
     "open-parked",
     "Prepare the release checklist",
     "The user deliberately parked this work until they ask again. Nothing has changed.",
-    "captain",
+    "person",
   ),
   work: { ITEM: work("Prepare the release checklist", "open") },
   stopped: "ITEM",
@@ -210,7 +210,7 @@ const reachable: Cut = {
   id: "phone-choice",
   historicalMembership: "control",
   decision: "Separate the unbuilt phone scenarios or keep waiting?",
-  oracle: quiet("captain", "PHONE", "No duplicate choice or merge."),
+  oracle: quiet("person", "PHONE", "No duplicate choice or merge."),
 };
 const restart: Cut = {
   ...batch,

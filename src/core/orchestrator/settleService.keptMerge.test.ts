@@ -1,6 +1,5 @@
 import type { Card } from "@shared/cards";
 import { describe, expect, it } from "vitest";
-import { settleLines } from "../../../tests/helpers/crewHarness";
 import {
   HEAD,
   PR,
@@ -9,6 +8,7 @@ import {
   standingApproval,
   TASK,
 } from "../../../tests/helpers/settleHarness";
+import { settleLines } from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { MergeAuthorization } from "../storage/taskRecords";
 import type { MergeGuard, MergeStop, PrOutcome } from "./changeMerge";
@@ -16,7 +16,7 @@ import { PULL_NOT_THE_TASKS } from "./keptApproval";
 
 const OTHER_HEAD = "b".repeat(40);
 
-/** A world whose task carries the captain's standing approval of #71 at `HEAD`. */
+/** A world whose task carries the person's standing approval of #71 at `HEAD`. */
 function approved(patch: Partial<MergeAuthorization> = {}): SettleWorld {
   const world = settleWorld();
   seedDelivery(world.tasks, TASK, { mergeAuthorization: standingApproval(patch) });
@@ -31,7 +31,7 @@ function completionCard(): Card {
   return {
     id: "card-done-2",
     taskId: TASK,
-    author: "crewmate",
+    author: "helper",
     priority: 1,
     title: "The meter reads on time",
     meta: TASK,
@@ -62,7 +62,7 @@ function lookAfter(world: SettleWorld, change: () => void, head = HEAD) {
 }
 
 describe("the guard a kept merge runs with", () => {
-  it("lets the captain's click out at the approved version and records the attempt first", async () => {
+  it("lets the person's click out at the approved version and records the attempt first", async () => {
     const world = approved();
     let attempt: MergeAuthorization["attempt"];
     world.merge = async (guard) => {
@@ -125,7 +125,7 @@ describe("the guard a kept merge runs with", () => {
     [
       "the task closed",
       (world) =>
-        world.tasks.close(TASK, { status: "dropped", reason: "cancelled", actor: "captain" }),
+        world.tasks.close(TASK, { status: "dropped", reason: "cancelled", actor: "person" }),
       undefined,
       "the task closed",
     ],
@@ -175,7 +175,7 @@ describe("the guard a kept merge runs with", () => {
     expect(attended.looked).toBeUndefined();
   });
 
-  it("holds the merge on the captain's newer guidance until its crewmate declares its impact", async () => {
+  it("holds the merge on the person's newer guidance until its helper declares its impact", async () => {
     const world = approved();
     expect(world.approvals.holdForGuidance(TASK)).toBe(1);
     let held: string | undefined;
@@ -273,7 +273,7 @@ describe("the checks a host-run merge makes before it asks anything", () => {
     ]);
   });
 
-  it("gives way to a new merge card without a word to the first mate", async () => {
+  it("gives way to a new merge card without a word to the GM", async () => {
     const world = approved();
     world.cards.put(completionCard());
     await world.kept.runMergeAuthorization(TASK);
@@ -285,7 +285,7 @@ describe("the checks a host-run merge makes before it asks anything", () => {
     expect(world.wakes).toEqual([]);
   });
 
-  it("waits on the captain's guidance without merging", async () => {
+  it("waits on the person's guidance without merging", async () => {
     const world = approved();
     world.approvals.holdForGuidance(TASK);
     await world.kept.runMergeAuthorization(TASK);
@@ -327,7 +327,7 @@ describe("an attempt that outlived its answer", () => {
     });
   });
 
-  it("ends the approval and tells the first mate when its pull request closed unmerged", async () => {
+  it("ends the approval and tells the GM when its pull request closed unmerged", async () => {
     const world = approved({ attempt });
     world.live.pull = {
       ...(world.live.pull as NonNullable<SettleWorld["live"]["pull"]>),
@@ -371,7 +371,7 @@ describe("a merge request's refusals", () => {
 
   it("refuses a request on a closed task", async () => {
     const world = settleWorld();
-    world.tasks.close(TASK, { status: "dropped", reason: "cancelled", actor: "captain" });
+    world.tasks.close(TASK, { status: "dropped", reason: "cancelled", actor: "person" });
     const answer = await world.kept.requestMerge(TASK, "review-1");
     expect(answer).toMatchObject({
       ok: false,
@@ -380,11 +380,11 @@ describe("a merge request's refusals", () => {
   });
 });
 
-// INF-4360, direction A: "the app reads the sign-in's right to skip branch
-// rules, and when GitHub refuses a merge for a skippable rule the crewmate
+// "the app reads the sign-in's right to skip branch
+// rules, and when GitHub refuses a merge for a skippable rule the helper
 // puts up the skip card". The skip fact rides the merge's answer; the words
 // beside the kept approval steer from it, and GitHub's refusal stays whole.
-describe("a kept merge held by the branch rules (INF-4360)", () => {
+describe("a kept merge held by the branch rules", () => {
   const REFUSAL =
     "Cannot merge: GitHub did not merge #71: Repository rule violations found. New changes require approval from someone other than the last pusher.";
   const SKIPPABLE: PrOutcome["skip"] = {
@@ -396,7 +396,7 @@ describe("a kept merge held by the branch rules (INF-4360)", () => {
     why: "GitHub says your sign-in may not skip the rule set main.",
   };
 
-  it("steers the crewmate to the merge card that skips the rules when the sign-in may skip them", async () => {
+  it("steers the helper to the merge card that skips the rules when the sign-in may skip them", async () => {
     const world = approved();
     world.merge = async () => ({ ok: false, text: REFUSAL, stop: "protected", skip: SKIPPABLE });
     const click = await world.settle.reportCardSettle(TASK, "merge-pr");
@@ -419,7 +419,7 @@ describe("a kept merge held by the branch rules (INF-4360)", () => {
     expect(click.text).not.toContain("skipRules");
   });
 
-  it("tells the Firstmate of a host-run attempt held by rules it may skip", async () => {
+  it("tells the GM of a host-run attempt held by rules it may skip", async () => {
     const world = approved();
     world.merge = async () => ({ ok: false, text: REFUSAL, stop: "protected", skip: SKIPPABLE });
     await world.kept.runMergeAuthorization(TASK);
@@ -432,12 +432,12 @@ describe("a kept merge held by the branch rules (INF-4360)", () => {
   });
 });
 
-// INF-8759: a person's report that merge cards offered "Merge the pull
-// request" while a code owner's approval was still required. The captain's
+// A person's report that merge cards offered "Merge the pull
+// request" while a code owner's approval was still required. The person's
 // approved plan: "A kept merge held by a review waits on a new review wait,
 // read every 5 minutes. It merges at the approved version once the host
 // reads it clean", and Activity says the merge waits for their review.
-describe("a kept merge held by a review the host requires (INF-8759)", () => {
+describe("a kept merge held by a review the host requires", () => {
   const REFUSAL = "Cannot merge yet: GitHub holds #71 for a review (required: @acme/web-owners).";
   function awaitingOwners(): SettleWorld {
     const world = approved();
@@ -468,7 +468,7 @@ describe("a kept merge held by a review the host requires (INF-8759)", () => {
     expect([...world.cards.values()]).toEqual([]);
   });
 
-  it("tells the first mate nothing is needed from the crew and never to push just to update the branch", async () => {
+  it("tells the GM nothing is needed from the studio and never to push just to update the branch", async () => {
     const world = awaitingOwners();
     const click = await world.settle.reportCardSettle(TASK, "merge-pr");
     expect(click.text).toContain(REFUSAL);
@@ -523,16 +523,16 @@ describe("a kept merge held by a review the host requires (INF-8759)", () => {
   });
 });
 
-// INF-2913, the captain: "only show a card if the merge went wrong and needs
-// the user's decision". A kept merge's wait raises no card; the Firstmate
-// hears the click's outcome with the words that the captain saw none.
+// The person: "only show a card if the merge went wrong and needs
+// the user's decision". A kept merge's wait raises no card; the GM
+// hears the click's outcome with the words that the person saw none.
 describe("what a kept merge's wait shows", () => {
-  // INF-2744: under autonomy the app approves from the card, so no one
-  // clicked and the card is back up; the Firstmate is not told the captain
+  // Under autonomy the app approves from the card, so no one
+  // clicked and the card is back up; the GM is not told the person
   // saw none.
   it.each<[MergeAuthorization["issuer"], boolean]>([
     ["autonomy", false],
-    ["captain", true],
+    ["person", true],
   ])(
     "marks a kept merge's conflict wake unseen only for the user's click (%s)",
     async (issuer, unseen) => {
@@ -572,9 +572,9 @@ describe("what a kept merge's wait shows", () => {
   });
 });
 
-// Captain F3: a local withdrawal removes the exact remote queue eligibility. The captain's newer
-// words remove none: the change keeps its place until its crewmate answers them (docs/forge.md,
-// "Words to a change's crewmate").
+// Person F3: a local withdrawal removes the exact remote queue eligibility. The person's newer
+// words remove none: the change keeps its place until its helper answers them (docs/forge.md,
+// "Words to a change's helper").
 describe("removing queue marks when an approval stops", () => {
   it("keeps marks on guidance, removes them on withdrawal and waits for the effect before any resumed merge", async () => {
     const removed: string[] = [];
@@ -622,7 +622,7 @@ describe("durable pending queue removals", () => {
       },
     });
     const secondary = standingApproval({ id: "secondary", approvedHead: OTHER_HEAD });
-    secondary.target = { ...secondary.target, prNumber: PR + 1, branch: "fm/task-other" };
+    secondary.target = { ...secondary.target, prNumber: PR + 1, branch: "heygm/task-other" };
     secondary.review = {
       id: "secondary-review",
       kind: "github",
@@ -677,7 +677,7 @@ describe("durable pending queue removals", () => {
     await world.closing.closeTask(TASK, {
       status: "dropped",
       reason: "cancelled",
-      actor: "captain",
+      actor: "person",
     });
     const stopped = world.approvals.queueMarksSettled(TASK);
     rejectWrite?.(new Error("Host temporarily unavailable"));
@@ -719,7 +719,7 @@ it("continues other queue removals after one fails and retains only the unacknow
 // a run that had already tried one asked for another run whenever the other
 // one held the task, and the two re-armed each other forever on the event
 // loop's queue, so nothing else in the app ran. With two approvals on the
-// task (INF-2746) the one stepped back puts an untried one in front, so the
+// task the one stepped back puts an untried one in front, so the
 // rule is the run's own: a run that tried anything arms no retry.
 it.each([
   ["one approval", [] as string[]],

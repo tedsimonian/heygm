@@ -24,7 +24,7 @@ import { PhoneDoor } from "./phoneDoor";
 import { shellWord } from "./shellWord";
 
 /**
- * INF-1183, the captain's approved plan "join a home from the iOS app by SSH
+ * The person's approved plan "join a home from the iOS app by SSH
  * address" (Macs and Linux homes in this build): the fixed commands a phone
  * runs over SSH, for real - each login shell this computer has running the
  * command line as sshd hands it over, the system's curl, and the door the
@@ -80,7 +80,7 @@ async function openHome(data: string, listening: () => Promise<void> = NO_CONNEC
 }
 
 /**
- * INF-1390: a connection that listens only once the test lets it, writing
+ * A connection that listens only once the test lets it, writing
  * each step into `order`, so a test sees the door wait for it and answer after.
  */
 function heldConnection(order: string[]) {
@@ -167,7 +167,7 @@ describe("the phone's link command", () => {
     expect(parsePairingLink(again[2] ?? "").code).not.toBe(link.code);
   });
 
-  // INF-1390: the phone tries its link the moment the command answers, once on each address, and
+  // The phone tries its link the moment the command answers, once on each address, and
   // says the computer is out of reach when refused; on a loaded home the connection listened after.
   it("answers the phone's link only once the connection listens for it", async () => {
     const home = scratchDir("heygm-phone-door-home-");
@@ -285,7 +285,7 @@ describe("the phone's link command", () => {
 });
 
 /**
- * INF-1827's accepted plan, "Join by its address" at a computer's first
+ * An accepted plan, "Join by its address" at a computer's first
  * launch: the one fixed command that computer runs over SSH, as each login
  * shell runs the line its ssh sends, asking the open HeyGM's door for a
  * computer link, the request `heygm link` makes.
@@ -378,7 +378,7 @@ describe("the computer link command", () => {
 });
 
 /**
- * INF-1228's approved plan, piece 3: "`heygm link` prints a link for
+ * An approved plan, piece 3: "`heygm link` prints a link for
  * another computer or a code for a phone". The command asks this door, with
  * its key, for either kind of link (docs/run.md, "A link by command").
  */
@@ -415,7 +415,7 @@ describe("the door's answer to heygm link", () => {
     expect(new Set(codes).size).toBe(2);
   });
 
-  // INF-1390: the computer or phone the link is for may use it at once, as the phone's own does.
+  // The computer or phone the link is for may use it at once, as the phone's own does.
   it("answers a link only once the connection listens for it", async () => {
     const data = scratchDir("heygm-link-door-data-");
     const order: string[] = [];

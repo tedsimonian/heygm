@@ -54,7 +54,7 @@ vi.mock("../homeMove/record", async (importOriginal) => {
 
 /**
  * Copies that reach each other (docs/devices.md, "Copies that reach each
- * other"), from the captain's ask that every computer keeping a copy can
+ * other"), from the person's ask that every computer keeping a copy can
  * reach the others, so a takeover is possible: each computer here is a
  * keeper and its peers wired as a computer that runs work wires them, given
  * its copy through the home's own orders, listening on loopback.
@@ -87,7 +87,7 @@ async function computer(
   access = new CopyAccess(),
 ): Promise<Computer> {
   const workDir = scratchDir("heygm-copy-peers-");
-  const own = createKeyIdentity("Firstmate device");
+  const own = createKeyIdentity("GM device");
   const deviceId = randomUUID();
   const port = await claimedPort();
   const logged: string[] = [];
@@ -111,7 +111,7 @@ async function computer(
     onCopy: (what) => peers.copyChanged(what),
   });
   peers.start();
-  // The home's hello, as when the captain names it to keep a copy.
+  // The home's hello, as when the person names it to keep a copy.
   const hello = standbyHelloSchema.parse(await keeper.answer(STANDBY_HELLO_ORDER, []));
   return {
     workDir,
@@ -354,7 +354,7 @@ describe("copies that reach each other", () => {
   });
 
   it("listens at its addresses once they can be read again, after reading them failed", async () => {
-    const own = createKeyIdentity("Firstmate device");
+    const own = createKeyIdentity("GM device");
     const logged: string[] = [];
     // As os.networkInterfaces() throws when the system cannot list them.
     let failing = true;
@@ -410,7 +410,7 @@ describe("copies that reach each other", () => {
     ).join("\n");
     const files = {
       ...record([{ computer: mini }, { computer: studio }]),
-      "crewmates/t1/transcript.jsonl": transcript,
+      "helpers/t1/transcript.jsonl": transcript,
     };
     await fullCopy(mini, record([{ computer: mini }, { computer: studio }]));
     await fullCopy(studio, files, 9);
@@ -443,12 +443,12 @@ describe("copies that reach each other", () => {
       from = page.next;
     }
     expect(listed.files.map((file) => file.path)).toEqual(Object.keys(files).sort());
-    const wanted = listed.files.find((file) => file.path === "crewmates/t1/transcript.jsonl");
+    const wanted = listed.files.find((file) => file.path === "helpers/t1/transcript.jsonl");
     expect(wanted?.size).toBe(Buffer.byteLength(transcript));
     const pieces: Buffer[] = [];
     for (let offset = 0; offset < (wanted?.size ?? 0); ) {
       const { data } = (await mini.peers.ask(studio.deviceId, COPY_PIECE_ORDER, [
-        { path: "crewmates/t1/transcript.jsonl", offset },
+        { path: "helpers/t1/transcript.jsonl", offset },
       ])) as { data: string };
       const bytes = Buffer.from(data, "base64");
       pieces.push(bytes);
@@ -459,7 +459,7 @@ describe("copies that reach each other", () => {
 
     await expect(
       mini.peers.ask(studio.deviceId, COPY_PIECE_ORDER, [
-        { path: "crewmates/../../peers.json", offset: 0 },
+        { path: "helpers/../../peers.json", offset: 0 },
       ]),
     ).rejects.toThrow();
   });
@@ -485,7 +485,7 @@ describe("copies that reach each other", () => {
     const pc = await computer("Windows PC", 1, undefined, access);
     const files = {
       ...record([{ computer: mini }, { computer: pc }]),
-      "crewmates/t1/transcript.jsonl": '{"line":1}\n',
+      "helpers/t1/transcript.jsonl": '{"line":1}\n',
     };
     await fullCopy(mini, record([{ computer: mini }, { computer: pc }]));
     await fullCopy(pc, files, 9);
@@ -515,7 +515,7 @@ describe("copies that reach each other", () => {
       events.length = 0;
       const writeRequested = deferred<void>();
       access.onWriteRequested = writeRequested.resolve;
-      const newer = fullCopy(pc, { ...files, "crewmates/t1/transcript.jsonl": '{"line":2}\n' }, 10);
+      const newer = fullCopy(pc, { ...files, "helpers/t1/transcript.jsonl": '{"line":2}\n' }, 10);
       // The keeper has asked to write, but the hash still holds the read lock.
       await Promise.race([writeRequested.promise, newer]);
       const beforeRelease = [...events];
@@ -538,7 +538,7 @@ describe("copies that reach each other", () => {
       return channel === STANDBY_PHONE_OFFER ? { copyAt: 1_763_000_000_000 } : { state: "started" };
     });
     const studio = await computer("Mac Studio");
-    const phone = createKeyIdentity("Firstmate device");
+    const phone = createKeyIdentity("GM device");
     const phoneId = randomUUID();
     const files = record([{ computer: mini }, { computer: studio }]);
     // The home's list names the phone as a view, and its hello said it is a phone.

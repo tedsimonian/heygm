@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// INF-589 item 15: one reading column, centred, holds the card, its pager, the message box, Tasks and Activity on any width.
+/// One reading column, centred, holds the card, its pager, the message box, Tasks and Activity on any width.
 enum PhoneColumn {
     /// The column with its gutters: the card stage's own 560 points.
     static let width: CGFloat = 560
@@ -8,13 +8,13 @@ enum PhoneColumn {
     static let inside: CGFloat = width - 2 * PhoneTheme.space4
 }
 
-/// INF-589 item 17: an iPhone on its side gives the card the height, so the shell keeps only what reading it needs.
+/// An iPhone on its side gives the card the height, so the shell keeps only what reading it needs.
 /// Native compact height identifies it, not a keyboard shrinking the window.
 @MainActor func phoneOnItsSide(_ vertical: UserInterfaceSizeClass?) -> Bool {
     UIDevice.current.userInterfaceIdiom == .phone && vertical == .compact
 }
 
-/// INF-1208's direction A: the layout follows the room the window has, never the kind of device. iPhone Duo is a phone
+/// The layout follows the room the window has, never the kind of device. iPhone Duo is a phone
 /// to the code in every pose, yet open it has the room of a small iPad.
 enum PhoneLayout {
     /// The Mac's cardPlacement rule in points: regular and unspecified cards yield to a docked stage down to 560;
@@ -62,7 +62,7 @@ enum PhoneLayout {
     /// column's own space, each with Apple's margins, and the column's width. The card and the message box take the wider
     /// side of the fold, so neither crosses it; a fold across the window, or one outside the column, moves nothing.
     /// `PhonePagesLayout` works it out from the workspace's one fold reading as it places each part, so no part reads the
-    /// fold in its own frame and moves itself by it, which never settled when a frame fell on a third of a point (INF-4838).
+    /// fold in its own frame and moves itself by it, which never settled when a frame fell on a third of a point.
     static func keepOff(folds: [CGRect], width: CGFloat) -> FoldInset {
         var inset = FoldInset()
         for fold in folds where fold.height > fold.width && fold.maxX > 0 && fold.minX < width {
@@ -89,17 +89,17 @@ enum PhoneLayout {
     }
 
     /// Where the page left of a fold running down the window ends, when that fold stands past the sidebar's usual share;
-    /// none on a window with no such fold. INF-1208's direction C opens a record in the panel's place on that page.
+    /// none on a window with no such fold. An earlier task opens a record in the panel's place on that page.
     static func foldPage(width: CGFloat, folds: [CGRect]) -> CGFloat? {
         let share = min(320, width * 0.32)
         return folds.filter { $0.height > $0.width && $0.minX > share && $0.maxX < width }.map(\.minX).min()
     }
 }
 
-/// INF-1208's direction A: whether a keyboard-will-show or did-show notice brings a keyboard on screen. When an iPhone
+/// Whether a keyboard-will-show or did-show notice brings a keyboard on screen. When an iPhone
 /// Duo turns, or its window moves between its displays, iOS posts one though no keyboard comes: its keyboard frame has no
-/// height, or, once a keyboard has shown in the other pose, it carries that keyboard's frame into the turned window
-/// (INF-5183), and no will-hide follows either. The Done button and the message box's keyboard flag leave such a notice
+/// height, or, once a keyboard has shown in the other pose, it carries that keyboard's frame into the turned window,
+/// and no will-hide follows either. The Done button and the message box's keyboard flag leave such a notice
 /// alone: a keyboard comes with height, and only for something that takes text. A notice with no frame is believed.
 @MainActor func phoneKeyboardArrives(_ note: Notification, takesText: Bool = phoneFocusTakesText()) -> Bool {
     guard takesText else { return false }
@@ -110,7 +110,7 @@ enum PhoneLayout {
 extension View {
     /// The software keyboard coming and going, for the Done button and the message box's keyboard flag, which follow it
     /// alike: a will-show or did-show notice brings it when `phoneKeyboardArrives`, and a will-hide takes it away.
-    /// INF-10756: the did-show counts as much as the will-show. When a key from an attached hardware keyboard brings the
+    /// The did-show counts as much as the will-show. When a key from an attached hardware keyboard brings the
     /// hidden keyboard back, iOS 27 can post the will-show with no height and only the did-show after it with the
     /// keyboard's height (phone run 48124849302), so reading will-shows alone left Done away with the keyboard up.
     /// A test posts its notices to a center of its own, since UIKit and the app's own windows would take them for a
@@ -143,7 +143,7 @@ extension UIView {
 extension UIResponder {
     /// Whether this responder takes text while it holds the keyboard's focus. A tap anywhere on a web page gives the focus
     /// to WebKit's own view, a text input whether or not a field in the page holds the page's focus, and it answers which
-    /// through `isEditable`. INF-10207: TestFlight run 48521035203's fold journey tapped a card's words, and the Duo's side
+    /// through `isEditable`. TestFlight run 48521035203's fold journey tapped a card's words, and the Duo's side
     /// turn then carried the book's keyboard into the turned window for that view; read as a field, it kept Done up with no
     /// keyboard. A text input that does not answer `isEditable` takes text.
     var phoneTakesText: Bool {
@@ -152,10 +152,10 @@ extension UIResponder {
     }
 }
 
-/// INF-3468, the captain: "have a little margin between the focused textbox and the bottom edge of the card".
+/// The person: "have a little margin between the focused textbox and the bottom edge of the card".
 enum PhoneTyping {
     /// The room under a card's text box that holds the keyboard: 16 points, the same as the box's inset from the card's
-    /// sides (the captain's pick).
+    /// sides (the person's pick).
     static let margin = PhoneTheme.space4
 }
 
@@ -174,7 +174,7 @@ extension TextFieldStyle where Self == PhoneFieldStyle {
 }
 
 /// The Mac's input: one shape holding its field and send arrow, a pill at one line and a rounded rectangle taller.
-/// Floating at the foot it is native glass on iOS 26, its corners concentric with the screen's (INF-944 item 4);
+/// Floating at the foot it is native glass on iOS 26, its corners concentric with the screen's;
 /// elsewhere it is the app's field fill and hairline.
 private struct PhoneInputSurface: ViewModifier {
     let floating: Bool
@@ -199,13 +199,13 @@ extension View {
 }
 
 extension SensoryFeedback {
-    /// INF-589 item 12: the one soft tap when something is sent, a task starts or stops, or the computer comes back.
+    /// The one soft tap when something is sent, a task starts or stops, or the computer comes back.
     static let phone = SensoryFeedback.impact(flexibility: .soft)
 }
 
 extension View {
     /// A sheet's title, inline in the app's own type, drawn as the joined computer's name is.
-    /// INF-1208's direction C: every sheet's page with a title asks for the one-row bar from inside its navigation stack,
+    /// Every sheet's page with a title asks for the one-row bar from inside its navigation stack,
     /// where the bar it draws reads the ask.
     func phoneTitle(_ title: String) -> some View {
         navigationTitle(title).navigationBarTitleDisplayMode(.inline).phoneOneRowBar().toolbar {
@@ -231,16 +231,16 @@ private struct PhoneSheetSurface: ViewModifier {
     }
 }
 
-/// INF-944 item 5, the captain's pick on INF-945: a card's choices in the Mac's row.
-/// INF-1312: every button of the phone's own screens takes this shape too; none fills the width.
+/// The person's pick on an earlier task: a card's choices in the Mac's row.
+/// Every button of the phone's own screens takes this shape too; none fills the width.
 /// Rounded rectangles at the Mac's size, the default filled with the accent, a danger choice in a red outline,
 /// the rest in a hairline outline. Each is drawn about 37 points tall inside a 44-point touch area.
 struct PhoneChoiceStyle: ButtonStyle {
-    /// INF-1524: `muted` is the Mac's default choice while a required question waits, drawn quiet until it is answered.
-    /// INF-5448's plan: every choice is drawn `muted` while the card's reply types.
+    /// `muted` is the Mac's default choice while a required question waits, drawn quiet until it is answered.
+    /// A plan: every choice is drawn `muted` while the card's reply types.
     enum Kind { case primary, secondary, danger, muted }
     let kind: Kind
-    /// INF-1524: on a past card, the choice that was made keeps full contrast with an accent edge, as on the Mac.
+    /// On a past card, the choice that was made keeps full contrast with an accent edge, as on the Mac.
     var chosen = false
     /// The button a call's voice got ready: a ring just outside the button, as the Mac's window draws it, so it shows
     /// on the accent-filled default too, which an edge of the same accent would vanish into.
@@ -343,7 +343,7 @@ struct PhoneCaptionLinks<Caption: View, Links: View>: View {
     }
 }
 
-/// INF-1312: a list of rows where a choice is a way in or a thing to pick rather than a decision.
+/// A list of rows where a choice is a way in or a thing to pick rather than a decision.
 /// The rows sit on the panel fill inside a hairline, as the Mac draws a list, with a hairline between them.
 struct PhoneList<Content: View>: View {
     @ViewBuilder let content: Content

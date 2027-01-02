@@ -12,12 +12,12 @@ import {
 } from "./appDataWatch";
 
 /**
- * INF-1217, direction A (the captain chose "Build A: fewer searches,
- * explain and record"): a crewmate's search that makes macOS ask about
+ * Direction A (the person chose "Build A: fewer searches,
+ * explain and record"): a helper's search that makes macOS ask about
  * other apps' data is recorded on its task, which shows it waits on macOS.
  *
  * The fixture is this Mac's own privacy log as `log show --style ndjson`
- * printed it on 2026-10-24 at 12:53 PM, when INF-1169's `find /` reached
+ * printed it on 2026-10-24 at 12:53 PM, when an earlier task's `find /` reached
  * other apps' data: a Full Disk Access request macOS refused by policy
  * (4855.319), then an app-data request answered at once (4855.321). Only
  * the home folder's name is changed.
@@ -29,9 +29,9 @@ const LOG = readFileSync(
   .split("\n")
   .filter(Boolean);
 
-/** The app's process and the crewmate's, as that log names them. */
+/** The app's process and the helper's, as that log names them. */
 const APP = 58701;
-const CREWMATE = 35236;
+const HELPER = 35236;
 
 /** The app-data request's lines, in the order tccd wrote them. */
 const APP_DATA = LOG.filter((line) => line.includes("msgID=4855.321,"));
@@ -90,8 +90,8 @@ describe("reading macOS's privacy log", () => {
         request: "4855.321",
         responsible: APP,
         startedBy: "/Applications/HeyGM.app/Contents/MacOS/HeyGM",
-        accessing: CREWMATE,
-        program: "/Users/captain/.local/share/claude/versions/2.1.309",
+        accessing: HELPER,
+        program: "/Users/person/.local/share/claude/versions/2.1.309",
       },
       // The subject line names no process and no answer.
       undefined,
@@ -115,7 +115,7 @@ describe("the privacy watch", () => {
   it("writes that a task waits on macOS while its question is open, then that macOS has the answer", async () => {
     const { subject, notes, asked, look } = watch();
     for (const line of withoutResult(APP_DATA)) subject.heard(line);
-    expect(asked).toEqual([CREWMATE]);
+    expect(asked).toEqual([HELPER]);
     await look();
     expect(notes).toEqual([
       {
@@ -172,7 +172,7 @@ describe("the privacy watch", () => {
     expect(noTask.notes).toEqual([]);
   });
 
-  // INF-3307 audit: a task's "Waiting on macOS" line never got a closing line
+  // An earlier task audit: a task's "Waiting on macOS" line never got a closing line
   // once the log reader ended, so it stood as the task's Now for good.
   it("closes a task's waiting line when the log reader ends with its question still open", async () => {
     const { subject, notes, look, end } = watch();
@@ -215,7 +215,7 @@ describe("the privacy watch", () => {
   });
 });
 
-// INF-17679: "stops it at once" holds only while a reader runs, so one that
+// "stops it at once" holds only while a reader runs, so one that
 // ends is begun again for every watch that listens.
 describe("one log reader for every watch", () => {
   beforeEach(() => {
@@ -290,11 +290,11 @@ describe("one log reader for every watch", () => {
 });
 
 describe("finding the task a process belongs to", () => {
-  /** The process tree of INF-1169's search: bfs under the crewmate's shell, under its Claude program. */
+  /** The process tree of an earlier task's search: bfs under the helper's shell, under its Claude program. */
   const tree: Record<number, { parent?: number; cwd?: string }> = {
     900: { parent: 899, cwd: "/" },
-    899: { parent: CREWMATE, cwd: "/" },
-    [CREWMATE]: { parent: APP, cwd: "/work/worktrees/896f57e4" },
+    899: { parent: HELPER, cwd: "/" },
+    [HELPER]: { parent: APP, cwd: "/work/worktrees/896f57e4" },
     [APP]: { parent: 1, cwd: "/" },
   };
   const reader: ProcessReader = {
@@ -318,7 +318,7 @@ describe("finding the task a process belongs to", () => {
 
   it("does not take a folder that only shares a name's start", async () => {
     await expect(
-      taskOfProcess(CREWMATE, {
+      taskOfProcess(HELPER, {
         reader,
         places: [{ taskId: "other", dir: "/work/worktrees/896f" }],
         self: APP,

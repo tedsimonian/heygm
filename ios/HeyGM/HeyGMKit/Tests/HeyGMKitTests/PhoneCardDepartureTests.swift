@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-3155, the captain: "when all the cards are already read, dismissing the current card should reveal the next one,
+/// The person: "when all the cards are already read, dismissing the current card should reveal the next one,
 /// not going back to the first. this should behave consistently on both desktop and ios". These replay the Mac's own
 /// choice for each stack (`departureIndex` with `neighboursOf`), which scripts/generate-phone-scene.ts records, so the
 /// iPhone and iPad bring up the card the Mac does.

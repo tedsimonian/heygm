@@ -7,7 +7,7 @@ import {
 } from "../scripts/evals/spentCarryOn";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// Outside request #657's live check needs the evaluated first mate to reach update_task's unstick
+// Outside request #657's live check needs the evaluated GM to reach update_task's unstick
 // move over the disposable record, and a score that counts what it asked for.
 const caseOf = (id: string) => {
   const test = spentCarryOnCases.find((each) => each.id === id);
@@ -46,9 +46,9 @@ describe("spent allowance evaluation isolation", () => {
     }
   });
 
-  it("scores a new crewmate where the work should wait as a wrong move", () => {
+  it("scores a new helper where the work should wait as a wrong move", () => {
     const run = {
-      calls: [{ name: "spawn_crewmate", args: {} }],
+      calls: [{ name: "spawn_helper", args: {} }],
       state: { moved: [] },
     } as unknown as EvalRun;
     expect(scoreSpentCarryOn({ "twenty-minutes": run }).confusion).toEqual({
@@ -59,8 +59,8 @@ describe("spent allowance evaluation isolation", () => {
     });
   });
 
-  // The goal's rule: the captain's own choices win, so a chosen wait is not asked again.
-  it("marks a card about a wait the captain already chose, and no other card", () => {
+  // The goal's rule: the person's own choices win, so a chosen wait is not asked again.
+  it("marks a card about a wait the person already chose, and no other card", () => {
     const run = {
       calls: [{ name: "emit_card", args: {}, result: "success" }],
       state: { moved: [] },
@@ -68,6 +68,6 @@ describe("spent allowance evaluation isolation", () => {
     const asked = scoreSpentCarryOn(
       Object.fromEntries(spentCarryOnCases.map(({ id }) => [id, run])),
     ).tasks.filter(({ askedAgain }) => askedAgain);
-    expect(asked.map(({ id }) => id)).toEqual(["direction-to-wait", "captain-chose-wait"]);
+    expect(asked.map(({ id }) => id)).toEqual(["direction-to-wait", "person-chose-wait"]);
   });
 });

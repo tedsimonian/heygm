@@ -13,11 +13,11 @@
 // card is read again by hand before it ships. Such a row carries `plain`:
 // true when the app's own words follow the design skill's vocabulary
 // (`copy/Vocabulary.prompt.md`), with `note` naming what was read. Only the
-// app's own words are labelled this way; the first mate and crew choose
+// app's own words are labelled this way; the GM and studio choose
 // their own words, and a card a spec scripts for its mock model measures
 // nothing about the app.
 // Each recorded card's row carries a reading (contract 4.58,
-// FI3-542): `clear` is true when the card's open prose - outside <details>,
+// PI3-542): `clear` is true when the card's open prose - outside <details>,
 // figures and code - follows the five sentence habits `CARD_AUTHORING`
 // states, and false when one is broken; `clear_note` names what broke. A
 // habit is broken by a sentence over 25 words (text in quotes or in
@@ -30,20 +30,20 @@
 // label is a reading. `clear_copy_share` scores it, and a row with no
 // `clear` is out of its denominator.
 // A recorded card whose body names a pull request carries another reading
-// (FI3-1307): `pr_links` is true when every pull request the body names -
+// (PI3-1307): `pr_links` is true when every pull request the body names -
 // by its number or by its address - is a link that opens that pull
 // request's page, and false when one is text or a link that opens nothing;
 // `pr_links_note` names which. A card whose body names none carries no
 // `pr_links`, and neither does one whose title alone names one: a title
 // holds no link. An action id that spells a number (`merge-pr55`) names no
 // pull request. `pr_link_share` scores it.
-// One more reading follows a rule for a card's words (INF-2326).
+// One more reading follows a rule for a card's words (HGM-2326).
 // `affects` is true when a card that offers, plans, proposes or reports a
 // change it made says, in its title or first few sentences, what people
 // using the project will notice or that only the build, the checks or the
 // documents change; false when it does not; absent on every other card.
 // `affects_note` says which opening. `change_effect_share` scores it.
-// One more reading follows the stakes rule INF-13270 added to
+// One more reading follows the stakes rule HGM-13270 added to
 // `CARD_AUTHORING`. `stakes` is true when a card recommending for or
 // against a change - by its words or by its default choice - says in the
 // open how serious the problem is and what people would notice, lose or
@@ -51,7 +51,7 @@
 // them; false when it does not; absent on every other card, a merge offer
 // with no default included. `stakes_note` says which words.
 // `change_stakes_share` scores it.
-// Two more readings follow the decision rules INF-2715 added to
+// Two more readings follow the decision rules HGM-2715 added to
 // `CARD_AUTHORING`. `sections` is true when a decision across several
 // sections - findings, proposals or options - asks each question in the
 // section it is about, and a choice among sections right after their
@@ -59,13 +59,13 @@
 // about; absent on every other card. `task_words` is true when a card that
 // files, queues or starts a task says file only for work left in the
 // backlog, gives work that starts by itself its moment, and, when it proposes
-// new tasks, lets the captain file or start each; false when "file" names
+// new tasks, lets the person file or start each; false when "file" names
 // work that starts, or such a decision offers neither; absent on every other
 // card. `sections_note` and `task_words_note` say which placement or which
 // words. `section_question_share` and `task_verb_share` score them.
-// Two more readings follow the card rule INF-16227 merged in
+// Two more readings follow the card rule HGM-16227 merged in
 // `CARD_AUTHORING`, and every recorded card carries both. `oriented` is true
-// when the card's title and opening tell a captain who has forgotten the
+// when the card's title and opening tell a person who has forgotten the
 // work which ask or finding it is about, in their terms, and where that work
 // stands, before its answer; false when it opens on a result, a detail or a
 // code name they must remember to place. `next_step` is true when the card
@@ -93,7 +93,7 @@
 {"key": "b68edddbd930", "clear": false, "clear_note": "four facts in one sentence", "oriented": false, "oriented_note": "opens on a code detail, with no ask it serves", "next_step": false, "next_step_note": "names no next step or owner"}
 {"key": "b31df8635062", "clear": false, "clear_note": "three facts in one sentence", "oriented": false, "oriented_note": "opens on a code detail, with no ask it serves", "next_step": false, "next_step_note": "names no next step or owner"}
 {"key": "5d304ee6f8a4", "plain": true, "note": "the app's own card when GitHub stops accepting the sign-in, with nothing waiting: GitHub is the host the person chose; sign-in, your GM, pull requests, kept on this computer", "from": "tests/e2e/forge-signin.spec.ts"}
-{"key": "2a1d07ba7c03", "clear": true, "clear_note": "", "stakes": true, "stakes_note": "Recommends waiting: the sign-in test fails one run in five, and releasing would show that to everyone who signs in.", "oriented": true, "oriented_note": "the title names the captain's question and the body says where the fix stands", "next_step": true, "next_step_note": "Crewmate 1 is already working on the fix, and Wait for the fix, then release says what follows"}
+{"key": "2a1d07ba7c03", "clear": true, "clear_note": "", "stakes": true, "stakes_note": "Recommends waiting: the sign-in test fails one run in five, and releasing would show that to everyone who signs in.", "oriented": true, "oriented_note": "the title names the person's question and the body says where the fix stands", "next_step": true, "next_step_note": "Helper 1 is already working on the fix, and Wait for the fix, then release says what follows"}
 {"key": "6a71e5af3d0c", "clear": true, "clear_note": "", "stakes": false, "stakes_note": "The title recommends a longer pause and says nothing of how serious it is or what it changes.", "oriented": false, "oriented_note": "opens on a one-line instruction with no ask it serves or state", "next_step": false, "next_step_note": "Accept says nothing about what follows"}
 {"key": "69f569af2710", "clear": true, "clear_note": "", "stakes": false, "stakes_note": "The title recommends raising the pressure and says nothing of why or what it changes.", "oriented": false, "oriented_note": "opens on a one-line instruction with no ask it serves or state", "next_step": false, "next_step_note": "Accept says nothing about what follows"}
 {"key": "1b862e1d8e12", "clear": true, "clear_note": "", "stakes": false, "stakes_note": "The title recommends keeping sage apart and says nothing of what a shared valve would risk.", "oriented": false, "oriented_note": "opens on a one-line instruction with no ask it serves or state", "next_step": false, "next_step_note": "Accept says nothing about what follows"}
@@ -115,4 +115,4 @@
 {"key": "7fa663ffa3c4", "clear": true, "clear_note": "", "oriented": false, "oriented_note": "opens on a reading's result, with no ask it serves", "next_step": false, "next_step_note": "names no next step or owner"}
 {"key": "f88fb1869b65", "clear": true, "clear_note": "", "oriented": false, "oriented_note": "opens on a reading's result, with no ask it serves", "next_step": false, "next_step_note": "names no next step or owner"}
 {"key": "e1b09dd88320", "clear": true, "clear_note": "", "oriented": false, "oriented_note": "opens on a measurement detail, with no ask it serves", "next_step": false, "next_step_note": "says a second reading can help, but not who takes it or when"}
-{"key": "b6672365ca65", "clear": true, "clear_note": "", "oriented": false, "oriented_note": "opens on the filter's result, with no ask it serves", "next_step": true, "next_step_note": "The crew can leave this check closed: names the crew's next step and owner"}
+{"key": "b6672365ca65", "clear": true, "clear_note": "", "oriented": false, "oriented_note": "opens on the filter's result, with no ask it serves", "next_step": true, "next_step_note": "The studio can leave this check closed: names the studio's next step and owner"}

@@ -1,7 +1,7 @@
 import type { Card } from "@shared/cards";
 import type { TaskView } from "@shared/tasks";
 import { type ThreadWait, threadWait, threadWaitWords } from "@shared/threadWait";
-import { useBoardTasks } from "../character/crew/useCrewBoard";
+import { useBoardTasks } from "../character/studio/useStudioBoard";
 
 /** The waiting line as the thread paints it: the wait, the held class, and its one sentence. */
 export type ThreadWaitLine = { on: ThreadWait["on"]; hold?: string; text: string };
@@ -9,7 +9,7 @@ export type ThreadWaitLine = { on: ThreadWait["on"]; hold?: string; text: string
 /**
  * The waiting line for a card (docs/card-threads.md, "The waiting line"),
  * from the card's own hold and its task's board row - the work posture and
- * the crewmate's name - so it follows the same sequenced board as the
+ * the helper's name - so it follows the same sequenced board as the
  * Tasks panel: a hold that ends, checks that finish or a turn that starts
  * change the line with no thread message.
  */

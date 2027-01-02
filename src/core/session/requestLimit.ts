@@ -3,21 +3,21 @@ import { HOME } from "@shared/deviceNames";
 import { workRequests } from "@shared/work";
 import { CHANGE_RECOVERY, changeRecoveryCheck } from "./workRecovery";
 
-/** A work request one of the app's own crewmate tools sends its home. */
+/** A work request one of the app's own helper tools sends its home. */
 type ToolRequest = keyof typeof workRequests;
 
 /**
- * How long a crewmate's request may go without progress before the home
- * answers it itself (INF-7527 part B). The slowest honest answer on the
+ * How long a helper's request may go without progress before the home
+ * answers it itself. The slowest honest answer on the
  * night that plan studied took 22 seconds; a read that never finishes held
- * two crewmates for over eleven hours.
+ * two helpers for over eleven hours.
  */
 export const REQUEST_QUIET_MS = 5 * 60_000;
 
 /** The step a request is at before its handler names one. */
 const FIRST_STEP = "starting";
 
-/** One request a crewmate's tool asked of the home, as the quiet note and crew status read it. */
+/** One request a helper's tool asked of the home, as the quiet note and studio status read it. */
 export type OpenRequest = { tool: string; step: string; since: number };
 
 /** A request the home answered itself at the limit. */
@@ -42,7 +42,7 @@ const current = new AsyncLocalStorage<{
 }>();
 
 /**
- * Names the step the current crewmate request is at; naming one is progress.
+ * Names the step the current helper request is at; naming one is progress.
  * Outside a request, such as the check watch's own read, it does nothing.
  */
 export function noteStep(step: string): void {
@@ -50,10 +50,10 @@ export function noteStep(step: string): void {
 }
 
 /**
- * The crewmate request running now, for work that waits its turn inside it, such as a write to
+ * The helper request running now, for work that waits its turn inside it, such as a write to
  * a project's batches (`BatchTurns`): `step` names its step as `noteStep` does, even once that
  * work goes on outside the request's own async context, and `signal` aborts once the home gives
- * up on the request. Outside a crewmate's request, such as the check watch's own read, none.
+ * up on the request. Outside a helper's request, such as the check watch's own read, none.
  */
 export function currentRequest():
   | { step: (step: string) => void; signal: AbortSignal }
@@ -62,7 +62,7 @@ export function currentRequest():
   return store?.running ? { step: store.step, signal: store.signal } : undefined;
 }
 
-/** A transfer moved bytes for the current crewmate request: progress, with the step unchanged. */
+/** A transfer moved bytes for the current helper request: progress, with the step unchanged. */
 export function noteProgress(): void {
   current.getStore()?.touch();
 }
@@ -109,7 +109,7 @@ export function underSignal<T>(signal: AbortSignal, work: () => Promise<T>): Pro
 }
 
 /**
- * Work inside a crewmate request that holds a marker until it settles, raced
+ * Work inside a helper request that holds a marker until it settles, raced
  * against that request's limit, so the marker's own `finally` frees it when
  * the home gives up rather than when the stuck work ends, which may be never.
  * Outside a request it is the work itself.
@@ -120,18 +120,18 @@ export function untilLimit<T>(work: () => Promise<T>): Promise<T> {
   return store?.running ? Promise.race([run, store.running.limited]) : run;
 }
 
-/** What the crewmate hears when the home gives up on a request. */
+/** What the helper hears when the home gives up on a request. */
 export function limitText(channel: ToolRequest, tool: string, step: string): string {
   const minutes = REQUEST_QUIET_MS / 60_000;
-  // i18n-exempt: an answer served to the crewmate's tool, not shown to a person
+  // i18n-exempt: an answer served to the helper's tool, not shown to a person
   if (workRequests[channel].effect === "read")
     return `${HOME.The} had no progress on this ${tool} call for ${minutes} minutes (its last step: ${step}), so it stopped waiting. It is a read, so nothing was changed. Ask for it again if you still need it.`;
-  // i18n-exempt: an answer served to the crewmate's tool, not shown to a person
+  // i18n-exempt: an answer served to the helper's tool, not shown to a person
   const [action, result] = CHANGE_RECOVERY[channel] ?? [
     "updating this task",
     "the change may already be recorded",
   ];
-  // i18n-exempt: an answer served to the crewmate's tool, not shown to a person
+  // i18n-exempt: an answer served to the helper's tool, not shown to a person
   return `${HOME.The} had no progress for ${minutes} minutes while ${action} (its last step: ${step}), so ${result}. ${changeRecoveryCheck(channel)}`;
 }
 
@@ -141,10 +141,10 @@ function scheduleTimeout(ms: number, run: () => void): () => void {
 }
 
 /**
- * The home's limit on each crewmate request (INF-7527 part B; docs/helper.md,
+ * The home's limit on each helper request (docs/work-mode.md,
  * "What a quiet turn waits on"): a request that goes `REQUEST_QUIET_MS`
  * without progress is answered here with `limitText`, whatever computer the
- * crewmate runs on, and the work behind it is left to finish or not. The
+ * helper runs on, and the work behind it is left to finish or not. The
  * limit counts from the request's start or its latest progress: a step its
  * handler named (`noteStep`) or bytes a transfer moved (`noteProgress`).
  */

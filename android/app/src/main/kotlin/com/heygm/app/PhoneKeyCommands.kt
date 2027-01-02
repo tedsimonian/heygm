@@ -39,7 +39,7 @@ enum class PhoneKeyCommand(
     FindTask(Key.F, NativeKeyEvent.KEYCODE_F, shift = true, label = { PhoneMessages.`phoneTasksFind`() }),
     FocusProject(Key.P, NativeKeyEvent.KEYCODE_P, shift = true, label = { PhoneMessages.`commandProjectFocusOpen`() }),
     ShowAllProjects(Key.P, NativeKeyEvent.KEYCODE_P, shift = true, alt = true, label = { PhoneMessages.`shellProjectShowAll`() }),
-    BrowseCrew(Key.C, NativeKeyEvent.KEYCODE_C, shift = true, label = { PhoneMessages.`commandCrewBrowse`() }),
+    BrowseStudio(Key.C, NativeKeyEvent.KEYCODE_C, shift = true, label = { PhoneMessages.`commandStudioBrowse`() }),
     Call(Key.C, NativeKeyEvent.KEYCODE_C, alt = true, label = { PhoneMessages.`phoneCallStart`() }),
     MuteCall(Key.U, NativeKeyEvent.KEYCODE_U, alt = true, label = { PhoneMessages.`phoneCallMute`() }),
     PreviousCard(Key.LeftBracket, NativeKeyEvent.KEYCODE_LEFT_BRACKET, shift = true, label = { PhoneMessages.`uiCardStackPrevious`() }),
@@ -55,7 +55,7 @@ enum class PhoneKeyCommand(
     Back(Key.LeftBracket, NativeKeyEvent.KEYCODE_LEFT_BRACKET, label = { PhoneMessages.`shellTopBarBack`() }),
     HideKeyboard(Key.K, NativeKeyEvent.KEYCODE_K, shift = true, label = { PhoneMessages.`phoneAppHideKeyboard`() }),
     Send(Key.Enter, NativeKeyEvent.KEYCODE_ENTER, label = { PhoneMessages.`phoneCommonSend`() }),
-    Stop(Key.C, NativeKeyEvent.KEYCODE_C, ctrlOnly = true, label = { PhoneMessages.`crewmateStop`() }),
+    Stop(Key.C, NativeKeyEvent.KEYCODE_C, ctrlOnly = true, label = { PhoneMessages.`helperStop`() }),
     ;
 
     /** Whether this press is the command's chord: its key with exactly its modifiers. */

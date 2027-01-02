@@ -201,7 +201,7 @@ describe("what a page's outline names on screen", () => {
     expect(pagePlaces(signUp(), viewport).map((place) => place.name)).not.toContain("Terms");
   });
 
-  it("hides a key in a known format only where the crewmate's own reads hide it", () => {
+  it("hides a key in a known format only where the helper's own reads hide it", () => {
     // An invented key in GitHub's personal token format, built here so no file holds one whole.
     const key = ["github", "pat", "11FIXTURE0INVENTED0NOT0A0KEY0000000"].join("_");
     const made = tree({

@@ -24,12 +24,12 @@ import { useShellStore } from "./store";
 import { UpdateChip, type UpdateMood, UpdateTrayBody } from "./UpdateTray";
 import { setUpdateNoticeOpen as setOpen, useUpdateState } from "./updateState";
 
-/** How often the notice reads the first mate's computer's update while nothing moves: as the quiet notice reads its own. */
+/** How often the notice reads the GM's computer's update while nothing moves: as the quiet notice reads its own. */
 const READ_EVERY_MS = 60 * 60 * 1000;
 
 /**
  * The top-right update notice on a window that controls another
- * (INF-14651's plan): it shows the first mate's computer's update, the
+ * (a plan): it shows the GM's computer's update, the
  * same line and buttons as its row in Settings → General, and this
  * computer's own step only when it needs the person. Update opens that row,
  * which reads that computer again and asks first.
@@ -161,7 +161,7 @@ export function HomeUpdateIndicator({ mac }: { mac: ViewMac }) {
   );
 }
 
-/** How the first mate's computer's update stands, as the word in the top bar says it. */
+/** How the GM's computer's update stands, as the word in the top bar says it. */
 function homeMood(update: HomeUpdate): UpdateMood {
   if (update.step === "failed") return "stopped";
   if (!homeUpdateUnderWay(update)) return "new";

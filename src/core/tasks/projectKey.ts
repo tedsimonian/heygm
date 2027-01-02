@@ -1,5 +1,5 @@
 /**
- * Project keys (captain decision D6): 2-4 uppercase alphanumerics that
+ * Project keys (person decision D6): 2-4 uppercase alphanumerics that
  * prefix every task key (`FM3K-12`, `SCR-3`). Derived from the repo name
  * when none is given; unique across projects, so a collision walks a
  * deterministic ladder instead of failing or inventing randomness. A key
@@ -59,7 +59,7 @@ export class ProjectKeyRefusal extends Error {}
 
 /**
  * The refusal of a key another project has: `removed` when that project was
- * taken off the list, or the project it was combined into (INF-5005).
+ * taken off the list, or the project it was combined into.
  */
 export function projectKeyInUseWords(
   key: string,

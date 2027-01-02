@@ -4,8 +4,8 @@ import { SOURCE_LANGUAGE } from "./i18n/languages.ts";
 import * as m from "./i18n/messages.generated.ts";
 
 /**
- * A reviewed pull request a `request_merge` card asks the captain to
- * authorize (FI3-1543). The host stores it; the agent never supplies the
+ * A reviewed pull request a `request_merge` card asks the person to
+ * authorize. The host stores it; the agent never supplies the
  * target on the click. Preparing one grants no approval and merges nothing.
  */
 
@@ -13,20 +13,20 @@ export const MERGE_REVIEW_METHODS = ["squash"] as const;
 export type MergeReviewMethod = (typeof MERGE_REVIEW_METHODS)[number];
 
 /**
- * The crew's declaration that this exact head intentionally has no checks.
+ * The studio's declaration that this exact head intentionally has no checks.
  * The host checks the head and the fresh check facts; it does not judge the
  * evidence by reading it.
  */
 export type AbsentChecksDeclaration = {
   headSha: string;
-  /** Workflow and changed-file evidence the crew judged applicable. */
+  /** Workflow and changed-file evidence the studio judged applicable. */
   evidence: string;
-  /** The local gate the crew ran at this head, and its result. */
+  /** The local gate the studio ran at this head, and its result. */
   localGate: string;
 };
 
 /**
- * One branch rule a merge past the rules may skip (FI3-1571 piece 2): the
+ * One branch rule a merge past the rules may skip: the
  * rule in plain English words, which served text and the fresh read before
  * the send compare, and the rule set that holds it, as GitHub names it.
  * `type` is GitHub's own rule type, which the card words in the reader's
@@ -89,14 +89,14 @@ export type AuthorCarefulRecord = {
 
 /**
  * Any open pull request in the task's project, whoever opened it: naming it
- * makes it one of the task's changes (INF-2490, `docs/primitives/changes.md`).
+ * makes it one of the task's changes (`docs/primitives/changes.md`).
  * A review saved before then also names whose it was; nothing reads that.
  */
 export type MergeReview = {
   id: string;
   /**
    * The managed project the pull request is in when it is not the task's
-   * own (INF-2510): open_change opened it there. Absent means the task's
+   * own: open_change opened it there. Absent means the task's
    * own project.
    */
   repoId?: string;
@@ -132,7 +132,7 @@ export type MergeReview = {
    */
   opened?: true;
   /**
-   * The review read that the captain's click puts this outside pull request
+   * The review read that the person's click puts this outside pull request
    * in line for the project's next batch instead of merging it alone
    * (docs/forge.md, "An outside pull request in a batch"): a pull request from
    * another repository onto the default branch of a batched GitHub project
@@ -146,9 +146,9 @@ export type MergeReview = {
    */
   approval?: { head: string; at: number; outcome?: "sent" | "failed" | "unknown" };
   /**
-   * A merge past the branch rules (FI3-1571 piece 2): GitHub only, squash
+   * A merge past the branch rules: GitHub only, squash
    * only. The card names every rule it may skip and every failed check;
-   * only the captain's click on that card sends it.
+   * only the person's click on that card sends it.
    */
   skips?: MergeSkips;
   /**
@@ -159,7 +159,7 @@ export type MergeReview = {
   at: number;
   /**
    * Set once a merge of this review is confirmed, so a repeat sends nothing;
-   * `by` names the captain when their own click sent it. `approved` is
+   * `by` names the person when their own click sent it. `approved` is
    * written on a merge the app sent, by that click or on its own: true when
    * the host put in the version sent, false when it put in a later push. A
    * merge found already merged has none, and neither has one an app older
@@ -173,7 +173,7 @@ export type MergeReview = {
     sha?: string;
     from?: string;
     at: number;
-    by?: "captain";
+    by?: "person";
     approved?: boolean;
   };
 };

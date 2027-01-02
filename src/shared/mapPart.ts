@@ -1,6 +1,6 @@
 /**
  * The Advanced architecture runbook's map part (`docs/runbooks.md`): a card
- * part whose JSON data block is the only thing filled. A crewmate fills it on
+ * part whose JSON data block is the only thing filled. A helper fills it on
  * a card of its own; the host fills it on a merge card from a story's map view
  * (`docs/forge.md`, "A map view").
  */

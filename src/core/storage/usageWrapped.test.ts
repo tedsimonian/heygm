@@ -14,7 +14,7 @@ import { type AppDatabase, openInMemoryDatabase } from "./db";
 import { type UsageNames, UsageStore } from "./usageStore";
 import { usageWrapped } from "./usageWrapped";
 
-// INF-8916's approved plan, part wrapped-numbers: Usage's Wrapped numbers,
+// An approved plan, part wrapped-numbers: Usage's Wrapped numbers,
 // whose rules the plan asks to be checked across generated records.
 
 const HOUR = 3_600_000;
@@ -50,7 +50,7 @@ function read(db: AppDatabase, query: UsageWrappedQuery, now: number): UsageWrap
  */
 const QUESTIONS = [
   "<p>Two options.</p>",
-  '<fieldset><legend>Look</legend><label><input type="radio" name="look" value="tiles" data-inf-recommended> Tiles</label>',
+  '<fieldset><legend>Look</legend><label><input type="radio" name="look" value="tiles" data-gm-recommended> Tiles</label>',
   '<label><input type="radio" name="look" value="ring"> Year ring</label></fieldset>',
   '<fieldset><legend>Size</legend><label><input type="radio" name="size" value="square" checked> Square</label>',
   '<label><input type="radio" name="size" value="tall"> Tall</label></fieldset>',
@@ -62,7 +62,7 @@ function decisionCard(
   id: string,
   actions: Card["actions"],
   createdAt: number,
-  author: Card["author"] = "crewmate",
+  author: Card["author"] = "helper",
 ): Card {
   return {
     id,
@@ -70,7 +70,7 @@ function decisionCard(
     author,
     priority: 30,
     title: `Pick one ${id}`,
-    meta: "crewmate",
+    meta: "helper",
     body: QUESTIONS,
     actions,
     status: "ready",
@@ -91,10 +91,10 @@ function periodStart(period: UsageWrappedQuery["period"], now: number): number {
 /**
  * One generated home: finished, dropped, running and operation tasks;
  * ledger records on several models, some priced, some on no model, some
- * for the first mate or a task the record no longer has; and cards the
- * captain answered with the recommended choice, another choice, written
+ * for the GM or a task the record no longer has; and cards the
+ * person answered with the recommended choice, another choice, written
  * words, a changed question or a pick on a question that proposed nothing,
- * beside cards a crewmate or the host closed and the host's own attention
+ * beside cards a helper or the host closed and the host's own attention
  * cards, such as a stalled task's Nudge.
  * It keeps what it did, so each expectation comes from the generator.
  */
@@ -147,7 +147,7 @@ function generatedHome(seed: number) {
   const records: { taskId: string; at: number; cost: number | null }[] = [];
   const recordCount = Math.floor(random() * 60);
   for (let index = 0; index < recordCount; index++) {
-    const taskId = pick([...taskIds, "firstmate", "gone"]);
+    const taskId = pick([...taskIds, "gm", "gone"]);
     // Bursts of responses minutes apart, as a working task makes them.
     const last = records.findLast((record) => record.taskId === taskId);
     const at =
@@ -185,7 +185,7 @@ function generatedHome(seed: number) {
     const how = pick([
       "recommended",
       "other",
-      "crewmate",
+      "helper",
       "read",
       "words",
       "question",
@@ -196,7 +196,7 @@ function generatedHome(seed: number) {
       "unproposed",
       "picked",
     ] as const);
-    cards.upsert(decisionCard(id, actions, at - HOUR, how === "host" ? "host" : "crewmate"));
+    cards.upsert(decisionCard(id, actions, at - HOUR, how === "host" ? "host" : "helper"));
     vi.useFakeTimers({ now: at, toFake: ["Date"] });
     const answers: CardAnswer[] =
       how === "words"
@@ -225,15 +225,15 @@ function generatedHome(seed: number) {
     const chosen =
       how === "other"
         ? pick(["later", "drop"])
-        : how === "crewmate"
+        : how === "helper"
           ? "script:go"
           : how === "read"
             ? "close"
             : "go";
     cards.resolve(id, chosen, answers);
     vi.useRealTimers();
-    // What the captain did to the recommendation, as the generator made it.
-    if (how === "crewmate" || how === "read" || how === "host" || !recommends) continue;
+    // What the person did to the recommendation, as the generator made it.
+    if (how === "helper" || how === "read" || how === "host" || !recommends) continue;
     answered.push({
       at,
       changed: how === "other" || how === "words" || how === "question" || how === "picked",
@@ -299,18 +299,18 @@ describe("Usage's Wrapped numbers across generated homes", () => {
         if (period === "all" && recorded[0] !== undefined)
           expect(wrapped.days[0]?.date, at).toBe(recorded[0]);
 
-        // The models' shares add up to 100 whenever any model has crew time.
+        // The models' shares add up to 100 whenever any model has studio time.
         if (wrapped.models.length > 0)
           expect(
             wrapped.models.reduce((sum, model) => sum + model.share, 0),
             at,
           ).toBe(100);
 
-        // Peak crew never counts more tasks than had a response in the period.
+        // Peak studio never counts more tasks than had a response in the period.
         const active = new Set(
           home.records.filter((r) => r.at >= from && r.taskId.startsWith("t")).map((r) => r.taskId),
         );
-        expect(wrapped.peakCrew ?? 0, at).toBeLessThanOrEqual(active.size);
+        expect(wrapped.peakStudio ?? 0, at).toBeLessThanOrEqual(active.size);
       }
       home.db.close();
     }
@@ -332,7 +332,7 @@ function dayOf(at: number): number {
 }
 
 describe("Usage's Wrapped numbers on a known record", () => {
-  it("reads the weekday, the run, crew time, peak crew and merges a person can check by hand", () => {
+  it("reads the weekday, the run, studio time, peak studio and merges a person can check by hand", () => {
     const db = openInMemoryDatabase();
     // Friday, 20 November 2026, mid-afternoon.
     const now = new Date(2026, 10, 20, 15).getTime();
@@ -380,7 +380,7 @@ describe("Usage's Wrapped numbers on a known record", () => {
       title: "Fix the axis",
       status: "idle",
       repoId: "chart",
-      branch: "fm/task-merged",
+      branch: "heygm/task-merged",
     });
     clock = now - 2 * DAY;
     seedDelivery(tasks, "merged", {
@@ -391,7 +391,7 @@ describe("Usage's Wrapped numbers on a known record", () => {
       mergedSha: "c".repeat(40),
       ci: "merged",
     });
-    tasks.close("merged", { status: "done", reason: "merged", actor: "captain" });
+    tasks.close("merged", { status: "done", reason: "merged", actor: "person" });
 
     const wrapped = read(db, { period: "30d" }, now);
     expect(wrapped.finished).toBe(5);
@@ -400,7 +400,7 @@ describe("Usage's Wrapped numbers on a known record", () => {
     expect(wrapped.bestDay).toBe(2);
     // 17, 18 and 19 November, then the merge on the 18th adds no day.
     expect(wrapped.longestRunDays).toBe(3);
-    expect(wrapped.crewMs).toBe(7 * MINUTE);
+    expect(wrapped.studioMs).toBe(7 * MINUTE);
     expect(wrapped.models).toEqual([
       {
         provider: "openai-codex",
@@ -410,7 +410,7 @@ describe("Usage's Wrapped numbers on a known record", () => {
         share: 100,
       },
     ]);
-    expect(wrapped.peakCrew).toBe(2);
+    expect(wrapped.peakStudio).toBe(2);
     expect(wrapped.tokens).toBe(4 * 1_100);
     expect(wrapped.cost).toBe(2);
     expect(wrapped.decisions).toBeUndefined();

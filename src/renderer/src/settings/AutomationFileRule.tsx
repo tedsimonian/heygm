@@ -38,9 +38,9 @@ export function FileRuleSource({ rule }: { rule: AutomationRule }) {
 }
 
 /**
- * A change to the rule's files the captain did not merge: what runs now
+ * A change to the rule's files the person did not merge: what runs now
  * beside what the file says, and Apply, which takes the change at the
- * commit shown (`inf:automation:apply`). A change that moved since is
+ * commit shown (`gm:automation:apply`). A change that moved since is
  * refused, so Apply never takes text this view did not show.
  */
 export function FileRulePending({

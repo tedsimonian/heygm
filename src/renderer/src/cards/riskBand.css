@@ -1,16 +1,16 @@
 /* The warning over a risky change (RiskBand). Dark words on a light sign in both themes. */
-.fm-risk-band {
+.gm-risk-band {
   --risk-sign: #ffc83d;
   --risk-ink: #141218;
   overflow: hidden;
   border: 2px solid var(--warn);
   border-radius: var(--radius-m);
 }
-.fm-risk-band[data-risk-band="high"] {
+.gm-risk-band[data-risk-band="high"] {
   --risk-sign: #ff8f7d;
   border-color: var(--danger);
 }
-.fm-risk-band .sign {
+.gm-risk-band .sign {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -19,31 +19,31 @@
   color: var(--risk-ink);
   font-size: var(--text-base);
 }
-.fm-risk-band svg {
+.gm-risk-band svg {
   flex: none;
   width: 22px;
   height: 20px;
   fill: var(--risk-ink);
 }
-.fm-risk-band .mark {
+.gm-risk-band .mark {
   fill: var(--risk-sign);
 }
-.fm-risk-band .fm-risk-steps {
+.gm-risk-band .gm-risk-steps {
   margin-inline-start: auto;
 }
-.fm-risk-band[data-risk-band="high"] .wrong {
+.gm-risk-band[data-risk-band="high"] .wrong {
   border-top: 8px solid;
   border-image: repeating-linear-gradient(135deg, var(--risk-ink) 0 8px, var(--risk-sign) 8px 16px)
     8;
 }
-.fm-risk-band .wrong {
+.gm-risk-band .wrong {
   display: grid;
   gap: var(--space-1);
   padding: var(--space-3);
   font-size: var(--text-sm);
   color: var(--fg-3);
 }
-.fm-risk-band ul {
+.gm-risk-band ul {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -53,7 +53,7 @@
   font-weight: 600;
   color: var(--fg-1);
 }
-.fm-risk-band p {
+.gm-risk-band p {
   margin: var(--space-1) 0 0;
   color: var(--fg-2);
 }

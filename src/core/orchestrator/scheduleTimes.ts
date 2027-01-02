@@ -6,7 +6,7 @@ import { isTimeZone, localTimeZone, nextZonedFire, wallAt, zonedInstant } from "
 /**
  * A schedule's times, pure (docs/automation.md, "A rule"): what a save
  * checks, when a rule next runs, how many occurrences a late run folds in,
- * and the schedule in the first mate's words. The Scheduler acts on them.
+ * and the schedule in the GM's words. The Scheduler acts on them.
  */
 const WEEKDAY_NAMES = [
   "Sunday",
@@ -226,7 +226,7 @@ function weekdaysText(days: readonly number[]): string {
   return servedList(names);
 }
 
-/** Words joined as the first mate reads them: "a", "a and b", "a, b and c". */
+/** Words joined as the GM reads them: "a", "a and b", "a, b and c". */
 function servedList(items: readonly string[]): string {
   return items.length > 1 ? `${items.slice(0, -1).join(", ")} and ${items.at(-1)}` : items.join("");
 }

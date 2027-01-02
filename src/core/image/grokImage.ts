@@ -1,4 +1,4 @@
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import { GROK_PROVIDER_ID } from "@shared/providers";
 import {
   IMAGE_TIMEOUT_MS,
@@ -11,7 +11,7 @@ import { readBoundedBody, requestHeaders } from "../quota/http";
 import type { SessionImage } from "../session/session";
 
 /**
- * One picture through a Grok subscription (INF-12002's approved plan;
+ * One picture through a Grok subscription (an approved plan;
  * docs/image-generation.md): one request to xAI's images endpoint, with the
  * account's own sign-in as the Grok meter reads it. Pi has no xAI picture
  * call, so the request is the app's own.
@@ -56,7 +56,7 @@ export type GrokImageOutcome = {
   picture?: string;
   failure?: ImageFailure;
   /** What the request cost, as xAI reported it. */
-  usage?: FmUsage;
+  usage?: GmUsage;
 };
 
 /** The request's body: generations with no reference, edits with up to five. */
@@ -84,7 +84,7 @@ export function grokImageBody(
 }
 
 /** A request's cost and counts as xAI's `usage` reports them. */
-export function grokUsage(usage: unknown): FmUsage | undefined {
+export function grokUsage(usage: unknown): GmUsage | undefined {
   if (!usage || typeof usage !== "object") return undefined;
   const typed = usage as Record<string, unknown>;
   const ticks = typed.cost_in_usd_ticks;
@@ -101,7 +101,7 @@ export function grokUsage(usage: unknown): FmUsage | undefined {
   };
 }
 
-/** An HTTP status, read as one of the fixed failures; xAI's own words never reach the crewmate. */
+/** An HTTP status, read as one of the fixed failures; xAI's own words never reach the helper. */
 function failureOfStatus(status: number): ImageFailure {
   if (status === 403) return "plan";
   if (status === 402 || status === 429) return "limited";

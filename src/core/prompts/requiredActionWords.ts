@@ -1,8 +1,8 @@
 /**
- * A required action's words that only declaring one needs. A crewmate is
- * served them in emit_card's `required_actions` description; the first mate
+ * A required action's words that only declaring one needs. A helper is
+ * served them in emit_card's `required_actions` description; the GM
  * reads them in its required-actions guide before declaring one
- * (`firstmateGuides.ts`), so its fixed prompt keeps only the field names, the
+ * (`gmGuides.ts`), so its fixed prompt keeps only the field names, the
  * merge sentence and the consent and story words (docs/orchestrator-contract.md,
  * "How a trim works"). One copy serves both, so the two seats never drift.
  */

@@ -85,7 +85,7 @@
   "remoteLoginNothingChangedThere": "Nic się tam nie zmieniło.",
   "remoteLoginNothingChangedThereAskAgain": "Nic się tam nie zmieniło. Poproś ponownie.",
   "remoteLoginNothingThere": "Na komputerze {device} nie było niczego twojego GM do usunięcia.",
-  "remoteLoginOtherFirstMateNext": "Usuń go u tamtego GM, a potem poproś ponownie.",
+  "remoteLoginOtherGmNext": "Usuń go u tamtego GM, a potem poproś ponownie.",
   "remoteLoginOtherSystem": "HeyGM nie może działać w systemie komputera pod adresem {address}.",
   "remoteLoginOtherSystemNext": "Wykonuje pracę na Macach oraz na komputerach z systemem Linux i procesorem x64 lub ARM64. Nic się tam nie zmieniło.",
   "remoteLoginOutOfReach": "Komputer {name} jest poza zasięgiem, więc {computer} nie może go teraz zaktualizować.",

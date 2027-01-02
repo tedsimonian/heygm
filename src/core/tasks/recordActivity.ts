@@ -20,7 +20,7 @@ import {
   verbatim,
 } from "@shared/i18n/said";
 import {
-  CREWMATE_TAB_VIA,
+  HELPER_TAB_VIA,
   type ReviewHandoffData,
   type RoundLines,
   reviewHandoffDataSchema,
@@ -28,7 +28,7 @@ import {
 import { DROP_BEFORE_START, DROPPED_BEFORE_START_SAID } from "@shared/recordDrop";
 import { withoutIntentLead } from "@shared/rigor";
 import {
-  speaksAsFirstMatesComputer,
+  speaksAsGmsComputer,
   type TaskActionLine,
   type TaskActivityLine,
   type TaskActivityRow,
@@ -126,7 +126,7 @@ export type ActivityContext = {
   keyOf?: (taskId: string) => string | undefined;
   /** The area its work is in, for its helper's name; absent while it names none (`workAreaOfTask`), when it is the random guy. */
   area?: WorkArea | undefined;
-  /** What the task's crewmate did, oldest first (`CrewActions`). */
+  /** What the task's helper did, oldest first (`StudioActions`). */
   actions?: readonly TaskActionLine[];
 };
 
@@ -136,7 +136,7 @@ type ProducedRow = Omit<TaskActivityRow, "folded"> & ProducedLine & { folded?: P
 /**
  * The record's Activity: every event of the timeline but the evidence, in
  * time order, read in plain words from typed fields only, never from the
- * words (the task popup audit, A8; FI3-1189's rule 2, "fold instead of
+ * words (the task popup audit, A8; an earlier task's rule 2, "fold instead of
  * hiding"). Nothing else is left out: a minor event folds under the next
  * row of the task's own, the one it led to, and what no row followed yet
  * folds under the newest one. `TaskDetail.events` keeps the timeline whole.
@@ -148,7 +148,7 @@ type ProducedRow = Omit<TaskActivityRow, "folded"> & ProducedLine & { folded?: P
  *   status, a close, a link, an interrupt or a failure, carries the fact
  *   (`said`), so the window words it in its own language, and so does each
  *   line this reading words itself from typed facts: the task's creation,
- *   its start, a move to another model, the captain's reply or a reply under
+ *   its start, a move to another model, the person's reply or a reply under
  *   a card, a pull request opened or merged, a close before start, the
  *   checks, a reading's tally included (`checkSnapshotTally`), and another
  *   task's event. Its `text` stays the English agents read; a line its
@@ -160,24 +160,24 @@ type ProducedRow = Omit<TaskActivityRow, "folded"> & ProducedLine & { folded?: P
  *   which it restates, and reads as its one-line summary (on the record,
  *   that line opens to the whole report);
  * - `ci`, `pr_opened` and `dispatched` read in plain words, the model by
- *   the name the captain knows it by, and so does a move to another model
+ *   the name the person knows it by, and so does a move to another model
  *   (the host's `note` naming `servedModel`);
- * - a reply the captain typed under a card reads as the captain's words
+ * - a reply the person typed under a card reads as the person's words
  *   and the card's title (`cardTitle`), not the whole message its
- *   crewmate was sent, and a reply its crewmate or Firstmate wrote there
+ *   helper was sent, and a reply its helper or GM wrote there
  *   reads as its first sentence under the card's title;
- * - a move a panel made on the captain's click says which panel
+ * - a move a panel made on the person's click says which panel
  *   (`data.panel`, docs/ui-plugins.md "A panel's cards"), and a change the
- *   captain made through `heygm-axi` says so (`data.through`,
+ *   person made through `heygm-axi` says so (`data.through`,
  *   docs/axi-commands.md, "HeyGM from your terminal"), as does one a
  *   call's voice made on the card in front (docs/live-voice.md);
- * - another task's event that concerns this one (FI3-1189's rule 1) is a
+ * - another task's event that concerns this one (an earlier task's rule 1) is a
  *   row naming that task (`from`), in its time: what happened to it, by how
  *   it stands to this one (`concernedWords`). It takes no fold, and the
  *   far end of a filing folds under it, since the filing's own note says it.
  *
- * What the crewmate did (`context.actions`, oldest first, read from its
- * kept session by `CrewActions`; FI3-1189's rule 3) folds the same way, as
+ * What the helper did (`context.actions`, oldest first, read from its
+ * kept session by `StudioActions`; an earlier task's rule 3) folds the same way, as
  * a row's `actions`: under the first of the task's own rows recorded at or
  * after it, and what no row followed yet under the newest of them.
  */
@@ -197,7 +197,7 @@ export function condenseActivity(
   const rows: ProducedRow[] = [];
   /** Folded lines waiting for the row they led to. */
   let pending: ProducedLine[] = [];
-  /** What the crewmate did, waiting for the row it led to. */
+  /** What the helper did, waiting for the row it led to. */
   let done: TaskActionLine[] = [];
   let next = 0;
   let lastCi: string | undefined;
@@ -206,7 +206,7 @@ export function condenseActivity(
   let changeUrl: string | undefined;
   const waiting = waitingSteers(events);
   for (const event of inTimeOrder(events, concerned)) {
-    // What the crewmate did by the time of this event led to it.
+    // What the helper did by the time of this event led to it.
     for (let action = actions[next]; action && action.at <= event.at; action = actions[++next]) {
       done.push(action);
     }
@@ -333,7 +333,7 @@ export function condenseActivity(
       case "dispatched": {
         // A name the person gave is shown as given; the app's own numbered one goes by its work.
         const who =
-          typeof data.assignee === "string" && !/^(?:crewmate|helper)( \d+)?$/.test(data.assignee)
+          typeof data.assignee === "string" && !/^(?:helper|helper)( \d+)?$/.test(data.assignee)
             ? data.assignee
             : undefined;
         const model =
@@ -341,8 +341,8 @@ export function condenseActivity(
         showSaid(
           who === undefined
             ? model
-              ? said("recordStartedCrewmateOnNamed", { helper, model })
-              : said("recordStartedCrewmateNamed", { helper })
+              ? said("recordStartedHelperOnNamed", { helper, model })
+              : said("recordStartedHelperNamed", { helper })
             : model
               ? said("recordStartedOn", { who, model })
               : said("recordStarted", { who }),
@@ -371,15 +371,15 @@ export function condenseActivity(
         const title = typeof data.cardId === "string" ? cardTitle(data.cardId) : undefined;
         const named = title ?? (typeof data.title === "string" ? data.title : undefined);
         const words = reportSummary(event.text) || event.text;
-        const firstmate = event.actor === "firstmate";
+        const gm = event.actor === "gm";
         showSaid(
           named
-            ? firstmate
-              ? said("recordFirstmateReplied", { title: named, words })
-              : said("recordCrewmateRepliedNamed", { helper, title: named, words })
-            : firstmate
-              ? said("recordFirstmateRepliedUntitled", { words })
-              : said("recordCrewmateRepliedUntitledNamed", { helper, words }),
+            ? gm
+              ? said("recordGmReplied", { title: named, words })
+              : said("recordHelperRepliedNamed", { helper, title: named, words })
+            : gm
+              ? said("recordGmRepliedUntitled", { words })
+              : said("recordHelperRepliedUntitledNamed", { helper, words }),
         );
         break;
       }
@@ -427,7 +427,7 @@ export function condenseActivity(
 /**
  * The steers kept on the lane for the turn after a running one, by event,
  * that no turn has delivered yet: the record says their lane rows reached
- * the session (`CrewTurns.noteKeptGuidance`, kept on a fold's `compacted`
+ * the session (`StudioTurns.noteKeptGuidance`, kept on a fold's `compacted`
  * row), and a later report or the task's
  * close ends the wait too, since nothing still waits on a turn after either.
  */
@@ -457,12 +457,12 @@ function isClosing(status: unknown): boolean {
 }
 
 /**
- * A line in the first mate's computer's own words says so (`saidHere`), for
+ * A line in the GM's computer's own words says so (`saidHere`), for
  * a computer that controls it to name that computer where the line says
- * this computer (docs/view.md, "The first mate's own words").
+ * this computer (docs/view.md, "The GM's own words").
  */
 function saidHere(event: TaskEventView): { saidHere?: true } {
-  return speaksAsFirstMatesComputer(event.actor) ? { saidHere: true } : {};
+  return speaksAsGmsComputer(event.actor) ? { saidHere: true } : {};
 }
 
 function inTimeOrder(
@@ -474,7 +474,7 @@ function inTimeOrder(
 }
 
 /**
- * Another task's event as this task's Activity reads it (FI3-1189's rule 1):
+ * Another task's event as this task's Activity reads it (an earlier task's rule 1):
  * that task by its key and how it stands to this one, then what happened
  * to it, read from typed fields only - a milestone (filed, started, a pull
  * request opened, merged, closed and why, failed), a link at its far end,
@@ -619,9 +619,9 @@ function isNews(event: TaskEventView): boolean {
 }
 
 /**
- * A reply the captain typed under a card, as the captain's words in the
+ * A reply the person typed under a card, as the person's words in the
  * steer's text (`SteerEventData.words`) and the card's title, or a line he
- * typed in the task card's Crewmate tab, as his words; undefined for any
+ * typed in the task card's Helper tab, as his words; undefined for any
  * other steer, or one recorded before the span was.
  */
 function replyWords(
@@ -636,14 +636,12 @@ function replyWords(
     return undefined;
   }
   const words = event.text.slice(from, to).trim();
-  if (event.data?.via === CREWMATE_TAB_VIA) {
+  if (event.data?.via === HELPER_TAB_VIA) {
     if (helper)
       return words
-        ? said("recordToldCrewmateNamed", { helper, words })
-        : said("recordToldCrewmateSomethingNamed", { helper });
-    return words
-      ? saidPart("recordToldCrewmate", { words })
-      : saidPart("recordToldCrewmateSomething");
+        ? said("recordToldHelperNamed", { helper, words })
+        : said("recordToldHelperSomethingNamed", { helper });
+    return words ? saidPart("recordToldHelper", { words }) : saidPart("recordToldHelperSomething");
   }
   const cardId = event.data?.cardId;
   const title = typeof cardId === "string" ? cardTitle(cardId) : undefined;
@@ -691,7 +689,7 @@ function fromLine(
 /**
  * A review handoff the host sent, as one sentence from its typed facts
  * (`SteerEventData.handoff`; docs/delivery-rigor.md, "A review handoff on
- * the record"), never the words the crewmate was sent, which the Crewmate
+ * the record"), never the words the helper was sent, which the Helper
  * tab keeps. Undefined for any other steer, or one recorded before handoffs
  * kept their facts.
  */
@@ -700,7 +698,7 @@ function handoffSaid(value: unknown, held: boolean): Said | undefined {
   if (!parsed.success) return undefined;
   const { head, lines } = parsed.data;
   const version = commitSchema.safeParse(head).success ? head.slice(0, 7) : head;
-  // A steer kept on the lane (a crew stop, a parked task, an out-of-reach
+  // A steer kept on the lane (a studio stop, a parked task, an out-of-reach
   // computer) reached no one yet, so its line never says the app sent it.
   if (held) return saidPart("recordHandoffHeld", { head: version });
   const handoff = handoffStepSaid(parsed.data, version);
@@ -751,7 +749,7 @@ function handoffStepSaid(
 
 /**
  * A move to another model, as the timeline and the feed say it
- * (`CrewServing.recordServedModel`), each model by the name the captain
+ * (`StudioServing.recordServedModel`), each model by the name the person
  * knows it by: the backend's own fallback names the model whose safeguards
  * stopped a reply.
  */
@@ -775,7 +773,7 @@ export const RESTART_RESUMED_WORDS = "Carried on by itself after the app reopene
 
 /**
  * The launch's feed line naming the tasks a quit, restart or update paused,
- * which carry on by themselves (`CrewWatch.announceCarryOn`, INF-1272).
+ * which carry on by themselves (`StudioWatch.announceCarryOn`).
  */
 export function carryOnWords(tasks: readonly { key: string; title: string }[]): string {
   const named = tasks.map((task) => `${task.key} “${task.title}”`).join(", ");
@@ -803,7 +801,7 @@ function modelMoveOf(
 }
 
 /**
- * A report's headline: the summary the crewmate gave with it, or its first
+ * A report's headline: the summary the helper gave with it, or its first
  * sentence past any Intent section. A summary stored before reports skipped
  * their Intent section (it still opens with the heading) reads again.
  */
@@ -816,7 +814,7 @@ export function reportHeadline(report: string, stored?: unknown): string {
 
 function droppedBeforeStart(event: TaskEventView): Said | null {
   const data = event.data ?? {};
-  if (data[DROP_BEFORE_START] === true && event.actor === "captain" && data.status === "dropped") {
+  if (data[DROP_BEFORE_START] === true && event.actor === "person" && data.status === "dropped") {
     return DROPPED_BEFORE_START_SAID;
   }
   return null;

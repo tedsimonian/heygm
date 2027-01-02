@@ -50,7 +50,7 @@
 @media (hover: hover) {
   [data-card-corner] > :not([data-card-leave]),
   [data-card-corner] > [data-card-menu] > *,
-  .inf-reply-pill [data-reply-key] {
+  .gm-reply-pill [data-reply-key] {
     transition: opacity var(--dur-fast) var(--ease-out);
   }
 
@@ -61,7 +61,7 @@
     [data-card-corner]
     > [data-card-menu]
     > *,
-  .inf-reply-pill:not(:hover) [data-reply-key] {
+  .gm-reply-pill:not(:hover) [data-reply-key] {
     opacity: 0;
   }
 }
@@ -74,7 +74,7 @@
 }
 
 /* The work a card is about, by its name (cards/TaskKey.tsx, `CardTaskKey`). */
-.fm-card-task {
+.gm-card-task {
   min-width: 0;
   padding: 0;
   overflow: hidden;
@@ -90,7 +90,7 @@
   border-radius: var(--radius-xs);
   cursor: pointer;
 }
-.fm-card-task:is(:hover, :focus-visible, [data-lit]) {
+.gm-card-task:is(:hover, :focus-visible, [data-lit]) {
   color: var(--fg-1);
   text-decoration: underline;
   text-underline-offset: 3px;

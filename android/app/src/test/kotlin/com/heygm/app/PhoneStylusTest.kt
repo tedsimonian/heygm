@@ -5,7 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The approved Android plan's stylus part (INF-10381, part 8): while a stylus is in use the message box moves to the top,
+ * The approved Android plan's stylus part: while a stylus is in use the message box moves to the top,
  * as docs/ios.md describes for Apple Pencil, with this device's own switch, on from the start and shown only once a stylus
  * was seen. These replay the iPhone's `PhonePencilTests` against Android's move rule and saved switch.
  */

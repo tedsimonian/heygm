@@ -3,9 +3,9 @@ import { stopCommandSchema, stopLabelSchema } from "./leftoverPrograms";
 import type { PanelKeptJobs } from "./personal/contracts";
 
 /**
- * The jobs the captain asked to keep running past their task's close, as
+ * The jobs the person asked to keep running past their task's close, as
  * Settings → Automation and the Automation panel list them under Kept
- * running (docs/leftover-programs.md, "Kept running"; INF-4381's approved
+ * running (docs/leftover-programs.md, "Kept running"; an earlier task's approved
  * plan, piece 2). Each names the computer it runs on, the account it runs
  * as, the task that set it up, and how its last check and its last remove
  * that did not finish went. The commands themselves stay at the home.
@@ -77,7 +77,7 @@ export type KeptRemoveResult = z.infer<typeof keptRemoveResultSchema>;
  * in the job's kept folder. A remove that ran cleanly takes the folder with
  * it. The computer refuses a folder outside its own kept folder.
  */
-export const KEPT_JOB_ORDER = "inf:computer:kept-job";
+export const KEPT_JOB_ORDER = "gm:computer:kept-job";
 export const keptJobOrders = {
   [KEPT_JOB_ORDER]: {
     effect: "change",

@@ -115,9 +115,9 @@ import { watchConsent } from "./watchConsent";
 
 /**
  * The integrations' one writer and one door for every caller
- * (docs/integrations.md): Settings -> Integrations and the first mate's
- * `app_change` change it through the action catalog, and the first mate's
- * `integrations` and `use_integration` and a crewmate's
+ * (docs/integrations.md): Settings -> Integrations and the GM's
+ * `app_change` change it through the action catalog, and the GM's
+ * `integrations` and `use_integration` and a helper's
  * `heygm-integrations-axi` read and call through it. A row is a
  * connection a kind's binding has now; its settings - name, paused, which
  * actions are off - are this service's, in `IntegrationSettingsStore`.
@@ -139,8 +139,8 @@ function yesRow(row: Row): YesRow {
 /** A placed call (`IntegrationsService.insideJob`) with its connection and action as checked again. */
 type Placed = PlacedCall & { row: Row; view: IntegrationView; spec: IntegrationActionSpec };
 
-/** What a crewmate hears of an integration ask the captain answered Not now. */
-// i18n-exempt: words served to the crew, which stay English
+/** What a helper hears of an integration ask the person answered Not now. */
+// i18n-exempt: words served to the studio, which stay English
 export const NOT_NOW_WHY = "The user chose Not now. Nothing ran.";
 
 /** One action as a list names it: its rule, and the inputs it requires when it has any. */
@@ -221,7 +221,7 @@ export class IntegrationsService {
   }
 
   /**
-   * The first mate's roster line for its context block: each integration's
+   * The GM's roster line for its context block: each integration's
    * name and who it is signed in as, and nothing of its actions, so an
    * integration nobody uses costs one name. Undefined with none.
    */
@@ -235,7 +235,7 @@ export class IntegrationsService {
         const facts = [
           view.account ? `signed in as ${view.account}` : undefined,
           row.shared ? `connection ${row.ref}` : undefined,
-          // i18n-exempt: words served to the first mate, which stay English
+          // i18n-exempt: words served to the GM, which stay English
           view.useOn || view.useOnUnread ? "limited by Use on" : undefined,
           view.paused ? "paused" : undefined,
           heldFacts(view).heldWhy,
@@ -417,8 +417,7 @@ export class IntegrationsService {
       actions: row.connection.actions,
       off: row.settings.off,
       denied: (action) => mcpRefusal(this.mcpPolicy(), row.connection, name, action),
-      goes: (action, input) =>
-        "goes" in this.consent.cover({ kind: "firstmate" }, row, action, input),
+      goes: (action, input) => "goes" in this.consent.cover({ kind: "gm" }, row, action, input),
     });
   }
 
@@ -501,14 +500,14 @@ export class IntegrationsService {
               ? this.grants.entryOf(caller.panel, row, this.rows())?.why
               : reason,
         },
-        // No card of the app's own came before this call (INF-9048).
+        // No card of the app's own came before this call.
         { ...answer.confirm, unasked: true },
         this.options.asks,
       );
     this.panelRead(caller, row, view.name, action, answer.refused ? answer.text : null);
     if (price !== undefined)
       return { ...answer, text: `${answer.text}\n\n${underLimitWords(price)}` };
-    return caller.kind === "firstmate" && spec.effect !== "reads" && !answer.refused
+    return caller.kind === "gm" && spec.effect !== "reads" && !answer.refused
       ? { ...answer, ran: spec.effect }
       : answer;
   }
@@ -531,8 +530,8 @@ export class IntegrationsService {
     if (at) this.options.audit?.(caller, callAudit(caller, at, input, "words", outcome));
   }
 
-  /** The crew's mode on the computer a task runs on, as the one check reads it. */
-  crewMode(taskId: string): ApprovalMode {
+  /** The studio's mode on the computer a task runs on, as the one check reads it. */
+  studioMode(taskId: string): ApprovalMode {
     return this.consent.mode(taskId);
   }
 
@@ -542,8 +541,8 @@ export class IntegrationsService {
   }
 
   /**
-   * A crewmate's call a decision model placed inside a job (`screenCall`),
-   * once what the captain's click would check (`sendTaken`) holds again.
+   * A helper's call a decision model placed inside a job (`screenCall`),
+   * once what the person's click would check (`sendTaken`) holds again.
    */
   private async insideJob(
     taskId: string,
@@ -668,7 +667,7 @@ export class IntegrationsService {
   }
 
   /**
-   * A task's crewmate asks ahead for its job's calls (INF-7339 piece 3,
+   * A task's helper asks ahead for its job's calls (an earlier task,
    * `askAhead`): each row is checked as its call would be and nothing runs.
    */
   private ahead(taskId: string, rows: unknown): Promise<AheadAnswer> {
@@ -693,15 +692,15 @@ export class IntegrationsService {
     });
   }
 
-  private callerKind(caller: IntegrationCaller): "task" | "firstmate" | "reader" | "panel" {
+  private callerKind(caller: IntegrationCaller): "task" | "gm" | "reader" | "panel" {
     return this.consent.isReader(caller) ? "reader" : caller.kind;
   }
 
   /**
-   * The captain's click on a kept ask's card: take it once - marked taken
+   * The person's click on a kept ask's card: take it once - marked taken
    * before it runs - and run exactly what was kept, if the integration and
    * its action still allow it. Its answer comes back with every kept key
-   * replaced, and it is never run again. `picked` is the captain's answer
+   * replaced, and it is never run again. `picked` is the person's answer
    * to a place's question on a confirmation card (`IntegrationAsk.confirm`).
    */
   async sendAsk(
@@ -715,9 +714,9 @@ export class IntegrationsService {
   }
 
   /**
-   * Run an ask its owner already took, once: the first mate's ask is taken
-   * from its card's row in the same transaction that closes that row
-   * (INF-1108). It runs as whoever asked it. A confirmation's ask runs only
+   * Run an ask its owner already took, once: the GM's ask is taken
+   * from its card's row in the same transaction that closes that row.
+   * It runs as whoever asked it. A confirmation's ask runs only
    * with one of the place's own choices, which the call carries back to it;
    * a place that asks again raises a new confirmation, and this ask ran
    * nothing.
@@ -759,13 +758,13 @@ export class IntegrationsService {
     if (ask.confirm && choice !== "once")
       return done({
         kind: "refused",
-        // i18n-exempt: words served to the crew, which stay English
+        // i18n-exempt: words served to the studio, which stay English
         why: `${ask.place}'s question takes one answer, sent once. Nothing ran.`,
       });
     if (ask.confirm && !ask.confirm.options.some((option) => option.value === picked))
       return done({
         kind: "refused",
-        // i18n-exempt: words served to the crew, which stay English
+        // i18n-exempt: words served to the studio, which stay English
         why: `The user picked none of ${ask.place}'s choices. Nothing ran.`,
       });
     // A reader's call never earns a grant: its card offers only Only this time.
@@ -779,10 +778,10 @@ export class IntegrationsService {
     let row = this.rows().find((entry) => entry.connection.id === ask.integration);
     if (!row) return done({ kind: "refused", why: `${ask.place} is no longer connected` });
     const caller: IntegrationCaller =
-      ask.by === "firstmate"
-        ? { kind: "firstmate" }
+      ask.by === "gm"
+        ? { kind: "gm" }
         : ask.by === "panel" && ask.panel
-          ? // The captain's click runs exactly what was kept, as the panel that asked it.
+          ? // The person's click runs exactly what was kept, as the panel that asked it.
             { kind: "panel", panel: { key: ask.panel.key, title: ask.panel.title, uses: [] } }
           : { kind: "task", taskId };
     // Before the place starts, and again after, so a limit saved meanwhile holds.
@@ -826,7 +825,7 @@ export class IntegrationsService {
     if (outside) return done({ kind: "refused", why: outside.text });
     const noFile = this.fileRefusal(caller, view.name, spec);
     if (noFile) return done({ kind: "refused", why: noFile });
-    // The policy may have changed while the ask waited for the captain.
+    // The policy may have changed while the ask waited for the person.
     const blocked = mcpRefusal(
       this.mcpPolicy(caller),
       row.connection,
@@ -869,7 +868,7 @@ export class IntegrationsService {
         : undefined;
     // Their yes to one paid call starts the task's sum again (`PaidLimit`).
     if (spec.paid && caller.kind === "task") this.paid.answered(taskId);
-    // An Always choice is kept as it leaves for the place, whatever the call then answers (INF-9048).
+    // An Always choice is kept as it leaves for the place, whatever the call then answers.
     if (picked !== undefined && this.keeps.keep(row.ref, ask, picked)) this.changed();
     const { answer, unknown } = await this.run(
       row,
@@ -933,7 +932,7 @@ export class IntegrationsService {
     const redact = (text: string) => this.redact(text);
     // An unsafe data reader's answer is marked whole, its binding's refusals
     // and errors too, since a server's own words can carry a stranger's; and
-    // once an answer reaches it, the reader holds something of the captain's.
+    // once an answer reaches it, the reader holds something of the person's.
     const reader = this.consent.isReader(caller);
     const served = (fenced: string): string => {
       if (!reader || caller.kind !== "task") return fenced;
@@ -960,7 +959,7 @@ export class IntegrationsService {
       const called = await (confirmed
         ? row.binding.call(row.connection.id, action, input, caller, confirmed)
         : row.binding.call(row.connection.id, action, input, caller));
-      // The place's question: nothing ran, and its words go to the captain alone.
+      // The place's question: nothing ran, and its words go to the person alone.
       if (called.confirm) return { answer: { text: "", confirm: called.confirm } };
       const { file: delivered, parts, ...answer } = called;
       if (delivered && !answer.refused)
@@ -991,7 +990,7 @@ Do not repeat this call; read ${name} to check what happened first.`
 
   /**
    * Why an action that delivers a file cannot run for this caller: the
-   * first mate has no folder to save into, and a task's computer may need
+   * GM has no folder to save into, and a task's computer may need
    * an update first. Undefined for every other action.
    */
   private fileRefusal(
@@ -1001,7 +1000,7 @@ Do not repeat this call; read ${name} to check what happened first.`
   ): string | undefined {
     if (spec.delivers !== "file") return undefined;
     if (this.consent.isReader(caller)) return READER_WORDS.file(name, spec.name);
-    if (caller.kind === "firstmate")
+    if (caller.kind === "gm")
       return `Not run: ${name}'s ${spec.name} saves a file into a task's hand-over folder, so only a helper can call it. Start a helper whose brief names the call and its reason.`;
     if (caller.kind === "panel")
       return `Not run: ${name}'s ${spec.name} saves a file into a task's hand-over folder, so only a helper can call it.`;
@@ -1012,8 +1011,8 @@ Do not repeat this call; read ${name} to check what happened first.`
 
   /**
    * What an ask's card offers past Only this time: the scope, always for a
-   * crewmate and for the first mate or a panel where Always allow keeps a
-   * place or none, and what Always allow saves (INF-7339 piece 2).
+   * helper and for the GM or a panel where Always allow keeps a
+   * place or none, and what Always allow saves.
    */
   private offered(caller: IntegrationCaller, spec: IntegrationActionSpec, input: unknown) {
     const scope = scopeOf(spec, input);
@@ -1080,7 +1079,7 @@ Do not repeat this call; read ${name} to check what happened first.`
   }
 
   /**
-   * The captain's rule now for `action` of the connection `id`, while it is
+   * The person's rule now for `action` of the connection `id`, while it is
    * still the connection `ref` names; undefined once it is gone or replaced.
    */
   actionRule(id: string, ref: string | undefined, action: string): IntegrationRule | undefined {
@@ -1090,7 +1089,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     return integrationRule(this.allowed(row, spec), !row.settings.off?.includes(spec.name));
   }
 
-  /** Captain-only action-catalog setting, separate from agents' rename/pause changes. */
+  /** Person-only action-catalog setting, separate from agents' rename/pause changes. */
   setRule(id: string, action: string, allowed: boolean, expected?: string): IntegrationsView {
     const row = this.byId(id);
     if (allowed) checkGrant(row, expected);
@@ -1103,7 +1102,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     return view;
   }
 
-  /** Captain-only, like `setRule`: one press on a connection's group line (`pressGroup`). */
+  /** Person-only, like `setRule`: one press on a connection's group line (`pressGroup`). */
   setGroupRule(
     id: string,
     effect: IntegrationEffect,
@@ -1118,20 +1117,20 @@ Do not repeat this call; read ${name} to check what happened first.`
     return view;
   }
 
-  /** Settings' list of saved places and open tasks' yeses (INF-7339 piece 2). */
+  /** Settings' list of saved places and open tasks' yeses. */
   places(): IntegrationPlacesView {
     const directions = this.options.directionYeses?.() ?? [];
     const view = this.yeses.view(this.rows().map(yesRow), this.options.openAllowances?.() ?? []);
     return directions.length ? { ...view, directions } : view;
   }
 
-  /** The captain's Remove on one saved place, in Settings: the next call there asks. */
+  /** The person's Remove on one saved place, in Settings: the next call there asks. */
   forgetPlace(id: string, action: string, scope: string): IntegrationPlacesView {
     if (this.yeses.forget(this.byId(id).ref, action, scope)) this.changed();
     return this.places();
   }
 
-  /** What one task's crewmate reaches: every integration, under that task's rules. */
+  /** What one task's helper reaches: every integration, under that task's rules. */
   forTask(taskId: string): TaskIntegrations {
     const caller: IntegrationCaller = { kind: "task", taskId };
     return {
@@ -1183,14 +1182,14 @@ Do not repeat this call; read ${name} to check what happened first.`
         `${INTEGRATION_KIND_NAMES[kind]} is connected by signing in, not added from a form.`,
       );
     // The name and the id are held before the place is asked, so an addition
-    // or a sign-in that overlaps this one cannot take either (INF-948).
+    // or a sign-in that overlaps this one cannot take either.
     const by = Symbol(kind);
     if (input.name !== undefined) {
       assertNameFree(this.names, input.name);
       this.names.claim(input.name, kind, by);
     }
-    // Only Settings' own form signs in, in the person's browser; the first
-    // mate's addition of a server that asks for one is refused with words.
+    // Only Settings' own form signs in, in the person's browser; the
+    // GM's addition of a server that asks for one is refused with words.
     const waiting = signIn
       ? this.browserSignIn.start(input.name ?? INTEGRATION_KIND_NAMES[kind], attempt)
       : undefined;
@@ -1271,7 +1270,7 @@ Do not repeat this call; read ${name} to check what happened first.`
    * binding opens the page and waits for it to come back, and the new row
    * shows who it is. A second sign-in ends the first, and so does
    * `cancelSignIn`; an ended one throws words. A kind with a notice
-   * (`INTEGRATION_NOTICES`, INF-949) signs in only with the person's accept
+   * (`INTEGRATION_NOTICES`) signs in only with the person's accept
    * of it: without one, nothing opens, nothing waiting ends, and nothing is
    * asked of the kind.
    */
@@ -1362,10 +1361,10 @@ Do not repeat this call; read ${name} to check what happened first.`
     cursor: string | null,
     filter?: Record<string, string>,
     connection?: string,
-    reader: IntegrationCaller = { kind: "firstmate" },
+    reader: IntegrationCaller = { kind: "gm" },
     /**
-     * The rule's project, which Use on reads when its events reach the first
-     * mate; a hold's rule reads its task's, and a panel keeps its own Allow.
+     * The rule's project, which Use on reads when its events reach the
+     * GM; a hold's rule reads its task's, and a panel keeps its own Allow.
      */
     project: string | null = null,
     rows?: Row[],
@@ -1393,7 +1392,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     project: string | null,
   ): Promise<IntegrationLook> {
     const { id, event, filter, connection } = place;
-    const reader = { kind: "firstmate" } as const;
+    const reader = { kind: "gm" } as const;
     const { row, look } = await this.lookable(id, event, filter, connection, reader, project);
     // Reading a mail's words is read_message's, so its switch holds here.
     if (row.binding.kind === "google" && row.settings.off?.includes("read_message"))
@@ -1421,11 +1420,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       throw new IntegrationRefusal(
         `${view.name} was removed or replaced since the rule was saved.`,
       );
-    const outside = this.useOn.refused(
-      reader,
-      row,
-      reader.kind === "firstmate" ? project : undefined,
-    );
+    const outside = this.useOn.refused(reader, row, reader.kind === "gm" ? project : undefined);
     if (outside) throw new IntegrationRefusal(outside.text);
     if (view.paused) throw new IntegrationRefusal(`${view.name} is paused.`);
     const names = (row.connection.events ?? []).map((spec) => spec.name);
@@ -1511,7 +1506,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     const all = this.options.store.read();
     const next: IntegrationSettings = { ...(all[id] ?? {}) };
     if (patch.name !== undefined) {
-      // A reset is a rename to the default name, checked the same way (INF-938).
+      // A reset is a rename to the default name, checked the same way.
       const name = patch.name ?? this.names.defaultName(row);
       assertNameFree(this.names, name, id);
       if (name === this.names.defaultName(row)) delete next.name;

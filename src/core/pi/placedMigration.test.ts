@@ -4,12 +4,12 @@ import { SessionManager } from "@earendil-works/pi-coding-agent";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { writeMoveRecord } from "../folderMove/record";
-import { migrateConversations } from "../helper/migrateConversations";
+import { migrateConversations } from "../workMode/migrateConversations";
 
-/** INF-416 L, captain: migrate before removal; preserve history, order, and the recovery copy. */
+/** An earlier task L, person: migrate before removal; preserve history, order, and the recovery copy. */
 function fixture(later: boolean) {
   const root = scratchDir("heygm-conversation-migration-");
-  const from = join(root, "firstmate-3000");
+  const from = join(root, "gm-3000");
   const to = join(root, "heygm");
   const older = join(from, "work", "tasks", "footer", "sessions");
   const current = join(to, "work", "tasks", "footer", "sessions");

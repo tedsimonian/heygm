@@ -49,7 +49,7 @@ export type PlacedMovesHost = {
 };
 
 /**
- * The home's side of moving a started task between computers (docs/helper.md,
+ * The home's side of moving a started task between computers (docs/work-mode.md,
  * "Moving a started task"): packing its work out, making its working copy on
  * the computer it moves to, rehearsing the move there, and removing what the
  * move left behind. `PlacedCopies` keeps the queue these steps run in.
@@ -62,7 +62,7 @@ export class PlacedMoves {
 
   /**
    * Packs a task's work on the computer it runs on to move it elsewhere
-   * (docs/helper.md, "Moving a started task"): its conversation there is let
+   * (docs/work-mode.md, "Moving a started task"): its conversation there is let
    * go, its branch comes home as a bundle into `refs/heads/<branch>` of the
    * task's repository here, and its pack is read into `pack` here, checked
    * against the digest that computer gave. Answers the commit the checkout
@@ -80,7 +80,7 @@ export class PlacedMoves {
       if (!record) throw new Error("The task has no record here.");
       const repoDir = await this.options.homeRepo(record.repoId ?? null);
       if (!repoDir) throw new Error(`${HERE.This} has no repository for this task's work.`);
-      const out = await this.host.ask(deviceId, "inf:working-copy:move-out", [
+      const out = await this.host.ask(deviceId, "gm:working-copy:move-out", [
         {
           orderId: `move-out:${taskId}:${attempt}`,
           task: taskId,
@@ -109,7 +109,7 @@ export class PlacedMoves {
       {
         homeRepo: this.options.homeRepo,
         movingOrigin: (repoId) => this.host.movingOrigin(deviceId, taskId, repoId),
-        check: (args) => this.host.ask(deviceId, "inf:working-copy:move-check", [args]),
+        check: (args) => this.host.ask(deviceId, "gm:working-copy:move-check", [args]),
       },
       taskId,
       input,
@@ -166,11 +166,11 @@ export class PlacedMoves {
         head: input.head,
         branch: input.branch,
       };
-      const asked = await this.host.ask(deviceId, "inf:working-copy:move-in", [
+      const asked = await this.host.ask(deviceId, "gm:working-copy:move-in", [
         { orderId: `move-in:${taskId}:${attempt}:ask`, ...base },
       ]);
       if (asked.outcome !== "need") throw new Error("The moved work was not asked for.");
-      const dir = join(this.options.paths.crewmatesDir, taskId, "move");
+      const dir = join(this.options.paths.helpersDir, taskId, "move");
       const bundleFile = join(dir, `move-${attempt}.bundle`);
       try {
         const made = await bundleRef(repoDir, `refs/heads/${input.branch}`, asked.have, bundleFile);
@@ -184,7 +184,7 @@ export class PlacedMoves {
         }
         const packName = `move-${attempt}.pack`;
         await sendSourceFile(this.options.devices, deviceId, taskId, packName, input.pack);
-        const ready = await this.host.ask(deviceId, "inf:working-copy:move-in", [
+        const ready = await this.host.ask(deviceId, "gm:working-copy:move-in", [
           {
             orderId: `move-in:${taskId}:${attempt}`,
             ...base,
@@ -221,20 +221,20 @@ export class PlacedMoves {
       if (!this.options.devices.inReach(deviceId))
         throw new Error(`${this.options.deviceName(deviceId)} is out of reach.`);
       await this.options.closeThere(deviceId, taskId, `move-close:${taskId}:${stay}`);
-      const status = await this.host.ask(deviceId, "inf:working-copy:status", [{ task: taskId }]);
+      const status = await this.host.ask(deviceId, "gm:working-copy:status", [{ task: taskId }]);
       // A branch with no folder may hold work that never moved, such as a
       // leftover a move refused to replace (`takeLeftoverBranch`): the
       // leftover rule saves its unmerged work here before it goes.
       if (status.present && status.folder !== null) {
         const stamp = this.options.now();
-        const { kept } = await this.host.ask(deviceId, "inf:working-copy:keep", [
+        const { kept } = await this.host.ask(deviceId, "gm:working-copy:keep", [
           { orderId: `move-keep:${taskId}:${stamp}`, task: taskId },
         ]);
-        await this.host.ask(deviceId, "inf:working-copy:retire", [
+        await this.host.ask(deviceId, "gm:working-copy:retire", [
           { orderId: `move-retire:${taskId}:${stamp}`, task: taskId, kept: kept?.sha ?? null },
         ]);
       }
-      await this.host.ask(deviceId, "inf:session:remove", [
+      await this.host.ask(deviceId, "gm:session:remove", [
         { orderId: `move-remove:${taskId}:${this.options.now()}`, task: taskId },
       ]);
     });

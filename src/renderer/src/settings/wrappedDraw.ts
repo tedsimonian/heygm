@@ -309,7 +309,7 @@ class Painter {
 
 /**
  * A name the person typed, kept in its own direction: in Arabic an unisolated
- * `@crew` draws as `crew@`, the neutral `@` taking the line's direction.
+ * `@studio` draws as `studio@`, the neutral `@` taking the line's direction.
  */
 function ownDirection(name: string): string {
   return `\u2068${name}\u2069`;
@@ -539,23 +539,23 @@ function ring(paint: Painter) {
   paint.foot();
 }
 
-/** The crew at its busiest moment, as cartridges laid out under the console. */
-function crewTable(paint: Painter) {
+/** The studio at its busiest moment, as cartridges laid out under the console. */
+function studioTable(paint: Painter) {
   const { p, scene } = paint;
   const [lead, ...rest] = scene.figures;
   paint.top(m.wrappedOrbitTitle({ brand: m.wrappedBrand(), when: wrappedWhen(scene.read) }));
   paint.mark(540, 306, 104);
-  // One cartridge per crewmate, at most forty so each keeps its shape.
-  const crew = Math.max(1, Math.min(40, scene.read.peakCrew ?? 6));
-  const columns = Math.min(crew, Math.max(4, Math.ceil(Math.sqrt(crew * 2.6))));
-  const rows = Math.ceil(crew / columns);
+  // One cartridge per helper, at most forty so each keeps its shape.
+  const studio = Math.max(1, Math.min(40, scene.read.peakStudio ?? 6));
+  const columns = Math.min(studio, Math.max(4, Math.ceil(Math.sqrt(studio * 2.6))));
+  const rows = Math.ceil(studio / columns);
   const cell = Math.min(150, 940 / columns, 330 / rows / 1.12);
   const width = cell * 0.74;
   const height = cell * 0.96;
   const colors = [p.accent, p.hot, p.accent, p.muted, p.accent];
-  for (let i = 0; i < crew; i++) {
+  for (let i = 0; i < studio; i++) {
     const row = Math.floor(i / columns);
-    const inRow = Math.min(columns, crew - row * columns);
+    const inRow = Math.min(columns, studio - row * columns);
     const x = 540 + ((i % columns) - (inRow - 1) / 2) * cell - width / 2;
     const y = 598 + (row - (rows - 1) / 2) * cell * 1.12 - height / 2;
     const color = colors[i % colors.length] ?? p.accent;
@@ -596,7 +596,7 @@ function crewTable(paint: Painter) {
     const room = 1020 - (84 + width);
     paint.text(one, 84 + width, 872, { size: 62, fit: room, color: p.fg, title: true });
     paint.text(two, 84 + width, 946, { size: 62, fit: room, color: p.fg, title: true });
-    // Peak crew always leads Crew table, so only a stand-in lead is a place to change.
+    // Peak studio always leads Studio table, so only a stand-in lead is a place to change.
     if (lead.number !== "peak") paint.place(0, lead.number, 36, 760, 1008, 220);
   }
   paint.c.strokeStyle = p.line;
@@ -613,7 +613,7 @@ const LOOKS: Readonly<Record<WrappedLook, (paint: Painter) => void>> = {
   tiles,
   ring,
   // Its saved name is older than its picture.
-  orbit: crewTable,
+  orbit: studioTable,
 };
 
 /** Draws `scene` on `canvas` at full size and answers where each number's place is. */

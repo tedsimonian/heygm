@@ -88,8 +88,7 @@ export function isAudioSilent(samples: Float32Array, threshold = 0.006): boolean
  * Whisper hallucinates stock phrases on silence/noise. Drop the output only
  * when the entire transcript is one of these, so genuinely saying "thank
  * you" mid-sentence still goes through. Letters of every script count, so a
- * transcript in Chinese, Japanese or Korean is never read as the empty one
- * (INF-608).
+ * transcript in Chinese, Japanese or Korean is never read as the empty one.
  */
 // i18n-exempt: not shown (transcripts compared, never shown)
 const STOCK_HALLUCINATIONS = new Set([
@@ -128,7 +127,7 @@ const CLOSING = /[\s.,;:!?)\]}]/;
  * Puts a fresh voice transcript into the draft at the caret (docs/composer.md,
  * "Voice"): a space before it only when the character before is not already
  * a space, an opening bracket or the start, and a space after it only when
- * the next character is not a space or closing punctuation - so the captain
+ * the next character is not a space or closing punctuation - so the person
  * can keep typing or dictate again. Returns the new draft and the caret
  * right after what was inserted. A caret past the draft (or none) is its end.
  */

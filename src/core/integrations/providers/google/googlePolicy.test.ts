@@ -22,7 +22,7 @@ import { DRIVE_SCOPE, GOOGLE_SCOPES } from "./client";
  * A policy that allows none of Google's services blocks Google's row as it
  * blocks an MCP server it leaves out, and a sign-in is refused before the
  * browser opens; one that allows some leaves the row as it is (the
- * captain's answer "block" on this change's review, "google-row").
+ * person's answer "block" on this change's review, "google-row").
  */
 
 const cleanup: (() => void | Promise<void>)[] = [];
@@ -64,7 +64,7 @@ describe("Google's services under the administrator's MCP policy", () => {
     const calendar = world.setup.endpoints.calendarMcp;
     world.policy.mcp = { ...NO_MCP_POLICY, allowedMcpServers: [[entry({ serverUrl: calendar })]] };
     const before = world.google.seen.filter((seen) => seen.service === "gmail").length;
-    // The binding's call, as it runs once the captain said yes to the send.
+    // The binding's call, as it runs once the person said yes to the send.
     const id = world.integrations.view().integrations[0]?.id ?? "";
     const sent = await world.binding.call(
       id,

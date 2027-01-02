@@ -56,7 +56,7 @@ export type Core = {
   readonly dispatch: CoreDispatch;
   /**
    * Stops every timer, session, and child process the core owns. Resolves
-   * once the crewmates it cut mid-turn have settled, within a bound.
+   * once the helpers it cut mid-turn have settled, within a bound.
    */
   dispose: () => Promise<void>;
 };
@@ -64,9 +64,9 @@ export type Core = {
 export type CoreOptions = {
   policy?: ManagedPolicyOwner;
   /**
-   * The first mate moved to another computer (docs/devices.md, "Moving the
-   * first mate"): this computer opens as a window of the new home with the
-   * grant handed over. Null when the move failed after the first mate
+   * The GM moved to another computer (docs/devices.md, "Moving the
+   * GM"): this computer opens as a window of the new home with the
+   * grant handed over. Null when the move failed after the GM
    * stopped: it starts again here, whole. Absent, the core takes no move.
    */
   onHomeMoved?: (handOver: HomeHandOver | null) => void;
@@ -74,12 +74,12 @@ export type CoreOptions = {
    * The app was started by a command, with no window (docs/run.md): nobody
    * sits at this computer to see a page it opens, so every page it would
    * open in a browser goes to each computer that controls it instead, as a
-   * page a view's own request opens always does (`inf:app:open-page`).
+   * page a view's own request opens always does (`gm:app:open-page`).
    */
   startedByCommand?: boolean;
   /**
    * The language the computer itself asks for (docs/i18n.md, "The language
-   * choice"): the core speaks the captain's saved choice over it from the
+   * choice"): the core speaks the person's saved choice over it from the
    * moment its settings open, before any boot work words a turn.
    */
   computerLanguage?: string;
@@ -91,15 +91,15 @@ export type CoreOptions = {
   accepted?: () => void;
   progress?: (step: import("@shared/startStep").StartStep) => void;
   /**
-   * This computer's own work service a move put beside the first mate
-   * (docs/devices.md, "Work a move left beside the first mate"): stopped and
+   * This computer's own work service a move put beside the GM
+   * (docs/devices.md, "Work a move left beside the GM"): stopped and
    * taken over before the record opens. Absent, nothing is looked for.
    */
   joinWork?: Pick<JoinWorkOptions, "version" | "service" | "log">;
 };
 
 /**
- * A Secrets backup or restore for a first mate a command started: the window
+ * A Secrets backup or restore for a GM a command started: the window
  * beside it shows the pickers and sends back only the chosen paths, and this
  * program writes or reads the files itself (docs/secrets.md, "Recovery boundary").
  */
@@ -124,15 +124,15 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   const events = new CoreEventBus();
   const signInReturns = new SignInReturns();
   const elsewhere = () => options.startedByCommand === true || askedFromAView();
-  // A first mate a command started has no desktop: it keeps the settings,
-  // the records and the crew, and only this computer's window, opened
+  // A GM a command started has no desktop: it keeps the settings,
+  // the records and the studio, and only this computer's window, opened
   // beside it in another program, touches the desktop (docs/run.md, "The
   // window opened beside it"). So its own Dock call does nothing, it posts
   // no notification, and a page's file picker, a Secrets recovery's pickers,
   // a panel's picture and, on Linux, Copy value's write are the window's to take,
   // and on a Windows PC the window owns the prompt that confirms the person.
   const ownWindow = options.startedByCommand
-    ? new OwnWindow((asked) => events.emit("inf:own-window:ask", asked))
+    ? new OwnWindow((asked) => events.emit("gm:own-window:ask", asked))
     : undefined;
   const host: HostCapabilities = {
     ...given,
@@ -144,7 +144,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
             ? {
                 browser: {
                   ...given.browser,
-                  // Nobody to show the picker to is the captain choosing nothing.
+                  // Nobody to show the picker to is the person choosing nothing.
                   chooseFiles: async ({ multiple }) =>
                     ownWindow.open()
                       ? (await ownWindow.ask({ kind: "choose-files", multiple })).paths
@@ -178,24 +178,24 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
         }
       : {}),
     openExternal: async (url) =>
-      elsewhere() ? events.emit("inf:app:open-page", { url }) : given.openExternal(url),
+      elsewhere() ? events.emit("gm:app:open-page", { url }) : given.openExternal(url),
     // A sign-in page whose browser comes back to this computer's loopback
     // address goes to the computers that control it with its port, so the
     // one the person is at catches the return and hands it here (docs/view.md,
-    // "A sign-in that returns to the first mate's computer").
+    // "A sign-in that returns to the GM's computer").
     openSignInPage: async (url, to) => {
       if (!elsewhere()) return given.openExternal(url);
       if (askedFromAView() && !askingViewHas(SIGN_IN_RETURN))
         throw new Error(SIGN_IN_RETURN_WORDS.updateHere);
       const id = signInReturns.open(to);
-      to.ended.addEventListener("abort", () => events.emit("inf:app:sign-in-ended", { id }), {
+      to.ended.addEventListener("abort", () => events.emit("gm:app:sign-in-ended", { id }), {
         once: true,
       });
-      events.emit("inf:app:sign-in-page", { url, id, port: to.port });
+      events.emit("gm:app:sign-in-page", { url, id, port: to.port });
     },
   };
   // A home that stopped for a move and quit before its destination answered
-  // keeps its first mate stopped and asks again (docs/devices.md, "The stop").
+  // keeps its GM stopped and asks again (docs/devices.md, "The stop").
   const paused =
     options.onHomeMoved !== undefined && movePending(homeMoveStaging(host.app.userDataDir));
   // Before the record opens, so nothing reads it while the work joins it; a
@@ -222,7 +222,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
     throw caught;
   });
   let standbys: Standbys | undefined;
-  // One set of window asks, so a window's answer reaches the move's asks and the first mate's alike.
+  // One set of window asks, so a window's answer reaches the move's asks and the GM's alike.
   const viewWindows = homeViewWindows(services.workDevices);
   const homeMove = options.onHomeMoved
     ? outgoingHomeMove(
@@ -268,21 +268,21 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   // Said once, on the start that joined this computer's work, or the next.
   const joined = joinedToTell(host.app.userDataDir);
   if (joined) {
-    services.broadcastEvent({ type: "firstmate_note", ...saidLine(said("devicesWorkJoined")) });
+    services.broadcastEvent({ type: "gm_note", ...saidLine(said("devicesWorkJoined")) });
     joined.told();
   }
-  // Said once, on the first start after a move put the first mate here.
+  // Said once, on the first start after a move put the GM here.
   const moved = paused ? null : movedToTell(host.app.userDataDir);
   if (moved) {
     const computer = await ownComputerName({ packaged: host.app.packaged, env: process.env });
-    services.broadcastEvent({ type: "firstmate_note", ...saidLine(moved(computer)) });
+    services.broadcastEvent({ type: "gm_note", ...saidLine(moved(computer)) });
     forgetMoved(host.app.userDataDir);
   }
   // The connection file (docs/custom-api.md, "Connection file").
   const customApiFile = followCustomApiFile(services.settings, services.vault, () => {
     services.slots.reconcile();
     services.firstRun.reconcile();
-    events.emit("inf:models:changed", { ok: true });
+    events.emit("gm:models:changed", { ok: true });
   });
   // Each computer that runs work follows the connections here it approved its own from
   // (docs/custom-api.md, "On other computers"); any change to them says the models changed.
@@ -295,7 +295,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
     }),
   );
   const stopSendingCustom = events.subscribe((channel) => {
-    if (channel === "inf:models:changed") services.deviceSignIns.sendCustomDefinitions();
+    if (channel === "gm:models:changed") services.deviceSignIns.sendCustomDefinitions();
   });
   const answer = createCoreDispatcher({
     services,
@@ -307,8 +307,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
     ...(ownWindow ? { ownWindow } : {}),
     viewWindows,
     emit: events.emit,
-    onActionRecorded: (id, action, value) =>
-      services.firstmate.appActionRecorded(id, action, value),
+    onActionRecorded: (id, action, value) => services.gm.appActionRecorded(id, action, value),
   });
   // Every message on the app's connections is a step for the freeze recorder
   // (docs/freeze-recorder.md, "Work outside the pass"): its synchronous start
@@ -318,7 +317,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
     step(`message:${channel}`, () => answer(channel, rawArgs, actor, viewer), {
       tally: true,
     })) as CoreDispatch;
-  services.firstmate.bindAppDispatch(dispatch);
+  services.gm.bindAppDispatch(dispatch);
   const stopAppPanels = watchAppPanels({
     subscribe: (sink) => events.subscribe(sink),
     keptJobs: (listener) => services.keptRunning.onChange(listener),
@@ -335,13 +334,13 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   services.settingPress.bindDispatch(dispatch, () => standbys !== undefined && !remoteOff());
   // Each project's address is read against git in the background, so a
   // folder or a git that does not answer never keeps the door shut: a run
-  // opens its door only once this returns (INF-4622).
+  // opens its door only once this returns.
   if (!paused) void services.projectChanges.inspectAll().catch(() => {});
   // Each project is looked at once for files of the team queue the app once
   // shipped, in the background.
   if (!paused) void services.teamQueueLeft.lookAll().catch(() => {});
   // Each project's folder is read once against where the project lives, in
-  // the background, so the window opens as fast as before (INF-572).
+  // the background, so the window opens as fast as before.
   if (!paused) void services.supervisor.inPlaceWork.checkFoldersAtStart();
   // What a hand-over of this computer's work left out of a project's folder is
   // brought in once, in the background, so git's cleanup there finishes.
@@ -370,7 +369,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
     log: (line) => console.warn(line),
   });
   // Build any new or changed optional query indexes after the core starts
-  // running so first starts after updates never stall database open (INF-9443, INF-9464).
+  // running so first starts after updates never stall database open.
   const cancelDeferredIndexes = paused
     ? () => {}
     : schedulePendingQueryIndexes({
@@ -418,9 +417,9 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.stopWorkPresentation();
       services.stopAsks();
       services.scheduler.stop();
-      // An attach still in flight would make the first mate's folders after the quit.
-      const firstmate = services.firstmate.dispose();
-      const crew = services.supervisor.disposeAll();
+      // An attach still in flight would make the GM's folders after the quit.
+      const gm = services.gm.dispose();
+      const studio = services.supervisor.disposeAll();
       const placedCopies = services.placed.stopCopies();
       // Every task browser goes with the app, its site data with it, and
       // the task channel with its keys.
@@ -441,7 +440,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.automaticPlacement.dispose();
       services.loadLine.dispose();
       const lineJournal = services.loadLine.journalLog.written();
-      services.stopCrewWatch();
+      services.stopStudioWatch();
       services.computerLoads.dispose();
       services.computerResourceFeed.dispose();
       services.computerResources.dispose();
@@ -461,8 +460,8 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       // A custom connection's catalog fetch stops, so no late write puts its store back.
       const catalog = services.vault.closeCustomCatalog();
       return Promise.all([
-        firstmate,
-        crew,
+        gm,
+        studio,
         placedCopies,
         records,
         catalog,

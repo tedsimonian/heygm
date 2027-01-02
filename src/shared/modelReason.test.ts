@@ -14,15 +14,15 @@ describe("modelReasonLine", () => {
     expect(modelReasonLine(reason("R2", "high", { kind: "research" }))).toBe("Research");
     expect(modelReasonLine(reason("R2", "high", { kind: "reproduce" }))).toBe("Reproducing a bug");
     expect(modelReasonLine(reason("R3", "high"))).toBe("Building with no plan to follow yet");
-    expect(modelReasonLine(reason("R4", "medium", { basis: "FI3-419" }))).toBe(
-      "Building from the plan in FI3-419",
+    expect(modelReasonLine(reason("R4", "medium", { basis: "PI3-419" }))).toBe(
+      "Building from the plan in PI3-419",
     );
     expect(modelReasonLine(reason("R5", "high"))).toBe("Fixing a bug not yet reproduced");
-    expect(modelReasonLine(reason("R6", "medium", { basis: "FI3-402" }))).toBe(
-      "Fixing a bug already reproduced in FI3-402",
+    expect(modelReasonLine(reason("R6", "medium", { basis: "PI3-402" }))).toBe(
+      "Fixing a bug already reproduced in PI3-402",
     );
     expect(modelReasonLine(reason("R7", "low"))).toBe("Simple upkeep");
-    // INF-1430 piece 1: R10 now covers an explanation read from what is here.
+    // R10 now covers an explanation read from what is here.
     expect(modelReasonLine(reason("R10", "low"))).toBe(
       "Looking up or explaining from what is here",
     );
@@ -35,8 +35,8 @@ describe("modelReasonLine", () => {
   });
 
   it("names the rejected attempt an escalation climbed from", () => {
-    expect(modelReasonLine(reason("R1b", "premium", { escalatedFrom: "FI3-411" }))).toBe(
-      "A stronger model after FI3-411 fell short",
+    expect(modelReasonLine(reason("R1b", "premium", { escalatedFrom: "PI3-411" }))).toBe(
+      "A stronger model after PI3-411 fell short",
     );
     expect(modelReasonLine(reason("R1b", "high"))).toBe(
       "A stronger model after an earlier attempt fell short",
@@ -44,27 +44,27 @@ describe("modelReasonLine", () => {
   });
 
   it("says a review is away from the builder's provider only when it is", () => {
-    const review = { kind: "review", reviewOf: "FI3-423" } as const;
+    const review = { kind: "review", reviewOf: "PI3-423" } as const;
     expect(modelReasonLine(reason("R9", "high", { ...review, elsewhere: true }))).toBe(
-      "Reviewing FI3-423, away from the builder's provider",
+      "Reviewing PI3-423, away from the builder's provider",
     );
-    expect(modelReasonLine(reason("R9", "high", review))).toBe("Reviewing FI3-423");
-    expect(modelReasonLine(reason("R2", "high", review))).toBe("Reviewing FI3-423");
+    expect(modelReasonLine(reason("R9", "high", review))).toBe("Reviewing PI3-423");
+    expect(modelReasonLine(reason("R2", "high", review))).toBe("Reviewing PI3-423");
   });
 
-  // INF-9161: a review kept on the builder's provider for allowance says so.
+  // A review kept on the builder's provider for allowance says so.
   it("says a review stayed on the builder's provider when the allowance kept it there", () => {
-    const review = { kind: "review", reviewOf: "INF-123" } as const;
+    const review = { kind: "review", reviewOf: "HGM-123" } as const;
     expect(modelReasonLine(reason("R9", "high", { ...review, kept: true }))).toBe(
-      "Reviewing INF-123 on the builder's provider",
+      "Reviewing HGM-123 on the builder's provider",
     );
   });
 
-  it("puts the captain's own choice of model before any level", () => {
+  it("puts the person's own choice of model before any level", () => {
     expect(modelReasonLine(reason("R0", "premium", { named: true }))).toBe(
       "You asked for this model",
     );
-    expect(modelReasonLine(reason("R4", "medium", { basis: "FI3-419", pinned: true }))).toBe(
+    expect(modelReasonLine(reason("R4", "medium", { basis: "PI3-419", pinned: true }))).toBe(
       "You pinned this model in Settings",
     );
     expect(modelReasonLine(reason("R1a", "premium"))).toBe("You asked for an on demand model");

@@ -13,15 +13,15 @@ const KEY = `${SCRATCH_PROJECT_KEY}-1`;
 
 /** The card's thread, read when it shows, and the body's task key, which the window looks up to link it. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", [CARD_ID]],
-  ["inf:tasks:keys", [[KEY]]],
+  ["gm:cards:thread", [CARD_ID]],
+  ["gm:tasks:keys", [[KEY]]],
 ];
 
 /** What the card-visual-key-note test reads back: the card's title. */
 type Input = { title: string };
 
 /**
- * A first mate note naming a recorded task by its key at the head of a list
+ * A GM note naming a recorded task by its key at the head of a list
  * item, as a status note does, so the card's body links the key.
  */
 export default function seed(userDataDir: string, { title }: Input): void {
@@ -37,8 +37,8 @@ export default function seed(userDataDir: string, { title }: Input): void {
     new CardStore(db).upsert({
       id: CARD_ID,
       title,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 20,
       body:
         "<p>Both tracks are moving well.</p>" +

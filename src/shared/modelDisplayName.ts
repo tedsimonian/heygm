@@ -78,7 +78,7 @@ export function modelDisplayName(model: Pick<SlotModelView, "provider" | "id" | 
 }
 
 /**
- * The one model-name lookup (FI3-565 piece 2): a task's model by the name
+ * The one model-name lookup: a task's model by the name
  * its Settings → Models row gives it, listed or by name, through
  * `modelDisplayName`; its bare id when no row names it. The core reads the
  * same rows (`ModelSlots.nameOf`) and the renderer reads them from

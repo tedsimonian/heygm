@@ -23,7 +23,7 @@ import { ballotsOf } from "./voteQuestions";
 
 /**
  * What came in from a card's links (docs/card-links.md, "What came in from the link"): votes and notes people left on
- * the page, kept on the first mate's computer and shown only to the author's windows.
+ * the page, kept on the GM's computer and shown only to the author's windows.
  *
  * Strangers' words come in here and go out only to a window's From the link view: this module and its store are read by
  * the dispatcher's two window requests alone, never by a prompt, search, report, task record or agent tool

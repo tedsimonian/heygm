@@ -40,23 +40,23 @@ const MB = 1024 * 1024;
 
 /** What a media item reads in an answer that did not save it, after what it is. */
 const UNSAVED = {
-  // i18n-exempt: served only to the first mate's model.
-  firstmate: "not shown; a helper's call saves it into its hand-over folder",
+  // i18n-exempt: served only to the GM's model.
+  gm: "not shown; a helper's call saves it into its hand-over folder",
   // i18n-exempt: served only to a model.
   shown: "not shown",
-  // i18n-exempt: served only to a crewmate's model.
+  // i18n-exempt: served only to a helper's model.
   refused: (why: string) => `not saved: ${why}`,
-  // i18n-exempt: served only to a crewmate's model.
+  // i18n-exempt: served only to a helper's model.
   tooLarge: (bytes: number) =>
     `${Math.ceil(bytes / MB)} MB, past the ${ANSWER_MEDIA_BYTES / MB} MB an answer's file may hold, so not saved`,
 };
 
 /**
- * An answer's text with each media item saved for a crewmate that may keep
+ * An answer's text with each media item saved for a helper that may keep
  * files, and its name, type, size and path in its place (#1957). Any other
- * caller - the first mate, a panel, an unsafe data reader, a task whose
+ * caller - the GM, a panel, an unsafe data reader, a task whose
  * computer cannot take files - reads the words saying it was not shown,
- * and the first mate learns a crewmate's call would save it.
+ * and the GM learns a helper's call would save it.
  */
 export async function answerWithMedia(
   options: Pick<IntegrationsServiceOptions, "files" | "reads" | "now">,
@@ -66,7 +66,7 @@ export async function answerWithMedia(
   parts: readonly IntegrationAnswerPart[],
 ): Promise<string> {
   const unsaved = ((): string | undefined => {
-    if (caller.kind === "firstmate") return UNSAVED.firstmate;
+    if (caller.kind === "gm") return UNSAVED.gm;
     if (caller.kind !== "task" || reader || !options.files) return UNSAVED.shown;
     const why = options.files.refusal(caller.taskId);
     return why ? UNSAVED.refused(why) : undefined;
@@ -79,7 +79,7 @@ export async function answerWithMedia(
       said.push(mediaWords(part, UNSAVED.tooLarge(part.bytes.length)));
     else
       said.push(
-        // i18n-exempt: served only to a crewmate's model.
+        // i18n-exempt: served only to a helper's model.
         `[${part.said}, saved into your hand-over folder: ${await saveDeliveredFile(options, row, caller, part)}]`,
       );
   }

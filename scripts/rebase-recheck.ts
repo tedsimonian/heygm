@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 
 /**
  * What `pnpm check:changed` keeps of its last pass, and how it tells that a
- * rebase brought in only others' changes since (INF-8949 fix 1;
+ * rebase brought in only others' changes since (an earlier task;
  * docs/testing.md, "After a rebase").
  *
  * A pass is kept as a commit whose tree is the working copy it checked,

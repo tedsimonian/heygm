@@ -99,7 +99,7 @@ describe("a task's time: every moment is in a lane or Nothing recorded, never bo
   });
 
   it("holds for every set of three records over three lanes, on the whole [1, 4)", () => {
-    const kinds: TaskTimeRecord[] = ["crew-turn", "card-choice", "heavy-run-wait"];
+    const kinds: TaskTimeRecord[] = ["studio-turn", "card-choice", "heavy-run-wait"];
     expect(new Set(kinds.map((kind) => RECORD_LANE[kind])).size).toBe(3);
     const pool = kinds.flatMap((record) =>
       SPANS.map((span): TimeRecordSpan => ({ record, ...span })),

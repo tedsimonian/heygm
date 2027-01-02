@@ -16,7 +16,7 @@ import { seedQuotaFixture } from "./quotaFixtures";
  * paints what its data says, measured here against the built app.
  *
  * The extensions are the real thing - compiled and mounted by the personal
- * extension host from a seeded workspace, exactly as one the captain asked
+ * extension host from a seeded workspace, exactly as one the person asked
  * for would be.
  */
 
@@ -122,7 +122,7 @@ test.describe("the fixture extensions the data skills teach", () => {
         { timeout: 60_000 },
       )
       .toEqual([
-        ["crew-reports", "compiled"],
+        ["studio-reports", "compiled"],
         ["open-prs", "compiled"],
         ["quota-glance", "compiled"],
         ["tokyo-clock", "compiled"],
@@ -138,9 +138,9 @@ test.describe("the fixture extensions the data skills teach", () => {
   test("each one mounts on a rail and paints what its data says", async () => {
     const { page } = launched;
 
-    // Three panels on the app's own reads (quota, the feed, the captain's
+    // Three panels on the app's own reads (quota, the feed, the person's
     // open proposed changes on GitHub and GitLab), fed by the app itself.
-    // Each panel's own code draws inside its frame (INF-2205 piece C); the
+    // Each panel's own code draws inside its frame; the
     // chrome around it is the window's.
     const openPrs = page.locator('[data-side-panel="open-prs"]');
     await expect(openPrs).toBeVisible({ timeout: 30_000 });
@@ -166,16 +166,16 @@ test.describe("the fixture extensions the data skills teach", () => {
       quota.getByText("Signed in; this account exposed no usage window on that read."),
     ).toBeVisible();
 
-    // A fresh app has no crewmate reports yet: the slice's honest empty
+    // A fresh app has no helper reports yet: the slice's honest empty
     // state, from the real feed read, never invented lines.
-    const reports = panelBody(page, "crew-reports");
+    const reports = panelBody(page, "studio-reports");
     await expect(reports.getByText("No reports yet")).toBeVisible();
 
     const clock = panelBody(page, "tokyo-clock");
     await expect(clock.getByText(/^\d\d:\d\d$/)).toBeVisible();
 
     // The host owns the chrome: the title comes from the manifest, and the
-    // captain's own panel names no maker (the captain, on the panel status
+    // person's own panel names no maker (the person, on the panel status
     // mark: remove the "yours" label).
     await expect(openPrs.getByText("Open changes")).toBeVisible();
     await expect(openPrs.locator("[data-side-panel-attribution]")).toHaveCount(0);

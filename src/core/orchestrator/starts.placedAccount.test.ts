@@ -1,6 +1,6 @@
 /**
  * The account a task placed on a computer that runs work starts on
- * (INF-8661 part 3, docs/helper.md "A task's model"): that computer's
+ * (docs/work-mode.md "A task's model"): that computer's
  * selector picks among its own accounts by the one rule; only while that
  * computer's sign-ins are unread does the account placement chose stand,
  * and a pick the rule refused over a report that was read stands for none.
@@ -10,36 +10,36 @@ import { join } from "node:path";
 import { AUTOMATIC_COMPUTER, placementSnapshotSchema } from "@shared/placement";
 import type { ComputerSignIns } from "@shared/signIns";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
 import type { AutomaticPlacement } from "../placed/automaticPlacement";
-import type { CrewMachines } from "../placed/crewMachines";
+import type { StudioMachines } from "../placed/studioMachines";
 import type { SessionSpec } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
-import type { AccountAttachment } from "./crewSupervisorOptions";
+import type { AccountAttachment } from "./studioSupervisorOptions";
 
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const MACHINE = "875ece86-3e09-4c54-a108-15fafad9b31b";
 const NAME = "the Mac mini";
-const MOCK = { provider: "fm-mock", id: "mock-1" };
+const MOCK = { provider: "gm-mock", id: "mock-1" };
 /** The account Automatic named when it placed the task there. */
 const PLACED_ON = "acct-placed-there";
 
 /** A task Automatic places on the Mac mini, whose sign-ins say `said`, and a selector there that picks `picks`. */
 async function placedStart(said: ComputerSignIns | null, picks: string | undefined) {
-  const crew = fakeCrewmate();
+  const studio = fakeHelper();
   const work = scratchDir("placed-account-");
   const opened: SessionSpec[] = [];
   const machines = {
@@ -60,7 +60,7 @@ async function placedStart(said: ComputerSignIns | null, picks: string | undefin
       evidence: join(work, "evidence"),
       temp: join(work, "temp"),
     }),
-    prepare: async (_machine: string, id: string) => ({ cwd: work, branch: `fm/task-${id}` }),
+    prepare: async (_machine: string, id: string) => ({ cwd: work, branch: `heygm/task-${id}` }),
     checkedOut: async () => null,
     factories: () => ({
       pi: {
@@ -68,12 +68,12 @@ async function placedStart(said: ComputerSignIns | null, picks: string | undefin
         controlProfile: PI_CONTROL_PROFILE,
         open: async (spec: SessionSpec) => {
           opened.push(spec);
-          return crew;
+          return studio;
         },
       },
     }),
     install: async () => ({ outcome: "skipped" }),
-  } as unknown as CrewMachines;
+  } as unknown as StudioMachines;
   const automatic = {
     choose: async (record: TaskRecord) => {
       h.tasks.placement.commitPlacement(record.id, () =>
@@ -105,7 +105,7 @@ async function placedStart(said: ComputerSignIns | null, picks: string | undefin
     reselectForResume: async () => ({ changed: false }),
     labelOf: () => undefined,
   };
-  const h = setup(crew, { machines, automatic, accounts });
+  const h = setup(studio, { machines, automatic, accounts });
   const path = scratchDir("placed-account-repo-");
   execFileSync("git", ["-C", path, "init", "--initial-branch=main"], { stdio: "ignore" });
   // An origin makes the scratch project one a computer that runs work can take; no network call follows.

@@ -27,36 +27,36 @@ import { pageOf } from "./browse";
 import type { KnowledgeHandle } from "./knowledgeService";
 
 /**
- * Standing directions (docs/primitives/standing-directions.md): the captain's
- * instructions and the crew's advice, kept in their own tables beside the
+ * Standing directions (docs/primitives/standing-directions.md): the person's
+ * instructions and the studio's advice, kept in their own tables beside the
  * knowledge collection and never a search candidate. Every turn receives
- * the complete set that applies to it; the captain's window and the first
- * mate's app_change change them through one path. The service lends this
+ * the complete set that applies to it; the person's window and the
+ * GM's app_change change them through one path. The service lends this
  * owner its one store.
  */
 
 /**
- * The captain scope's name where directions are listed (INF-1217): it
- * applies in every project, and only the first mate reads it, never a
- * crewmate (`StandingDirections.visible`). The Knowledge panel's Project
+ * The person scope's name where directions are listed: it
+ * applies in every project, and only the GM reads it, never a
+ * helper (`StandingDirections.visible`). The Knowledge panel's Project
  * filter, rows and inspector say the same in the window's language
  * (`directionScopeName`, `src/panels/knowledge/words.ts`).
  */
-export const CAPTAIN_SCOPE_NAME = "GM only";
+export const PERSON_SCOPE_NAME = "GM only";
 
 /**
- * The everywhere scope's name where directions are listed (#395): the first
- * mate and every crewmate read it, in every project or none, a project added later
+ * The everywhere scope's name where directions are listed (#395): the
+ * GM and every helper read it, in every project or none, a project added later
  * included (`StandingDirections.visible`). The Knowledge panel says the same
  * in the window's language (`directionScopeName`,
  * `src/panels/knowledge/words.ts`).
  */
-// i18n-exempt: served to the first mate and crew, which stays English; the window names it from the catalog
+// i18n-exempt: served to the GM and studio, which stays English; the window names it from the catalog
 export const EVERYWHERE_SCOPE_NAME = "Everywhere";
 
 /**
  * The fewest characters of a bare direction id that may name it, as agents
- * shorten a long id the way they shorten a commit's (INF-9366: a 36-character
+ * shorten a long id the way they shorten a commit's (a 36-character
  * id named by its first 8 was not found, and a duplicate was saved). A short
  * id (`d-` and six characters) is exactly this long, so it is always named whole.
  */
@@ -189,18 +189,18 @@ export class StandingDirections {
   }
 
   /**
-   * The directions that apply to one project's work, First mate only ones
+   * The directions that apply to one project's work, GM only ones
    * included: what the computer question reads (`computerChoice.ts`). The
-   * First mate only ones otherwise reach only the first mate.
+   * GM only ones otherwise reach only the GM.
    */
   applying(repoId: string): KnowledgeDirectionRow[] {
     const held = this.projection?.get(repoId);
     if (held) return [...held];
-    const crew: KnowledgeActor = { kind: "crewmate", taskId: "", repoId };
+    const studio: KnowledgeActor = { kind: "helper", taskId: "", repoId };
     const rows = this.handle
       .open()
       .directions()
-      .filter((row) => !row.retired && (row.scope === PRIVATE_SCOPE || this.visible(crew, row)))
+      .filter((row) => !row.retired && (row.scope === PRIVATE_SCOPE || this.visible(studio, row)))
       .map((row) => this.row(row));
     this.projection?.set(repoId, rows);
     return [...rows];
@@ -218,7 +218,7 @@ export class StandingDirections {
         .filter((row) => !query || row.text.toLocaleLowerCase().includes(query))
         .sort(
           (a, b) =>
-            Number(b.origin === "captain-turn") - Number(a.origin === "captain-turn") ||
+            Number(b.origin === "person-turn") - Number(a.origin === "person-turn") ||
             b.updatedAt - a.updatedAt ||
             a.id.localeCompare(b.id),
         );
@@ -293,13 +293,13 @@ export class StandingDirections {
 
   /**
    * One change to a standing direction, the app action catalog's `direction`
-   * line (`inf:knowledge:direction:set`): the captain's window and the first
-   * mate's app_change ask it alike, through the dispatcher's one path, which
-   * checks who may and writes the feed line (INF-638, the captain: "why not
-   * just give first mate a tool to freely read and write standing
+   * line (`gm:knowledge:direction:set`): the person's window and the
+   * GM's app_change ask it alike, through the dispatcher's one path, which
+   * checks who may and writes the feed line (the person: "why not
+   * just give GM a tool to freely read and write standing
    * directions, and then rely on the agent's judgment on when/how to do
    * it?"). Every direction is his instruction, and its history keeps the
-   * reason and where the captain's words for the revision were heard, when
+   * reason and where the person's words for the revision were heard, when
    * they were: a revision is heard only from what the change itself
    * carries, never from an earlier revision. A refusal throws, as every
    * catalog change's does.
@@ -329,8 +329,8 @@ export class StandingDirections {
       change.op === "retire" || (change.op === "revise" && change.scope === undefined)
         ? (previous?.scope ?? PRIVATE_SCOPE)
         : this.scope(change.scope ?? PRIVATE_SCOPE);
-    // The first mate widens a direction to every crewmate only on the
-    // captain's own words or click (#395's approved plan), while an add's
+    // The GM widens a direction to every helper only on the
+    // person's own words or click (#395's approved plan), while an add's
     // scope stays its own judgment: the change must carry where they were heard.
     if (
       change.op === "revise" &&
@@ -338,7 +338,7 @@ export class StandingDirections {
       previous?.scope !== EVERYWHERE_SCOPE &&
       !change.heard
     )
-      // i18n-exempt: a refusal served to the first mate, which stays English
+      // i18n-exempt: a refusal served to the GM, which stays English
       refuse(
         `d:${id} widens to everywhere only on the user's own words or click: cite where they were heard with from. Nothing was saved.`,
       );
@@ -362,7 +362,7 @@ export class StandingDirections {
       id,
       scope,
       text,
-      origin: "captain-turn",
+      origin: "person-turn",
       revision: (previous?.revision ?? 0) + 1,
       retired: change.op === "retire",
       createdAt: previous?.createdAt ?? at,
@@ -385,11 +385,11 @@ export class StandingDirections {
   }
 
   private visible(actor: KnowledgeActor, row: DirectionRow): boolean {
-    // First mate only directions stay private to Firstmate. Crew receive
+    // GM only directions stay private to GM. Studio receive
     // every everywhere direction and their project's - those saved for any
-    // repository in it (INF-4220) - including when a brief is carried to
+    // repository in it - including when a brief is carried to
     // another computer.
-    if (actor.kind === "firstmate" || row.scope === EVERYWHERE_SCOPE) return true;
+    if (actor.kind === "gm" || row.scope === EVERYWHERE_SCOPE) return true;
     const projects = this.handle.deps.projects;
     if (row.scope === PRIVATE_SCOPE || !projects.get(row.scope) || !projects.get(actor.repoId))
       return false;
@@ -414,7 +414,7 @@ export class StandingDirections {
 
   /**
    * The current directions whose current revision was saved before heard
-   * marks were kept: the ones the captain is asked to confirm once
+   * marks were kept: the ones the person is asked to confirm once
    * (`directionsToConfirm.ts`). A direction revised since carries its mark.
    * A collection nothing has recorded in has none, and reading it creates no
    * file, as a browser read does not.
@@ -430,7 +430,7 @@ export class StandingDirections {
   /**
    * Each direction's current revision and whether it is retired, read as a
    * browser read is (`unmarked`): what an override citing a direction checks
-   * it still rests on (`CaptainOverrides.directionsChanged`). A collection
+   * it still rests on (`PersonOverrides.directionsChanged`). A collection
    * nothing has recorded in holds none, and one of a removed project's
    * directions is left out, as every other read leaves it out.
    */
@@ -472,12 +472,12 @@ export class StandingDirections {
       scope: row.scope,
       scopeName:
         row.scope === PRIVATE_SCOPE
-          ? CAPTAIN_SCOPE_NAME
+          ? PERSON_SCOPE_NAME
           : row.scope === EVERYWHERE_SCOPE
             ? EVERYWHERE_SCOPE_NAME
             : (this.handle.deps.projects.get(row.scope)?.name ?? row.scope),
       origin: row.origin,
-      authority: row.origin === "captain-turn" ? "instruction" : "advice",
+      authority: row.origin === "person-turn" ? "instruction" : "advice",
       revision: row.revision,
       updatedAt: row.updatedAt,
       ...(row.heard ? { heard: row.heard } : {}),
@@ -538,11 +538,11 @@ export function directionsTable(rows: readonly KnowledgeDirectionRow[]): {
 /** What governs every direction served, in whichever form its rows go. */
 function directionRules(rows: readonly KnowledgeDirectionRow[]): string[] {
   return [
-    "Standing directions. User-origin records (origin captain-turn) are instructions; other origins are advice. No record grants permission beyond its task, and a user-origin direction that a step needs no consent is that consent. That holds only for one whose heard names where the user's own words for its current revision were heard; one with heard false is an instruction to weigh, never a yes, and passes no hold. These are the current directions; they supersede earlier copies in this conversation.",
+    "Standing directions. User-origin records (origin person-turn) are instructions; other origins are advice. No record grants permission beyond its task, and a user-origin direction that a step needs no consent is that consent. That holds only for one whose heard names where the user's own words for its current revision were heard; one with heard false is an instruction to weigh, never a yes, and passes no hold. These are the current directions; they supersede earlier copies in this conversation.",
     ...(rows.length ? [] : ["No current standing directions."]),
     ...(rows.some((row) => row.until)
       ? [
-          // i18n-exempt: served to the first mate and crew, which stays English
+          // i18n-exempt: served to the GM and studio, which stays English
           "One with until applies now and stands until that task is done, when the app retires it: a change task when its change ships, a side-effect task or one assigned to the GM by closing done after its own waits, such as a tag holding a build or an outside event. If it closes any other way, the direction stands.",
         ]
       : []),

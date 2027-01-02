@@ -91,7 +91,7 @@ describe("the Help menu", () => {
     expect(shell).toHaveBeenCalledWith("whats-new.show");
   });
 
-  // The captain's INF-6172 answer: Send Feedback in the Help menu starts /feedback.
+  // The person's an earlier task answer: Send Feedback in the Help menu starts /feedback.
   it("tells the page to start /feedback from Send Feedback", () => {
     const { shell, menuActions } = actions(false);
     const [, feedback] = submenu(
@@ -132,7 +132,7 @@ describe("the Help menu", () => {
   });
 });
 
-// The captain's INF-2670 answer: Check for Updates… under About, running the
+// The person's an earlier task answer: Check for Updates… under About, running the
 // same command as command search, greyed out on a copy that cannot check.
 describe("Check for Updates…", () => {
   const checkItem = (menuActions: AppMenuActions) =>

@@ -13,7 +13,7 @@
           {
             "id": "t-2901",
             "key": "INF-2901",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the harbour master's question",
@@ -35,7 +35,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -48,13 +48,13 @@
             "closedAt": null,
             "workPosture": {
               "state": "inactive",
-              "reason": "captain"
+              "reason": "person"
             }
           },
           {
             "id": "t-2902",
             "key": "INF-2902",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Move the phone's list to the desktop's order",
@@ -76,7 +76,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -122,7 +122,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -164,7 +164,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -183,7 +183,7 @@
           {
             "id": "t-2904",
             "key": "INF-2904",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2902",
             "kind": "work",
             "title": "Port the row's word",
@@ -207,7 +207,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -226,7 +226,7 @@
           {
             "id": "t-2914",
             "key": "INF-2914",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2904",
             "kind": "work",
             "title": "Read the reach of each place",
@@ -248,7 +248,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -267,7 +267,7 @@
           {
             "id": "t-2915",
             "key": "INF-2915",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2914",
             "kind": "work",
             "title": "Name the computer",
@@ -289,7 +289,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -308,7 +308,7 @@
           {
             "id": "t-2916",
             "key": "INF-2916",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2915",
             "kind": "work",
             "title": "Spell the place",
@@ -330,7 +330,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -349,7 +349,7 @@
           {
             "id": "t-2905",
             "key": "INF-2905",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Chart the harbour entrance",
@@ -384,14 +384,14 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "since": 1793983200000
             }
           },
           {
             "id": "t-2906",
             "key": "INF-2906",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Count the buoys",
@@ -516,7 +516,7 @@
           {
             "id": "t-2907",
             "key": "INF-2907",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mend the harbour nets",
@@ -555,7 +555,7 @@
           {
             "id": "t-2908",
             "key": "INF-2908",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Paint the jetty",
@@ -589,17 +589,17 @@
             "startedAt": null,
             "closedAt": null,
             "startNotice": {
-              "reason": "No crewmate could start"
+              "reason": "No helper could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No helper could start · since Nov 6, 8:10 AM",
               "since": 1793981400000
             }
           },
           {
             "id": "t-2909",
             "key": "INF-2909",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Clear the slipway",
@@ -637,7 +637,7 @@
           {
             "id": "t-2910",
             "key": "INF-2910",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Dredge the channel",
@@ -674,7 +674,7 @@
           {
             "id": "t-2918",
             "key": "INF-2918",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Repair the crane",
@@ -696,7 +696,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -716,7 +716,7 @@
           {
             "id": "t-2920",
             "key": "INF-2920",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the pilot's note",
@@ -738,7 +738,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -759,7 +759,7 @@
           {
             "id": "t-2911",
             "key": "INF-2911",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Survey the harbour floor",
@@ -797,7 +797,7 @@
           {
             "id": "t-2921",
             "key": "INF-2921",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Retire the old harbour light",
@@ -835,7 +835,7 @@
           {
             "id": "t-2922",
             "key": "INF-2922",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Rebuild the north pier",
@@ -857,7 +857,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -877,7 +877,7 @@
           {
             "id": "t-2923",
             "key": "INF-2923",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Sink the harbour piles",
@@ -899,7 +899,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -918,7 +918,7 @@
           {
             "id": "t-2924",
             "key": "INF-2924",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2923",
             "kind": "work",
             "title": "Lay the deck",
@@ -940,7 +940,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -959,7 +959,7 @@
           {
             "id": "t-2925",
             "key": "INF-2925",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Order the deck planks",
@@ -996,7 +996,7 @@
           {
             "id": "t-2926",
             "key": "INF-2926",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Measure the old pier",
@@ -1033,7 +1033,7 @@
           {
             "id": "t-2912",
             "key": "INF-2912",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Log the tides",
@@ -1070,7 +1070,7 @@
           {
             "id": "t-2919",
             "key": "INF-2919",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2912",
             "kind": "work",
             "title": "Check the moorings",
@@ -1107,7 +1107,7 @@
           {
             "id": "t-2913",
             "key": "INF-2913",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mark the old wreck",
@@ -1144,7 +1144,7 @@
           {
             "id": "t-2932",
             "key": "INF-2932",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Plan the harbour lights",
@@ -1181,7 +1181,7 @@
           {
             "id": "t-2933",
             "key": "INF-2933",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2932",
             "kind": "work",
             "title": "Fit the harbour lights",
@@ -1203,7 +1203,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -1222,7 +1222,7 @@
         ],
         "projects": [
           {
-            "id": "p-inf",
+            "id": "p-gm",
             "key": "INF",
             "name": "HeyGM",
             "archived": false,
@@ -1277,10 +1277,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free helper · since Nov 6, 8:40 AM"
             },
             {
               "key": "INF-2909",
@@ -1590,7 +1590,7 @@
               "mark": "backlog",
               "reason": "Could not start",
               "home": "backlog",
-              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
+              "wait": "Could not start. No helper could start · since Nov 6, 8:10 AM"
             },
             {
               "key": "INF-2910",
@@ -1695,7 +1695,7 @@
           {
             "id": "t-2901",
             "key": "INF-2901",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the harbour master's question",
@@ -1717,7 +1717,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -1730,13 +1730,13 @@
             "closedAt": null,
             "workPosture": {
               "state": "inactive",
-              "reason": "captain"
+              "reason": "person"
             }
           },
           {
             "id": "t-2902",
             "key": "INF-2902",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Move the phone's list to the desktop's order",
@@ -1758,7 +1758,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -1804,7 +1804,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -1846,7 +1846,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -1865,7 +1865,7 @@
           {
             "id": "t-2904",
             "key": "INF-2904",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2902",
             "kind": "work",
             "title": "Port the row's word",
@@ -1889,7 +1889,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -1908,7 +1908,7 @@
           {
             "id": "t-2914",
             "key": "INF-2914",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2904",
             "kind": "work",
             "title": "Read the reach of each place",
@@ -1930,7 +1930,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -1949,7 +1949,7 @@
           {
             "id": "t-2915",
             "key": "INF-2915",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2914",
             "kind": "work",
             "title": "Name the computer",
@@ -1971,7 +1971,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -1990,7 +1990,7 @@
           {
             "id": "t-2916",
             "key": "INF-2916",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2915",
             "kind": "work",
             "title": "Spell the place",
@@ -2012,7 +2012,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -2031,7 +2031,7 @@
           {
             "id": "t-2905",
             "key": "INF-2905",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Chart the harbour entrance",
@@ -2066,14 +2066,14 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "since": 1793983200000
             }
           },
           {
             "id": "t-2906",
             "key": "INF-2906",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Count the buoys",
@@ -2198,7 +2198,7 @@
           {
             "id": "t-2907",
             "key": "INF-2907",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mend the harbour nets",
@@ -2237,7 +2237,7 @@
           {
             "id": "t-2908",
             "key": "INF-2908",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Paint the jetty",
@@ -2271,17 +2271,17 @@
             "startedAt": null,
             "closedAt": null,
             "startNotice": {
-              "reason": "No crewmate could start"
+              "reason": "No helper could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No helper could start · since Nov 6, 8:10 AM",
               "since": 1793981400000
             }
           },
           {
             "id": "t-2909",
             "key": "INF-2909",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Clear the slipway",
@@ -2319,7 +2319,7 @@
           {
             "id": "t-2910",
             "key": "INF-2910",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Dredge the channel",
@@ -2356,7 +2356,7 @@
           {
             "id": "t-2918",
             "key": "INF-2918",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Repair the crane",
@@ -2378,7 +2378,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -2398,7 +2398,7 @@
           {
             "id": "t-2920",
             "key": "INF-2920",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the pilot's note",
@@ -2420,7 +2420,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -2441,7 +2441,7 @@
           {
             "id": "t-2911",
             "key": "INF-2911",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Survey the harbour floor",
@@ -2479,7 +2479,7 @@
           {
             "id": "t-2921",
             "key": "INF-2921",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Retire the old harbour light",
@@ -2517,7 +2517,7 @@
           {
             "id": "t-2922",
             "key": "INF-2922",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Rebuild the north pier",
@@ -2539,7 +2539,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -2559,7 +2559,7 @@
           {
             "id": "t-2923",
             "key": "INF-2923",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Sink the harbour piles",
@@ -2581,7 +2581,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -2600,7 +2600,7 @@
           {
             "id": "t-2924",
             "key": "INF-2924",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2923",
             "kind": "work",
             "title": "Lay the deck",
@@ -2622,7 +2622,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -2641,7 +2641,7 @@
           {
             "id": "t-2925",
             "key": "INF-2925",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Order the deck planks",
@@ -2678,7 +2678,7 @@
           {
             "id": "t-2926",
             "key": "INF-2926",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Measure the old pier",
@@ -2715,7 +2715,7 @@
           {
             "id": "t-2912",
             "key": "INF-2912",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Log the tides",
@@ -2752,7 +2752,7 @@
           {
             "id": "t-2919",
             "key": "INF-2919",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2912",
             "kind": "work",
             "title": "Check the moorings",
@@ -2789,7 +2789,7 @@
           {
             "id": "t-2913",
             "key": "INF-2913",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mark the old wreck",
@@ -2826,7 +2826,7 @@
           {
             "id": "t-2932",
             "key": "INF-2932",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Plan the harbour lights",
@@ -2863,7 +2863,7 @@
           {
             "id": "t-2933",
             "key": "INF-2933",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2932",
             "kind": "work",
             "title": "Fit the harbour lights",
@@ -2885,7 +2885,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -2904,7 +2904,7 @@
         ],
         "projects": [
           {
-            "id": "p-inf",
+            "id": "p-gm",
             "key": "INF",
             "name": "HeyGM",
             "archived": false,
@@ -2955,10 +2955,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free helper · since Nov 6, 8:40 AM"
             },
             {
               "key": "INF-2909",
@@ -3268,7 +3268,7 @@
               "mark": "backlog",
               "reason": "Could not start",
               "home": "backlog",
-              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
+              "wait": "Could not start. No helper could start · since Nov 6, 8:10 AM"
             },
             {
               "key": "INF-2910",
@@ -3373,7 +3373,7 @@
           {
             "id": "t-2950",
             "key": "INF-2950",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Contribute the widget fix upstream",
@@ -3395,7 +3395,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -3415,7 +3415,7 @@
           {
             "id": "t-2951",
             "key": "INF-2951",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Choose the logo later",
@@ -3437,7 +3437,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -3450,14 +3450,14 @@
             "closedAt": null,
             "workPosture": {
               "state": "idle",
-              "reason": "captain",
+              "reason": "person",
               "putOff": "word"
             }
           },
           {
             "id": "t-2952",
             "key": "INF-2952",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Confirm the caterer's quote",
@@ -3479,7 +3479,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -3499,7 +3499,7 @@
           {
             "id": "t-2953",
             "key": "INF-2953",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Renew the certificate next week",
@@ -3521,7 +3521,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -3541,7 +3541,7 @@
           {
             "id": "t-2954",
             "key": "INF-2954",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Book the venue once its email arrives",
@@ -3563,7 +3563,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -3584,7 +3584,7 @@
           {
             "id": "t-2955",
             "key": "INF-2955",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Port the row's word",
@@ -3606,7 +3606,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -3625,7 +3625,7 @@
           {
             "id": "t-2956",
             "key": "INF-2956",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Print the menus",
@@ -3647,7 +3647,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -3667,7 +3667,7 @@
           {
             "id": "t-2957",
             "key": "INF-2957",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2956",
             "kind": "work",
             "title": "Proof the menus",
@@ -3689,7 +3689,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -3709,7 +3709,7 @@
           {
             "id": "t-2958",
             "key": "INF-2958",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Hang the signs",
@@ -3731,7 +3731,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -3751,7 +3751,7 @@
           {
             "id": "t-2959",
             "key": "INF-2959",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2958",
             "kind": "work",
             "title": "Letter the signs",
@@ -3773,7 +3773,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -3792,7 +3792,7 @@
           {
             "id": "t-2960",
             "key": "INF-2960",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Merge the invite expiry",
@@ -3814,7 +3814,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -3838,7 +3838,7 @@
           {
             "id": "t-2961",
             "key": "INF-2961",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Merge the search fix",
@@ -3860,7 +3860,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -3884,7 +3884,7 @@
         ],
         "projects": [
           {
-            "id": "p-inf",
+            "id": "p-gm",
             "key": "INF",
             "name": "HeyGM",
             "archived": false,
@@ -4092,7 +4092,7 @@
           {
             "id": "t-2901",
             "key": "INF-2901",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the harbour master's question",
@@ -4114,7 +4114,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -4127,13 +4127,13 @@
             "closedAt": null,
             "workPosture": {
               "state": "inactive",
-              "reason": "captain"
+              "reason": "person"
             }
           },
           {
             "id": "t-2902",
             "key": "INF-2902",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Move the phone's list to the desktop's order",
@@ -4155,7 +4155,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -4201,7 +4201,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -4243,7 +4243,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -4262,7 +4262,7 @@
           {
             "id": "t-2904",
             "key": "INF-2904",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2902",
             "kind": "work",
             "title": "Port the row's word",
@@ -4286,7 +4286,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -4305,7 +4305,7 @@
           {
             "id": "t-2914",
             "key": "INF-2914",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2904",
             "kind": "work",
             "title": "Read the reach of each place",
@@ -4327,7 +4327,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -4346,7 +4346,7 @@
           {
             "id": "t-2915",
             "key": "INF-2915",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2914",
             "kind": "work",
             "title": "Name the computer",
@@ -4368,7 +4368,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -4387,7 +4387,7 @@
           {
             "id": "t-2916",
             "key": "INF-2916",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2915",
             "kind": "work",
             "title": "Spell the place",
@@ -4409,7 +4409,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -4428,7 +4428,7 @@
           {
             "id": "t-2905",
             "key": "INF-2905",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Chart the harbour entrance",
@@ -4463,14 +4463,14 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "since": 1793983200000
             }
           },
           {
             "id": "t-2906",
             "key": "INF-2906",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Count the buoys",
@@ -4595,7 +4595,7 @@
           {
             "id": "t-2907",
             "key": "INF-2907",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mend the harbour nets",
@@ -4634,7 +4634,7 @@
           {
             "id": "t-2908",
             "key": "INF-2908",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Paint the jetty",
@@ -4668,17 +4668,17 @@
             "startedAt": null,
             "closedAt": null,
             "startNotice": {
-              "reason": "No crewmate could start"
+              "reason": "No helper could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No helper could start · since Nov 6, 8:10 AM",
               "since": 1793981400000
             }
           },
           {
             "id": "t-2909",
             "key": "INF-2909",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Clear the slipway",
@@ -4716,7 +4716,7 @@
           {
             "id": "t-2910",
             "key": "INF-2910",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Dredge the channel",
@@ -4753,7 +4753,7 @@
           {
             "id": "t-2918",
             "key": "INF-2918",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Repair the crane",
@@ -4775,7 +4775,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -4795,7 +4795,7 @@
           {
             "id": "t-2920",
             "key": "INF-2920",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the pilot's note",
@@ -4817,7 +4817,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -4838,7 +4838,7 @@
           {
             "id": "t-2911",
             "key": "INF-2911",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Survey the harbour floor",
@@ -4876,7 +4876,7 @@
           {
             "id": "t-2921",
             "key": "INF-2921",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Retire the old harbour light",
@@ -4914,7 +4914,7 @@
           {
             "id": "t-2922",
             "key": "INF-2922",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Rebuild the north pier",
@@ -4936,7 +4936,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -4956,7 +4956,7 @@
           {
             "id": "t-2923",
             "key": "INF-2923",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Sink the harbour piles",
@@ -4978,7 +4978,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -4997,7 +4997,7 @@
           {
             "id": "t-2924",
             "key": "INF-2924",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2923",
             "kind": "work",
             "title": "Lay the deck",
@@ -5019,7 +5019,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -5038,7 +5038,7 @@
           {
             "id": "t-2925",
             "key": "INF-2925",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Order the deck planks",
@@ -5075,7 +5075,7 @@
           {
             "id": "t-2926",
             "key": "INF-2926",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Measure the old pier",
@@ -5112,7 +5112,7 @@
           {
             "id": "t-2912",
             "key": "INF-2912",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Log the tides",
@@ -5149,7 +5149,7 @@
           {
             "id": "t-2919",
             "key": "INF-2919",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2912",
             "kind": "work",
             "title": "Check the moorings",
@@ -5186,7 +5186,7 @@
           {
             "id": "t-2913",
             "key": "INF-2913",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mark the old wreck",
@@ -5223,7 +5223,7 @@
           {
             "id": "t-2932",
             "key": "INF-2932",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Plan the harbour lights",
@@ -5260,7 +5260,7 @@
           {
             "id": "t-2933",
             "key": "INF-2933",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2932",
             "kind": "work",
             "title": "Fit the harbour lights",
@@ -5282,7 +5282,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -5301,7 +5301,7 @@
         ],
         "projects": [
           {
-            "id": "p-inf",
+            "id": "p-gm",
             "key": "INF",
             "name": "HeyGM",
             "archived": false,
@@ -5342,7 +5342,7 @@
         {
           "id": "t-2801",
           "key": "INF-2801",
-          "projectId": "p-inf",
+          "projectId": "p-gm",
           "parentId": null,
           "kind": "work",
           "title": "Paint the harbour wall",
@@ -5379,7 +5379,7 @@
         {
           "id": "t-2802",
           "key": "INF-2802",
-          "projectId": "p-inf",
+          "projectId": "p-gm",
           "parentId": null,
           "kind": "work",
           "title": "Rope the harbour bell",
@@ -5416,7 +5416,7 @@
         {
           "id": "t-2911",
           "key": "INF-2911",
-          "projectId": "p-inf",
+          "projectId": "p-gm",
           "parentId": null,
           "kind": "work",
           "title": "Survey the harbour floor",
@@ -5469,10 +5469,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free helper · since Nov 6, 8:40 AM"
             },
             {
               "key": "INF-2923",
@@ -5644,7 +5644,7 @@
           {
             "id": "t-2901",
             "key": "INF-2901",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the harbour master's question",
@@ -5666,7 +5666,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -5679,13 +5679,13 @@
             "closedAt": null,
             "workPosture": {
               "state": "inactive",
-              "reason": "captain"
+              "reason": "person"
             }
           },
           {
             "id": "t-2902",
             "key": "INF-2902",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Move the phone's list to the desktop's order",
@@ -5707,7 +5707,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -5731,7 +5731,7 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
@@ -5760,7 +5760,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -5802,7 +5802,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -5821,7 +5821,7 @@
           {
             "id": "t-2904",
             "key": "INF-2904",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2902",
             "kind": "work",
             "title": "Port the row's word",
@@ -5845,7 +5845,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -5864,7 +5864,7 @@
           {
             "id": "t-2914",
             "key": "INF-2914",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2904",
             "kind": "work",
             "title": "Read the reach of each place",
@@ -5886,7 +5886,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -5905,7 +5905,7 @@
           {
             "id": "t-2915",
             "key": "INF-2915",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2914",
             "kind": "work",
             "title": "Name the computer",
@@ -5927,7 +5927,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -5946,7 +5946,7 @@
           {
             "id": "t-2916",
             "key": "INF-2916",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2915",
             "kind": "work",
             "title": "Spell the place",
@@ -5968,7 +5968,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -5987,7 +5987,7 @@
           {
             "id": "t-2905",
             "key": "INF-2905",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Chart the harbour entrance",
@@ -6022,21 +6022,21 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "since": 1793983200000
             },
             "tags": [
               {
                 "id": "tag-bug",
                 "name": "bug",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2906",
             "key": "INF-2906",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Count the buoys",
@@ -6161,7 +6161,7 @@
           {
             "id": "t-2907",
             "key": "INF-2907",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mend the harbour nets",
@@ -6200,14 +6200,14 @@
               {
                 "id": "tag-idea",
                 "name": "idea",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2908",
             "key": "INF-2908",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Paint the jetty",
@@ -6241,29 +6241,29 @@
             "startedAt": null,
             "closedAt": null,
             "startNotice": {
-              "reason": "No crewmate could start"
+              "reason": "No helper could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No helper could start · since Nov 6, 8:10 AM",
               "since": 1793981400000
             },
             "tags": [
               {
                 "id": "tag-bug",
                 "name": "bug",
-                "by": "captain"
+                "by": "person"
               },
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2909",
             "key": "INF-2909",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Clear the slipway",
@@ -6301,7 +6301,7 @@
           {
             "id": "t-2910",
             "key": "INF-2910",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Dredge the channel",
@@ -6338,7 +6338,7 @@
           {
             "id": "t-2918",
             "key": "INF-2918",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Repair the crane",
@@ -6360,7 +6360,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -6380,7 +6380,7 @@
           {
             "id": "t-2920",
             "key": "INF-2920",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the pilot's note",
@@ -6402,7 +6402,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -6423,7 +6423,7 @@
           {
             "id": "t-2911",
             "key": "INF-2911",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Survey the harbour floor",
@@ -6461,7 +6461,7 @@
           {
             "id": "t-2921",
             "key": "INF-2921",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Retire the old harbour light",
@@ -6499,7 +6499,7 @@
           {
             "id": "t-2922",
             "key": "INF-2922",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Rebuild the north pier",
@@ -6521,7 +6521,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -6541,14 +6541,14 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2923",
             "key": "INF-2923",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Sink the harbour piles",
@@ -6570,7 +6570,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -6589,7 +6589,7 @@
           {
             "id": "t-2924",
             "key": "INF-2924",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2923",
             "kind": "work",
             "title": "Lay the deck",
@@ -6611,7 +6611,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -6630,7 +6630,7 @@
           {
             "id": "t-2925",
             "key": "INF-2925",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Order the deck planks",
@@ -6667,7 +6667,7 @@
           {
             "id": "t-2926",
             "key": "INF-2926",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Measure the old pier",
@@ -6704,7 +6704,7 @@
           {
             "id": "t-2912",
             "key": "INF-2912",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Log the tides",
@@ -6741,14 +6741,14 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2919",
             "key": "INF-2919",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2912",
             "kind": "work",
             "title": "Check the moorings",
@@ -6785,7 +6785,7 @@
           {
             "id": "t-2913",
             "key": "INF-2913",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mark the old wreck",
@@ -6822,7 +6822,7 @@
           {
             "id": "t-2932",
             "key": "INF-2932",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Plan the harbour lights",
@@ -6859,7 +6859,7 @@
           {
             "id": "t-2933",
             "key": "INF-2933",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2932",
             "kind": "work",
             "title": "Fit the harbour lights",
@@ -6881,7 +6881,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -6900,7 +6900,7 @@
         ],
         "projects": [
           {
-            "id": "p-inf",
+            "id": "p-gm",
             "key": "INF",
             "name": "HeyGM",
             "archived": false,
@@ -7004,10 +7004,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free helper · since Nov 6, 8:40 AM"
             },
             {
               "key": "INF-2909",
@@ -7317,7 +7317,7 @@
               "mark": "backlog",
               "reason": "Could not start",
               "home": "backlog",
-              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
+              "wait": "Could not start. No helper could start · since Nov 6, 8:10 AM"
             },
             {
               "key": "INF-2910",
@@ -7422,7 +7422,7 @@
           {
             "id": "t-2901",
             "key": "INF-2901",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the harbour master's question",
@@ -7444,7 +7444,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -7457,13 +7457,13 @@
             "closedAt": null,
             "workPosture": {
               "state": "inactive",
-              "reason": "captain"
+              "reason": "person"
             }
           },
           {
             "id": "t-2902",
             "key": "INF-2902",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Move the phone's list to the desktop's order",
@@ -7485,7 +7485,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -7509,7 +7509,7 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
@@ -7538,7 +7538,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -7580,7 +7580,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -7599,7 +7599,7 @@
           {
             "id": "t-2904",
             "key": "INF-2904",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2902",
             "kind": "work",
             "title": "Port the row's word",
@@ -7623,7 +7623,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -7642,7 +7642,7 @@
           {
             "id": "t-2914",
             "key": "INF-2914",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2904",
             "kind": "work",
             "title": "Read the reach of each place",
@@ -7664,7 +7664,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -7683,7 +7683,7 @@
           {
             "id": "t-2915",
             "key": "INF-2915",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2914",
             "kind": "work",
             "title": "Name the computer",
@@ -7705,7 +7705,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -7724,7 +7724,7 @@
           {
             "id": "t-2916",
             "key": "INF-2916",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2915",
             "kind": "work",
             "title": "Spell the place",
@@ -7746,7 +7746,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -7765,7 +7765,7 @@
           {
             "id": "t-2905",
             "key": "INF-2905",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Chart the harbour entrance",
@@ -7800,21 +7800,21 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "since": 1793983200000
             },
             "tags": [
               {
                 "id": "tag-bug",
                 "name": "bug",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2906",
             "key": "INF-2906",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Count the buoys",
@@ -7939,7 +7939,7 @@
           {
             "id": "t-2907",
             "key": "INF-2907",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mend the harbour nets",
@@ -7978,14 +7978,14 @@
               {
                 "id": "tag-idea",
                 "name": "idea",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2908",
             "key": "INF-2908",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Paint the jetty",
@@ -8019,29 +8019,29 @@
             "startedAt": null,
             "closedAt": null,
             "startNotice": {
-              "reason": "No crewmate could start"
+              "reason": "No helper could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No helper could start · since Nov 6, 8:10 AM",
               "since": 1793981400000
             },
             "tags": [
               {
                 "id": "tag-bug",
                 "name": "bug",
-                "by": "captain"
+                "by": "person"
               },
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2909",
             "key": "INF-2909",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Clear the slipway",
@@ -8079,7 +8079,7 @@
           {
             "id": "t-2910",
             "key": "INF-2910",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Dredge the channel",
@@ -8116,7 +8116,7 @@
           {
             "id": "t-2918",
             "key": "INF-2918",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Repair the crane",
@@ -8138,7 +8138,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -8158,7 +8158,7 @@
           {
             "id": "t-2920",
             "key": "INF-2920",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the pilot's note",
@@ -8180,7 +8180,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -8201,7 +8201,7 @@
           {
             "id": "t-2911",
             "key": "INF-2911",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Survey the harbour floor",
@@ -8239,7 +8239,7 @@
           {
             "id": "t-2921",
             "key": "INF-2921",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Retire the old harbour light",
@@ -8277,7 +8277,7 @@
           {
             "id": "t-2922",
             "key": "INF-2922",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Rebuild the north pier",
@@ -8299,7 +8299,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -8319,14 +8319,14 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2923",
             "key": "INF-2923",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Sink the harbour piles",
@@ -8348,7 +8348,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -8367,7 +8367,7 @@
           {
             "id": "t-2924",
             "key": "INF-2924",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2923",
             "kind": "work",
             "title": "Lay the deck",
@@ -8389,7 +8389,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -8408,7 +8408,7 @@
           {
             "id": "t-2925",
             "key": "INF-2925",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Order the deck planks",
@@ -8445,7 +8445,7 @@
           {
             "id": "t-2926",
             "key": "INF-2926",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Measure the old pier",
@@ -8482,7 +8482,7 @@
           {
             "id": "t-2912",
             "key": "INF-2912",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Log the tides",
@@ -8519,14 +8519,14 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2919",
             "key": "INF-2919",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2912",
             "kind": "work",
             "title": "Check the moorings",
@@ -8563,7 +8563,7 @@
           {
             "id": "t-2913",
             "key": "INF-2913",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mark the old wreck",
@@ -8600,7 +8600,7 @@
           {
             "id": "t-2932",
             "key": "INF-2932",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Plan the harbour lights",
@@ -8637,7 +8637,7 @@
           {
             "id": "t-2933",
             "key": "INF-2933",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2932",
             "kind": "work",
             "title": "Fit the harbour lights",
@@ -8659,7 +8659,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -8678,7 +8678,7 @@
         ],
         "projects": [
           {
-            "id": "p-inf",
+            "id": "p-gm",
             "key": "INF",
             "name": "HeyGM",
             "archived": false,
@@ -8782,10 +8782,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free helper · since Nov 6, 8:40 AM"
             }
           ]
         },
@@ -8807,7 +8807,7 @@
               "mark": "backlog",
               "reason": "Could not start",
               "home": "backlog",
-              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
+              "wait": "Could not start. No helper could start · since Nov 6, 8:10 AM"
             }
           ]
         }
@@ -8826,7 +8826,7 @@
           {
             "id": "t-2901",
             "key": "INF-2901",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the harbour master's question",
@@ -8848,7 +8848,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -8861,13 +8861,13 @@
             "closedAt": null,
             "workPosture": {
               "state": "inactive",
-              "reason": "captain"
+              "reason": "person"
             }
           },
           {
             "id": "t-2902",
             "key": "INF-2902",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Move the phone's list to the desktop's order",
@@ -8889,7 +8889,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -8913,7 +8913,7 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
@@ -8942,7 +8942,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -8984,7 +8984,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -9003,7 +9003,7 @@
           {
             "id": "t-2904",
             "key": "INF-2904",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2902",
             "kind": "work",
             "title": "Port the row's word",
@@ -9027,7 +9027,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -9046,7 +9046,7 @@
           {
             "id": "t-2914",
             "key": "INF-2914",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2904",
             "kind": "work",
             "title": "Read the reach of each place",
@@ -9068,7 +9068,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -9087,7 +9087,7 @@
           {
             "id": "t-2915",
             "key": "INF-2915",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2914",
             "kind": "work",
             "title": "Name the computer",
@@ -9109,7 +9109,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -9128,7 +9128,7 @@
           {
             "id": "t-2916",
             "key": "INF-2916",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2915",
             "kind": "work",
             "title": "Spell the place",
@@ -9150,7 +9150,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -9169,7 +9169,7 @@
           {
             "id": "t-2905",
             "key": "INF-2905",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Chart the harbour entrance",
@@ -9204,21 +9204,21 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "since": 1793983200000
             },
             "tags": [
               {
                 "id": "tag-bug",
                 "name": "bug",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2906",
             "key": "INF-2906",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Count the buoys",
@@ -9343,7 +9343,7 @@
           {
             "id": "t-2907",
             "key": "INF-2907",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mend the harbour nets",
@@ -9382,14 +9382,14 @@
               {
                 "id": "tag-idea",
                 "name": "idea",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2908",
             "key": "INF-2908",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Paint the jetty",
@@ -9423,29 +9423,29 @@
             "startedAt": null,
             "closedAt": null,
             "startNotice": {
-              "reason": "No crewmate could start"
+              "reason": "No helper could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No helper could start · since Nov 6, 8:10 AM",
               "since": 1793981400000
             },
             "tags": [
               {
                 "id": "tag-bug",
                 "name": "bug",
-                "by": "captain"
+                "by": "person"
               },
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2909",
             "key": "INF-2909",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Clear the slipway",
@@ -9483,7 +9483,7 @@
           {
             "id": "t-2910",
             "key": "INF-2910",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Dredge the channel",
@@ -9520,7 +9520,7 @@
           {
             "id": "t-2918",
             "key": "INF-2918",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Repair the crane",
@@ -9542,7 +9542,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -9562,7 +9562,7 @@
           {
             "id": "t-2920",
             "key": "INF-2920",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the pilot's note",
@@ -9584,7 +9584,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -9605,7 +9605,7 @@
           {
             "id": "t-2911",
             "key": "INF-2911",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Survey the harbour floor",
@@ -9643,7 +9643,7 @@
           {
             "id": "t-2921",
             "key": "INF-2921",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Retire the old harbour light",
@@ -9681,7 +9681,7 @@
           {
             "id": "t-2922",
             "key": "INF-2922",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Rebuild the north pier",
@@ -9703,7 +9703,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -9723,14 +9723,14 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2923",
             "key": "INF-2923",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Sink the harbour piles",
@@ -9752,7 +9752,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -9771,7 +9771,7 @@
           {
             "id": "t-2924",
             "key": "INF-2924",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2923",
             "kind": "work",
             "title": "Lay the deck",
@@ -9793,7 +9793,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -9812,7 +9812,7 @@
           {
             "id": "t-2925",
             "key": "INF-2925",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Order the deck planks",
@@ -9849,7 +9849,7 @@
           {
             "id": "t-2926",
             "key": "INF-2926",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Measure the old pier",
@@ -9886,7 +9886,7 @@
           {
             "id": "t-2912",
             "key": "INF-2912",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Log the tides",
@@ -9923,14 +9923,14 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2919",
             "key": "INF-2919",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2912",
             "kind": "work",
             "title": "Check the moorings",
@@ -9967,7 +9967,7 @@
           {
             "id": "t-2913",
             "key": "INF-2913",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mark the old wreck",
@@ -10004,7 +10004,7 @@
           {
             "id": "t-2932",
             "key": "INF-2932",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Plan the harbour lights",
@@ -10041,7 +10041,7 @@
           {
             "id": "t-2933",
             "key": "INF-2933",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2932",
             "kind": "work",
             "title": "Fit the harbour lights",
@@ -10063,7 +10063,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -10082,7 +10082,7 @@
         ],
         "projects": [
           {
-            "id": "p-inf",
+            "id": "p-gm",
             "key": "INF",
             "name": "HeyGM",
             "archived": false,
@@ -10521,7 +10521,7 @@
           {
             "id": "t-2901",
             "key": "INF-2901",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the harbour master's question",
@@ -10543,7 +10543,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -10556,13 +10556,13 @@
             "closedAt": null,
             "workPosture": {
               "state": "inactive",
-              "reason": "captain"
+              "reason": "person"
             }
           },
           {
             "id": "t-2902",
             "key": "INF-2902",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Move the phone's list to the desktop's order",
@@ -10584,7 +10584,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -10608,7 +10608,7 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
@@ -10637,7 +10637,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -10679,7 +10679,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -10698,7 +10698,7 @@
           {
             "id": "t-2904",
             "key": "INF-2904",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2902",
             "kind": "work",
             "title": "Port the row's word",
@@ -10722,7 +10722,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -10741,7 +10741,7 @@
           {
             "id": "t-2914",
             "key": "INF-2914",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2904",
             "kind": "work",
             "title": "Read the reach of each place",
@@ -10763,7 +10763,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -10782,7 +10782,7 @@
           {
             "id": "t-2915",
             "key": "INF-2915",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2914",
             "kind": "work",
             "title": "Name the computer",
@@ -10804,7 +10804,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -10823,7 +10823,7 @@
           {
             "id": "t-2916",
             "key": "INF-2916",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2915",
             "kind": "work",
             "title": "Spell the place",
@@ -10845,7 +10845,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -10864,7 +10864,7 @@
           {
             "id": "t-2905",
             "key": "INF-2905",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Chart the harbour entrance",
@@ -10899,21 +10899,21 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "since": 1793983200000
             },
             "tags": [
               {
                 "id": "tag-bug",
                 "name": "bug",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2906",
             "key": "INF-2906",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Count the buoys",
@@ -11038,7 +11038,7 @@
           {
             "id": "t-2907",
             "key": "INF-2907",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mend the harbour nets",
@@ -11077,14 +11077,14 @@
               {
                 "id": "tag-idea",
                 "name": "idea",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2908",
             "key": "INF-2908",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Paint the jetty",
@@ -11118,29 +11118,29 @@
             "startedAt": null,
             "closedAt": null,
             "startNotice": {
-              "reason": "No crewmate could start"
+              "reason": "No helper could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No helper could start · since Nov 6, 8:10 AM",
               "since": 1793981400000
             },
             "tags": [
               {
                 "id": "tag-bug",
                 "name": "bug",
-                "by": "captain"
+                "by": "person"
               },
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2909",
             "key": "INF-2909",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Clear the slipway",
@@ -11178,7 +11178,7 @@
           {
             "id": "t-2910",
             "key": "INF-2910",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Dredge the channel",
@@ -11215,7 +11215,7 @@
           {
             "id": "t-2918",
             "key": "INF-2918",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Repair the crane",
@@ -11237,7 +11237,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -11257,7 +11257,7 @@
           {
             "id": "t-2920",
             "key": "INF-2920",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the pilot's note",
@@ -11279,7 +11279,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -11300,7 +11300,7 @@
           {
             "id": "t-2911",
             "key": "INF-2911",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Survey the harbour floor",
@@ -11338,7 +11338,7 @@
           {
             "id": "t-2921",
             "key": "INF-2921",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Retire the old harbour light",
@@ -11376,7 +11376,7 @@
           {
             "id": "t-2922",
             "key": "INF-2922",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Rebuild the north pier",
@@ -11398,7 +11398,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -11418,14 +11418,14 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2923",
             "key": "INF-2923",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Sink the harbour piles",
@@ -11447,7 +11447,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -11466,7 +11466,7 @@
           {
             "id": "t-2924",
             "key": "INF-2924",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2923",
             "kind": "work",
             "title": "Lay the deck",
@@ -11488,7 +11488,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -11507,7 +11507,7 @@
           {
             "id": "t-2925",
             "key": "INF-2925",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Order the deck planks",
@@ -11544,7 +11544,7 @@
           {
             "id": "t-2926",
             "key": "INF-2926",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Measure the old pier",
@@ -11581,7 +11581,7 @@
           {
             "id": "t-2912",
             "key": "INF-2912",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Log the tides",
@@ -11618,14 +11618,14 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2919",
             "key": "INF-2919",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2912",
             "kind": "work",
             "title": "Check the moorings",
@@ -11662,7 +11662,7 @@
           {
             "id": "t-2913",
             "key": "INF-2913",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mark the old wreck",
@@ -11699,7 +11699,7 @@
           {
             "id": "t-2932",
             "key": "INF-2932",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Plan the harbour lights",
@@ -11736,7 +11736,7 @@
           {
             "id": "t-2933",
             "key": "INF-2933",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2932",
             "kind": "work",
             "title": "Fit the harbour lights",
@@ -11758,7 +11758,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -11777,7 +11777,7 @@
         ],
         "projects": [
           {
-            "id": "p-inf",
+            "id": "p-gm",
             "key": "INF",
             "name": "HeyGM",
             "archived": false,
@@ -11841,7 +11841,7 @@
         {
           "id": "t-2801",
           "key": "INF-2801",
-          "projectId": "p-inf",
+          "projectId": "p-gm",
           "parentId": null,
           "kind": "work",
           "title": "Paint the harbour wall",
@@ -11878,14 +11878,14 @@
             {
               "id": "tag-bug",
               "name": "bug",
-              "by": "captain"
+              "by": "person"
             }
           ]
         },
         {
           "id": "t-2802",
           "key": "INF-2802",
-          "projectId": "p-inf",
+          "projectId": "p-gm",
           "parentId": null,
           "kind": "work",
           "title": "Rope the harbour bell",
@@ -11922,7 +11922,7 @@
         {
           "id": "t-2911",
           "key": "INF-2911",
-          "projectId": "p-inf",
+          "projectId": "p-gm",
           "parentId": null,
           "kind": "work",
           "title": "Survey the harbour floor",
@@ -12001,10 +12001,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free helper · since Nov 6, 8:40 AM"
             }
           ]
         },
@@ -12042,7 +12042,7 @@
           {
             "id": "t-2901",
             "key": "INF-2901",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the harbour master's question",
@@ -12064,7 +12064,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -12077,13 +12077,13 @@
             "closedAt": null,
             "workPosture": {
               "state": "inactive",
-              "reason": "captain"
+              "reason": "person"
             }
           },
           {
             "id": "t-2902",
             "key": "INF-2902",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Move the phone's list to the desktop's order",
@@ -12105,7 +12105,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -12129,7 +12129,7 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
@@ -12158,7 +12158,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -12200,7 +12200,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -12219,7 +12219,7 @@
           {
             "id": "t-2904",
             "key": "INF-2904",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2902",
             "kind": "work",
             "title": "Port the row's word",
@@ -12243,7 +12243,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -12262,7 +12262,7 @@
           {
             "id": "t-2914",
             "key": "INF-2914",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2904",
             "kind": "work",
             "title": "Read the reach of each place",
@@ -12284,7 +12284,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -12303,7 +12303,7 @@
           {
             "id": "t-2915",
             "key": "INF-2915",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2914",
             "kind": "work",
             "title": "Name the computer",
@@ -12325,7 +12325,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -12344,7 +12344,7 @@
           {
             "id": "t-2916",
             "key": "INF-2916",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2915",
             "kind": "work",
             "title": "Spell the place",
@@ -12366,7 +12366,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -12385,7 +12385,7 @@
           {
             "id": "t-2905",
             "key": "INF-2905",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Chart the harbour entrance",
@@ -12420,21 +12420,21 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "since": 1793983200000
             },
             "tags": [
               {
                 "id": "tag-bug",
                 "name": "bug",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2906",
             "key": "INF-2906",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Count the buoys",
@@ -12559,7 +12559,7 @@
           {
             "id": "t-2907",
             "key": "INF-2907",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mend the harbour nets",
@@ -12598,14 +12598,14 @@
               {
                 "id": "tag-idea",
                 "name": "idea",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2908",
             "key": "INF-2908",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Paint the jetty",
@@ -12639,29 +12639,29 @@
             "startedAt": null,
             "closedAt": null,
             "startNotice": {
-              "reason": "No crewmate could start"
+              "reason": "No helper could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No helper could start · since Nov 6, 8:10 AM",
               "since": 1793981400000
             },
             "tags": [
               {
                 "id": "tag-bug",
                 "name": "bug",
-                "by": "captain"
+                "by": "person"
               },
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2909",
             "key": "INF-2909",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Clear the slipway",
@@ -12699,7 +12699,7 @@
           {
             "id": "t-2910",
             "key": "INF-2910",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Dredge the channel",
@@ -12736,7 +12736,7 @@
           {
             "id": "t-2918",
             "key": "INF-2918",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Repair the crane",
@@ -12758,7 +12758,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -12778,7 +12778,7 @@
           {
             "id": "t-2920",
             "key": "INF-2920",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the pilot's note",
@@ -12800,7 +12800,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -12821,7 +12821,7 @@
           {
             "id": "t-2911",
             "key": "INF-2911",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Survey the harbour floor",
@@ -12859,7 +12859,7 @@
           {
             "id": "t-2921",
             "key": "INF-2921",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Retire the old harbour light",
@@ -12897,7 +12897,7 @@
           {
             "id": "t-2922",
             "key": "INF-2922",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Rebuild the north pier",
@@ -12919,7 +12919,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -12939,14 +12939,14 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2923",
             "key": "INF-2923",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Sink the harbour piles",
@@ -12968,7 +12968,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -12987,7 +12987,7 @@
           {
             "id": "t-2924",
             "key": "INF-2924",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2923",
             "kind": "work",
             "title": "Lay the deck",
@@ -13009,7 +13009,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -13028,7 +13028,7 @@
           {
             "id": "t-2925",
             "key": "INF-2925",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Order the deck planks",
@@ -13065,7 +13065,7 @@
           {
             "id": "t-2926",
             "key": "INF-2926",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Measure the old pier",
@@ -13102,7 +13102,7 @@
           {
             "id": "t-2912",
             "key": "INF-2912",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Log the tides",
@@ -13139,14 +13139,14 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2919",
             "key": "INF-2919",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2912",
             "kind": "work",
             "title": "Check the moorings",
@@ -13183,7 +13183,7 @@
           {
             "id": "t-2913",
             "key": "INF-2913",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mark the old wreck",
@@ -13220,7 +13220,7 @@
           {
             "id": "t-2932",
             "key": "INF-2932",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Plan the harbour lights",
@@ -13257,7 +13257,7 @@
           {
             "id": "t-2933",
             "key": "INF-2933",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2932",
             "kind": "work",
             "title": "Fit the harbour lights",
@@ -13279,7 +13279,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -13298,7 +13298,7 @@
         ],
         "projects": [
           {
-            "id": "p-inf",
+            "id": "p-gm",
             "key": "INF",
             "name": "HeyGM",
             "archived": false,
@@ -13385,10 +13385,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free helper · since Nov 6, 8:40 AM"
             },
             {
               "key": "INF-2909",
@@ -13698,7 +13698,7 @@
               "mark": "backlog",
               "reason": "Could not start",
               "home": "backlog",
-              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
+              "wait": "Could not start. No helper could start · since Nov 6, 8:10 AM"
             },
             {
               "key": "INF-2910",
@@ -13803,7 +13803,7 @@
           {
             "id": "t-2901",
             "key": "INF-2901",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the harbour master's question",
@@ -13825,7 +13825,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -13838,13 +13838,13 @@
             "closedAt": null,
             "workPosture": {
               "state": "inactive",
-              "reason": "captain"
+              "reason": "person"
             }
           },
           {
             "id": "t-2902",
             "key": "INF-2902",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Move the phone's list to the desktop's order",
@@ -13866,7 +13866,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -13912,7 +13912,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -13954,7 +13954,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -13973,7 +13973,7 @@
           {
             "id": "t-2904",
             "key": "INF-2904",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2902",
             "kind": "work",
             "title": "Port the row's word",
@@ -13997,7 +13997,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -14016,7 +14016,7 @@
           {
             "id": "t-2914",
             "key": "INF-2914",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2904",
             "kind": "work",
             "title": "Read the reach of each place",
@@ -14038,7 +14038,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -14057,7 +14057,7 @@
           {
             "id": "t-2915",
             "key": "INF-2915",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2914",
             "kind": "work",
             "title": "Name the computer",
@@ -14079,7 +14079,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -14098,7 +14098,7 @@
           {
             "id": "t-2916",
             "key": "INF-2916",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2915",
             "kind": "work",
             "title": "Spell the place",
@@ -14120,7 +14120,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -14139,7 +14139,7 @@
           {
             "id": "t-2905",
             "key": "INF-2905",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Chart the harbour entrance",
@@ -14174,14 +14174,14 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "since": 1793983200000
             }
           },
           {
             "id": "t-2906",
             "key": "INF-2906",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Count the buoys",
@@ -14306,7 +14306,7 @@
           {
             "id": "t-2907",
             "key": "INF-2907",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mend the harbour nets",
@@ -14345,7 +14345,7 @@
           {
             "id": "t-2908",
             "key": "INF-2908",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Paint the jetty",
@@ -14379,17 +14379,17 @@
             "startedAt": null,
             "closedAt": null,
             "startNotice": {
-              "reason": "No crewmate could start"
+              "reason": "No helper could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No helper could start · since Nov 6, 8:10 AM",
               "since": 1793981400000
             }
           },
           {
             "id": "t-2909",
             "key": "INF-2909",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Clear the slipway",
@@ -14427,7 +14427,7 @@
           {
             "id": "t-2910",
             "key": "INF-2910",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Dredge the channel",
@@ -14464,7 +14464,7 @@
           {
             "id": "t-2918",
             "key": "INF-2918",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Repair the crane",
@@ -14486,7 +14486,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -14506,7 +14506,7 @@
           {
             "id": "t-2920",
             "key": "INF-2920",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the pilot's note",
@@ -14528,7 +14528,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -14549,7 +14549,7 @@
           {
             "id": "t-2911",
             "key": "INF-2911",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Survey the harbour floor",
@@ -14587,7 +14587,7 @@
           {
             "id": "t-2921",
             "key": "INF-2921",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Retire the old harbour light",
@@ -14625,7 +14625,7 @@
           {
             "id": "t-2922",
             "key": "INF-2922",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Rebuild the north pier",
@@ -14647,7 +14647,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -14667,7 +14667,7 @@
           {
             "id": "t-2923",
             "key": "INF-2923",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Sink the harbour piles",
@@ -14689,7 +14689,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -14708,7 +14708,7 @@
           {
             "id": "t-2924",
             "key": "INF-2924",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2923",
             "kind": "work",
             "title": "Lay the deck",
@@ -14730,7 +14730,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -14749,7 +14749,7 @@
           {
             "id": "t-2925",
             "key": "INF-2925",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Order the deck planks",
@@ -14786,7 +14786,7 @@
           {
             "id": "t-2926",
             "key": "INF-2926",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Measure the old pier",
@@ -14823,7 +14823,7 @@
           {
             "id": "t-2912",
             "key": "INF-2912",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Log the tides",
@@ -14860,7 +14860,7 @@
           {
             "id": "t-2919",
             "key": "INF-2919",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2912",
             "kind": "work",
             "title": "Check the moorings",
@@ -14897,7 +14897,7 @@
           {
             "id": "t-2913",
             "key": "INF-2913",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mark the old wreck",
@@ -14934,7 +14934,7 @@
           {
             "id": "t-2932",
             "key": "INF-2932",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Plan the harbour lights",
@@ -14971,7 +14971,7 @@
           {
             "id": "t-2933",
             "key": "INF-2933",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2932",
             "kind": "work",
             "title": "Fit the harbour lights",
@@ -14993,7 +14993,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -15012,7 +15012,7 @@
         ],
         "projects": [
           {
-            "id": "p-inf",
+            "id": "p-gm",
             "key": "INF",
             "name": "HeyGM",
             "archived": false,
@@ -15127,7 +15127,7 @@
       "name": "a focused search",
       "query": "HARBOUR",
       "tag": null,
-      "project": "p-inf",
+      "project": "p-gm",
       "now": 1793984400000,
       "board": {
         "seq": 1,
@@ -15136,7 +15136,7 @@
           {
             "id": "t-2901",
             "key": "INF-2901",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the harbour master's question",
@@ -15158,7 +15158,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -15171,13 +15171,13 @@
             "closedAt": null,
             "workPosture": {
               "state": "inactive",
-              "reason": "captain"
+              "reason": "person"
             }
           },
           {
             "id": "t-2902",
             "key": "INF-2902",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Move the phone's list to the desktop's order",
@@ -15199,7 +15199,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -15245,7 +15245,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -15287,7 +15287,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -15306,7 +15306,7 @@
           {
             "id": "t-2904",
             "key": "INF-2904",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2902",
             "kind": "work",
             "title": "Port the row's word",
@@ -15330,7 +15330,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -15349,7 +15349,7 @@
           {
             "id": "t-2914",
             "key": "INF-2914",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2904",
             "kind": "work",
             "title": "Read the reach of each place",
@@ -15371,7 +15371,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -15390,7 +15390,7 @@
           {
             "id": "t-2915",
             "key": "INF-2915",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2914",
             "kind": "work",
             "title": "Name the computer",
@@ -15412,7 +15412,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -15431,7 +15431,7 @@
           {
             "id": "t-2916",
             "key": "INF-2916",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2915",
             "kind": "work",
             "title": "Spell the place",
@@ -15453,7 +15453,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -15472,7 +15472,7 @@
           {
             "id": "t-2905",
             "key": "INF-2905",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Chart the harbour entrance",
@@ -15507,14 +15507,14 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "since": 1793983200000
             }
           },
           {
             "id": "t-2906",
             "key": "INF-2906",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Count the buoys",
@@ -15639,7 +15639,7 @@
           {
             "id": "t-2907",
             "key": "INF-2907",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mend the harbour nets",
@@ -15678,7 +15678,7 @@
           {
             "id": "t-2908",
             "key": "INF-2908",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Paint the jetty",
@@ -15712,17 +15712,17 @@
             "startedAt": null,
             "closedAt": null,
             "startNotice": {
-              "reason": "No crewmate could start"
+              "reason": "No helper could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No helper could start · since Nov 6, 8:10 AM",
               "since": 1793981400000
             }
           },
           {
             "id": "t-2909",
             "key": "INF-2909",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Clear the slipway",
@@ -15760,7 +15760,7 @@
           {
             "id": "t-2910",
             "key": "INF-2910",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Dredge the channel",
@@ -15797,7 +15797,7 @@
           {
             "id": "t-2918",
             "key": "INF-2918",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Repair the crane",
@@ -15819,7 +15819,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -15839,7 +15839,7 @@
           {
             "id": "t-2920",
             "key": "INF-2920",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the pilot's note",
@@ -15861,7 +15861,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -15882,7 +15882,7 @@
           {
             "id": "t-2911",
             "key": "INF-2911",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Survey the harbour floor",
@@ -15920,7 +15920,7 @@
           {
             "id": "t-2921",
             "key": "INF-2921",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Retire the old harbour light",
@@ -15958,7 +15958,7 @@
           {
             "id": "t-2922",
             "key": "INF-2922",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Rebuild the north pier",
@@ -15980,7 +15980,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -16000,7 +16000,7 @@
           {
             "id": "t-2923",
             "key": "INF-2923",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Sink the harbour piles",
@@ -16022,7 +16022,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -16041,7 +16041,7 @@
           {
             "id": "t-2924",
             "key": "INF-2924",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2923",
             "kind": "work",
             "title": "Lay the deck",
@@ -16063,7 +16063,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -16082,7 +16082,7 @@
           {
             "id": "t-2925",
             "key": "INF-2925",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Order the deck planks",
@@ -16119,7 +16119,7 @@
           {
             "id": "t-2926",
             "key": "INF-2926",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Measure the old pier",
@@ -16156,7 +16156,7 @@
           {
             "id": "t-2912",
             "key": "INF-2912",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Log the tides",
@@ -16193,7 +16193,7 @@
           {
             "id": "t-2919",
             "key": "INF-2919",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2912",
             "kind": "work",
             "title": "Check the moorings",
@@ -16230,7 +16230,7 @@
           {
             "id": "t-2913",
             "key": "INF-2913",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mark the old wreck",
@@ -16267,7 +16267,7 @@
           {
             "id": "t-2932",
             "key": "INF-2932",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Plan the harbour lights",
@@ -16304,7 +16304,7 @@
           {
             "id": "t-2933",
             "key": "INF-2933",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2932",
             "kind": "work",
             "title": "Fit the harbour lights",
@@ -16326,7 +16326,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -16345,7 +16345,7 @@
         ],
         "projects": [
           {
-            "id": "p-inf",
+            "id": "p-gm",
             "key": "INF",
             "name": "HeyGM",
             "archived": false,
@@ -16386,7 +16386,7 @@
         {
           "id": "t-2801",
           "key": "INF-2801",
-          "projectId": "p-inf",
+          "projectId": "p-gm",
           "parentId": null,
           "kind": "work",
           "title": "Paint the harbour wall",
@@ -16423,7 +16423,7 @@
         {
           "id": "t-2802",
           "key": "INF-2802",
-          "projectId": "p-inf",
+          "projectId": "p-gm",
           "parentId": null,
           "kind": "work",
           "title": "Rope the harbour bell",
@@ -16460,7 +16460,7 @@
         {
           "id": "t-2911",
           "key": "INF-2911",
-          "projectId": "p-inf",
+          "projectId": "p-gm",
           "parentId": null,
           "kind": "work",
           "title": "Survey the harbour floor",
@@ -16513,10 +16513,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free helper · since Nov 6, 8:40 AM"
             },
             {
               "key": "INF-2923",
@@ -16667,7 +16667,7 @@
           {
             "id": "t-2901",
             "key": "INF-2901",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the harbour master's question",
@@ -16689,7 +16689,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -16702,13 +16702,13 @@
             "closedAt": null,
             "workPosture": {
               "state": "inactive",
-              "reason": "captain"
+              "reason": "person"
             }
           },
           {
             "id": "t-2902",
             "key": "INF-2902",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Move the phone's list to the desktop's order",
@@ -16730,7 +16730,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -16754,7 +16754,7 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
@@ -16783,7 +16783,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -16825,7 +16825,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -16844,7 +16844,7 @@
           {
             "id": "t-2904",
             "key": "INF-2904",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2902",
             "kind": "work",
             "title": "Port the row's word",
@@ -16868,7 +16868,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -16887,7 +16887,7 @@
           {
             "id": "t-2914",
             "key": "INF-2914",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2904",
             "kind": "work",
             "title": "Read the reach of each place",
@@ -16909,7 +16909,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -16928,7 +16928,7 @@
           {
             "id": "t-2915",
             "key": "INF-2915",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2914",
             "kind": "work",
             "title": "Name the computer",
@@ -16950,7 +16950,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -16969,7 +16969,7 @@
           {
             "id": "t-2916",
             "key": "INF-2916",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2915",
             "kind": "work",
             "title": "Spell the place",
@@ -16991,7 +16991,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -17010,7 +17010,7 @@
           {
             "id": "t-2905",
             "key": "INF-2905",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Chart the harbour entrance",
@@ -17045,21 +17045,21 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "since": 1793983200000
             },
             "tags": [
               {
                 "id": "tag-bug",
                 "name": "bug",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2906",
             "key": "INF-2906",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Count the buoys",
@@ -17184,7 +17184,7 @@
           {
             "id": "t-2907",
             "key": "INF-2907",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mend the harbour nets",
@@ -17223,14 +17223,14 @@
               {
                 "id": "tag-idea",
                 "name": "idea",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2908",
             "key": "INF-2908",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Paint the jetty",
@@ -17264,29 +17264,29 @@
             "startedAt": null,
             "closedAt": null,
             "startNotice": {
-              "reason": "No crewmate could start"
+              "reason": "No helper could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No helper could start · since Nov 6, 8:10 AM",
               "since": 1793981400000
             },
             "tags": [
               {
                 "id": "tag-bug",
                 "name": "bug",
-                "by": "captain"
+                "by": "person"
               },
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2909",
             "key": "INF-2909",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Clear the slipway",
@@ -17324,7 +17324,7 @@
           {
             "id": "t-2910",
             "key": "INF-2910",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Dredge the channel",
@@ -17361,7 +17361,7 @@
           {
             "id": "t-2918",
             "key": "INF-2918",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Repair the crane",
@@ -17383,7 +17383,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -17403,7 +17403,7 @@
           {
             "id": "t-2920",
             "key": "INF-2920",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the pilot's note",
@@ -17425,7 +17425,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -17446,7 +17446,7 @@
           {
             "id": "t-2911",
             "key": "INF-2911",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Survey the harbour floor",
@@ -17484,7 +17484,7 @@
           {
             "id": "t-2921",
             "key": "INF-2921",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Retire the old harbour light",
@@ -17522,7 +17522,7 @@
           {
             "id": "t-2922",
             "key": "INF-2922",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Rebuild the north pier",
@@ -17544,7 +17544,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -17564,14 +17564,14 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2923",
             "key": "INF-2923",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Sink the harbour piles",
@@ -17593,7 +17593,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -17612,7 +17612,7 @@
           {
             "id": "t-2924",
             "key": "INF-2924",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2923",
             "kind": "work",
             "title": "Lay the deck",
@@ -17634,7 +17634,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -17653,7 +17653,7 @@
           {
             "id": "t-2925",
             "key": "INF-2925",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Order the deck planks",
@@ -17690,7 +17690,7 @@
           {
             "id": "t-2926",
             "key": "INF-2926",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Measure the old pier",
@@ -17727,7 +17727,7 @@
           {
             "id": "t-2912",
             "key": "INF-2912",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Log the tides",
@@ -17764,14 +17764,14 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2919",
             "key": "INF-2919",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2912",
             "kind": "work",
             "title": "Check the moorings",
@@ -17808,7 +17808,7 @@
           {
             "id": "t-2913",
             "key": "INF-2913",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mark the old wreck",
@@ -17845,7 +17845,7 @@
           {
             "id": "t-2932",
             "key": "INF-2932",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Plan the harbour lights",
@@ -17882,7 +17882,7 @@
           {
             "id": "t-2933",
             "key": "INF-2933",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2932",
             "kind": "work",
             "title": "Fit the harbour lights",
@@ -17904,7 +17904,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -17923,7 +17923,7 @@
         ],
         "projects": [
           {
-            "id": "p-inf",
+            "id": "p-gm",
             "key": "INF",
             "name": "HeyGM",
             "archived": false,
@@ -18025,7 +18025,7 @@
           {
             "id": "t-2901",
             "key": "INF-2901",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the harbour master's question",
@@ -18047,7 +18047,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -18060,13 +18060,13 @@
             "closedAt": null,
             "workPosture": {
               "state": "inactive",
-              "reason": "captain"
+              "reason": "person"
             }
           },
           {
             "id": "t-2902",
             "key": "INF-2902",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Move the phone's list to the desktop's order",
@@ -18088,7 +18088,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -18112,7 +18112,7 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
@@ -18141,7 +18141,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -18183,7 +18183,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -18202,7 +18202,7 @@
           {
             "id": "t-2904",
             "key": "INF-2904",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2902",
             "kind": "work",
             "title": "Port the row's word",
@@ -18226,7 +18226,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -18245,7 +18245,7 @@
           {
             "id": "t-2914",
             "key": "INF-2914",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2904",
             "kind": "work",
             "title": "Read the reach of each place",
@@ -18267,7 +18267,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -18286,7 +18286,7 @@
           {
             "id": "t-2915",
             "key": "INF-2915",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2914",
             "kind": "work",
             "title": "Name the computer",
@@ -18308,7 +18308,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -18327,7 +18327,7 @@
           {
             "id": "t-2916",
             "key": "INF-2916",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2915",
             "kind": "work",
             "title": "Spell the place",
@@ -18349,7 +18349,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -18368,7 +18368,7 @@
           {
             "id": "t-2905",
             "key": "INF-2905",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Chart the harbour entrance",
@@ -18403,21 +18403,21 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free helper · since Nov 6, 8:40 AM",
               "since": 1793983200000
             },
             "tags": [
               {
                 "id": "tag-bug",
                 "name": "bug",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2906",
             "key": "INF-2906",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Count the buoys",
@@ -18542,7 +18542,7 @@
           {
             "id": "t-2907",
             "key": "INF-2907",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mend the harbour nets",
@@ -18581,14 +18581,14 @@
               {
                 "id": "tag-idea",
                 "name": "idea",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2908",
             "key": "INF-2908",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Paint the jetty",
@@ -18622,29 +18622,29 @@
             "startedAt": null,
             "closedAt": null,
             "startNotice": {
-              "reason": "No crewmate could start"
+              "reason": "No helper could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No helper could start · since Nov 6, 8:10 AM",
               "since": 1793981400000
             },
             "tags": [
               {
                 "id": "tag-bug",
                 "name": "bug",
-                "by": "captain"
+                "by": "person"
               },
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2909",
             "key": "INF-2909",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Clear the slipway",
@@ -18682,7 +18682,7 @@
           {
             "id": "t-2910",
             "key": "INF-2910",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Dredge the channel",
@@ -18719,7 +18719,7 @@
           {
             "id": "t-2918",
             "key": "INF-2918",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Repair the crane",
@@ -18741,7 +18741,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -18761,7 +18761,7 @@
           {
             "id": "t-2920",
             "key": "INF-2920",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Answer the pilot's note",
@@ -18783,7 +18783,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -18804,7 +18804,7 @@
           {
             "id": "t-2911",
             "key": "INF-2911",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Survey the harbour floor",
@@ -18842,7 +18842,7 @@
           {
             "id": "t-2921",
             "key": "INF-2921",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Retire the old harbour light",
@@ -18880,7 +18880,7 @@
           {
             "id": "t-2922",
             "key": "INF-2922",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Rebuild the north pier",
@@ -18902,7 +18902,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -18922,14 +18922,14 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2923",
             "key": "INF-2923",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Sink the harbour piles",
@@ -18951,7 +18951,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -18970,7 +18970,7 @@
           {
             "id": "t-2924",
             "key": "INF-2924",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2923",
             "kind": "work",
             "title": "Lay the deck",
@@ -18992,7 +18992,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -19011,7 +19011,7 @@
           {
             "id": "t-2925",
             "key": "INF-2925",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Order the deck planks",
@@ -19048,7 +19048,7 @@
           {
             "id": "t-2926",
             "key": "INF-2926",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2922",
             "kind": "work",
             "title": "Measure the old pier",
@@ -19085,7 +19085,7 @@
           {
             "id": "t-2912",
             "key": "INF-2912",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Log the tides",
@@ -19122,14 +19122,14 @@
               {
                 "id": "tag-feature",
                 "name": "feature",
-                "by": "captain"
+                "by": "person"
               }
             ]
           },
           {
             "id": "t-2919",
             "key": "INF-2919",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2912",
             "kind": "work",
             "title": "Check the moorings",
@@ -19166,7 +19166,7 @@
           {
             "id": "t-2913",
             "key": "INF-2913",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Mark the old wreck",
@@ -19203,7 +19203,7 @@
           {
             "id": "t-2932",
             "key": "INF-2932",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": null,
             "kind": "work",
             "title": "Plan the harbour lights",
@@ -19240,7 +19240,7 @@
           {
             "id": "t-2933",
             "key": "INF-2933",
-            "projectId": "p-inf",
+            "projectId": "p-gm",
             "parentId": "t-2932",
             "kind": "work",
             "title": "Fit the harbour lights",
@@ -19262,7 +19262,7 @@
               "total": 0,
               "closed": 0
             },
-            "assignee": "crewmate",
+            "assignee": "helper",
             "model": null,
             "tier": null,
             "repo": null,
@@ -19281,7 +19281,7 @@
         ],
         "projects": [
           {
-            "id": "p-inf",
+            "id": "p-gm",
             "key": "INF",
             "name": "HeyGM",
             "archived": false,

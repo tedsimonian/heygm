@@ -2,12 +2,12 @@ import type { Core } from "@core/index";
 import { seedTask } from "@core/tasks/seedTask";
 import { taskGroupPutOffByYou, taskGroupWaitingOnOthers } from "@shared/i18n/messages.generated";
 import { taskPriorityLevelWords } from "@shared/taskPriority";
-import { clearPhoneCards } from "./phoneCrewCards";
+import { clearPhoneCards } from "./phoneStudioCards";
 
 /**
- * INF-7344's tasks-rest part: three started tasks in Working, one the crew can still move, one only someone outside
- * can move (a wait its crewmate declared outside) and one the captain put off until their word, through the same
- * report and card choice a crewmate and the captain make. Answers each task's id and the two sub-lines' words.
+ * An earlier task's tasks-rest part: three started tasks in Working, one the studio can still move, one only someone outside
+ * can move (a wait its helper declared outside) and one the person put off until their word, through the same
+ * report and card choice a helper and the person make. Answers each task's id and the two sub-lines' words.
  */
 export async function seedRestingTasks(core: Core) {
   await clearPhoneCards(core);
@@ -45,7 +45,7 @@ export async function seedRestingTasks(core: Core) {
     },
   });
   const supervisor = core.services.supervisor;
-  const card = supervisor.cards.emitCrewmateCard(
+  const card = supervisor.cards.emitHelperCard(
     you.id,
     {
       id: "tasks-rest-logo",
@@ -58,10 +58,10 @@ export async function seedRestingTasks(core: Core) {
     },
     you.title,
   );
-  supervisor.cards.closeOut({ kind: "crewmate", taskId: you.id }, "idle");
+  supervisor.cards.closeOut({ kind: "helper", taskId: you.id }, "idle");
   supervisor.cardActions.act(card, "later");
   supervisor.cards.flushBroadcast();
-  const board = await core.dispatch("inf:tasks:board", []);
+  const board = await core.dispatch("gm:tasks:board", []);
   const postures = Object.fromEntries(
     board.tasks
       .filter((task) => task.id.startsWith("tasks-rest-"))

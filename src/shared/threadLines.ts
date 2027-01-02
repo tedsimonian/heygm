@@ -62,11 +62,11 @@ export function revisionTargetWords(
 }
 
 /**
- * The line naming the work a captain's reply under a card started
- * (INF-3071's plan, its second change; INF-3060 finding 5: three replies on
- * crewmate cards went to the first mate, and nothing in their threads said
- * what became of them). The first mate names the card when it starts the
- * work (`spawn_crewmate`'s `from_card`), and the window links the task's key
+ * The line naming the work a person's reply under a card started
+ * (a plan, its second change; an earlier task: three replies on
+ * helper cards went to the GM, and nothing in their threads said
+ * what became of them). The GM names the card when it starts the
+ * work (`spawn_helper`'s `from_card`), and the window links the task's key
  * as it links every key it draws.
  */
 export function startedLineWords(key: string, queued: boolean): string {

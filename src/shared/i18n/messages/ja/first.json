@@ -1,12 +1,12 @@
 {
-  "firstCrewmateCards": "回答が出たときや、選んでいただく必要があるときは、このようなカードでここにお届けします。対応が必要なのはカードだけです。",
-  "firstCrewmateHandoff": "ご依頼をヘルパーに渡しました。ヘルパーはバックグラウンドで作業するので、少し時間がかかることがあります。",
-  "firstCrewmateLater": "あとで",
-  "firstCrewmateLaterCard": "カードがここに戻ります",
-  "firstCrewmateLaterWhat": "回答か選択肢",
-  "firstCrewmateNow": "いま",
-  "firstCrewmateNowWatch": "見守る必要はありません",
-  "firstCrewmateNowWorks": "ヘルパーが作業中",
-  "firstCrewmatePutAway": "このカードはしまって大丈夫です。作業は続きますし、その間にほかのことを頼むこともできます。",
-  "firstCrewmateTitle": "ヘルパーが取りかかりました"
+  "firstHelperCards": "回答が出たときや、選んでいただく必要があるときは、このようなカードでここにお届けします。対応が必要なのはカードだけです。",
+  "firstHelperHandoff": "ご依頼をヘルパーに渡しました。ヘルパーはバックグラウンドで作業するので、少し時間がかかることがあります。",
+  "firstHelperLater": "あとで",
+  "firstHelperLaterCard": "カードがここに戻ります",
+  "firstHelperLaterWhat": "回答か選択肢",
+  "firstHelperNow": "いま",
+  "firstHelperNowWatch": "見守る必要はありません",
+  "firstHelperNowWorks": "ヘルパーが作業中",
+  "firstHelperPutAway": "このカードはしまって大丈夫です。作業は続きますし、その間にほかのことを頼むこともできます。",
+  "firstHelperTitle": "ヘルパーが取りかかりました"
 }

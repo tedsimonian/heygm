@@ -13,8 +13,8 @@ import { freshHome, subscribed } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * A panel's status mark from the keyboard (the captain's plan for the mark;
- * the captain's rule that every feature works from the keyboard): focus on
+ * A panel's status mark from the keyboard (the person's plan for the mark;
+ * the person's rule that every feature works from the keyboard): focus on
  * the mark shows its most urgent line, Enter opens its details with
  * focus on their first button, Esc closes them with focus back on the mark,
  * Space opens them again, and a button sends its request.
@@ -62,9 +62,9 @@ test("a panel's status mark opens, closes and presses from the keyboard", async 
   const home = subscribed(freshHome());
   const bridge = fakeBridge({
     ...home,
-    "inf:plugins:personal:list": { extensions: [GROWTH] },
-    "inf:plugins:retry": true,
-    "inf:plugins:ask-firstmate": true,
+    "gm:plugins:personal:list": { extensions: [GROWTH] },
+    "gm:plugins:retry": true,
+    "gm:plugins:ask-gm": true,
   });
   await openSize();
   await openWindow(bridge);
@@ -102,6 +102,6 @@ test("a panel's status mark opens, closes and presses from the keyboard", async 
   await userEvent.keyboard("{Tab}");
   expect(document.activeElement?.textContent).toBe(FAILING_ASK);
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => bridge.requests("inf:plugins:ask-firstmate")).toEqual([["growth"]]);
-  expect(bridge.requests("inf:plugins:retry")).toEqual([]);
+  await expect.poll(() => bridge.requests("gm:plugins:ask-gm")).toEqual([["growth"]]);
+  expect(bridge.requests("gm:plugins:retry")).toEqual([]);
 });

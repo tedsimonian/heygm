@@ -19,9 +19,9 @@ import {
 import { DRIVE_SCOPE } from "./client";
 
 /**
- * INF-7012's approved plan, piece 1: Gmail and Calendar go through Google's
+ * An approved plan, piece 1: Gmail and Calendar go through Google's
  * own MCP servers for them. Google's question about a call goes to the
- * captain on a card with Google's own choices and is never answered by the
+ * person on a card with Google's own choices and is never answered by the
  * host; the row says so, with Google Cloud's page, when Google refuses a
  * client not marked for an AI-powered agent or a service is off, and keeps
  * its sign-in; a send keeps to a draft when Gmail's server lists no send.
@@ -78,7 +78,7 @@ describe("Google's MCP servers", () => {
     return kept.id;
   };
 
-  it("puts Google's own question and choices to the captain, and runs the call only with the choice the captain picked", async () => {
+  it("puts Google's own question and choices to the person, and runs the call only with the choice the person picked", async () => {
     const world = await signedIn();
     const { google, integrations } = world;
     const id = google.deliver(ARRIVING);
@@ -89,7 +89,7 @@ describe("Google's MCP servers", () => {
     expect(first.outcome).toMatchObject({ kind: "refused" });
     const why = first.outcome.kind === "refused" ? first.outcome.why : "";
     expect(why).toContain("Google asked the user to confirm it first, on a new card");
-    // The new ask is a typed fact too, so the crewmate's notice can tell it to wait, not ask again.
+    // The new ask is a typed fact too, so the helper's notice can tell it to wait, not ask again.
     expect(first.outcome).toMatchObject({ confirming: askNamed(why) });
     expect(google.mail.get(id)?.labelIds).not.toContain("Label_3");
     expect(google.answers).toEqual([]);
@@ -133,7 +133,7 @@ describe("Google's MCP servers", () => {
     expect((await integrations.sendAsk("task-1", allow, "once", "ALLOW_ONCE")).ok).toBe(false);
     expect(google.answers).toHaveLength(1);
 
-    // The captain's Deny is Google's refusal: nothing changes.
+    // The person's Deny is Google's refusal: nothing changes.
     const again = await integrations.sendAsk("task-1", await labelAsk(world, id, ["travel"]));
     const deny = askNamed(again.outcome.kind === "refused" ? again.outcome.why : "");
     const denied = await integrations.sendAsk("task-1", deny, "once", "DENY_ONCE");
@@ -145,7 +145,7 @@ describe("Google's MCP servers", () => {
     expect(google.answers.map((answer) => answer.choice)).toEqual(["ALLOW_ONCE", "DENY_ONCE"]);
   });
 
-  it("still puts Google's question to the captain after a send read Gmail's list of tools", async () => {
+  it("still puts Google's question to the person after a send read Gmail's list of tools", async () => {
     const world = await signedIn();
     const { google, integrations } = world;
     const id = google.deliver(ARRIVING);
@@ -174,7 +174,7 @@ describe("Google's MCP servers", () => {
     });
   });
 
-  it("keeps Google's question for a call the captain always allows, and tells the crewmate it waits", async () => {
+  it("keeps Google's question for a call the person always allows, and tells the helper it waits", async () => {
     const world = await signedIn();
     const { google, integrations } = world;
     const id = google.deliver(ARRIVING);
@@ -201,9 +201,9 @@ describe("Google's MCP servers", () => {
     expect(google.answers).toEqual([]);
   });
 
-  // The captain's pick B on INF-7017's plan-mismatch card: "Look reads only which conversations
+  // The person's pick B on a plan-mismatch card: "Look reads only which conversations
   // got mail; Google asks once, at the read".
-  it("puts Google's question about reading a conversation a rule named to the captain, and reads it once allowed", async () => {
+  it("puts Google's question about reading a conversation a rule named to the person, and reads it once allowed", async () => {
     const world = await signedIn();
     const { google, integrations } = world;
     const id = google.deliver(ARRIVING);
@@ -231,8 +231,8 @@ describe("Google's MCP servers", () => {
     ]);
   });
 
-  // INF-8374, from the captain's words: "i just clicked "allow" for "send a message" multiple
-  // times but it kept asking me". INF-9048, from the captain's words: "why each gmail send_message
+  // From the person's words: "i just clicked "allow" for "send a message" multiple
+  // times but it kept asking me". HGM-9048, from the person's words: "why each gmail send_message
   // request had to ask me 3 times??": a reply names its subject, so the app reads no mail for it
   // and Gmail asks only about the send.
   it("sends a reply with its subject after one Allow once on Gmail's one question, reading no mail", async () => {
@@ -283,7 +283,7 @@ describe("Google's MCP servers", () => {
     ]);
   });
 
-  it("says on the row when Google refuses a client not marked for agents, keeps the sign-in, and renews no more until the captain checks again", async () => {
+  it("says on the row when Google refuses a client not marked for agents, keeps the sign-in, and renews no more until the person checks again", async () => {
     const world = await fixture();
     const { google, integrations } = world;
     google.knobs.agentRefused = true;
@@ -294,7 +294,7 @@ describe("Google's MCP servers", () => {
     const row = () => integrations.view().integrations[0];
     expect(row()).toMatchObject({ health: "ok", client: { mcp: { refused: "agent" } } });
     // A run's own client is none of the person's, so the link opens their list of clients, as the
-    // sign-in's account (INF-7536's plan, B2: Google's pages open as the account on the row).
+    // sign-in's account (a plan, B2: Google's pages open as the account on the row).
     expect(row()?.client?.mcp).toEqual({
       refused: "agent",
       link: `${GOOGLE_CLIENTS_PAGE}?authuser=ada.park%40gmail.com`,
@@ -310,7 +310,7 @@ describe("Google's MCP servers", () => {
     expect(renewals()).toHaveLength(renewed);
     expect(row()?.health).toBe("ok");
 
-    // The captain marks the client and presses Check now: the line goes.
+    // The person marks the client and presses Check now: the line goes.
     google.knobs.agentRefused = false;
     await integrations.check("google");
     expect(row()?.client).not.toHaveProperty("mcp");
@@ -320,7 +320,7 @@ describe("Google's MCP servers", () => {
     expect(found.refused).toBeUndefined();
   });
 
-  // INF-7536's plan, B1 and B2: one Google page turns on every service found off, in the project
+  // A plan, B1 and B2: one Google page turns on every service found off, in the project
   // Google named, opened as the sign-in's account.
   it("names the MCP service that is off on the row with one page that turns on every service off, as the sign-in's account", async () => {
     const world = await signedIn();
@@ -357,7 +357,7 @@ describe("Google's MCP servers", () => {
     expect(row()?.client).not.toHaveProperty("mcp");
   });
 
-  // INF-7536's plan, B1: a sign-in without Drive's permission has never asked Drive, Docs or Sheets,
+  // A plan, B1: a sign-in without Drive's permission has never asked Drive, Docs or Sheets,
   // so the page turns those on too and an older setup makes one trip to Google, not two.
   it("adds Drive, Docs and Sheets to the page for a sign-in without Drive, and names only what Google refused", async () => {
     const world = await fixture();
@@ -378,7 +378,7 @@ describe("Google's MCP servers", () => {
     });
   });
 
-  // INF-7536's plan, B3: "what does this mean? it's unclear what i need to do": Google can take
+  // A plan, B3: "what does this mean? it's unclear what i need to do": Google can take
   // minutes to apply Enable, so the binding asks again by itself until the row clears.
   it("asks a refused service again on the follow-up schedule and stops once Google turns it on", async () => {
     const { google, integrations, timers } = await signedIn();
@@ -427,7 +427,7 @@ describe("Google's MCP servers", () => {
     expect(timers).toEqual([]);
   });
 
-  // INF-7536's plan, B4: the row never says signed in and then turns into the warning.
+  // A plan, B4: the row never says signed in and then turns into the warning.
   it("answers a sign-in with Google's refusal already on the row", async () => {
     const world = await fixture();
     world.google.knobs.off.add("drive");
@@ -475,7 +475,7 @@ describe("Google's MCP servers", () => {
     expect(google.calls("gmail").map((call) => call.tool)).not.toContain("send_message");
   });
 
-  // INF-9048, the captain's answer "Always allow this tool: one question per send after one
+  // The person's answer "Always allow this tool: one question per send after one
   // click": HeyGM keeps each Always choice it sends to Gmail's question, Settings shows it
   // under the action, and signing out forgets it, since Gmail may ask again then.
   it("keeps the Always choice sent to Gmail's send question for Settings, and forgets it at sign-out", async () => {

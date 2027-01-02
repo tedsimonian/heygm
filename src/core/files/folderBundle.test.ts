@@ -23,7 +23,7 @@ afterEach(() => {
 });
 
 /**
- * The outside request's ask (INF-15297's approved plan, part folder-elsewhere):
+ * The outside request's ask (an approved plan, part folder-elsewhere):
  * a folder on another computer, with no remote, added as a project. That
  * computer bundles every branch and tag with the files git does not ignore
  * that differ from its checkout; the copy is made from the bundle; the

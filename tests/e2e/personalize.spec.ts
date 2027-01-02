@@ -6,7 +6,7 @@ import { panelSlot } from "@shared/panelArrangement";
 import { PERSONAL_WORKSPACE_NAME } from "../../src/core/paths";
 import { OLD_PANEL_INSTRUCTIONS_PATH } from "../../src/core/personal/panelInstructions";
 import { OPEN_KNOWLEDGE, row, tab } from "./knowledgeBrowser";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -26,12 +26,12 @@ import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
  * Preferences by talking (talk-to-personalize Step 1, plan section 7): each
- * ask is one `app_change` or retained `personalize` call through the real Firstmate session and the
+ * ask is one `app_change` or retained `personalize` call through the real GM session and the
  * mock provider, applied by the host the moment the core pushes it, and one
  * feed line - never a card. "switch to light" flips the theme; "hide tasks"
  * leaves the right rail zero-width while the board still has a row; "always
  * use compact rows in my panels" is a standing direction scoped to the
- * personal workspace (INF-1054). The preferences relaunch proof is
+ * personal workspace. The preferences relaunch proof is
  * preferences.spec.ts.
  */
 let launched: LaunchedApp;
@@ -62,7 +62,7 @@ test("switch to light flips the theme with one feed line and no card", async () 
   const { page } = launched;
   expect(await theme(page)).toBe("dark");
   await page.screenshot({ path: test.info().outputPath("theme-before.png") });
-  await askFirstmate(page, PERSONALIZE_THEME_PROMPT_MARKER);
+  await askGm(page, PERSONALIZE_THEME_PROMPT_MARKER);
   await expect(feedLine(page, ACTIONS.theme.done({ theme: "light" }))).toBeVisible({
     timeout: 30_000,
   });
@@ -77,13 +77,13 @@ test("switch to light flips the theme with one feed line and no card", async () 
   );
   const applied = operations.filter((t) => t.title === ACTIONS.theme.done({ theme: "light" }));
   expect(applied).toHaveLength(1);
-  // No card: the line is the whole answer (captain decision Q5).
+  // No card: the line is the whole answer (person decision Q5).
   await expect(page.locator("[data-card-layer]")).toHaveCount(0);
 });
 
 test("hide tasks removes the panel without losing its tasks, and show brings it back", async () => {
   const { page } = launched;
-  // A crewmate at work puts a row on the board, so Tasks docks on the right.
+  // A helper at work puts a row on the board, so Tasks docks on the right.
   await say(page, `${SPAWN_PROMPT_MARKER} ${PERSONALIZE_TIDY_TITLE}`);
   await expect(nowFrame(page).locator("[data-now-row]").first()).toBeVisible({
     timeout: 30_000,
@@ -126,13 +126,13 @@ test("hide tasks removes the panel without losing its tasks, and show brings it 
     ),
     contentType: "application/json",
   });
-  // The crewmate this test started builds its panel and reports on its own
-  // clock, and the first mate's turn for that report closes the task. The
-  // stand-in first mate answers a turn that carries both the report and a
-  // captain's ask with the close alone, so the next test's ask would be lost
-  // (INF-2340: main's full check failed the Activity move this way). This
+  // The helper this test started builds its panel and reports on its own
+  // clock, and the GM's turn for that report closes the task. The
+  // stand-in GM answers a turn that carries both the report and a
+  // person's ask with the close alone, so the next test's ask would be lost
+  // (main's full check failed the Activity move this way). This
   // test waits for its own work to close, leaving nothing at work behind it,
-  // and closes the note that close leaves for the captain (INF-1677), so the
+  // and closes the note that close leaves for the person, so the
   // next test's no-card check is about what its own ask did.
   await expect.poll(() => buildingInWorkspace(page), { timeout: 30_000 }).toEqual([]);
   for (const card of await page.evaluate(() => window.heygm.cards.list()))
@@ -154,7 +154,7 @@ test("move Activity to the right changes its rail without changing collapse or o
         value: { surface: "activity", rail: "right", position: "top" },
       }),
   );
-  // INF-2344: the move is written in the one saved arrangement, and the
+  // The move is written in the one saved arrangement, and the
   // placements an older build read stay as they were.
   await expect
     .poll(async () => {
@@ -178,10 +178,10 @@ test("move Activity to the right changes its rail without changing collapse or o
 });
 
 /**
- * The personal workspace's tasks still open or underway, by key. A crewmate
+ * The personal workspace's tasks still open or underway, by key. A helper
  * there builds in place, and the host commits its work when it reports,
  * before it closes the task (`commitLiveTurn`): once none is left, every
- * save point a crewmate makes there is already in the workspace's history.
+ * save point a helper makes there is already in the workspace's history.
  */
 function buildingInWorkspace(page: Page): Promise<string[]> {
   return page.evaluate(
@@ -197,21 +197,21 @@ function buildingInWorkspace(page: Page): Promise<string[]> {
 }
 
 /**
- * INF-1054 (the captain's "A. One store, one way in: panel instructions are
+ * An earlier task (the person's "A. One store, one way in: panel instructions are
  * ordinary directions"): a panel instruction is one standing direction
- * scoped to the personal workspace, listed with the captain's other
+ * scoped to the personal workspace, listed with the person's other
  * directions, and the workspace gets no file and no commit for it.
  */
 test("a panel instruction is a standing direction for the personal workspace", async () => {
   const { app, page, userDataDir } = launched;
   const workspace = join(userDataDir, "fleet", "personal");
-  // INF-1131: the file shares one app, and the crewmate the hide-tasks test
+  // The file shares one app, and the helper the hide-tasks test
   // started builds its panel in this workspace, commits when it reports, and
-  // closes when the first mate closes its finished work.
-  // The count starts once no crewmate there is still at work, so it measures
+  // closes when the GM closes its finished work.
+  // The count starts once no helper there is still at work, so it measures
   // only what the direction did. Run alone, nothing is at work.
   await expect.poll(() => buildingInWorkspace(page), { timeout: 30_000 }).toEqual([]);
-  // That task's close leaves its note for the captain (INF-1677); closing it
+  // That task's close leaves its note for the person; closing it
   // here keeps the check below about what the direction itself shows.
   for (const card of await page.evaluate(() => window.heygm.cards.list()))
     await page.evaluate(

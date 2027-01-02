@@ -9,9 +9,9 @@ import { resetShell, settle } from "./storeTestKit";
 import { VOICE_MODEL_DOWNLOAD_FAILED } from "./voice";
 
 /**
- * Talking to the first mate (docs/composer.md, "Voice"): the voice model's
+ * Talking to the GM (docs/composer.md, "Voice"): the voice model's
  * one-time download, and what a released, abandoned or sent recording does
- * to the message box. Guardrails for INF-2625's renderer piece, which moves
+ * to the message box. Guardrails for an earlier task's renderer piece, which moves
  * this code out of store.ts: they hold what a person sees before and after
  * the move.
  */
@@ -187,7 +187,7 @@ describe('a recording that ends (docs/composer.md, "Voice")', () => {
     expect(state()).toMatchObject({ recording: true, inputText: "" });
   });
 
-  // INF-3307's audit, row 11: abandoning a second recording while the first
+  // An earlier task's audit, row 11: abandoning a second recording while the first
   // transcribed left the box saying Transcribing, with nothing to clear it.
   it("stops saying Transcribing once a newer recording replaces one, even when that one is abandoned", async () => {
     await record();
@@ -243,7 +243,7 @@ describe('a recording that ends (docs/composer.md, "Voice")', () => {
   });
 });
 
-// INF-5369's approved plan, piece 2: the dictation key writes into whichever
+// An approved plan, piece 2: the dictation key writes into whichever
 // field has focus, and the main message when none does (docs/composer.md,
 // "Where the words go"). A card's reply stands for every such field here.
 describe("a recording into the field that has focus", () => {

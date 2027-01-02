@@ -12,7 +12,7 @@ import {
 } from "../scripts/file-sizes";
 
 /**
- * The size check (INF-2625's approved plan: "it refuses a file over 2,000
+ * The size check (an approved plan: "it refuses a file over 2,000
  * lines unless it is on a list that only shrinks"). `pnpm check` runs it over
  * the tree; here, what it reads and what it refuses, on the project's own
  * files.
@@ -35,7 +35,7 @@ describe("the size check", () => {
     expect(isCodeFile(LISTED)).toBe(true);
     expect(isCodeFile("ios/HeyGM/HeyGMUITests/PhoneJourney.swift")).toBe(true);
     expect(isCodeFile("tests/e2e/mockProvider.ts")).toBe(true);
-    // The Android app's Kotlin and its Gradle scripts are code (INF-10335's approved plan, part 3).
+    // The Android app's Kotlin and its Gradle scripts are code (an approved plan, part 3).
     expect(isCodeFile("android/app/src/main/kotlin/com/heygm/app/ResourceWords.kt")).toBe(true);
     expect(isCodeFile("android/app/build.gradle.kts")).toBe(true);
     for (const path of [
@@ -46,7 +46,7 @@ describe("the size check", () => {
       "ios/HeyGM/HeyGMApp/CardAssets/CardHost.generated.js",
       "android/kit/src/main/kotlin/com/heygm/kit/PhoneMessages.generated.kt",
       "packaging/vendor/react-dom.development.js",
-      "tests/fixtures/replay/fleet-captain-only/tables.json",
+      "tests/fixtures/replay/fleet-person-only/tables.json",
     ])
       expect(isCodeFile(path), path).toBe(false);
   });
@@ -73,7 +73,7 @@ describe("the size check", () => {
     expect(problems[1]).toContain("src/core/orchestrator/gone.ts is listed but is no longer");
   });
 
-  // INF-4496's fix 3, the captain's pick: "Give the size check a warning line,
+  // The person's pick: "Give the size check a warning line,
   // as the prompt budget has ... The four files at 2,000 go first", at "1,800
   // lines". Main's size warning fails naming each file past the line, so its
   // red run starts a split task before the file holds a merge at the ceiling.
@@ -96,7 +96,7 @@ describe("the size check", () => {
       );
     });
 
-    // INF-8949's fix 4, the captain's pick: "have the size warning file a
+    // The person's pick: "have the size warning file a
     // split once a code file is within 25 lines of the line". A file at the
     // 1,800-line line already had every change that grew it refused.
     it("names a file within 25 lines of the line, and none further below", () => {
@@ -112,7 +112,7 @@ describe("the size check", () => {
       expect(sizeSplits({ [LISTED]: OVER }, [LISTED])).toEqual([]);
     });
 
-    // INF-9365's fix 2, the captain's pick: "Have the size warning start one
+    // The person's pick: "Have the size warning start one
     // split task for each file it names at the line ... instead of one task
     // per red run". Six files sat at exactly 1,800 lines while one red run
     // started one task.
@@ -143,7 +143,7 @@ describe("the size check", () => {
     });
   });
 
-  // The captain's pick on INF-6259's audit: "refuse a change that grows a
+  // The person's pick on an earlier task's audit: "refuse a change that grows a
   // code file past, or further past, 1,800 lines". Two changes that each grew
   // a file under the ceiling together passed it in the merge batch, seven
   // times in two weeks.

@@ -14,18 +14,18 @@ import {
 } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-2267: portable workflow contracts keep the integration cohort and its isolation;
+// Portable workflow contracts keep the integration cohort and its isolation;
 // native executable and bundle checks remain in the Mac-listed release-contract file.
 
 // Preserve the original release-contract budget; discovery keeps its explicit budget.
 vi.setConfig({ testTimeout: 10_000 });
 
-// INF-2202: execute the actual gate shell with former overrides still present;
+// Execute the actual gate shell with former overrides still present;
 // both devices stay in the placed guest, one simulator at a time, with selection intact.
-// INF-4496's fix 2: every gate reads and keeps its run's earlier passes in the file the workflow names.
+// Every gate reads and keeps its run's earlier passes in the file the workflow names.
 const PASSES = "/runner/temp/phone-passes/passes.json";
 
-// INF-5387's plan, piece 2: a dealt job's gate runs exactly the passes the chooser dealt it, of one device or several,
+// A plan, piece 2: a dealt job's gate runs exactly the passes the chooser dealt it, of one device or several,
 // from one build, with every device's evidence in its own folder; only the request's first job runs the phone's Swift
 // package tests, since its Mac part reuses their build. The jobs are the chooser's for today's complete request.
 it.each(
@@ -70,7 +70,7 @@ it.each(
   expect(call.at(-1)).toMatch(/\/phone$/);
 });
 
-// INF-16773's fix 2 (the captain's "a change to the words fixture runs the Swift word test alone, with no app build or
+// An earlier task (the person's "a change to the words fixture runs the Swift word test alone, with no app build or
 // simulator part"): the chooser's job of no passes runs test-phone's package tests alone, with no plan.
 it("runs only the named package suites for the chooser's package test job", () => {
   const phone = loadYamlFile(".github/upstream-workflows/phone.yml") as {
@@ -97,7 +97,7 @@ it("runs only the named package suites for the chooser's package test job", () =
   expect(call.at(-1)).toMatch(/\/phone$/);
 });
 
-// INF-2582 direction A: a call of one device checks every part on that device, with full discovery, its evidence in
+// A call of one device checks every part on that device, with full discovery, its evidence in
 // its own folder; an unknown device starts nothing.
 it.each([
   { device: "ipad", args: ["--device", "ipad"] },
@@ -123,7 +123,7 @@ it.each([
   expect(call.at(-1)).toMatch(new RegExp(`/phone/${device}$`));
 });
 
-// INF-4241 piece 8: the phone release's call names no device, so one gate runs every device from one build and keeps
+// The phone release's call names no device, so one gate runs every device from one build and keeps
 // each device's evidence in that device's own folder inside the one evidence folder.
 it("runs every part on every device in one gate for the job of every device", () => {
   const phone = loadYamlFile(".github/upstream-workflows/phone.yml") as {
@@ -170,10 +170,10 @@ it("refuses an unknown phone device before the gate starts", () => {
   expect(existsSync(started)).toBe(false);
 });
 
-// INF-2576, the captain's choice "A, write the rules and add the phone workflow guard": a
+// The person's choice "A, write the rules and add the phone workflow guard": a
 // branch request for every phone part names its task and reason before it waits for a phone
 // guest; touched, named and wait-clock requests, main and the release's call pass as before.
-describe("the phone check request guard (INF-2576)", () => {
+describe("the phone check request guard", () => {
   type Step = { name?: string; run?: string; env?: Record<string, string> };
   type Job = { needs?: string | string[]; "runs-on"?: string; steps?: Step[] };
   const phone = loadYamlFile(".github/upstream-workflows/phone.yml") as {
@@ -183,7 +183,7 @@ describe("the phone check request guard (INF-2576)", () => {
   const step = phone.jobs.request?.steps?.find(
     (candidate) => candidate.name === "Validate and record the manual phone request",
   );
-  const branch = { event_name: "workflow_dispatch", ref: "refs/heads/fm/task-7ccc549e" };
+  const branch = { event_name: "workflow_dispatch", ref: "refs/heads/heygm/task-7ccc549e" };
   function runGuard(github: Record<string, string>, inputs: Record<string, unknown>) {
     const dir = scratchDir("heygm-phone-request-");
     const summary = join(dir, "summary");
@@ -210,7 +210,7 @@ describe("the phone check request guard (INF-2576)", () => {
     expect(phone.on.workflow_dispatch.inputs).toHaveProperty("task");
     expect(phone.on.workflow_dispatch.inputs).toHaveProperty("reason");
     expect(phone.on.workflow_dispatch.inputs).toHaveProperty("device");
-    // Refused on the fast gate line the journeys' chooser takes (INF-5387's plan, piece 1), never in
+    // Refused on the fast gate line the journeys' chooser takes (a plan, piece 1), never in
     // the phone guests' line; the phone release's call, which passes its resolved source, stays on
     // GitHub's hosted Ubuntu.
     const runner = (inputs: Record<string, string>) =>
@@ -230,7 +230,7 @@ describe("the phone check request guard (INF-2576)", () => {
       {},
       { affected: false, parts: "" },
       { recording: true },
-      { task: "INF-2576" },
+      { task: "HGM-2576" },
       { reason: "Hero pictures" },
     ]) {
       const result = runGuard(branch, inputs);
@@ -246,7 +246,7 @@ describe("the phone check request guard (INF-2576)", () => {
       [branch, { parts: "cards" }],
       [branch, { waits: true }],
       [branch, { evidence_run: "41700000002" }],
-      [branch, { task: "INF-2576", reason: "Shared phone setup changed" }],
+      [branch, { task: "HGM-2576", reason: "Shared phone setup changed" }],
       [{ event_name: "workflow_dispatch", ref: "refs/heads/main" }, {}],
       [{ event_name: "workflow_call", ref: "refs/heads/main" }, { source_commit: "a".repeat(40) }],
     ] as const) {
@@ -254,13 +254,13 @@ describe("the phone check request guard (INF-2576)", () => {
       expect(result.status, `${JSON.stringify(inputs)} ${result.stdout}`).toBe(0);
     }
     // GitHub fills an unsent boolean input with its default, false.
-    const explained = { affected: false, task: "INF-2576", reason: "Shared phone setup changed" };
+    const explained = { affected: false, task: "HGM-2576", reason: "Shared phone setup changed" };
     expect(runGuard(branch, explained).summary).toBe(
-      "Phone request: every_part=true affected=false parts= device=every task=INF-2576 reason=Shared phone setup changed\n",
+      "Phone request: every_part=true affected=false parts= device=every task=HGM-2576 reason=Shared phone setup changed\n",
     );
   });
 
-  // INF-3205: a request may name one device, as the phone release's call does, and every route
+  // A request may name one device, as the phone release's call does, and every route
   // refuses any other before a phone Mac is taken.
   it("passes a request for one device and records it", () => {
     for (const device of ["ipad", "iphone"]) {
@@ -275,7 +275,7 @@ describe("the phone check request guard (INF-2576)", () => {
       expect(runGuard(call, { source_commit: "a".repeat(40), device }).status).toBe(0);
   });
 
-  // Fix 1 of INF-16742's phone queue review, the captain's pick "a tmp/ diagnostic phone run names its parts and
+  // Fix 1 of an earlier task's phone queue review, the person's pick "a tmp/ diagnostic phone run names its parts and
   // device; a full diagnostic sweep must give its task and reason": tmp/ diagnostic runs took 83 of a week's 376 phone
   // Mac-hours. A task's own branch keeps its affected request, as the test above holds.
   describe("on a tmp/ diagnostic branch", () => {
@@ -284,7 +284,7 @@ describe("the phone check request guard (INF-2576)", () => {
       ref: "refs/heads/tmp/cards-read-full-screen",
     };
     const explained = {
-      task: "INF-16368",
+      task: "HGM-16368",
       reason: "The shared card row changed every part's first screen",
     };
 
@@ -322,7 +322,7 @@ describe("the phone check request guard (INF-2576)", () => {
     });
   });
 
-  // INF-4071 (the captain's "Only the change's own edits"): a re-run after a pass names that version, which narrows
+  // An earlier task (the person's "Only the change's own edits"): a re-run after a pass names that version, which narrows
   // an affected request alone, by its full commit id.
   it("passes an affected request that names its last pass and records it", () => {
     const lastPass = "e6cd7bd67".padEnd(40, "0");

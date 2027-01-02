@@ -16,7 +16,7 @@ const QUIT_MS = 5_000;
 
 export type Played = Measured & { drawnBy: string };
 
-// i18n-exempt: the report, served to the crew (docs/playtest.md)
+// i18n-exempt: the report, served to the studio (docs/playtest.md)
 export async function play(
   start: StartGame,
   input: { plan: PlaytestPlan; gameDir: string; signal: AbortSignal; withoutInput: boolean },
@@ -37,7 +37,7 @@ export async function play(
 
   const open = (): boolean => game.ended() === null && !signal.aborted;
   const sample = async (): Promise<void> => {
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     const mb = await within(game.memoryMb(), ANSWER_MS, "The game");
     if (mb !== null) memory.push({ at: now(), mb });
   };
@@ -52,7 +52,7 @@ export async function play(
     }
     if (firstPictureAt === null && open()) doubt = game.doubt?.() ?? null;
     if (firstPictureAt !== null) {
-      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      // i18n-exempt: the report, served to the studio (docs/playtest.md)
       drawn = await within(game.drawnBy(), ANSWER_MS, "The game").catch(() => drawn);
       for (const step of plan.steps) {
         if (!open()) break;
@@ -75,7 +75,7 @@ export async function play(
           if (!found) break;
         }
         if (step.picture)
-          // i18n-exempt: the report, served to the crew (docs/playtest.md)
+          // i18n-exempt: the report, served to the studio (docs/playtest.md)
           pictures.set(step.picture, await within(game.picture(), ANSWER_MS, "The game"));
         stepsDone++;
       }
@@ -87,12 +87,12 @@ export async function play(
       if (error instanceof CouldNotTell) doubt = error.message;
       else if (/did not answer/.test(String(error))) unanswered = true;
       else {
-        // i18n-exempt: the report, served to the crew (docs/playtest.md)
+        // i18n-exempt: the report, served to the studio (docs/playtest.md)
         doubt = `The test could not go on: ${error instanceof Error ? error.message : String(error)}.`;
       }
     }
   }
-  // i18n-exempt: the report, served to the crew (docs/playtest.md)
+  // i18n-exempt: the report, served to the studio (docs/playtest.md)
   if (signal.aborted && game.ended() === null) doubt = "The test was stopped before its end.";
   const endedAt = now();
   await game.settle?.().catch(() => {});
@@ -138,7 +138,7 @@ async function look(game: RunningGame): Promise<Picture | null> {
   return within(
     game.ready().then((ready) => (ready ? game.picture() : null)),
     ANSWER_MS,
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     "The game",
   );
 }

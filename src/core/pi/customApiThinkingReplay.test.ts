@@ -8,7 +8,7 @@ import {
 import { checkCustomApiModel } from "./customApiCheck";
 
 /**
- * Outside issue #352, claim 7, reproduced by INF-9893's lab: a Chat
+ * Outside issue #352, claim 7, reproduced by an earlier task's lab: a Chat
  * Completions connection to a LiteLLM gateway in front of Claude, for a model
  * that thinks by default with no reasoning profile (Model's own). Claude
  * refuses a tool turn sent back without its signed thinking blocks, so Save's
@@ -38,7 +38,7 @@ function candidate(baseUrl: string) {
   } as const;
 }
 
-describe("INF-9893 lab case 7: a model that reasons on its own, with no profile", () => {
+describe("HGM-9893 lab case 7: a model that reasons on its own, with no profile", () => {
   it("passes Save's check on Chat through a gateway that requires the signed thinking back", async () => {
     const lab = await gateway({ thinksByDefault: true });
     // The check throws unless its text request and the tool turn after it were answered.

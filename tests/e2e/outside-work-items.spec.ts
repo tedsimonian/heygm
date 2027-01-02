@@ -36,26 +36,26 @@ import {
   OUTSIDE_TICKET_NOTE,
   OUTSIDE_TICKET_REASON,
   OUTSIDE_TICKET_TITLE,
-  outsideIssueCrew,
-  outsideTicketCrew,
-  outsideWorkItemsFirstmate,
+  outsideIssueStudio,
+  outsideTicketStudio,
+  outsideWorkItemsGm,
 } from "./scenarios/outsideWorkItems";
 import { showCard, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
  * Outside work items, the built-in runbook on by default (docs/runbooks.md,
- * "Outside work items"; INF-6845's approved plan, piece 1).
+ * "Outside work items"; an approved plan, piece 1).
  *
- * - Promised result: the captain names an outside item; the first mate files
+ * - Promised result: the person names an outside item; the GM files
  *   its waiting task in one call, waiting on the fix that merged, and that
  *   task starts with a brief naming the fix's merge commit and its reported
- *   summary, and the runbook's crew section,
- *   which an ordinary crewmate's brief never holds.
+ *   summary, and the runbook's studio section,
+ *   which an ordinary helper's brief never holds.
  *   On GitHub the task is an unsafe data reader: it reads the issue, and its
  *   reply and its close wait as two rows on the app's one approval card;
  *   Only this time sends both, once each, and nothing is sent before.
- *   In the captain's Notes tracker, an MCP server, only the captain's people
+ *   In the person's Notes tracker, an MCP server, only the person's people
  *   write the ticket, so the task is no reader: its call follows the
  *   server's Ask rule, so the app's own card holds it, and Only this time
  *   adds the note once.
@@ -66,19 +66,19 @@ import { pressKey } from "./windowKeys";
  * - Completion signal: the task record, the model's requests, GitHub's
  *   requests and the issue's comments and state, and the notes file.
  * - Not proven here: whether a real model follows the runbook's words; the
- *   first mate and crew are scripted.
+ *   GM and studio are scripted.
  * - Shared resources: none; the app, its folder and every stand-in are this
  *   test's own.
  */
 
 const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString().trim();
 const NOTES_STAND_IN = join(process.cwd(), "tests", "helpers", "mcpStandIn.ts");
-const CREW_SECTION = readFileSync(
-  join(process.cwd(), "resources", "runbooks", "outside-work-items", "crew.md"),
+const STUDIO_SECTION = readFileSync(
+  join(process.cwd(), "resources", "runbooks", "outside-work-items", "studio.md"),
   "utf8",
 );
-/** The crew section's first instruction, which only a side-effect task's brief carries. */
-const CREW_LINE = CREW_SECTION.split("\n").find((line) => line.startsWith("When ")) ?? "";
+/** The studio section's first instruction, which only a side-effect task's brief carries. */
+const STUDIO_LINE = STUDIO_SECTION.split("\n").find((line) => line.startsWith("When ")) ?? "";
 
 let launched: LaunchedApp | undefined;
 let github: GitHubStub | undefined;
@@ -156,8 +156,8 @@ async function rowTitled(page: Page, title: string): Promise<string> {
   return id;
 }
 
-/** The first crewmate request carrying these words, as the provider received it. */
-function crewRequest(words: string): string {
+/** The first helper request carrying these words, as the provider received it. */
+function studioRequest(words: string): string {
   return (
     (launched?.mockProvider?.requestBodies() ?? []).find(
       (body) => body.includes("You are a helper") && body.includes(words),
@@ -177,7 +177,7 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
   ]);
   launched = await launchApp({
     withMockProvider: true,
-    scenarios: [outsideWorkItemsFirstmate, outsideIssueCrew],
+    scenarios: [outsideWorkItemsGm, outsideIssueStudio],
     userDataDir,
     env: github.env,
   });
@@ -186,7 +186,7 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
   await send(page, OUTSIDE_ISSUE_ASK);
   const id = await rowTitled(page, OUTSIDE_ISSUE_TITLE);
   const detail = () => page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
-  // The first mate's one call filed a reader: it only answers in words.
+  // The GM's one call filed a reader: it only answers in words.
   expect((await detail())?.deliverable).toBe("answer");
 
   const title = cardReaderWritesTitle({ place: "GitHub" });
@@ -199,20 +199,20 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
     )
     .toBe(true);
   await showCard(page, title);
-  const rows = cardBody(page, title).locator("[data-inf-ask-row]");
+  const rows = cardBody(page, title).locator("[data-gm-ask-row]");
   await expect(rows).toHaveCount(2, { timeout: 45_000 });
   const [reply, close] = OUTSIDE_ISSUE_WRITES.map((call) => `${call.method} ${call.path}`);
   await expect(rows.nth(0)).toContainText(reply as string);
   await expect(rows.nth(1)).toContainText(close as string);
 
   // Its brief named the fix's merge commit and its reported summary, and
-  // carried the runbook's crew section.
-  const brief = briefText(crewRequest(OUTSIDE_ISSUE_GOAL));
+  // carried the runbook's studio section.
+  const brief = briefText(studioRequest(OUTSIDE_ISSUE_GOAL));
   expect(brief).toContain(OUTSIDE_ISSUE_URL);
   expect(brief).toContain(`merged at commit ${OUTSIDE_FIX.mergedSha}`);
   expect(brief).toContain(`Reported: ${OUTSIDE_FIX.summary}`);
-  expect(brief).toContain(CREW_LINE);
-  // It read the issue, and nothing was written before the captain's click.
+  expect(brief).toContain(STUDIO_LINE);
+  // It read the issue, and nothing was written before the person's click.
   expect(github.requests()).toContain(`GET /repos/octo/meterlab/issues/${STUB_OPEN_ISSUE}`);
   expect(github.requests()).not.toContain(reply);
   expect(github.requests()).not.toContain(close);
@@ -238,11 +238,11 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
   expect(github.requests().filter((entry) => entry === reply)).toEqual([reply]);
   expect(github.requests().filter((entry) => entry === close)).toEqual([close]);
 
-  // An ordinary crewmate in the same project is served none of it.
+  // An ordinary helper in the same project is served none of it.
   const ordinary = "meterlab check the cold start reading";
   await send(page, `${SPAWN_PROMPT_MARKER} ${ordinary}`);
-  await expect.poll(() => crewRequest(ordinary), { timeout: 45_000 }).not.toBe("");
-  expect(briefText(crewRequest(ordinary))).not.toContain(CREW_LINE);
+  await expect.poll(() => studioRequest(ordinary), { timeout: 45_000 }).not.toBe("");
+  expect(briefText(studioRequest(ordinary))).not.toContain(STUDIO_LINE);
 
   if (evidence) {
     await page.screenshot({ path: join(evidence, "outside-issue-after-click.png") });
@@ -253,7 +253,7 @@ test("an issue on GitHub hears how its fix ended: a reply and a close on one cli
   }
 });
 
-test("a ticket in the captain's tracker hears how its fix ended through that integration's own card", async () => {
+test("a ticket in the person's tracker hears how its fix ended through that integration's own card", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = arrange("heygm-outside-ticket-");
   github = await startGitHubStub();
@@ -261,7 +261,7 @@ test("a ticket in the captain's tracker hears how its fix ended through that int
   writeFileSync(notes, JSON.stringify({ notes: SAMPLE_NOTES }));
   launched = await launchApp({
     withMockProvider: true,
-    scenarios: [outsideWorkItemsFirstmate, outsideTicketCrew],
+    scenarios: [outsideWorkItemsGm, outsideTicketStudio],
     userDataDir,
     env: github.env,
   });
@@ -274,7 +274,7 @@ test("a ticket in the captain's tracker hears how its fix ended through that int
   await send(page, OUTSIDE_TICKET_ASK);
   const id = await rowTitled(page, OUTSIDE_TICKET_TITLE);
   const detail = () => page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
-  // Filed read-only as the guide says, and with no reader mark: only the captain's people write the ticket.
+  // Filed read-only as the guide says, and with no reader mark: only the person's people write the ticket.
   expect(
     readSavedData(userDataDir, (db) => new TaskStore(db).get(id)?.shape?.unsafe_data_reader),
   ).toBeUndefined();
@@ -290,9 +290,9 @@ test("a ticket in the captain's tracker hears how its fix ended through that int
   await showCard(page, title);
   const card = shownCard(page, title);
   await expect(cardBody(page, title).locator("body")).toContainText(OUTSIDE_TICKET_REASON);
-  const brief = briefText(crewRequest(OUTSIDE_TICKET_GOAL));
+  const brief = briefText(studioRequest(OUTSIDE_TICKET_GOAL));
   expect(brief).toContain(`Reported: ${OUTSIDE_FIX.summary}`);
-  expect(brief).toContain(CREW_LINE);
+  expect(brief).toContain(STUDIO_LINE);
   expect(JSON.parse(readFileSync(notes, "utf8")).notes).not.toContain(OUTSIDE_TICKET_NOTE);
 
   const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;

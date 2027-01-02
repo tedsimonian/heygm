@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { readPullComments } from "./comments";
 
-// Intent: INF-4445's approved plan - the comment wake names each comment's
+// Intent: An approved plan - the comment wake names each comment's
 // author relation (the signed-in person, a writer, anyone else, a bot) from
 // GitHub's own facts, and marks the app's story comment and a review with no
 // words so they wake nobody. The rows below are trimmed from GitHub's REST
-// answers for issue comments, review comments and reviews. Review INF-4479's
-// F4 (the captain's answer): a member or collaborator counts as a writer only
+// answers for issue comments, review comments and reviews. Review an earlier task's
+// F4 (the person's answer): a member or collaborator counts as a writer only
 // when GitHub names a write, maintain or admin role on the project, and the
 // association decides when GitHub refuses that lookup.
 

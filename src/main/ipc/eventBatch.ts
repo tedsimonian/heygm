@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 
 /**
  * A pass's announcements cross Electron once, after its synchronous work.
@@ -6,11 +6,11 @@ import type { FmEvent } from "@shared/events";
  * events, not interchangeable invalidations. The preload fans them out in
  * order in the same renderer task, so reads and React renders can coalesce.
  */
-export function eventBatch(send: (events: FmEvent[]) => void): {
-  add: (event: FmEvent) => void;
+export function eventBatch(send: (events: GmEvent[]) => void): {
+  add: (event: GmEvent) => void;
   flush: () => void;
 } {
-  let pending: FmEvent[] = [];
+  let pending: GmEvent[] = [];
   let queued = false;
   const flush = () => {
     if (pending.length === 0) return;

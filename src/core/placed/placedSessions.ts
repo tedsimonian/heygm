@@ -7,7 +7,7 @@ import {
 } from "@shared/contractFeatures";
 import { COMPUTER, PLACE_SAID } from "@shared/deviceNames";
 import { type ComputerReach, type ListedDevice, ownPlaceWord } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { said, saidLine } from "@shared/i18n/said";
 import type { InvokeRequest, InvokeResponse, WorkInvokeChannel } from "@shared/ipc";
 import type { KeptFilesKeep } from "@shared/keptFiles";
@@ -30,8 +30,8 @@ import {
 import { frameRoom } from "../connection/orderFrame";
 import { saveThereFor } from "../devices/saveThere";
 import type { OutsideDue, PlacedOutsideVisit } from "../integrations";
-import type { SaveThere } from "../orchestrator/crewUpdates";
-import { type AppPaths, crewmatePlacedDir, crewmateSessionsDir } from "../paths";
+import type { SaveThere } from "../orchestrator/studioUpdates";
+import { type AppPaths, helperPlacedDir, helperSessionsDir } from "../paths";
 import { errorText } from "../personal/errorText";
 import type { ServedPool } from "../routing/computerPool";
 import type { PersonalVersion } from "../session/personalSet";
@@ -49,13 +49,6 @@ import { TaskService } from "../tasks/taskService";
 import type { LandingCheck } from "../workspace/landingRehearsal";
 import type { ApprovedVersion } from "../workspace/stackedBase";
 import type { DependencyInstall } from "../workspace/workspaceService";
-import {
-  type AnsweredWait,
-  type CrewMachines,
-  type PlacedBrowserSink,
-  type PlacedHost,
-  REATTACH_ONLY_OPEN,
-} from "./crewMachines";
 import { type HomePersonal, PersonalSync } from "./personalSync";
 import { accountKey, PlacedAccounts, type PlacedAccountsOptions } from "./placedAccounts";
 import type { CallbackReach } from "./placedCallbacks";
@@ -82,23 +75,30 @@ import type { PlacedWork } from "./placedWork";
 import { RecordCopy } from "./recordCopy";
 import { sendSourceFile } from "./sourceFiles";
 import { rosterRowOfStay, rosterStays, STAY_NUMBERS } from "./stays";
+import {
+  type AnsweredWait,
+  type PlacedBrowserSink,
+  type PlacedHost,
+  REATTACH_ONLY_OPEN,
+  type StudioMachines,
+} from "./studioMachines";
 import type { WorkDevices } from "./workDevices";
 
 /**
- * The home's side of a crewmate's conversation held on a computer that runs
- * work (docs/helper.md, "Holding a conversation"; src/shared/work.ts).
+ * The home's side of a helper's conversation held on a computer that runs
+ * work (docs/work-mode.md, "Holding a conversation"; src/shared/work.ts).
  *
  * - **Factories.** One `SessionFactory` per backend for each such computer
  *   (`factories(deviceId)`), presenting the backend it runs there, so no
  *   third backend exists. Each opens a `PlacedSession`: the conversation
- *   runs there, with the crewmate's tools, and this Mac drives it by orders.
+ *   runs there, with the helper's tools, and this Mac drives it by orders.
  * - **Work requests.** What the computer asks about a task it holds for this
  *   home (`answer`): each tool callback is done here exactly as for a
- *   crewmate of this Mac, by the callbacks its session was opened with, and
- *   its answer is kept in `crewmates/<task>/placed/calls.jsonl` before it is
+ *   helper of this Mac, by the callbacks its session was opened with, and
+ *   its answer is kept in `helpers/<task>/placed/calls.jsonl` before it is
  *   returned, so a callback asked again after a drop is answered from there.
  *   The numbered events are taken in order once each, and the newest the
- *   home keeps for good is saved in `crewmates/<task>/placed/state.json` at
+ *   home keeps for good is saved in `helpers/<task>/placed/state.json` at
  *   every model turn's end. A request about a task this Mac does not record
  *   on that computer is refused.
  * - **Lost contact.** A task's computer out of reach, or back and not yet
@@ -110,8 +110,8 @@ import type { WorkDevices } from "./workDevices";
  *   of reach for a minute and when its work caught up.
  *
  * Nothing here reaches a computer before the shell attaches the connection
- * (`WorkDevices`). What the crew reads of it is `CrewMachines`
- * (`crewMachines.ts`); the work requests are answered in `placedRequests.ts`,
+ * (`WorkDevices`). What the studio reads of it is `StudioMachines`
+ * (`studioMachines.ts`); the work requests are answered in `placedRequests.ts`,
  * the callbacks among them in `placedCallbacks.ts`, kept in `placedLedger.ts`,
  * the record copied home in `recordCopy.ts`, and the computer's own accounts
  * read in `placedAccounts.ts`. What it keeps of each computer and task is
@@ -128,7 +128,7 @@ const SECRET_ASKS_ELSEWHERE = contractChange("secret-asks-elsewhere");
 /** Brings from another tool on that computer, kept by this Mac's Secrets (`secret-brings-elsewhere.md`). */
 const SECRET_BRINGS_ELSEWHERE = contractChange("secret-brings-elsewhere");
 
-/** Jobs the captain asked to keep running past a close (`kept-jobs.md`). */
+/** Jobs the person asked to keep running past a close (`kept-jobs.md`). */
 const KEPT_JOBS = contractChange("kept-jobs");
 /** A move's rehearsal there (`landing-rehearsal.md`). */
 const LANDING_REHEARSAL = contractChange("landing-rehearsal");
@@ -146,16 +146,16 @@ export type PlacedSessionsOptions = {
   devices: WorkDevices;
   /**
    * Whether a computer on the list runs as another user on this Mac
-   * (`DevicePairing.onThisMac`): its crewmates keep no job, which would run
+   * (`DevicePairing.onThisMac`): its helpers keep no job, which would run
    * as that user. Absent, none may keep one.
    */
   onThisMac?: (deviceId: string) => boolean;
   /**
-   * Whether this Mac reaches a computer on the list with the captain's own
+   * Whether this Mac reaches a computer on the list with the person's own
    * SSH key: added by its address, and not one where HeyGM let only its
    * own key in.
    */
-  reachedByCaptainKey?: (deviceId: string) => boolean;
+  reachedByPersonKey?: (deviceId: string) => boolean;
   /** The home's record of kept jobs, at `<userData>/kept` when absent (docs/leftover-programs.md). */
   keptJobs?: KeptJobs;
   /** Each backend's control plane on this Mac, which it presents from there. */
@@ -179,7 +179,7 @@ export type PlacedSessionsOptions = {
   homeRepo?: (repoId: string | null) => Promise<string | undefined>;
   /** Fetches a home repository's default branch before starting work crosses (`PlacedCopies`). */
   refreshDefaultBranch?: (repoDir: string) => Promise<unknown>;
-  /** Words refusing a branch whose project's folder here is missing (`PlacedCopies`, INF-572). */
+  /** Words refusing a branch whose project's folder here is missing (`PlacedCopies`). */
   folderMissing?: (repoId: string, taskId: string) => string;
   /** A project's saved address, cloned from while its folder here is missing (`PlacedCopies`). */
   projectOrigin?: (repoId: string) => string | null | undefined;
@@ -194,12 +194,12 @@ export type PlacedSessionsOptions = {
    */
   refreshSignIns?: (deviceId: string) => Promise<boolean>;
   /**
-   * Whether Firstmate on a computer runs work for another Firstmate now, as
-   * this Mac's own SSH connection to it found (`runsForAnotherFirstmate`):
+   * Whether GM on a computer runs work for another GM now, as
+   * this Mac's own SSH connection to it found (`runsForAnotherGm`):
    * its work never catches up here, and removing it here stops that work.
    * Absent, none does.
    */
-  runsForAnotherFirstmate?: (deviceId: string) => boolean;
+  runsForAnotherGm?: (deviceId: string) => boolean;
   /** Reach (`reachFrom`) and a followed update (`Computers.updatingOf`): the minute's line waits on either. */
   reachOf?: (deviceId: string) => ComputerReach;
   updatingOf?: (deviceId: string) => boolean;
@@ -223,7 +223,7 @@ export type PlacedSessionsOptions = {
    * tasks wait on it moved, which their Tasks rows say (`TaskView.place`).
    */
   reachMoved?: () => void;
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   now: () => number;
   /** One-shot copy delay; answers its own cancel. Tests drive it with the same clock as now. */
   schedule?: (ms: number, run: () => void) => () => void;
@@ -240,7 +240,7 @@ export type PlacedSessionsOptions = {
   policyOf?: (deviceId: string) => import("@shared/managedPolicy").EffectivePolicy;
 } & Pick<PlacedAccountsOptions, "signIns" | "saidSignIns" | "catalogModels" | "selectors">;
 
-const rosterSchema = workOrders["inf:session:roster"].response;
+const rosterSchema = workOrders["gm:session:roster"].response;
 
 /** A roster row as the computer's answer (`Placed.said`), `asked` when it found an earlier place. */
 function saidOf(entry: PlacedRosterTask, asked: number | undefined): NonNullable<Placed["said"]> {
@@ -254,8 +254,8 @@ function saidOf(entry: PlacedRosterTask, asked: number | undefined): NonNullable
 /** How long a check of whether a computer answers waits for its roster (`answers`). */
 const ROSTER_ANSWER_WAIT = 10_000;
 
-export class PlacedSessions implements PlacedWork, CrewMachines {
-  /** The tasks' working copies on those computers (docs/helper.md, "Its working copies"). */
+export class PlacedSessions implements PlacedWork, StudioMachines {
+  /** The tasks' working copies on those computers (docs/work-mode.md, "Its working copies"). */
   readonly copies: PlacedCopies;
   private readonly devices = new Map<string, Device>();
   private readonly placed = new Map<string, Placed>();
@@ -287,7 +287,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   constructor(private readonly options: PlacedSessionsOptions) {
     this.startedAt = options.now();
-    this.keptJobs = options.keptJobs ?? keptJobsAt(options.paths.crewmatesDir, options.now);
+    this.keptJobs = options.keptJobs ?? keptJobsAt(options.paths.helpersDir, options.now);
     this.log = options.log ?? ((line) => console.warn(`[placed] ${line}`));
     this.closes = new PlacedCloses({
       tasks: options.tasks,
@@ -490,7 +490,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   /**
    * True while the computer is out of reach: its version is unknown then, and the message waits
    * on the lane until it is back, where a computer behind the home's major takes no turn before
-   * its update (`ComputerBehindError`). Refusing then named an update nothing needed (INF-17850).
+   * its update (`ComputerBehindError`). Refusing then named an update nothing needed.
    */
   takesResponses(machine: string): boolean {
     const version = this.options.devices.version(machine);
@@ -536,10 +536,10 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   }
 
   /**
-   * Whether the computer's crewmates may keep a job past the close
-   * (docs/leftover-programs.md, "A job the captain asked to keep"): one
+   * Whether the computer's helpers may keep a job past the close
+   * (docs/leftover-programs.md, "A job the person asked to keep"): one
    * that runs as another user on this Mac may not, since the job would run
-   * as that user (false, which its crewmate hears as that refusal), and one
+   * as that user (false, which its helper hears as that refusal), and one
    * without the change cannot (undefined).
    */
   takesKeeps(machine: string): boolean | undefined {
@@ -553,10 +553,10 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   }
 
   reachedBySsh(machine: string): boolean {
-    return this.options.reachedByCaptainKey?.(machine) === true;
+    return this.options.reachedByPersonKey?.(machine) === true;
   }
 
-  /** Whether the computer's emit_card takes files for the captain (docs/card-authoring.md). */
+  /** Whether the computer's emit_card takes files for the person (docs/card-authoring.md). */
   takesCardFiles(machine: string): boolean {
     return this.options.devices.takesCurrentWork(machine);
   }
@@ -683,7 +683,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     freshReading?: boolean,
     since?: string,
     countFrom?: readonly ApprovedVersion[],
-  ): Promise<WorkOrderResponse<"inf:working-copy:revision">> {
+  ): Promise<WorkOrderResponse<"gm:working-copy:revision">> {
     return this.copies.revision(
       machine,
       taskId,
@@ -829,7 +829,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     return placed ? heldSession(placed)?.personalVersion() : undefined;
   }
 
-  cutOffOf(account: string): ReturnType<CrewMachines["cutOffOf"]> {
+  cutOffOf(account: string): ReturnType<StudioMachines["cutOffOf"]> {
     return this.accounts.cutOffOf(account);
   }
 
@@ -845,11 +845,11 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     return this.accounts.knows(account);
   }
 
-  accountPlace(account: string): ReturnType<CrewMachines["accountPlace"]> {
+  accountPlace(account: string): ReturnType<StudioMachines["accountPlace"]> {
     return this.accounts.accountPlace(account);
   }
 
-  signInWait(machine: string): ReturnType<CrewMachines["signInWait"]> {
+  signInWait(machine: string): ReturnType<StudioMachines["signInWait"]> {
     return this.accounts.signInWait(machine);
   }
 
@@ -920,7 +920,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   /**
    * The minute's line for a computer with work that went out of reach, once
-   * per absence; one whose Firstmate runs work for another one now is never
+   * per absence; one whose GM runs work for another one now is never
    * said to come back.
    */
   tick(now: number): void {
@@ -934,12 +934,12 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       device.saidGone = true;
       const name = this.nameOf(deviceId);
       const projects = this.projectsOf(deviceId);
-      // Here is the first mate's computer, which a computer that controls it names.
+      // Here is the GM's computer, which a computer that controls it names.
       this.options.broadcastEvent({
-        type: "firstmate_note",
+        type: "gm_note",
         ...saidLine(
-          this.options.runsForAnotherFirstmate?.(deviceId)
-            ? said("feedComputerOtherFirstMate", { name, projects, here: PLACE_SAID.here })
+          this.options.runsForAnotherGm?.(deviceId)
+            ? said("feedComputerOtherGm", { name, projects, here: PLACE_SAID.here })
             : said("feedComputerOutOfReach", { name, projects, here: PLACE_SAID.here }),
         ),
       });
@@ -1036,7 +1036,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     const adopting: Promise<unknown>[] = [];
     // Each entry's computer and close, in one read: a computer keeps every
     // task's folder for a while, thousands of them, and composing each
-    // held the main thread a third of a second at every contact (INF-3040).
+    // held the main thread a third of a second at every contact.
     const records = recordedOn(this.options.tasks, roster.tasks);
     const retiring: Promise<{ task: string; outcome: string }>[] = [];
     for (const entry of roster.tasks) {
@@ -1125,7 +1125,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     if (!behind && device.saidGone) {
       device.saidGone = false;
       this.options.broadcastEvent({
-        type: "firstmate_note",
+        type: "gm_note",
         text: `${this.nameOf(deviceId)} is back. Its work on ${this.projectsOf(deviceId)} caught up.`,
       });
     }
@@ -1145,8 +1145,8 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     if (!deviceId || !this.options.devices.inReach(deviceId)) return [];
     if (!this.options.devices.takesCurrentWork(deviceId)) return [];
     const through = this.load(taskId, deviceId).through;
-    const answer = workOrders["inf:session:answer-reads"].response.parse(
-      await this.options.devices.ask(deviceId, "inf:session:answer-reads", [
+    const answer = workOrders["gm:session:answer-reads"].response.parse(
+      await this.options.devices.ask(deviceId, "gm:session:answer-reads", [
         { task: taskId, through },
       ]),
     );
@@ -1174,7 +1174,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   /**
    * One roster row, the computer's own answer from its live session: a turn
-   * it runs for a prompt, or a session that says it works (INF-2332).
+   * it runs for a prompt, or a session that says it works.
    * `asked` is when this Mac asked for it, given when the answer found the
    * place an earlier conversation's.
    */
@@ -1187,16 +1187,16 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   /**
    * A computer's count of a conversation never goes below what its home took
-   * of it (docs/helper.md, "On disk before it is sent"). A count below a
+   * of it (docs/work-mode.md, "On disk before it is sent"). A count below a
    * place read from disk, with nothing taken since, says that place is an
-   * earlier conversation's (INF-14979). Once an event is taken, a lower count
+   * earlier conversation's. Once an event is taken, a lower count
    * is only an answer older than that event.
    *
    * A computer that numbers stays never sends an earlier conversation's
    * count: each stay counts from its start there, and a place kept here of
    * an ended stay is set aside when the stay ends (`loadPlaced`), so its
    * count is never read as an earlier place's. Only a computer without the
-   * change is read so (docs/helper.md, "A task's stay").
+   * change is read so (docs/work-mode.md, "A task's stay").
    */
   private earlierPlace(placed: Placed, counted: number): boolean {
     if (this.listsChange(placed.deviceId, STAY_NUMBERS)) return false;
@@ -1223,7 +1223,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
    */
   private takeCount(placed: Placed, through: number, counted: number): Promise<void> {
     const was = placed.through;
-    const dir = crewmatePlacedDir(this.options.paths, placed.task);
+    const dir = helperPlacedDir(this.options.paths, placed.task);
     // Marked first: a quit before the place below is kept still reads it
     // as taken up from that computer's count, so nothing it sends is skipped.
     placed.ledger.keepCounted(true);
@@ -1299,7 +1299,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
    * The turn an open found working there has ended here - its end taken, or
    * ended out of sight (`settleSaid`) - with nothing else running: that open
    * goes again, so a contract that moved meanwhile is applied and its answer
-   * - a conversation that started over - reaches the supervisor (INF-2332).
+   * - a conversation that started over - reaches the supervisor.
    * Called only at such an end, never on an event mid-turn.
    */
   private reopenIfOwed(placed: Placed): void {
@@ -1372,7 +1372,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   removeClosedTaskFiles(
     record: TaskRetentionFields,
     keep?: KeptFilesKeep,
-  ): Promise<WorkOrderResponse<"inf:session:clean-files">> {
+  ): Promise<WorkOrderResponse<"gm:session:clean-files">> {
     return this.closes.removeClosedTaskFiles(record, keep);
   }
 
@@ -1380,7 +1380,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   removeClosedTaskTemp(
     record: TaskRetentionFields,
     keep?: KeptFilesKeep,
-  ): Promise<WorkOrderResponse<"inf:session:clean-temp">> {
+  ): Promise<WorkOrderResponse<"gm:session:clean-temp">> {
     return this.closes.removeClosedTaskTemp(record, keep);
   }
 
@@ -1428,7 +1428,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
         following: () => false,
         callOpen: () => false,
       },
-      crewmateSessionsDir(this.options.paths, task),
+      helperSessionsDir(this.options.paths, task),
     );
     const { leftRecordHome } = this.options;
     return leftRecordHome
@@ -1496,12 +1496,12 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   }
 
   /** What the computer holds now, read whole. */
-  private async readRoster(deviceId: string): Promise<WorkOrderResponse<"inf:session:roster">> {
+  private async readRoster(deviceId: string): Promise<WorkOrderResponse<"gm:session:roster">> {
     const device = this.device(deviceId);
     const contact = device.contact;
     try {
       const roster = rosterSchema.parse(
-        await this.options.devices.ask(deviceId, "inf:session:roster", []),
+        await this.options.devices.ask(deviceId, "gm:session:roster", []),
       );
       if (device.contact === contact) device.refusedAt = undefined;
       const held = rosterStays(this.options.tasks, roster.tasks, deviceId);

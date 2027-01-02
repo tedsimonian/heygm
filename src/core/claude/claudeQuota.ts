@@ -434,7 +434,7 @@ function lockFromFailure(
  * session has no SecurityAgent at all or WE suppressed the dialog for a
  * background read - but we do not have to guess, because we are the ones who
  * chose. A background read of an item HeyGM has not been granted access to
- * lands here on every tick, and "relaunch it from the Dock" sends the captain
+ * lands here on every tick, and "relaunch it from the Dock" sends the person
  * somewhere there is nothing to find: what that item needs is one Always Allow.
  */
 function interactionFailure(

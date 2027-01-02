@@ -28,7 +28,7 @@ export function formatFilesAxiTarget(computer: string, path: string): string {
 }
 
 /**
- * The lines in a crewmate's brief or steer for files that stay on their computer
+ * The lines in a helper's brief or steer for files that stay on their computer
  * (>25 MB up to 1 GB, or over the 25 MB kept-file budget). Served to a model, so English.
  * One shared formatter for both home and work computers.
  */
@@ -125,20 +125,20 @@ export function briefedPicturesLine(count: number): string {
 }
 
 /**
- * The line under the captain's words in the first mate's copy of a message
- * that carried more pictures than ride with it. The first mate has no file
- * reads, and a crewmate started or steered from the message gets every
+ * The line under the person's words in the GM's copy of a message
+ * that carried more pictures than ride with it. The GM has no file
+ * reads, and a helper started or steered from the message gets every
  * picture (`pictureHandover.ts`), so this line is the rule's one home in what
- * the first mate is served; the vocative keeps it harmless when it rides on
- * into a crewmate's brief. Served to a model, so English.
+ * the GM is served; the vocative keeps it harmless when it rides on
+ * into a helper's brief. Served to a model, so English.
  */
-export function morePicturesFirstmateHint(more: number): string {
+export function morePicturesGmHint(more: number): string {
   // i18n-exempt: served to a model, never shown to a person
   const pictures = more === 1 ? "1 more picture" : `${more} more pictures`;
   return `[GM: ${pictures} came with this message than reached you. If the ask needs them, start or steer a helper from this message; it gets every picture. Do not ask for them again.]`;
 }
 
-/** The same line under a choice's pictures, which no crewmate is started or steered from. */
+/** The same line under a choice's pictures, which no helper is started or steered from. */
 export function morePicturesOnChoiceHint(more: number): string {
   // i18n-exempt: served to a model, never shown to a person
   const pictures = more === 1 ? "1 more picture" : `${more} more pictures`;

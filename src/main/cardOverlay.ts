@@ -291,8 +291,8 @@ export class CardOverlayController {
   }
 
   /**
-   * The panel's page has its cards: with a card to answer, or the first
-   * mate's message box alone, the panel takes the keys; when its first reads
+   * The panel's page has its cards: with a card to answer, or the
+   * GM's message box alone, the panel takes the keys; when its first reads
    * failed it only says so and goes, the keys staying where they were.
    */
   ready(panelAsking: OverlayPanel, cards: boolean): void {
@@ -406,8 +406,8 @@ export class CardOverlayController {
 }
 
 /**
- * The switch and key in one file of this computer's own, whichever first
- * mate its window follows: the key is pressed on this keyboard. The one
+ * The switch and key in one file of this computer's own, whichever
+ * GM its window follows: the key is pressed on this keyboard. The one
  * writer of that file. A file that cannot be read is a new profile's: off.
  */
 export function cardOverlayFile(path: string): {

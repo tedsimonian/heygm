@@ -8,7 +8,7 @@ import { calledTool, providerMessages } from "../providerRequest";
  * The task browser (docs/task-browser.md, task-browser e2e). A brief
  * carrying this marker, a page this Mac serves and a name ("check the
  * sign-up page at http://127.0.0.1:PORT/ as Sam") drives the task's own
- * browser the way a crewmate would: open it there, type the name into the
+ * browser the way a helper would: open it there, type the name into the
  * Name field by the ref the outline gave it, click Send by its ref, reload,
  * photograph the page, close the browser, and report what the page said at
  * each step - read off the tool results, never assumed.
@@ -110,8 +110,8 @@ function taskBrowserStep(body: string): ScriptedCall[] | undefined {
 
 export const taskBrowser: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(TASK_BROWSER_PROMPT_MARKER)) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(TASK_BROWSER_PROMPT_MARKER)) return undefined;
     const step = calledTool(body, "report") ? undefined : lookingAgain(body, taskBrowserStep);
     return step ? { calls: step } : { text: "done" };
   };

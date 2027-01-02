@@ -31,14 +31,14 @@ export function CustomListedModels({
   const shown = listed.filter((entry) => entry.id.toLowerCase().includes(query));
   const addable = shown.filter((entry) => !entry.notChat && !added.has(entry.id));
   return (
-    <div className="fm-custom-avail" data-custom-listed-models>
-      <p className="fm-custom-hint">
+    <div className="gm-custom-avail" data-custom-listed-models>
+      <p className="gm-custom-hint">
         {listed.length
           ? m.accountsCustomApiListed({ count: listed.length })
           : m.accountsCustomApiListedNone()}
       </p>
       {listed.length > 0 && (
-        <div className="fm-custom-pick-tools">
+        <div className="gm-custom-pick-tools">
           <FormInput
             ref={filterField}
             type="search"
@@ -58,7 +58,7 @@ export function CustomListedModels({
               setFilter("");
             }}
           />
-          <span className="fm-custom-pick-count" data-custom-shown-count>
+          <span className="gm-custom-pick-count" data-custom-shown-count>
             {m.accountsCustomApiShownCount({
               shown: formatNumber(shown.length),
               count: formatNumber(listed.length),
@@ -82,7 +82,7 @@ export function CustomListedModels({
         </div>
       )}
       {listed.length > 0 && !shown.length && (
-        <p className="fm-custom-hint">{m.accountsCustomApiNoMatch()}</p>
+        <p className="gm-custom-hint">{m.accountsCustomApiNoMatch()}</p>
       )}
       {shown.map((entry) => {
         const on = added.has(entry.id);
@@ -90,7 +90,7 @@ export function CustomListedModels({
           <button
             type="button"
             key={entry.id}
-            className="fm-custom-pick"
+            className="gm-custom-pick"
             data-custom-listed={entry.id}
             aria-pressed={entry.notChat ? undefined : on}
             disabled={entry.notChat || disabled}
@@ -99,7 +99,7 @@ export function CustomListedModels({
             {entry.notChat ? "" : on ? "✓ " : "+ "}
             {entry.id}
             {entry.notChat && (
-              <span className="fm-custom-pick-note">
+              <span className="gm-custom-pick-note">
                 {" · "}
                 {m.accountsCustomApiNotChat()}
               </span>

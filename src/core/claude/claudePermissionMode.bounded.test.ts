@@ -9,7 +9,7 @@ import {
 } from "./claudePermissionMode";
 
 /**
- * Bounded check of INF-10461's approved part claude-policy-unblock: "Ask for
+ * Bounded check of an earlier task's approved part claude-policy-unblock: "Ask for
  * bypassPermissions when allowed, else permissionMode auto, else today's
  * stop and note", and its test "the requested mode is never one the client's
  * policy forbids". Every managed tier over the four places the three keys
@@ -42,7 +42,7 @@ it("never asks the client for a mode its policy forbids, and asks for the one th
     for (const autoUnder of VALUES)
       for (const autoTop of VALUES)
         for (const rulesOnly of VALUES)
-          for (const role of ["crew", "app-tools"] as ClaudeModeRole[]) {
+          for (const role of ["studio", "app-tools"] as ClaudeModeRole[]) {
             const policy = claudeModePolicy(tier(bypass, autoUnder, autoTop, rulesOnly));
             const requested = claudeRequestedMode(policy, role);
             const bypassForbidden = bypass === "disable";
@@ -52,20 +52,20 @@ it("never asks the client for a mode its policy forbids, and asks for the one th
             // The rule itself: no forbidden mode is ever asked for.
             if (bypassForbidden) expect(requested, where).not.toBe("bypassPermissions");
             if (autoForbidden) expect(requested, where).not.toBe("auto");
-            // The order the plan names: bypass, then auto for a crewmate, then ask-first.
+            // The order the plan names: bypass, then auto for a helper, then ask-first.
             const expected = !bypassForbidden
               ? "bypassPermissions"
               : autoForbidden
                 ? "default"
-                : role === "crew" || ownRuleIgnored
+                : role === "studio" || ownRuleIgnored
                   ? "auto"
                   : "default";
             expect(requested, where).toBe(expected);
             // A session whose client confirms the mode asked for works; in ask-first mode a
-            // crewmate's prompts go to the action gate (INF-10838), and the app's tools run
+            // helper's prompts go to the action gate, and the app's tools run
             // only while their allow rule counts.
             expect(claudeModeWorks(requested, requested, role, policy), where).toBe(
-              requested !== "default" || role === "crew" || !ownRuleIgnored,
+              requested !== "default" || role === "studio" || !ownRuleIgnored,
             );
             cases += 1;
           }
@@ -74,19 +74,19 @@ it("never asks the client for a mode its policy forbids, and asks for the one th
 
 it("counts a client that reports a mode other than the one asked for as not working", () => {
   const open = claudeModePolicy(undefined);
-  // A crewmate a policy left in ask-first mode works where the action gate answers its
-  // prompts, which a client asked for bypass is not handed (INF-12340's reproduction of
-  // #877: such a client refused the crewmate's command).
+  // A helper a policy left in ask-first mode works where the action gate answers its
+  // prompts, which a client asked for bypass is not handed (an earlier task's reproduction of
+  // #877: such a client refused the helper's command).
   for (const reported of ["default", "acceptEdits", "plan", "dontAsk"])
     for (const requested of ["bypassPermissions", "auto"] as const)
-      for (const role of ["crew", "app-tools"] as ClaudeModeRole[])
+      for (const role of ["studio", "app-tools"] as ClaudeModeRole[])
         expect(claudeModeWorks(reported, requested, role, open), reported).toBe(
-          role === "crew" && reported === "default" && requested === "auto",
+          role === "studio" && reported === "default" && requested === "auto",
         );
 });
 
 /**
- * Bounded check of INF-12340's "What a fix needs to cover" for #877: a
+ * Bounded check of an earlier task's "What a fix needs to cover" for #877: a
  * session that asked for bypass and whose client runs in another mode met a
  * policy the read before its start did not hold, and asks again for what
  * such a policy allows, never running on without a prompt answerer and
@@ -111,7 +111,7 @@ it("asks again where the client turned bypass off, and stops only after auto or 
     for (const autoUnder of VALUES)
       for (const autoTop of VALUES)
         for (const rulesOnly of VALUES)
-          for (const role of ["crew", "app-tools"] as ClaudeModeRole[])
+          for (const role of ["studio", "app-tools"] as ClaudeModeRole[])
             for (const requested of ["bypassPermissions", "auto", "default"] as const)
               for (const reported of REPORTED) {
                 const policy = claudeModePolicy(tier(bypass, autoUnder, autoTop, rulesOnly));
@@ -127,12 +127,12 @@ it("asks again where the client turned bypass off, and stops only after auto or 
                 const verdict = claudeModeVerdict(reported, requested, role, policy);
                 // Bypass and auto mode run every tool without a yes.
                 const promptFree = reported === "bypassPermissions" || reported === "auto";
-                // In ask-first mode a crewmate's prompts reach the action gate unless it
+                // In ask-first mode a helper's prompts reach the action gate unless it
                 // asked for bypass; the app's tools run under their allow rule only where
                 // ask-first was asked for and the policy keeps that rule.
                 const askFirstWorks =
                   reported === "default" &&
-                  (role === "crew"
+                  (role === "studio"
                     ? requested !== "bypassPermissions"
                     : requested === "default" && rulesOnly !== true);
                 const expected =
@@ -148,7 +148,7 @@ it("asks again where the client turned bypass off, and stops only after auto or 
 });
 
 /**
- * Bounded check of INF-15280's brief: the crewmate's command tool is served
+ * Bounded check of an earlier task's brief: the helper's command tool is served
  * "where its Claude Code policy sandboxes every command with no unsandboxed
  * commands". Every sandbox setting a policy can hold - left out, not an
  * object, or an object whose `enabled` and `allowUnsandboxedCommands` are

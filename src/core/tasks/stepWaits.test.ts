@@ -1,5 +1,5 @@
-// INF-11057 finding 2: a step for the captain reuses the waits a task already has
-// (docs/required-actions.md, "A step's waits"), and the captain's follow-up asked that a step's
+// A step for the person reuses the waits a task already has
+// (docs/required-actions.md, "A step's waits"), and the person's follow-up asked that a step's
 // card read the ready query's own rule, so every wait that holds a start holds the card too.
 // This bounded check runs every case below on the real task record, for a step and for queued
 // work with the same waits, and asks when the step's card may show and when the work may start.
@@ -8,10 +8,10 @@
 // while a gate holds it, other than the step's own card, or while a task it waits on is open or was
 // dropped. With a tag wait both wait until a matching tag holds exactly their merged work. The one
 // difference: when a tag wait can never be met, because a wait was dropped, none merged, or they
-// merged in more than one project while a tag belongs to one (INF-15656's audit, INF-14514), the
-// step's card shows at once, while the start waits for the first mate. A step never starts.
+// merged in more than one project while a tag belongs to one (an earlier task's audit), the
+// step's card shows at once, while the start waits for the GM. A step never starts.
 import { describe, expect, it } from "vitest";
-import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
+import { fakeHelper, setup } from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { TaskGate } from "../storage/taskRecords";
 import { seedTask } from "./seedTask";
@@ -64,9 +64,9 @@ function cardExpected(c: Case): boolean {
   return neverTagged || startExpected(c);
 }
 
-describe("a step's card and a queued task's start read one rule (bounded check, INF-11057 finding 2)", () => {
+describe("a step's card and a queued task's start read one rule (bounded check, HGM-11057 finding 2)", () => {
   it("matches the rule for every list of up to two waits, with or without a tag wait, every watcher look and every gate", () => {
-    const h = setup(fakeCrewmate());
+    const h = setup(fakeHelper());
     let n = 0;
     const misses: string[] = [];
     for (const waits of waitLists())
@@ -117,7 +117,7 @@ describe("a step's card and a queued task's start read one rule (bounded check, 
             const step = h.tasks
               .listOpen()
               .find((row) =>
-                row.delivery?.captainAction?.requirements.some((r) => r.action.id === `step-${n}`),
+                row.delivery?.personAction?.requirements.some((r) => r.action.id === `step-${n}`),
               );
             if (!step) throw new Error(`case ${n} filed no step`);
             const work = seedTask(h.tasks, {
@@ -129,8 +129,7 @@ describe("a step's card and a queued task's start read one rule (bounded check, 
             });
             const tags = new Map<string, { inputs: string; tag: string }>();
             for (const id of [step.id, work.id]) {
-              if (tagWait)
-                h.tasks.updateFields(id, { sideEffect: true, moment: "tag" }, "firstmate");
+              if (tagWait) h.tasks.updateFields(id, { sideEffect: true, moment: "tag" }, "gm");
               if (gate !== "none") h.tasks.placement.setGate(id, GATES[gate]);
               const row = h.tasks.get(id);
               if (!row) throw new Error(`case ${n} lost ${id}`);
@@ -142,7 +141,7 @@ describe("a step's card and a queued task's start read one rule (bounded check, 
               if (look !== "none") tags.set(id, { inputs, tag: "v1.0.0" });
             }
             h.tasks.graph.holdTagged(tags);
-            const card = h.tasks.delivery.captainActionReady(step.id);
+            const card = h.tasks.delivery.personActionReady(step.id);
             const ready = h.tasks.graph.listReady().map((row) => row.id);
             if (card !== cardExpected(c))
               misses.push(`${JSON.stringify(c)}: the card ${card ? "shows" : "waits"}`);

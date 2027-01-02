@@ -16,7 +16,7 @@ function readsDuring(db: Database.Database, run: () => void) {
   const childLookups: string[] = [];
   const observe = (source: string, row: unknown) => {
     if (!row || typeof row !== "object" || !("id" in row)) return;
-    if (/\bFROM captain_asks\b/i.test(source)) asks.push(String(row.id));
+    if (/\bFROM person_asks\b/i.test(source)) asks.push(String(row.id));
     if ("shape_json" in row && "delivery_json" in row) fullTasks.push(String(row.id));
   };
   for (const { source, rows, args } of statementsDuring(db, run).runs) {
@@ -30,9 +30,9 @@ function readsDuring(db: Database.Database, run: () => void) {
   return { asks, fullTasks, childLookups };
 }
 
-// INF-2278: cold dismissal and the captain's Nov 2 9:42 AM card-choice sample
-// must not compose every covered task; retain INF-2249's complete joined-message
-// batch and saved acceptance. The 33 messages in 13 chains are the captain-sized
+// Cold dismissal and the person's Nov 2 9:42 AM card-choice sample
+// must not compose every covered task; retain an earlier task's complete joined-message
+// batch and saved acceptance. The 33 messages in 13 chains are the person-sized
 // reading retained in tests/scale-check.test.ts. A terminal answer choice still
 // reads its one task's shape to decide eligibility; coverage needs no other payload.
 it.each(["close", "choice"] as const)(
@@ -73,7 +73,7 @@ it.each(["close", "choice"] as const)(
               id,
               text: "Keep the card dismissal responsive without losing its answer.",
             });
-            tasks.capture.attachAsk(id, root, "tool:steer_crewmate");
+            tasks.capture.attachAsk(id, root, "tool:steer_helper");
             tasks.capture.closeAsk(id, "closed");
             tasks.capture.setAskDelivery(id, "covered");
           }
@@ -83,7 +83,7 @@ it.each(["close", "choice"] as const)(
       const card: Card = {
         id: "card-work-0-part-answer",
         taskId: "work-0-part",
-        author: "crewmate",
+        author: "helper",
         priority: 30,
         title: "The coverage reads are checked",
         meta: "",
@@ -97,7 +97,7 @@ it.each(["close", "choice"] as const)(
       // No listLive, board read, outer projection or record the seeding kept
       // primes the cold read.
       const respond = () =>
-        ending.captainResponded(card, response, response === "choice" ? "keep" : undefined);
+        ending.personResponded(card, response, response === "choice" ? "keep" : undefined);
       KeptTaskRecords.of(db).forgetAll();
       const reads = readsDuring(db, respond);
       const accepted = groups[0]!.map((id) => tasks.capture.getAsk(id));

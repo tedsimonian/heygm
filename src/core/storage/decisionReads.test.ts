@@ -2,7 +2,7 @@ import { expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { DecisionStore } from "./decisionStore";
 
-// INF-2186, captain's supervisionLog/recent context freeze: seeking the
+// Person's supervisionLog/recent context freeze: seeking the
 // newest outcomes must not sort the whole retained decision ledger first.
 it("seeks the newest supervision outcomes without sorting retained history", () => {
   const db = freshDatabase();
@@ -14,7 +14,7 @@ it("seeks the newest supervision outcomes without sorting retained history", () 
         decisions.recordSort({
           taskId: "refresh-fix",
           wake: "report",
-          verdict: "captain",
+          verdict: "person",
           summary: "The completed check needs the user's answer.",
         }),
       );
@@ -41,7 +41,7 @@ it("seeks the newest supervision outcomes without sorting retained history", () 
     const plan = db.prepare(`EXPLAIN QUERY PLAN ${query}`).all(count) as { detail: string }[];
     console.info(
       JSON.stringify({
-        intent: "INF-2186 recent supervision outcomes",
+        intent: "HGM-2186 recent supervision outcomes",
         plan: plan.map((row) => row.detail),
       }),
     );

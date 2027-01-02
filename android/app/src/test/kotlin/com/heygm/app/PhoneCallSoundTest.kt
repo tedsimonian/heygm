@@ -38,7 +38,7 @@ import java.util.concurrent.TimeUnit
 /**
  * What the phone's own microphone and loudspeaker do while a call's sound still opens (docs/live-voice.md, "Sound"): the
  * plan's rule that the microphone is open only while a call is on, the release note's that a call starts listening only
- * once its sound plays, and the captain's ask (INF-17105) that the audio "can actually be heard", in a headset too. How
+ * once its sound plays, and the person's ask that the audio "can actually be heard", in a headset too. How
  * long the sound waits is `PhoneCallOpeningTest`'s.
  */
 @RunWith(RobolectricTestRunner::class)

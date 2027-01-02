@@ -5,7 +5,7 @@ import { recordPillToneOf } from "./recordFooter";
 function task(overrides: Partial<TaskView> = {}): TaskView {
   return {
     id: "t1",
-    key: "FI3-1",
+    key: "PI3-1",
     projectId: "p1",
     parentId: null,
     kind: "work",

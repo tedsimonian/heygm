@@ -29,9 +29,9 @@ fun interface PhoneSettingsScript {
  * The pushes the computer's own Settings pages read again on, as the iPhone's `ReadOnlySession` lists them: an allowance
  * reading, a sign-in on a computer that runs work, and with `SETTINGS_EVENTS` an automation or a project.
  */
-internal val SETTINGS_PUSHES = setOf("inf:quota", "inf:models:changed", "inf:devices:sign-ins")
+internal val SETTINGS_PUSHES = setOf("gm:quota", "gm:models:changed", "gm:devices:sign-ins")
 internal val SETTINGS_EVENTS = setOf(
-    "firstmate_note", "personalized", "repo_setup", "repo_configured", "repo_runs_on", "repo_batch", "repo_queue", "repo_unregistered",
+    "gm_note", "personalized", "repo_setup", "repo_configured", "repo_runs_on", "repo_batch", "repo_queue", "repo_unregistered",
 )
 
 /** What the Settings pages read and change through: the session, or a test's stand-in for it. */
@@ -139,7 +139,7 @@ class PhoneSettings(
         val accounts = async { ask(PhoneRequest.`accounts`) }
         val quota = async { ask(PhoneRequest.`quota`) }
         val providers = async { ask(PhoneRequest.`providers`) }
-        val flagship = async { ask(PhoneRequest.`firstmateAccount`) }
+        val flagship = async { ask(PhoneRequest.`gmAccount`) }
         val devices = readDevices()
         val own = listOf(Reading.Accounts to accounts.await(), Reading.Quota to quota.await(), Reading.Providers to providers.await())
         val first = flagship.await()
@@ -158,7 +158,7 @@ class PhoneSettings(
         val providers = answers[Reading.Providers] ?: return
         _intelligence.value = page("intelligence", PhoneJson.obj(
             "accounts" to accounts, "snapshot" to quota, "providers" to providers,
-            "devices" to JsonArray(answers[Reading.Devices].list), "firstmateAccount" to (answers[Reading.Flagship] ?: JsonNull),
+            "devices" to JsonArray(answers[Reading.Devices].list), "gmAccount" to (answers[Reading.Flagship] ?: JsonNull),
             "home" to JsonPrimitive(home.name), "now" to JsonPrimitive(now()),
         ), PhoneIntelligencePage.serializer(), _intelligence.value)
     }

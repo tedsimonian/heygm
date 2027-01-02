@@ -11,7 +11,7 @@ import { LOG_FOLD_FRAMES } from "../storage/logFold";
 import { sqliteThread } from "../storage/sqliteThread";
 import { type PagesChange, type PagesDatabase, StandbyLogs } from "./logs";
 
-// INF-17195 moves the folding of a log off the main thread, where it ran in
+// An earlier task moves the folding of a log off the main thread, where it ran in
 // the turn that read the log to its end, so writes now land between that read
 // and the fold. The rule that has to survive it (docs/devices.md, "One
 // numbered stream"): a copy gets every page a commit wrote, and a fold never

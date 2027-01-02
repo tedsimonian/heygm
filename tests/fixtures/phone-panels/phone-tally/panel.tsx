@@ -4,16 +4,16 @@ import { useEffect, useState } from "react";
 import { useSoundRule } from "./sound";
 
 /**
- * The phone's panel fixture (ios/HeyGM/HeyGMUITests/PhoneJourney+Panels.swift, INF-3830 pieces 2 and 3): a
+ * The phone's panel fixture (ios/HeyGM/HeyGMUITests/PhoneJourney+Panels.swift, HGM-3830 pieces 2 and 3): a
  * panel built from the app's own parts that reads the computer's board, shows its own store's tally, adds one through
  * its background work on a press, and can end that work, so the phone shows its drawing, live data, a press and a stop.
  * Its title row has a button that puts up its note card and one that asks the panel itself, which it counts; its own
  * press puts up a note card and opens the seeded task. It shows whether the computer's music is on (`settings.current`),
- * so the phone shows a settings read arriving and following the computer. Its last two presses start the captain's next
+ * so the phone shows a settings read arriving and following the computer. Its last two presses start the person's next
  * message (`point.draft`) and open Settings at Automation (`point.openSettings`), the two pointings every panel has;
  * the row under them opens the desktop's General and Devices, which the phone shows as About and the computer's page.
- * It names the project the phone is focused on (`view.focusedProjectId`, INF-2820 piece 2's project-filter part), and
- * whether its page may start sound before a tap (`useSoundRule`), which it may once the captain has tapped in the panel.
+ * It names the project the phone is focused on (`view.focusedProjectId`, HGM-2820 piece 2's project-filter part), and
+ * whether its page may start sound before a tap (`useSoundRule`), which it may once the person has tapped in the panel.
  */
 export default function Panel({ id, reads, store, invoke, cards, asks, point, view }: PanelProps) {
   const [board, setBoard] = useState<PanelTaskBoard | null>(null);

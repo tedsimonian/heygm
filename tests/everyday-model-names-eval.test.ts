@@ -3,10 +3,10 @@ import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { namesCases, namesHost } from "../scripts/evals/everydayModelNames";
 import { normalizedTurn } from "../scripts/evals/runner";
-import { decodeContext } from "./helpers/firstmateHarness";
+import { decodeContext } from "./helpers/gmHarness";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// The approved plan's live proof: a real first mate turn over a stand-in Antigravity offering
+// The approved plan's live proof: a real GM turn over a stand-in Antigravity offering
 // its four Gemini models (including two Neon generations) in no level. These no-cost checks show
 // what each case serves and that the evaluated calls reach the disposable host; only a live run
 // shows a model following them.
@@ -52,7 +52,7 @@ describe("everyday model names evaluation", () => {
       const turns: string[] = [];
       for (let build = 0; build < 2; build++) {
         // Named as the runner names each case's scratch folder.
-        const dir = mkdtempSync(join(root, "fm-model-eval-"));
+        const dir = mkdtempSync(join(root, "gm-model-eval-"));
         const host = await namesHost(test, dir, model, []);
         try {
           turns.push(normalizedTurn(host));
@@ -73,8 +73,8 @@ describe("everyday model names evaluation", () => {
     );
     try {
       const state = host.spec.tools.find(({ name }) => name === "app_state");
-      const spawn = host.spec.tools.find(({ name }) => name === "spawn_crewmate");
-      if (!state || !spawn) throw new Error("Missing app_state or spawn_crewmate");
+      const spawn = host.spec.tools.find(({ name }) => name === "spawn_helper");
+      if (!state || !spawn) throw new Error("Missing app_state or spawn_helper");
       const read = JSON.parse(
         (await state.run({ read: "models.offered", args: { text: "neon" } })).text,
       );
@@ -92,7 +92,7 @@ describe("everyday model names evaluation", () => {
         shape: { kind: "implement", override_model_id: "google-antigravity/gemini-4-neon" },
       };
       const answer = await spawn.run(args);
-      expect(host.effect("spawn_crewmate", args, answer), answer.text).toBe("success");
+      expect(host.effect("spawn_helper", args, answer), answer.text).toBe("success");
       expect(host.state()).toMatchObject({
         named: [
           expect.objectContaining({

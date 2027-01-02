@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * The vote drawing (INF-14427, docs/card-links.md, "Votes"): one script that runs inside a card's frame beside the
+ * The vote drawing (docs/card-links.md, "Votes"): one script that runs inside a card's frame beside the
  * bridge and draws people's votes on the card's own questions - a share under each option, its count, which one is
  * yours - with a line under each question. The page a shared link opens runs it so people vote on the card itself,
  * and the app's own view of a shared card runs its author form (`FRAME_VOTE_AUTHOR_SCRIPT`) to show the author the
@@ -9,7 +9,7 @@ import { z } from "zod";
  * press and locks no field, and draws only numbers and the host's own words, never a name or a note.
  *
  * It is not part of the bridge: a frame that never shows votes never carries it, and the bridge's pinned hash and
- * every frame that pins it stay as they are. Its messages ride an envelope of their own (`infVotes`), which the
+ * every frame that pins it stay as they are. Its messages ride an envelope of their own (`gmVotes`), which the
  * bridge's host ignores.
  *
  * What it tells the host: the questions it found (`questions`), a press on an option (`press`) and a press on one of
@@ -33,7 +33,7 @@ export const VOTE_WORD_MAX = 200;
  */
 const AUTHOR_REBUILD = `
     if (data.rebuildAccessibility === true)
-      Array.prototype.forEach.call(document.querySelectorAll('[data-inf-vote-row]'), function (row) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-gm-vote-row]'), function (row) {
         var was = row.getAttribute('aria-hidden');
         row.setAttribute('aria-hidden', 'false');
         if (was === null) row.removeAttribute('aria-hidden'); else row.setAttribute('aria-hidden', was);
@@ -45,7 +45,7 @@ function frameVoteScript(author: boolean): string {
   var state = null;
   var questions = [];
   var TYPED = 'input:not([type]),input[type=text],input[type=search],input[type=email],input[type=url],input[type=tel],input[type=number],input[type=password],input[type=date],input[type=time],input[type=datetime-local],input[type=month],input[type=week],textarea,[contenteditable]:not([contenteditable=false])';
-  function post(message) { message.infVotes = VERSION; parent.postMessage(message, '*'); }
+  function post(message) { message.gmVotes = VERSION; parent.postMessage(message, '*'); }
   function words(el) { return (el.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, WORD); }
   function rowOf(control) { return control.closest('label') || control.parentElement; }
   // Past the bounds the host checks, the script leaves a question or option out rather than send a message the host
@@ -77,12 +77,12 @@ function frameVoteScript(author: boolean): string {
         return;
       }
       var list = document.createElement('div');
-      list.setAttribute('data-inf-vote-list', '');
+      list.setAttribute('data-gm-vote-list', '');
       Array.prototype.forEach.call(select.options, function (option) {
         if (!option.value || option.value.length > WORD || group.options.length >= OPTIONS) return;
         var row = document.createElement('button');
         row.type = 'button';
-        row.setAttribute('data-inf-vote-option', option.value);
+        row.setAttribute('data-gm-vote-option', option.value);
         row.textContent = option.textContent;
         list.appendChild(row);
         group.controls.push(row);
@@ -98,17 +98,17 @@ function frameVoteScript(author: boolean): string {
     Array.prototype.forEach.call(document.querySelectorAll(TYPED), function (field) {
       if ('readOnly' in field) field.readOnly = true; else field.setAttribute('contenteditable', 'false');
       field.setAttribute('aria-readonly', 'true');
-      field.setAttribute('data-inf-vote-typed', '');
+      field.setAttribute('data-gm-vote-typed', '');
     });
   }
-  function valueOf(control) { return control.getAttribute('data-inf-vote-option') || control.value || 'on'; }
+  function valueOf(control) { return control.getAttribute('data-gm-vote-option') || control.value || 'on'; }
   function groupOf(control) {
     for (var i = 0; i < questions.length; i++) if (questions[i].controls.indexOf(control) >= 0) return questions[i];
     return null;
   }
   function controlFrom(target) {
     if (!target || !target.closest) return null;
-    var row = target.closest('[data-inf-vote-option]');
+    var row = target.closest('[data-gm-vote-option]');
     if (row) return row;
     var input = target.closest('input[type=radio],input[type=checkbox]');
     if (input) return input;
@@ -117,14 +117,14 @@ function frameVoteScript(author: boolean): string {
   }
   document.addEventListener('click', function (event) {
     if (AUTHOR) return;
-    if (event.target.closest && event.target.closest('[data-inf-vote-act]')) {
-      var act = event.target.closest('[data-inf-vote-act]');
+    if (event.target.closest && event.target.closest('[data-gm-vote-act]')) {
+      var act = event.target.closest('[data-gm-vote-act]');
       event.preventDefault(); event.stopImmediatePropagation();
-      var message = { type: 'act', act: act.getAttribute('data-inf-vote-act'), name: act.getAttribute('data-inf-vote-name') };
+      var message = { type: 'act', act: act.getAttribute('data-gm-vote-act'), name: act.getAttribute('data-gm-vote-name') };
       // The line sits right after its question; a note saying why points at that part, as a note on it would.
-      var line = act.closest('[data-inf-vote-under]'), asked = line && line.previousElementSibling;
-      if (asked && !asked.hasAttribute('data-inf-target')) asked = null;
-      if (asked) message.part = { start: Number(asked.getAttribute('data-inf-target')), kind: 'question', excerpt: words(asked.querySelector('legend') || asked) };
+      var line = act.closest('[data-gm-vote-under]'), asked = line && line.previousElementSibling;
+      if (asked && !asked.hasAttribute('data-gm-target')) asked = null;
+      if (asked) message.part = { start: Number(asked.getAttribute('data-gm-target')), kind: 'question', excerpt: words(asked.querySelector('legend') || asked) };
       post(message);
       return;
     }
@@ -156,21 +156,21 @@ function frameVoteScript(author: boolean): string {
   function markOf(control, value) {
     var scope = control.closest && control.closest('fieldset');
     if (!scope) return null;
-    return Array.prototype.find.call(scope.querySelectorAll('[data-inf-tradeoff-pick]'), function (mark) {
-      return mark.getAttribute('data-inf-tradeoff-pick') === value;
+    return Array.prototype.find.call(scope.querySelectorAll('[data-gm-tradeoff-pick]'), function (mark) {
+      return mark.getAttribute('data-gm-tradeoff-pick') === value;
     }) || null;
   }
   function clear(root) {
-    Array.prototype.forEach.call(root.querySelectorAll('[data-inf-vote-fill],[data-inf-vote-count],[data-inf-vote-under]'), function (el) { el.remove(); });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-gm-vote-fill],[data-gm-vote-count],[data-gm-vote-under]'), function (el) { el.remove(); });
   }
   function drawCount(row, mark, seen, value, most) {
     var count = seen.counts[value] || 0;
     var fill = document.createElement('span');
-    fill.setAttribute('data-inf-vote-fill', '');
+    fill.setAttribute('data-gm-vote-fill', '');
     fill.setAttribute('aria-hidden', 'true');
     fill.style.inlineSize = (most ? Math.round(100 * count / most) : 0) + '%';
     var number = document.createElement('span');
-    number.setAttribute('data-inf-vote-count', '');
+    number.setAttribute('data-gm-vote-count', '');
     number.textContent = seen.countWords[value] || String(count);
     if (mark) {
       (mark.querySelector('p') || mark).append(number);
@@ -189,24 +189,24 @@ function frameVoteScript(author: boolean): string {
       group.options.forEach(function (option) { most += seen.counts[option.value] || 0; });
       group.controls.forEach(function (control, index) {
         var value = group.options[index].value, mine = seen.mine.indexOf(value) >= 0;
-        var row = control.getAttribute('data-inf-vote-option') ? control : rowOf(control);
+        var row = control.getAttribute('data-gm-vote-option') ? control : rowOf(control);
         var mark = markOf(control, value);
         if (AUTHOR) {
           if (!seen.shown) return;
-          row.setAttribute('data-inf-vote-row', '');
+          row.setAttribute('data-gm-vote-row', '');
           drawCount(row, mark, seen, value, most);
           return;
         }
         if ('checked' in control && control.type) control.checked = mine;
-        row.setAttribute('data-inf-vote-row', '');
-        if (mine) row.setAttribute('data-inf-vote-mine', ''); else row.removeAttribute('data-inf-vote-mine');
+        row.setAttribute('data-gm-vote-row', '');
+        if (mine) row.setAttribute('data-gm-vote-mine', ''); else row.removeAttribute('data-gm-vote-mine');
         control.setAttribute('aria-disabled', state.closed || state.readOnly ? 'true' : 'false');
-        if (mark) mark.toggleAttribute('data-inf-tradeoff-picked', mine);
+        if (mark) mark.toggleAttribute('data-gm-tradeoff-picked', mine);
         if (!seen.shown) return;
         drawCount(row, mark, seen, value, most);
       });
       var under = document.createElement('div');
-      under.setAttribute('data-inf-vote-under', '');
+      under.setAttribute('data-gm-vote-under', '');
       var line = document.createElement('span');
       line.textContent = seen.line;
       // The author's select keeps its own look, so its options' counts are named on the line under it.
@@ -217,40 +217,40 @@ function frameVoteScript(author: boolean): string {
       (seen.acts || []).forEach(function (act) {
         var button = document.createElement('button');
         button.type = 'button';
-        button.setAttribute('data-inf-vote-act', act.act);
-        button.setAttribute('data-inf-vote-name', group.name);
+        button.setAttribute('data-gm-vote-act', act.act);
+        button.setAttribute('data-gm-vote-name', group.name);
         button.textContent = act.label;
         under.appendChild(button);
       });
       var last = group.select ? (AUTHOR ? group.select : group.select.nextElementSibling) : group.controls[group.controls.length - 1];
-      var holder = last && (last.closest('fieldset') || (last.getAttribute('data-inf-vote-list') !== null ? last : rowOf(last)));
+      var holder = last && (last.closest('fieldset') || (last.getAttribute('data-gm-vote-list') !== null ? last : rowOf(last)));
       if (holder) holder.after(under);
     });
   }
   addEventListener('message', function (event) {
     var data = event.data;
-    if (event.source !== parent || !data || data.infVotes !== VERSION || data.type !== 'state') return;
+    if (event.source !== parent || !data || data.gmVotes !== VERSION || data.type !== 'state') return;
     state = data;
     draw();${author ? AUTHOR_REBUILD : ""}
   });
   var style = document.createElement('style');
-  style.textContent = '[data-inf-vote-row]{position:relative;isolation:isolate}' +
-    '[data-inf-vote-fill]{position:absolute;inset-block:0;inset-inline-start:0;z-index:-1;background:var(--accent-dim);border-radius:inherit;pointer-events:none}' +
-    '[data-inf-vote-count]{margin-inline-start:var(--space-2);font-family:var(--font-mono);color:var(--fg-1)}' +
-    '[data-inf-vote-mine]{outline:1px solid var(--accent);outline-offset:2px;border-radius:var(--radius-s)}' +
-    '[data-inf-vote-under]{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3);margin-block:var(--space-1) var(--space-3);font-size:var(--text-sm);color:var(--fg-3)}' +
-    '[data-inf-vote-under] button{border:0;background:none;padding:0;min-height:24px;color:var(--accent);font:inherit;cursor:pointer}' +
-    '@media (pointer:coarse){[data-inf-vote-under] button{min-height:44px}}' +
-    '[data-inf-vote-under] button:hover{text-decoration:underline}' +
-    '[data-inf-vote-list]{display:grid;gap:var(--space-1)}' +
-    '[data-inf-vote-list] button{display:flex;align-items:center;min-height:44px;text-align:start;padding:var(--space-1) var(--space-3);border:1px solid var(--line-1);border-radius:var(--radius-m);background:var(--bg-1);color:var(--fg-1);font:inherit;cursor:pointer}' +
-    '[data-inf-vote-typed]{opacity:.6;cursor:not-allowed}';
+  style.textContent = '[data-gm-vote-row]{position:relative;isolation:isolate}' +
+    '[data-gm-vote-fill]{position:absolute;inset-block:0;inset-inline-start:0;z-index:-1;background:var(--accent-dim);border-radius:inherit;pointer-events:none}' +
+    '[data-gm-vote-count]{margin-inline-start:var(--space-2);font-family:var(--font-mono);color:var(--fg-1)}' +
+    '[data-gm-vote-mine]{outline:1px solid var(--accent);outline-offset:2px;border-radius:var(--radius-s)}' +
+    '[data-gm-vote-under]{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3);margin-block:var(--space-1) var(--space-3);font-size:var(--text-sm);color:var(--fg-3)}' +
+    '[data-gm-vote-under] button{border:0;background:none;padding:0;min-height:24px;color:var(--accent);font:inherit;cursor:pointer}' +
+    '@media (pointer:coarse){[data-gm-vote-under] button{min-height:44px}}' +
+    '[data-gm-vote-under] button:hover{text-decoration:underline}' +
+    '[data-gm-vote-list]{display:grid;gap:var(--space-1)}' +
+    '[data-gm-vote-list] button{display:flex;align-items:center;min-height:44px;text-align:start;padding:var(--space-1) var(--space-3);border:1px solid var(--line-1);border-radius:var(--radius-m);background:var(--bg-1);color:var(--fg-1);font:inherit;cursor:pointer}' +
+    '[data-gm-vote-typed]{opacity:.6;cursor:not-allowed}';
   document.head.appendChild(style);
   function start() { find(); lock(); post({ type: 'questions', questions: questions.map(function (group) { return { name: group.name, many: group.many, options: group.options }; }) }); }
   // The app swaps a revised card's markup into the frame it already has, so the author's drawing finds the questions
   // again after any change but its own, and the host answers with the counts.
   function own(node) {
-    return node.nodeType === 1 && (node.hasAttribute('data-inf-vote-fill') || node.hasAttribute('data-inf-vote-count') || node.hasAttribute('data-inf-vote-under'));
+    return node.nodeType === 1 && (node.hasAttribute('data-gm-vote-fill') || node.hasAttribute('data-gm-vote-count') || node.hasAttribute('data-gm-vote-under'));
   }
   function watch() {
     if (!AUTHOR || typeof MutationObserver !== 'function' || !document.body) return;
@@ -291,7 +291,7 @@ const voteWordSchema = z.string().max(VOTE_WORD_MAX);
 /** What the vote script tells its host; the host checks each before it acts. */
 export const frameVoteMessageSchema = z.discriminatedUnion("type", [
   z.strictObject({
-    infVotes: z.literal(1),
+    gmVotes: z.literal(1),
     type: z.literal("questions"),
     questions: z
       .array(
@@ -306,13 +306,13 @@ export const frameVoteMessageSchema = z.discriminatedUnion("type", [
       .max(VOTE_QUESTIONS_MAX),
   }),
   z.strictObject({
-    infVotes: z.literal(1),
+    gmVotes: z.literal(1),
     type: z.literal("press"),
     name: voteWordSchema.min(1),
     value: voteWordSchema.min(1),
   }),
   z.strictObject({
-    infVotes: z.literal(1),
+    gmVotes: z.literal(1),
     type: z.literal("act"),
     act: z.enum(["unvote", "why", "name"]),
     name: voteWordSchema.min(1),
@@ -344,7 +344,7 @@ export type FrameVoteQuestionState = {
 
 /** What the host tells the vote script: every question's state, and whether pressing may vote. */
 export type FrameVoteState = {
-  infVotes: 1;
+  gmVotes: 1;
   type: "state";
   readOnly: boolean;
   closed: boolean;

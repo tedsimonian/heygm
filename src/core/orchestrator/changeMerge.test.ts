@@ -40,9 +40,9 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 /**
- * Guardrails for merging the task's change (INF-2625's plan, prCi's row:
+ * Guardrails for merging the task's change (a plan, prCi's row:
  * "Merge, refusal and review paths pinned by tests"): what a merge under the
- * captain's kept approval stops on, how a request whose answer never came is
+ * person's kept approval stops on, how a request whose answer never came is
  * read back before anything is sent again. Each outcome is pinned by its words, its typed stop and
  * what was sent.
  */
@@ -62,7 +62,7 @@ class NumberedForge extends FakeForge {
       merged: false,
       headSha: this.change?.headSha ?? "gone",
       base: "main",
-      branch: "fm/task-ab12cd34",
+      branch: "heygm/task-ab12cd34",
       headRepo: "x/y",
       title: this.change?.title,
       readiness: this.readiness,
@@ -143,8 +143,8 @@ it("keeps a transient uncertain write read-only after its diagnostic pull read i
   expect(putIns()).toHaveLength(1);
 });
 
-describe("a merge under the captain's kept approval stops, sending nothing", () => {
-  it("on the captain's newer words, read after the review carries", async () => {
+describe("a merge under the person's kept approval stops, sending nothing", () => {
+  it("on the person's newer words, read after the review carries", async () => {
     const { service, guard, putIns } = await approved();
     expect(
       await service.merges.merge(
@@ -201,12 +201,12 @@ describe("a merge under the captain's kept approval stops, sending nothing", () 
       plain: "no open pull request was found for it",
     });
     expect(outcome.text).toBe(
-      "Cannot merge yet - no open pull request was found for it. overall: no-pr\nNo open PR found for branch fm/task-ab12cd34.",
+      "Cannot merge yet - no open pull request was found for it. overall: no-pr\nNo open PR found for branch heygm/task-ab12cd34.",
     );
   });
 });
 
-describe("a merge request whose answer never came is read back before anything is sent again (FI3-304)", () => {
+describe("a merge request whose answer never came is read back before anything is sent again", () => {
   it("ends on a pull request closed without merging", async () => {
     const { service, forge, guard, putIns } = await approved();
     forge.fail.putIn = new ForgeError("transient", "could not reach GitHub: socket hang up");
@@ -250,8 +250,8 @@ describe("a merge request whose answer never came is read back before anything i
 
 // Intent: outside issue #1941's follow-up for one change's merge: GitHub took the background
 // merge (202) and every read of its result failed with its 502, so the merge it took may still
-// land. It is never sent again at that version, under the captain's kept approval or on the
-// first mate's own merge, while the pull request still reads open there.
+// land. It is never sent again at that version, under the person's kept approval or on the
+// GM's own merge, while the pull request still reads open there.
 describe("a merge GitHub took and could not confirm (#1941)", () => {
   const unconfirmed = () =>
     unconfirmedMerge(
@@ -294,12 +294,12 @@ describe("ChangeMerge", () => {
     });
   });
 
-  it("holds a missing saved story at the merge boundary even when every check passes (INF-92)", async () => {
+  it("holds a missing saved story at the merge boundary even when every check passes", async () => {
     const { tasks, repos, service, forge } = setup();
     await insertDirectPrTask(tasks, repos);
     recordPr(tasks, 23);
     tasks.delivery.updateChangePresentation("ab12cd34", () => ({ revisions: [], receipts: [] }));
-    await service.checkTool.checkForCrew("ab12cd34");
+    await service.checkTool.checkForStudio("ab12cd34");
     expect(service.checks.reading("ab12cd34")?.overall).toBe("green");
     const result = await service.merges.merge("ab12cd34");
     expect(result.ok).toBe(false);
@@ -322,19 +322,19 @@ describe("ChangeMerge", () => {
         },
       },
       line: "Merged #23 on GitHub",
-      // The line as a fact, worded where it is shown (INF-3674, piece 3).
+      // The line as a fact, worded where it is shown.
       lineSaid: { m: "mergedChangeOn", a: { change: "#23", place: "GitHub" } },
-      // The merge the app sent names the version it put in, guarded or not (INF-14974).
+      // The merge the app sent names the version it put in, guarded or not.
       receipt: { head: "feedbeef" },
     });
     expect(forge.calls).toEqual([
-      "changeFor fm/task-ab12cd34",
+      "changeFor heygm/task-ab12cd34",
       "checks feedbeef",
-      "putIn fm/task-ab12cd34 feedbeef",
+      "putIn heygm/task-ab12cd34 feedbeef",
     ]);
   });
 
-  // INF-8780 f1, the captain's answer: a sign-in GitHub lets skip the review
+  // An earlier task f1, the person's answer: a sign-in GitHub lets skip the review
   // merges at once, and its Activity line says the review was skipped - only
   // when the merge's own read of the pull request still finds it holding (f18).
   describe("a merge past the review the host lets this sign-in skip", () => {
@@ -396,7 +396,7 @@ describe("ChangeMerge", () => {
     });
   });
 
-  // Captain INF-1555 F12: the offer carries readiness; legacy verdicts add no check hold.
+  // Person an earlier task F12: the offer carries readiness; legacy verdicts add no check hold.
   it.each(["red", "missing"] as const)(
     "does not add a separate %s readiness hold over passing checks",
     async (verdict) => {
@@ -414,13 +414,13 @@ describe("ChangeMerge", () => {
             ],
           },
         });
-      await service.checkTool.checkForCrew("ab12cd34");
+      await service.checkTool.checkForStudio("ab12cd34");
       const result = await service.merges.merge("ab12cd34");
       expect(tasks.get("ab12cd34")?.delivery).toMatchObject({
         ci: "green",
         checks: { items: [{ name: "linux-checks", state: "success" }] },
       });
-      expect(tasks.get("ab12cd34")?.delivery).not.toHaveProperty("crewVerdict");
+      expect(tasks.get("ab12cd34")?.delivery).not.toHaveProperty("studioVerdict");
       expect(result.ok).toBe(true);
       expect(forge.calls.filter((call) => call.startsWith("putIn"))).toHaveLength(1);
     },
@@ -441,7 +441,7 @@ describe("ChangeMerge", () => {
     expect(forge.calls.some((call) => call.startsWith("putIn"))).toBe(false);
   });
 
-  it("refuses a merge on failed checks even when the recorded reading the Firstmate read says green", async () => {
+  it("refuses a merge on failed checks even when the recorded reading the GM read says green", async () => {
     const forge = new FakeForge();
     forge.states = ["success"];
     const { tasks, repos, service } = setup({ forge });
@@ -478,9 +478,9 @@ describe("ChangeMerge", () => {
         },
       },
       line: "Merged #23 on GitHub",
-      // The line as a fact, worded where it is shown (INF-3674, piece 3).
+      // The line as a fact, worded where it is shown.
       lineSaid: { m: "mergedChangeOn", a: { change: "#23", place: "GitHub" } },
-      // The merge the app sent names the version it put in, guarded or not (INF-14974).
+      // The merge the app sent names the version it put in, guarded or not.
       receipt: { head: "feedbeef" },
     });
     expect(forge.calls.filter((call) => call.startsWith("changeFor"))).toHaveLength(2);
@@ -521,7 +521,7 @@ describe("ChangeMerge", () => {
   describe("on a plain Git host, where the change is the working copy sent up", () => {
     function plainHost() {
       const forge = new FakeForge({ kind: "git", place: "git.example.com" });
-      forge.change = { branch: "fm/task-ab12cd34", headSha: "5e0b", url: null };
+      forge.change = { branch: "heygm/task-ab12cd34", headSha: "5e0b", url: null };
       forge.states = [];
       return forge;
     }
@@ -530,20 +530,20 @@ describe("ChangeMerge", () => {
       const forge = plainHost();
       const { tasks, repos, service } = setup({ forge });
       await insertDirectPrTask(tasks, repos);
-      const text = await service.checkTool.checkForCrew("ab12cd34");
-      expect(text).toContain("the pushed branch fm/task-ab12cd34 head 5e0b");
+      const text = await service.checkTool.checkForStudio("ab12cd34");
+      expect(text).toContain("the pushed branch heygm/task-ab12cd34 head 5e0b");
       expect(text).toContain("facts: ");
       expect(service.checks.reading("ab12cd34")?.overall).toBe("green");
       const delivery = tasks.get("ab12cd34")?.delivery;
       expect(delivery).toMatchObject({
-        changeLabel: "fm/task-ab12cd34",
+        changeLabel: "heygm/task-ab12cd34",
         checks: { items: [], absenceDeclared: true },
       });
       expect(service.checks.reading("ab12cd34")?.overall).toBe("green");
       expect(delivery?.prNumber).toBeUndefined();
       expect(delivery?.prUrl).toBeUndefined();
       const opened = tasks.timeline("ab12cd34").find((event) => event.kind === "pr_opened");
-      expect(opened?.text).toBe("Pushed the branch fm/task-ab12cd34 to git.example.com");
+      expect(opened?.text).toBe("Pushed the branch heygm/task-ab12cd34 to git.example.com");
 
       await expect(service.merges.merge("ab12cd34")).resolves.toEqual({
         ok: true,
@@ -558,10 +558,10 @@ describe("ChangeMerge", () => {
       });
     });
 
-    // Intent: INF-14974, a plain Git merge the app sends records every
-    // commit its push landed, whether an approval guards it or the first
-    // mate sends it on its own, so its project file changes count as the
-    // captain's (docs/project-files.md, "Which text runs").
+    // Intent: A plain Git merge the app sends records every
+    // commit its push landed, whether an approval guards it or the
+    // GM sends it on its own, so its project file changes count as the
+    // person's (docs/project-files.md, "Which text runs").
     it.each([
       { who: "an approved merge", guarded: true },
       { who: "the GM's own merge", guarded: false },
@@ -576,7 +576,7 @@ describe("ChangeMerge", () => {
         };
         const { tasks, repos, service } = setup({ forge });
         await insertDirectPrTask(tasks, repos);
-        await service.checkTool.checkForCrew("ab12cd34");
+        await service.checkTool.checkForStudio("ab12cd34");
         const guard: MergeGuard = {
           head: "5e0b",
           unattended: false,
@@ -586,7 +586,7 @@ describe("ChangeMerge", () => {
         const merged = await service.merges.merge("ab12cd34", guarded ? guard : undefined);
 
         expect(merged).toMatchObject({ ok: true, receipt: { head: "5e0b", sha: "5e0b", from } });
-        expect(forge.calls.at(-1)).toBe("putIn fm/task-ab12cd34 5e0b");
+        expect(forge.calls.at(-1)).toBe("putIn heygm/task-ab12cd34 5e0b");
       },
     );
 
@@ -596,8 +596,8 @@ describe("ChangeMerge", () => {
       await insertDirectPrTask(tasks, repos);
       const sent = forge.change;
       forge.change = null;
-      expect(await service.checkTool.checkForCrew("ab12cd34")).toBe(
-        "overall: no-pr\nNothing pushed for branch fm/task-ab12cd34 on git.example.com yet.",
+      expect(await service.checkTool.checkForStudio("ab12cd34")).toBe(
+        "overall: no-pr\nNothing pushed for branch heygm/task-ab12cd34 on git.example.com yet.",
       );
 
       forge.change = sent;
@@ -607,7 +607,7 @@ describe("ChangeMerge", () => {
         text: "Deleted the pushed branch on git.example.com.",
         textSaid: { m: "recordNoteMergeDeletedPushedBranchOn", a: { place: "git.example.com" } },
       });
-      expect(forge.calls.at(-1)).toBe("close fm/task-ab12cd34");
+      expect(forge.calls.at(-1)).toBe("close heygm/task-ab12cd34");
     });
   });
 
@@ -625,7 +625,7 @@ describe("ChangeMerge", () => {
           a: { changes: "#23", place: "GitHub", url: "https://github.com/x/y/pull/23" },
         },
       });
-      expect(forge.calls.at(-1)).toBe("close fm/task-ab12cd34");
+      expect(forge.calls.at(-1)).toBe("close heygm/task-ab12cd34");
       expect(forge.calls.some((call) => call.startsWith("putIn"))).toBe(false);
     });
 
@@ -682,13 +682,13 @@ describe("ChangeMerge", () => {
   });
 });
 
-// INF-8759 piece 2: in a project whose merges need a review, the crew's pull
-// request opens as a draft, and the captain's click "marks the draft ready
+// In a project whose merges need a review, the studio's pull
+// request opens as a draft, and the person's click "marks the draft ready
 // through forge.markReady and keeps the merge approval"; Activity then reads
 // "Sent #42 for review; GitHub asked @alice and @acme/web-owners", and "a
 // draft a person returns to after the click is never marked ready again
 // under the same approval".
-describe("a review draft the captain's click sends for review", () => {
+describe("a review draft the person's click sends for review", () => {
   const alice = { name: "alice" };
   const owners = { name: "acme/web-owners", team: true as const, codeOwner: true as const };
   // The project's checks skip drafts: none run until the draft is ready.
@@ -778,7 +778,7 @@ describe("a review draft the captain's click sends for review", () => {
     expect(activity()).toEqual(["Sent #23 for review on GitHub."]);
   });
 
-  it("sends nothing without the captain's approval, on the captain's newer words, or for a draft the crew did not open for review", async () => {
+  it("sends nothing without the person's approval, on the person's newer words, or for a draft the studio did not open for review", async () => {
     const unapproved = await drafted();
     await unapproved.service.merges.merge("ab12cd34");
     expect(unapproved.readied()).toEqual([]);
@@ -801,7 +801,7 @@ describe("a review draft the captain's click sends for review", () => {
   });
 });
 
-describe("a merge under the captain's kept approval (FI3-304)", () => {
+describe("a merge under the person's kept approval", () => {
   class PinnedForge extends FakeForge {
     readiness: ForgeReadiness = "clean";
     merged = false;
@@ -901,14 +901,14 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     // The last look runs right before the request, never earlier.
     expect(forge.calls.slice(-2)).toEqual([
       "beforeDispatch feedbeef",
-      "putIn fm/task-ab12cd34 feedbeef",
+      "putIn heygm/task-ab12cd34 feedbeef",
     ]);
   });
 
   // Intent: the approved plan's piece 5: a merge click on a branch with a
   // merge queue hands the pull request to that queue, and "an enqueued answer
   // makes the task wait until the host merges or removes it".
-  it("waits on a version the branch's merge queue took, reads the queue instead of sending again, and sends one GitHub removed only on an answer or the captain's click", async () => {
+  it("waits on a version the branch's merge queue took, reads the queue instead of sending again, and sends one GitHub removed only on an answer or the person's click", async () => {
     const { service, forge, guard } = await pinned(new QueueBranchForge());
     const sends = () => forge.calls.filter((call) => call.startsWith("putIn")).length;
     const taken = await service.merges.merge("ab12cd34", guard());
@@ -929,7 +929,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     const removed = await service.merges.merge("ab12cd34", guard(handed));
     expect(removed).toMatchObject({ ok: false, stop: "host-removed" });
     expect(sends()).toBe(1);
-    // Its crewmate answered the removal: that version goes to the queue once more.
+    // Its helper answered the removal: that version goes to the queue once more.
     expect(
       await service.merges.merge(
         "ab12cd34",
@@ -937,7 +937,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
       ),
     ).toMatchObject({ ok: false, stop: "host-queue" });
     expect(sends()).toBe(2);
-    // Removed again, the captain's own click sends it too.
+    // Removed again, the person's own click sends it too.
     forge.queued = false;
     expect(
       await service.merges.merge("ab12cd34", guard({ ...handed, unattended: false })),
@@ -945,7 +945,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     expect(sends()).toBe(3);
     // GitHub merged it between the read of its checks and the read of its
     // queue: the queue's merge of the version handed over is the app's own,
-    // not one found made (INF-15371).
+    // not one found made.
     forge.queued = false;
     forge.merged = true;
     const merged = await service.merges.merge("ab12cd34", guard(handed));
@@ -997,8 +997,8 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     expect(other.stop).toBeUndefined();
   });
 
-  // The captain's ask: retry on its own right away when GitHub says main
-  // moved, with no crewmate step, and need a crewmate only for a conflict or
+  // The person's ask: retry on its own right away when GitHub says main
+  // moved, with no helper step, and need a helper only for a conflict or
   // what cannot be resolved on its own. GitHub's answers as it gave them to a
   // batch's merges: the refusal, then the pull request read as computing
   // while GitHub works the new main in, then clean.
@@ -1018,32 +1018,34 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
       expect(outcome).toMatchObject({ ok: true, receipt: { head: "feedbeef" } });
       expect(outcome.stop).toBeUndefined();
       expect(forge.calls.filter((call) => call.startsWith("putIn"))).toEqual([
-        "putIn fm/task-ab12cd34 feedbeef",
-        "putIn fm/task-ab12cd34 feedbeef",
+        "putIn heygm/task-ab12cd34 feedbeef",
+        "putIn heygm/task-ab12cd34 feedbeef",
       ]);
       expect(dispatched).toEqual(["feedbeef", "feedbeef"]);
       // GitHub was read again until it decided, and only then was the merge sent.
-      const after = forge.calls.slice(forge.calls.indexOf("putIn fm/task-ab12cd34 feedbeef") + 1);
+      const after = forge.calls.slice(
+        forge.calls.indexOf("putIn heygm/task-ab12cd34 feedbeef") + 1,
+      );
       expect(after).toContain("pull computing");
       expect(after.slice(-3)).toEqual([
         "pull clean",
         "beforeDispatch feedbeef",
-        "putIn fm/task-ab12cd34 feedbeef",
+        "putIn heygm/task-ab12cd34 feedbeef",
       ]);
     });
 
-    it("stops on a conflict GitHub reads after it, for the crewmate, sending nothing more", async () => {
+    it("stops on a conflict GitHub reads after it, for the helper, sending nothing more", async () => {
       const { service, forge, guard } = await pinned();
       forge.refusals = [baseMoved()];
       forge.afterRefusal = { readiness: "computing", reads: 1 };
       forge.readiness = "conflict";
-      // The captain's own click reads GitHub before sending again, as the host's merge does.
+      // The person's own click reads GitHub before sending again, as the host's merge does.
       const outcome = await service.merges.merge("ab12cd34", guard({ unattended: false }));
       expect(outcome).toMatchObject({ ok: false, stop: "conflict" });
       expect(forge.calls.filter((call) => call.startsWith("putIn"))).toHaveLength(1);
     });
 
-    it("waits on GitHub, not the crewmate, when every request meets the same refusal", async () => {
+    it("waits on GitHub, not the helper, when every request meets the same refusal", async () => {
       const { service, forge, guard } = await pinned();
       forge.refusals = [baseMoved(), baseMoved(), baseMoved()];
       const outcome = await service.merges.merge("ab12cd34", guard());
@@ -1067,7 +1069,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     };
     const merged = await service.merges.merge("ab12cd34", guard());
     // Merged at the version the app sent, the merge is the app's own, not one
-    // found made (INF-15296).
+    // found made.
     expect(merged).toMatchObject({ ok: true, receipt: { head: "feedbeef", sha: "squash01" } });
     expect(merged.receipt?.already).toBeUndefined();
     expect(forge.calls.filter((call) => call.startsWith("putIn"))).toHaveLength(1);
@@ -1115,18 +1117,18 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
       run("commit", "-m", subject);
       return run("rev-parse", "HEAD");
     };
-    run("checkout", "-b", "fm/task-ab12cd34");
+    run("checkout", "-b", "heygm/task-ab12cd34");
     const approved = commit("meter.ts", "fix: the meter");
     run("checkout", "main");
     const newBase = commit("other.ts", "feat: newer work on main");
-    run("checkout", "fm/task-ab12cd34");
+    run("checkout", "heygm/task-ab12cd34");
     run("rebase", "main");
     const repaired = run("rev-parse", "HEAD");
     const authorization: MergeAuthorization = {
       version: 1,
       id: "auth-1",
       generation: 1,
-      issuer: "captain",
+      issuer: "person",
       at: 1,
       card: { id: "card-ab12cd34-1", offerId: "offer-1", actionId: "merge" },
       target: {
@@ -1135,7 +1137,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
         owner: "x",
         name: "y",
         prNumber: 23,
-        branch: "fm/task-ab12cd34",
+        branch: "heygm/task-ab12cd34",
         delivery: "direct-pr",
         method: "squash",
       },
@@ -1146,7 +1148,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     };
     seedDelivery(tasks, "ab12cd34", { mergeAuthorization: authorization });
     const declare = (toHead: string, changedPaths: string[] = []) =>
-      service.checkTool.checkForCrew("ab12cd34", {
+      service.checkTool.checkForStudio("ab12cd34", {
         conflictRepair: {
           fromHead: approved,
           toHead,
@@ -1164,7 +1166,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     run("reset", "--hard", repaired);
     // A base older than the one the repair sits on: the newer work's own
     // file then differs from the approved change, and nothing names it.
-    const stale = await service.checkTool.checkForCrew("ab12cd34", {
+    const stale = await service.checkTool.checkForStudio("ab12cd34", {
       conflictRepair: {
         fromHead: approved,
         toHead: repaired,
@@ -1187,10 +1189,10 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
     ]);
   });
 
-  // INF-484's E6 (INF-493): on 2026-10-11 a crewmate reworded a commit title
+  // An earlier task's E6: on 2026-10-11 a helper reworded a commit title
   // its merge was refused for, the tree unchanged and no newer work taken
   // in, and the host refused its repair twice because it was not "bringing
-  // it up to date". The impact on the approved work is the crewmate's to
+  // it up to date". The impact on the approved work is the helper's to
   // declare; the host checks the facts and records it.
   it("keeps the approval for a repair that only rewords a commit title, declared with no impact on the approved work", async () => {
     const { tasks, repos, service } = setup();
@@ -1201,7 +1203,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
         .toString()
         .trim();
     const base = run("rev-parse", "main");
-    run("checkout", "-b", "fm/task-ab12cd34");
+    run("checkout", "-b", "heygm/task-ab12cd34");
     writeFileSync(join(dir, "pi-settings.json"), '{ "lastChangelogVersion": "1.0.0" }\n');
     run("add", "pi-settings.json");
     run("commit", "-m", "pi config");
@@ -1213,7 +1215,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
         version: 1,
         id: "auth-1",
         generation: 1,
-        issuer: "captain",
+        issuer: "person",
         at: 1,
         card: { id: "card-ab12cd34-1", offerId: "offer-1", actionId: "merge" },
         target: {
@@ -1222,7 +1224,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
           owner: "x",
           name: "y",
           prNumber: 23,
-          branch: "fm/task-ab12cd34",
+          branch: "heygm/task-ab12cd34",
           delivery: "direct-pr",
           method: "squash",
         },
@@ -1232,7 +1234,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
         status: "standing",
       },
     });
-    const said = await service.checkTool.checkForCrew("ab12cd34", {
+    const said = await service.checkTool.checkForStudio("ab12cd34", {
       conflictRepair: {
         fromHead: approved,
         toHead: reworded,
@@ -1255,7 +1257,7 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
   });
 });
 
-describe("a pull request merged outside the app (FI3-213)", () => {
+describe("a pull request merged outside the app", () => {
   class OutsideForge extends FakeForge {
     pullState: "merged" | "closed" | "open" | "unreadable" = "merged";
     async pull(number: number): Promise<ForgePull> {
@@ -1283,14 +1285,14 @@ describe("a pull request merged outside the app (FI3-213)", () => {
     return { ...harness, forge };
   }
 
-  // INF-2744: the answer points at the merge card's after close, never a report field.
+  // The answer points at the merge card's after close, never a report field.
   it("reads the task's own pull request by its number and records it merged", async () => {
     const { tasks, service, forge } = await mergedOutside();
-    const text = await service.checkTool.checkForCrew("ab12cd34");
+    const text = await service.checkTool.checkForStudio("ab12cd34");
     expect(text).toBe(
       "overall: merged\n#23 was merged on GitHub outside the app as squash01.\nhead: feedbeef\nNothing is left to merge. Continue any remaining work; when this merge finished all of it, put up your merge card for this pull request with after close, and the app closes the task as merged without merging again.",
     );
-    expect(forge.calls).toEqual(["changeFor fm/task-ab12cd34", "pull 23"]);
+    expect(forge.calls).toEqual(["changeFor heygm/task-ab12cd34", "pull 23"]);
     expect(tasks.get("ab12cd34")?.delivery).toMatchObject({
       ci: "merged",
       prNumber: 23,
@@ -1302,10 +1304,10 @@ describe("a pull request merged outside the app (FI3-213)", () => {
         .filter((event) => event.kind === "ci")
         .at(-1)?.data,
     ).toMatchObject({ ci: "merged" });
-    const crew = await service.checkTool.checkForCrew("ab12cd34");
-    expect(crew).toContain("overall: merged");
-    // INF-2744: the merge card's after close is the one declaration that this merge finished the task.
-    expect(crew).toContain("put up your merge card for this pull request with after close");
+    const studio = await service.checkTool.checkForStudio("ab12cd34");
+    expect(studio).toContain("overall: merged");
+    // The merge card's after close is the one declaration that this merge finished the task.
+    expect(studio).toContain("put up your merge card for this pull request with after close");
   });
 
   it("answers a put-in with the merge already made and sends nothing", async () => {
@@ -1322,16 +1324,16 @@ describe("a pull request merged outside the app (FI3-213)", () => {
   it("keeps a closed, unmerged or unreadable pull request a missing change", async () => {
     const { tasks, service, forge } = await mergedOutside();
     forge.pullState = "closed";
-    expect(await service.checkTool.checkForCrew("ab12cd34")).toBe(
-      "overall: no-pr\nNo open PR found for branch fm/task-ab12cd34. #23 was closed without merging.",
+    expect(await service.checkTool.checkForStudio("ab12cd34")).toBe(
+      "overall: no-pr\nNo open PR found for branch heygm/task-ab12cd34. #23 was closed without merging.",
     );
     expect(await service.merges.merge("ab12cd34")).toMatchObject({
       ok: false,
       plain: "no open pull request was found for it",
     });
     forge.pullState = "unreadable";
-    expect(await service.checkTool.checkForCrew("ab12cd34")).toBe(
-      "overall: no-pr\nNo open PR found for branch fm/task-ab12cd34.",
+    expect(await service.checkTool.checkForStudio("ab12cd34")).toBe(
+      "overall: no-pr\nNo open PR found for branch heygm/task-ab12cd34.",
     );
     expect(tasks.get("ab12cd34")?.delivery?.ci).toBe("no-pr");
     expect(forge.calls.some((call) => call.startsWith("putIn"))).toBe(false);
@@ -1342,10 +1344,10 @@ describe("a pull request merged outside the app (FI3-213)", () => {
     forge.change = null;
     const { tasks, repos, service } = setup({ forge });
     await insertDirectPrTask(tasks, repos);
-    expect(await service.checkTool.checkForCrew("ab12cd34")).toBe(
-      "overall: no-pr\nNo open PR found for branch fm/task-ab12cd34.",
+    expect(await service.checkTool.checkForStudio("ab12cd34")).toBe(
+      "overall: no-pr\nNo open PR found for branch heygm/task-ab12cd34.",
     );
-    expect(forge.calls).toEqual(["changeFor fm/task-ab12cd34"]);
+    expect(forge.calls).toEqual(["changeFor heygm/task-ab12cd34"]);
   });
 });
 
@@ -1363,7 +1365,7 @@ describe("a merge request on GitLab", () => {
       this.change = {
         number: 23,
         url: "https://gitlab.com/group/sub/y/-/merge_requests/23",
-        branch: "fm/task-ab12cd34",
+        branch: "heygm/task-ab12cd34",
         headSha: "feedbeef",
         title: "fix: ship it",
       };
@@ -1389,12 +1391,12 @@ describe("a merge request on GitLab", () => {
     const forge = new GitLabFake();
     const { tasks, repos, service } = setup({ forge });
     await insertDirectPrTask(tasks, repos);
-    const reading = await service.checkTool.checkForCrew("ab12cd34");
+    const reading = await service.checkTool.checkForStudio("ab12cd34");
     expect(reading).toContain(
       "pull request !23 https://gitlab.com/group/sub/y/-/merge_requests/23 head feedbeef",
     );
     expect(reading).toContain("facts: ");
-    expect(reading).not.toContain("crew verdict:");
+    expect(reading).not.toContain("studio verdict:");
     expect(tasks.get("ab12cd34")?.delivery).toMatchObject({
       changeLabel: "!23",
       prNumber: 23,
@@ -1414,7 +1416,7 @@ describe("a merge request on GitLab", () => {
     recordPr(tasks, 23);
     forge.change = null;
     forge.pullState = "merged";
-    expect(await service.checkTool.checkForCrew("ab12cd34")).toContain(
+    expect(await service.checkTool.checkForStudio("ab12cd34")).toContain(
       "!23 was merged on GitLab outside the app as squash01.",
     );
     expect(await service.merges.merge("ab12cd34")).toMatchObject({
@@ -1422,8 +1424,8 @@ describe("a merge request on GitLab", () => {
       text: "!23 is already merged on GitLab.",
     });
     forge.pullState = "closed";
-    expect(await service.checkTool.checkForCrew("ab12cd34")).toBe(
-      "overall: no-pr\nNo open PR found for branch fm/task-ab12cd34. !23 was closed without merging.",
+    expect(await service.checkTool.checkForStudio("ab12cd34")).toBe(
+      "overall: no-pr\nNo open PR found for branch heygm/task-ab12cd34. !23 was closed without merging.",
     );
   });
 

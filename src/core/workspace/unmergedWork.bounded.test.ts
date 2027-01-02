@@ -5,13 +5,13 @@ import { copiesThere, THERE } from "../../../tests/helpers/copiesThere";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type ComputerCopiesSide, retireCopy } from "../computers/copies";
 import { homeCopies } from "../computers/homeCopies";
-import { WorkingCopies } from "../helper/workingCopies";
 import { appPathsFor } from "../paths";
+import { WorkingCopies } from "../workMode/workingCopies";
 import { git } from "./git";
 import { keptRefFor, WorkspaceService } from "./workspaceService";
 
 /**
- * The rules (#1600; docs/helper.md, "One rule on every computer"):
+ * The rules (#1600; docs/work-mode.md, "One rule on every computer"):
  * 1. A task's working copy counts as its unmerged commits every commit of
  *    its task branch and every commit it made on its checkout that is not
  *    on the main line, and never a commit its checkout only took in by a
@@ -83,7 +83,7 @@ function named(c: Case): string {
 const PULL = 7;
 const MAINTAINER = ["-c", "user.name=Maintainer", "-c", "user.email=maintainer@example.invalid"];
 const CONTRIBUTOR = ["-c", "user.name=Contributor", "-c", "user.email=contributor@example.invalid"];
-const CREWMATE = ["-c", "user.name=Crewmate", "-c", "user.email=crew@localhost"];
+const HELPER = ["-c", "user.name=Helper", "-c", "user.email=studio@localhost"];
 
 async function commitFile(
   cwd: string,
@@ -130,7 +130,7 @@ async function project() {
   return { origin, home };
 }
 
-/** Fetches what a case takes in, as a crewmate reads a pull request or a branch, and names it. */
+/** Fetches what a case takes in, as a helper reads a pull request or a branch, and names it. */
 async function target(cwd: string, take: Exclude<Case["take"], "nothing">): Promise<string> {
   if (take === "another branch") {
     await git(cwd, ["fetch", "--quiet", "origin", "develop"]);
@@ -176,7 +176,7 @@ async function check(
   expect(existsSync(marker) ? readFileSync(marker, "utf8") : null, named(c)).toBe(primer);
   const branch = await git(cwd, ["symbolic-ref", "--short", "HEAD"]);
   if (c.branchCommit)
-    await commitFile(cwd, "notes.md", `notes of ${task}\n`, "docs: the meter's notes", CREWMATE);
+    await commitFile(cwd, "notes.md", `notes of ${task}\n`, "docs: the meter's notes", HELPER);
   if (c.take === "nothing") {
     if (c.checkoutCommit) await git(cwd, ["checkout", "--quiet", "--detach"]);
   } else {
@@ -195,7 +195,7 @@ async function check(
       "reading.md",
       `read by ${task}\n`,
       "docs: what the reading found",
-      CREWMATE,
+      HELPER,
     );
   if (c.revisit) {
     await git(cwd, ["checkout", "--quiet", branch]);

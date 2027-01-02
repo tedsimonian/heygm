@@ -87,7 +87,7 @@ describe("Ticker (one clock, P5)", () => {
     expect(() => ticker.register("never", 0, () => {})).toThrow(/whole number/);
   });
 
-  // The captain's ask (INF-724): "Let journeys shorten the app's one-minute timer, in test builds only."
+  // The person's ask: "Let journeys shorten the app's one-minute timer, in test builds only."
   it("on a shortened period runs every pass sooner in proportion, its cadence still counted in minutes", () => {
     const interval = manualTimers();
     const ticker = new Ticker({ periodMs: 2_000, timers: interval.timers });
@@ -189,7 +189,7 @@ describe("Ticker (one clock, P5)", () => {
   });
 });
 
-// The captain's ask (INF-724): "Let journeys shorten the app's one-minute timer, in test builds only."
+// The person's ask: "Let journeys shorten the app's one-minute timer, in test builds only."
 describe("tickPeriodFor (a shorter tick in test builds only)", () => {
   it("lets a development or end-to-end run name a shorter period", () => {
     expect(tickPeriodFor(false, { HEYGM_TICK_PERIOD_MS: "2000" })).toBe(2_000);

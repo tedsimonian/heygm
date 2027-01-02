@@ -22,7 +22,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * docs/keyboard.md, every action works from the keyboard: the parts INF-10381's part 3 adds to a card - its risk dots, its
+ * docs/keyboard.md, every action works from the keyboard: the parts an earlier task adds to a card - its risk dots, its
  * task key, the card its asked line names, its pager count and its back's settings - each take focus with Tab and act on
  * Enter, as a press does.
  */

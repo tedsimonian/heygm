@@ -1,7 +1,7 @@
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import { CARD_FETCH_PROBE_PATH, SCRIPT_CARD_TITLES, type Scenario } from "../mockProvider";
 
-/** Marker prompt: the mock crewmate emits three cards whose bodies carry scripts (WI-16). */
+/** Marker prompt: the mock helper emits three cards whose bodies carry scripts (WI-16). */
 export const SCRIPT_CARDS_PROMPT_MARKER = "show scripted cards";
 
 /** The canvas card's canvas, which its script paints edge to edge. */
@@ -50,9 +50,9 @@ function scriptCardToolCalls(port: number): ScriptedCall[] {
 
 export const scriptCards: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults, port }) => {
-    // The first mate commissions the crewmate through the shared stand-in.
-    if (isFirstmate) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults, port }) => {
+    // The GM commissions the helper through the shared stand-in.
+    if (isGm) return undefined;
     if (latestUserTail.includes(SCRIPT_CARDS_PROMPT_MARKER) && !hasToolResults && wantsStream) {
       return { calls: scriptCardToolCalls(port) };
     }

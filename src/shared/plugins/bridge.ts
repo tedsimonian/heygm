@@ -61,7 +61,7 @@ export const FRAME_PICTURE_ALT_MAX = 4_096;
 export const FRAME_PICTURE_WHERE_MAX = 60;
 /**
  * How much state one part of a body hands over when it opens full screen
- * (`inf.expand`), as JSON in UTF-8 bytes: a place and a choice, never data.
+ * (`gm.expand`), as JSON in UTF-8 bytes: a place and a choice, never data.
  */
 export const FRAME_EXPAND_STATE_MAX = 4_096;
 /**
@@ -79,7 +79,7 @@ export const FRAME_LOG_SRC_MAX = 256;
 /** A proof log's name in a `log` message: the words of the line that opened it, which the bridge clips. */
 export const FRAME_LOG_NAME_MAX = 512;
 /**
- * How a diagram travels in an `image` message (INF-3107): the frame writes
+ * How a diagram travels in an `image` message: the frame writes
  * the drawing as it stands into one SVG picture of its own, which the host
  * shows as any picture - a picture runs no script and loads nothing.
  */
@@ -186,15 +186,15 @@ export type FramePrivacy = {
 };
 
 /** The attribute a document born hiding personal details carries (`FrameDocumentParts.private`, `FRAME_PRIVATE_SCRIPT`). */
-export const FRAME_PRIVATE_ATTRIBUTE = "data-inf-private";
+export const FRAME_PRIVATE_ATTRIBUTE = "data-gm-private";
 
 /**
  * Where a frame's document carries the words of the Copy button the bridge
  * draws on a block of text to take out (./frameCopyScript.ts), in its own
  * language: the bridge carries no words of its own.
  */
-export const FRAME_COPY_WORD_ATTRIBUTE = "data-inf-copy-word";
-export const FRAME_COPIED_WORD_ATTRIBUTE = "data-inf-copied-word";
+export const FRAME_COPY_WORD_ATTRIBUTE = "data-gm-copy-word";
+export const FRAME_COPIED_WORD_ATTRIBUTE = "data-gm-copied-word";
 
 /**
  * Where a frame's document carries, as one JSON object in its own language,
@@ -204,28 +204,28 @@ export const FRAME_COPIED_WORD_ATTRIBUTE = "data-inf-copied-word";
  * `{after}` for the two shares) and `beforeEnds` and `afterEnds` (the words
  * on the hatch under a shorter picture).
  */
-export const FRAME_COMPARE_WORDS_ATTRIBUTE = "data-inf-compare-words";
+export const FRAME_COMPARE_WORDS_ATTRIBUTE = "data-gm-compare-words";
 
-/** The tallest a Before and After pair draws, in CSS pixels (the approved plan for INF-16998). */
+/** The tallest a Before and After pair draws, in CSS pixels (the approved plan for an earlier task). */
 export const FRAME_COMPARE_MAX_HEIGHT = 480;
 
 /**
  * The pictures a group's strip shows - the lead and five thumbnails - so
  * the first one its "+N" tile counts is at this index (the frame stylesheet's
- * `.inf-pictures` rules).
+ * `.gm-pictures` rules).
  */
 export const PICTURE_STRIP_SHOWN = 6;
 
 /**
- * The pill the app draws on a question's option marked `data-inf-current`:
- * what the code does now, beside the author's Recommended (INF-3598). The
+ * The pill the app draws on a question's option marked `data-gm-current`:
+ * what the code does now, beside the author's Recommended. The
  * frame script tags the option and the frame stylesheet draws these words.
  */
 export const AS_BUILT_WORDS = "As built";
 
 /**
  * The pill the app draws, in place of Recommended, on the marked option of a
- * question the captain may skip (INF-4425): not required, on a decision that
+ * question the person may skip: not required, on a decision that
  * is not a preview. A skip sends that option, and the record says so
  * (`cardAnswerLines`).
  */
@@ -233,7 +233,7 @@ export const AS_BUILT_WORDS = "As built";
 export const DEFAULT_WORDS = "Suggested";
 
 const correlationId = z.number().int().positive().max(Number.MAX_SAFE_INTEGER);
-const fmMarker = z.literal(FRAME_BRIDGE_VERSION);
+const gmMarker = z.literal(FRAME_BRIDGE_VERSION);
 
 /** The store operations a frame may ask for; the slice is always the host's to bind. */
 export const FRAME_STORE_OPS = ["get", "set", "delete", "list"] as const;
@@ -294,7 +294,7 @@ export const framePictureSchema = z.object({
   width: z.number().int().nonnegative(),
   height: z.number().int().nonnegative(),
   /**
-   * Where the part the picture is in starts in the body (`data-inf-target`), when the host marked
+   * Where the part the picture is in starts in the body (`data-gm-target`), when the host marked
    * the body's parts: what a place marked in the viewer is a note on.
    */
   part: z.number().int().nonnegative().optional(),
@@ -302,7 +302,7 @@ export const framePictureSchema = z.object({
   of: z.number().int().positive().optional(),
   /**
    * What the card calls the picture's place: the header cell above its table column, else the
-   * nearest heading before it (INF-7148). Absent when the card names neither.
+   * nearest heading before it. Absent when the card names neither.
    */
   where: z.string().min(1).max(FRAME_PICTURE_WHERE_MAX).optional(),
 });
@@ -315,7 +315,7 @@ export type FrameDemo = {
   caption: string;
   durationMs: number;
   play: boolean;
-  /** Whether the host marked the recording as keeping a sound track (`data-inf-demo-sound`); absent, silent. */
+  /** Whether the host marked the recording as keeping a sound track (`data-gm-demo-sound`); absent, silent. */
   sound?: boolean;
 };
 
@@ -359,7 +359,7 @@ const answerCount = z.number().int().nonnegative().max(CARD_MAX_ANSWERS);
 /**
  * The form's state as one `answers` message reports it: the count the
  * chrome shows (`answered` of `of`, `changed` of them differing from the
- * author's proposal, `picked` of them the captain's own - changed, or chosen
+ * author's proposal, `picked` of them the person's own - changed, or chosen
  * where the author only recommended) and the answers, the shell's draft.
  */
 /**
@@ -381,7 +381,7 @@ export const frameAnswersSchema = z.object({
   of: answerCount,
   changed: answerCount,
   picked: answerCount,
-  /** The questions the captain may skip and has left untouched, each sending its Default (INF-4425). */
+  /** The questions the person may skip and has left untouched, each sending its Default. */
   defaults: answerCount.optional(),
   /** Named questions with a control the frame can step to. */
   steps: answerCount.optional(),
@@ -410,13 +410,13 @@ export type FrameAnswers = z.infer<typeof frameAnswersSchema> & {
  */
 export type FrameEntryRef = { id: string; label: string; tone: "ok" | "warn" | "none" };
 
-/** What the pointer or the keyboard did on a linked task key (FI3-594). */
+/** What the pointer or the keyboard did on a linked task key. */
 export const FRAME_TASK_GESTURES = ["rest", "leave", "open"] as const;
 export type FrameTaskGesture = (typeof FRAME_TASK_GESTURES)[number];
 
 /**
  * Which part of a linked key a gesture was on (#311): its project part,
- * `INF` of `INF-9854`, or its number part. A closed value beside the key:
+ * `HGM` of `HGM-9854`, or its number part. A closed value beside the key:
  * the window resolves the task and its project from the key itself.
  */
 export const FRAME_TASK_KEY_PARTS = ["project", "number"] as const;
@@ -459,7 +459,7 @@ export type FrameAnnotationTarget = z.infer<typeof frameAnnotationTargetSchema>;
 
 export const frameMessageSchema = z.discriminatedUnion("type", [
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("annotate"),
     document: z.string(),
     target: frameAnnotationTargetSchema,
@@ -468,12 +468,12 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     /** Picked by keys in visual mode: after Queue, focus goes back to the words, not Point at. */
     keys: z.boolean().optional(),
   }),
-  z.object({ fm: fmMarker, type: z.literal("point-exit"), document: z.string() }),
+  z.object({ gm: gmMarker, type: z.literal("point-exit"), document: z.string() }),
   /** Visual mode ended in the frame (docs/keyboard.md, "Selecting words by keys"). */
-  z.object({ fm: fmMarker, type: z.literal("visual-exit"), document: z.string() }),
+  z.object({ gm: gmMarker, type: z.literal("visual-exit"), document: z.string() }),
   /** Visual or cursor mode moved in the document, for the host to keep in sight and sync state. */
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("visual-moved"),
     document: z.string(),
     top: z.number().finite().nonnegative().max(1_000_000),
@@ -484,10 +484,10 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     focus: z.enum(["frame", "buttons", "card"]).optional(),
     carry: z.boolean().optional(),
   }),
-  z.object({ fm: fmMarker, type: z.literal("selection-cleared"), document: z.string() }),
-  z.object({ fm: fmMarker, type: z.literal("pointer-down"), document: z.string() }),
+  z.object({ gm: gmMarker, type: z.literal("selection-cleared"), document: z.string() }),
+  z.object({ gm: gmMarker, type: z.literal("pointer-down"), document: z.string() }),
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("revealed"),
     document: z.string(),
     seq: correlationId,
@@ -506,7 +506,7 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
    * Enter or Shift+Enter on a question.
    */
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("questioned"),
     document: z.string(),
     seq: correlationId.optional(),
@@ -521,7 +521,7 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
    * `find-read` of that number (docs/keyboard.md, "Finding in the shown card").
    */
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("find-text"),
     document: z.string(),
     seq: correlationId,
@@ -532,7 +532,7 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
    * current one's box in the document, absent when none is current there.
    */
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("found"),
     document: z.string(),
     seq: correlationId,
@@ -542,14 +542,14 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     height: z.number().finite().nonnegative().max(1_000_000).optional(),
   }),
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("ready"),
     document: z.string().optional(),
     reuseReads: z.boolean().optional(),
   }),
-  z.object({ fm: fmMarker, type: z.literal("request"), id: correlationId }).loose(),
+  z.object({ gm: gmMarker, type: z.literal("request"), id: correlationId }).loose(),
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("resize"),
     height: z.number().finite().nonnegative(),
     document: z.string().optional(),
@@ -562,13 +562,13 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     line: z.number().finite().nonnegative().optional(),
   }),
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("link"),
     href: z.string().min(1).max(FRAME_LINK_HREF_MAX),
   }),
-  /** A press on a `data-inf-draft` control: the start of an ask, for the message box. */
+  /** A press on a `data-gm-draft` control: the start of an ask, for the message box. */
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("draft"),
     starter: z.enum(["folder"]).optional(),
     document: z.string(),
@@ -579,33 +579,33 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
       .regex(/^[^\r\n]*$/),
   }),
   /**
-   * A press on Copy on a `data-inf-copy` block whose copy the frame's own
+   * A press on Copy on a `data-gm-copy` block whose copy the frame's own
    * browser refused: the block's shown text, for the host's own clipboard.
    */
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("copy"),
     document: z.string(),
     text: z.string().max(FRAME_COPY_TEXT_MAX),
   }),
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("image"),
     index: z.number().int().nonnegative(),
     pictures: z.array(framePictureSchema).min(1).max(FRAME_MAX_PICTURES),
     /**
-     * The body's own script asked for this drawing (`inf.picture`), rather
+     * The body's own script asked for this drawing (`gm.picture`), rather
      * than a press landing on it: a playable preview's drawings open only so.
      */
     asked: z.literal(true).optional(),
   }),
   /**
-   * A part of the body asked to open full screen (`inf.expand`), or, in the
-   * full-screen copy, said where it stands now: which `[data-inf-expand]`
+   * A part of the body asked to open full screen (`gm.expand`), or, in the
+   * full-screen copy, said where it stands now: which `[data-gm-expand]`
    * element it is, and its own state as JSON, handed back on close.
    */
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("expand"),
     index: z.number().int().nonnegative(),
     state: z
@@ -613,9 +613,9 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
       .refine((text) => new TextEncoder().encode(text).length <= FRAME_EXPAND_STATE_MAX),
   }),
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("demo"),
-    /** The recording's served name, as the body's `data-inf-demo` writes it. */
+    /** The recording's served name, as the body's `data-gm-demo` writes it. */
     src: z.string().min(1).max(FRAME_DEMO_SRC_MAX),
     poster: framePictureSchema,
     caption: z.string().max(FRAME_DEMO_CAPTION_MAX),
@@ -628,72 +628,72 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
   }),
   /** A press on a sound clip's Listen button, for the card's sound strip (docs/card-authoring.md "Sound clips"). */
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("sound"),
-    /** The clip's served name, as the body's `data-inf-sound` writes it. */
+    /** The clip's served name, as the body's `data-gm-sound` writes it. */
     src: z.string().min(1).max(FRAME_DEMO_SRC_MAX),
     caption: z.string().max(FRAME_DEMO_CAPTION_MAX),
     /** The length the host wrote on the figure; the strip reads the real one. */
     durationMs: z.number().int().nonnegative(),
   }),
-  /** A press on a `data-inf-log` line: a kept proof log, for the log reader (docs/card-authoring.md "Proof logs"). */
+  /** A press on a `data-gm-log` line: a kept proof log, for the log reader (docs/card-authoring.md "Proof logs"). */
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("log"),
-    /** The log's served name, as the body's `data-inf-log` writes it. */
+    /** The log's served name, as the body's `data-gm-log` writes it. */
     src: z.string().min(1).max(FRAME_LOG_SRC_MAX),
     name: z.string().max(FRAME_LOG_NAME_MAX),
     /** The size the host wrote on the line; the reader shows what it reads. */
     bytes: z.number().int().nonnegative(),
   }),
-  z.object({ fm: fmMarker, type: z.literal("interaction"), document: z.string() }),
+  z.object({ gm: gmMarker, type: z.literal("interaction"), document: z.string() }),
   /** The frame's own window gained or lost the window's focus. */
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("focused"),
     document: z.string(),
     focused: z.boolean(),
   }),
   /** A press began in the frame's own window. */
-  z.object({ fm: fmMarker, type: z.literal("pressed"), document: z.string() }),
+  z.object({ gm: gmMarker, type: z.literal("pressed"), document: z.string() }),
   /** Whether the page draws a personal detail a press showed (`FRAME_PRIVATE_SCRIPT`). */
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("private-shown"),
     document: z.string(),
     shown: z.boolean(),
   }),
   /** The page's Esc hid the details a press showed there; the window hides every other shown one too. */
-  z.object({ fm: fmMarker, type: z.literal("private-hide"), document: z.string() }),
+  z.object({ gm: gmMarker, type: z.literal("private-hide"), document: z.string() }),
   /** The word of HeyGM the pointer is on, in the page's own coordinates, or null as it leaves (`FRAME_WORDS_SCRIPT`). */
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("word"),
     document: z.string(),
     id: z.string().nullable(),
     press: z.boolean().optional(),
     box: z.object({ left: z.number(), top: z.number(), bottom: z.number() }).optional(),
   }),
-  z.object({ fm: fmMarker, type: z.literal("key"), document: z.string(), press: offeredKeySchema }),
-  z.object({ fm: fmMarker, type: z.literal("typing"), document: z.string(), typing: z.boolean() }),
+  z.object({ gm: gmMarker, type: z.literal("key"), document: z.string(), press: offeredKeySchema }),
+  z.object({ gm: gmMarker, type: z.literal("typing"), document: z.string(), typing: z.boolean() }),
   /**
    * The send key heard in the frame, offered back after the body's handlers;
    * `asks` when it rested on a named question nothing used it on
    * (docs/keyboard.md, "Moving between a card's questions").
    */
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("send"),
     document: z.string(),
     asks: z.boolean(),
     press: offeredKeySchema,
   }),
   /** Whether focus in the frame rests on a named question. */
-  z.object({ fm: fmMarker, type: z.literal("asking"), document: z.string(), asking: z.boolean() }),
+  z.object({ gm: gmMarker, type: z.literal("asking"), document: z.string(), asking: z.boolean() }),
   /** An Escape nothing in a card body used: the body asks to be left for its card. */
-  z.object({ fm: fmMarker, type: z.literal("escape"), document: z.string() }),
+  z.object({ gm: gmMarker, type: z.literal("escape"), document: z.string() }),
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("task"),
     document: z.string(),
     gesture: z.enum(FRAME_TASK_GESTURES),
@@ -705,14 +705,14 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
   }),
   /** A click or Enter on a linked knowledge reference: open its entry. */
   z.object({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("entry"),
     document: z.string(),
     id: z.string().regex(KNOWLEDGE_ID_EXACT),
   }),
-  z.object({ fm: fmMarker, type: z.literal("pong"), seq: correlationId }),
+  z.object({ gm: gmMarker, type: z.literal("pong"), seq: correlationId }),
   frameAnswersSchema.extend({
-    fm: fmMarker,
+    gm: gmMarker,
     type: z.literal("answers"),
     /** Present when the reading answers the host's `collect` of that number. */
     seq: correlationId.optional(),
@@ -753,7 +753,7 @@ export type FrameError = { code: FrameErrorCode; message: string };
  * document of the mount ignores it.
  */
 type FrameResponse = {
-  fm: typeof FRAME_BRIDGE_VERSION;
+  gm: typeof FRAME_BRIDGE_VERSION;
   type: "response";
   id: number;
   document?: string;
@@ -784,9 +784,9 @@ export function questionedPlace(said: {
 }
 
 export type HostMessage =
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "annotate-selection"; document: string }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "annotate-selection"; document: string }
   | {
-      fm: typeof FRAME_BRIDGE_VERSION;
+      gm: typeof FRAME_BRIDGE_VERSION;
       type: "annotation";
       document: string;
       mode: boolean;
@@ -802,7 +802,7 @@ export type HostMessage =
    * of the visible part in the document, and `page` how far a page moves.
    */
   | {
-      fm: typeof FRAME_BRIDGE_VERSION;
+      gm: typeof FRAME_BRIDGE_VERSION;
       type: "visual";
       document: string;
       on: boolean;
@@ -815,7 +815,7 @@ export type HostMessage =
       initialMove?: string;
     }
   | {
-      fm: typeof FRAME_BRIDGE_VERSION;
+      gm: typeof FRAME_BRIDGE_VERSION;
       type: "cursor-key";
       document: string;
       key: string;
@@ -825,14 +825,14 @@ export type HostMessage =
       page: number;
     }
   | {
-      fm: typeof FRAME_BRIDGE_VERSION;
+      gm: typeof FRAME_BRIDGE_VERSION;
       type: "cursor-scroll";
       document: string;
       top: number;
       page: number;
     }
   | {
-      fm: typeof FRAME_BRIDGE_VERSION;
+      gm: typeof FRAME_BRIDGE_VERSION;
       type: "cursor-question";
       document: string;
       step: 1 | -1;
@@ -841,7 +841,7 @@ export type HostMessage =
       page: number;
     }
   | {
-      fm: typeof FRAME_BRIDGE_VERSION;
+      gm: typeof FRAME_BRIDGE_VERSION;
       type: "reveal";
       document: string;
       seq: number;
@@ -856,7 +856,7 @@ export type HostMessage =
       picture?: number;
     }
   /** Hand out the words the page shows for finding in the card (`find-text`); never the words looked for. */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "find-read"; document: string; seq: number }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "find-read"; document: string; seq: number }
   /**
    * Where the matches are in the words of the `find-read` of the same number,
    * as `[start, end]` offsets, and which one is current (-1 for none here):
@@ -864,7 +864,7 @@ export type HostMessage =
    * one. No spans clears every match.
    */
   | {
-      fm: typeof FRAME_BRIDGE_VERSION;
+      gm: typeof FRAME_BRIDGE_VERSION;
       type: "find-mark";
       document: string;
       seq: number;
@@ -875,13 +875,13 @@ export type HostMessage =
     }
   /**
    * The document may report its drawing. `latePictures`: the host's pictures can arrive long after the body,
-   * so the drawing waits only for the fonts its layout asked for, never for the page's load (INF-1562).
+   * so the drawing waits only for the fonts its layout asked for, never for the page's load.
    * `rebuildAccessibility`: the host's engine can keep stale parts of the document's accessibility tree, so the document
    * has it rebuilt as it first reports its drawing, and again each time an empty element is given its first content
    * (docs/android/words-drawn-after-an-empty-read.md).
    */
   | {
-      fm: typeof FRAME_BRIDGE_VERSION;
+      gm: typeof FRAME_BRIDGE_VERSION;
       type: "initialize";
       document: string;
       latePictures?: true;
@@ -889,14 +889,14 @@ export type HostMessage =
     }
   | (FrameResponse & { ok: true; result?: unknown })
   | (FrameResponse & { ok: false; error: FrameError })
-  | ({ fm: typeof FRAME_BRIDGE_VERSION; type: "data"; sub: number } & ReadTransfer)
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "data"; sub: number; error: FrameError }
+  | ({ gm: typeof FRAME_BRIDGE_VERSION; type: "data"; sub: number } & ReadTransfer)
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "data"; sub: number; error: FrameError }
   /**
    * Dark or Light, and with it the rule that lays the window's color theme over the document's color sheet
    * (docs/themes.md): the theme's tokens, or the base's own. A host that sends no rule leaves the sheet as it is.
    */
   | {
-      fm: typeof FRAME_BRIDGE_VERSION;
+      gm: typeof FRAME_BRIDGE_VERSION;
       type: "theme";
       theme: "dark" | "light";
       colors?: string;
@@ -906,7 +906,7 @@ export type HostMessage =
       words?: WordPattern | null;
     }
   /** The card is shown: a held page releases its scripts and animations. */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "activate" }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "activate" }
   /**
    * The card's shown size; `maximized` while the card is maximized, saying
    * whether the body lays out as prose or as a preview (`isPreviewBody`),
@@ -914,7 +914,7 @@ export type HostMessage =
    * "Maximized cards").
    */
   | {
-      fm: typeof FRAME_BRIDGE_VERSION;
+      gm: typeof FRAME_BRIDGE_VERSION;
       type: "width";
       width: CardWidth;
       maximized?: "reading" | "preview";
@@ -922,23 +922,23 @@ export type HostMessage =
       picture?: number;
     }
   /** The box the card's chrome holds over the document's top right, in CSS pixels. */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "inset"; width: number; height: number }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "inset"; width: number; height: number }
   /**
    * A phone's Text Size reached a shown page (docs/ios.md, "Text size"): the factor its type tokens are the Mac's sizes
    * times, which only a phone's own rule reads. The Mac never sends it.
    */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "text-scale"; scale: number }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "text-scale"; scale: number }
   /**
    * The finger pressing the page moved on a phone's screen farther than a press may, as the phone's own scroller or
    * swipe moves the whole page with it: the bridge does nothing of its own for that press (`FRAME_PRESS_SCRIPT`). The
    * Mac never sends it.
    */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "press-moved" }
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "state"; state: unknown }
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "store"; key: string }
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "ping"; seq: number }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "press-moved" }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "state"; state: unknown }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "store"; key: string }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "ping"; seq: number }
   | {
-      fm: typeof FRAME_BRIDGE_VERSION;
+      gm: typeof FRAME_BRIDGE_VERSION;
       type: "form";
       fill: CardAnswer[] | null;
       readOnly?: true;
@@ -946,16 +946,16 @@ export type HostMessage =
       page?: number | "all";
     }
   /** Shows one page of the questions, or "all" as a list of answers; `focus` moves the keyboard into it. */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "page"; page: number | "all"; focus: boolean }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "page"; page: number | "all"; focus: boolean }
   /** Shows one tab of a long body (./framePartsScript.ts). */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "part"; part: FramePart }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "part"; part: FramePart }
   /**
    * Another window changed these answers of the card's draft (docs/card-authoring.md,
    * "Unsent picks follow you"): the bridge applies them by name to the body on screen,
    * leaving the question that holds focus in a focused document as it is.
    */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "fill"; answers: CardAnswer[] }
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "collect"; seq: number; focusUnpicked?: boolean }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "fill"; answers: CardAnswer[] }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "collect"; seq: number; focusUnpicked?: boolean }
   /**
    * A step through the body's questions (docs/keyboard.md, "Moving between a
    * card's questions"): `step` 1 the next, -1 the previous; `unpicked` the
@@ -963,7 +963,7 @@ export type HostMessage =
    * starts outside the questions: next at the first, previous at the last. `keyboard` moves focus there.
    */
   | {
-      fm: typeof FRAME_BRIDGE_VERSION;
+      gm: typeof FRAME_BRIDGE_VERSION;
       type: "question";
       seq: number;
       step: 1 | -1;
@@ -974,12 +974,12 @@ export type HostMessage =
     }
   /**
    * The keys the host hears from this document: its pictures, and an Escape that leaves it.
-   * `expand`: the host opens a part full screen when the part asks (`inf.expand`).
+   * `expand`: the host opens a part full screen when the part asks (`gm.expand`).
    * `sound`: the host plays a sound clip in the card's strip, so the bridge draws its Listen button.
-   * `addresses`: the document is a card's body, whose addresses written as words the bridge links (INF-7045).
+   * `addresses`: the document is a card's body, whose addresses written as words the bridge links.
    */
   | {
-      fm: typeof FRAME_BRIDGE_VERSION;
+      gm: typeof FRAME_BRIDGE_VERSION;
       type: "keys";
       pictures: boolean;
       escape: boolean;
@@ -988,30 +988,30 @@ export type HostMessage =
       addresses?: true;
     }
   /** A part that opened full screen is back: its state as the full-screen copy left it, as JSON. */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "expanded"; index: number; state: string }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "expanded"; index: number; state: string }
   /** The host just gave the frame focus back: the element that last had it takes it again. */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "focus" }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "focus" }
   /**
    * A movement command's key (docs/keyboard.md, "Moving by a key of your
    * own"): pressed on the focused element, and done the browser's way when
    * nothing there used it.
    */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "move"; key: MoveKey }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "move"; key: MoveKey }
   /**
    * A question's key the phone heard but its web view did not deliver
    * (docs/ios.md, "Cards on the phone"): pressed on the focused question
    * control for the bridge's own question keys.
    */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "question-key"; key: QuestionKey; shift: boolean }
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "tasks"; keys: string[] }
-  /** The linked key a rest elsewhere in the window lights (INF-237), or null: the bridge marks `data-inf-lit` on each split key with it (`[data-inf-key]`) and on each lone link an author wrote to it. */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "lit"; key: string | null }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "question-key"; key: QuestionKey; shift: boolean }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "tasks"; keys: string[] }
+  /** The linked key a rest elsewhere in the window lights, or null: the bridge marks `data-gm-lit` on each split key with it (`[data-gm-key]`) and on each lone link an author wrote to it. */
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "lit"; key: string | null }
   /** The knowledge entries the body names that the window reads, with each reference's words. */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "entries"; entries: FrameEntryRef[] }
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "entries"; entries: FrameEntryRef[] }
   /** The document's markup anew: the bridge rewrites only what differs, in place. */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "markup"; html: string };
+  | { gm: typeof FRAME_BRIDGE_VERSION; type: "markup"; html: string };
 
-/** What `window.inf` (and `window.fm`) looks like from inside a frame; frame scripts type against this. */
+/** What `window.gm` (and `window.gm`) looks like from inside a frame; frame scripts type against this. */
 export type FrameBridgeApi = {
   readonly version: typeof FRAME_BRIDGE_VERSION;
   readonly theme: "dark" | "light";

@@ -8,9 +8,9 @@ import type {
 import type { DecisionUseId } from "@shared/decisionUses";
 
 /**
- * The event screen (docs/automation.md, "The event screen"; INF-4000): one
+ * The event screen (docs/automation.md, "The event screen"): one
  * closed question per new event of a rule that says what it waits for.
- * Only `unrelated` keeps an event from the first mate; `match`, `unclear`,
+ * Only `unrelated` keeps an event from the GM; `match`, `unclear`,
  * a failure and a switched-off use all deliver it, as before the screen.
  */
 export const EVENT_SCREEN_QUESTION: DecisionQuestion = {
@@ -59,7 +59,7 @@ export type EventScreenModels = {
  * Screens one look's new events for a rule: each is asked about on its
  * own, all at once, and only an answered `unrelated` marks it `screened`.
  * The service bounds and never throws, so a failure leaves the event to
- * the first mate. A use that is off asks nothing and marks nothing.
+ * the GM. A use that is off asks nothing and marks nothing.
  */
 export function eventScreen(models: EventScreenModels) {
   return async (

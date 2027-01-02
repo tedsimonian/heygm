@@ -14,7 +14,7 @@ import { isView } from "../devices/viewWords";
 export { type StoredReviewModelPick, storedReviewModelPickSchema };
 
 /**
- * Whether the first mate's computer offers the menu and reads a press's
+ * Whether the GM's computer offers the menu and reads a press's
  * pick: always here, and on a view once its home lists the
  * `review-model-menu` change (`thisMac.reviewModelMenu`). Against an older
  * home the button draws no chevron and presses as Auto.

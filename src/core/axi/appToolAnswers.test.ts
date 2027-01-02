@@ -69,12 +69,12 @@ function renderAndDecode(
 
 function makeTaskRow(overrides: Partial<TaskQueryRow> = {}): TaskQueryRow {
   return {
-    key: "INF-9584",
+    key: "HGM-9584",
     task_id: "a20c9657",
     kind: "work",
     status: "done",
     title: "Plan converting almost all helper tools into an AXI",
-    project: "INF",
+    project: "HGM",
     priority: 2,
     updated_at: "2026-12-06T00:10:00.000Z",
     ...overrides,
@@ -121,7 +121,7 @@ describe("appToolAnswers AXI output shaping", () => {
         card: {
           id: "card-a20c9657-plan",
           taskId: "a20c9657",
-          author: "crewmate",
+          author: "helper",
           priority: 1,
           title: "Plan",
           meta: "",
@@ -132,7 +132,7 @@ describe("appToolAnswers AXI output shaping", () => {
         offer: {
           basis: "emitted",
           fingerprint: "fp-plan-1",
-          author: "crewmate",
+          author: "helper",
           title: "Plan",
           meta: "",
           actions: [{ id: "approve", label: "Approve and build", default: true }],
@@ -145,11 +145,11 @@ describe("appToolAnswers AXI output shaping", () => {
       "heygm-task-axi",
       "tasks",
       "tasks",
-      { key: "INF-9584" },
+      { key: "HGM-9584" },
       rawText,
     );
 
-    expect(decoded.key).toBe("INF-9584");
+    expect(decoded.key).toBe("HGM-9584");
     expect(decoded.status).toBe("done");
     expect(decoded.policies).toEqual({
       delivery: "queue-pr",
@@ -158,7 +158,7 @@ describe("appToolAnswers AXI output shaping", () => {
       revision: 1,
     });
     expect(decoded.plan_parts).toEqual(longPlanParts);
-    // What the captain chose from stays in the first read, as the typed read keeps it.
+    // What the person chose from stays in the first read, as the typed read keeps it.
     expect(decoded.resolution).toEqual(row.resolution);
     expect(decoded.card_words).toBe(bigCardWords);
 
@@ -187,13 +187,13 @@ describe("appToolAnswers AXI output shaping", () => {
     expect([...byField.keys()].sort()).toEqual(["brief", "card", "reports"]);
 
     const help = decoded.help as string[];
-    expect(help.some((line) => line.includes("--key INF-9584 --field"))).toBe(true);
+    expect(help.some((line) => line.includes("--key HGM-9584 --field"))).toBe(true);
   });
 
   it("labels omitted card_words on an open task as the newest card's words, not a closing offer", () => {
     const openWords = "Question card body for an open task. ".repeat(40);
     const row = makeTaskRow({
-      key: "INF-9901",
+      key: "HGM-9901",
       status: "running",
       card_words: openWords,
     });
@@ -202,7 +202,7 @@ describe("appToolAnswers AXI output shaping", () => {
       "heygm-task-axi",
       "tasks",
       "tasks",
-      { key: "INF-9901" },
+      { key: "HGM-9901" },
       rawText,
     );
     const omitted = decoded.omitted as Array<{ field: string; role?: string }>;
@@ -211,7 +211,7 @@ describe("appToolAnswers AXI output shaping", () => {
 
   it("routes a parked tasks --key overview read back via the bare command (earlier branch, empty params) to the overview shaper", () => {
     const row = makeTaskRow({
-      key: "INF-9701",
+      key: "HGM-9701",
       goal: "Keep overview intact after parking.",
       brief: "Long parked brief. ".repeat(60),
       plan_parts: [
@@ -228,7 +228,7 @@ describe("appToolAnswers AXI output shaping", () => {
     expect(rendered).toContain("earlier:");
     const afterEarlier = rendered.slice(rendered.indexOf("\n") + 1);
     const decoded = decode(afterEarlier) as Record<string, unknown>;
-    expect(decoded.key).toBe("INF-9701");
+    expect(decoded.key).toBe("HGM-9701");
     expect(decoded.goal).toBe("Keep overview intact after parking.");
     expect(decoded.plan_parts).toEqual([
       { id: "p1", title: "Part 1", goal: "Keep plan parts across parked read.", needs: [] },
@@ -239,10 +239,10 @@ describe("appToolAnswers AXI output shaping", () => {
 
   it("shapes tasks list from renderTasksList with aggregates first, pagination cursor, and definitive empty line", () => {
     const listRows = [
-      makeTaskRow({ key: "INF-1", status: "open", title: "First", waiting: "Waiting for start" }),
-      makeTaskRow({ key: "INF-2", status: "running", title: "Second" }),
-      makeTaskRow({ key: "INF-3", status: "open", title: "Third" }),
-      makeTaskRow({ key: "INF-4", status: "done", title: "Fourth", closed_reason: "Merged" }),
+      makeTaskRow({ key: "HGM-1", status: "open", title: "First", waiting: "Waiting for start" }),
+      makeTaskRow({ key: "HGM-2", status: "running", title: "Second" }),
+      makeTaskRow({ key: "HGM-3", status: "open", title: "Third" }),
+      makeTaskRow({ key: "HGM-4", status: "done", title: "Fourth", closed_reason: "Merged" }),
     ];
     const rawList = `${renderTasksList({ rows: listRows, total: 12 })}\nMore: read with next "cur-2" for the next page.`;
 
@@ -254,7 +254,7 @@ describe("appToolAnswers AXI output shaping", () => {
     const rows = decoded.tasks as Array<Record<string, unknown>>;
     expect(rows).toHaveLength(4);
     expect(rows[0]).toEqual({
-      key: "INF-1",
+      key: "HGM-1",
       status: "open",
       title: "First",
       waiting: "Waiting for start",
@@ -272,14 +272,14 @@ describe("appToolAnswers AXI output shaping", () => {
     expect(empty.decoded.tasks).toBe("0 matching tasks");
   });
 
-  // INF-16593's plan, part task-markers: a list by marker is the answer intake's switch reads,
+  // A plan, part task-markers: a list by marker is the answer intake's switch reads,
   // and its usual page is one row, which keeps the list's shape like any longer page.
   it("shapes a one-row marker list as a list, keeping each row's matching markers", () => {
     const row = makeTaskRow({
-      key: "INF-7",
+      key: "HGM-7",
       status: "open",
       title: "Count every press once",
-      matching_markers: [{ marker: "item:2080" }, { marker: "item:2065", from: "INF-5" }],
+      matching_markers: [{ marker: "item:2080" }, { marker: "item:2065", from: "HGM-5" }],
     });
     const { decoded } = renderAndDecode(
       "heygm-task-axi",
@@ -292,10 +292,10 @@ describe("appToolAnswers AXI output shaping", () => {
     expect(decoded.total).toBe(1);
     expect(decoded.tasks).toEqual([
       {
-        key: "INF-7",
+        key: "HGM-7",
         status: "open",
         title: "Count every press once",
-        matching_markers: [{ marker: "item:2080" }, { marker: "item:2065", from: "INF-5" }],
+        matching_markers: [{ marker: "item:2080" }, { marker: "item:2065", from: "HGM-5" }],
       },
     ]);
   });
@@ -309,7 +309,7 @@ describe("appToolAnswers AXI output shaping", () => {
       "heygm-task-axi",
       "tasks",
       "tasks",
-      { key: "INF-1", field: "reports" },
+      { key: "HGM-1", field: "reports" },
       jsonField,
     );
     expect(fieldDecoded.field).toBe("reports");
@@ -453,7 +453,7 @@ describe("appToolAnswers AXI output shaping", () => {
     ).toBe(true);
   });
 
-  // INF-18500's approved plan, part logs-once: the saved log's answer says where it is and how
+  // An approved plan, part logs-once: the saved log's answer says where it is and how
   // big, and a page's answer offers saving before the next page.
   it("shapes a read_workflow log saved whole, and names --save before the next page", () => {
     const run = { id: 47563, name: "batch", headSha: "b53b4e9d", attempt: 1, status: "completed" };
@@ -736,7 +736,7 @@ describe("appToolAnswers AXI output shaping", () => {
     expect(writeDecoded.retryAfterSeconds).toBe(30);
     expect(writeDecoded.note).toBe("Dispatched.");
     expect(writeDecoded.watch).toBe(noWakeText);
-    // Must not contradict the no-wake notice by telling the crewmate to wait for a wake:
+    // Must not contradict the no-wake notice by telling the helper to wait for a wake:
     // a write that answered carries no help line at all.
     expect(writeDecoded.help).toBeUndefined();
   });
@@ -811,18 +811,18 @@ describe("appToolAnswers AXI output shaping", () => {
     );
   });
 
-  // Intent: INF-16650's plan, part 1 (`agent-sql`): an agent's query answer shows at most 8,000
+  // Intent: A plan, part 1 (`agent-sql`): an agent's query answer shows at most 8,000
   // characters; the command prints the answer as its tool served it, so its reply adds nothing.
   it("prints a sql answer as its tool served it, a cut one within 8,000 characters", () => {
     for (const count of [0, 1, 2_000]) {
       const rows = Array.from({ length: count }, (_, i) => ({
-        project_key: i % 2 === 0 ? "INF" : "MTR",
+        project_key: i % 2 === 0 ? "HGM" : "MTR",
         title: `Fix the merge card's checks line for batch ${i}`,
         closed_at: 1_797_000_000_000 + i * 60_000,
       }));
       const served = servedSqlRows(
         { columns: ["project_key", "title", "closed_at"], rows, truncated: false, elapsedMs: 14 },
-        "crewmate",
+        "helper",
       );
       const { output } = renderAndDecode(
         "heygm-task-axi",
@@ -850,7 +850,7 @@ describe("appToolAnswers AXI output shaping", () => {
       cards.upsert({
         id: "card-t-offer-1-plan",
         taskId: record.id,
-        author: "crewmate",
+        author: "helper",
         priority: 1,
         title: "Plan card",
         meta: "",

@@ -264,7 +264,7 @@ type Health = { state: ForgeSignInState; login: string | null };
 
 /**
  * How one sign-in that showed its code ended, for whoever started it: a
- * computer that runs work telling its home (`src/core/helper/forges.ts`).
+ * computer that runs work telling its home (`src/core/workMode/forges.ts`).
  * `denied` is the person saying no on the host's page; `cancelled` is a
  * Cancel, a sign-out, or a newer sign-in taking the screen.
  */
@@ -544,7 +544,7 @@ export class ForgeSignIns {
 
   /**
    * The app's sign-in for a host as one typed fact (git integration PR
-   * 1.3, the Firstmate's context): undefined where the host offers no
+   * 1.3, the GM's context): undefined where the host offers no
    * sign-in here, null where it offers one and none is on file, else who
    * the host last said the person is and the sign-in's health. An
    * unreadable file is a sign-in in `unknown` health, never absent.
@@ -597,7 +597,7 @@ export class ForgeSignIns {
     return this.custody.move();
   }
 
-  /** `SignInCustody.sealForLeaving`: before a first mate moves away from this computer. */
+  /** `SignInCustody.sealForLeaving`: before a GM moves away from this computer. */
   sealForLeaving(sealed: ForgeSignInValues): Promise<void> {
     return this.custody.sealForLeaving(sealed);
   }
@@ -980,7 +980,7 @@ export class ForgeSignIns {
         (reading.state === "rejected" && renewal?.outcome !== "unavailable")
       ) {
         // A kept value this computer can never open, such as an entry the
-        // first mate took with it to another computer, needs a new sign-in.
+        // GM took with it to another computer, needs a new sign-in.
         next = { state: "needs_reauth", login };
       } else {
         next = { state: "unavailable", login };

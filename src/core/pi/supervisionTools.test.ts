@@ -18,20 +18,20 @@ type AnyTool = {
   ) => Promise<{ content: { type: string; text: string }[] }>;
 };
 
-function harness(options: { captainTurn?: boolean } = {}) {
+function harness(options: { personTurn?: boolean } = {}) {
   const store = new DecisionStore(openInMemoryDatabase());
-  let captainTurn = options.captainTurn ?? true;
+  let personTurn = options.personTurn ?? true;
   const tool = piToolOf(
     createFlagMissedEscalationTool({
       flag: (input) => store.flagMissedEscalation(input),
-      isCaptainTurn: () => captainTurn,
+      isPersonTurn: () => personTurn,
     }),
   ) as unknown as AnyTool;
   return {
     store,
     name: tool.name,
-    setCaptainTurn: (next: boolean) => {
-      captainTurn = next;
+    setPersonTurn: (next: boolean) => {
+      personTurn = next;
     },
     flag: async (params: Record<string, unknown>) =>
       (await tool.execute("c1", params)).content[0]?.text ?? "",
@@ -47,21 +47,21 @@ function harness(options: { captainTurn?: boolean } = {}) {
 function routine(store: DecisionStore, taskId: string, summary: string): number {
   return store.recordSort({
     taskId,
-    wake: `[fm-op] helper 1 reported on task ${taskId}: ${summary}`,
+    wake: `[gm-op] helper 1 reported on task ${taskId}: ${summary}`,
     verdict: "routine",
     summary,
   });
 }
 
 describe("flag_duplicate (interaction P1 WI-14)", () => {
-  function duplicates(options: { captainTurn?: boolean } = {}) {
+  function duplicates(options: { personTurn?: boolean } = {}) {
     const db = openInMemoryDatabase();
     const store = new CardStore(db);
-    const captainTurn = options.captainTurn ?? true;
+    const personTurn = options.personTurn ?? true;
     const card = (id: string, title: string, createdAt: number): Card => ({
       id,
       taskId: "t1",
-      author: "crewmate",
+      author: "helper",
       priority: 30,
       title,
       meta: "helper 1",
@@ -75,7 +75,7 @@ describe("flag_duplicate (interaction P1 WI-14)", () => {
     const tool = piToolOf(
       createFlagDuplicateTool({
         flag: (input) => store.flagDuplicate(input),
-        isCaptainTurn: () => captainTurn,
+        isPersonTurn: () => personTurn,
       }),
     ) as unknown as AnyTool;
     return {
@@ -105,8 +105,8 @@ describe("flag_duplicate (interaction P1 WI-14)", () => {
     );
   });
 
-  it("refuses off a captain turn, so the agent cannot manufacture the label", async () => {
-    const t = duplicates({ captainTurn: false });
+  it("refuses off a person turn, so the agent cannot manufacture the label", async () => {
+    const t = duplicates({ personTurn: false });
     const text = await t.flag({ card_id: "card-t1-2", duplicate_of: "card-t1-1", note: "dupe" });
     expect(text).toContain("Refused");
     expect(t.store.duplicateLabel("card-t1-2")).toBeUndefined();
@@ -163,8 +163,8 @@ describe("flag_missed_escalation", () => {
     expect(await t.log()).toContain("flagged as a missed escalation");
   });
 
-  it("refuses off a captain turn, so the agent cannot manufacture the label", async () => {
-    const t = harness({ captainTurn: false });
+  it("refuses off a person turn, so the agent cannot manufacture the label", async () => {
+    const t = harness({ personTurn: false });
     routine(t.store, "t1", "quiet");
 
     const text = await t.flag({ task_id: "t1", what_was_missed: "I think this was a miss" });
@@ -177,8 +177,8 @@ describe("flag_missed_escalation", () => {
     const t = harness();
     const escalated = t.store.recordSort({
       taskId: "t1",
-      wake: "[fm-op] helper 1 reported on task t1: needs a decision",
-      verdict: "captain",
+      wake: "[gm-op] helper 1 reported on task t1: needs a decision",
+      verdict: "person",
       summary: "Land it?",
     });
 

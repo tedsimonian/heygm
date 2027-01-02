@@ -25,7 +25,7 @@ import { APP_GIT_IDENTITY, git } from "../../src/core/workspace/git";
 import { scratchDir } from "./scratchDirs";
 
 /**
- * A work service's folder beside a first mate's record just placed over it,
+ * A work service's folder beside a GM's record just placed over it,
  * for the hand-over's tests (src/core/homeMove/handOver.ts).
  */
 
@@ -64,8 +64,8 @@ export async function reading(copy: string) {
 }
 
 /**
- * A work service's folder beside a first mate's record just placed over it:
- * the project at the path the first mate's tasks use, the service's clone of
+ * A work service's folder beside a GM's record just placed over it:
+ * the project at the path the GM's tasks use, the service's clone of
  * it, and one task's worktree of that clone holding a commit, a staged edit,
  * an unstaged edit, an untracked file and a deleted file.
  */
@@ -118,7 +118,7 @@ export async function world(options: { submodules?: boolean; detached?: boolean 
       event(4, { type: "turn_closed", text: "Stopped for the hand-over." }),
     ].join(""),
   );
-  writeJson(join(homeData, "crewmates", "t1", "placed", "state.json"), { kept: 2, ended: 2 });
+  writeJson(join(homeData, "helpers", "t1", "placed", "state.json"), { kept: 2, ended: 2 });
 
   // The same Claude login on both sides, and a Codex account only the service holds.
   writeJson(join(workDir, "accounts", "registry.json"), {
@@ -137,8 +137,8 @@ export async function world(options: { submodules?: boolean; detached?: boolean 
   // A host both hold and a host only the service holds.
   writeJson(join(workDir, "forges", "github.com", "sign-in.json"), { from: "service" });
   writeJson(join(workDir, "forges", "gitlab.com", "sign-in.json"), { from: "service" });
-  writeJson(join(homeData, "forges", "github.com", "sign-in.json"), { from: "first mate" });
-  // What the running service keeps for itself and the first mate starts from.
+  writeJson(join(homeData, "forges", "github.com", "sign-in.json"), { from: "GM" });
+  // What the running service keeps for itself and the GM starts from.
   writeJson(join(workDir, "installed.json"), { version: 1, service: null, app: "app/1" });
   writeJson(join(workDir, "app", "1", "launcher.json"), {});
   writeJson(join(workDir, "home.json"), { grant: "kept until the GM starts" });

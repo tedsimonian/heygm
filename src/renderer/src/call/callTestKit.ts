@@ -9,7 +9,7 @@ import {
 import { vi } from "vitest";
 
 /**
- * A call's outside ends for the window's tests: the first mate's computer,
+ * A call's outside ends for the window's tests: the GM's computer,
  * which takes a call, answers it and ends it when a test says so, a
  * microphone that opens when a test says so, and speakers whose sound
  * reaches the device when a test says so. The controller, the capture and
@@ -18,7 +18,7 @@ import { vi } from "vitest";
 
 type Asked<T> = { resolve: (value: T) => void; reject: (reason: Error) => void };
 
-/** The first mate's computer: one call at a time, as `Calls` keeps it (src/core/call/calls.ts). */
+/** The GM's computer: one call at a time, as `Calls` keeps it (src/core/call/calls.ts). */
 export class CallComputer {
   listeners = new Set<(live: CallLive) => void>();
   /** Calls asked for that have not reached it yet. */
@@ -35,7 +35,7 @@ export class CallComputer {
   /** The window's ears for what the main process passes to it from other pages. */
   askedListeners = new Set<(ask: CallAsk) => void>();
 
-  /** The main process passes `ask` to the window, as `inf:call:asked` does. */
+  /** The main process passes `ask` to the window, as `gm:call:asked` does. */
   pass(ask: CallAsk) {
     for (const listener of [...this.askedListeners]) listener(ask);
   }

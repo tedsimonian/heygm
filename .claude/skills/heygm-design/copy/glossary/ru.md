@@ -304,7 +304,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Take over (become your GM's computer) | Принять роль | The button; "взять работу на себя" or "подхватить" in a sentence. |
 | task | задача | Feminine. |
 | task board | доска задач | "Доска" alone for the board itself. |
-| task key (a project's task numbering, "INF") | префикс задач | Kept apart from "ключ", which unlocks something. |
+| task key (a project's task numbering, "HGM") | префикс задач | Kept apart from "ключ", which unlocks something. |
 | tenant (a Microsoft Entra tenant) | клиент | Microsoft's own Russian word ("ограничения клиентов"); in the administrator guide's section on the helpers' browser. |
 | test call (a live voice model's) | тестовый звонок | The one short call that checks a live voice model when it is picked. |
 | Text size; Text Size, Control Center (iOS's own names) | Размер текста; Размер текста, Пункт управления | iOS's own Russian names for the control. |

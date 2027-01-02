@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import type { WakeBody } from "../orchestrator/wakes";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "./inboxStore";
+import { GM_RECIPIENT, InboxStore } from "./inboxStore";
 
 const KIND_BODY: WakeBody = { facts: { kind: "turn-resumed", stopped: "update" } };
 const PROSE_BODY: WakeBody =
@@ -18,7 +18,7 @@ const SHAPES: { name: string; body: WakeBody; ofKind: boolean }[] = [
     name: "user words naming it",
     body: {
       facts: {
-        kind: "captain-turn",
+        kind: "person-turn",
         words: "Why is the turn-resumed row still waiting after the update?",
         imagesDropped: false,
       },
@@ -28,8 +28,8 @@ const SHAPES: { name: string; body: WakeBody; ofKind: boolean }[] = [
   { name: "prose naming it", body: PROSE_BODY, ofKind: false },
 ];
 const STATES = ["pending", "in flight", "escalated", "revised"] as const;
-/** A task's lane and the first mate's, which a turn its time limit cut resumes on. */
-const LANES = ["3f887e71", FIRSTMATE_RECIPIENT] as const;
+/** A task's lane and the GM's, which a turn its time limit cut resumes on. */
+const LANES = ["3f887e71", GM_RECIPIENT] as const;
 const MOST_ROWS = 3;
 
 type Row = {

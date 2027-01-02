@@ -23,7 +23,7 @@ type Tool = {
 };
 
 function harness(pinned: Pick<KnowledgeDeps, "now" | "newId"> = {}) {
-  const root = scratchDir("fm-knowledge-tools-");
+  const root = scratchDir("gm-knowledge-tools-");
   const service = new KnowledgeService({
     projects: {
       get: (id) => (id === "repo-1" ? { id, name: "shop", path: root } : undefined),
@@ -50,19 +50,19 @@ function harness(pinned: Pick<KnowledgeDeps, "now" | "newId"> = {}) {
       record: (params: Record<string, unknown>) => call("record_knowledge", params),
     };
   };
-  const crew = bind({
-    kind: "crewmate",
+  const studio = bind({
+    kind: "helper",
     taskId: "t1",
     repoId: "repo-1",
     cwd: root,
   });
-  return { root, service, recorded, crew, bind };
+  return { root, service, recorded, studio, bind };
 }
 
 describe("the knowledge pair", () => {
   it("measures the saved-knowledge line and entry reads through the tool interface", async () => {
     const h = harness();
-    const concept = await h.crew.record({
+    const concept = await h.studio.record({
       action: "publish",
       request_id: "measure-concept",
       kind: "concept",
@@ -71,7 +71,7 @@ describe("the knowledge pair", () => {
       text: "The checks required before promoting an alpha.",
     });
     const conceptId = /c-[a-z0-9]{6}/.exec(concept)?.[0] as string;
-    const finding = await h.crew.record({
+    const finding = await h.studio.record({
       action: "publish",
       request_id: "measure-finding",
       kind: "finding",
@@ -87,9 +87,9 @@ describe("the knowledge pair", () => {
     const saved = savedKnowledge(h.service);
     const context = contextSavedKnowledge(saved) ?? "";
     const brief = renderBriefKnowledge(saved) ?? "";
-    const read = await h.crew.read({ action: "get", ids: [findingId] });
+    const read = await h.studio.read({ action: "get", ids: [findingId] });
     const sourceId = /s-[a-z0-9]{6}/.exec(read)?.[0] as string;
-    const source = await h.crew.read({ action: "get", ids: [sourceId] });
+    const source = await h.studio.read({ action: "get", ids: [sourceId] });
     expect(source).toContain("Kept evidence line.");
     expect(read).toContain("statement: The reply line");
     expect(read).not.toContain("Kept evidence line.");
@@ -124,7 +124,7 @@ describe("the knowledge pair", () => {
   it("records a concept and a finding with file evidence, then reads them back as a model would", async () => {
     const h = harness();
     writeFileSync(join(h.root, "cart.ts"), "export const MAX = 50;\n// carts hold fifty lines\n");
-    const concept = await h.crew.record({
+    const concept = await h.studio.record({
       action: "publish",
       request_id: "c1",
       kind: "concept",
@@ -134,7 +134,7 @@ describe("the knowledge pair", () => {
     });
     const conceptId = /c-[a-z0-9]{6}/.exec(concept)?.[0] as string;
     expect(concept).toBe(`Recorded concept ${conceptId} "Cart limit" (revision 1) in private.`);
-    const finding = await h.crew.record({
+    const finding = await h.studio.record({
       action: "publish",
       request_id: "f1",
       kind: "finding",
@@ -150,7 +150,7 @@ describe("the knowledge pair", () => {
     expect(finding).toContain("not yet checked");
     expect(h.recorded).toEqual([conceptId, findingId]);
 
-    const search = await h.crew.read({ action: "search", query: "basket size" });
+    const search = await h.studio.read({ action: "search", query: "basket size" });
     expect(search.split("\n")[0]).toBe(
       "1 match in private, best first (candidates: get one before relying on it):",
     );
@@ -158,33 +158,33 @@ describe("the knowledge pair", () => {
       `${conceptId} concept "Cart limit" r1 [private, saved reference]; also called basket size; 1 findings`,
     );
 
-    const read = await h.crew.read({ action: "get", ids: [findingId] });
+    const read = await h.studio.read({ action: "get", ids: [findingId] });
     expect(read).toContain("statement: A cart holds at most 50 lines.");
     expect(read).toContain("conditions: main at 0123456");
     expect(read).toContain("status: not yet checked");
     expect(read).toContain("quotation from cart.ts");
     expect(read).toContain("kept");
     const sourceId = /s-[a-z0-9]{6}/.exec(read)?.[0] as string;
-    const kept = await h.crew.read({ action: "get", ids: [sourceId] });
+    const kept = await h.studio.read({ action: "get", ids: [sourceId] });
     expect(kept).toContain("A cart holds at most 50 lines.");
     expect(kept).toContain("kept");
-    const combined = await h.crew.read({ action: "get", ids: [findingId, sourceId] });
+    const combined = await h.studio.read({ action: "get", ids: [findingId, sourceId] });
     expect(combined).toContain("statement: A cart holds");
     expect(combined).toContain("quotation from cart.ts");
 
-    const near = await h.crew.read({ action: "neighbors", id: conceptId });
+    const near = await h.studio.read({ action: "neighbors", id: conceptId });
     expect(near).toContain(
       `- finding about this: ${findingId} finding r1 [private, saved reference]`,
     );
 
-    const history = await h.crew.read({ action: "history", id: conceptId });
+    const history = await h.studio.read({ action: "history", id: conceptId });
     expect(history).toContain("revision 1 (publish) by task:t1");
   });
 
   it("pages a long search with a cursor inside its byte bound", async () => {
     const h = harness();
     for (let index = 0; index < 14; index += 1) {
-      await h.crew.record({
+      await h.studio.record({
         action: "publish",
         request_id: `c${index}`,
         kind: "concept",
@@ -192,30 +192,30 @@ describe("the knowledge pair", () => {
         text: `Checkout detail ${index} ${"with a long explanation ".repeat(4)}`,
       });
     }
-    const first = await h.crew.read({ action: "search", query: "checkout" });
+    const first = await h.studio.read({ action: "search", query: "checkout" });
     expect(Buffer.byteLength(first)).toBeLessThanOrEqual(4096);
     expect(first.split("\n")[0]).toContain("14 matches in private");
     const cursor = /next: cursor (\d+)/.exec(first)?.[1];
     expect(cursor).toBe("10");
-    const second = await h.crew.read({ action: "search", query: "checkout", cursor });
+    const second = await h.studio.read({ action: "search", query: "checkout", cursor });
     expect(second.split("\n").filter((line) => line.startsWith("- "))).toHaveLength(4);
     expect(second).not.toContain("next: cursor");
   });
 
   it("tells no match from an unavailable collection", async () => {
     const h = harness();
-    expect(await h.crew.read({ action: "search", query: "refunds" })).toContain(
+    expect(await h.studio.read({ action: "search", query: "refunds" })).toContain(
       'No knowledge matched "refunds" in private',
     );
   });
 
   it("answers a refusal as words and repeats nothing", async () => {
     const h = harness();
-    expect(await h.crew.read({ action: "get", ids: ["c-nope00"] })).toBe(
+    expect(await h.studio.read({ action: "get", ids: ["c-nope00"] })).toBe(
       "No entry c-nope00 in a collection you can read.",
     );
     expect(
-      await h.crew.record({ action: "publish", request_id: "x", kind: "finding", text: "s" }),
+      await h.studio.record({ action: "publish", request_id: "x", kind: "finding", text: "s" }),
     ).toContain("basis");
     const call = {
       action: "publish",
@@ -224,8 +224,8 @@ describe("the knowledge pair", () => {
       title: "Shipping",
       text: "Getting orders out.",
     };
-    await h.crew.record(call);
-    expect(await h.crew.record(call)).toContain("Already done (same request_id)");
+    await h.studio.record(call);
+    expect(await h.studio.record(call)).toContain("Already done (same request_id)");
     expect(h.recorded).toHaveLength(1);
   });
 
@@ -239,8 +239,8 @@ describe("the knowledge pair", () => {
         return `${prefix}-pin${String(given).padStart(3, "0")}`;
       },
     });
-    const captain = h.bind({ kind: "firstmate", origin: "captain-turn", canCreate: true });
-    await h.crew.record({
+    const person = h.bind({ kind: "gm", origin: "person-turn", canCreate: true });
+    await h.studio.record({
       action: "publish",
       request_id: "evidence",
       kind: "concept",
@@ -248,14 +248,14 @@ describe("the knowledge pair", () => {
       aliases: ["proof"],
       text: "What a claim rests on.",
     });
-    await h.crew.record({
+    await h.studio.record({
       action: "publish",
       request_id: "versions",
       kind: "concept",
       title: "Source versions",
       text: "The version of a file a claim was read at.",
     });
-    await h.crew.record({
+    await h.studio.record({
       action: "relate",
       request_id: "link",
       id: "c-pin002",
@@ -263,7 +263,7 @@ describe("the knowledge pair", () => {
       type: "related",
       reason: "Evidence names the version it read.",
     });
-    await h.crew.record({
+    await h.studio.record({
       action: "publish",
       request_id: "pins",
       kind: "finding",
@@ -274,7 +274,7 @@ describe("the knowledge pair", () => {
       conditions: "On main.",
       sources: [{ quote: "references pin the version they read", citation: "release notes" }],
     });
-    await h.crew.record({
+    await h.studio.record({
       action: "assess",
       request_id: "check",
       id: "f-pin004",
@@ -283,7 +283,7 @@ describe("the knowledge pair", () => {
       conditions: "On main.",
       sources: [{ quote: "a reference never floats", citation: "release notes" }],
     });
-    await h.crew.record({
+    await h.studio.record({
       action: "revise",
       request_id: "revise",
       id: "c-pin001",
@@ -292,10 +292,10 @@ describe("the knowledge pair", () => {
       reason: "Name the kinds.",
     });
     const words = {
-      search: await captain.read({ action: "search", query: "evidence version" }),
-      get: await h.crew.read({ action: "get", ids: ["f-pin004", "s-pin003"] }),
-      neighbors: await h.crew.read({ action: "neighbors", id: "c-pin001" }),
-      history: await h.crew.read({ action: "history", id: "c-pin001" }),
+      search: await person.read({ action: "search", query: "evidence version" }),
+      get: await h.studio.read({ action: "get", ids: ["f-pin004", "s-pin003"] }),
+      neighbors: await h.studio.read({ action: "neighbors", id: "c-pin001" }),
+      history: await h.studio.read({ action: "history", id: "c-pin001" }),
     };
     expect(words).toEqual({
       search: SEARCH_WORDS,
@@ -345,7 +345,7 @@ const HISTORY_WORDS = [
   "  Evidence: What a claim rests on.",
 ].join("\n");
 
-// INF-9366 finding 3: a crewmate read d:04f0b74c, the first 8 characters of a
+// A helper read d:04f0b74c, the first 8 characters of a
 // direction's whole id, and was answered "No direction you can read."
 describe("reading a direction by a start of its id", () => {
   it("reads the one direction a start names, and answers both ids for a shared start", async () => {
@@ -353,16 +353,16 @@ describe("reading a direction by a start of its id", () => {
     const add = (id: string, text: string) =>
       h.service.directions.change({ op: "add", id, scope: "repo-1", text, reason: "Kept." });
     add("d:04f0b74c-f185-4633-a62e-8ee7c8be5bfe", "Run checks on self-hosted runners.");
-    const read = JSON.parse(await h.crew.read({ action: "get", ids: ["d:04f0b74c"] }));
+    const read = JSON.parse(await h.studio.read({ action: "get", ids: ["d:04f0b74c"] }));
     expect(read).toMatchObject({
       id: "d:04f0b74c-f185-4633-a62e-8ee7c8be5bfe",
       text: "Run checks on self-hosted runners.",
     });
     add("d:04f0b74c-9a21-4e0b-8c55-3d1f6b2a7e90", "Post each release note.");
-    expect(await h.crew.read({ action: "get", ids: ["d:04f0b74c"] })).toBe(
+    expect(await h.studio.read({ action: "get", ids: ["d:04f0b74c"] })).toBe(
       "d:04f0b74c starts more than one direction: d:04f0b74c-9a21-4e0b-8c55-3d1f6b2a7e90, d:04f0b74c-f185-4633-a62e-8ee7c8be5bfe. Name the whole id.",
     );
-    expect(await h.crew.read({ action: "get", ids: ["d:04f0b7"] })).toBe(
+    expect(await h.studio.read({ action: "get", ids: ["d:04f0b7"] })).toBe(
       "No direction you can read.",
     );
   });

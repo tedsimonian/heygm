@@ -40,7 +40,7 @@ export type GiveFacts = {
   adds: boolean;
   /** The variable gets another key now, which this one replaces. */
   replaces: boolean;
-  /** What the captain allowed for good on the connection, which this press keeps. */
+  /** What the person allowed for good on the connection, which this press keeps. */
   keeps: { actions: string[]; groups: string[]; events: string[] };
 };
 
@@ -100,7 +100,7 @@ export type SecretBroker = {
    */
   keeps?: { consumer: SecretConsumer; named(): readonly string[] | undefined };
   /**
-   * The adapter keeps a copy of a secret the crew can see for one connection
+   * The adapter keeps a copy of a secret the studio can see for one connection
    * (`SecretGives.broker`), so every use asks, Always allowed included, and its
    * approval stands on its own secret and target, not on other secrets'
    * writes, while it waits.

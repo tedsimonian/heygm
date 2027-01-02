@@ -6,7 +6,7 @@ import {
   readPipelineAttestation,
 } from "./pipelineAttestation";
 
-// INF-9545, the captain: "we should remove this visible text from PRs raised by
+// The person: "we should remove this visible text from PRs raised by
 // heygm. just the hidden attestation ... is sufficient already".
 describe("the review record a pull request carries", () => {
   it("shows nothing on the page, yet keeps the signature and attestation the checks read", () => {
@@ -28,12 +28,12 @@ describe("the review record a pull request carries", () => {
   });
 });
 
-// Intent: INF-16705's approved plan, part 1: on someone else's pull request
+// Intent: An approved plan, part 1: on someone else's pull request
 // the merge card reads the author's own HeyGM Careful record from its
 // description, the one the author's app wrote, and nothing else.
 describe("reading the author's Careful record from their pull request", () => {
   const HEAD = "038f9d4c1b7e2a5f6d8e9c0b1a2f3e4d5c6b7a89";
-  // The description an author's app writes: the crew's story, then the record.
+  // The description an author's app writes: the studio's story, then the record.
   const story = [
     "## Why",
     "",

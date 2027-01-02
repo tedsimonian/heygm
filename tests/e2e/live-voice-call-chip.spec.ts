@@ -14,7 +14,7 @@ import { MAC_ONLY_TAG } from "./tags";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * INF-15581's approved plan, item 5: during a call held in HeyGM's
+ * An approved plan, item 5: during a call held in HeyGM's
  * window, with cards over other apps on, a small chip shows the call over
  * the app in front - its state and time, display only - and goes when
  * HeyGM comes to the front, while the screen is locked, and at the
@@ -101,7 +101,7 @@ test("a window's call shows a chip over other apps, which goes while the screen 
   const app = launched;
   const { page } = app;
   await page.evaluate(() =>
-    window.heygm.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+    window.heygm.settings.setGmModel({ provider: "gm-mock", id: "mock-1" }),
   );
   const set = await page.evaluate(
     ([key, muteKey]) => window.heygm.cardOverlay.set({ on: true, key, muteKey }),

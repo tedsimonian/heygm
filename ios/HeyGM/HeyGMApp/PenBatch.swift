@@ -22,7 +22,7 @@ struct PenInstance {
     var kind: Kind { Kind(rawValue: quadV.z) ?? .polygon }
 }
 
-/// INF-3851 piece 2, the captain's "Our own graphics-chip pen": what `ScenePen` records instead of painting when it
+/// The person's "Our own graphics-chip pen": what `ScenePen` records instead of painting when it
 /// draws for the scene's render thread. Each fill and stroke becomes instance records - exact discs, ellipses and
 /// rings, line pieces that know their neighbours, convex polygons - in the order the painters drew them, which
 /// `ScenePenGPU` draws in one pass. Dashes are cut on the processor; a blurred layer is a target of its own.

@@ -3,9 +3,9 @@ import Observation
 import XCTest
 @testable import HeyGMKit
 
-/// INF-2773, the captain's pick "keep what they showed, then change once when the catch-up is read": a reopen that
+/// The person's pick "keep what they showed, then change once when the catch-up is read": a reopen that
 /// replays what the phone missed reads every missed update into its own copy and changes the screens once. A reaction
-/// from while the phone was away stays silent (docs/ios.md, the crew scene), and a live one after the catch-up plays.
+/// from while the phone was away stays silent (docs/ios.md, the studio scene), and a live one after the catch-up plays.
 /// Runs against the disposable real-core home, as `PhoneReopenTests` does.
 @MainActor final class PhoneCatchUpTests: XCTestCase {
     private func home(_ command: String, method: String = "POST") async throws -> [String: Any] {
@@ -71,7 +71,7 @@ import XCTest
         session.onEmote = { emotes.append($0) }
         session.start()
         defer { session.stop() }
-        // The harmless read waits for In reach, which comes before the board's first read (INF-3750); once the board is
+        // The harmless read waits for In reach, which comes before the board's first read; once the board is
         // read too, every first read has answered, so the next welcome replays rather than reading again.
         _ = try await session.read(.past, [.string("no-such-catch-up-card")])
         XCTAssertEqual(session.contact, "in-reach")
@@ -85,7 +85,7 @@ import XCTest
         let cards = try XCTUnwrap(away["cards"] as? [String])
         XCTAssertEqual(cards.count, 2)
         let shown = Shown(session)
-        // INF-6817 piece 2: the panels' pages hear what they missed too, every update in order, handed over once the
+        // The panels' pages hear what they missed too, every update in order, handed over once the
         // replay is read rather than one call an update.
         var panelCalls: [[PhonePanelPush]] = []
         session.onPanelPush = { panelCalls.append($0) }
@@ -98,18 +98,18 @@ import XCTest
         XCTAssertEqual(shown.boards, 1, "The catch-up of six board updates changed the shown board once")
         XCTAssertEqual(shown.cards, 1, "The catch-up of two card lists changed the shown cards once")
         let replayed = try XCTUnwrap(panelCalls.first, "The panels heard the catch-up")
-        let boardUpdates = replayed.filter { $0.channel == "inf:tasks:delta" }
+        let boardUpdates = replayed.filter { $0.channel == "gm:tasks:delta" }
             .flatMap { $0.payload["upserts"].list.compactMap { $0["id"].text } }
         XCTAssertEqual(boardUpdates.filter(added.contains), added, "The panels heard each board update from while away, in order, in one call")
         // A replay sends only the newest card list whole (docs/connection.md, "Catching up"), which holds both cards.
-        let cardLists = replayed.filter { $0.channel == "inf:cards" }
+        let cardLists = replayed.filter { $0.channel == "gm:cards" }
         XCTAssertEqual(cardLists.count, 1)
         XCTAssertEqual(Set(cardLists.last?.payload.list.compactMap { $0["id"].text } ?? []).intersection(cards), Set(cards),
                        "The panels heard the newest card list in the same call")
         XCTAssertEqual(emotes, [], "A reaction from while the phone was away did not play")
 
         // The board read into the held copy is the one the computer reads fresh, read the way the session holds it.
-        // INF-3764 (docs/task-retention.md, "A view's first board read"): until Tasks shows Done or a search, the
+        // An earlier task (docs/task-retention.md, "A view's first board read"): until Tasks shows Done or a search, the
         // session reads the board without its closed rows, naming the Done rows left out, and a delta keeps it so;
         // a whole board pushed brings every row. The computer answers in the order asked, so once the lighter read
         // answers, every board read the session sent before it has landed.
@@ -128,7 +128,7 @@ import XCTest
         _ = try await home("remove")
     }
 
-    /// INF-14706: the catch-up above once changed the iPad's board twice. A task change pushed while the phone's first
+    /// The catch-up above once changed the iPad's board twice. A task change pushed while the phone's first
     /// board read was out asked for the whole board again, and that second read, still out when the connection closed,
     /// was sent again at the return and answered after the catch-up showed. A change that reaches the phone before its
     /// board read answers is already in that answer, so it folds onto it and the phone reads the board once.
@@ -161,7 +161,7 @@ import XCTest
         defer { session.stop() }
         _ = try await home("board-read-held")
         let changed = try await home("board-task-pushed")
-        XCTAssertEqual(changed["channel"] as? String, "inf:tasks:delta", "The change reached the phone as a delta while its board read was out")
+        XCTAssertEqual(changed["channel"] as? String, "gm:tasks:delta", "The change reached the phone as a delta while its board read was out")
         let id = try XCTUnwrap(changed["id"] as? String)
         _ = try await home("release-board-read")
         try await until("the board with the change made while it was read") { session.board?.tasks.contains { $0.id == id } == true }
@@ -176,7 +176,7 @@ import XCTest
         _ = try await home("remove")
     }
 
-    /// INF-14775: the catch-up check above once saw two board changes. The phone's first board read answered at a version
+    /// The catch-up check above once saw two board changes. The phone's first board read answered at a version
     /// between two of the computer's pushes, so the replayed push that spans it could not fold onto the board held and
     /// the catch-up read the board whole. The catch-up showed before that read answered: it showed the board it held
     /// again, and the read's answer changed it a moment later. The board keeps what it showed until the read answers.
@@ -217,7 +217,7 @@ import XCTest
         // Away: the held push goes out with one more change, as one delta from the version before the board read.
         session.stop()
         let pushed = try await home("board-task-pushed")
-        XCTAssertEqual(pushed["channel"] as? String, "inf:tasks:delta", "The changes went out as one delta")
+        XCTAssertEqual(pushed["channel"] as? String, "gm:tasks:delta", "The changes went out as one delta")
         let later = try XCTUnwrap(pushed["id"] as? String)
         let shown = Shown(session)
         var panelCalls: [[PhonePanelPush]] = []
@@ -226,7 +226,7 @@ import XCTest
         session.start()
         try await until("the board with the change from while away") { session.board?.tasks.contains { $0.id == later } == true }
         let replayed = try XCTUnwrap(panelCalls.first, "The return was a replay")
-        XCTAssertTrue(replayed.contains { $0.channel == "inf:tasks:delta" && $0.payload["upserts"].list.contains { $0["id"].text == later } },
+        XCTAssertTrue(replayed.contains { $0.channel == "gm:tasks:delta" && $0.payload["upserts"].list.contains { $0["id"].text == later } },
                       "The replay brought the change from while away as a delta")
         let readsAfter = try await boardReads()
         XCTAssertEqual(readsAfter - readsBefore, 1, "The delta's gap read the board whole")
@@ -235,7 +235,7 @@ import XCTest
         _ = try await home("remove")
     }
 
-    /// INF-3750, the captain: "after i don't use the ios app for a while and come back to it, it takes quite a while for
+    /// The person: "after i don't use the ios app for a while and come back to it, it takes quite a while for
     /// it to finish connection". On a large record the task board outweighs every other first read together, and the
     /// computer answers in the order asked. The phone asks for the board last and says In reach once the small reads
     /// answer, so the computer holding the board's answer leaves the phone in reach with no board, until it arrives.

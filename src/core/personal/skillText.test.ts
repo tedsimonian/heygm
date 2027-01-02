@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildCrewmateSystemPrompt, FIRSTMATE_PROMPT_CORE } from "../pi/piResources";
+import { buildHelperSystemPrompt, GM_PROMPT_CORE } from "../pi/piResources";
 import { CARD_AUTHORING, CARD_MECHANICS } from "../prompts/cardContract";
 import { PERSONAL_AGENTS_MD } from "./seed/agentsMd";
 import { readAuthoringSkill, skillSentences } from "./skillText";
@@ -10,7 +10,7 @@ const REPO_ROOT = join(__dirname, "../../..");
 
 /**
  * The panel authoring rules have ONE home: the skills in the workspace. A
- * persona prompt that restated them would drift from them, and the crewmate
+ * persona prompt that restated them would drift from them, and the helper
  * would be told two different things about the same panel.
  */
 describe("the authoring skills have one home", () => {
@@ -27,12 +27,12 @@ describe("the authoring skills have one home", () => {
 
   it("no persona prompt and no card contract repeats one of them", () => {
     const prompts = [
-      FIRSTMATE_PROMPT_CORE,
+      GM_PROMPT_CORE,
       CARD_AUTHORING,
       CARD_MECHANICS,
-      buildCrewmateSystemPrompt(),
-      buildCrewmateSystemPrompt("pi"),
-      buildCrewmateSystemPrompt("claude"),
+      buildHelperSystemPrompt(),
+      buildHelperSystemPrompt("pi"),
+      buildHelperSystemPrompt("claude"),
     ];
     for (const prompt of prompts) {
       for (const { id, sentence } of sentences) {
@@ -58,15 +58,15 @@ describe("the authoring skills have one home", () => {
 
   it("keeps the panel rules out of the prompts by vocabulary too", () => {
     // The words a prompt would have to use to restate the skill. The panel
-    // vocabulary reaches the crewmate through the workspace, never a persona.
+    // vocabulary reaches the helper through the workspace, never a persona.
     for (const prompt of [
-      FIRSTMATE_PROMPT_CORE,
+      GM_PROMPT_CORE,
       CARD_AUTHORING,
       CARD_MECHANICS,
-      buildCrewmateSystemPrompt("pi"),
+      buildHelperSystemPrompt("pi"),
     ]) {
       expect(prompt).not.toContain("@heygm/ui");
-      expect(prompt).not.toContain("@firstmate/ui");
+      expect(prompt).not.toContain("@gm/ui");
       expect(prompt).not.toContain("panel.tsx");
       expect(prompt).not.toContain("lint_panel");
     }

@@ -3,7 +3,7 @@ import { UPDATE_RETURN_MS, WORK_RELEASE_ORDER, WORK_SAVE_ORDER } from "@shared/w
 import { WORK_UPDATE_SAVE_PAST_LET_GO, WORK_UPDATE_SAVING } from "../connection/cardCompatibility";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { listsChange } from "../connection/contractChanges";
-import type { CrewUpdates, SaveThere } from "../orchestrator/crewUpdates";
+import type { SaveThere, StudioUpdates } from "../orchestrator/studioUpdates";
 import type { WorkDevices } from "../placed/workDevices";
 import type { ComputersOptions } from "./computersOptions";
 
@@ -17,13 +17,13 @@ type SaveLink = Pick<WorkDevices, "ask" | "inReach" | "onWorkDevice" | "version"
 const ASK_AGAIN_MS = 100;
 
 /**
- * A computer's crew pauses for its update and carries on after (docs/helper.md,
+ * A computer's studio pauses for its update and carries on after (docs/work-mode.md,
  * "Updated by its home"); one that saves its own work stops each turn there
  * where nothing is lost ("Saving its work before an update").
  */
 export function pauseTasksFor(
   work: SaveLink,
-  updates: Pick<CrewUpdates, "pauseForUpdate">,
+  updates: Pick<StudioUpdates, "pauseForUpdate">,
 ): NonNullable<ComputersOptions["pauseTasks"]> {
   return (deviceId, { caughtUp, ...pause }) => {
     const there = saveThereFor(work, deviceId, undefined, caughtUp);
@@ -37,7 +37,7 @@ export function pauseTasksFor(
 
 /**
  * The save a computer that runs work does itself before its home updates it
- * (docs/helper.md, "Saving its work before an update"), when it is in reach
+ * (docs/work-mode.md, "Saving its work before an update"), when it is in reach
  * and lists `work-update-saving`; undefined for any other, whose turns its
  * home cuts instead. Once `caughtUp` reads true for the connection a drop
  * brought back, the update it saved for is not needed, and the save ends there.
@@ -52,7 +52,7 @@ export function saveThereFor(
     return undefined;
   const answer = (raw: unknown) => workOrders[WORK_SAVE_ORDER].response.parse(raw);
   return {
-    // An older computer's save may wait on events it let go of (INF-11578).
+    // An older computer's save may wait on events it let go of.
     ...(listsChange(work.version(deviceId)?.changes, WORK_UPDATE_SAVE_PAST_LET_GO)
       ? {}
       : { mayWaitPastTurns: true }),

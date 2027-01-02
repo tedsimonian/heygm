@@ -43,7 +43,7 @@ import {
   withdrawnFix,
 } from "./line";
 
-// Intent: the captain's approved plan for batches of their own, piece 1: a project's line
+// Intent: the person's approved plan for batches of their own, piece 1: a project's line
 // of approved changes and its one open batch, as the rules its done-when list names - the
 // formation rule, a change left out, two changes sent back, a fix ending a hold, an
 // approval withdrawn and receipts.
@@ -51,7 +51,7 @@ import {
 const BASE = "9d1c7e2a4b6f8091a3c5e7d9f1b3a5c7e9d1f3b5";
 const PARSER: BatchChange = {
   taskId: "t-parser",
-  branch: "fm/task-parser",
+  branch: "heygm/task-parser",
   head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
   title: "fix(parser): read dates with a time zone",
   body: "- Dates with a time zone are read as written.",
@@ -59,7 +59,7 @@ const PARSER: BatchChange = {
 };
 const EXPORT: BatchChange = {
   taskId: "t-export",
-  branch: "fm/task-export",
+  branch: "heygm/task-export",
   head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
   title: "feat(export): add a CSV export",
   body: "- A report exports as CSV.",
@@ -67,7 +67,7 @@ const EXPORT: BatchChange = {
 };
 const LEGEND: BatchChange = {
   taskId: "t-legend",
-  branch: "fm/task-legend",
+  branch: "heygm/task-legend",
   head: "0f9e8d7c6b5a49382716f5e4d3c2b1a009182736",
   title: "fix(chart): keep the legend inside the chart",
   body: "- The legend no longer overlaps the bars.",
@@ -127,7 +127,7 @@ describe("the formation rule", () => {
   });
 });
 
-// Intent: the captain's approved plan to run a batched project's batch check less often
+// Intent: the person's approved plan to run a batched project's batch check less often
 // (piece 1, "Approve and build"): with a batch gap, changes approved after a batch formed
 // wait and go up together once the gap from that batch's start has passed; a held batch's
 // repair never waits; with no gap a batch forms at once, as before.
@@ -229,8 +229,8 @@ describe("a combine's result on the record", () => {
     expect(repaired.line.map((change) => change.head)).toEqual([LEGEND.head]);
   });
 
-  // Intent: INF-4517's plan, piece 2 (the captain's "Approve and build"): a change that
-  // clashes only with a change ahead asks nothing of its crewmate until that clash ends.
+  // Intent: A plan, piece 2 (the person's "Approve and build"): a change that
+  // clashes only with a change ahead asks nothing of its helper until that clash ends.
   it("keeps a clash with a change ahead while that change waits in the batch or back in line", () => {
     const line = enqueue(enqueue(EMPTY_BATCH_RECORD, PARSER), EXPORT);
     const reason = "it clashes with a change ahead";
@@ -287,7 +287,7 @@ describe("a held batch", () => {
     expect(hold(first.record, { ...failed, head: LEGEND_COMMIT }).fresh).toBe(true);
   });
 
-  // Intent: the captain's approved plan to stop changes bouncing between batches, piece 3:
+  // Intent: the person's approved plan to stop changes bouncing between batches, piece 3:
   // a fix built on a version that held can join the batch after it is combined again.
   it("keeps every version that held, newest first, through each combine and a batch put back in line", () => {
     const first = hold(openBatch(), failed).record;
@@ -329,7 +329,7 @@ describe("a held batch", () => {
     });
   });
 
-  // Intent: the captain's pick on INF-7598's card, "Only the held changes and its fix; waiting changes go next".
+  // Intent: the person's pick on an earlier task's card, "Only the held changes and its fix; waiting changes go next".
   it("sends every change back: they leave, and a held batch with no change and no fix carries nothing from the line", () => {
     let record = hold(
       enqueue(enqueue(openBatch(), LEGEND), { ...LEGEND, taskId: "t-axis", at: 4_000 }),
@@ -356,7 +356,7 @@ describe("a held batch", () => {
     expect(standing(record, PARSER.taskId, PARSER.head)).toBeUndefined();
   });
 
-  // Intent: the captain's pick on INF-7598's card, "Only the held changes and its fix; waiting changes go next".
+  // Intent: the person's pick on an earlier task's card, "Only the held changes and its fix; waiting changes go next".
   it("ends by a declared fix: the fix joins right behind the members, and the rest of the line waits for the next batch", () => {
     const held = hold(openBatch(), failed).record;
     const fix = {
@@ -478,8 +478,8 @@ describe("a held batch", () => {
   });
 });
 
-// Intent: the captain's ask that the Batches panel make a held batch's actual state clear
-// without implying the captain must answer it: the app records which task repairs the hold.
+// Intent: the person's ask that the Batches panel make a held batch's actual state clear
+// without implying the person must answer it: the app records which task repairs the hold.
 describe("a held batch's repair", () => {
   const failed = {
     at: 6_000,
@@ -536,13 +536,13 @@ describe("an approval withdrawn", () => {
   });
 });
 
-// Intent: INF-4517 piece 3, the captain's "a part starts \"When the part before it is approved
+// Intent: The person's "a part starts \"When the part before it is approved
 // to merge\"": a later part built on its base's approved version waits in line, with no
 // left-out note, until its base's work is carried ahead of it or merged.
 describe("a change built on another change's approved version", () => {
   const PANEL: BatchChange = {
     taskId: "t-panel",
-    branch: "fm/task-panel",
+    branch: "heygm/task-panel",
     head: "7e6d5c4b3a2918f7e6d5c4b3a2918f7e6d5c4b3a",
     title: "feat(export): show the CSV export in the report panel",
     body: "- The report panel offers the CSV export.",
@@ -566,13 +566,13 @@ describe("a change built on another change's approved version", () => {
     ]);
   });
 
-  // Intent: INF-9217's captain decision folded into INF-9199: place a stacked change right
+  // Intent: An earlier task's person decision folded into an earlier task: place a stacked change right
   // behind its parent in a batch, not last, proven with more than three changes where those differ.
   it("places a stacked child right behind its parent when later unrelated changes wait too", () => {
     const fourth: BatchChange = {
       ...LEGEND,
       taskId: "t-fourth",
-      branch: "fm/task-fourth",
+      branch: "heygm/task-fourth",
       head: "8f7e6d5c4b3a29180f7e6d5c4b3a29180f7e6d5c",
       at: 4_000,
     };
@@ -588,7 +588,7 @@ describe("a change built on another change's approved version", () => {
 
   // Formal verification (bounded check): every 5-item approval permutation across eight
   // dependency topologies places every child - a part built on its parent's version (`after`)
-  // or a pull request stacked on its parent's branch (`base` alone, INF-15989) - right behind
+  // or a pull request stacked on its parent's branch (`base` alone) - right behind
   // its parent (before unrelated later changes), never before its parent, carries every ready
   // change exactly once, and keeps a change stacked on a branch no change in line has in its
   // approval turn.
@@ -630,13 +630,13 @@ describe("a change built on another change's approved version", () => {
         const changes: BatchChange[] = order.map((id, index) => ({
           ...PARSER,
           taskId: id,
-          branch: `fm/${id}`,
+          branch: `heygm/${id}`,
           head: `${index + 1}`.repeat(40),
           at: (index + 1) * 1_000,
           ...(topology.after[id]
-            ? { after: topology.after[id], base: `fm/${topology.after[id]}` }
+            ? { after: topology.after[id], base: `heygm/${topology.after[id]}` }
             : stacked[id]
-              ? { base: `fm/${stacked[id]}` }
+              ? { base: `heygm/${stacked[id]}` }
               : {}),
         }));
         const record = changes.reduce(enqueue, EMPTY_BATCH_RECORD);
@@ -770,14 +770,14 @@ describe("a change built on another change's approved version", () => {
   });
 });
 
-// Intent: INF-15989's answer to the captain's "what is this guy that's not checked?": INF-15353's
-// pull request, stacked on INF-15303's branch and approved a minute before it, stood 20th in line
-// and INF-15303 24th, so every combine left it out untried. A change stacked on the branch of
+// Intent: An answer to the person's "what is this guy that's not checked?": An earlier task's
+// pull request, stacked on an earlier task's branch and approved a minute before it, stood 20th in line
+// and an earlier task 24th, so every combine left it out untried. A change stacked on the branch of
 // another change in line now goes right behind that change, as a part goes behind its base.
 // The branches, versions and titles are the incident's own.
 describe("a change stacked on the branch of another change in line", () => {
   const ENOTEMPTY: BatchChange = {
-    taskId: "INF-15303",
+    taskId: "HGM-15303",
     branch: "heygm/delete-all-tasks-stops-at-enotempty-while-a-0f01",
     head: "3618fe1032d629233b507d76b5f135362207854d",
     title: "fix(tasks): remove a still-closing session's folder at the end of the purge's wait",
@@ -786,7 +786,7 @@ describe("a change stacked on the branch of another change in line", () => {
     at: Date.UTC(2026, 11, 20, 1, 43),
   };
   const PURGED: BatchChange = {
-    taskId: "INF-15353",
+    taskId: "HGM-15353",
     branch: "heygm/remove-a-purged-tasks-folder-left-by-a-session-c9d6",
     head: "0a7b73711a5ef6e02576c9ea5416d24a1a34ee65",
     title:
@@ -870,11 +870,11 @@ describe("a change stacked on the branch of another change in line", () => {
 });
 
 describe("a change rebuilt on an open batch", () => {
-  // Intent: INF-6147's accepted plan, piece 1, from the captain's ask that batches stop paying
+  // Intent: An accepted plan, piece 1, from the person's ask that batches stop paying
   // again and again to bring a large change up to date that never gets in: a change that
-  // clashes with the open batch has its crewmate told once to rebuild it on the batch's
+  // clashes with the open batch has its helper told once to rebuild it on the batch's
   // version, and the rebuilt version waits behind that batch's changes and those already
-  // waiting (the captain's answer on INF-17152's card, "Behind every change that fits"). This reverses INF-4517's quiet wait for a clash with a change ahead.
+  // waiting (the person's answer on an earlier task's card, "Behind every change that fits"). This reverses an earlier task's quiet wait for a clash with a change ahead.
   const reason = "it clashes with a change ahead";
   const BATCH_HEAD = EXPORT_COMMIT;
   /** PARSER and EXPORT open as #31, with LEGEND left out for a clash with PARSER. */
@@ -893,7 +893,7 @@ describe("a change rebuilt on an open batch", () => {
     at: 500,
   };
 
-  it("tells its crewmate once per version of the change and set of changes in the batch", () => {
+  it("tells its helper once per version of the change and set of changes in the batch", () => {
     const first = toldRebuild(leftOut(), LEGEND, 6_000);
     expect(first.fresh).toBe(true);
     expect(first.told).toEqual({
@@ -924,7 +924,7 @@ describe("a change rebuilt on an open batch", () => {
       open: { ...(first.record.open as NonNullable<BatchRecord["open"]>), head: "5".repeat(40) },
     };
     expect(toldRebuild(recombined, LEGEND, 8_000).fresh).toBe(false);
-    // A change leaving the batch is a new set: its crewmate hears again.
+    // A change leaving the batch is a new set: its helper hears again.
     const fewer = withdraw(first.record, EXPORT.taskId);
     expect(rebuildTold(fewer, LEGEND)).toBe(false);
     expect(toldRebuild(fewer, LEGEND, 9_000).fresh).toBe(true);
@@ -991,7 +991,7 @@ describe("a change rebuilt on an open batch", () => {
   });
 
   // Intent: a bug a review found: a batch version is a change's base again once the change merged
-  // at the version carried there (INF-17264), but the change's own mark, and what a held version
+  // at the version carried there, but the change's own mark, and what a held version
   // carried while another task's fix is outstanding, still ruled it out, so a repair of the
   // change's next version counted the whole batch's files.
   it.each([
@@ -1091,7 +1091,7 @@ describe("a change rebuilt on an open batch", () => {
     ]);
   });
 
-  // Intent: the captain's pick on INF-7598's card, "Only the held changes and its fix; waiting changes go next": a change rebuilt on a batch that held is waiting, so it goes in
+  // Intent: the person's pick on an earlier task's card, "Only the held changes and its fix; waiting changes go next": a change rebuilt on a batch that held is waiting, so it goes in
   // the next batch, never into a later combine of the held one.
   it("joins no later combine of a batch once it held, its repair's fix included", () => {
     const record = enqueue(enqueue(openBatch(), LEGEND), {
@@ -1150,7 +1150,7 @@ describe("a change rebuilt on an open batch", () => {
     ]);
   });
 
-  // The captain's answer to the review's question: let the first rebuild stand, so the change
+  // The person's answer to the review's question: let the first rebuild stand, so the change
   // goes in the next batch, when the batch merges before the rebuilt version arrives.
   it("lets the rebuild stand once its batch merged with each change it was told about, and only then", () => {
     const told = toldRebuild(leftOut(), LEGEND, 6_000).record;
@@ -1182,7 +1182,7 @@ describe("a change rebuilt on an open batch", () => {
     expect(standing(fewer, LEGEND.taskId, LEGEND.head)).not.toHaveProperty("rebuild");
   });
 
-  it("drops what its crewmate was told once its task closes", () => {
+  it("drops what its helper was told once its task closes", () => {
     const told = toldRebuild(leftOut(), LEGEND, 6_000).record;
     const record = pruned(told, (taskId) => taskId !== LEGEND.taskId);
     expect(record.rebuilds).toBeUndefined();
@@ -1191,8 +1191,8 @@ describe("a change rebuilt on an open batch", () => {
 });
 
 describe("a change rebuilt while it waits", () => {
-  // Intent: INF-7484's approved plan, from the captain's ask to use the time approved changes
-  // wait for a batch to resolve their clashes: a crewmate told while its change waited in line
+  // Intent: An approved plan, from the person's ask to use the time approved changes
+  // wait for a batch to resolve their clashes: a helper told while its change waited in line
   // hears nothing again from the batch that then forms with the changes it was told about,
   // its rebuild stands once they merged, and a version rebuilt on any version it was told is
   // read as built on that version.
@@ -1263,8 +1263,8 @@ describe("a change rebuilt while it waits", () => {
     ).not.toHaveProperty("rebuild");
   });
 
-  // Intent: INF-17171, from the captain's answer "Behind every change that fits": the version told
-  // now carries changes the rebuild never touches, and one of those leaving sends the crewmate
+  // Intent: From the person's answer "Behind every change that fits": the version told
+  // now carries changes the rebuild never touches, and one of those leaving sends the helper
   // to no other version.
   it("tells nothing again when the batch forms without a change its version carries but does not clash with", () => {
     const line = { ...waiting(), leftOut: [] };
@@ -1295,7 +1295,7 @@ describe("a change rebuilt while it waits", () => {
     );
   });
 
-  // INF-6854's reviews: a tell to bring the change up to date with the default branch carries no
+  // A reviews: a tell to bring the change up to date with the default branch carries no
   // change, so no batch that forms or merges covers it or makes it stand, and it stays the
   // change's one instruction for that version, so a batch formed meanwhile sends no second one.
   it("keeps a tell to bring the change up to date with the default branch its one instruction, which no batch covers or makes stand", () => {
@@ -1321,7 +1321,7 @@ describe("a change rebuilt while it waits", () => {
     expect(merged({ ...batch, open }, new Map(), 9_000).rebuilds?.[0]?.merged).toBe(undefined);
   });
 
-  it("does not offer default-branch tells as batch marks, even after a retell (INF-10709)", () => {
+  it("does not offer default-branch tells as batch marks, even after a retell", () => {
     const onMain = (record: BatchRecord) =>
       toldPractice(record, LEGEND, { on: BASE, branch: "main", members: [] }, 7_000).record;
     const mainFirst = onMain(EMPTY_BATCH_RECORD);
@@ -1336,7 +1336,7 @@ describe("a change rebuilt while it waits", () => {
     expect(rebuildVersions(onMain(waiting()), LEGEND.taskId)).toEqual([PRACTICE]);
   });
 
-  it("keeps every version its crewmate was told, so a version rebuilt on an earlier one still goes behind its changes", () => {
+  it("keeps every version its helper was told, so a version rebuilt on an earlier one still goes behind its changes", () => {
     const first = waiting();
     const NEWER = "9".repeat(40);
     const again = toldPractice(
@@ -1358,7 +1358,7 @@ describe("a change rebuilt while it waits", () => {
   });
 });
 
-// The independent review's finding on this change, a bug being fixed, with the captain's
+// The independent review's finding on this change, a bug being fixed, with the person's
 // answer to it: a change whose story is revised at its approved version stays in its batch,
 // which only takes the story's title and words.
 describe("a story revised at the approved version", () => {
@@ -1503,7 +1503,7 @@ describe("a batch's place on its changes", () => {
   });
 });
 
-// Intent: the captain's approved plan for the Batches panel: its Last day disclosure lists
+// Intent: the person's approved plan for the Batches panel: its Last day disclosure lists
 // the batches that merged or closed in the last day, with when each formed and ended and
 // how many times it was held.
 describe("a batch that ended", () => {
@@ -1576,7 +1576,7 @@ describe("a batch that ended", () => {
   });
 });
 
-// Intent: INF-9435 approved plan part 2 (held-repair-set): one repairSet replaces the scattered
+// Intent: An earlier task (held-repair-set): one repairSet replaces the scattered
 // held-batch fields and maps legacy records in on read; batch.fix false withdraws a declaration.
 describe("a held batch's repair set", () => {
   it("maps legacy scattered fields into one repairSet on read and strips the old fields", () => {

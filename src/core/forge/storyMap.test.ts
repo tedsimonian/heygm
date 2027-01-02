@@ -21,7 +21,7 @@ const inflated = (packed: string) =>
   JSON.parse(inflateRawSync(Buffer.from(packed, "base64")).toString());
 
 describe("a story's packed map", () => {
-  // INF-16025: a change view carries each changed map file at the head and at
+  // A change view carries each changed map file at the head and at
   // the base, and deflate's 32 KB window never reaches the first copy.
   it("keeps a core-sized map file's second copy at about what the change moved", () => {
     const block = changeView();

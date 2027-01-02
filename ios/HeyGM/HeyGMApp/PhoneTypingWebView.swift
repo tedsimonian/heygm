@@ -3,11 +3,11 @@ import UIKit
 
 /// A web view whose page can hold the keyboard inside a native scroller, the only scroller it moves in: a card's body
 /// (`CardBodyView`) and a panel's page (`PanelWebHost`). It says when a field in its page holds the keyboard, and where it
-/// reveals typing, a card's body and a panel's own card on Home (INF-6926), it keeps its page at its top and brings the
+/// reveals typing, a card's body and a panel's own card on Home, it keeps its page at its top and brings the
 /// field into the room its scroller shows above the keyboard.
 class PhoneTypingWebView: WKWebView {
     /// Whether a field in the page holds the keyboard, which steps the pager and the message box aside for it, as a card's
-    /// reply does (INF-2568, INF-3468), and places a foldable's pages (INF-1208's direction C).
+    /// reply does, and places a foldable's pages.
     var onTyping: ((Bool) -> Void)?
     /// Off for a panel's page on its own tab, whose column's scroller keeps moving as SwiftUI moves it.
     var revealsTyping = false
@@ -15,18 +15,18 @@ class PhoneTypingWebView: WKWebView {
         super.didMoveToWindow()
         watchTyping(window != nil)
     }
-    /// INF-3427, the captain: "when i tap on a textbox inside of a card body, the keyboard pops up, and the textbox would
+    /// The person: "when i tap on a textbox inside of a card body, the keyboard pops up, and the textbox would
     /// no longer be in the viewport.. it gets scrolled away. so i can't see what i type". WebKit reveals a focused field by
-    /// moving the page inside the web view's own scroll view, which never scrolls (INF-944), so the page slid away from
+    /// moving the page inside the web view's own scroll view, which never scrolls, so the page slid away from
     /// where the card's scroller draws it; and nothing moved the card's scroller to the field. The web view's page now
     /// stays at its top, and the card's scroller brings the caret's line, with room around it, into the room it shows.
     private var offsetWatch: NSKeyValueObservation?
-    /// INF-3468: the card's content runs the margin further once the keyboard has made it overflow, after the first
+    /// The card's content runs the margin further once the keyboard has made it overflow, after the first
     /// reveal ran, so a grown content size reveals the typing box again.
     private var contentWatch: NSKeyValueObservation?
     private weak var watchedScroller: UIScrollView?
     private var keyboardWatch: [NSObjectProtocol] = []
-    /// INF-14160: the form bar's view and each view holding it, up to its window, while a field here holds the keyboard.
+    /// The form bar's view and each view holding it, up to its window, while a field here holds the keyboard.
     /// When iOS's typing guide shows on a keyboard, its keys stand 64 points shorter, and its Continue grows them back and
     /// lifts the bar with no keyboard notice; the bar's container moving or resizing is the only sign of it in the app.
     /// Neither the window's keyboard layout guide nor the scroller's insets followed that move on the simulator.
@@ -91,10 +91,10 @@ class PhoneTypingWebView: WKWebView {
     }
     /// The keyboard's last frame on the screen as its last notice gave it, its accessory bar included: on an iPhone,
     /// WebKit's own bar with a form's previous, next and Done stands above the keys, and the card's scroller does not
-    /// always count it as the keyboard's. A keyboard iOS resizes with no notice (INF-14160) leaves this frame stale, so the
+    /// always count it as the keyboard's. A keyboard iOS resizes with no notice leaves this frame stale, so the
     /// reveal also stops at the bar where it is drawn now.
     private(set) var keyboardFrame: CGRect?
-    /// INF-3468: the page's focused text box, in the view's points, as its frame last reported it; nil while none has
+    /// The page's focused text box, in the view's points, as its frame last reported it; nil while none has
     /// the focus.
     var focusedBox: CGRect? {
         didSet { if focusedBox != oldValue && typing { queueReveal() } }
@@ -118,7 +118,7 @@ class PhoneTypingWebView: WKWebView {
         if let bar = accessoryTop(in: window) { foot = min(foot, bar) }
         top = max(top, window.bounds.minY)
         var move: CGFloat = 0
-        // INF-3468, the captain: "have a little margin between the focused textbox and the bottom edge of the card". The
+        // The person: "have a little margin between the focused textbox and the bottom edge of the card". The
         // whole box comes into view with the margin under it, when the box holds the caret and fits with its margin.
         let box = focusedBox.map { convert($0, to: window) }
         if let box, box.minY - 1 <= line.midY, line.midY <= box.maxY + 1, box.height + PhoneTyping.margin <= foot - top {
@@ -161,7 +161,7 @@ class PhoneTypingWebView: WKWebView {
     }
 }
 
-/// INF-3468: the page's focused text box, read in a content world of its own from every frame of the page, as
+/// The page's focused text box, read in a content world of its own from every frame of the page, as
 /// `CardClaims` reads its sideways controls, invisible to the page's own scripts. A box is an input that takes typed
 /// words, a text area or an editable element; anything else that holds the focus reports none. The page's own frame sits
 /// at the view's top left, so a frame's box is in the view's points.

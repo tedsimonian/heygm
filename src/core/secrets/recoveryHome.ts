@@ -127,7 +127,7 @@ export async function hasSecretHomeRecords(base: string): Promise<boolean> {
   return false;
 }
 
-/** History in earlier generations remains until the captain explicitly deletes it. */
+/** History in earlier generations remains until the person explicitly deletes it. */
 export async function secretHistoryFiles(base: string): Promise<string[]> {
   const homes = [base];
   try {

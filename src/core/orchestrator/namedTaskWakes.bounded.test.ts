@@ -1,5 +1,5 @@
 /**
- * Formal verification (bounded check, INF-16227 part card-facts-wake).
+ * Formal verification (bounded check, an earlier task part card-facts-wake).
  * Rule: "While a decision card is open, each status change (started, paused,
  * queued, unqueued, merged, done, dropped) of a task the card names by its exact key, recorded
  * after the card's latest revision, wakes the card's author exactly once, in
@@ -8,14 +8,14 @@
  * whatever the order of changes, revisions, replies and closes."
  * A start out of the backlog is a start; a move of a task not yet started
  * between starting by itself and waiting for a Start is queued or unqueued. Conditions: the host looks after
- * record changes, as the crew watch's change seam does - after every step, or
+ * record changes, as the studio watch's change seam does - after every step, or
  * once after them all as a coalesced look does - and once more at start (a
  * repeated look tells nothing new).
  *
  * Every valid sequence of 1 to 5 steps over the named task's queue, unqueue,
  * start, pause, resume, drop and merge and the card's revision, reply and close runs on the
  * real `NamedTaskWakes`, `CardService`, `TaskService`, `CardStore` and
- * `InboxStore`, for a crewmate's card and for the first mate's own, with each
+ * `InboxStore`, for a helper's card and for the GM's own, with each
  * close purging the task's inbox rows in its transaction as the real close
  * does. The expected wakes come from the rule alone: each change is owed
  * once, at the first look that finds the card open and the change newer than
@@ -25,7 +25,7 @@
 import type { Card } from "@shared/cards";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { namedTaskHarness, seedAuthorAndNamed } from "../../../tests/helpers/namedTaskHarness";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import { GM_RECIPIENT } from "../storage/inboxStore";
 
 type Step =
   | "queue"
@@ -125,7 +125,7 @@ const CHANGE_OF: Partial<Record<Step, string>> = {
   merge: "merged",
 };
 
-type Author = "crewmate" | "firstmate";
+type Author = "helper" | "gm";
 type Looks = "every step" | "at the end";
 
 function run(sequence: readonly Step[], writer: Author, looks: Looks) {
@@ -157,15 +157,15 @@ function runOn(
     ],
   };
   const emit = (n: number) =>
-    writer === "crewmate"
+    writer === "helper"
       ? h.emit(author.id, { ...card, body: body(n) })
-      : h.cards.addFirstmateCard({ ...card, body: body(n) });
+      : h.cards.addGmCard({ ...card, body: body(n) });
   const close = (status: "done" | "dropped") =>
     h.tasks.together(() => {
       h.tasks.close(named.id, {
         status,
         reason: status === "done" ? "merged" : "cancelled",
-        actor: status === "done" ? "host" : "captain",
+        actor: status === "done" ? "host" : "person",
       });
       h.inbox.purgeTask(named.id);
     });
@@ -185,13 +185,13 @@ function runOn(
     const at = h.tick();
     switch (step) {
       case "queue":
-        expect(h.tasks.starts.setQueued(named.id, "queue-task", { actor: "captain" })).toEqual({
+        expect(h.tasks.starts.setQueued(named.id, "queue-task", { actor: "person" })).toEqual({
           ok: true,
           changed: true,
         });
         break;
       case "unqueue":
-        expect(h.tasks.starts.setQueued(named.id, "unqueue-task", { actor: "captain" })).toEqual({
+        expect(h.tasks.starts.setQueued(named.id, "unqueue-task", { actor: "person" })).toEqual({
           ok: true,
           changed: true,
         });
@@ -200,13 +200,13 @@ function runOn(
         expect(h.tasks.starts.claimForDispatch(named.id)).toBe(true);
         break;
       case "pause":
-        expect(h.tasks.starts.setQueued(named.id, "unqueue-task", { actor: "captain" })).toEqual({
+        expect(h.tasks.starts.setQueued(named.id, "unqueue-task", { actor: "person" })).toEqual({
           ok: true,
           changed: true,
         });
         break;
       case "resume":
-        expect(h.tasks.starts.leaveBacklog(named.id, { actor: "captain" })).toBe(true);
+        expect(h.tasks.starts.leaveBacklog(named.id, { actor: "person" })).toBe(true);
         break;
       case "drop":
         close("dropped");
@@ -219,13 +219,13 @@ function runOn(
         expect(emit(revisions)).toBe(id);
         break;
       case "reply":
-        if (writer === "crewmate")
+        if (writer === "helper")
           expect(
-            h.cards.replyFromCrewmate(author.id, { cardId: id, text: "Still holds." }),
+            h.cards.replyFromHelper(author.id, { cardId: id, text: "Still holds." }),
           ).not.toMatch(/refused|Unknown/);
         else
           expect(
-            h.cards.replyAs({ actor: "firstmate" }, { cardId: id, text: "Still holds." }).effect,
+            h.cards.replyAs({ actor: "gm" }, { cardId: id, text: "Still holds." }).effect,
           ).not.toBe("refused");
         break;
       case "close":
@@ -244,7 +244,7 @@ function runOn(
     const facts = one.wake.facts as { change: string; at: number };
     return `${facts.change}@${facts.at}`;
   });
-  const lane = writer === "crewmate" ? author.id : FIRSTMATE_RECIPIENT;
+  const lane = writer === "helper" ? author.id : GM_RECIPIENT;
   expect(h.heard.every((one) => one.lane === lane)).toBe(true);
   return { told, owed };
 }
@@ -259,7 +259,7 @@ describe("NamedTaskWakes, every order up to five steps", () => {
     const mismatches: string[] = [];
     for (const sequence of sequences(start, [])) {
       count += 1;
-      for (const writer of ["crewmate", "firstmate"] as const)
+      for (const writer of ["helper", "gm"] as const)
         for (const looks of ["every step", "at the end"] as const) {
           const { told, owed } = run(sequence, writer, looks);
           if (JSON.stringify(told) !== JSON.stringify(owed))

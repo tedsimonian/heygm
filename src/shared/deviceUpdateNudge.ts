@@ -17,12 +17,12 @@ import { englishOf, type Said, said, saidMark } from "./i18n/said";
 import { remoteLoginWords } from "./remoteLogin";
 
 /**
- * The card that nudges the captain to update a computer on an older Firstmate
+ * The card that nudges the person to update a computer on an older GM
  * (docs/devices.md, "Another version, and updating"; design skill
  * `components/devices/UpdateNudge`): one per computer that runs work and is
  * connected on an older version than this computer's, built from the typed
  * comparison the Devices row reads (`DeviceOtherVersion`). Its title and
- * button are the ones the Firstmate's "update the computer" offer uses, so
+ * button are the ones the GM's "update the computer" offer uses, so
  * one thing keeps one name.
  */
 
@@ -43,7 +43,7 @@ export type DeviceUpdateNudgeFacts = {
   /** That line is a guess at HeyGM's Ubuntu package (`DeviceView.packageLineUbuntu`). */
   packageLineUbuntu?: DeviceView["packageLineUbuntu"] | undefined;
   other: DeviceOtherVersion;
-  /** This computer's Firstmate version. */
+  /** This computer's GM version. */
   homeApp?: string | undefined;
   /** What a refused update said, once one was: each line, as a saved fact where the app's catalog words it. */
   refusal?: readonly DeviceUpdateRefusalLine[] | undefined;
@@ -58,12 +58,12 @@ function slug(id: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-/** The card's id; the Firstmate's own offer for the same computer is the same card. */
+/** The card's id; the GM's own offer for the same computer is the same card. */
 export function deviceUpdateCardId(deviceId: string): string {
   return `card-device-update-${slug(deviceId)}`;
 }
 
-/** The id the Firstmate's offer for the computer carries, for the host to find the card it stands for. */
+/** The id the GM's offer for the computer carries, for the host to find the card it stands for. */
 export function deviceUpdateOfferCardId(deviceId: string): string {
   return `app-device-update-${slug(deviceId)}`;
 }
@@ -98,7 +98,7 @@ export function deviceUpdateActionId(action: string, gap: string): string {
  * itself"): every computer but a Windows PC, which a newer HeyGM
  * installed there updates, and one too old to take the update order, which
  * a new command run there updates, and one whose connection may meet its
- * system package, which waits for a click before its crew's work is saved.
+ * system package, which waits for a click before its studio's work is saved.
  * A password asked there, or an update that did not go through, puts the
  * card up instead.
  */
@@ -149,7 +149,7 @@ function bodyHtml(words: readonly BodyWords[]): string {
 
 /**
  * The package route a Linux computer's update may take, as a saved fact the
- * card and the Firstmate's offer for it both keep (docs/devices.md,
+ * card and the GM's offer for it both keep (docs/devices.md,
  * "Updating"): the password an Ubuntu install by its address may ask, or
  * for one joined, its account's password asked here for the package install
  * order, or the Remote Login route in place of the network copy.
@@ -179,7 +179,7 @@ export function offerParts(
 
 /**
  * What Update it does, by how this computer reaches that one. The offer the
- * Firstmate makes for the same computer says the same (`actions.ts`,
+ * GM makes for the same computer says the same (`actions.ts`,
  * "device-update").
  */
 export function deviceUpdateHow(facts: DeviceUpdateNudgeFacts): readonly BodyWords[] {
@@ -224,7 +224,7 @@ export function deviceUpdateBody(facts: DeviceUpdateNudgeFacts): string {
   if (facts.packageLine && !facts.packageOrder)
     paragraphs.push(
       // i18n-exempt: markup around catalog words and the command itself
-      `${bodyHtml([said(facts.packageLineUbuntu ? "devicesPackageLineUbuntu" : "devicesPackageLineByHand")])} <code class="inf-mono">${escapeHtml(facts.packageLine)}</code>`,
+      `${bodyHtml([said(facts.packageLineUbuntu ? "devicesPackageLineUbuntu" : "devicesPackageLineByHand")])} <code class="gm-mono">${escapeHtml(facts.packageLine)}</code>`,
     );
   if (facts.refusal && facts.refusal.length > 0)
     paragraphs.push(
@@ -282,7 +282,7 @@ export function deviceUpdateSeenLine(facts: DeviceUpdateNudgeFacts): string {
 
 /**
  * The feed's line when a task waits for a computer that is connected on an
- * older Firstmate and takes no new work (design skill `components/devices/RunsOn`);
+ * older GM and takes no new work (design skill `components/devices/RunsOn`);
  * `subject` is who waits, "website's next task" or the task by its title.
  */
 export function noNewWorkWaitLine(subject: string, who: string): string {
@@ -300,7 +300,7 @@ export function noNewWorkStartRefusal(handle: string, who: string, here: string)
 }
 
 /**
- * The card that asks the captain to update the app open on another computer
+ * The card that asks the person to update the app open on another computer
  * (docs/devices.md, "Updating the app open there"): it goes up only when that
  * app said it cannot get this computer's version by itself, or that getting
  * it did not go through; an app that follows by itself has no card.
@@ -369,7 +369,7 @@ export function appUpdateCard(facts: AppUpdateCardFacts): {
  * (docs/devices.md, "Matching the home's build"; design skill
  * `components/devices/UpdateNudge`, "Running this computer's code"): this
  * computer runs from source at a commit, and that computer runs another
- * build. Match it is the captain's yes for that computer, kept from then on;
+ * build. Match it is the person's yes for that computer, kept from then on;
  * after it, the computer is matched by itself whenever this one runs another
  * commit.
  */
@@ -382,7 +382,7 @@ export type SourceMatchCardFacts = {
   /** What a refused match said, once one was. */
   refusal?: readonly string[] | undefined;
   /**
-   * The captain already let that computer run this computer's source: the
+   * The person already let that computer run this computer's source: the
    * card only comes back after a match that did not go through, and offers
    * it again without asking for the yes it already has.
    */

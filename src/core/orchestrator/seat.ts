@@ -2,19 +2,19 @@ import type { CutOffClass } from "@shared/authFailure";
 import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { englishOf, type Said, said } from "@shared/i18n/said";
-import { FIRSTMATE_SESSION_ID } from "@shared/observe";
+import { GM_SESSION_ID } from "@shared/observe";
 import { commandWaitedOn } from "@shared/plainProblem";
 import { appToolTextTokens } from "../axi/appToolSwitch";
 import { seatCommandsNote } from "../axi/seatCommands";
 import type { AppPaths } from "../paths";
 import {
-  buildFirstmateSystemPrompt,
-  FIRSTMATE_CONTRACT_VERSION,
-  firstmatePromptSha,
+  buildGmSystemPrompt,
+  GM_CONTRACT_VERSION,
+  gmPromptSha,
   toolFingerprints,
   toolsFingerprint,
 } from "../pi/piResources";
-import { FIRSTMATE_SUMMARY_INSTRUCTIONS } from "../prompts/firstmateSummary";
+import { GM_SUMMARY_INSTRUCTIONS } from "../prompts/gmSummary";
 import { estimateTokens } from "../routing/capability";
 import { requestTimeoutErrorMessage, turnTimeoutErrorMessage } from "../session/bounds";
 import { automaticCompaction } from "../session/compaction";
@@ -32,7 +32,7 @@ import type { SeatMoveReason } from "./noticeWakes";
 import type { TurnTimeLimit } from "./turnWakes";
 
 /**
- * The Firstmate seat (docs/architecture.md section 2): the Firstmate's role
+ * The GM seat (docs/architecture.md section 2): the GM's role
  * on the one session contract (`src/core/session/`). The seat is a preset -
  * `seatSessionSpec` - and nothing else: the agent opens it through whichever
  * backend's `SessionFactory` the binding names, and every other consumer
@@ -44,25 +44,25 @@ import type { TurnTimeLimit } from "./turnWakes";
  */
 
 /**
- * Thinking level per wake kind (interaction P1 WI-13, captain ruling D5):
- * judgment where the captain is watching, speed where nobody is. A captain
- * turn (`inf:converse`) runs at medium; an `[fm-op]` drain stays at low, the
+ * Thinking level per wake kind (interaction P1 WI-13, person ruling D5):
+ * judgment where the person is watching, speed where nobody is. A person
+ * turn (`gm:converse`) runs at medium; an `[gm-op]` drain stays at low, the
  * seat's own default. Each backend maps the level onto its own effort knob.
  */
-export const FIRSTMATE_CAPTAIN_THINKING_LEVEL = "medium" as const;
-export const FIRSTMATE_OPERATIONAL_THINKING_LEVEL = "low" as const;
+export const GM_PERSON_THINKING_LEVEL = "medium" as const;
+export const GM_OPERATIONAL_THINKING_LEVEL = "low" as const;
 
 /**
- * A captain turn's level is the home's own (`captainThinking`, read from its
- * settings file by `readFirstmateEffort`), medium unless it names another.
+ * A person turn's level is the home's own (`personThinking`, read from its
+ * settings file by `readGmEffort`), medium unless it names another.
  */
-export type FirstmateThinkingLevel = ThinkingLevel;
+export type GmThinkingLevel = ThinkingLevel;
 
 /**
- * Hard wall-clock abort of ONE uninterrupted Firstmate inference. A request
+ * Hard wall-clock abort of ONE uninterrupted GM inference. A request
  * runs from the prompt / a model request's start / the last tool's end
  * until the next tool starts; a tool in flight stops the clock. This is not
- * a user-facing Firstmate abort (inf:firstmate:abort stays absent). The one
+ * a user-facing GM abort (gm:gm:abort stays absent). The one
  * watcher checks it on the host's ticker for both backends
  * (`session/bounds.ts`), so it fires between 300 and 360 seconds in, and
  * cuts the turn with `abort(failure)`.
@@ -79,37 +79,37 @@ export type FirstmateThinkingLevel = ThinkingLevel;
  * exposes (request boundaries via message_start / tool_execution_* /
  * turn_end; thinking_delta is text, not tokens).
  */
-export const FIRSTMATE_REQUEST_TIMEOUT_MS = 300_000;
+export const GM_REQUEST_TIMEOUT_MS = 300_000;
 
 /**
- * Last-resort wall-clock abort of one Firstmate prompt() still open
+ * Last-resort wall-clock abort of one GM prompt() still open
  * after 20 minutes. The per-request bound is what stops a runaway
  * inference; this backstop covers the complementary case where the
  * request clock is cleared (tools in flight) and something never
  * returns. It does not subsume the per-request bound - a 20-minute
  * multi-tool turn of short requests is allowed.
  */
-export const FIRSTMATE_TURN_TIMEOUT_MS = 20 * 60_000;
+export const GM_TURN_TIMEOUT_MS = 20 * 60_000;
 
 /**
  * Which of the two bounds above cut a turn, read off its failure: the watcher
  * fails the turn with exactly the line `bounds.ts` words for that bound.
  */
-export function firstmateTimeLimitCut(error: string): TurnTimeLimit | undefined {
+export function gmTimeLimitCut(error: string): TurnTimeLimit | undefined {
   const waitedOn = commandWaitedOn(error);
-  if (error === turnTimeoutErrorMessage(FIRSTMATE_TURN_TIMEOUT_MS, waitedOn))
-    return { bound: "turn", ms: FIRSTMATE_TURN_TIMEOUT_MS, ...(waitedOn ? { waitedOn } : {}) };
-  if (error === requestTimeoutErrorMessage(FIRSTMATE_REQUEST_TIMEOUT_MS))
-    return { bound: "request", ms: FIRSTMATE_REQUEST_TIMEOUT_MS };
+  if (error === turnTimeoutErrorMessage(GM_TURN_TIMEOUT_MS, waitedOn))
+    return { bound: "turn", ms: GM_TURN_TIMEOUT_MS, ...(waitedOn ? { waitedOn } : {}) };
+  if (error === requestTimeoutErrorMessage(GM_REQUEST_TIMEOUT_MS))
+    return { bound: "request", ms: GM_REQUEST_TIMEOUT_MS };
   return undefined;
 }
 
 /**
- * Output cap per assistant message (captain call, paired with the brief
+ * Output cap per assistant message (person call, paired with the brief
  * turn close). The orchestrator's output is thinking plus short tool
  * calls - cards-only, no long prose - so a message anywhere near this
  * bound is degenerate: the grok silence loop ran 21 minutes to the model's
- * own cap while the captain's input sat queued behind it. Each step of a
+ * own cap while the person's input sat queued behind it. Each step of a
  * multi-step turn gets a fresh budget, so legitimate work is unaffected.
  *
  * Pi's openai-responses driver DOES send this as max_output_tokens, but
@@ -119,24 +119,24 @@ export function firstmateTimeLimitCut(error: string): TurnTimeLimit | undefined 
  * per-request abort; this cap still bounds visible output / non-reasoning
  * flagships. Claude's client serves it as the request's `max_tokens`, with
  * the seat's thinking inside it (decision D5, measured 2026-09-27: the
- * Firstmate's 366 real replies on Pi ran at most 571 output tokens, and
+ * GM's 366 real replies on Pi ran at most 571 output tokens, and
  * the client asks the model to carry on three times before it fails a
  * turn whose answer runs past the cap).
  */
-export const FIRSTMATE_MAX_OUTPUT_TOKENS = 8192;
+export const GM_MAX_OUTPUT_TOKENS = 8192;
 
 /**
- * How many model round trips one prompt may take. A Firstmate turn is a
+ * How many model round trips one prompt may take. A GM turn is a
  * few typed tool calls - the real ones take at most five (decision D5,
  * measured 2026-09-27 over 202 recorded prompts) - so forty is far past any
  * of them and bounds a loop that never closes. Claude applies it as the
  * client's `maxTurns`; Pi counts its own turns and stops the loop at the
  * cap, both after the last reply's tools have run.
  */
-export const FIRSTMATE_MAX_MODEL_TURNS = 40;
+export const GM_MAX_MODEL_TURNS = 40;
 
 /** Provider-side retries of one request (Pi's knob; the Claude client keeps its own). */
-export const FIRSTMATE_RETRIES = 2;
+export const GM_RETRIES = 2;
 
 export type SeatBinding = SessionBinding;
 
@@ -158,11 +158,11 @@ export type SeatPauseClass = CutOffClass | "client" | "unavailable";
 export type SeatPause = { class: SeatPauseClass; resetsAt?: number; model?: string };
 
 /**
- * The saved line for a captain message a paused seat keeps (FI3-592;
+ * The saved line for a person message a paused seat keeps (an earlier task;
  * docs/architecture.md §16 "A paused seat"): that it is saved, what stopped
  * the seat - `sentence` is `Flagship.pauseSentence` - and the way back that
- * still reaches the captain once he has closed the pause card: the class's
- * own fact, or another model for Firstmate in Settings. `access` is a lost
+ * still reaches the person once he has closed the pause card: the class's
+ * own fact, or another model for GM in Settings. `access` is a lost
  * sign-in on Claude access set up for Claude Code, renewed where Claude
  * Code's is.
  */
@@ -202,7 +202,7 @@ export function modelCreditsSpentWords(model: string, label: string): string {
   return m.cardModelCreditsSpent({ model, account: label });
 }
 
-/** The spent-allowance card's line while the captain's recheck runs. */
+/** The spent-allowance card's line while the person's recheck runs. */
 export const ALLOWANCE_CHECKING_WORDS = "Checking its allowance now.";
 
 /**
@@ -233,9 +233,9 @@ export function seatPausedLine(pause: SeatPauseClass, sentence: string, provider
 }
 
 /**
- * The feed line once the seat runs somewhere new (`FirstmateAgent`'s
+ * The feed line once the seat runs somewhere new (`GmAgent`'s
  * announced move), as a fact each window and phone words in its own
- * language: where Firstmate went and whether its conversation carried over
+ * language: where GM went and whether its conversation carried over
  * (`carried`, the same session reopened) or a new one started there, with
  * the digest of recent turns (`seatDigest.ts`); or, when its instructions
  * changed, that it carries on in a new conversation there.
@@ -245,10 +245,10 @@ export function seatMovedSaid(
   move: { reason?: SeatMoveReason | undefined; carried: boolean },
 ): Said {
   const where = { provider: to.provider, model: to.model };
-  if (move.reason === "instructions") return said("feedFirstMateRenewedInstructions", where);
+  if (move.reason === "instructions") return said("feedGmRenewedInstructions", where);
   return move.carried
-    ? said("feedFirstMateMovedKeptConversation", where)
-    : said("feedFirstMateMovedNewConversation", where);
+    ? said("feedGmMovedKeptConversation", where)
+    : said("feedGmMovedNewConversation", where);
 }
 
 /** `seatMovedSaid` in English: the feed line's saved text. */
@@ -298,10 +298,10 @@ export type ServedState = {
  * the tools it recorded at its start, as they were described then, so an
  * update that reworded, added or removed a tool starts the session over
  * (`renewIfChanged`).
- * The captain's served text is stamped beside it by the backend
+ * The person's served text is stamped beside it by the backend
  * (`instructions_sha`), so it never moves the trainable contract.
  */
-export function firstmateContractStamp(
+export function gmContractStamp(
   tools: readonly BoundTool[],
   backend: SeatBackend = "pi",
   commands?: readonly BoundTool[],
@@ -309,21 +309,21 @@ export function firstmateContractStamp(
   // A command's help is its tool's own words, so the tools behind the commands are stamped too.
   const contract = [...tools, ...(commands ?? [])];
   return {
-    version: FIRSTMATE_CONTRACT_VERSION,
-    promptSha: firstmatePromptSha(backend, commands && seatCommandsNote(commands)),
+    version: GM_CONTRACT_VERSION,
+    promptSha: gmPromptSha(backend, commands && seatCommandsNote(commands)),
     toolsSha: toolsFingerprint(contract),
     tools: toolFingerprints(contract),
   };
 }
 
 export type SeatSessionInput = {
-  paths: Pick<AppPaths, "firstmateHomeDir" | "firstmateSessionsDir" | "firstmateClaudeDir">;
+  paths: Pick<AppPaths, "gmHomeDir" | "gmSessionsDir" | "gmClaudeDir">;
   /** Which backend serves the seat, and on what (`Flagship.resolveBinding`, or the dev local seat). */
   binding: SeatBinding;
-  /** The fixed orchestrator model (captain decision Q2). */
+  /** The fixed orchestrator model (person decision Q2). */
   model: { provider: string; id: string };
   /**
-   * The closed tool surface: cards, crew operations, and typed lookups, as
+   * The closed tool surface: cards, studio operations, and typed lookups, as
    * the one tool spec's bound tools. Each backend's factory generates its
    * own tools from them.
    */
@@ -335,7 +335,7 @@ export type SeatSessionInput = {
    * Automatic's point comes sooner by what serving commands saves.
    */
   typed?: readonly BoundTool[];
-  /** The captain-owned instructions served after the prompt (docs/sequences.md); absent serves none. */
+  /** The person-owned instructions served after the prompt (docs/sequences.md); absent serves none. */
   instructions?: ServedInstructions;
   resume?: SessionResume;
   /**
@@ -366,22 +366,22 @@ export function seatUnservedToolTokens(
   commands: readonly BoundTool[],
   typed: readonly BoundTool[],
 ): number {
-  const typedSeat = estimateTokens(buildFirstmateSystemPrompt(backend)) + appToolTextTokens(typed);
+  const typedSeat = estimateTokens(buildGmSystemPrompt(backend)) + appToolTextTokens(typed);
   const commandSeat =
-    estimateTokens(buildFirstmateSystemPrompt(backend, seatCommandsNote(commands))) +
+    estimateTokens(buildGmSystemPrompt(backend, seatCommandsNote(commands))) +
     appToolTextTokens(tools);
   return Math.max(0, typedSeat - commandSeat);
 }
 
 /**
- * The Firstmate seat as a session: one rolling session in the neutral
- * firstmate home - never a project - whose whole surface is the app's own
+ * The GM seat as a session: one rolling session in the neutral
+ * gm home - never a project - whose whole surface is the app's own
  * typed tools (no built-in at all: no bash, no direct file reads), on the
- * byte-stable Firstmate prompt with the captain's text served after it, at
- * the operational thinking level that each captain turn raises for that
+ * byte-stable GM prompt with the person's text served after it, at
+ * the operational thinking level that each person turn raises for that
  * turn only (WI-13). Its record is the binding backend's own: Pi's rolling
- * file under `firstmate/sessions`, or the app's copy of the Claude client's
- * transcript under `firstmate/claude` (the one reader tells them apart by a
+ * file under `gm/sessions`, or the app's copy of the Claude client's
+ * transcript under `gm/claude` (the one reader tells them apart by a
  * file's first line, never its path). Its turns are steered, never
  * queued, so it needs a backend that steers natively.
  */
@@ -394,13 +394,13 @@ export function seatSessionSpec(input: SeatSessionInput): SessionSpec {
   );
   return {
     machine: LOCAL_MACHINE_ID,
-    owner: FIRSTMATE_SESSION_ID,
-    cwd: paths.firstmateHomeDir,
+    owner: GM_SESSION_ID,
+    cwd: paths.gmHomeDir,
     binding,
     model: input.model,
-    thinking: { level: FIRSTMATE_OPERATIONAL_THINKING_LEVEL, perTurn: true },
+    thinking: { level: GM_OPERATIONAL_THINKING_LEVEL, perTurn: true },
     instructions: {
-      base: buildFirstmateSystemPrompt(binding.backend, commands && seatCommandsNote(commands)),
+      base: buildGmSystemPrompt(binding.backend, commands && seatCommandsNote(commands)),
       ...(input.instructions ? { served: input.instructions } : {}),
     },
     builtins: "none",
@@ -408,25 +408,25 @@ export function seatSessionSpec(input: SeatSessionInput): SessionSpec {
     shape: {
       turns: "rolling",
       record: {
-        dir: binding.backend === "claude" ? paths.firstmateClaudeDir : paths.firstmateSessionsDir,
+        dir: binding.backend === "claude" ? paths.gmClaudeDir : paths.gmSessionsDir,
         ...(input.resume ? { resume: input.resume } : {}),
-        stamp: firstmateContractStamp(tools, binding.backend, commands),
+        stamp: gmContractStamp(tools, binding.backend, commands),
       },
     },
     bounds: {
       watched: {
-        requestTimeoutMs: FIRSTMATE_REQUEST_TIMEOUT_MS,
-        turnTimeoutMs: FIRSTMATE_TURN_TIMEOUT_MS,
+        requestTimeoutMs: GM_REQUEST_TIMEOUT_MS,
+        turnTimeoutMs: GM_TURN_TIMEOUT_MS,
         ...(input.waitingOn ? { waitingOn: input.waitingOn } : {}),
       },
       request: {
-        maxOutputTokens: FIRSTMATE_MAX_OUTPUT_TOKENS,
-        maxModelTurns: FIRSTMATE_MAX_MODEL_TURNS,
-        retries: FIRSTMATE_RETRIES,
+        maxOutputTokens: GM_MAX_OUTPUT_TOKENS,
+        maxModelTurns: GM_MAX_MODEL_TURNS,
+        retries: GM_RETRIES,
       },
     },
     compaction: input.compaction ?? (summaryRule ? () => summaryRule(automatic) : automatic),
-    summaryInstructions: FIRSTMATE_SUMMARY_INSTRUCTIONS,
+    summaryInstructions: GM_SUMMARY_INSTRUCTIONS,
     ...(input.onRequestTokens ? { onRequestTokens: input.onRequestTokens } : {}),
     needs: { steer: "native" },
   };

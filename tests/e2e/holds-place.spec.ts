@@ -2,9 +2,6 @@ import { expect, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
-import { FM_THREAD_CARD_TITLE, FM_THREAD_DEFAULT_LABEL } from "./crewCards";
-import { THREAD_PROSE_REPLY } from "./crewScripts";
 import { cardBody } from "./frames";
 import { emitContinuityCard } from "./holdsPlace";
 import { launchApp } from "./launch";
@@ -14,39 +11,38 @@ import {
   CONTINUITY_HELD_TITLE,
   continuityHeld,
 } from "./scenarios/continuityHeld";
-import {
-  FM_THREAD_PROMPT_MARKER,
-  FM_THREAD_PROSE_ANSWER,
-  firstmateThread,
-} from "./scenarios/firstmateThread";
+import { GM_THREAD_PROMPT_MARKER, GM_THREAD_PROSE_ANSWER, gmThread } from "./scenarios/gmThread";
 import { cardReply, expectNoCard, pager, showCard, shownCard, shownEntry } from "./stack";
+import { waitForGmIdle } from "./studio";
+import { GM_THREAD_CARD_TITLE, GM_THREAD_DEFAULT_LABEL } from "./studioCards";
+import { THREAD_PROSE_REPLY } from "./studioScripts";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 const OTHER = "Another question";
-const request = `${FM_THREAD_PROMPT_MARKER} holds-place-example`;
+const request = `${GM_THREAD_PROMPT_MARKER} holds-place-example`;
 
 test("a declared continuity card keeps replies, closes choices, returns forward and survives restart", async () => {
   const userDataDir = scratchDir("heygm-continuity-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "another-card",
-    author: "firstmate",
+    author: "gm",
     priority: 25,
     title: OTHER,
-    meta: "firstmate",
+    meta: "gm",
     body: "<p>Another question can wait here.</p>",
     actions: [],
     status: "ready",
     createdAt: 1000,
   });
   db.close();
-  let app = await launchApp({ scenarios: [firstmateThread], userDataDir, withMockProvider: true });
+  let app = await launchApp({ scenarios: [gmThread], userDataDir, withMockProvider: true });
   try {
     const { page } = app;
     await expect(shownCard(page, OTHER)).toBeVisible();
     await emitContinuityCard(app, request);
     // The author declared continuity: this arrival takes the stage without paging.
-    await expect(shownCard(page, FM_THREAD_CARD_TITLE)).toBeVisible();
+    await expect(shownCard(page, GM_THREAD_CARD_TITLE)).toBeVisible();
     const marked = await page.evaluate(async () =>
       (await window.heygm.cards.list()).find((card) => card.holdsPlace),
     );
@@ -55,17 +51,17 @@ test("a declared continuity card keeps replies, closes choices, returns forward 
     const reply = cardReply(page).field;
     await reply.fill(THREAD_PROSE_REPLY);
     await pressKey(reply, "Enter");
-    await expect(shownEntry(page).getByText(FM_THREAD_PROSE_ANSWER)).toBeVisible();
-    await expect(shownCard(page, FM_THREAD_CARD_TITLE)).toBeVisible();
+    await expect(shownEntry(page).getByText(GM_THREAD_PROSE_ANSWER)).toBeVisible();
+    await expect(shownCard(page, GM_THREAD_CARD_TITLE)).toBeVisible();
     await pressKey(
-      page.getByRole("button", { name: FM_THREAD_DEFAULT_LABEL, exact: true }),
+      page.getByRole("button", { name: GM_THREAD_DEFAULT_LABEL, exact: true }),
       "Enter",
     );
-    await expectNoCard(page, FM_THREAD_CARD_TITLE);
+    await expectNoCard(page, GM_THREAD_CARD_TITLE);
     await expect(shownCard(page, OTHER)).toBeVisible();
     // Its id comes back after the choice only as a note, which still comes forward.
     await emitContinuityCard(app, `${request} again`, { asks: false });
-    await expect(shownCard(page, FM_THREAD_CARD_TITLE)).toBeVisible();
+    await expect(shownCard(page, GM_THREAD_CARD_TITLE)).toBeVisible();
     expect(
       await page.evaluate(
         async (wanted) =>
@@ -74,7 +70,7 @@ test("a declared continuity card keeps replies, closes choices, returns forward 
       ),
     ).toBe(true);
     await app.close();
-    app = await launchApp({ scenarios: [firstmateThread], userDataDir, withMockProvider: true });
+    app = await launchApp({ scenarios: [gmThread], userDataDir, withMockProvider: true });
     const restored = await app.page.evaluate(
       async (wanted) => (await window.heygm.cards.list()).find((card) => card.id === wanted),
       id,
@@ -82,33 +78,33 @@ test("a declared continuity card keeps replies, closes choices, returns forward 
     expect(restored?.holdsPlace).toBe(true);
     // No input into the main prompt is needed after restart: the same card accepts a question.
     // Boot preserves ordinary stack order, so reach it with the existing pager.
-    await showCard(app.page, FM_THREAD_CARD_TITLE);
+    await showCard(app.page, GM_THREAD_CARD_TITLE);
     // The thread survives restart too: the first answer is back before the new question.
-    const answers = shownEntry(app.page).getByText(FM_THREAD_PROSE_ANSWER);
+    const answers = shownEntry(app.page).getByText(GM_THREAD_PROSE_ANSWER);
     await expect(answers).toHaveCount(1);
     await cardReply(app.page).field.fill(THREAD_PROSE_REPLY);
     await pressKey(cardReply(app.page).field, "Enter");
     await expect(answers).toHaveCount(2);
     await expect(answers.last()).toBeVisible();
-    await expect(shownCard(app.page, FM_THREAD_CARD_TITLE)).toBeVisible();
+    await expect(shownCard(app.page, GM_THREAD_CARD_TITLE)).toBeVisible();
   } finally {
     await app.close();
   }
 });
 
-// The captain passed on a person's report: typing in a card's text field, a
+// The person passed on a person's report: typing in a card's text field, a
 // new card came in and took the stage and the keys. A marked card is the only
-// arrival that takes the stage, so it waits as new while the captain types.
-test("a declared continuity card waits as new while the captain types in the shown card", async () => {
+// arrival that takes the stage, so it waits as new while the person types.
+test("a declared continuity card waits as new while the person types in the shown card", async () => {
   const typing = "Where should the helpers meet";
   const userDataDir = scratchDir("heygm-continuity-typing-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
     id: "typing-card",
-    author: "firstmate",
+    author: "gm",
     priority: 25,
     title: typing,
-    meta: "firstmate",
+    meta: "gm",
     body: '<p>Tell the helpers where to meet before the tide turns.</p><label for="meet">Meeting place</label><input id="meet" name="meet">',
     actions: [
       { id: "send", label: "Send it", default: true },
@@ -124,8 +120,8 @@ test("a declared continuity card waits as new while the captain types in the sho
     const provider = app.mockProvider;
     if (!provider) throw new Error("Card continuity requires the mock provider");
     await expect(shownCard(page, typing)).toBeVisible();
-    await waitForFirstmateIdle(page);
-    // The captain asks the first mate for something; its marked card is held back.
+    await waitForGmIdle(page);
+    // The person asks the GM for something; its marked card is held back.
     const input = promptInput(page);
     await focusOn(input);
     await input.fill(CONTINUITY_HELD_ASK);

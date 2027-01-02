@@ -9,7 +9,7 @@ import { startClaudeAccountCards } from "./claudeAccountCardsHost";
 
 /**
  * The Claude account cards for a computer that runs work, from the
- * captain's answers on the plan for more than one Claude subscription:
+ * person's answers on the plan for more than one Claude subscription:
  * claude-folder "always" (an account connected before the update signs in
  * once into a folder of its own, there too) and claude-midtask "stay" (a
  * spent account's work waits, and a card offers to move it now).
@@ -146,7 +146,7 @@ describe("the card asking an older Claude account on a computer to sign in once 
   });
 
   // The approved plan: the card names the row's email and organization, so the
-  // captain signs in as the same person, on a computer that runs work too.
+  // person signs in as the same person, on a computer that runs work too.
   it("names the organization the account there last signed in under", () => {
     const { state, cards } = world([
       claude("alex", { claudeLogin: "terminal", organization: "Builder's Studio" }),
@@ -212,7 +212,7 @@ describe("the card offering to move work waiting on a spent Claude account there
     expect(state.withdrawn).toEqual([id]);
   });
 
-  // The captain's pick on finding 7 of the Dec 5 session audit: the card
+  // The person's pick on finding 7 of the Dec 5 session audit: the card
   // counts work the spent account stopped apart from idle work that only
   // moves along with the click.
   it("counts work stopped until the reset apart from idle work, and redraws when idle work stops", () => {
@@ -239,7 +239,7 @@ describe("the card offering to move work waiting on a spent Claude account there
     expect(body).not.toContain("idle");
   });
 
-  // The captain's ask (docs/subscriptions-tab.md, "Use on"): the card never
+  // The person's ask (docs/subscriptions-tab.md, "Use on"): the card never
   // offers an account there whose Use on leaves the waiting work's project out.
   it("offers nothing when the only account there with room leaves the work's project out", () => {
     const { state, cards } = world([
@@ -461,7 +461,7 @@ describe("one-active provider switch cards through startClaudeAccountCards", () 
   });
 });
 
-// INF-10903: the home's read of its sign-ins opens every Claude account's
+// The home's read of its sign-ins opens every Claude account's
 // folder record, and a sync after task changes read them anew for each
 // account it asked about, so its folder reads grew with the square of the
 // accounts.

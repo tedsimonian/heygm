@@ -1,10 +1,10 @@
 import { Type } from "typebox";
-import { callWithSignal, crewmateTool, stringEnum } from "../session/tools";
+import { callWithSignal, helperTool, stringEnum } from "../session/tools";
 
 /**
- * The `game_notebook` tool (docs/game-notebook.md): the one way a crewmate reads
+ * The `game_notebook` tool (docs/game-notebook.md): the one way a helper reads
  * and changes what its game's notebook says. It always answers from the game's
- * own folder, never from the crewmate's working copy.
+ * own folder, never from the helper's working copy.
  */
 
 export const GAME_NOTEBOOK_TOOL_NAME = "game_notebook";
@@ -23,16 +23,16 @@ export type GameNotebookBinding = (input: GameNotebookInput) => Promise<string>;
 
 /** The brief's one line in a game: its pages by name, or that there are none yet. */
 export function renderBriefGameNotebook(areas: readonly string[]): string {
-  // i18n-exempt: a crewmate's brief, served to a model
+  // i18n-exempt: a helper's brief, served to a model
   const there = areas.length
     ? `This game's notebook has pages on: ${areas.join(", ")}. Before you build, read the ones your work touches with ${GAME_NOTEBOOK_TOOL_NAME}`
     : `This game's notebook is empty so far. ${GAME_NOTEBOOK_TOOL_NAME} writes it`;
-  // i18n-exempt: a crewmate's brief, served to a model
+  // i18n-exempt: a helper's brief, served to a model
   return `${there}. When the person decides something about how the game works, or you settle something the code cannot show, write it there in one plain sentence. Never edit \`.heygm/notebook/\` by hand. Name things the way players do: cooldown, range, area of effect, HP, XP, DPS, never a long phrase such as "wait before using again".`;
 }
 
 // i18n-exempt: a tool served to a model
-export const GAME_NOTEBOOK_TOOL = crewmateTool({
+export const GAME_NOTEBOOK_TOOL = helperTool({
   name: GAME_NOTEBOOK_TOOL_NAME,
   label: "Game notebook",
   description:

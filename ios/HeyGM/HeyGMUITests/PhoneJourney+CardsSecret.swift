@@ -2,14 +2,14 @@ import XCTest
 
 /// The cards-secret part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-4239 piece 4, the captain: "all macs windows and phone app in one build piece". Result: a task's ask to keep
+    /// The person: "all macs windows and phone app in one build piece". Result: a task's ask to keep
     /// a secret reaches the phone as HeyGM's own card with one masked field; the value typed there is kept in
     /// Secrets under the asked name and place, and the card goes. A Keep that cannot finish because what the card
     /// replaces changed on the computer leaves the card up with new passes, and the phone says why under it.
     /// Data: the real Secrets controller over disposable custody (`secrets-ready`), its kept calendar sign-in and an
     /// invented key. Completion: the computer's Secrets lists the replaced sign-in at version 3 and the asked secret at
     /// version 1, and no ask card is left.
-    /// INF-6265 piece 1: the card takes a reply for the crewmate that asked, never in a plain field beside the masked
+    /// The card takes a reply for the helper that asked, never in a plain field beside the masked
     /// one; Chat turns it to its thread with the caret in the thread's field, and the reply shows there.
     func testSecretAskKeptFromPhone() async throws {
         try await launchJoined()
@@ -64,7 +64,7 @@ extension PhoneJourney {
         picture("1-secret-ask-thread")
         tapOnPhone(app.buttons["thread-return"])
         XCTAssertTrue(back.waitForAbsence(timeout: 10), app.debugDescription)
-        // INF-5516's plan: the field sits under its secret's name, with its place beside it once; the visible
+        // A plan: the field sits under its secret's name, with its place beside it once; the visible
         // name and place are read once, as the field's own label.
         let place = try XCTUnwrap(asked["place"] as? String)
         XCTAssertTrue(field.label.contains(place), field.label)

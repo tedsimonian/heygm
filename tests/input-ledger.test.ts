@@ -12,7 +12,7 @@ import {
 } from "../scripts/evals/inputLedger.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
-// Intent: INF-13056's approved plan, part efficiency-ledger - the tools-or-commands comparison says
+// Intent: An approved plan, part efficiency-ledger - the tools-or-commands comparison says
 // where each arm's input goes and judges efficiency by a fixed rule: commands pass on a runtime only
 // when the mean per-case difference in input per trial, commands minus tools, has a 95% interval
 // wholly below zero. The expected readings are the plan's own, read by its prototype scripts.
@@ -26,7 +26,7 @@ const recorded = JSON.parse(readFileSync(join(fixtures, "recorded-rounds.json"),
 >;
 
 describe("the efficiency rule", () => {
-  it("fails commands on INF-12308's Codex round, reading the plan's difference and interval", () => {
+  it("fails commands on HGM-12308's Codex round, reading the plan's difference and interval", () => {
     const reading = efficiencyVerdict(recorded.codex.cases);
     expect(reading.verdict).toBe("fail");
     expect(reading.cases).toBe(21);
@@ -38,7 +38,7 @@ describe("the efficiency rule", () => {
     ]);
   });
 
-  it("fails commands on INF-11344's Claude round, reading the plan's difference and interval", () => {
+  it("fails commands on HGM-11344's Claude round, reading the plan's difference and interval", () => {
     const reading = efficiencyVerdict(recorded.claude.cases);
     expect(reading.verdict).toBe("fail");
     expect(reading.cases).toBe(48);
@@ -86,7 +86,7 @@ describe("the efficiency rule", () => {
 });
 
 describe("the input ledger", () => {
-  // One recorded case, planFit's fit-already-built on INF-11344's Claude round, its texts replaced by
+  // One recorded case, planFit's fit-already-built on an earlier task's Claude round, its texts replaced by
   // as many characters: a tools trial whose answers do not line up with its tool results, and two
   // commands trials, the first with a refused line.
   const cases = readRound(join(fixtures, "round"), new Set(["0", "1", "2"]));
@@ -144,7 +144,7 @@ describe("the input ledger", () => {
   });
 });
 
-// Intent: INF-13677's approved plan, part gate-counts-real-cost - the ledger also says what each
+// Intent: An approved plan, part gate-counts-real-cost - the ledger also says what each
 // trial's output was written for and what the trial costs at list prices, and neither is judged. The
 // fixture is the recorded case above, with the model its round ran on and, where a test says so, one
 // answer's outcome.

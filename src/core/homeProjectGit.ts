@@ -27,7 +27,7 @@ export function homeProjectWorkspace(
 
 export function openHomeProjectGit(app: HostAppInfo, paths: AppPaths, forgeSignIns: ForgeSignIns) {
   // Every child's git reaches a host the app signs in to through the app's
-  // git endpoint, which alone adds the sign-in (docs/forge.md, "Crew git
+  // git endpoint, which alone adds the sign-in (docs/forge.md, "Studio git
   // through the app"); opened before any child starts.
   return openGitRoute({
     dir: paths.gitEndpointDir,
@@ -45,7 +45,7 @@ export function attachHomeProjectGit(
   tasks: TaskService,
   repos: RepoRegistry,
 ) {
-  // What a task's push may move (docs/forge.md, "Crew git through the app"):
+  // What a task's push may move (docs/forge.md, "Studio git through the app"):
   // its recorded branch and each branch it named through the app by
   // opening a change from it; a closed task's key opens nothing.
   gitRoute.attach({

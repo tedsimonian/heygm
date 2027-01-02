@@ -1,6 +1,6 @@
 import Foundation
 
-/// The first-run record read from `inf:app:first-run` (INF-9573; docs/first-launch.md).
+/// The first-run record read from `gm:app:first-run` (docs/first-launch.md).
 public struct PhoneFirstRun: Decodable, Equatable, Sendable {
     public let gateOpen: Bool
     public let greetingState: String?

@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { type AskLine, askLinesOf, askPageOf, boardAsksOf } from "./boardAsks";
 
 /**
- * The task board's Your asks rows (./boardAsks.ts; INF-16976's approved
+ * The task board's Your asks rows (./boardAsks.ts; an earlier task's approved
  * plan, part 1: "Closed tasks fold into one 'N done' line that Enter opens;
  * a merged task not in effect keeps its own line", "Project chip and tag
  * keep an ask when one task passes; Find also matches its words", "ten asks
@@ -20,7 +20,7 @@ import { type AskLine, askLinesOf, askPageOf, boardAsksOf } from "./boardAsks";
 function task(overrides: Partial<PanelTaskRow> & { id: string }): PanelTaskRow {
   return {
     key: overrides.id.toUpperCase(),
-    projectId: "proj-fm",
+    projectId: "proj-gm",
     parentId: null,
     kind: "work",
     title: `Task ${overrides.id}`,
@@ -131,18 +131,18 @@ describe("Your asks' rows", () => {
 
   it("keeps an ask when one of its tasks passes the project chip or the tag, and Find matches its words", () => {
     const tasks = [
-      task({ id: "fm", projectId: "proj-fm", tags: [{ id: "tag-ui", name: "ui", by: "captain" }] }),
+      task({ id: "gm", projectId: "proj-gm", tags: [{ id: "tag-ui", name: "ui", by: "person" }] }),
       task({ id: "web", projectId: "proj-web" }),
     ] as PanelTaskRow[];
     const answer = read([
-      ask("both", 2, ["fm", "web"], "Make the export button bigger"),
+      ask("both", 2, ["gm", "web"], "Make the export button bigger"),
       ask("web-only", 1, ["web"], "Refresh the landing page"),
     ]);
 
     const ids = (filter: Parameters<typeof boardAsksOf>[2]) =>
       boardAsksOf(answer, board(tasks), filter).map((row) => row.ask.id);
 
-    expect(ids({ query: "", projectId: "proj-fm" })).toEqual(["both"]);
+    expect(ids({ query: "", projectId: "proj-gm" })).toEqual(["both"]);
     expect(ids({ query: "", projectId: "proj-web" })).toEqual(["both", "web-only"]);
     expect(ids({ query: "", projectId: null, tag: "tag-ui" })).toEqual(["both"]);
     expect(ids({ query: "export button", projectId: null })).toEqual(["both"]);

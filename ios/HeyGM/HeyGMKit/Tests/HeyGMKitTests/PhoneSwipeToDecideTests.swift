@@ -5,7 +5,7 @@ import Testing
 @Suite struct PhoneSwipeToDecideTests {
     private func makeCard(
         id: String = "card-1",
-        author: String = "crewmate",
+        author: String = "helper",
         actions: [PhoneJSON] = [],
         noteDoneLabel: String? = nil,
         isPast: Bool = false,
@@ -46,7 +46,7 @@ import Testing
         return .object(obj)
     }
 
-    /// The captain: "when i'm looking at the chat thread of a card, swipe cannot trigger the same decision actions." The
+    /// The person: "when i'm looking at the chat thread of a card, swipe cannot trigger the same decision actions." The
     /// thread's foot shows the face's choices, so a throw there presses what a throw on the face presses.
     @Test func throwFromTheThreadPressesTheSameChoicesAsTheFace() throws {
         let approve = action("approve", label: "Approve and build", default: true)
@@ -139,7 +139,7 @@ import Testing
         #expect(PhoneSwipeSide.towardOther.stampRotationDegrees(rightToLeft: true) == -8)
     }
 
-    /// Real merge card shape from crewmateCards.ts: Discard carries `danger: true` alone (no `variant: "danger"`).
+    /// Real merge card shape from helperCards.ts: Discard carries `danger: true` alone (no `variant: "danger"`).
     @Test func mergeCardWithDiscardOpensOneRowRedMenuOnOtherSide() throws {
         let discard = action("discard", label: "Discard", declines: true, danger: true)
         let merge = action("merge", label: "Merge", default: true, effect: .object(["kind": .string("merge")]))
@@ -222,7 +222,7 @@ import Testing
             == .pressAction(abandon))
     }
 
-    /// #426, "Critique on plan cards", and the captain's choice to send a critiqued plan away until its critique is in:
+    /// #426, "Critique on plan cards", and the person's choice to send a critiqued plan away until its critique is in:
     /// a tap on Critique flies the card down as any other button does; the plan's own buttons keep their ways.
     @Test func critiqueTapFliesTheCardDown() throws {
         let abandon = action("abandon", label: "Abandon", declines: true)
@@ -242,7 +242,7 @@ import Testing
         #expect(PhoneSwipeDecision.resolve(card, side: .towardOther, state: PhoneSwipeCardState()) == .putAside)
     }
 
-    /// INF-14163: a live note's Done or Got it takes no press until the card's body is revealed at its drawn height, so a
+    /// A live note's Done or Got it takes no press until the card's body is revealed at its drawn height, so a
     /// throw toward it resists until then; the minus reads nothing from the body, so a throw away still puts it aside.
     @Test func undrawnNoteResistsItsButtonAndStillPutsAside() throws {
         let card = try makeCard(actions: [], noteDoneLabel: "Got it")
@@ -312,7 +312,7 @@ import Testing
             ]))
     }
 
-    /// Formal verification — Bounded check for INF-9611 Rule 1:
+    /// Formal verification — Bounded check for an earlier task Rule 1:
     /// "A throw alone sends only a choice that a tap on the same card could send at that moment,
     /// and never one marked danger; a menu row sends exactly what a tap on its button sends."
     /// Exhaustively checks all 1-, 2-, and 3-action ordered combinations from 7 distinct action kinds
@@ -343,7 +343,7 @@ import Testing
                        expectedDanger: false, expectedOnMac: false, expectedSecret: false),
             ActionSpec(tag: "no", isDefault: false, declines: true, dangerFlag: false, variant: "ghost", effect: nil,
                        expectedDanger: false, expectedOnMac: false, expectedSecret: false),
-            // Real crewmateCards.ts Discard carries only `danger: true` (no variant).
+            // Real helperCards.ts Discard carries only `danger: true` (no variant).
             ActionSpec(tag: "danger-flag", isDefault: false, declines: true, dangerFlag: true, variant: nil, effect: nil,
                        expectedDanger: true, expectedOnMac: false, expectedSecret: false),
             // Separate variant-only danger ensures breaking either half of isDanger fails.
@@ -477,7 +477,7 @@ import Testing
         #expect(checkedCases == 67_072)
     }
 
-    /// Formal verification — Bounded check for INF-9611 Rule 2:
+    /// Formal verification — Bounded check for an earlier task Rule 2:
     /// "A held choice is sent at most once, and never after Undo, after its card changed,
     /// or after the phone lost its computer."
     @Test func formalRule2HeldChoiceAtMostOnceAndCancellationBoundedCheck() {

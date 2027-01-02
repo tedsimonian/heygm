@@ -24,13 +24,13 @@ import { bundleForElectron } from "../../../tests/helpers/electronBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { encodeClaudeProjectDir } from "../claude/claudeTranscript";
 import { DISPLAY_KEY_BYTES, xauthority } from "../displayKey";
-import { lockFolder, processAlive } from "../helper/lock";
 import { openDatabase } from "../storage/db";
 import { acquireMoveLock, moveLockHeld, moveLockPathFor } from "../storage/moveLock";
 import { isProfileRetired } from "../storage/retiredProfile";
 import { recordStartAtLogin } from "../storage/startAtLoginRecord";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import { lockFolder, processAlive } from "../workMode/lock";
 import { seedProject } from "../workspace/seedProject";
 import { copyTree } from "./copy";
 import { dueMove, type FolderMove, holdsSavedWork, stagedFolderFor, stagedFolders } from "./due";
@@ -87,52 +87,52 @@ type World = {
 };
 
 /**
- * An older app's folder as Firstmate 3000 leaves it: a database whose newest
+ * An older app's folder as GM 3000 leaves it: a database whose newest
  * rows are still in its write-ahead log, a project cloned into the folder
  * with a working copy, a working copy of a project kept outside, a link the
  * app makes to a working copy's skills, private sign-in files, the
  * background work's record, a working copy the work keeps for its home
- * (docs/helper.md, "Its working copies"), a Claude session started in each
+ * (docs/work-mode.md, "Its working copies"), a Claude session started in each
  * working copy, and start at login on.
  */
 function olderFolder(): World {
-  const base = realpathSync(scratchDir("fm-folder-move-"));
+  const base = realpathSync(scratchDir("gm-folder-move-"));
   const appData = join(base, "Application Support");
-  const from = join(appData, "firstmate-3000");
+  const from = join(appData, "gm-3000");
   const to = join(appData, "heygm");
   const outside = repo(join(base, "code", "outside"));
   const claude = join(base, ".claude");
   mkdirSync(from, { recursive: true });
 
   const inFleet = repo(join(from, "fleet", "inside"));
-  git(inFleet, "worktree", "add", "-q", "-b", "fm/task-one", join(from, "worktrees", "one"));
-  git(outside, "worktree", "add", "-q", "-b", "fm/task-two", join(from, "worktrees", "two"));
+  git(inFleet, "worktree", "add", "-q", "-b", "heygm/task-one", join(from, "worktrees", "one"));
+  git(outside, "worktree", "add", "-q", "-b", "heygm/task-two", join(from, "worktrees", "two"));
   symlinkSync(outside, join(from, "fleet", "outside"));
   mkdirSync(join(from, "worktrees", "one", ".claude", "skills", "tidy"), { recursive: true });
-  mkdirSync(join(from, "crewmates", "one", "sessions", "project-skills", "skills"), {
+  mkdirSync(join(from, "helpers", "one", "sessions", "project-skills", "skills"), {
     recursive: true,
   });
   symlinkSync(
     join(from, "worktrees", "one", ".claude", "skills", "tidy"),
-    join(from, "crewmates", "one", "sessions", "project-skills", "skills", "tidy"),
+    join(from, "helpers", "one", "sessions", "project-skills", "skills", "tidy"),
   );
-  writeFileSync(join(from, "crewmates", "one", "sessions", "pi.jsonl"), '{"type":"session"}\n');
+  writeFileSync(join(from, "helpers", "one", "sessions", "pi.jsonl"), '{"type":"session"}\n');
   mkdirSync(join(from, "accounts", "codex", "a1"), { recursive: true, mode: 0o700 });
   chmodSync(join(from, "accounts"), 0o700);
   writeFileSync(join(from, "accounts", "codex", "a1", "auth.json"), "{}\n", { mode: 0o600 });
-  mkdirSync(join(from, "work", "app", "Firstmate 3000.app"), { recursive: true });
+  mkdirSync(join(from, "work", "app", "GM 3000.app"), { recursive: true });
   writeFileSync(
     join(from, "work", "installed.json"),
     JSON.stringify({
       version: 1,
-      app: join(from, "work", "app", "Firstmate 3000.app"),
+      app: join(from, "work", "app", "GM 3000.app"),
       service: { label: "x", file: "/elsewhere/x.plist" },
     }),
   );
   // The work's bare clone of a project and a task's working copy of it, three levels down.
   const workClone = join(from, "work", "repos", "0123456789abcdef");
   git(from, "clone", "-q", "--bare", outside, workClone);
-  git(workClone, "worktree", "add", "-q", "-b", "fm/task-three", join(from, WORK_COPY));
+  git(workClone, "worktree", "add", "-q", "-b", "heygm/task-three", join(from, WORK_COPY));
   writeFileSync(join(from, "update-channel.json"), '{"schemaVersion":1,"channel":"stable"}\n');
   recordStartAtLogin(from, true);
 
@@ -144,7 +144,7 @@ function olderFolder(): World {
   // passes a thousand pages, before a pragma set after them could stop it.
   const build = join(base, "build");
   mkdirSync(build);
-  const firstView = new Database(join(build, "firstmate.db"));
+  const firstView = new Database(join(build, "gm.db"));
   firstView.pragma("journal_mode = WAL");
   firstView.exec("BEGIN");
   firstView.prepare("SELECT count(*) FROM sqlite_master").get();
@@ -157,7 +157,7 @@ function olderFolder(): World {
     repoId: "r-inside",
     repoDir: inFleet,
     worktreeDir: join(from, "worktrees", "one"),
-    sessionFile: join(from, "crewmates", "one", "sessions", "pi.jsonl"),
+    sessionFile: join(from, "helpers", "one", "sessions", "pi.jsonl"),
     status: "idle",
   });
   seedTask(tasks, {
@@ -168,8 +168,8 @@ function olderFolder(): World {
     status: "idle",
   });
   db.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)").run(
-    "firstmate-session-file",
-    JSON.stringify(join(from, "firstmate", "sessions", "rolling.jsonl")),
+    "gm-session-file",
+    JSON.stringify(join(from, "gm", "sessions", "rolling.jsonl")),
   );
   for (const name of readdirSync(build)) copyFileSync(join(build, name), join(from, name));
   firstView.close();
@@ -194,7 +194,7 @@ function olderFolder(): World {
 }
 
 function rows(dir: string, sql: string): unknown[] {
-  const db = new Database(join(dir, "firstmate.db"), { readonly: true });
+  const db = new Database(join(dir, "gm.db"), { readonly: true });
   try {
     return db.prepare(sql).all();
   } finally {
@@ -203,11 +203,11 @@ function rows(dir: string, sql: string): unknown[] {
 }
 
 describe("the one-time move of a data folder", () => {
-  it("never wakes for Firstmate 3000's own folders", () => {
+  it("never wakes for GM 3000's own folders", () => {
     const world = olderFolder();
-    expect(dueMove({ appData: world.appData, spelling: "fm", flavor: "release" })).toBeNull();
-    expect(dueMove({ appData: world.appData, spelling: "inf", flavor: "dev" })).toBeNull();
-    expect(dueMove({ appData: world.appData, spelling: "inf", flavor: "release" })).toEqual(
+    expect(dueMove({ appData: world.appData, spelling: "gm", flavor: "release" })).toBeNull();
+    expect(dueMove({ appData: world.appData, spelling: "gm", flavor: "dev" })).toBeNull();
+    expect(dueMove({ appData: world.appData, spelling: "gm", flavor: "release" })).toEqual(
       world.move,
     );
   });
@@ -216,8 +216,8 @@ describe("the one-time move of a data folder", () => {
     const world = olderFolder();
     const { from, to } = world;
     // The work is only in the log the older app left: the main file alone has none of it.
-    const mainOnly = join(scratchDir("fm-folder-move-main-"), "firstmate.db");
-    copyFileSync(join(from, "firstmate.db"), mainOnly);
+    const mainOnly = join(scratchDir("gm-folder-move-main-"), "gm.db");
+    copyFileSync(join(from, "gm.db"), mainOnly);
     const bare = new Database(mainOnly, { readonly: true });
     expect(
       bare.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name = 'tasks'").get(),
@@ -250,7 +250,7 @@ describe("the one-time move of a data folder", () => {
         id: "one",
         repo_dir: join(to, "fleet", "inside"),
         worktree_dir: join(to, "worktrees", "one"),
-        session_file: join(to, "crewmates", "one", "sessions", "pi.jsonl"),
+        session_file: join(to, "helpers", "one", "sessions", "pi.jsonl"),
       },
       {
         id: "two",
@@ -260,11 +260,11 @@ describe("the one-time move of a data folder", () => {
       },
     ]);
     expect(rows(to, "SELECT path FROM repos")).toEqual([{ path: join(to, "fleet", "inside") }]);
-    expect(rows(to, "SELECT value FROM settings WHERE key = 'firstmate-session-file'")).toEqual([
-      { value: JSON.stringify(join(to, "firstmate", "sessions", "rolling.jsonl")) },
+    expect(rows(to, "SELECT value FROM settings WHERE key = 'gm-session-file'")).toEqual([
+      { value: JSON.stringify(join(to, "gm", "sessions", "rolling.jsonl")) },
     ]);
     expect(git(join(to, "worktrees", "one"), "rev-parse", "--abbrev-ref", "HEAD")).toBe(
-      "fm/task-one",
+      "heygm/task-one",
     );
     expect(git(join(to, "fleet", "inside"), "worktree", "list")).toContain(
       join(to, "worktrees", "one"),
@@ -272,18 +272,18 @@ describe("the one-time move of a data folder", () => {
     expect(git(world.outside, "worktree", "list")).toContain(join(to, "worktrees", "two"));
     expect(git(join(to, "worktrees", "two"), "status", "--porcelain")).toBe("");
     expect(
-      readlinkSync(join(to, "crewmates", "one", "sessions", "project-skills", "skills", "tidy")),
+      readlinkSync(join(to, "helpers", "one", "sessions", "project-skills", "skills", "tidy")),
     ).toBe(join(to, "worktrees", "one", ".claude", "skills", "tidy"));
     expect(readlinkSync(join(to, "fleet", "outside"))).toBe(world.outside);
     expect(JSON.parse(readFileSync(join(to, "work", "installed.json"), "utf8")).app).toBe(
-      join(to, "work", "app", "Firstmate 3000.app"),
+      join(to, "work", "app", "GM 3000.app"),
     );
     expect(statSync(join(to, "accounts")).mode & 0o777).toBe(0o700);
     expect(statSync(join(to, "accounts", "codex", "a1", "auth.json")).mode & 0o777).toBe(0o600);
     // The newer install's channel marker is the one kept.
     expect(readFileSync(join(to, "update-channel.json"), "utf8")).toContain('"alpha"');
     // Claude's sessions, under the new working copies' names, beside the old:
-    // the home's own and the work's (INF-283).
+    // the home's own and the work's.
     const projects = join(world.claude, "projects");
     for (const { copy, file } of CLAUDE_SESSIONS)
       for (const folder of [to, from])
@@ -298,11 +298,11 @@ describe("the one-time move of a data folder", () => {
     expect(stagedFolders(to)).toEqual([]);
     expect(moveLockHeld(moveLockPathFor(from))).toBe(false);
     expect(readMoveRecord(to)).toMatchObject({ state: "done", from, to });
-    expect(dueMove({ appData: world.appData, spelling: "inf", flavor: "release" })).toBeNull();
+    expect(dueMove({ appData: world.appData, spelling: "gm", flavor: "release" })).toBeNull();
     expect(await runMove(world.move, world.deps)).toEqual({ kind: "nothing" });
   });
 
-  // INF-15854: on Linux the app data folder of a run with no window and its work folder each keep
+  // On Linux the app data folder of a run with no window and its work folder each keep
   // the key to a display of the app's own, which its next start makes again, and a start that
   // ended before removing its part file leaves the key under that name too. The move leaves both
   // behind as the app's own keys (docs/saved-data-compatibility.md, "The one-time move"), and
@@ -323,7 +323,7 @@ describe("the one-time move of a data folder", () => {
     const folders = [
       { at: "", keys: true },
       { at: "work", keys: true },
-      { at: join("crewmates", "one"), keys: false },
+      { at: join("helpers", "one"), keys: false },
     ];
     for (const { at } of folders)
       for (const { name } of displayNames) writeKey(join(world.from, at, name));
@@ -341,7 +341,7 @@ describe("the one-time move of a data folder", () => {
 
   it("counts no display key or part file beside one as saved work", () => {
     for (const { name, key } of displayNames) {
-      const dir = scratchDir("fm-folder-move-display-");
+      const dir = scratchDir("gm-folder-move-display-");
       writeKey(join(dir, name));
       expect(holdsSavedWork(dir), name).toBe(!key);
     }
@@ -377,9 +377,9 @@ describe("the one-time move of a data folder", () => {
   it("rewrites paths stored by either name of the folder, where a link lies on the way", async () => {
     const world = olderFolder();
     // The app reaches its folder through a link; everything stored names the resolved path.
-    const alias = join(realpathSync(scratchDir("fm-folder-move-alias-")), "home");
+    const alias = join(realpathSync(scratchDir("gm-folder-move-alias-")), "home");
     symlinkSync(world.base, alias);
-    const from = join(alias, "Application Support", "firstmate-3000");
+    const from = join(alias, "Application Support", "gm-3000");
     const to = join(alias, "Application Support", "heygm");
     expect(await runMove({ from, to }, world.deps)).toMatchObject({ kind: "moved" });
     expect(rows(to, "SELECT worktree_dir FROM tasks ORDER BY id")).toEqual([
@@ -405,8 +405,8 @@ describe("the one-time move of a data folder", () => {
 
   it("asks when both folders hold work, and keeps or brings as the person chose", async () => {
     const kept = olderFolder();
-    mkdirSync(join(kept.to, "crewmates"), { recursive: true });
-    writeFileSync(join(kept.to, "firstmate.db"), "");
+    mkdirSync(join(kept.to, "helpers"), { recursive: true });
+    writeFileSync(join(kept.to, "gm.db"), "");
     expect(await runMove(kept.move, kept.deps)).toMatchObject({
       kind: "ask",
       from: { path: kept.from },
@@ -414,15 +414,15 @@ describe("the one-time move of a data folder", () => {
     });
     expect(await runMove(kept.move, kept.deps, "keep")).toEqual({ kind: "kept" });
     expect(isProfileRetired(kept.from)).toBe(false);
-    expect(dueMove({ appData: kept.appData, spelling: "inf", flavor: "release" })).toBeNull();
+    expect(dueMove({ appData: kept.appData, spelling: "gm", flavor: "release" })).toBeNull();
 
     const brought = olderFolder();
-    mkdirSync(join(brought.to, "crewmates", "mine"), { recursive: true });
+    mkdirSync(join(brought.to, "helpers", "mine"), { recursive: true });
     expect(await runMove(brought.move, brought.deps, "bring")).toMatchObject({ kind: "moved" });
     const record = readMoveRecord(brought.to);
     expect(record?.setAside).toBeDefined();
-    expect(existsSync(join(record?.setAside ?? "", "crewmates", "mine"))).toBe(true);
-    expect(existsSync(join(brought.to, "crewmates", "mine"))).toBe(false);
+    expect(existsSync(join(record?.setAside ?? "", "helpers", "mine"))).toBe(true);
+    expect(existsSync(join(brought.to, "helpers", "mine"))).toBe(false);
   });
 
   it("takes an interrupted copy away and leaves both folders as they were", async () => {
@@ -477,7 +477,7 @@ describe("the one-time move of a data folder", () => {
     expect(existsSync(world.to)).toBe(false);
   });
 
-  // INF-967's accepted plan: a clone is checked by its size and time, so a
+  // An accepted plan: a clone is checked by its size and time, so a
   // file the older app changed after its clone must still stop the move.
   it.runIf(process.platform === "darwin")(
     "refuses a cloned file that changed during the copy, before anything changes",
@@ -512,7 +512,7 @@ describe("the one-time move of a data folder", () => {
     },
   );
 
-  // INF-967's accepted plan: a file written byte by byte is the one copy that
+  // An accepted plan: a file written byte by byte is the one copy that
   // can silently differ, so its bytes are checked even when its size and time agree.
   it("refuses a written file whose bytes differ though its size and time agree", async () => {
     const world = olderFolder();
@@ -538,7 +538,7 @@ describe("the one-time move of a data folder", () => {
     expect(existsSync(world.to)).toBe(false);
   });
 
-  // INF-967's accepted plan: the warm pool's spare working copies land one at
+  // An accepted plan: the warm pool's spare working copies land one at
   // a time, so the bar moves as each one is copied.
   it("copies each spare working copy of the warm pool as a unit of its own", async () => {
     const world = olderFolder();
@@ -615,11 +615,11 @@ describe("the one-time move of a data folder", () => {
     expect(statSync(join(world.to, "worktree-pool", "0123abcd")).mode & 0o7777).toBe(0o750);
   });
 
-  // INF-967's accepted plan: "Quit, continue later" while the move counts, copies or checks
+  // An accepted plan: "Quit, continue later" while the move counts, copies or checks
   // leaves nothing changed, and the next launch starts the move again.
   it("stops when asked before its copy is checked, puts the app's own work back, and moves on the next launch", async () => {
     const world = olderFolder();
-    mkdirSync(join(world.to, "crewmates", "mine"), { recursive: true });
+    mkdirSync(join(world.to, "helpers", "mine"), { recursive: true });
     for (const phase of ["checking", "copying", "verifying"] as const) {
       const stop = new AbortController();
       const outcome = await runMove(
@@ -643,8 +643,8 @@ describe("the one-time move of a data folder", () => {
         },
       });
       expect(stagedFolders(world.to)).toEqual([]);
-      expect(readdirSync(dirname(world.to)).sort()).toEqual(["firstmate-3000", "heygm"]);
-      expect(existsSync(join(world.to, "crewmates", "mine"))).toBe(true);
+      expect(readdirSync(dirname(world.to)).sort()).toEqual(["gm-3000", "heygm"]);
+      expect(existsSync(join(world.to, "helpers", "mine"))).toBe(true);
       expect(isProfileRetired(world.from)).toBe(false);
       expect(moveLockHeld(moveLockPathFor(world.from))).toBe(false);
     }
@@ -652,14 +652,14 @@ describe("the one-time move of a data folder", () => {
     expect(await runMove(world.move, world.deps, "bring")).toMatchObject({ kind: "moved" });
   });
 
-  // INF-3307 audit: "A folder move killed mid-copy loses the only pointer to the saved work".
+  // An earlier task audit: "A folder move killed mid-copy loses the only pointer to the saved work".
   // A launch that brings the older work sets this app's own work aside before it copies,
   // and only the checked copy's record names where it went; a launch killed mid-copy
   // leaves that folder named by nothing. The next launch puts it back and asks again.
   /** Brings the older work under a launch killed mid-copy, leaving the disk as it stopped. */
   async function killedMidCopy(world: ReturnType<typeof olderFolder>): Promise<void> {
-    mkdirSync(join(world.to, "crewmates", "mine"), { recursive: true });
-    writeFileSync(join(world.to, "crewmates", "mine", "notes.md"), "my own work\n");
+    mkdirSync(join(world.to, "helpers", "mine"), { recursive: true });
+    writeFileSync(join(world.to, "helpers", "mine", "notes.md"), "my own work\n");
     // The killed launch: a process that is gone now, its locks left behind.
     const gone = spawnSync("true").pid;
     expect(processAlive(gone)).toBe(false);
@@ -690,21 +690,21 @@ describe("the one-time move of a data folder", () => {
     const world = olderFolder();
     await killedMidCopy(world);
 
-    expect(dueMove({ appData: world.appData, spelling: "inf", flavor: "release" })).toEqual(
+    expect(dueMove({ appData: world.appData, spelling: "gm", flavor: "release" })).toEqual(
       world.move,
     );
     expect(await runMove(world.move, world.deps)).toMatchObject({ kind: "ask" });
-    expect(readFileSync(join(world.to, "crewmates", "mine", "notes.md"), "utf8")).toBe(
+    expect(readFileSync(join(world.to, "helpers", "mine", "notes.md"), "utf8")).toBe(
       "my own work\n",
     );
     expect(await runMove(world.move, world.deps, "bring")).toMatchObject({ kind: "moved" });
     const record = readMoveRecord(world.to);
-    expect(
-      readFileSync(join(record?.setAside ?? "", "crewmates", "mine", "notes.md"), "utf8"),
-    ).toBe("my own work\n");
+    expect(readFileSync(join(record?.setAside ?? "", "helpers", "mine", "notes.md"), "utf8")).toBe(
+      "my own work\n",
+    );
   });
 
-  // INF-3307 review: a reinstall after the kill writes its channel marker into a fresh
+  // An earlier task review: a reinstall after the kill writes its channel marker into a fresh
   // folder; the work set aside still comes back, keeping the newer marker.
   it("puts the app's own work back past the channel marker a reinstall wrote after the kill", async () => {
     const world = olderFolder();
@@ -713,13 +713,13 @@ describe("the one-time move of a data folder", () => {
     writeFileSync(join(world.to, "update-channel.json"), '{"schemaVersion":1,"channel":"alpha"}\n');
 
     expect(await runMove(world.move, world.deps)).toMatchObject({ kind: "ask" });
-    expect(readFileSync(join(world.to, "crewmates", "mine", "notes.md"), "utf8")).toBe(
+    expect(readFileSync(join(world.to, "helpers", "mine", "notes.md"), "utf8")).toBe(
       "my own work\n",
     );
     expect(readFileSync(join(world.to, "update-channel.json"), "utf8")).toContain('"alpha"');
   });
 
-  // The review of INF-5409: the profile a refused launch keeps for the copy that shows the person a
+  // The review of an earlier task: the profile a refused launch keeps for the copy that shows the person a
   // word, and its record, are the app's own helper state, never saved work: a fresh folder holding
   // them still takes the older work without a question, carries them as they are, and copies none
   // of the older folder's; and the work a killed launch set aside comes back past them.
@@ -752,7 +752,7 @@ describe("the one-time move of a data folder", () => {
 
   it("asks and sets the app's own work aside whole, word's profile and all, when it also holds work", async () => {
     const world = olderFolder();
-    mkdirSync(join(world.to, "crewmates", "mine"), { recursive: true });
+    mkdirSync(join(world.to, "helpers", "mine"), { recursive: true });
     wordState(world.to, "word-profile-New456", "newer");
     expect(await runMove(world.move, world.deps)).toMatchObject({ kind: "ask" });
     expect(await runMove(world.move, world.deps, "bring")).toMatchObject({ kind: "moved" });
@@ -772,7 +772,7 @@ describe("the one-time move of a data folder", () => {
     wordState(world.to, "word-profile-New456", "newer");
 
     expect(await runMove(world.move, world.deps)).toMatchObject({ kind: "ask" });
-    expect(readFileSync(join(world.to, "crewmates", "mine", "notes.md"), "utf8")).toBe(
+    expect(readFileSync(join(world.to, "helpers", "mine", "notes.md"), "utf8")).toBe(
       "my own work\n",
     );
     expect(readFileSync(join(world.to, "word-profile-Set789", "kept"), "utf8")).toBe("set aside");
@@ -795,7 +795,7 @@ describe("the one-time move of a data folder", () => {
     // Made by a launch that then stopped: its own staged folder, named for it.
     expect(await stageMove(world.move, { ...world.deps, pid: process.ppid })).toBeNull();
     expect(readMoveRecord(stagedFolderFor(world.to, process.ppid))?.state).toBe("verified");
-    expect(dueMove({ appData: world.appData, spelling: "inf", flavor: "release" })).toEqual(
+    expect(dueMove({ appData: world.appData, spelling: "gm", flavor: "release" })).toEqual(
       world.move,
     );
     const copy = vi.fn();
@@ -813,7 +813,7 @@ describe("the one-time move of a data folder", () => {
     // As a crash right after the rename leaves it: outside links not yet changed.
     for (const change of record.outside ?? []) writeFileSync(change.path, change.before);
     writeMoveRecord(world.to, { ...record, state: "committed" });
-    expect(dueMove({ appData: world.appData, spelling: "inf", flavor: "release" })).toEqual(
+    expect(dueMove({ appData: world.appData, spelling: "gm", flavor: "release" })).toEqual(
       world.move,
     );
     expect(await runMove(world.move, world.deps)).toMatchObject({ kind: "moved" });
@@ -858,7 +858,7 @@ describe("the one-time move of a data folder", () => {
     });
 
     const newer = olderFolder();
-    const db = new Database(join(newer.from, "firstmate.db"));
+    const db = new Database(join(newer.from, "gm.db"));
     db.prepare("INSERT INTO schema_migrations (version) VALUES (100000)").run();
     db.close();
     expect(await runMove(newer.move, newer.deps)).toEqual({
@@ -870,18 +870,18 @@ describe("the one-time move of a data folder", () => {
   });
 
   /**
-   * INF-5226: an app started from the copy kept inside its own folder (the
+   * An app started from the copy kept inside its own folder (the
    * work's `work/app`) froze once Bring set that folder aside, since its
    * next page could not find the app's helper programs; the work's background
    * run, kept there too, would stop the same way. Bring refuses instead.
    */
   it("refuses to set its own folder aside while HeyGM runs from inside it, and changes nothing", async () => {
     const own = (world: World) => {
-      mkdirSync(join(world.to, "crewmates", "mine"), { recursive: true });
-      writeFileSync(join(world.to, "firstmate.db"), "");
+      mkdirSync(join(world.to, "helpers", "mine"), { recursive: true });
+      writeFileSync(join(world.to, "gm.db"), "");
     };
     const unchanged = (world: World) => {
-      expect(existsSync(join(world.to, "crewmates", "mine"))).toBe(true);
+      expect(existsSync(join(world.to, "helpers", "mine"))).toBe(true);
       expect(readdirSync(world.appData).filter((name) => name.includes("set-aside"))).toEqual([]);
       expect(stagedFolders(world.to)).toEqual([]);
       expect(isProfileRetired(world.from)).toBe(false);
@@ -914,17 +914,17 @@ describe("the one-time move of a data folder", () => {
   });
 
   /**
-   * INF-295 (found in INF-276): a restart that stops Firstmate 3000's window
+   * An earlier task (found in an earlier task): a restart that stops GM 3000's window
    * without a quit leaves its SingletonLock naming the window's process, and
    * after the restart that number may belong to any process, another user's
    * included. Every process a lock written before this computer last started
    * could name ended with that start, so the window is gone and the move goes on.
    */
-  it("moves when Firstmate 3000's window lock was left before this computer last started", async () => {
+  it("moves when GM 3000's window lock was left before this computer last started", async () => {
     const world = olderFolder();
     const lock = join(world.from, "SingletonLock");
     const beforeStart = new Date(Date.now() - uptime() * 1000 - 15 * 60 * 1000);
-    // The system's first process: running now, and never Firstmate 3000's window.
+    // The system's first process: running now, and never GM 3000's window.
     expect(processAlive(1)).toBe(true);
     symlinkSync(`${hostname()}-1`, lock);
     lutimesSync(lock, beforeStart, beforeStart);
@@ -935,7 +935,7 @@ describe("the one-time move of a data folder", () => {
 
 // An installed app keeps its code in app.asar, which Electron's own file reads
 // show as a folder; the move's check read it that way and stopped every later
-// start of a Mac that runs work (INF-49), and its Node copier fails on it the
+// start of a Mac that runs work, and its Node copier fails on it the
 // same way. Run inside Electron, both hold the file as a file.
 // An archive of one file and one link to it, as electron's asar packs them.
 function asarWithLink(): Buffer {

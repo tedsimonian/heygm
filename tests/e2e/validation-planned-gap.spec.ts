@@ -26,16 +26,16 @@ import {
 import { expectNoCard, showCard, shownCard } from "./stack";
 
 /**
- * INF-11899 part F, the captain's approved plan: a scenario no check can
- * reach goes to the captain as a gap with the plan, before any run; a run
+ * The person's approved plan: a scenario no check can
+ * reach goes to the person as a gap with the plan, before any run; a run
  * whose required scenario has neither live proof nor a gap request is held
  * from the proof read and its receipt says what passes; a later run carries
- * an unchanged scenario by reference. INF-17756: once a run sees that
+ * an unchanged scenario by reference. Once a run sees that
  * scenario fail, the click on the waiting gap card accepts nothing.
  *
  * Real: the repository and the task's working copy, the validation record
  * and its one writer, the report tool's receipt, the host-drawn gap panel
- * and the captain's chrome click. Stand-ins: the models (`plannedGap`) and
+ * and the person's chrome click. Stand-ins: the models (`plannedGap`) and
  * GitHub (`./githubStub.ts`), which the record never reaches.
  */
 

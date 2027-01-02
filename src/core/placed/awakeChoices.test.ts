@@ -6,7 +6,7 @@ import { AWAKE_QUARTER_MS, AwakeChoices, followWorkingComputers } from "./awakeC
 import { AwakeHold, type AwakePort } from "./stayAwake";
 
 /**
- * INF-14680 (from INF-14670's approved plan): standing directions decide
+ * An earlier task (from an approved plan): standing directions decide
  * whether a computer stays awake while it works, read when work starts and
  * again each local quarter hour only while the answer depends on the time;
  * none, unsure or a failure keeps the default of staying awake plugged in.
@@ -257,7 +257,7 @@ describe("asking for each working computer", () => {
     expect(run.port.holds).toBe(0);
   });
 
-  // INF-17219: the devices list no longer reads this line again on the next
+  // The devices list no longer reads this line again on the next
   // task write, so a line that moved is told even when the computer is silent.
   it("tells a line a new answer moved when that computer gives no reading back", async () => {
     const hears = { on: true };
@@ -285,7 +285,7 @@ describe("asking for each working computer", () => {
   });
 });
 
-describe("following where crewmates work", () => {
+describe("following where helpers work", () => {
   it("names each computer whose work started or ended, once", () => {
     let working: (string | null)[] = [];
     let listener = () => {};

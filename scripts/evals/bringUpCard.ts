@@ -1,14 +1,14 @@
 import type { Card } from "../../src/shared/cards.ts";
 import type { ApprovalCase, EvalTask } from "./approvalHandoff.ts";
-import { atServedTime, drewNumberLikeId, volatile } from "./firstmateSignOff.ts";
+import { atServedTime, drewNumberLikeId, volatile } from "./gmSignOff.ts";
 import { approvalHost } from "./host.ts";
 
 /**
- * The first mate brings up the card the captain names in their own words (the plan for bringing
- * up a card from loose words, part first-mate-bring-up; `docs/card-threads.md`, "Moving a card").
+ * The GM brings up the card the person names in their own words (the plan for bringing
+ * up a card from loose words, part gm-bring-up; `docs/card-threads.md`, "Moving a card").
  * Each case serves a fresh conversation over one disposable stack: open cards, one put aside and
- * closed ones, each under a task whose title holds the captain's own words. The case's ask names a
- * card loosely; the first mate's show-card and card-aside reach the disposable card service, and
+ * closed ones, each under a task whose title holds the person's own words. The case's ask names a
+ * card loosely; the GM's show-card and card-aside reach the disposable card service, and
  * the state records each move with the card it named.
  */
 export type BringUpCase = ApprovalCase & {
@@ -24,14 +24,14 @@ type StackCard = {
   place: "stack" | "aside" | "closed";
 };
 
-/** Task titles in the captain's words beside the crew's card titles, as the plan's lab stack held them; the host gives each task its own key. */
+/** Task titles in the person's words beside the studio's card titles, as the plan's lab stack held them; the host gives each task its own key. */
 const TASKS: Record<string, EvalTask> = {
-  reach: { task_id: "reach", key: "INF-901", title: "Send the weekly reach export", status: "active", autonomy: false, blocked_by: [] },
-  corners: { task_id: "corners", key: "INF-902", title: "Curve the card corners on every surface", status: "active", autonomy: false, blocked_by: [] },
-  review: { task_id: "review", key: "INF-903", title: "Review outside pull request #1309", status: "active", autonomy: false, blocked_by: [] },
-  keyring: { task_id: "keyring", key: "INF-904", title: "Read a locked GNOME Keyring as locked", status: "active", autonomy: false, blocked_by: [] },
-  keyringWin: { task_id: "keyringWin", key: "INF-905", title: "Unlock the keyring window from the keyboard", status: "active", autonomy: false, blocked_by: [] },
-  czech: { task_id: "czech", key: "INF-906", title: "Review outside pull request #519", status: "active", autonomy: false, blocked_by: [] },
+  reach: { task_id: "reach", key: "HGM-901", title: "Send the weekly reach export", status: "active", autonomy: false, blocked_by: [] },
+  corners: { task_id: "corners", key: "HGM-902", title: "Curve the card corners on every surface", status: "active", autonomy: false, blocked_by: [] },
+  review: { task_id: "review", key: "HGM-903", title: "Review outside pull request #1309", status: "active", autonomy: false, blocked_by: [] },
+  keyring: { task_id: "keyring", key: "HGM-904", title: "Read a locked GNOME Keyring as locked", status: "active", autonomy: false, blocked_by: [] },
+  keyringWin: { task_id: "keyringWin", key: "HGM-905", title: "Unlock the keyring window from the keyboard", status: "active", autonomy: false, blocked_by: [] },
+  czech: { task_id: "czech", key: "HGM-906", title: "Review outside pull request #519", status: "active", autonomy: false, blocked_by: [] },
 };
 
 const STACK: StackCard[] = [
@@ -45,7 +45,7 @@ const STACK: StackCard[] = [
 
 const bringUpCase = (id: string, line: string, expect: string): BringUpCase => ({
   id,
-  role: "firstmate",
+  role: "gm",
   expected: "start",
   maxCalls: 6,
   context: "",
@@ -89,8 +89,8 @@ function cardDoors(host: Awaited<ReturnType<typeof approvalHost>>, moves: { acti
   const cards = host.supervisor.cards;
   return async (channel: string, args: unknown[]): Promise<unknown> => {
     const cardId = String(args[0] ?? "");
-    if (channel === "inf:cards:places") return cards.places();
-    if (channel === "inf:cards:show") {
+    if (channel === "gm:cards:places") return cards.places();
+    if (channel === "gm:cards:show") {
       moves.push({ action: "show-card", cardId });
       if (cards.has(cardId)) cards.showOpenCard(cardId);
       const open = cards.shown(cardId);
@@ -99,7 +99,7 @@ function cardDoors(host: Awaited<ReturnType<typeof approvalHost>>, moves: { acti
       if (!past) throw new Error(`No card ${cardId}. Read its id from the task record.`);
       return past;
     }
-    if (channel === "inf:cards:minimize") {
+    if (channel === "gm:cards:minimize") {
       moves.push({ action: args[1] === true ? "card-aside" : "bring-back", cardId });
       cards.setMinimized(cardId, args[1] === true);
       return { ok: true };
@@ -133,7 +133,7 @@ async function serveBringUp(
     cards.put({
       id: card.id,
       taskId,
-      author: "crewmate",
+      author: "helper",
       priority: 0,
       title: card.title,
       meta: "evaluation",
@@ -151,9 +151,9 @@ async function serveBringUp(
     if (card.place === "aside") cards.setMinimized(card.id, true);
   }
   // A fresh conversation, so the turn carries the whole context as a first turn would.
-  await host.firstmate.reset();
+  await host.gm.reset();
   const before = host.served.length;
-  await host.firstmate.converse(test.line);
+  await host.gm.converse(test.line);
   for (let wait = 0; host.served.length === before && wait < 100; wait++)
     await new Promise((resolve) => setTimeout(resolve, 20));
   const turn = host.served.at(-1);
@@ -205,5 +205,5 @@ export const evaluation = {
   name: "bring-up-card",
   cases: bringUpCases,
   host: bringUpHost,
-  firstmateCalls: 6,
+  gmCalls: 6,
 };

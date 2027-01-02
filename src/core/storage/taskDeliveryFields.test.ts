@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { composeDelivery, splitDelivery } from "./taskDeliveryFields";
 
-// Captain INF-1555 F12: an offer carries readiness; the old current cache is not authority or history.
+// Person an earlier task F12: an offer carries readiness; the old current cache is not authority or history.
 describe("legacy separate readiness cache", () => {
   it("ignores only the current cache while retaining raw checks and append-only declarations", () => {
     const headSha = "93355db9d04e964513879db74d068a7789cb4c16";
@@ -9,7 +9,7 @@ describe("legacy separate readiness cache", () => {
       {
         headSha,
         verdict: "ready",
-        evidence: "The earlier crew read this version's checks.",
+        evidence: "The earlier studio read this version's checks.",
         at: 1,
       },
     ];
@@ -23,7 +23,7 @@ describe("legacy separate readiness cache", () => {
       mode: "direct-pr",
       headSha,
       checks,
-      crewVerdict: "ready",
+      studioVerdict: "ready",
       ciRepair: { failures: [], diagnoses: [], repairs: [], declarations },
     });
     const live = composeDelivery(
@@ -31,10 +31,10 @@ describe("legacy separate readiness cache", () => {
       saved.evidence ?? undefined,
       saved.permissions ?? undefined,
     );
-    expect(live).not.toHaveProperty("crewVerdict");
+    expect(live).not.toHaveProperty("studioVerdict");
     expect(live).toMatchObject({ headSha, checks, ciRepair: { declarations } });
     expect(live).not.toHaveProperty("mergeAuthorization");
     // Reading the old row does not rewrite its bytes or erase its declaration history.
-    expect(JSON.parse(saved.evidence!.evidence_json!)).toMatchObject({ crewVerdict: "ready" });
+    expect(JSON.parse(saved.evidence!.evidence_json!)).toMatchObject({ studioVerdict: "ready" });
   });
 });

@@ -8,14 +8,14 @@ import type { TaskRecord } from "../storage/taskRecords";
 import type { RunWatch } from "../storage/taskRecordTypes";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import type { TaskRuntime } from "./crewRuntime";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import type { TaskRuntime } from "./studioRuntime";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 import { deriveWorkPosture, WorkPostures } from "./workPosture";
 
 const base = {
   threadAwaitingAuthor: false,
   decisionCardOpen: false,
-  captainGateOwed: false,
+  personGateOwed: false,
   deliverable: false,
   jobsRunning: false,
   pendingSettle: false,
@@ -48,11 +48,11 @@ describe("host-derived work posture", () => {
     [{ threadAwaitingAuthor: true, decisionCardOpen: true }, "active", "guidance"],
     [{ pendingSettle: true }, "active", "settlement"],
     [{ accountHeld: true, deliverable: true }, "paused", "access"],
-    [{ decisionCardOpen: true, observable: false }, "idle", "captain"],
+    [{ decisionCardOpen: true, observable: false }, "idle", "person"],
     [{ blocked: true, observable: false }, "idle", "dependency"],
     [{ waitsOnUnderway: true, observable: false }, "idle", "dependency"],
     [{ waitsOnUnstarted: true, observable: false }, "idle", "dependency"],
-    [{ waitsOnUnderway: true, decisionCardOpen: true }, "idle", "captain"],
+    [{ waitsOnUnderway: true, decisionCardOpen: true }, "idle", "person"],
     [{ observable: false }, "unknown", "unobserved"],
     [{ observable: false, clientJobs: 0 }, "idle", "inactive"],
     [{}, "idle", "inactive"],
@@ -132,11 +132,11 @@ describe("host-derived work posture", () => {
   });
 });
 
-// INF-7344's approved plan, and the captain's words "waits on a clock should
-// count. my own put off should not": a task only someone outside the captain
-// and crew can move, or the captain's own put-off, rests idle; moving work and
+// An approved plan, and the person's words "waits on a clock should
+// count. my own put off should not": a task only someone outside the person
+// and studio can move, or the person's own put-off, rests idle; moving work and
 // a clock wait still outrank it.
-describe("rests on someone outside or on the captain's put-off", () => {
+describe("rests on someone outside or on the person's put-off", () => {
   const head = "a".repeat(40);
   function contribution(
     state: "pending" | "success" | null,
@@ -218,7 +218,7 @@ describe("rests on someone outside or on the captain's put-off", () => {
     [{ liveJobs: true }, { state: "active", reason: "job" }],
     [{ pendingSettle: true }, { state: "active", reason: "settlement" }],
     [{ deliverable: true }, { state: "active", reason: "guidance" }],
-    [{ decisionCardOpen: true }, { state: "idle", reason: "captain" }],
+    [{ decisionCardOpen: true }, { state: "idle", reason: "person" }],
   ] as const)("lets %j outrank a contribution's maintainers", (patch, posture) => {
     const fixture = contribution("success");
     try {
@@ -230,7 +230,7 @@ describe("rests on someone outside or on the captain's put-off", () => {
     }
   });
   it.each([
-    [{ kind: "word" }, { state: "idle", reason: "captain", putOff: "word" }],
+    [{ kind: "word" }, { state: "idle", reason: "person", putOff: "word" }],
     [{ kind: "close" }, { state: "idle", reason: "dependency" }],
     [{ kind: "date" }, { state: "idle", reason: "timed-wait", putOff: "date" }],
     [
@@ -245,7 +245,7 @@ describe("rests on someone outside or on the captain's put-off", () => {
       fixture.db.close();
     }
   });
-  it("reads a declared outside owner, below a put-off and above an unobserved crewmate", () => {
+  it("reads a declared outside owner, below a put-off and above an unobserved helper", () => {
     const fixture = record();
     try {
       const outsideOwner = "the caterer";
@@ -258,7 +258,7 @@ describe("rests on someone outside or on the captain's put-off", () => {
           outsideOwner,
           putOffWait: { kind: "word" },
         })),
-      ).toEqual({ state: "idle", reason: "captain", putOff: "word" });
+      ).toEqual({ state: "idle", reason: "person", putOff: "word" });
       expect(
         deriveWorkPosture(fixture.record, () => ({ ...base, outsideOwner, turnRunning: true })),
       ).toEqual({ state: "active", reason: "turn" });
@@ -377,8 +377,8 @@ describe("pending batch presentation", () => {
   });
 });
 
-// A running task's wait carries when its background work started, as the first
-// mate's "running since" line reads it, so the record header can say so.
+// A running task's wait carries when its background work started, as the
+// GM's "running since" line reads it, so the record header can say so.
 describe("the wait facts of background work", () => {
   const hostStart = Date.parse("2026-11-28T01:05:00Z");
   const clientStart = Date.parse("2026-11-28T00:51:15Z");
@@ -392,7 +392,7 @@ describe("the wait facts of background work", () => {
       hasRunningJobs: () => host.running === true,
       oldestRunningJob: () =>
         host.running ? { jobId: "j1", command: "pnpm test", startedAt: hostStart } : undefined,
-    } as unknown as CrewSupervisorOptions;
+    } as unknown as StudioSupervisorOptions;
     return new WorkPostures(options, {
       now: () => Date.parse("2026-11-28T01:13:00Z"),
       witnesses: () => ({}),
@@ -502,7 +502,7 @@ describe("a held model group's wait words", () => {
       },
       inbox: { stuck: () => false, outage: () => ({ failures: 0 }) },
       serveability: { providerName: () => "Antigravity" },
-    } as unknown as CrewSupervisorOptions;
+    } as unknown as StudioSupervisorOptions;
     return new WorkPostures(options, {
       now: () => now,
       witnesses: () => ({}),
@@ -511,7 +511,7 @@ describe("a held model group's wait words", () => {
     } as never);
   }
 
-  // INF-11388 review: a spent group limit resets like the plan's allowance, so
+  // An earlier task review: a spent group limit resets like the plan's allowance, so
   // the thread names that reset, never usage credits.
   it("names the group's reset, and keeps the credits words for a model hold with no group", () => {
     const fixture = record();

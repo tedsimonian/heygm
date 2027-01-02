@@ -11,7 +11,7 @@ import { silenceTimesAt } from "./rule";
 import { serverProcess } from "./serverProcess";
 
 /**
- * INF-17278's approved plan, builder's spec 2, on this system's own pause,
+ * An approved plan, builder's spec 2, on this system's own pause,
  * processor time and kill: a server paused by the system "is woken by a
  * guard outside its process", except on Linux, which pauses no single
  * program (tests/helpers/pausedProcess.ts), one that stays paused is ended
@@ -120,7 +120,7 @@ describe.runIf(canPause())("a server the system pauses", () => {
     if (pauses.letGo()) await next.answers();
   });
 
-  // The captain's "100% sure", where it is decided: past the last wake, one look before the end.
+  // The person's "100% sure", where it is decided: past the last wake, one look before the end.
   it("is not ended when it comes back between the last wake and the end", async () => {
     // Slow enough that this test lets it go well inside the ten seconds between the two.
     const speed = 4;

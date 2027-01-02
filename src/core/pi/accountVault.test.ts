@@ -146,7 +146,7 @@ describe("AccountVault", () => {
     expect(views.every((view) => view.connected && view.enabled)).toBe(true);
   });
 
-  // The review of INF-5409: a first launch never reads a registry it cannot read as no accounts.
+  // The review of an earlier task: a first launch never reads a registry it cannot read as no accounts.
   it("may hold accounts once one is added, or while its registry cannot be read", async () => {
     const paths = freshPaths();
     expect(AccountVault.create(paths).mayHoldAccounts()).toBe(false);
@@ -225,7 +225,7 @@ describe("AccountVault", () => {
     expect((removedRuntime as FakeRuntime).logout).toHaveBeenCalledWith("openai-codex");
   });
 
-  // INF-5478's plan, piece 1: Codex's own sign-in for a saved reset goes with the account.
+  // A plan, piece 1: Codex's own sign-in for a saved reset goes with the account.
   it("signs Codex out of the account's Codex home and removes it with the account", async () => {
     const paths = freshPaths();
     const codex = standInCodex();
@@ -295,7 +295,7 @@ describe("AccountVault", () => {
     expect(existsSync(auth)).toBe(false);
   });
 
-  it("holds the Firstmate's seat off an account while a sign-in or removal rewrites its store (W1 S9)", async () => {
+  it("holds the GM's seat off an account while a sign-in or removal rewrites its store (W1 S9)", async () => {
     const paths = freshPaths();
     const log: string[] = [];
     const vault = AccountVault.create(paths, {
@@ -420,7 +420,7 @@ describe("AccountVault", () => {
   });
 
   /**
-   * The captain's packaged dogfood build (2026-09-01): a Claude account whose
+   * The person's packaged dogfood build (2026-09-01): a Claude account whose
    * quota windows were being read live from its own store showed "sign in
    * again" AND vanished from the models catalog, because the one thing the
    * vault asked - can the client binary answer? - had failed for a reason
@@ -432,7 +432,7 @@ describe("AccountVault", () => {
    * with a readable window cannot be reported as needing a sign-in - and it
    * keeps its models in the routing pool.
    */
-  it("signs a Claude account in again with Claude's own login, one sign-in at a time (INF-2319)", async () => {
+  it("signs a Claude account in again with Claude's own login, one sign-in at a time", async () => {
     const store = claudeTerminalFolder();
     const credential = join(store, "credential");
     let logins = 0;
@@ -544,7 +544,7 @@ describe("AccountVault", () => {
 
     const [view] = await vault.views();
     expect(view?.connected).toBe(true);
-    // The half the captain actually felt: no Claude model left to route to.
+    // The half the person actually felt: no Claude model left to route to.
     expect(vault.availableModels()).toEqual(claudeAvailableModels());
     expect(vault.connectedSync(account.id)).toBe(true);
     // ...and no false "a provider needs sign in" card behind it.
@@ -671,7 +671,7 @@ describe("AccountVault", () => {
   });
 
   it("loads a Kimi Code account stored before Kimi Code came back, with its pin", async () => {
-    // INF-560, the captain's answer: "Load them, and let the row say sign in
+    // The person's answer: "Load them, and let the row say sign in
     // again when the token has lapsed".
     const paths = freshPaths();
     mkdirSync(paths.accountsDir, { recursive: true });
@@ -700,7 +700,7 @@ describe("AccountVault", () => {
   });
 
   it("loads a Copilot account stored before, and reads its allowance with its GitHub sign-in", async () => {
-    // The captain's answer on INF-560: accounts stored under Copilot's id
+    // The person's answer on an earlier task: accounts stored under Copilot's id
     // before it came back load again. Its allowance is read with the
     // GitHub sign-in Pi stored, never the short-lived Copilot token.
     const paths = freshPaths();
@@ -798,7 +798,7 @@ describe("AccountVault", () => {
 
 describe("an Antigravity account on the program's one login", () => {
   /**
-   * Intent: INF-3776's approved plan - a Google AI plan signs in through the
+   * Intent: An approved plan - a Google AI plan signs in through the
    * installed Antigravity, which keeps one sign-in for the whole user, and a
    * session that meets that sign-in signed out withholds the account until
    * the row's Sign in runs the program's own login again. The backend here
@@ -831,7 +831,7 @@ describe("an Antigravity account on the program's one login", () => {
   }
 
   it("loads an account saved before Antigravity was removed, as it was saved", async () => {
-    // INF-7957's approved plan: take google-antigravity out of the retired
+    // An approved plan: take google-antigravity out of the retired
     // providers "so saved accounts come back", with no migration.
     const paths = freshPaths();
     mkdirSync(paths.accountsDir, { recursive: true });
@@ -856,7 +856,7 @@ describe("an Antigravity account on the program's one login", () => {
     ]);
   });
 
-  // INF-9071 part 3: MachineLogins lets Antigravity hold several accounts, with one sign-in at a time.
+  // MachineLogins lets Antigravity hold several accounts, with one sign-in at a time.
   it("runs one sign-in at a time and allows connecting a second Antigravity account", async () => {
     const world = antigravityVault();
     let release: () => void = () => {};

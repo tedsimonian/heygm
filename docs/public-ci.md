@@ -18,16 +18,16 @@ A fork's pull request never starts it, even when its branch looks like an intern
 ## The project's own Linux jobs
 
 The project's own Linux jobs run on GitHub's hosted Ubuntu, which costs nothing a minute in a public project and leaves the project's own machines to the Mac, Windows and signing work.
-The branch check each push of a task branch starts runs there too (INF-6330's plan): on hosted four-processor Ubuntu its steps take about as long as on the project's own Linux places, so those places no longer hold it.
+The branch check each push of a task branch starts runs there too (a plan): on hosted four-processor Ubuntu its steps take about as long as on the project's own Linux places, so those places no longer hold it.
 Leave the repository variables `LINUX_RUNNER` and `RELEASE_LINUX_PACKAGES_RUNNER` unset on the destination, and set `LINUX_QUEUES` to `{"watch":"shell-pc-linux"}`: every Linux job but one then falls back to `ubuntu-24.04` (`docs/testing.md`, "Each Linux job's kind").
 The one exception is the swept batch's watch, which reads the run while a failure can still cancel batch work: it takes one of the PC's Linux places, so it holds none of GitHub's Linux machines the batch's own checks queue for ("The swept batch" in `docs/testing.md`).
 Only the project's own batch branches reach it, never an outside fork's.
 An outside contributor's pull request takes hosted Ubuntu before any variable, so no variable can send it to the project's own machines ("Outside contributors").
 The existing private project keeps its variables until it is archived, since GitHub bills its hosted minutes.
 The Windows installer's unsigned build runs on hosted `windows-2025` whenever `WINDOWS_RUNNER` is unset (`docs/windows.md`, "The checks"); leave it unset.
-The batch and the alpha run the Mac lanes (the Mac's unit tests, replay and package, seven parallel journeys groups and nine of ten desktop journeys groups) on GitHub's `macos-15` Macs; the tenth desktop group, the journeys GitHub's Mac runs too close to a fixed line, runs on the project's own Mac (`docs/testing.md`, "Each Mac job's kind and size"), and crew requests keep the `native` kind there.
+The batch and the alpha run the Mac lanes (the Mac's unit tests, replay and package, seven parallel journeys groups and nine of ten desktop journeys groups) on GitHub's `macos-15` Macs; the tenth desktop group, the journeys GitHub's Mac runs too close to a fixed line, runs on the project's own Mac (`docs/testing.md`, "Each Mac job's kind and size"), and studio requests keep the `native` kind there.
 A journey request's Mac part (`journeys.yml`) runs on GitHub's `macos-15` too, unless it holds one of those journeys (`docs/testing.md`, "Journeys on the pull request").
-GitHub runs up to 50 of the organization's Mac jobs at once, so a batch's 18 hosted Mac jobs, crew requests and outside contributor Mac lanes run side by side, and the project's own Macs are left to phone checks and that one group.
+GitHub runs up to 50 of the organization's Mac jobs at once, so a batch's 18 hosted Mac jobs, studio requests and outside contributor Mac lanes run side by side, and the project's own Macs are left to phone checks and that one group.
 The other Mac jobs, the fresh Windows 11 check, signing and TestFlight keep their runner variables and stay on the project's own machines.
 Use neutral runner registration names that identify platform and queue, not people or machines.
 Keep routing labels intact, and verify an ordinary internal batch and release rehearsal select their existing lanes.
@@ -49,7 +49,7 @@ On each outside pull request attempt it reads the attempt and its jobs from host
 It stops each reusable workflow call through its concurrency group, keyed by run, attempt and call.
 A completed attempt needs no stop; a rerun has its own groups.
 
-Nothing from an outside change runs on the project's own machines before the captain's merge click.
+Nothing from an outside change runs on the project's own machines before the person's merge click.
 The click puts it in line for the swept batch, which carries it with its author's own commits under one merge commit, and GitHub reads its pull request merged once the batch merges (`docs/forge.md`, "An outside pull request in a batch").
 So from the click on, the batch's checks run it on the project's own machines with the batch's other changes, the fresh Windows 11 check and the signed installer checks included, and that batch's alpha ships it (`docs/alpha.md`); the phone check and TestFlight meet it at the next phone release (`docs/ios.md`).
 
@@ -75,7 +75,7 @@ In `verify.yml` it is a step of the `request` job, which every other job needs, 
 In the other three it runs before the checkout of each job that starts the run, every group of `source-journeys.yml` and the build of `windows.yml` and `linux-packages.yml`, and their later jobs need the build, so a refused version never reaches the clean Windows machine and no job checks it out.
 Under the routing variables above, those first jobs run on GitHub's hosted machines; on one of the project's own places the step still runs nothing of the version, since it reads commits alone.
 A call from another workflow (`main.yml`, `release.yml`, the swept batch, an outside pull request's `contributors.yml`) skips it: the caller chose the version, and an outside pull request's call runs on GitHub's machines alone.
-It cannot stop a version someone with push access first put on a branch of the project; that stays the crew's safety rule above.
+It cannot stop a version someone with push access first put on a branch of the project; that stays the studio's safety rule above.
 After a refusal only the steps that run after any failure go on, such as keeping results, and none of them checks out the requested version: a checkout's second try runs only once its first try failed, and the journeys' timing exporter checks out the workflow's own commit.
 `tests/requested-version.test.ts` holds the four steps equal, holds that no checkout of the requested version and no later job runs once the step refused, and runs the step against a stand-in for GitHub's address that hands out a pull request's commit, as GitHub does.
 
@@ -209,13 +209,13 @@ Apply any settings changes only with the repository owner's approval.
 ### New security alerts
 
 A daily Automation rule, "Daily security alert check", runs every day at 6:00 AM America/Los_Angeles on the project.
-The first mate reads the repository's open Dependabot alerts, newest first, through the GitHub sign-in.
+The GM reads the repository's open Dependabot alerts, newest first, through the GitHub sign-in.
 Reading alerts needs no approval card.
-GitHub's own security updates stay off and the repository has no `dependabot.yml`, so no GitHub-opened fix pull request competes with the crew.
+GitHub's own security updates stay off and the repository has no `dependabot.yml`, so no GitHub-opened fix pull request competes with the studio.
 
 Fix tasks go through the swept batch like any change, never as a pull request merged alone:
 
-1. The first mate starts one fix task, branch `heygm/fix-security-alerts`, for alerts no open task names.
+1. The GM starts one fix task, branch `heygm/fix-security-alerts`, for alerts no open task names.
    If an open fix task has not pushed yet, it steers that task instead.
    Only one fix task is open at a time.
 2. Every severity runs on the same daily cadence.
@@ -224,12 +224,12 @@ Fix tasks go through the swept batch like any change, never as a pull request me
    A major bump goes to its own task.
 4. Alerts in the two iOS `Package.resolved` files are fixed in the same task; the phone check runs on request.
 5. Development-only alerts are fixed too.
-6. The crew never dismisses an alert.
-   An alert with no safe fix goes on the fix task's card for the captain to decide.
+6. The studio never dismisses an alert.
+   An alert with no safe fix goes on the fix task's card for the person to decide.
 7. The change adds a release-note exclusion, because dependency upgrades are internal work, and runs at Default care.
 
-Merging: a fix merges on its own once all checks pass, unless the change affects actual product behavior; then it asks the captain first.
-The first mate sets that task's autonomy on and cites the standing direction.
+Merging: a fix merges on its own once all checks pass, unless the change affects actual product behavior; then it asks the person first.
+The GM sets that task's autonomy on and cites the standing direction.
 The rule changes no GitHub setting.
 
 #### Electron patch releases
@@ -238,11 +238,11 @@ Dependabot raises no alert when Electron ships a patch release carrying Chromium
 
 1. It reads the `electron` version in `package.json` on `main`, an exact version such as `43.8.7`.
 2. It lists Electron's release tags of that major through the GitHub sign-in (`GET /repos/electron/electron/git/matching-refs/tags/v43.`).
-   Every stable Electron release is tagged there and published to npm under the same version; the first mate reaches GitHub, not npm.
+   Every stable Electron release is tagged there and published to npm under the same version; the GM reaches GitHub, not npm.
 3. It keeps the stable tags, skipping `-alpha`, `-beta` and `-nightly`, and takes the highest by numeric minor and patch.
 4. When `package.json` is behind that version and no open task already updates Electron, it files one task, branch `heygm/update-electron`, to move Electron to it.
    When an open Electron update task has not pushed yet, it steers that task to the newer version instead.
 
 The Electron update is its own task, never folded into the security alert fix, because a new `electron` version changes the shipped app and runs the signed installer check (`docs/alpha.md`, `signedInstallerChanges`).
-It runs at Default care and asks the captain before merging, since it changes the app every person runs.
+It runs at Default care and asks the person before merging, since it changes the app every person runs.
 A new major is a separate decision and is never started from this check.

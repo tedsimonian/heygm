@@ -37,8 +37,8 @@ function project(workingBranch?: string): RepoView {
   } as unknown as RepoView;
 }
 
-// Part 2 of the working-branch plan: the first mate's create_task,
-// spawn_crewmate and update_task refuse a branch missing where the project
+// Part 2 of the working-branch plan: the GM's create_task,
+// spawn_helper and update_task refuse a branch missing where the project
 // lives, one under heygm-batch/, the task's own branch, and any branch on
 // the personal workspace.
 describe("checkTaskInto", () => {
@@ -62,11 +62,11 @@ describe("checkTaskInto", () => {
 
   it("refuses the task's own branch, even where the project lives", async () => {
     const repo = project();
-    git(repo.path, "push", "origin", "HEAD:refs/heads/fm/task-ab12");
+    git(repo.path, "push", "origin", "HEAD:refs/heads/heygm/task-ab12");
     const answer = await checkTaskInto({
-      into: "fm/task-ab12",
+      into: "heygm/task-ab12",
       repo,
-      ownBranches: ["fm/task-ab12"],
+      ownBranches: ["heygm/task-ab12"],
     });
     expect(answer).toEqual({ refused: expect.stringContaining("this task's own branch") });
   });

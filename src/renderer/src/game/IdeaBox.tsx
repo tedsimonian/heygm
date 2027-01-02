@@ -53,14 +53,14 @@ export function IdeaBox({
         onAttach={onAttach}
       />
       {from !== null && (
-        <div className="fm-game-options" data-columns="3">
+        <div className="gm-game-options" data-columns="3">
           {shown.map(
             (one) =>
               one && (
                 <button
                   key={one.genre + one.words()}
                   type="button"
-                  className="fm-game-option"
+                  className="gm-game-option"
                   data-game-idea={one.genre}
                   aria-pressed={idea === one.words() || idea.endsWith(`\n${one.words()}`)}
                   onClick={() => start(one)}
@@ -71,7 +71,7 @@ export function IdeaBox({
           )}
         </div>
       )}
-      <div className="fm-game-actions">
+      <div className="gm-game-actions">
         <Button
           type="button"
           variant="ghost"

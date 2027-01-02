@@ -9,14 +9,14 @@ import {
 import { E2E_MAX_WORKERS } from "./e2e/lanes.ts";
 
 // A compute Mac's Linux guest's own readings: 11 cores and 9,065 MiB of
-// memory with no swap (INF-5103).
+// memory with no swap.
 const GUEST = { cores: 11, memoryBytes: 9065 * 1024 ** 2 };
-// A PC's Linux place's own readings: 2 cores and 7,941 MiB with no swap (INF-5632).
+// A PC's Linux place's own readings: 2 cores and 7,941 MiB with no swap.
 const PC_PLACE = { cores: 2, memoryBytes: 7941 * 1024 ** 2 };
 // This Mac mini's own readings: 14 cores and 64 GiB.
 const MAC_MINI = { cores: 14, memoryBytes: 64 * 1024 ** 3 };
 
-// INF-2112: a check's test workers count the job's own size, which the Mac
+// A check's test workers count the job's own size, which the Mac
 // mini's placement service names, and the whole machine where it names none.
 describe("jobCores", () => {
   it("counts the job's named size", () => {
@@ -32,7 +32,7 @@ describe("jobCores", () => {
 });
 
 describe("inMemoryWorkers", () => {
-  // INF-5103, the bug a compute Mac's Linux guest found: a worker per core but
+  // The bug a compute Mac's Linux guest found: a worker per core but
   // one started ten in-memory workers there, and one died in the middle of
   // src/core/placed/pressureLeftovers.test.ts; the same files with ten workers
   // peaked at 11.2 GiB on a Mac. The guest's own readings stand in for the computer.
@@ -49,7 +49,7 @@ describe("inMemoryWorkers", () => {
 });
 
 describe("integrationWorkers", () => {
-  // INF-5632, the bug a PC's Linux place found: four integration workers there
+  // The bug a PC's Linux place found: four integration workers there
   // ran the quick check's programs and the phone's generated-file checks
   // beside Vitest's own 1.4 GiB process with as little as 278 MiB free, and a
   // SIGKILL, most likely the kernel's out-of-memory killer, ended Vitest's
@@ -82,7 +82,7 @@ describe("integrationWorkers", () => {
 });
 
 describe("ciJourneyWorkers", () => {
-  // INF-5216, the bug the same guest found: by cores alone a journey request
+  // The bug the same guest found: by cores alone a journey request
   // started ten workers there, which need 15.5 GiB at the measured share each.
   // The guest ran out of memory, and knowledge-gate.spec.ts and
   // device-sign-ins.spec.ts failed waiting on frames and timers that stalled.

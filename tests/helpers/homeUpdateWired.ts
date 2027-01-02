@@ -3,13 +3,13 @@ import type { CoreDispatcherOptions } from "../../src/core/dispatcher";
 import type { OwnWindow } from "../../src/core/ownWindow";
 import { dispatcherHomeUpdates } from "../../src/core/update/homeUpdateWiring";
 
-/** What the window beside a command-started first mate was asked to do for an update. */
+/** What the window beside a command-started GM was asked to do for an update. */
 export type WindowAsk = Parameters<OwnWindow["ask"]>[0];
 
 /**
- * The home's `inf:home-update:*` handlers as the core wires them on a Mac
- * whose first mate a command started (`dispatcherHomeUpdates`), with work
- * still running. Only the window beside that first mate,
+ * The home's `gm:home-update:*` handlers as the core wires them on a Mac
+ * whose GM a command started (`dispatcherHomeUpdates`), with work
+ * still running. Only the window beside that GM,
  * which installs the copy, is stood in: it records each request it is asked.
  */
 export function wiredHomeUpdates() {

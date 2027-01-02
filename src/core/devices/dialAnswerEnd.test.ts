@@ -10,12 +10,12 @@ import { deviceGrantSchema } from "@shared/devices";
 import { afterEach, describe, expect, it } from "vitest";
 import { claimedPort } from "../../../tests/helpers/claimedPort";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { fetchFirstmate } from "./dial";
+import { fetchGm } from "./dial";
 import { createKeyIdentity } from "./identity";
 import { DevicePairing } from "./pairing";
 
 /**
- * A Firstmate fetch reads the home's answer to its end whatever its sink
+ * A GM fetch reads the home's answer to its end whatever its sink
  * does (docs/devices.md, "Getting HeyGM by its own key"). The Mac's tar
  * stops reading once it has the whole app - at the archive's end marker,
  * before the zero padding that fills the archive's last block - and its
@@ -56,7 +56,7 @@ async function home(answer: (socket: TLSSocket) => void) {
   servers.push(server);
   const port = await claimedPort();
   await new Promise<void>((resolve) => server.listen(port, "127.0.0.1", resolve));
-  const device = createKeyIdentity("Firstmate device");
+  const device = createKeyIdentity("GM device");
   const grant = deviceGrantSchema.parse({
     at: `127.0.0.1:${port}`,
     homeKey: pin,
@@ -68,7 +68,7 @@ async function home(answer: (socket: TLSSocket) => void) {
   return { grant };
 }
 
-describe("a Firstmate fetch reads the home's answer to its end", () => {
+describe("a GM fetch reads the home's answer to its end", () => {
   it("resolves once all of the answer came, though its sink closed after the first piece", async () => {
     const app = Buffer.alloc(16, 7);
     const padding = Buffer.alloc(48);
@@ -99,7 +99,7 @@ describe("a Firstmate fetch reads the home's answer to its end", () => {
     });
     sink.once("close", sinkClosed);
 
-    await expect(fetchFirstmate(grant, sink)).resolves.toBeUndefined();
+    await expect(fetchGm(grant, sink)).resolves.toBeUndefined();
     expect(rest).toBe("sent");
     expect(Buffer.concat(came)).toEqual(app);
   });

@@ -12,7 +12,7 @@ import { Button, SecretField, Switch } from "../design";
 import { ROW_GAP, SETTINGS_QUIET_TEXT, SettingError, SettingRow } from "./settingRows";
 import { useFocusAfter } from "./UsageConnectionRow";
 import "./usageConnection.css";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 import { useDeviceSignIns } from "./useDeviceSignIns";
 import { useSettingSave } from "./useSettingSave";
 
@@ -65,7 +65,7 @@ const PROBLEM_WORDS: Record<WebSearchAddProblem, () => string> = {
 const LIST = "[data-web-search-list]";
 
 /**
- * The Web search list (docs/web-search.md): the sources crewmates search
+ * The Web search list (docs/web-search.md): the sources helpers search
  * with instead of opening a browser, each with a switch. A plan row shows
  * only while its plan is connected here or on a computer that runs work; Exa
  * Free always shows, last. The list is read again whenever those accounts
@@ -149,7 +149,7 @@ export function WebSearchSection({ accountsKey }: { accountsKey: string }) {
                 ) : undefined
               }
               control={
-                <div className="fm-usage-conn-acts">
+                <div className="gm-usage-conn-acts">
                   {isSearchService(row.id) && armed !== row.id ? (
                     <Button
                       variant="ghost"
@@ -208,7 +208,7 @@ export function WebSearchSection({ accountsKey }: { accountsKey: string }) {
               }}
             />
           ) : (
-            <div className="fm-usage-conn-acts">
+            <div className="gm-usage-conn-acts">
               {addable.map((service) => (
                 <Button
                   key={service}
@@ -258,9 +258,9 @@ function ServiceDetail({
         </div>
       ) : null}
       {armed ? (
-        <div className="fm-usage-conn-remove">
+        <div className="gm-usage-conn-remove">
           <p>{m.settingsWebSearchRemoveWarning({ service: name })}</p>
-          <div className="fm-usage-conn-acts">
+          <div className="gm-usage-conn-acts">
             <Button
               variant="secondary"
               size="sm"
@@ -313,7 +313,7 @@ function AddServiceForm({
   };
   return (
     <form
-      className="fm-usage-conn-form"
+      className="gm-usage-conn-form"
       data-web-search-form={service}
       onSubmit={(event) => {
         event.preventDefault();
@@ -327,7 +327,7 @@ function AddServiceForm({
         onClose();
       }}
     >
-      <div className="fm-usage-conn-field">
+      <div className="gm-usage-conn-field">
         <label htmlFor={`${id}-key`}>{m.settingsWebSearchKeyField({ service: name })}</label>
         <SecretField
           id={`${id}-key`}
@@ -337,10 +337,10 @@ function AddServiceForm({
           spellCheck={false}
           autoComplete="off"
         />
-        <span className="fm-usage-conn-hint">{m.settingsWebSearchKeyHint({ service: name })}</span>
+        <span className="gm-usage-conn-hint">{m.settingsWebSearchKeyHint({ service: name })}</span>
       </div>
       <SettingError error={problem} surface="web-search-add" />
-      <div className="fm-usage-conn-acts">
+      <div className="gm-usage-conn-acts">
         <Button type="submit" variant="primary" size="sm" disabled={saving || !key.trim()}>
           {m.settingsWebSearchAdd()}
         </Button>

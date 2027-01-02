@@ -47,7 +47,7 @@ type Node = {
 export type NoteWhereBody = { body: string; author?: string };
 
 /**
- * Where a card note sits, in words, read from the body the captain answered as the card's frame
+ * Where a card note sits, in words, read from the body the person answered as the card's frame
  * draws it: `cardBodyMarkup` over `cardBodyHtml`, its app runs worded in English or in the app's
  * language, whose part text the frame counts a note's characters in, text node by text node in
  * document order. Undefined for a page note, which names its own place,
@@ -119,7 +119,7 @@ export function withNoteWhere(card: NoteWhereBody, notes: readonly CardNote[]): 
 function findTarget(nodes: readonly Node[], start: string): Node | undefined {
   for (const node of nodes) {
     if (!ELEMENT_TYPES.has(node.type)) continue;
-    if (node.attribs?.["data-inf-target"] === start) return node;
+    if (node.attribs?.["data-gm-target"] === start) return node;
     const found = findTarget(node.children ?? [], start);
     if (found) return found;
   }
@@ -267,9 +267,9 @@ function headingAbove(node: Node, part: Node, body: string, start: number): stri
 /** On the app's run card, the row the words sit in: the task and card its head names. */
 function runRow(node: Node): NonNullable<Extract<NoteWhere, { found: true }>["row"]> | undefined {
   for (let el: Node | null | undefined = node; el; el = el.parent) {
-    const card = el.attribs?.["data-inf-run-row"];
+    const card = el.attribs?.["data-gm-run-row"];
     if (card === undefined) continue;
-    const head = (el.children ?? []).find((child) => classes(child).has("inf-ask-head"));
+    const head = (el.children ?? []).find((child) => classes(child).has("gm-ask-head"));
     const text = (name: string) => {
       const span = (head?.children ?? []).find((child) => classes(child).has(name));
       return span
@@ -280,8 +280,8 @@ function runRow(node: Node): NonNullable<Extract<NoteWhere, { found: true }>["ro
           )
         : undefined;
     };
-    const title = text("inf-ask-name");
-    const task = text("inf-mono");
+    const title = text("gm-ask-name");
+    const task = text("gm-mono");
     if (!card || !title || !task) return undefined;
     return { card: card.slice(0, NOTE_WHERE_PHRASE_MAX), task, title };
   }

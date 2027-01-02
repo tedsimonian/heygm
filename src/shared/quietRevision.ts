@@ -19,7 +19,7 @@ export function actionsKey(actions: readonly CardAction[]): string {
  * or the words alone, as a line saved before the dot reads.
  */
 export const CRITIQUE_LINE =
-  /<p class="inf-plan-critique" data-inf-plan-critique[^>]*>(?:<svg class="inf-fact-dot"[^>]*>(?:(?!<\/svg>)[\s\S])*<\/svg><span [^>]*>[^<]*<\/span>|[^<]*)<\/p>/;
+  /<p class="gm-plan-critique" data-gm-plan-critique[^>]*>(?:<svg class="gm-fact-dot"[^>]*>(?:(?!<\/svg>)[\s\S])*<\/svg><span [^>]*>[^<]*<\/span>|[^<]*)<\/p>/;
 
 /** A body without the host's Critique line, which the app redraws as a critique runs and the author never writes. */
 function authoredBody(body: string): string {
@@ -30,7 +30,7 @@ function authoredBody(body: string): string {
 export type AskedVersion = { title: string; body: string; actions: readonly CardAction[] };
 
 /**
- * What a revision changed of what a decision asks (INF-11335): its title;
+ * What a revision changed of what a decision asks: its title;
  * its question, the fields its body asks in (`cardFormKey`); its choices, the
  * buttons; and its subject - the body itself, when the body asks nothing of
  * its own (a plan the buttons agree to) or is a playable preview. Undefined

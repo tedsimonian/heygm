@@ -165,13 +165,13 @@ export function heroClip(boxes: Box[], window: { width: number; height: number }
 }
 
 /**
- * Shows the window in one theme, or with none in the captain's saved one, and
+ * Shows the window in one theme, or with none in the person's saved one, and
  * waits until the window and every card body show it at rest.
  *
- * Nothing is saved: the window gets the captain's saved preferences with the
+ * Nothing is saved: the window gets the person's saved preferences with the
  * theme in place, as the core pushes them after a change, and the window
  * material follows as the main process keeps it (src/main/app.ts). Switching
- * through Settings is the captain's own change, which writes its line in
+ * through Settings is the person's own change, which writes its line in
  * Activity (docs/orchestrator-contract.md, "Settled runs"): a picture of
  * Activity, or of its newest line on a collapsed panel, would hold it in one
  * theme and not the other.
@@ -181,7 +181,7 @@ async function themed(app: ElectronApplication, page: Page, theme?: Theme): Prom
   const shown: ShellPreferences = theme
     ? { ...saved, appearance: { ...saved.appearance, theme } }
     : saved;
-  const channel: PushChannel = "inf:shell:preferences";
+  const channel: PushChannel = "gm:shell:preferences";
   const windowId = await (await app.browserWindow(page)).evaluate((window) => window.id);
   await app.evaluate(
     ({ BrowserWindow, nativeTheme }, { channel, shown, windowId }) => {

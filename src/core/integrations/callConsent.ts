@@ -16,7 +16,7 @@ import type { IntegrationsServiceOptions } from "./serviceTypes";
 
 /**
  * The facts the one consent check (`cover`, src/core/yeses/outsideYeses.ts)
- * reads of an integration call: who calls, under which crew's mode, the
+ * reads of an integration call: who calls, under which studio's mode, the
  * connection and action, and the yeses kept for it, each read only when the
  * check's order reaches it. The integrations service gathers them here and
  * acts on the check's answer.
@@ -26,7 +26,7 @@ export class CallConsent {
     private readonly yeses: IntegrationYeses,
     private readonly options: Pick<
       IntegrationsServiceOptions,
-      "store" | "crew" | "readers" | "onlyAnswers"
+      "store" | "studio" | "readers" | "onlyAnswers"
     >,
     private readonly paid: PaidLimit,
   ) {}
@@ -36,14 +36,14 @@ export class CallConsent {
     return caller.kind === "task" && this.options.readers?.is(caller.taskId) === true;
   }
 
-  /** The crew's mode on the computer a task runs on; the first mate and a panel work under none. */
+  /** The studio's mode on the computer a task runs on; the GM and a panel work under none. */
   mode(taskId: string): ApprovalMode {
-    return this.options.crew?.mode(taskId) ?? "full";
+    return this.options.studio?.mode(taskId) ?? "full";
   }
 
   /** The action gate's reviewer on one of a task's writes; with no reviewer here it gives no answer. */
   review(taskId: string, call: { tool: string; input: string }): Promise<ReviewVerdict> {
-    return this.options.crew?.review(taskId, call) ?? Promise.resolve("failed");
+    return this.options.studio?.review(taskId, call) ?? Promise.resolve("failed");
   }
 
   /** The caller as the one check reads it. */
@@ -99,9 +99,9 @@ export class CallConsent {
   }
 
   /**
-   * A crewmate's call answered with the call its own tool makes at once
+   * A helper's call answered with the call its own tool makes at once
    * (`IntegrationBinding.insteadOfAsking`), unless a yes runs this one with
-   * no reviewer. Read before the crew's mode is: the tool makes the call in
+   * no reviewer. Read before the studio's mode is: the tool makes the call in
    * every mode, so no reviewer may read or stop it here.
    */
   async insteadOfAsking(
@@ -118,7 +118,7 @@ export class CallConsent {
   }
 
   /**
-   * The action gate's reviewer on a crewmate's call, named as the command
+   * The action gate's reviewer on a helper's call, named as the command
    * that asks it with its exact input; only a task's call is ever reviewed.
    */
   reviewCall(

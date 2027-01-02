@@ -18,7 +18,7 @@ const INPUT = {
   expectedRevision: null,
   environment: "Personal",
 } satisfies SecretEntryInput;
-/** The first mate's computer as its paired windows name it. */
+/** The GM's computer as its paired windows name it. */
 const HOME_NAME = "MacBook Pro";
 
 /**
@@ -98,18 +98,18 @@ function fixture() {
   return { settings, make, elsewhere, answer, request, confirms: () => confirms };
 }
 
-// Intent: INF-7970's approved plan, part 1 - Settings -> Secrets in a window on
-// another computer at the same bar as the first mate's own (the captain's pick),
+// Intent: An approved plan, part 1 - Settings -> Secrets in a window on
+// another computer at the same bar as the GM's own (the person's pick),
 // each window with its own question and status line, a feed line per change it
 // makes, and Copy value, recovery, Start over and new approvers kept on the
-// first mate's computer (docs/secrets.md, "From a window on another computer").
+// GM's computer (docs/secrets.md, "From a window on another computer").
 // Unlock from there is settings.keyringPassword.test.ts's.
 describe("Secrets from a window on another computer", () => {
   const AIR = "paired-macbook-air";
   const fromAir = <T>(work: () => T): T => asAView(work, { view: AIR });
   const ONLY_THERE = "Only in Settings on MacBook Pro.";
 
-  it("refuses the first mate's own acts from another window and changes nothing", async () => {
+  it("refuses the GM's own acts from another window and changes nothing", async () => {
     const f = fixture();
     const held: { value: string | null } = { value: null };
     const settings = f.make({
@@ -150,7 +150,7 @@ describe("Secrets from a window on another computer", () => {
 
   it("adds, replaces and forgets from another window, with its own question and a feed line each", async () => {
     const f = fixture();
-    // The first mate's own window sets storage up, and its change adds no feed line.
+    // The GM's own window sets storage up, and its change adds no feed line.
     await f.settings.put({ ...INPUT, ref: "deploy", label: "Deploy token", environment: "" });
     const added = await fromAir(() => f.settings.put(INPUT));
     expect(added.message).toBe(SECRETS_WORDS.saved);
@@ -169,14 +169,14 @@ describe("Secrets from a window on another computer", () => {
     const asked = (await fromAir(() => f.settings.action({ kind: "forget", ref: INPUT.ref })))
       .question;
     expect(asked?.title).toBe("Forget the Planning calendar secret?");
-    // The secret is kept on the first mate's computer, not the one the window is on.
+    // The secret is kept on the GM's computer, not the one the window is on.
     expect(asked?.lines[0]).toBe(
       "HeyGM removes it from MacBook Pro, and no task can use it after this.",
     );
     expect(asked?.keep.label).toBe(SECRET_QUESTION_WORDS.keepSecret);
     expect((await f.settings.view()).question).toBeNull();
     if (!asked) throw new Error("no question");
-    // The first mate's own window cannot spend the other window's pass.
+    // The GM's own window cannot spend the other window's pass.
     await f.settings.action({ kind: "answer", pass: asked.confirm.pass });
     expect((await f.settings.view()).entries.map((one) => one.ref)).toContain(INPUT.ref);
     expect((await fromAir(() => f.settings.view())).question?.confirm.pass).toBe(
@@ -212,7 +212,7 @@ describe("Secrets from a window on another computer", () => {
 
   // docs/secrets.md, "Asking in place": each window asks its own question, and
   // only that window spends its passes, even when both ask about one secret.
-  it("keeps the first mate's own question answerable after another window asked and kept the same secret", async () => {
+  it("keeps the GM's own question answerable after another window asked and kept the same secret", async () => {
     const f = fixture();
     await f.settings.put(INPUT);
     const home = (await f.settings.action({ kind: "forget", ref: INPUT.ref })).question;
@@ -243,7 +243,7 @@ describe("Secrets from a window on another computer", () => {
     ]);
   });
 
-  // INF-8018's review: Review request brings the card forward in the window that pressed it, and
+  // A review: Review request brings the card forward in the window that pressed it, and
   // no read or action of another window follows it there.
   it("names the card Review request brought forward only in that window's own reply", async () => {
     const f = fixture();

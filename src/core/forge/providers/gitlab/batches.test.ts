@@ -3,7 +3,7 @@ import { passed, REPO, setup } from "../../../../../tests/helpers/batchesHarness
 import { BATCH_STORIES_MARKER } from "../../presentationText";
 import { GitLabForge } from "./gitlabForge";
 
-// Intent: the captain's approved plan for batches of their own, piece 1, on GitLab: a
+// Intent: the person's approved plan for batches of their own, piece 1, on GitLab: a
 // batch merges with "GitLab's merge without squash", a change is "a pushed branch ... and
 // no pull request of its own" whose checks are read "by commit without a pull request",
 // the batch branch is deleted after the merge, and a change that had its own merge
@@ -164,7 +164,7 @@ describe("merging a batch's merge request on GitLab", () => {
 
 describe("a pushed branch with no merge request on GitLab", () => {
   const head = "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0";
-  const branch = { url: null, branch: "fm/task-parser", headSha: head };
+  const branch = { url: null, branch: "heygm/task-parser", headSha: head };
 
   it("reads the checks of its commit's own pipelines, and asks for no merge request", async () => {
     const { forge, calls } = forgeAnswering(({ path, query }) => {
@@ -174,7 +174,7 @@ describe("a pushed branch with no merge request on GitLab", () => {
             id: 8841,
             project_id: 7,
             sha: head,
-            ref: "fm/task-parser",
+            ref: "heygm/task-parser",
             status: "failed",
             source: "push",
           },
@@ -203,7 +203,7 @@ describe("a pushed branch with no merge request on GitLab", () => {
       ["unit", "failure"],
       ["lint", "success"],
     ]);
-    // INF-5097 piece 1's review: the pipeline's row sums up its jobs, so a batch's list of
+    // A review: the pipeline's row sums up its jobs, so a batch's list of
     // checks that never ran takes its jobs and never the pipeline by name.
     expect(checks.items.map((item) => item.summary === true)).toEqual([true, false, false]);
     expect(calls.some((call) => call.path.includes("/merge_requests/"))).toBe(false);
@@ -255,7 +255,7 @@ describe("clearing up after a batch on GitLab", () => {
       {
         number: 9,
         url: null,
-        branch: "fm/task-parser",
+        branch: "heygm/task-parser",
         headSha: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
       },
       note,
@@ -270,14 +270,14 @@ describe("clearing up after a batch on GitLab", () => {
 // Intent: a bug being fixed, in the words of its task: a batch's merge request opens "with
 // complete, accessible change information when their combined stories exceed the host's
 // description limit". The stories past the description are the app's own notes, read,
-// written and deleted by id with the captain's sign-in, and never a person's or GitLab's own.
+// written and deleted by id with the person's sign-in, and never a person's or GitLab's own.
 describe("the notes that carry a batch's stories on GitLab", () => {
   const stories = `${BATCH_STORIES_MARKER}\n\nStories of this batch's changes that did not fit in its description.`;
 
   it("reads only the signed-in person's notes that open with the app's mark, oldest first", async () => {
     const { forge, calls } = forgeAnswering(({ path }) =>
       path === "/api/v4/user"
-        ? Response.json({ id: 41, username: "captain" })
+        ? Response.json({ id: 41, username: "person" })
         : Response.json([
             { id: 501, system: true, author: { id: 41 }, body: "added 1 commit" },
             { id: 502, system: false, author: { id: 41 }, body: stories },

@@ -4,14 +4,14 @@ import type { Scenario } from "../mockProvider";
 import { calledTool, providerMessages, toolCallCount } from "../providerRequest";
 import { mockStory } from "./changeStory";
 
-/** INF-1965: one saved-story author, with no forge calls for local-only work. */
+/** One saved-story author, with no forge calls for local-only work. */
 export const DESTINATION_STORY_MARKER = "capture the destination completion";
 export const DESTINATION_STORY_TITLE = "fix: the meter reads on time";
 
 export function destinationStory(local: boolean): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream }) => {
-      if (isFirstmate || !wantsStream || !body.includes(DESTINATION_STORY_MARKER)) return undefined;
+    ({ body, isGm, wantsStream }) => {
+      if (isGm || !wantsStream || !body.includes(DESTINATION_STORY_MARKER)) return undefined;
       const messages = providerMessages(body);
       if (calledTool(body, "report") || browserShellMessages(messages).pending)
         return { text: "Waiting for the recorded work." };
@@ -31,7 +31,7 @@ export function destinationStory(local: boolean): Scenario {
         .map((message) => message.text)
         .find((text) => /[0-9a-f]{40}\n[0-9a-f]{40}/.test(text));
       if (!reading) return { text: "Waiting for the committed change." };
-      // INF-3717 piece 2: one call prepares the story, publishes it where
+      // One call prepares the story, publishes it where
       // the branch is pushed and shows the merge card, or names the one
       // thing missing; called again, it repeats nothing.
       if (/Showed the merge card from story revision \d/.test(body))

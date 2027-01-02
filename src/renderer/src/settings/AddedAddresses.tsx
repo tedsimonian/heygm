@@ -2,7 +2,7 @@ import type { DeviceAddresses } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { Button } from "../design";
-import { useFirstMateName } from "../devices/useFirstMatePlace";
+import { useGmName } from "../devices/useGmPlace";
 import { joinedWhen } from "./devicesWords";
 import { SettingError } from "./settingRows";
 
@@ -19,25 +19,23 @@ export function AddedAddresses({
   addresses: DeviceAddresses | null;
   now?: number;
 }) {
-  const firstMateName = useFirstMateName();
+  const gmName = useGmName();
   const [removing, setRemoving] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const added = addresses?.added ?? [];
   if (added.length === 0) return null;
   return (
-    <div className="fm-devices-added" data-added-addresses="">
-      <div className="fm-devices-added-label">{m.settingsDevicesAddedLabel()}</div>
-      <div className="fm-devices-aside-say">
-        {firstMateName
-          ? m.settingsDevicesAddedSay({ home: firstMateName })
-          : m.settingsDevicesAddedSayHere()}
+    <div className="gm-devices-added" data-added-addresses="">
+      <div className="gm-devices-added-label">{m.settingsDevicesAddedLabel()}</div>
+      <div className="gm-devices-aside-say">
+        {gmName ? m.settingsDevicesAddedSay({ home: gmName }) : m.settingsDevicesAddedSayHere()}
       </div>
       {added.map((entry) => (
-        <div className="fm-devices-row" data-added-address={entry.address} key={entry.address}>
-          <span className="fm-devices-dot" data-tone="ok" />
-          <span className="fm-devices-text">
-            <span className="fm-devices-name inf-mono">{entry.address}</span>
-            <span className="fm-devices-detail">
+        <div className="gm-devices-row" data-added-address={entry.address} key={entry.address}>
+          <span className="gm-devices-dot" data-tone="ok" />
+          <span className="gm-devices-text">
+            <span className="gm-devices-name gm-mono">{entry.address}</span>
+            <span className="gm-devices-detail">
               {m.settingsDevicesAddedBy({
                 device: entry.byName ?? entry.by,
                 when: joinedWhen(entry.at, now),

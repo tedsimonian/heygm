@@ -17,7 +17,7 @@ import { PolicyLockedValue, PolicySourcesLine } from "./policyLock";
 import { SETTINGS_QUIET_TEXT, SettingRow } from "./settingRows";
 
 /**
- * INF-640: one installed app remembers Stable or Alpha, beside Version.
+ * One installed app remembers Stable or Alpha, beside Version.
  * What the last check found, and every install or restart problem, is the
  * Version row's update line (UpdateCheck.tsx); this row shows only its own
  * problem, a failed channel change.
@@ -107,8 +107,8 @@ export function UpdateChannelRow() {
 }
 
 /**
- * The Update channel row on a computer that controls another (INF-14651's
- * plan): every computer runs the first mate's computer's version, so the
+ * The Update channel row on a computer that controls another (an earlier task's
+ * plan): every computer runs the GM's computer's version, so the
  * row shows and changes that computer's channel. Where that computer's copy
  * offers no choice from afar, or is out of reach, the row shows its channel
  * and changes nothing.

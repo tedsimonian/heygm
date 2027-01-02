@@ -4,18 +4,18 @@ import { type ClaudeQuotaWorld, claudeQuotaWorld } from "../../../tests/helpers/
 import { CLAUDE_HOLD_RENEW_INTERVAL_MS } from "./fetchQuota";
 import type { QuotaResponse } from "./http";
 
-// INF-8652 part 1, the four rules its approved plan asks a machine to check:
+// The four rules its approved plan asks a machine to check:
 // 1. One Claude account's hold or wait never changes when another account is asked.
 // 2. After Claude rejects a sign-in, HeyGM sends that same sign-in again only after a
 //    release fact (the saved sign-in or login changed, a turn was served on the account, a
 //    person rechecked) or an app start.
 // 3. No request goes out for an account before its saved deadline, across restarts, except a
-//    person's Recheck, which the captain chose to let ask once per press.
+//    person's Recheck, which the person chose to let ask once per press.
 // 4. Only a 401 starts a renewal or a hold: after any other answer the account is asked again
 //    once its interval or Claude's wait is over; and a missing reading never shows as zero.
-// INF-8807 part 1, approved by the captain at a 30-minute interval, adds the renewal timer:
+// Approved by the person at a 30-minute interval, adds the renewal timer:
 // 5. While held, an account's renewal starts at most once per interval after one that ran and
-//    did not renew it (unchanged, failed) or found the saved sign-in unreadable (the captain's
+//    did not renew it (unchanged, failed) or found the saved sign-in unreadable (the person's
 //    answer to the review's question), and again only on the next tick after one that could
 //    not run (deferred); every other outcome, and rejected_after_renewal, gets no timer. Rule 2
 //    covers the timer's tries: they never send the rejected sign-in.

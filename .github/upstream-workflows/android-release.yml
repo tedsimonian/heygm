@@ -1,10 +1,10 @@
 name: HeyGM to Google Play
 run-name: HeyGM for Android ${{ inputs.version }}${{ inputs.move != 'none' && format(' — move build {0} to {1}', inputs.build, inputs.move) || (inputs.hand_upload && ' — build for a hand upload' || ' — internal track') }}
 
-# Part android-release of INF-10335's approved plan (docs/android.md, "Releases on Google Play").
+# Part android-release of an approved plan (docs/android.md, "Releases on Google Play").
 # Only a deliberate dispatch on main releases. Every job runs on GitHub's free hosted Ubuntu; none takes a Mac.
 # The upload key and Play's service account live in the android-release environment, which only main may use.
-# An upload asks nothing more; a move to the closed test or production is dispatched only after the captain's yes,
+# An upload asks nothing more; a move to the closed test or production is dispatched only after the person's yes,
 # as TestFlight's external groups and the App Store are. No automatic retries: the bundle and upload jobs refuse a rerun
 # of an upload.
 on:

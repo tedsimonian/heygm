@@ -6,7 +6,7 @@ import { SETTINGS_SECTION_NAMES } from "./showActions";
 import { UPDATE_WORDS } from "./updateWords";
 
 /**
- * One place in Settings a card's button, the first mate's `show-settings` or
+ * One place in Settings a card's button, the GM's `show-settings` or
  * a panel's `point.openSettings` can land on (docs/card-authoring.md,
  * "Actions and effects"; docs/primitives/app-actions.md, "Pointing"): a built-in
  * section's id, the row's own id - the `data-setting` its `SettingRow`
@@ -25,11 +25,11 @@ export type SettingsPlace = {
   words?: () => string;
   /**
    * The kind of window that draws the row, where not every one does:
-   * `home-settings` where the first mate lives and in views of a first
-   * mate that offers those settings; `command` only in the window beside the
-   * command running the first mate (`ThisMac.byCommand`); `resets` where
-   * the first mate lives or on a computer that may reset it (`homeResets`);
-   * `tmux` only under the tmux preset; `grouping` only where Group crew
+   * `home-settings` where the GM lives and in views of a
+   * GM that offers those settings; `command` only in the window beside the
+   * command running the GM (`ThisMac.byCommand`); `resets` where
+   * the GM lives or on a computer that may reset it (`homeResets`);
+   * `tmux` only under the tmux preset; `grouping` only where Group studio
    * animation shows (two projects, a second computer that runs work, or a
    * choice other than By computer); `presence` only where this computer
    * watches whether you are away; `state` only while something Settings
@@ -120,7 +120,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "general", item: "playtest", title: m.playtestLook },
   { section: "general", item: "game-judge", title: m.playtestJudge },
   { section: "general", item: "keep-building", title: m.gameKeepDefault },
-  { section: "general", item: "crew-actions", title: m.settingsCrewActions },
+  { section: "general", item: "studio-actions", title: m.settingsStudioActions },
   { section: "general", item: "hooks", title: m.settingsHooks },
   {
     section: "general",
@@ -154,14 +154,14 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   // Drawn only while an organization's policy limits Claude.
   {
     section: "general",
-    item: "claude-policy-crew",
-    title: m.settingsClaudePolicyCrew,
+    item: "claude-policy-studio",
+    title: m.settingsClaudePolicyStudio,
     drawnOn: "state",
   },
   {
     section: "general",
-    item: "claude-policy-first-mate",
-    title: m.settingsClaudePolicyFirstMate,
+    item: "claude-policy-gm",
+    title: m.settingsClaudePolicyGm,
     drawnOn: "state",
   },
   {
@@ -218,14 +218,14 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "appearance", item: "keep-studio-open", title: m.settingsAppearanceStudioOpen },
   {
     section: "appearance",
-    item: "crew-labels",
-    title: m.settingsAppearanceCrewLabels,
-    words: m.settingsPlaceWordsCrewLabels,
+    item: "studio-labels",
+    title: m.settingsAppearanceStudioLabels,
+    words: m.settingsPlaceWordsStudioLabels,
   },
   {
     section: "appearance",
-    item: "crew-grouping",
-    title: m.settingsAppearanceCrewGrouping,
+    item: "studio-grouping",
+    title: m.settingsAppearanceStudioGrouping,
     drawnOn: "grouping",
   },
   {
@@ -286,8 +286,8 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsKeyboardCallMute,
     drawnOn: "state",
   },
-  // Intelligence draws it, beside the models the crew uses.
-  { section: "subscriptions", item: "firstmate-model", title: m.settingsGeneralFirstMateModel },
+  // Intelligence draws it, beside the models the studio uses.
+  { section: "subscriptions", item: "gm-model", title: m.settingsGeneralGmModel },
   {
     section: "subscriptions",
     item: "personal-resources",

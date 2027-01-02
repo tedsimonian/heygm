@@ -141,7 +141,7 @@ export const OPEN_WORK_WHERE = {
 
 /**
  * Tasks closed with a container close's reason (finished or cancelled) that
- * have a live child, for the container repair (INF-3846): it seeks the
+ * have a live child, for the container repair: it seeks the
  * live rows by status, so it grows with open work, never with the closed
  * history, and leaves out merged and answered parents.
  */
@@ -160,7 +160,7 @@ export function closedParentsWithLiveChildren(db: AppDatabase): string[] {
 /**
  * The earliest start among a parent's merged or finished building parts -
  * work parts that started, not delivering an answer and not raised by the host
- * - for the next-move check (INF-3846 piece 2). One seek on the parent's
+ * - for the next-move check. One seek on the parent's
  * done rows, never composing them, so a pass grows with live work only.
  */
 export function earliestDonePartStart(

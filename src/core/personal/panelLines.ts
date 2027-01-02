@@ -1,20 +1,20 @@
 /**
- * The feed's lines about the captain's panels:
+ * The feed's lines about the person's panels:
  * one line per change, never a card (`pluginInstaller.ts`,
  * `personalizeTool.ts`, and the safe-mode boot in `bootRecovery.ts`). A plain
  * module, so an e2e spec reads them from their owner (docs/e2e-contracts.md,
  * "Words come from their owner").
  */
 
-/** What a line about an added panel ends with while the captain's panels are off. */
+/** What a line about an added panel ends with while the person's panels are off. */
 const PANELS_OFF_TAIL = " - your panels are off, so it shows once they are back on";
 
-/** A panel someone else made, added on the captain's yes. */
+/** A panel someone else made, added on the person's yes. */
 export function panelAddedLine(title: string, by: string, panelsOn = true): string {
   return `added "${title}", a panel by ${by}${panelsOn ? "" : PANELS_OFF_TAIL}`;
 }
 
-/** A newer version of an added panel, put in on the captain's yes. */
+/** A newer version of an added panel, put in on the person's yes. */
 export function panelUpdatedLine(
   title: string,
   by: string,
