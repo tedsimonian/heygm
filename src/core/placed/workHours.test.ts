@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { hoursOpen, nextOpening } from "./workHours";
 
 /**
- * A computer's work hours on the wall clock of their own zone (INF-16603's
+ * A computer's work hours on the wall clock of their own zone (an earlier task's
  * approved plan, part 1: "unit tests for windows past midnight, weekdays
  * and daylight-saving days"). Every instant below is typed in UTC, worked
  * out from Los Angeles' offsets: UTC-8 in winter, UTC-7 in summer.
@@ -15,7 +15,7 @@ const EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
 
 describe("work hours", () => {
   it("opens a same-day window only between its times", () => {
-    // The captain's MacBook: every day from 2 to 8 AM.
+    // The person's MacBook: every day from 2 to 8 AM.
     const night: WorkHours = { zone: LA, windows: [{ days: EVERY_DAY, from: 120, to: 480 }] };
     expect(hoursOpen(night, at("2026-12-22T10:00:00Z"))).toBe(true); // 2:00 AM
     expect(hoursOpen(night, at("2026-12-22T15:59:00Z"))).toBe(true); // 7:59 AM

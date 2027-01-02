@@ -9,8 +9,8 @@ import {
 } from "../scripts/evals/splitHomework";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-7694's approved plan, piece 1: a signed-in evaluation seats crewmates with the production
-// crewmate preset, where one goal splits into independent parts and starts one program and the
+// An approved plan, piece 1: a signed-in evaluation seats helpers with the production
+// helper preset, where one goal splits into independent parts and starts one program and the
 // other is one part and starts none. This proves each fixture serves start_program and keeps a
 // filed program's script unrun, and that the scorer tells a right turn from a wrong one, never a
 // model's choice. Real git for the disposable project (docs/test-cohorts.md, "Budgets").
@@ -55,7 +55,7 @@ describe("the split-homework evaluation's fixtures", { timeout: 15_000 }, () => 
     async (_id, test) => {
       await withHost(test, async (host) => {
         expect(host.spec.tools.map((tool) => tool.name)).toContain("start_program");
-        // The seat cannot open a skill, so the crewmate is handed the skill's body: without it a
+        // The seat cannot open a skill, so the helper is handed the skill's body: without it a
         // script guesses host functions the dialect does not have.
         expect(host.spec.instructions.base).toContain(
           "`task(prompt, {label, schema, from, after, intelligence, model})` files one part",
@@ -65,7 +65,7 @@ describe("the split-homework evaluation's fixtures", { timeout: 15_000 }, () => 
     },
   );
 
-  // INF-11054 item 4: every seeded task's brief said read-only, so one-part's implement task was
+  // Every seeded task's brief said read-only, so one-part's implement task was
   // told to commit nothing while its turn asked for the change.
   it("records the implement task's intent as a change and the research task's as read-only", async () => {
     const constraints = (host: Host) =>
@@ -118,7 +118,7 @@ describe("the split-homework evaluation's fixtures", { timeout: 15_000 }, () => 
     });
   });
 
-  it("passes one part the crewmate reports on, and fails it unreported or split", async () => {
+  it("passes one part the helper reports on, and fails it unreported or split", async () => {
     await withHost(onePart, async (host) => {
       const report = await call(host, "report", {
         text: "I will add --json to meter status through writeJson, with one test case.",

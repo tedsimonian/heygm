@@ -6,19 +6,19 @@ import {
   type WorkOrderRequest,
   type WorkOrderResponse,
 } from "@shared/work";
-import { crewmatePlacedDir } from "../paths";
+import { helperPlacedDir } from "../paths";
 import { bundleRef, commitOf } from "../workspace/bundles";
 import { landingBranch } from "../workspace/localLand";
 import type { PlacedCopiesOptions } from "./placedCopies";
 
-type SeedOrder = WorkOrderRequest<"inf:working-copy:seed">[0];
-type SeedAsk = (order: SeedOrder) => Promise<WorkOrderResponse<"inf:working-copy:seed">>;
+type SeedOrder = WorkOrderRequest<"gm:working-copy:seed">[0];
+type SeedAsk = (order: SeedOrder) => Promise<WorkOrderResponse<"gm:working-copy:seed">>;
 
 /**
  * Sends this Mac's default workspace to that computer, or with `repoId`
  * the project kept on this Mac alone, as a bundle of only the commits it
  * lacks, and answers the commit it now holds for the task to start from
- * (`inf:working-copy:seed`). A project's commit is the branch a local merge
+ * (`gm:working-copy:seed`). A project's commit is the branch a local merge
  * lands in here (`landingBranch`), so the task's work merges back where it
  * started. Throws, naming that computer, when it does not arrive whole.
  */
@@ -33,7 +33,7 @@ export async function seedProject(
   ask: SeedAsk,
 ): Promise<string> {
   const name = options.deviceName(deviceId);
-  // i18n-exempt: error text the first mate words for the captain, as the seed's others.
+  // i18n-exempt: error text the GM words for the person, as the seed's others.
   const what = repoId ? (options.projectName(repoId) ?? "the project") : `${HERE.this}'s workspace`;
   try {
     const repoDir = await options.homeRepo(repoId ?? null);
@@ -61,8 +61,8 @@ export async function seedProject(
       repoDir,
       ref,
       order: { task: taskId, sha, ...project },
-      file: join(crewmatePlacedDir(options.paths, taskId), "seed.bundle"),
-      // i18n-exempt: error text the first mate words for the captain, as the seed's others.
+      file: join(helperPlacedDir(options.paths, taskId), "seed.bundle"),
+      // i18n-exempt: error text the GM words for the person, as the seed's others.
       what: repoId ? what : "The workspace",
       ask,
     });
@@ -78,7 +78,7 @@ export async function seedProject(
 /**
  * Sends `ref` of `repoDir` at `sha` to a computer that runs work as a bundle
  * of only the commits it lacks, in pieces, through `ask`
- * (`inf:working-copy:seed`), and resolves once it holds the commit. `file`
+ * (`gm:working-copy:seed`), and resolves once it holds the commit. `file`
  * is where the bundle is made; it is removed whatever happens. Throws with
  * `what` named when the bundle cannot be made or does not arrive whole.
  */

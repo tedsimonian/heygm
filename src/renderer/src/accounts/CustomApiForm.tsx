@@ -17,7 +17,7 @@ import { Button } from "../design";
 import { useHeldUnderPress } from "../design/core/heldUnderPress";
 import { useModalKeys } from "../design/core/modalKeys";
 import { focusWithRing } from "../design/focus";
-import { useFirstMatePlace } from "../devices/useFirstMatePlace";
+import { useGmPlace } from "../devices/useGmPlace";
 import {
   CUSTOM_EXCEPTION_WORDS,
   destinationWords,
@@ -31,7 +31,6 @@ import { HERE } from "@shared/deviceNames";
 import { formatList, formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { BUDGET_PERIOD_WORDS, typedBudgetUsd } from "../settings/BudgetSheet";
-import { FirstmateChoice } from "./CustomApiFirstmate";
 import { CustomApiFormHeaders, useCustomApiHeaders } from "./CustomApiFormHeaders";
 import {
   CustomApiFormModels,
@@ -40,6 +39,7 @@ import {
   type RowError,
   type RowState,
 } from "./CustomApiFormModels";
+import { GmChoice } from "./CustomApiGm";
 import {
   type CertificateChoice,
   CustomCertificatesField,
@@ -141,7 +141,7 @@ export function CustomApiForm({
    */
   fromFile?: { name: string; definition: CustomFileDefinition };
   /**
-   * One of the first mate's computer's own connections, used on the computer
+   * One of the GM's computer's own connections, used on the computer
    * `place` names: its account id there and what it says now, locked as a
    * file's are, while that computer types its own key and secret values.
    */
@@ -152,7 +152,7 @@ export function CustomApiForm({
    * list is fetched once a key is typed and focus leaves it.
    */
   preset?: { label: string; baseUrl: string };
-  /** First setup asks which model Firstmate answers with once the connection is saved. */
+  /** First setup asks which model GM answers with once the connection is saved. */
   firstSetup?: boolean;
   onClose: () => void;
   onSaved?: () => void;
@@ -167,7 +167,7 @@ export function CustomApiForm({
   openPrice?: string;
   /**
    * The connection's spending budget (docs/custom-api.md, "A spending
-   * budget"), offered on the first mate's computer's own saved connections:
+   * budget"), offered on the GM's computer's own saved connections:
    * saved once the connection is, and asked for no more while a reader is set.
    */
   budget?: {
@@ -178,8 +178,8 @@ export function CustomApiForm({
   const api = client ?? hereClient;
   const apiRef = useRef(api);
   apiRef.current = api;
-  // The first mate keeps its connections where it lives.
-  const home = useFirstMatePlace();
+  // The GM keeps its connections where it lives.
+  const home = useGmPlace();
   const who = place?.who ?? home.this;
   const [profiles, setProfiles] = useState<CustomCapabilityProfile[]>([]);
   const [profileFailure, setProfileFailure] = useState(false);
@@ -933,11 +933,11 @@ export function CustomApiForm({
       }
     })();
 
-  if (savedView) return <FirstmateChoice view={savedView} onDone={onClose} />;
+  if (savedView) return <GmChoice view={savedView} onDone={onClose} />;
 
   const fieldError = (field: Field, extra?: ReactNode) =>
     errors[field] ? (
-      <p role="alert" className="fm-custom-field-error" data-custom-error={field}>
+      <p role="alert" className="gm-custom-field-error" data-custom-error={field}>
         {errors[field]}
         {extra}
       </p>
@@ -974,7 +974,7 @@ export function CustomApiForm({
   );
 
   return (
-    <section ref={formRoot} className="fm-custom-api fm-custom-form" data-custom-api-form>
+    <section ref={formRoot} className="gm-custom-api gm-custom-form" data-custom-api-form>
       <h3>
         {fromHome
           ? m.accountsCustomApiUseTitle({ name: label, on: place?.on ?? "" })
@@ -986,17 +986,17 @@ export function CustomApiForm({
                 ? m.accountsCustomApiAddTitleOn({ on: place.on })
                 : m.accountsCustomApiAddTitle()}
       </h3>
-      <p className="fm-custom-hint">{m.accountsCustomApiTrustHint({ who })}</p>
+      <p className="gm-custom-hint">{m.accountsCustomApiTrustHint({ who })}</p>
       {locked && (
-        <p className="fm-custom-hint" data-custom-from-file>
+        <p className="gm-custom-hint" data-custom-from-file>
           {fromHome
             ? m.accountsCustomApiHomeSets({ home: home.this, who })
             : m.accountsCustomApiFileSets({ who })}
         </p>
       )}
       {/* Held still while Save runs, so what is checked is what is saved. */}
-      <fieldset className="fm-custom-body" disabled={busy === "save"}>
-        <div className="fm-custom-field">
+      <fieldset className="gm-custom-body" disabled={busy === "save"}>
+        <div className="gm-custom-field">
           <label htmlFor={`${id}-label`}>{m.accountsCustomApiNameLabel()}</label>
           <FormInput
             id={`${id}-label`}
@@ -1010,7 +1010,7 @@ export function CustomApiForm({
           />
           {fieldError("name")}
         </div>
-        <div className="fm-custom-field">
+        <div className="gm-custom-field">
           <label htmlFor={`${id}-address`}>{m.accountsCustomApiAddressLabel()}</label>
           <FormInput
             id={`${id}-address`}
@@ -1062,13 +1062,13 @@ export function CustomApiForm({
                 // approval between a press and its release, and the click
                 // would miss it.
                 <p
-                  className="fm-custom-hint"
+                  className="gm-custom-hint"
                   data-custom-sends-to={line.destination ? "" : undefined}
                 >
                   {line.destination ? (
                     <>
                       {sendsBefore}
-                      <b className="fm-custom-mono">{line.destination}</b>
+                      <b className="gm-custom-mono">{line.destination}</b>
                       {sendsAfter}
 
                       {approved("exception")
@@ -1082,7 +1082,7 @@ export function CustomApiForm({
                     // line exactly as tall as the drawn one, which that face
                     // makes taller than one plain line; a bare minimum height
                     // would leave the approval a pixel to move.
-                    <b className="fm-custom-mono" aria-hidden="true">
+                    <b className="gm-custom-mono" aria-hidden="true">
                       {"\u200b"}
                     </b>
                   )}
@@ -1092,14 +1092,14 @@ export function CustomApiForm({
             !approved("exception") &&
             line.failure === "destination" &&
             Boolean(line.answers?.length) && (
-              <p className="fm-custom-hint" data-custom-answers>
+              <p className="gm-custom-hint" data-custom-answers>
                 {destinationWords(answered(line))}
               </p>
             )}
         </div>
         {((line.failure === "destination" && line.exceptionOffered) || approved("exception")) && (
-          <div className="fm-custom-http" data-custom-exception>
-            <label className="fm-custom-choice">
+          <div className="gm-custom-http" data-custom-exception>
+            <label className="gm-custom-choice">
               <input
                 type="checkbox"
                 checked={approved("exception")}
@@ -1116,10 +1116,10 @@ export function CustomApiForm({
         )}
         {http &&
           (httpRemembered ? (
-            <p className="fm-custom-hint">{m.accountsCustomApiHttpApproved()}</p>
+            <p className="gm-custom-hint">{m.accountsCustomApiHttpApproved()}</p>
           ) : (
-            <div className="fm-custom-http" data-invalid={Boolean(errors.http) || undefined}>
-              <label className="fm-custom-choice">
+            <div className="gm-custom-http" data-invalid={Boolean(errors.http) || undefined}>
+              <label className="gm-custom-choice">
                 <input
                   type="checkbox"
                   checked={approved("http")}
@@ -1136,8 +1136,8 @@ export function CustomApiForm({
               {fieldError("http")}
             </div>
           ))}
-        <div className="fm-custom-two">
-          <div className="fm-custom-field">
+        <div className="gm-custom-two">
+          <div className="gm-custom-field">
             <label htmlFor={`${id}-auth`}>{m.accountsCustomApiConnectWith()}</label>
             <select
               id={`${id}-auth`}
@@ -1175,7 +1175,7 @@ export function CustomApiForm({
                     setRefreshSeconds(Number(event.target.value));
                   }}
                 />
-                <span className="fm-custom-hint">{m.accountsCustomApiCommandHint({ who })}</span>
+                <span className="gm-custom-hint">{m.accountsCustomApiCommandHint({ who })}</span>
                 <CustomReaderField
                   id={id}
                   value={reader}
@@ -1187,15 +1187,15 @@ export function CustomApiForm({
               </>
             ) : (
               <>
-                <div className="fm-custom-keyrow">
+                <div className="gm-custom-keyrow">
                   <label htmlFor={`${id}-key`}>
                     {m.accountsCustomApiKeyLabel()}{" "}
-                    <span className="fm-custom-hint">{m.accountsCustomApiKeyOptional()}</span>
+                    <span className="gm-custom-hint">{m.accountsCustomApiKeyOptional()}</span>
                   </label>
                   {keySaved && (
                     <button
                       type="button"
-                      className="fm-custom-link"
+                      className="gm-custom-link"
                       onClick={() => {
                         edited("key");
                         setKeyRemoved(true);
@@ -1223,7 +1223,7 @@ export function CustomApiForm({
                   }}
                 />
                 {place && (
-                  <span className="fm-custom-hint">
+                  <span className="gm-custom-hint">
                     {m.accountsCustomApiKeyGoesTo({ who, here: HERE.This })}
                   </span>
                 )}
@@ -1231,7 +1231,7 @@ export function CustomApiForm({
             )}
             {fieldError("key")}
           </div>
-          <div className="fm-custom-field">
+          <div className="gm-custom-field">
             <label htmlFor={`${id}-protocol`}>{m.accountsCustomApiProtocol()}</label>
             <select
               id={`${id}-protocol`}
@@ -1292,7 +1292,7 @@ export function CustomApiForm({
           />
         )}
         {protocol === "openai-responses" && (
-          <label className="fm-custom-choice" data-custom-storage>
+          <label className="gm-custom-choice" data-custom-storage>
             <input
               type="checkbox"
               checked={approved("storage")}
@@ -1322,9 +1322,9 @@ export function CustomApiForm({
         />
       </fieldset>
       {budget && !(auth === "command" && reader.trim()) && (
-        <div className="fm-custom-field fm-custom-budget" data-custom-budget="">
-          <span className="fm-custom-budget-title">{m.settingsBudgetMenu()}</span>
-          <div className="fm-custom-budget-row">
+        <div className="gm-custom-field gm-custom-budget" data-custom-budget="">
+          <span className="gm-custom-budget-title">{m.settingsBudgetMenu()}</span>
+          <div className="gm-custom-budget-row">
             <label htmlFor={`${id}-budget`}>{m.settingsBudgetAmount()}</label>
             <FormInput
               id={`${id}-budget`}
@@ -1356,17 +1356,17 @@ export function CustomApiForm({
               ))}
             </select>
           </div>
-          <span className="fm-custom-hint">{m.accountsCustomApiBudgetHint()}</span>
+          <span className="gm-custom-hint">{m.accountsCustomApiBudgetHint()}</span>
           {fieldError("budget")}
         </div>
       )}
       {original && !sameAddress && (
-        <p className="fm-custom-hint">{m.accountsCustomApiSeparate()}</p>
+        <p className="gm-custom-hint">{m.accountsCustomApiSeparate()}</p>
       )}
       {(summary || errors.save) && (
-        <div className="fm-custom-summary" role="status" data-custom-summary>
+        <div className="gm-custom-summary" role="status" data-custom-summary>
           {errors.save && (
-            <p role="alert" className="fm-custom-field-error" data-custom-error="save">
+            <p role="alert" className="gm-custom-field-error" data-custom-error="save">
               {errors.save}
             </p>
           )}
@@ -1377,7 +1377,7 @@ export function CustomApiForm({
           {pausedDraft && !sameAddressEdit && (
             <button
               type="button"
-              className="fm-custom-link"
+              className="gm-custom-link"
               disabled={busy !== ""}
               onClick={savePaused}
             >
@@ -1387,14 +1387,14 @@ export function CustomApiForm({
         </div>
       )}
       {auth === "command" && (
-        <div className="fm-custom-command-approval" data-custom-command-approval>
-          <p className="fm-custom-hint">{m.accountsCustomApiCommandApproval()}</p>
+        <div className="gm-custom-command-approval" data-custom-command-approval>
+          <p className="gm-custom-hint">{m.accountsCustomApiCommandApproval()}</p>
           <pre>{command}</pre>
         </div>
       )}
       {auth === "command" && reader.trim() && <CustomReaderApproval command={reader.trim()} />}
-      <div className="fm-custom-foot">
-        <span className="fm-custom-hint" aria-live="polite">
+      <div className="gm-custom-foot">
+        <span className="gm-custom-hint" aria-live="polite">
           {footHint}
         </span>
         <Button variant="ghost" size="sm" onClick={cancel}>
@@ -1413,7 +1413,7 @@ export function CustomApiForm({
         </Button>
       </div>
       {savePlan.text && busy !== "save" && (
-        <p className="fm-custom-hint fm-custom-save-plan" data-custom-save-plan>
+        <p className="gm-custom-hint gm-custom-save-plan" data-custom-save-plan>
           {savePlan.text}
         </p>
       )}
@@ -1434,10 +1434,10 @@ export function CustomApiDialog({
   const root = useRef<HTMLDivElement>(null);
   useModalKeys(root, onClose);
   return createPortal(
-    <div className="fm-custom-overlay">
+    <div className="gm-custom-overlay">
       <div
         ref={root}
-        className="fm-custom-dialog"
+        className="gm-custom-dialog"
         role="dialog"
         aria-modal="true"
         aria-label={label}

@@ -7,7 +7,7 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * The scene reads its crew from the kit's board through `SceneBoard.of`, so a fact the board carries reaches the
+ * The scene reads its studio from the kit's board through `SceneBoard.of`, so a fact the board carries reaches the
  * scene's group and words as the Mac's `nowGroupOf` and the iPhone's `PhoneTask.state` read it.
  */
 class SceneBoardOfTest {
@@ -19,9 +19,9 @@ class SceneBoardOfTest {
         }
     }
 
-    /** A running task whose computer asks the person for a step waits on them, so its crewmate sits with the waiting. */
+    /** A running task whose computer asks the person for a step waits on them, so its helper sits with the waiting. */
     @Test
-    fun aRequiredActionPutsItsCrewmateWithTheWaiting() {
+    fun aRequiredActionPutsItsHelperWithTheWaiting() {
         val board = SceneBoards.board(1, listOf(
             SceneBoards.task("asks", extra = arrayOf("requiredAction" to mapOf("state" to "pending"))),
             SceneBoards.task("runs"),

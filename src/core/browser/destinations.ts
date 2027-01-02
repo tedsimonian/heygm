@@ -8,13 +8,13 @@ import { isPublicAddress, literalAddress } from "./addresses";
  *
  * A task's browser reaches public websites over https, and the pages a
  * project serves on this Mac: an address on loopback (`localhost`,
- * `*.localhost`, `127.0.0.0/8`, `[::1]`) that the crewmate itself opened
+ * `*.localhost`, `127.0.0.0/8`, `[::1]`) that the helper itself opened
  * with `heygm-browser-axi open`. Opening one registers its origin for the task,
  * so the page's own requests to it go through. A page's own top-level move to
  * another local service also goes through, and then only a page at that
  * service reaches it (`decidePageRequest`). Everything else is refused before
  * it leaves: another local service by any other way, an address on a private
- * network, a public website over plain http, a file, an app scheme. The crewmate's
+ * network, a public website over plain http, a file, an app scheme. The helper's
  * own shell is not fenced by this; the page is, so a hostile page cannot
  * reach the rest of this Mac or its network through the task's browser.
  *
@@ -23,8 +23,8 @@ import { isPublicAddress, literalAddress } from "./addresses";
  * the connection guard (`connectionGuard.ts`), which resolves the name
  * itself and connects only to the public address it checked.
  *
- * A name on the captain's private sites list (`listed`, docs/task-browser.md,
- * "Private sites") is opened over https or http, by the crewmate and by any
+ * A name on the person's private sites list (`listed`, docs/task-browser.md,
+ * "Private sites") is opened over https or http, by the helper and by any
  * page, as an ordinary browser allows; the guard still checks where it
  * leads. An address written out stays refused, listed or not.
  *
@@ -111,12 +111,12 @@ function parse(value: string): URL | undefined {
   }
 }
 
-/** Whether a name is on the captain's private sites list; none is when absent. */
+/** Whether a name is on the person's private sites list; none is when absent. */
 export type ListedSite = (hostname: string) => boolean;
 
 /**
- * Why an address was not opened: in words a crewmate's answer carries, and
- * as a kind the captain's own words are chosen by (`captainAddress`):
+ * Why an address was not opened: in words a helper's answer carries, and
+ * as a kind the person's own words are chosen by (`personAddress`):
  * `address` not a web address, `scheme` not over http or https, `listener`
  * where a server listens, `private` an address on a network, `insecure` a
  * website over plain http, `policy` an address the organization's rules
@@ -129,21 +129,21 @@ export type OpenRefusal = {
 };
 
 /**
- * The organization's refusal of a page at an address, in the crewmate's
+ * The organization's refusal of a page at an address, in the helper's
  * words, or nothing when its rules let a page open there. It names the
- * policy key, so the crewmate can say in its report what stopped it.
+ * policy key, so the helper can say in its report what stopped it.
  */
 function policyRefusal(url: URL, rules: BrowserRules): OpenRefusal | undefined {
   const shown = `${url.host}${url.pathname === "/" ? "" : url.pathname}`;
   const after =
-    // i18n-exempt: served only to the crewmate's model
+    // i18n-exempt: served only to the helper's model
     "Do not try to reach it another way; if the task needs it, say so in your report, naming the address.";
   const clash = headersFor(rules, url);
   if ("clash" in clash) {
     return {
       ok: false,
       kind: "policy",
-      // i18n-exempt: served only to the crewmate's model
+      // i18n-exempt: served only to the helper's model
       reason: `Your organization's browserRequestHeaders policy gives ${url.host} two values for the header ${clash.clash}, so this browser opens nothing there until its administrator fixes the policy. ${after}`,
     };
   }
@@ -152,14 +152,14 @@ function policyRefusal(url: URL, rules: BrowserRules): OpenRefusal | undefined {
       return {
         ok: false,
         kind: "policy",
-        // i18n-exempt: served only to the crewmate's model
+        // i18n-exempt: served only to the helper's model
         reason: `Your organization blocks ${shown} in this browser (its browserBlockedUrls policy), so it was not opened. ${after}`,
       };
     case "not-allowed":
       return {
         ok: false,
         kind: "policy",
-        // i18n-exempt: served only to the crewmate's model
+        // i18n-exempt: served only to the helper's model
         reason: `Your organization lets this browser open only the addresses its browserAllowedUrls policy lists, and ${shown} is not one, so it was not opened. ${after}`,
       };
     case undefined:
@@ -168,7 +168,7 @@ function policyRefusal(url: URL, rules: BrowserRules): OpenRefusal | undefined {
 }
 
 /**
- * Check an address the crewmate asked to open: a public website over
+ * Check an address the helper asked to open: a public website over
  * https, or a page on this Mac's loopback over http or https, whose origin
  * the caller registers. Anything else is refused with the reason in plain
  * words.
@@ -218,14 +218,14 @@ export function checkOpenable(
     return {
       ok: false,
       kind: "insecure",
-      reason: `This browser opens a site over plain http only when it is a private site the user allowed. Open ${secure.href} instead; if the task needs ${url.hostname} over http on an office, home or VPN network, ask the GM in your report (needs_firstmate), naming ${url.hostname}.`,
+      reason: `This browser opens a site over plain http only when it is a private site the user allowed. Open ${secure.href} instead; if the task needs ${url.hostname} over http on an office, home or VPN network, ask the GM in your report (needs_gm), naming ${url.hostname}.`,
     };
   }
   return { ok: true, url };
 }
 
-/** What the captain typed that is not an address to open, or the refusal of one that is. */
-export type CaptainAddressRefusal = {
+/** What the person typed that is not an address to open, or the refusal of one that is. */
+export type PersonAddressRefusal = {
   ok: false;
   /** `http-locked`: the organization turned Open over http off (`disableBrowserHttpOverride`). */
   kind: "words" | "http-locked" | Exclude<OpenRefusal["kind"], "address" | "scheme" | "insecure">;
@@ -234,9 +234,9 @@ export type CaptainAddressRefusal = {
 };
 
 /**
- * Read an address the captain typed into the task browser's own address
+ * Read an address the person typed into the task browser's own address
  * field while holding it (docs/task-browser.md, "Typing an address"), and
- * judge it by the crew's own open check with the private sites list.
+ * judge it by the studio's own open check with the private sites list.
  *
  * Read as a person's browser reads it: a name on this Mac (`localhost:5173`,
  * `127.0.0.1:8080/app`) gets http, a name with a dot or a listed private
@@ -248,14 +248,14 @@ export type CaptainAddressRefusal = {
  * The open check's `origin` comes back for a page on this Mac, which the
  * caller lets only that page reach (`reached`), never every later page.
  * `upgraded` marks a public site the reading chose https for, written with
- * http or with no scheme: when https does not answer there, the captain may
- * open it over http (`captainHttp`).
+ * http or with no scheme: when https does not answer there, the person may
+ * open it over http (`personHttp`).
  */
-export function captainAddress(
+export function personAddress(
   typed: string,
   listed: ListedSite = () => false,
   rules: BrowserRules = NO_BROWSER_RULES,
-): { ok: true; url: URL; origin?: string; upgraded?: true } | CaptainAddressRefusal {
+): { ok: true; url: URL; origin?: string; upgraded?: true } | PersonAddressRefusal {
   const text = typed.trim();
   if (!text || /\s/.test(text)) return { ok: false, kind: "words" };
   // A scheme is letters before a colon that a port's digits do not follow.
@@ -297,22 +297,22 @@ export function captainAddress(
 }
 
 /**
- * Read an address the captain asked to open over plain http with Open over
+ * Read an address the person asked to open over plain http with Open over
  * http (docs/task-browser.md, "Open over http"): what they typed whose
  * https did not answer, or the plain-http address a page they hold rests on.
- * It is read as `captainAddress` reads it, then taken back to http. `origin`
+ * It is read as `personAddress` reads it, then taken back to http. `origin`
  * is the http origin the caller allows for this browser until Return
  * control: a public website's, by name or written-out public address. A
  * listed private site's name is opened over http already and needs no
  * allowance; a page on this Mac is opened as a typed address is, and an
  * address on a private network stays refused.
  */
-export function captainHttp(
+export function personHttp(
   typed: string,
   listed: ListedSite = () => false,
   rules: BrowserRules = NO_BROWSER_RULES,
-): { ok: true; url: URL; origin?: string; reach?: string } | CaptainAddressRefusal {
-  const read = captainAddress(typed, listed, rules);
+): { ok: true; url: URL; origin?: string; reach?: string } | PersonAddressRefusal {
+  const read = personAddress(typed, listed, rules);
   if (!read.ok) return read;
   if (isLoopbackHost(read.url.hostname)) {
     return { ok: true, url: read.url, ...(read.origin ? { reach: read.origin } : {}) };
@@ -329,7 +329,7 @@ export function captainHttp(
 
 /**
  * Why a request a task page made was refused: `local`, another service on
- * this Mac the crewmate did not open; `private`, an address on a private
+ * this Mac the helper did not open; `private`, an address on a private
  * network or kept for special use (the connection guard refuses a name
  * that leads to one with the same kind); `insecure`, a public website over
  * plain http or ws; `scheme`, not a web address at all; `policy`, a page
@@ -349,7 +349,7 @@ export type RequestDecision =
 
 /**
  * Decide one request a task page made, top level or not: content the page
- * makes itself goes through, a request to an origin the crewmate opened
+ * makes itself goes through, a request to an origin the helper opened
  * goes through, a public website over https or wss, or a listed private
  * site over any of the four, goes on to the connection guard, and
  * everything else is refused.
@@ -408,7 +408,7 @@ export function reachPair(pageOrigin: string, loopbackOrigin: string): string {
  * return to a program, goes through, and `reach` names its origin for the
  * caller to keep in `reached`. Then that page's own requests to the same
  * origin go through too, while a request from any other page to it - a
- * website's hidden request to this Mac - stays refused, unless the captain
+ * website's hidden request to this Mac - stays refused, unless the person
  * let that page's origin reach it with Allow once (`allowedPairs`), which
  * never covers a frame's document load.
  */
@@ -446,7 +446,7 @@ export function decidePageRequest(
 /**
  * The organization's refusal of one request a page made: a page's or a
  * frame's own document at an address its lists keep the browser from (the
- * captain's answer "pages-only", as Chrome's own URLBlocklist judges
+ * person's answer "pages-only", as Chrome's own URLBlocklist judges
  * them), or any request to a site two of its header rules disagree on,
  * which is sent with neither value.
  */
@@ -474,7 +474,7 @@ export function headersOf(
 }
 
 /**
- * A plain http or ws request to an origin the captain allowed with Open
+ * A plain http or ws request to an origin the person allowed with Open
  * over http (docs/task-browser.md, "Open over http"): a page's own move
  * there, or a request from a page at that origin for its own parts, goes
  * through. Any other page's request to it, and the page's own to another

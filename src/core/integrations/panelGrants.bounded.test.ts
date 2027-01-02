@@ -10,7 +10,7 @@ import { IntegrationSettingsStore } from "./store";
 
 /**
  * The tie rule, checked on every sequence of events up to its bound
- * (method bounded; the captain's pick on INF-14551's review, "Tie each
+ * (method bounded; the person's pick on a review, "Tie each
  * panel grant to its exact connection, saved ones included"):
  *
  * A panel entry that has reached a connection reaches that connection

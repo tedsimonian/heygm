@@ -11,7 +11,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 const START = "## Why\n";
 const OUTSIDE = "Opened by the project's own automation.";
 
-// The reported order (INF-7519): the crewmate saves a story while no pull
+// The reported order: the helper saves a story while no pull
 // request is open, then something outside the app opens the branch's pull request.
 async function storySavedThenOutsidePullRequest(
   outsideBody: string,
@@ -50,7 +50,7 @@ async function storySavedThenOutsidePullRequest(
   at.forge.change = {
     number: 77,
     url: "https://github.com/x/y/pull/77",
-    branch: "fm/task-ab12cd34",
+    branch: "heygm/task-ab12cd34",
     headSha: story.head,
     title: outsideTitle,
     body: outsideBody,
@@ -58,7 +58,7 @@ async function storySavedThenOutsidePullRequest(
   return { ...at, story };
 }
 
-describe("a story saved before a pull request opened outside the app (INF-7519)", () => {
+describe("a story saved before a pull request opened outside the app", () => {
   it("open_change puts the story on that pull request below its own description", async () => {
     const at = await storySavedThenOutsidePullRequest(OUTSIDE);
     const opened = await at.service.publication.open("ab12cd34", {

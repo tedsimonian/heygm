@@ -570,7 +570,7 @@ export class ComputerLoads {
  * normal (2), by task id: what the home's order names, so a task's first run
  * there is ranked when it asks. It reads only that computer's tasks, since every
  * task change asks it: reading each live task's record rebuilt all of them
- * after another connection's commit (INF-17248).
+ * after another connection's commit.
  */
 export function placedPriorities(
   tasks: Pick<TaskService, "getMany" | "liveIdsOn">,

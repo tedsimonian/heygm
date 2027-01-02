@@ -32,12 +32,12 @@ import { githubIntegration, IntegrationSettingsStore, IntegrationsService } from
 import { mcpIntegration } from "./mcpIntegration";
 
 /**
- * MCP servers as integrations (INF-781; INF-775 piece 2, whose checks name
+ * MCP servers as integrations (whose checks name
  * "unit tests against a scripted server over stdio and HTTP for both
  * protocol eras"): a stand-in notes server is added the way Settings adds
  * one, through the integrations service, in each era over each transport.
- * The captain's q7 - trust the server's list and show it after - is the
- * row that comes back; INF-950 makes each action ask initially, with reads
+ * The person's q7 - trust the server's list and show it after - is the
+ * row that comes back; an earlier task makes each action ask initially, with reads
  * explicitly allowed in transport tests and a reasoned change kept until its click.
  */
 
@@ -100,7 +100,7 @@ describe.each([
       // Outside request #422: a read-only tool's answer is watched at the server's own cadence.
       expect.objectContaining({ name: "answer_changed", label: "Its answer changes", every: 1 }),
     ]);
-    // The first mate and the crew never read what it runs.
+    // The GM and the studio never read what it runs.
     expect(JSON.stringify(service.roster())).not.toContain(served.runs);
     expect(JSON.stringify(service.show("Notes"))).not.toContain(served.runs);
 
@@ -172,7 +172,7 @@ describe.each([
   });
 });
 
-// INF-1573: the journey's strict JSON reader must see a complete book even
+// The journey's strict JSON reader must see a complete book even
 // while add_note is publishing it, not depend on winning the scheduling race.
 // The preload samples real file contents at truncation and partial-write
 // boundaries; the service still calls the real stand-in over stdio.
@@ -209,7 +209,7 @@ describe.each(["legacy", "modern"] as const)("atomic %s stand-in notes", (era) =
   });
 });
 
-// INF-882: upgrading an existing connection must change only its name,
+// Upgrading an existing connection must change only its name,
 // not a pending request's destination, its keys, settings or event identity.
 it("keeps an old MCP ask and its event on the server after the GitHub name repair", async () => {
   const root = scratchDir("mcp-github-name-");
@@ -274,10 +274,10 @@ it("keeps an old MCP ask and its event on the server after the GitHub name repai
       "GitHub MCP server",
     ]);
     allowIntegrationReads(upgraded);
-    const crew = upgraded.forTask(task.taskId);
+    const studio = upgraded.forTask(task.taskId);
     expect(
       (
-        await crew.call(
+        await studio.call(
           "GitHub",
           "read",
           { path: "/user" },
@@ -289,7 +289,7 @@ it("keeps an old MCP ask and its event on the server after the GitHub name repai
     expect(read).toHaveBeenCalledOnce();
     expect(
       (
-        await crew.call(
+        await studio.call(
           "GitHub MCP server",
           "list_notes",
           {},
@@ -317,11 +317,11 @@ it("keeps an old MCP ask and its event on the server after the GitHub name repai
   }
 });
 
-// INF-947 (the captain's approval of INF-946's piece 1): removing a
+// An earlier task (the person's approval of an earlier task): removing a
 // connection and adding another under the same name gives the new one the
 // same id, so a kept request or an Automation rule must not follow the id
 // to the replacement. A rename keeps both on the connection they were for.
-describe("a server removed and replaced under the same name (INF-947)", () => {
+describe("a server removed and replaced under the same name", () => {
   it("never runs a request kept for the removed server on its replacement, and keeps one across a rename and a restart", async () => {
     const root = scratchDir("mcp-replaced-");
     const { service, tasks, close } = serviceIn(root);
@@ -497,7 +497,7 @@ describe("a server removed and replaced under the same name (INF-947)", () => {
       prompt: "Tidy the notes: {{events}}",
       nextFire: Date.now(),
       createdAt: Date.now(),
-      captainRequested: true,
+      personRequested: true,
       state: "enabled",
       revision: 1,
     });
@@ -514,7 +514,7 @@ describe("a server removed and replaced under the same name (INF-947)", () => {
 
 describe("an MCP server that drops a change it took", () => {
   it("leaves the change unknown and never runs it again", async () => {
-    // Review finding F2 on INF-784: told "sent nothing" after the server took the call, a crewmate would make the change twice.
+    // Review finding F2 on an earlier task: told "sent nothing" after the server took the call, a helper would make the change twice.
     const root = scratchDir("mcp-integration");
     const { service, tasks, close } = serviceIn(root);
     const http = await serveNotesHttp("modern");
@@ -577,10 +577,10 @@ describe("an MCP server that cannot connect", () => {
   });
 });
 
-// INF-3307's audit, row 9: a started server whose tool listing failed was
+// An earlier task's audit, row 9: a started server whose tool listing failed was
 // dropped without being closed, so each look - an Automation rule's every
 // minute, or Check again - left one more program running.
-describe("a connected server that fails its tool listing (INF-3367)", () => {
+describe("a connected server that fails its tool listing", () => {
   const execFileAsync = promisify(execFile);
   // pgrep and ps exit 1 when none of the processes they look for runs.
   const listed = async (program: string, args: string[]): Promise<string[]> => {
@@ -628,10 +628,10 @@ describe("a connected server that fails its tool listing (INF-3367)", () => {
   });
 });
 
-// INF-948 (INF-946 piece 2): two additions started together against the
+// Two additions started together against the
 // real server each waited on discovery before either was saved, so both
 // rows came back named the same with the same id.
-describe("two additions that overlap (INF-948)", () => {
+describe("two additions that overlap", () => {
   it("gives each its own id, refuses a second of the same name, and reaches each by its own name", async () => {
     const root = scratchDir("mcp-overlap-");
     const { service, close } = serviceIn(root);
@@ -683,7 +683,7 @@ describe("two additions that overlap (INF-948)", () => {
   });
 });
 
-// INF-1408 and the captain's q7 on INF-775: trust the complete server list,
+// An earlier task and the person's q7 on an earlier task: trust the complete server list,
 // on addition and on growth, without changing existing identities or consent.
 describe.each(["legacy", "modern"] as const)("a large %s notes workspace", (era) => {
   it.each([false, true])(

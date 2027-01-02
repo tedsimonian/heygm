@@ -12,9 +12,9 @@ import type { MergeAuthorization, MergeRepairStep } from "../storage/taskRecordT
 import type { MergeGuard } from "./changeMerge";
 
 /**
- * The rule (INF-17445, docs/forge.md, "A requested merge"): an outside pull request merges, or
- * joins its batch, only at the version the captain's kept approval covers now - the one they
- * approved, or the newest update of the crew's the host carried that approval to. At any other
+ * The rule (docs/forge.md, "A requested merge"): an outside pull request merges, or
+ * joins its batch, only at the version the person's kept approval covers now - the one they
+ * approved, or the newest update of the studio's the host carried that approval to. At any other
  * version, such as its author's later push, nothing is sent. Its story is published at that same
  * version, or at a version nobody approved once a new review read it; another pull request's
  * approval moves neither.
@@ -137,7 +137,7 @@ describe("the version an outside pull request's kept approval reaches", () => {
               };
               const goes = shows === covers && asked === covers;
               const expected = {
-                merged: goes && !batched ? [`putIn fm/task-ab12cd34 ${covers}`] : [],
+                merged: goes && !batched ? [`putIn heygm/task-ab12cd34 ${covers}`] : [],
                 lined: goes && batched ? [covers] : [],
                 approvedAt: goes && batched ? [covers] : [],
                 storyWrites:
@@ -164,7 +164,7 @@ describe("the version an outside pull request's kept approval reaches", () => {
         for (const again of [false, true])
           for (const approvedPull of [23, 24]) {
             const { at, story } = await approvedFork("story", false, record, shows, approvedPull);
-            if (again) await at.service.checkTool.checkForCrew(at.task.id, { pull: 23 });
+            if (again) await at.service.checkTool.checkForStudio(at.task.id, { pull: 23 });
             const answer = await story?.publishAt(shows, "fix: correct the typo on the page");
 
             const reviewed = again ? shows : APPROVED;

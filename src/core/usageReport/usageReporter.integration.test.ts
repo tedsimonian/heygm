@@ -31,7 +31,7 @@ import { companyDestination } from "./companyDestination";
 import type { UsageReportProtocol } from "./usageReporter";
 
 /**
- * INF-6710: the usage report reaches a company's secure collector as
+ * The usage report reaches a company's secure collector as
  * Claude's own reports do, with the setup's certificate files or the
  * computer's trusted list, so every other provider's work arrives there too.
  * The collector is a real local HTTPS server on certificates OpenSSL made
@@ -90,12 +90,12 @@ async function secureCollector(asks: boolean): Promise<{ url: string; received: 
   return { url: `https://127.0.0.1:${(server.address() as AddressInfo).port}`, received };
 }
 
-/** A Codex crewmate call recorded in the ledger and reported from it. */
+/** A Codex helper call recorded in the ledger and reported from it. */
 async function reportCodexCall(keys: Record<string, string>): Promise<void> {
   await (await codexReporter(keys))();
 }
 
-/** One app run's usage report under this setup: each call records a Codex crewmate call and reports it. */
+/** One app run's usage report under this setup: each call records a Codex helper call and reports it. */
 async function codexReporter(keys: Record<string, string>): Promise<() => Promise<void>> {
   const setup = companyReportingFrom({
     CLAUDE_CODE_ENABLE_TELEMETRY: "1",
@@ -269,7 +269,7 @@ function requests(server: GrpcStandIn) {
 
 describe("the usage report to a company's collector over OTLP/gRPC", () => {
   it("delivers every call but Claude's own client's, once, over plain HTTP/2", async () => {
-    // INF-10595: custom connections' usage never reached a company gRPC collector.
+    // Custom connections' usage never reached a company gRPC collector.
     const collector = await grpcCollectorStandIn();
     grpcServers.push(collector);
     const { report } = await grpcReporter({
@@ -355,7 +355,7 @@ describe("the usage report to a company's collector over OTLP/gRPC", () => {
 
 describe("each call reaches the company collector at most once, whatever protocols the setup names", () => {
   /**
-   * Rule (INF-10595's plan): each call of another provider reaches the
+   * Rule (a plan): each call of another provider reaches the
    * company's collector at most once, and a call of Claude's own client never
    * goes through the report, since that client reports it there itself.
    * Bounded check: every batch of one to three calls from Codex, a custom API

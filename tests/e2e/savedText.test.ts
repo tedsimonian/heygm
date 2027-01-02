@@ -4,7 +4,7 @@ import { expect, it, vi } from "vitest";
 import { scratchDir } from "../helpers/scratchDirs";
 import { savedText } from "./savedText";
 
-// INF-1504: PR #496's device sign-in journey (run 40413730182) failed when
+// PR #496's device sign-in journey (run 40413730182) failed when
 // the running app's Chromium renamed `.org.chromium.Chromium.eAskHR` away
 // after savedText listed the app's folder and before it read that file.
 

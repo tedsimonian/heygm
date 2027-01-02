@@ -41,7 +41,7 @@ export class AccountVaultCustom {
   private readonly fileChecks = new Map<string, Promise<void>>();
   /** The models file edits cost a check, kept until a check of them runs to its end. */
   private readonly fileChecksOwed = new Map<string, Set<string>>();
-  /** What the first mate's computer last sent, on a computer that runs work (`applyCustomHome`). */
+  /** What the GM's computer last sent, on a computer that runs work (`applyCustomHome`). */
   private homeDefinitions: CustomHomeDefinition[] | undefined;
 
   constructor(
@@ -74,7 +74,7 @@ export class AccountVaultCustom {
   }
 
   /**
-   * On a computer that runs work: what the first mate's computer last sent of
+   * On a computer that runs work: what the GM's computer last sent of
    * its connections this computer approved one from, whole, so one left out
    * is gone there. Kept for `reapplyCustomHome`; answers as `applyCustomFile`.
    */

@@ -24,7 +24,7 @@
         "order": 20
       },
       {
-        "id": "crew-reports",
+        "id": "studio-reports",
         "preferred": {
           "x": "left",
           "y": "top"
@@ -65,7 +65,7 @@
       }
     ],
     "column": [
-      "crew-reports",
+      "studio-reports",
       "open-prs",
       "tokyo-clock",
       "now-playing",
@@ -104,7 +104,7 @@
         "order": 20
       },
       {
-        "id": "crew-reports",
+        "id": "studio-reports",
         "preferred": {
           "x": "left",
           "y": "top"
@@ -145,7 +145,7 @@
       }
     ],
     "column": [
-      "crew-reports",
+      "studio-reports",
       "tokyo-clock",
       "now-playing",
       "quota-glance",
@@ -161,7 +161,7 @@
       "hiddenPanels": {},
       "placements": {},
       "panelOrder": [
-        "crew-reports",
+        "studio-reports",
         "now-playing",
         "tokyo-clock"
       ]
@@ -184,7 +184,7 @@
         "order": 20
       },
       {
-        "id": "crew-reports",
+        "id": "studio-reports",
         "preferred": {
           "x": "left",
           "y": "top"
@@ -225,7 +225,7 @@
       }
     ],
     "column": [
-      "crew-reports",
+      "studio-reports",
       "open-prs",
       "tokyo-clock",
       "now-playing",
@@ -247,7 +247,7 @@
             "open-prs"
           ],
           "bottom": [
-            "crew-reports"
+            "studio-reports"
           ]
         },
         "right": {
@@ -280,7 +280,7 @@
         "order": 20
       },
       {
-        "id": "crew-reports",
+        "id": "studio-reports",
         "preferred": {
           "x": "left",
           "y": "top"
@@ -323,7 +323,7 @@
     "column": [
       "tokyo-clock",
       "open-prs",
-      "crew-reports",
+      "studio-reports",
       "token-watch",
       "quota-glance",
       "now-playing",
@@ -372,7 +372,7 @@
         "order": 20
       },
       {
-        "id": "crew-reports",
+        "id": "studio-reports",
         "preferred": {
           "x": "left",
           "y": "top"
@@ -414,7 +414,7 @@
     ],
     "column": [
       "open-prs",
-      "crew-reports",
+      "studio-reports",
       "tokyo-clock",
       "now-playing",
       "quota-glance",
@@ -462,7 +462,7 @@
         "order": 20
       },
       {
-        "id": "crew-reports",
+        "id": "studio-reports",
         "preferred": {
           "x": "left",
           "y": "top"
@@ -505,7 +505,7 @@
     "column": [
       "open-prs",
       "quota-glance",
-      "crew-reports",
+      "studio-reports",
       "tokyo-clock",
       "now-playing",
       "token-watch",

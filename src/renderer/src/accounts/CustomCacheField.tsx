@@ -75,7 +75,7 @@ export function CustomCacheField({
   const reason = customCacheReason(protocol, profileRetentions);
   return (
     <>
-      <label className="fm-custom-field">
+      <label className="gm-custom-field">
         <span>{m.accountsCustomApiCache()}</span>
         <select
           ref={field}
@@ -97,12 +97,12 @@ export function CustomCacheField({
         </select>
       </label>
       {reason && (
-        <p className="fm-custom-hint" id={reasonId} data-custom-cache-reason>
+        <p className="gm-custom-hint" id={reasonId} data-custom-cache-reason>
           {reasonWords(reason, protocol)}
         </p>
       )}
       {refused && (
-        <p role="alert" className="fm-custom-field-error" data-custom-cache-refused>
+        <p role="alert" className="gm-custom-field-error" data-custom-cache-refused>
           {refused}
           {!locked && (
             <Button

@@ -27,7 +27,7 @@ import { runJobNames } from "./helpers/ciJobNames";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
- * INF-1649, the captain's words: "alpha desktop builds wait for phone build is on
+ * The person's words: "alpha desktop builds wait for phone build is on
  * testflight. stable desktop releases wait for phone builds are live in app store
  * (which we haven't done yet, so enforce this only once the first ios app release
  * is live in app store)".
@@ -50,7 +50,7 @@ describe("the release order between the phone and the desktop app", () => {
           for (const desktopFloor of [null, 9, 11, 12, 13]) {
             if (phoneFloor !== null && phoneFloor > phone) continue;
             if (desktopFloor !== null && desktopFloor > desktop) continue;
-            // A desktop from before the floor (INF-1649 review R1) applied the
+            // A desktop from before the floor (an earlier task review R1) applied the
             // strict rule to every view: contractAccess with no view.
             const access =
               desktopFloor === null
@@ -100,7 +100,7 @@ describe("the release order between the phone and the desktop app", () => {
     ]);
   });
 
-  // INF-2413: runs after the trigger-first rename name the job as ios-release.yml
+  // Runs after the trigger-first rename name the job as ios-release.yml
   // does for each request (docs/testing.md, "CI job names").
   it("counts a build whose availability job is named trigger first, by its own run or a later check", async () => {
     const named = (check_build: string) =>
@@ -127,7 +127,7 @@ describe("the release order between the phone and the desktop app", () => {
     ]);
   });
 
-  // INF-1784: the run's external testing job goes on after availability passed,
+  // The run's external testing job goes on after availability passed,
   // for ten minutes or more while Apple prepares the build for outside testers.
   it("counts a build whose availability job passed while its run still adds it to external testing", async () => {
     const running = (id: number, run_number: number, head_sha: string) => ({
@@ -163,7 +163,7 @@ describe("the release order between the phone and the desktop app", () => {
   });
 
   it("reads every page of runs, so a check of a build whose run is on a later page still counts", async () => {
-    // INF-1649 review R6: GitHub answers at most 100 runs a page.
+    // An earlier task review R6: GitHub answers at most 100 runs a page.
     const older = run(40000000000, 1, "c".repeat(40), "HeyGM 0.1.0 — TestFlight");
     const pages = [runs, [older]];
     const read: number[] = [];
@@ -183,7 +183,7 @@ describe("the release order between the phone and the desktop app", () => {
     expect(builds).toEqual([{ build: "1.2", source: "c".repeat(40) }]);
   });
 
-  // INF-4061: alpha run 43384480422 failed when GitHub answered one 502 to this
+  // Alpha run 43384480422 failed when GitHub answered one 502 to this
   // read of an old phone run's jobs, though a build that fit was on TestFlight.
   it("waits out GitHub not answering a read, and fails at once on an answer about what was read", async () => {
     const path =
@@ -249,7 +249,7 @@ describe("the release order between the phone and the desktop app", () => {
     expect(down.asked).toHaveLength(GITHUB_PATIENCE.patienceMs / GITHUB_PATIENCE.pauseMs + 1);
   });
 
-  // The captain's "enforce this only once the first ios app release is live in app store" and,
+  // The person's "enforce this only once the first ios app release is live in app store" and,
   // on review R7, "Once the app has been released, stable releases always need a compatible live phone version".
   it("waits for no phone until a version was released in the App Store, then for a live build even after one is withdrawn", async () => {
     const apple =
@@ -605,7 +605,7 @@ describe("the release order between the phone and the desktop app", () => {
 
     // Formal verification, a bounded check: every list of up to three releases, each in one of Play's states and
     // holding up to two of three builds - one that fits, one that does not and one with no upload run - run on
-    // androidStableOrder itself. The rule, from the captain's "stable desktop releases wait for phone builds are live"
+    // androidStableOrder itself. The rule, from the person's "stable desktop releases wait for phone builds are live"
     // and docs/alpha.md: a stable waits until every build Play has published on production keeps changing things on
     // its contract, and while Play publishes none it waits for no Android build.
     it("waits exactly while a build Play published on production does not fit, for every list of up to three releases", () => {

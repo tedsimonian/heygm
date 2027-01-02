@@ -13,7 +13,7 @@ import {
 
 const TASK_SHARES = [{ taskId: "task", processCount: 1, residentBytes: 45040 * 1024 }];
 
-// INF-1621's recorded Mac reading; INF-3497 finding 5 keeps already-seen
+// An earlier task's recorded Mac reading; an earlier task keeps already-seen
 // facts quiet even when a normal reading intervenes.
 const view = (
   pressure: "normal" | "warning" | "critical",
@@ -61,7 +61,7 @@ const view = (
 });
 
 /**
- * INF-8213: a warning opens only once pressure has held, so a test that wants
+ * A warning opens only once pressure has held, so a test that wants
  * one open reads the same level at the start of a stretch and again once it
  * has held. Critical holds for its own shorter time.
  */
@@ -82,17 +82,17 @@ describe("accepted load plan pressure notification", () => {
     const activity: string[] = [];
     const clock = { now: Date.parse("2026-11-13T13:00:00.000Z") };
     const pressure = new ResourcePressure({
-      taskKey: () => "INF-1629",
+      taskKey: () => "HGM-1629",
       now: () => clock.now,
       notify: (wake) => wakes.push(wake),
       activity: (fact) => {
         activity.push(fact.text);
         // Keep the published event additive: existing note, optional warning tone.
-        expect(feedLineFrom({ type: "firstmate_note", text: fact.text, tone: "warn" })).toEqual({
+        expect(feedLineFrom({ type: "gm_note", text: fact.text, tone: "warn" })).toEqual({
           kind: "warn",
           text: fact.text,
         });
-        expect(feedLineFrom({ type: "firstmate_note", text: fact.text })).toEqual({
+        expect(feedLineFrom({ type: "gm_note", text: fact.text })).toEqual({
           kind: "info",
           text: fact.text,
         });
@@ -115,12 +115,12 @@ describe("accepted load plan pressure notification", () => {
     pressure.observe(view("warning", 4));
     expect(wakes).toHaveLength(1);
     expect(activity).toEqual([
-      "This computer · Memory pressure warning · INF-1629: Processor use unavailable · 44.0 MB resident · 1 process",
+      "This computer · Memory pressure warning · HGM-1629: Processor use unavailable · 44.0 MB resident · 1 process",
     ]);
     expect(renderWake(wakes[0]!)).toContain("Nothing was killed, paused or slowed");
     expect(wakes[0]?.facts).toMatchObject({
       kind: "resource-pressure",
-      tasks: [{ taskId: "task", key: "INF-1629", residentBytes: 45040 * 1024 }],
+      tasks: [{ taskId: "task", key: "HGM-1629", residentBytes: 45040 * 1024 }],
     });
     pressure.observe(view("critical", 5));
     clock.now += MEMORY_CRITICAL_HOLD_MS;
@@ -132,20 +132,20 @@ describe("accepted load plan pressure notification", () => {
   });
 });
 
-// INF-2299 finding 5: four warnings wrote 44 feed lines, a heading and one row
+// Four warnings wrote 44 feed lines, a heading and one row
 // per task, most of them using nothing. A warning is one line naming the
 // computer and the task holding the most memory; the wake keeps every share.
 describe("a memory warning in the feed", () => {
   // The Mac mini's 11:32 PM warning from that audit, as the feed showed it.
   const MB = 1024 ** 2;
   const shares = [
-    ["INF-2245", 0.01, 225.7, 22],
-    ["INF-2131", 0, 159.4, 1],
-    ["INF-2025", 0.14, 833.8, 30],
-    ["INF-2157", 0, 154.0, 1],
-    ["INF-2271", 0, 9.1, 7],
-    ["INF-2275", 0, 8.1, 7],
-    ["INF-1706", 0, 10.0, 7],
+    ["HGM-2245", 0.01, 225.7, 22],
+    ["HGM-2131", 0, 159.4, 1],
+    ["HGM-2025", 0.14, 833.8, 30],
+    ["HGM-2157", 0, 154.0, 1],
+    ["HGM-2271", 0, 9.1, 7],
+    ["HGM-2275", 0, 8.1, 7],
+    ["HGM-1706", 0, 10.0, 7],
   ].map(([taskId, cpuCores, mb, processCount]) => ({
     taskId: taskId as string,
     cpuCores: cpuCores as number,
@@ -165,13 +165,13 @@ describe("a memory warning in the feed", () => {
     });
     hold(pressure, clock, () => view("warning", 1, shares, "Kun's Mac mini"));
     expect(activity).toEqual([
-      "Kun's Mac mini · Memory pressure warning · INF-2025 uses the most of 7 tasks: 0.14 processors · 833.8 MB resident · 30 processes",
+      "Kun's Mac mini · Memory pressure warning · HGM-2025 uses the most of 7 tasks: 0.14 processors · 833.8 MB resident · 30 processes",
     ]);
     expect(wakes[0]?.facts).toMatchObject({ kind: "resource-pressure" });
     expect(wakes[0]?.facts).toHaveProperty("tasks.length", shares.length);
   });
 
-  // INF-17878's plan: SCR-3109 held 36 GB on a Mac while its resident memory read 4.6 GB, so
+  // A plan: SCR-3109 held 36 GB on a Mac while its resident memory read 4.6 GB, so
   // the warning named a smaller task.
   it("ranks and words a task by the memory it holds where that was read", () => {
     const wakes: TypedWake[] = [];
@@ -184,7 +184,7 @@ describe("a memory warning in the feed", () => {
       activity: (fact) => activity.push(fact.text),
     });
     const held = [
-      { taskId: "INF-2025", cpuCores: 0.5, residentBytes: 9 * 1024 * MB, processCount: 30 },
+      { taskId: "HGM-2025", cpuCores: 0.5, residentBytes: 9 * 1024 * MB, processCount: 30 },
       {
         taskId: "SCR-3109",
         cpuCores: 1.5,
@@ -198,12 +198,12 @@ describe("a memory warning in the feed", () => {
       "Kun's Mac mini · Memory pressure warning · SCR-3109 uses the most of 2 tasks: 1.50 processors · 36.00 GB memory · 3 processes",
     ]);
     expect(wakes[0]?.facts).toMatchObject({
-      tasks: [{ taskId: "INF-2025" }, { taskId: "SCR-3109", heldBytes: 36 * 1024 * MB }],
+      tasks: [{ taskId: "HGM-2025" }, { taskId: "SCR-3109", heldBytes: 36 * 1024 * MB }],
     });
   });
 
-  // INF-3060 finding 6: a warning named HEAD-11, holding 268 MB and almost
-  // no processor, while the pressure came from outside the crew. The outside
+  // A warning named HEAD-11, holding 268 MB and almost
+  // no processor, while the pressure came from outside the studio. The outside
   // share is a reading of the Mac mini's own processes at the time of the fix.
   it("names the programs outside the tasks when they hold more than any task", () => {
     const activity: string[] = [];
@@ -216,7 +216,7 @@ describe("a memory warning in the feed", () => {
     });
     const idle = [
       { taskId: "HEAD-11", cpuCores: 0.04, residentBytes: Math.round(268 * MB), processCount: 9 },
-      { taskId: "INF-3060", cpuCores: 0, residentBytes: Math.round(141.2 * MB), processCount: 4 },
+      { taskId: "HGM-3060", cpuCores: 0, residentBytes: Math.round(141.2 * MB), processCount: 4 },
     ];
     const outside = { processCount: 977, residentBytes: Math.round(39685.3 * MB), cpuCores: 1.62 };
     hold(pressure, clock, () => view("warning", 1, idle, "Kun's Mac mini", outside));
@@ -236,12 +236,12 @@ describe("a memory warning in the feed", () => {
       notify: () => {},
       activity: (fact) => activity.push(fact.text),
     });
-    const task = { taskId: "INF-3060", cpuCores: 0.14, residentBytes: 834 * MB, processCount: 30 };
+    const task = { taskId: "HGM-3060", cpuCores: 0.14, residentBytes: 834 * MB, processCount: 30 };
     inLanguage("de", () =>
       hold(pressure, clock, () => view("warning", 1, [task], "Kun's Mac mini")),
     );
     expect(activity).toEqual([
-      "Kun's Mac mini · Memory pressure warning · INF-3060: 0.14 processors · 834.0 MB resident · 30 processes",
+      "Kun's Mac mini · Memory pressure warning · HGM-3060: 0.14 processors · 834.0 MB resident · 30 processes",
     ]);
   });
 
@@ -266,14 +266,14 @@ describe("a memory warning in the feed", () => {
   });
 });
 
-// INF-4182's plan: a memory warning is one thing with an ID - the computer and
+// A plan: a memory warning is one thing with an ID - the computer and
 // when it began - told once until the computer stays clear for 30 minutes.
 describe("a memory warning told once", () => {
   const MINUTE = 60_000;
   const leftover: PressureLeftover = {
     id: "task-event:closed:1",
     taskId: "closed",
-    key: "INF-1629",
+    key: "HGM-1629",
     report: {
       stops: [{ label: "scratch machine", outcome: "failed", exitCode: 1 }],
       programs: [{ pid: 4118, name: "sleep", outcome: "survived" }],
@@ -321,11 +321,11 @@ describe("a memory warning told once", () => {
     return { pressure, clock, wakes, activity, store };
   }
 
-  // The Mac mini on Nov 13 (INF-4165's evidence, read by INF-4182): 53
+  // The Mac mini on Nov 13 (an earlier task's evidence, read by an earlier task): 53
   // notices, 49 of them only for a newly seen task, while its level went
   // back to normal at least 41 times. A warning that ends only after 30
   // minutes clear was told 6 times that day; with the old rule it was 53.
-  // Waiting 2 minutes of held pressure (INF-8213) tells 3, beginning at
+  // Waiting 2 minutes of held pressure tells 3, beginning at
   // 1:27 PM, 3:41 PM and 8:41 PM Pacific, worked out by hand from the rows:
   // the last opens on the warning rows at 8:41:22 PM and 8:44:23 PM.
   it("tells the same warning once through a day of real readings", () => {
@@ -364,7 +364,7 @@ describe("a memory warning told once", () => {
     const began = clock.now;
     hold(pressure, clock, () => view("warning", 1));
     expect(activity.map((line) => line.text)).toEqual([
-      'This computer · Memory pressure warning · Leftovers recorded at close: INF-1629: stop "scratch machine" failed, sleep survived · Current use unknown',
+      'This computer · Memory pressure warning · Leftovers recorded at close: HGM-1629: stop "scratch machine" failed, sleep survived · Current use unknown',
     ]);
     expect(wakes[0]).toMatchObject({
       facts: { recordedLeftovers: [leftover], leftoverUse: "unknown" },
@@ -491,7 +491,7 @@ describe("a memory warning told once", () => {
   });
 });
 
-// INF-8213's plan, with the captain's answers "2 minutes" and "After 1 minute
+// A plan, with the person's answers "2 minutes" and "After 1 minute
 // of critical": a warning opens only once warning or critical readings hold
 // with no normal reading between.
 describe("a memory warning waits for sustained pressure", () => {
@@ -664,28 +664,28 @@ describe("a memory warning waits for sustained pressure", () => {
   });
 });
 
-// INF-13309 finding 2, the captain's "Start" pick: the warning names each
+// The person's "Start" pick: the warning names each
 // task's holding and whether it is working, idle or waiting in line, so an
 // idle task can be asked to shut down what it holds. Work that outlives its
-// crewmate's turn (a background job, or a heavy run running in the line) is
-// working, so a simulator a running test uses is never offered (INF-14917).
+// helper's turn (a background job, or a heavy run running in the line) is
+// working, so a simulator a running test uses is never offered.
 describe("a memory warning names each task's state", () => {
   const GB = 1024 ** 3;
   it("reads each task's state from the record, its work posture and the computer's line, and names its machines", () => {
     const wakes: TypedWake[] = [];
     const clock = { now: 0 };
     const records = {
-      "photo-task": { key: "INF-14056", status: "active", activity: "idle" },
-      "android-a": { key: "INF-14076", status: "active", activity: "running" },
-      "android-b": { key: "INF-13697", status: "active", activity: "running" },
+      "photo-task": { key: "HGM-14056", status: "active", activity: "idle" },
+      "android-a": { key: "HGM-14076", status: "active", activity: "running" },
+      "android-b": { key: "HGM-13697", status: "active", activity: "running" },
       "sim-test-job": {
-        key: "INF-7411",
+        key: "HGM-7411",
         status: "active",
         activity: "idle",
         posture: { state: "active", reason: "job" },
       },
-      "sim-heavy-run": { key: "INF-7374", status: "active", activity: "idle" },
-      closed: { key: "INF-6476", status: "done", activity: null },
+      "sim-heavy-run": { key: "HGM-7374", status: "active", activity: "idle" },
+      closed: { key: "HGM-6476", status: "done", activity: null },
     } as const;
     const pressure = new ResourcePressure({
       taskKey: (id) => records[id as keyof typeof records]?.key ?? id,
@@ -702,7 +702,7 @@ describe("a memory warning names each task's state", () => {
       { taskId: "sim-heavy-run", processCount: 30, residentBytes: Math.round(8.4 * GB) },
       { taskId: "closed", processCount: 4, residentBytes: 95 * 1024 ** 2 },
     ];
-    // The captain's pick on INF-14917: the warning names each task's machines
+    // The person's pick on an earlier task: the warning names each task's machines
     // by kind and size, and one several tasks tie as shared, by their keys.
     const simulatorBytes = Math.round(23.1 * GB);
     const emulatorBytes = Math.round(4.2 * GB);
@@ -767,25 +767,25 @@ describe("a memory warning names each task's state", () => {
     const [wake] = wakes;
     const tasks = (wake?.facts as { tasks: { key: string; state?: string }[] } | undefined)?.tasks;
     expect(tasks?.map(({ key, state }) => [key, state])).toEqual([
-      ["INF-14056", "idle"],
-      ["INF-14076", "working"],
-      ["INF-13697", "waiting-in-line"],
-      ["INF-7411", "working"],
-      ["INF-7374", "working"],
-      ["INF-6476", undefined],
+      ["HGM-14056", "idle"],
+      ["HGM-14076", "working"],
+      ["HGM-13697", "waiting-in-line"],
+      ["HGM-7411", "working"],
+      ["HGM-7374", "working"],
+      ["HGM-6476", undefined],
     ]);
     expect((wake?.facts as { machines?: unknown } | undefined)?.machines).toEqual([
       {
         kind: "ios-simulator",
         name: "72C3D9BB-44D8-4C57-9B7F-82E4E3994DFF",
-        taskKeys: ["INF-7411"],
+        taskKeys: ["HGM-7411"],
         processCount: 228,
         residentBytes: simulatorBytes,
       },
       {
         kind: "android-avd",
         name: "pixel-shared",
-        taskKeys: ["INF-14076", "INF-13697"],
+        taskKeys: ["HGM-14076", "HGM-13697"],
         processCount: 6,
         residentBytes: emulatorBytes,
       },

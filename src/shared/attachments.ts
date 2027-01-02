@@ -272,7 +272,7 @@ export const chosenFileSchema = z.discriminatedUnion("kind", [
     bytes: z.number().int().positive().max(REFERENCED_FILE_MAX_BYTES),
     sha256: z.string().length(64),
   }),
-  /** A non-picture file over 1 GB: too large for a crewmate to copy. */
+  /** A non-picture file over 1 GB: too large for a helper to copy. */
   z.object({ kind: z.literal("over-limit"), name: z.string().max(120) }),
   /** Legacy unsupported path fallback. */
   z.object({
@@ -289,9 +289,9 @@ export type ChosenFile = z.infer<typeof chosenFileSchema>;
 
 /**
  * The record that sent a picture, which owns its kept copy (docs/composer.md,
- * "Pictures you sent"): a message to the first mate by its id, a line typed
+ * "Pictures you sent"): a message to the GM by its id, a line typed
  * under a card by its row, a card choice by its observation, and a line a
- * task's crewmate was told by its timeline event.
+ * task's helper was told by its timeline event.
  */
 export const sentPictureOwnerSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("ask"), id: z.string().min(1).max(64) }),
@@ -313,14 +313,14 @@ export const sentPictureSchema = z.object({
 });
 export type SentPicture = z.infer<typeof sentPictureSchema>;
 
-/** The pictures one record sent, in order; picture `n` is read as `inf:pictures:sent` (owner, n). */
+/** The pictures one record sent, in order; picture `n` is read as `gm:pictures:sent` (owner, n). */
 export const sentPicturesSchema = z.object({
   owner: sentPictureOwnerSchema,
   pictures: z.array(sentPictureSchema).min(1),
 });
 export type SentPictures = z.infer<typeof sentPicturesSchema>;
 
-/** What `inf:pictures:sent` answers: the picture, or that its kept copy is gone or changed. */
+/** What `gm:pictures:sent` answers: the picture, or that its kept copy is gone or changed. */
 export const sentPictureReadSchema = z.discriminatedUnion("state", [
   z.object({
     state: z.literal("ready"),
@@ -346,9 +346,9 @@ export function sentPicturesOf(
 }
 
 /**
- * One file the captain sent with a line, pasted or dropped (docs/composer.md,
+ * One file the person sent with a line, pasted or dropped (docs/composer.md,
  * "Files you sent"), text or any other format, as a view reads it: its name
- * and size, never where its copy lives or the preview the first mate read of it.
+ * and size, never where its copy lives or the preview the GM read of it.
  */
 export const sentFileSchema = z.object({
   name: z.string().max(120),
@@ -362,7 +362,7 @@ export type SentFile = z.infer<typeof sentFileSchema>;
 export const sentFilesSchema = z.array(sentFileSchema).min(1);
 
 /**
- * What a captain's card line carries beside `sent`: the text files it sent,
+ * What a person's card line carries beside `sent`: the text files it sent,
  * pasted or dropped, by name and size, and, on a line that sent pictures or
  * files, their own words alone, which a view that draws `sent` and `files`
  * shows in place of the line's `text`; `text` keeps what the author read,
@@ -393,7 +393,7 @@ export function wordsWithFiles(
 }
 
 /**
- * A thread line's text as the captain is shown it: a line that sent text
+ * A thread line's text as the person is shown it: a line that sent text
  * files keeps its reader's preview in `text`, so a reader that draws no file
  * row shows their words and the names of the files and pictures instead.
  */

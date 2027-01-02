@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SCHEDULER_FILE, SchedulerSwitches } from "./schedulerSwitches";
 
-// The captain's ask (INF-16387's approved plan): "make that off by default, and give a
+// The person's ask (an approved plan): "make that off by default, and give a
 // per-machine setting to turn it on". Their update answer, off-unless-busy: "Off at the update,
 // except a computer whose line holds runs then".
 
@@ -51,7 +51,7 @@ describe("the System resource scheduler switches", () => {
     ]);
   });
 
-  it("keeps the captain's click across a restart, and a click decides an undecided computer", async () => {
+  it("keeps the person's click across a restart, and a click decides an undecided computer", async () => {
     const folder = scratchDir("scheduler-set-");
     const switches = await open(folder, { computers: ["mini"] });
     expect(await switches.set("mini", false)).toBe(true);
@@ -88,7 +88,7 @@ describe("the System resource scheduler switches", () => {
     expect(readFileSync(path, "utf8")).toBe("{ not json");
   });
 
-  // A disk or permission fault on the first mate's computer: its `load` folder refuses writes.
+  // A disk or permission fault on the GM's computer: its `load` folder refuses writes.
   const refusingWrites = (folder: string) => {
     const load = join(folder, "load");
     mkdirSync(load, { recursive: true });
@@ -96,7 +96,7 @@ describe("the System resource scheduler switches", () => {
     return () => chmodSync(load, 0o700);
   };
 
-  it("opens with the switches in memory when its first write fails, so the first mate's computer still starts", async () => {
+  it("opens with the switches in memory when its first write fails, so the GM's computer still starts", async () => {
     const folder = scratchDir("scheduler-first-write-");
     const allow = refusingWrites(folder);
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});

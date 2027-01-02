@@ -11,7 +11,7 @@ export const mtof = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
 /** The highest partial an instrument asks for: under half the window's 24 kHz rate. */
 const TOP_HZ = 10500;
 
-export type FmPreset = {
+export type GmPreset = {
   ratio: number;
   idx: number;
   idxEnd: number;
@@ -84,7 +84,7 @@ export type Stage = {
   lastF: Record<string, number>;
 };
 
-export function fm(s: Stage, note: Played, t: number, length: number, to: AudioNode, p: FmPreset) {
+export function fm(s: Stage, note: Played, t: number, length: number, to: AudioNode, p: GmPreset) {
   const ctx = s.ctx;
   const f = mtof(note.midi);
   const carrier = ctx.createOscillator();

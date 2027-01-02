@@ -2,7 +2,7 @@ import { buttonLabel, DECLINE, DECLINE_ACTION_ID, NEW_CHOICES } from "./cardLeav
 import { type Card, type CardAction, cardPresentation, mergeEffectOf } from "./cards.ts";
 
 /**
- * The app's Decline on a decision (INF-3108): a first mate's or crewmate's
+ * The app's Decline on a decision: a GM's or helper's
  * decision with no choice marked as its way to say no gets one more
  * action, drawn quiet at the footer's left, that answers no to every
  * choice. A merge card keeps its own buttons, and the app's own cards are

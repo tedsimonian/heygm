@@ -15,7 +15,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// INF-6536's finding 2: a first story saved with a mistyped Before base held
+// A first story saved with a mistyped Before base held
 // its change's merge card, since every later revision had to repeat it.
 describe("a story's Before base is a commit its version starts from", () => {
   async function project() {
@@ -32,7 +32,7 @@ describe("a story's Before base is a commit its version starts from", () => {
     run("config", "user.email", "test@example.com");
     run("config", "user.name", "Test");
     const base = run("rev-parse", "HEAD");
-    run("checkout", "-b", "fm/task-ab12cd34");
+    run("checkout", "-b", "heygm/task-ab12cd34");
     writeFileSync(join(repo.path, "tracked.txt"), "The change\n");
     run("add", "tracked.txt");
     run("commit", "-m", "fix: make the change");
@@ -45,7 +45,7 @@ describe("a story's Before base is a commit its version starts from", () => {
       return { ...rest, title: "fix: make the change", base: from, head };
     };
     const prepare = (from: string) => at.service.publication.prepareStory("ab12cd34", story(from));
-    const kept = () => at.tasks.delivery.changePresentation("ab12cd34", "fm/task-ab12cd34");
+    const kept = () => at.tasks.delivery.changePresentation("ab12cd34", "heygm/task-ab12cd34");
     return { at, run, base, head, mistyped, prepare, kept };
   }
 
@@ -58,7 +58,7 @@ describe("a story's Before base is a commit its version starts from", () => {
     run("checkout", "--orphan", "elsewhere");
     run("commit", "-m", "chore: an unrelated start");
     const unrelated = run("rev-parse", "HEAD");
-    run("checkout", "fm/task-ab12cd34");
+    run("checkout", "heygm/task-ab12cd34");
     expect(await prepare(unrelated)).toMatchObject({
       said: expect.stringContaining(
         `The committed version ${head} does not descend from the Before base ${unrelated}.`,
@@ -80,7 +80,7 @@ describe("a story's Before base is a commit its version starts from", () => {
         revisions: (saved?.revisions ?? []).map((revision) => ({ ...revision, base: mistyped })),
         receipts: saved?.receipts ?? [],
       }),
-      "fm/task-ab12cd34",
+      "heygm/task-ab12cd34",
     );
     expect(await prepare(base)).toMatchObject({ revision: 2 });
     expect(kept()?.revisions.at(-1)).toMatchObject({ revision: 2, base });

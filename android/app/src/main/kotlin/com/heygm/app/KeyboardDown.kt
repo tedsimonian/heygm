@@ -37,7 +37,7 @@ import kotlin.math.abs
 internal val LocalWorkspaceFocus = staticCompositionLocalOf<FocusRequester?> { null }
 
 /**
- * Puts the software keyboard down and takes the focus off the field that held it, as the iPhone's resigning does: INF-3106
+ * Puts the software keyboard down and takes the focus off the field that held it, as the iPhone's resigning does: An earlier task
  * direction B's ways down from Home (`PhoneHideKeyboard.swift`, docs/ios.md), the keyboard-down button inside the card's
  * reply and the message box, a flick or pull down on the card and a tap on its head, beside Android's own Back.
  */

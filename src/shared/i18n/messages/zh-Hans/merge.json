@@ -78,7 +78,7 @@
   "mergeRuleWorkflows": "必需的工作流",
   "mergeSentForReview": "已将 {change} 送去审查；{place} 请 {who} 审查。",
   "mergeSentForReviewUnnamed": "已在 {place} 将 {change} 送去审查。",
-  "mergeSetByFirstMate": "由你的 GM 为此任务设置。",
+  "mergeSetByGm": "由你的 GM 为此任务设置。",
   "mergeSetInProject": "在此项目的设置中设定。",
   "mergeStartHoldChanged": "你的指示 {id} 在此任务开始后被修改或撤销，因此此次合并需要询问你。",
   "mergeStartHoldElsewhere": "你的指示 {id} 只允许不经你就把更改合并到主分支以外的分支。依据这条指示的每次合并，应用都会留给你决定。",

@@ -6,20 +6,20 @@ import {
   authDecisionCard,
   claudeBypassThereCard,
   claudeBypassWithheldCard,
-  FIRSTMATE_DOWN_CARD_IDS,
-  FIRSTMATE_FAILURE_CARD_ID,
-  FIRSTMATE_MOVE_BACK_CARD_ID,
-  FIRSTMATE_PAUSE_CARD_IDS,
-  FIRSTMATE_PICTURES_CARD_ID,
-  FIRSTMATE_QUIET_CARD_ID,
-  type FirstmatePauseCard,
-  firstmateFailureCard,
-  firstmateMoveBackCard,
-  firstmatePauseCard,
-  firstmatePauseCardId,
-  firstmatePicturesCard,
-  firstmateQuietCard,
   forgeSignInCard,
+  GM_DOWN_CARD_IDS,
+  GM_FAILURE_CARD_ID,
+  GM_MOVE_BACK_CARD_ID,
+  GM_PAUSE_CARD_IDS,
+  GM_PICTURES_CARD_ID,
+  GM_QUIET_CARD_ID,
+  type GmPauseCard,
+  gmFailureCard,
+  gmMoveBackCard,
+  gmPauseCard,
+  gmPauseCardId,
+  gmPicturesCard,
+  gmQuietCard,
   hostCard,
   signInAgainCard,
   systemNoteCard,
@@ -34,26 +34,26 @@ export class HostCardStack {
   ) {}
 
   /**
-   * The Firstmate's pause card (W1 S9; docs/architecture.md §16 "A paused
+   * The GM's pause card (W1 S9; docs/architecture.md §16 "A paused
    * seat"): one card for one pause, titled for what stopped the seat. With
    * a place to move (rung 2) it asks to move - a cross-provider move is a
-   * model change, so it always asks - under `card-fm-flagship-move`;
-   * without one (rung 3) it says the seat waits, under `card-fm-refused`
-   * for a refusal and `card-fm-no-headroom` for the rest. Either way it
+   * model change, so it always asks - under `card-gm-flagship-move`;
+   * without one (rung 3) it says the seat waits, under `card-gm-refused`
+   * for a refusal and `card-gm-no-headroom` for the rest. Either way it
    * carries the class's own way back: "Sign in" for a lost sign-in (a
-   * captain click only; nothing signs in on its own) and "Try again" for a
-   * refusal (`try-again`, the only way a refusal clears on the captain's
+   * person click only; nothing signs in on its own) and "Try again" for a
+   * refusal (`try-again`, the only way a refusal clears on the person's
    * word). Nothing moves or retries until a click. Its one primary is its
    * default, so the footer draws it at the right edge. A card already up
    * under the id is revised in place when its words or actions differ;
    * `reviseOnly` never recreates a card removed by a choice or withdrawal.
    * A card put aside remains pending rather than acquiring a refusal.
    */
-  addFirstmatePauseCard(input: FirstmatePauseCard, options: { reviseOnly?: boolean } = {}): void {
-    const id = firstmatePauseCardId(input);
+  addGmPauseCard(input: GmPauseCard, options: { reviseOnly?: boolean } = {}): void {
+    const id = gmPauseCardId(input);
     const previous = this.cards.get(id);
     if (!previous && options.reviseOnly) return;
-    const next = firstmatePauseCard(id, input);
+    const next = gmPauseCard(id, input);
     if (
       previous &&
       previous.title === next.title &&
@@ -66,40 +66,40 @@ export class HostCardStack {
   }
 
   /**
-   * The way back for a seat the captain moved (W1 S9): the account it left
+   * The way back for a seat the person moved (W1 S9): the account it left
    * serves again, so ask - never move on its own. The action reuses the
    * move, pointed back at the provider the seat left.
    */
-  addFirstmateMoveBackCard(input: {
+  addGmMoveBackCard(input: {
     providerId: string;
     providerName: string;
     currentProviderName?: string;
     body: string;
   }): void {
-    if (this.cards.has(FIRSTMATE_MOVE_BACK_CARD_ID)) return;
-    this.put({ ...firstmateMoveBackCard(input), createdAt: this.host.now() });
+    if (this.cards.has(GM_MOVE_BACK_CARD_ID)) return;
+    this.put({ ...gmMoveBackCard(input), createdAt: this.host.now() });
   }
 
   /**
    * The seat serves again, or moved: every pause card's question is gone,
-   * though one the captain replied under stays until that answer lands
+   * though one the person replied under stays until that answer lands
    * (`withdraw`).
    */
-  withdrawFirstmatePauseCards(reason: string): void {
-    for (const id of FIRSTMATE_PAUSE_CARD_IDS) this.withdraw(id, reason);
+  withdrawGmPauseCards(reason: string): void {
+    for (const id of GM_PAUSE_CARD_IDS) this.withdraw(id, reason);
   }
 
   /**
-   * Takes a host card down, except a card shown while the first mate was
-   * down whose captain reply still waits: the paused seat kept that reply on
-   * its inbox, and the first mate's answer can land only in the card's
-   * thread, so the card stays until that answer signs it off (INF-6994's
-   * plan, piece 2; docs/card-threads.md "A reply while the first mate is
+   * Takes a host card down, except a card shown while the GM was
+   * down whose person reply still waits: the paused seat kept that reply on
+   * its inbox, and the GM's answer can land only in the card's
+   * thread, so the card stays until that answer signs it off (an earlier task's
+   * plan, piece 2; docs/card-threads.md "A reply while the GM is
    * down").
    */
   private withdraw(id: string, reason: string): void {
     if (
-      FIRSTMATE_DOWN_CARD_IDS.includes(id) &&
+      GM_DOWN_CARD_IDS.includes(id) &&
       this.cards.has(id) &&
       this.host.cardStore.awaitingAuthor(id)
     ) {
@@ -164,8 +164,8 @@ export class HostCardStack {
   }
 
   /**
-   * Drop a recovered needs_reauth card without waking the Firstmate. The
-   * credential came back; the question is gone. The first mate's own
+   * Drop a recovered needs_reauth card without waking the GM. The
+   * credential came back; the question is gone. The GM's own
    * sign-in card stays while a reply under it waits (`withdraw`).
    */
   clearAuthDecisionCard(id: string): void {
@@ -176,7 +176,7 @@ export class HostCardStack {
    * A card the host itself authors, put up (or revised in place under the
    * same id) by a core service that owns the question, such as the plugin
    * consent card (Phase A, A2a). The host stamps the author and the
-   * priority; the caller's actions carry host effects only the captain's
+   * priority; the caller's actions carry host effects only the person's
    * click can run. A note (no choice to make) sits below every decision,
    * so a question it accompanies - signing in again - stays in front.
    */
@@ -190,7 +190,7 @@ export class HostCardStack {
 
   /**
    * Takes a host card down without an answer: the question it asked is gone.
-   * A card shown while the first mate was down stays while a reply under it
+   * A card shown while the GM was down stays while a reply under it
    * waits (`withdraw`).
    */
   withdrawHostCard(id: string, reason: string): void {
@@ -199,50 +199,50 @@ export class HostCardStack {
   }
 
   /**
-   * The Firstmate's own quiet card (P4 extension): informational only - the
+   * The GM's own quiet card (P4 extension): informational only - the
    * orchestrator is steer-only, so there is no interrupt to offer. A later
    * escalation may re-raise over a dismissed one.
    */
-  addFirstmateQuietCard(body: string): void {
-    this.put({ ...firstmateQuietCard(body), createdAt: this.host.now() });
+  addGmQuietCard(body: string): void {
+    this.put({ ...gmQuietCard(body), createdAt: this.host.now() });
   }
 
   /** Activity resumed or the turn ended: the quiet question answered itself. */
-  clearFirstmateQuietCard(): void {
-    this.takeDown(FIRSTMATE_QUIET_CARD_ID, "activity-resumed");
+  clearGmQuietCard(): void {
+    this.takeDown(GM_QUIET_CARD_ID, "activity-resumed");
   }
 
   /**
-   * The Firstmate failure card (the agent-down set, ruling D6): the turn
+   * The GM failure card (the agent-down set, ruling D6): the turn
    * failed, so the host offers the one way out - Retry, a host effect. One card under a stable id: a repeated failure
    * (a provider outage across several turns) revises it in place rather
    * than stacking copies.
    */
-  addFirstmateFailureCard(body: string): void {
-    const existing = this.cards.get(FIRSTMATE_FAILURE_CARD_ID);
+  addGmFailureCard(body: string): void {
+    const existing = this.cards.get(GM_FAILURE_CARD_ID);
     this.put(
-      { ...firstmateFailureCard(body), createdAt: existing?.createdAt ?? this.host.now() },
+      { ...gmFailureCard(body), createdAt: existing?.createdAt ?? this.host.now() },
       { revise: existing !== undefined },
     );
   }
 
   /**
-   * The pictures card (`firstmatePicturesCard`): one card under a stable
+   * The pictures card (`gmPicturesCard`): one card under a stable
    * id, revised in place when another message with pictures waits.
    */
-  addFirstmatePicturesCard(input: Parameters<typeof firstmatePicturesCard>[0]): void {
-    const existing = this.cards.get(FIRSTMATE_PICTURES_CARD_ID);
+  addGmPicturesCard(input: Parameters<typeof gmPicturesCard>[0]): void {
+    const existing = this.cards.get(GM_PICTURES_CARD_ID);
     this.put(
-      { ...firstmatePicturesCard(input), createdAt: existing?.createdAt ?? this.host.now() },
+      { ...gmPicturesCard(input), createdAt: existing?.createdAt ?? this.host.now() },
       { revise: existing !== undefined },
     );
   }
 
   /**
-   * A moved first mate's ask for one sign-in the old home had
+   * A moved GM's ask for one sign-in the old home had
    * (`signInAgainCard`). With `reviseOnly`, a card still up is brought to
    * the current card in place, so one raised by an earlier version gains its
-   * Not now, and a card the captain closed is never raised again.
+   * Not now, and a card the person closed is never raised again.
    */
   addSignInAgainCard(
     id: string,
@@ -273,7 +273,7 @@ export class HostCardStack {
    * The notice that a Claude Code policy left the client in neither
    * permission bypass nor auto mode (`claudeBypassWithheldCard`): one card a run for each computer, named
    * when it is a computer that runs work, whichever session there met the
-   * policy first; the captain who put it away has read it.
+   * policy first; the person who put it away has read it.
    */
   addClaudeBypassCard(there?: { id: string; name: string | undefined }): void {
     const card = there ? claudeBypassThereCard(there.id, there.name) : claudeBypassWithheldCard();

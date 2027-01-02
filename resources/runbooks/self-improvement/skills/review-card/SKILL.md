@@ -10,7 +10,7 @@ They should finish it feeling the review did the reading for them.
 
 ## Shape, top to bottom
 
-1. **Title.** The review's name, a colon, then what it found in at most eight words: "Crew review: three kinds of card could stop asking". With nothing to propose: "Crew review: nothing to change this week".
+1. **Title.** The review's name, a colon, then what it found in at most eight words: "Studio review: three kinds of card could stop asking". With nothing to propose: "Studio review: nothing to change this week".
 2. **Lead.** One sentence naming the window in the person's own time and the one number that matters most. Then one sentence saying how serious it is, which quality it touches (their time, speed, spend, reliability) and what they would notice or lose.
 3. **The window at a glance.** A strip of three or four numbers drawn as one figure, the deciding number largest. Pick the numbers this review's own skill names. Leave out a number that does not change a pick.
 4. **Since last time.** One line for each change an earlier card of this review started, with what its measure did since, drawn green when it paid off and amber when it did not. Read them from your rule notes. Leave this out on a first run.

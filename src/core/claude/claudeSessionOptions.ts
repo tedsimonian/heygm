@@ -29,10 +29,7 @@ import {
   stagedSkillPlugins,
 } from "./claudeProjectResources";
 import { claudeToolNameHint, claudeToolServer } from "./claudeTaskTools";
-import {
-  CLAUDE_FIRSTMATE_MCP_OUTPUT_TOKENS,
-  CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS,
-} from "./claudeToolResults";
+import { CLAUDE_GM_MCP_OUTPUT_TOKENS, CLAUDE_GM_TOOL_RESULT_CHARACTERS } from "./claudeToolResults";
 import { claudeCodingReasoning } from "./reasoning";
 
 /**
@@ -50,12 +47,12 @@ import { claudeCodingReasoning } from "./reasoning";
 const CLAUDE_THINKING_FLOOR_TOKENS = 1024;
 
 /**
- * The client's documented switch for its auto memory, set on every session
- * (FI3-795). Left on, the client keeps notes per project in the person's
+ * The client's documented switch for its auto memory, set on every session.
+ * Left on, the client keeps notes per project in the person's
  * Claude folder (`projects/<the working copy's main checkout>/memory/`),
  * serves their index to every session started there and, in the coding
  * preset, tells the model to write more, whatever `settingSources` says:
- * measured on the installed 2.1.288 and the SDK's 2.1.234, the crewmate, the
+ * measured on the installed 2.1.288 and the SDK's 2.1.234, the helper, the
  * seat and the question were each served a planted index. Those notes are
  * the person's own Claude setup, and the project's own knowledge lives in
  * its committed instructions (`claudeAutoMemory.integration.test.ts`).
@@ -63,7 +60,7 @@ const CLAUDE_THINKING_FLOOR_TOKENS = 1024;
  * The client's documented switch for its terminal title is set beside it:
  * it also skips the background request in which the client asks a small
  * model to name the session from its first words. Left on, every session
- * the app starts - the seat, a crewmate, the reply check - spent one more
+ * the app starts - the seat, a helper, the reply check - spent one more
  * request at its first turn on a title nothing reads (measured on the SDK's
  * own 2.1.234: two requests for a first prompt of a few words without it,
  * one with it).
@@ -79,8 +76,8 @@ export const CLAUDE_SESSION_ENV = {
 
 /**
  * The client's documented attribution setting, handed to every coding
- * session as flag settings (the captain, 2026-10-15: "disable commit and PR
- * author attribution for all claude crewmates in heygm (it's a claude
+ * session as flag settings (the person, 2026-10-15: "disable commit and PR
+ * author attribution for all claude helpers in heygm (it's a claude
  * setting)"). Left to its default the client has the model end each commit
  * message with a `Co-Authored-By` trailer and each pull request description
  * with a "Generated with Claude Code" line; empty text hides both
@@ -93,7 +90,7 @@ export const CLAUDE_CODING_SETTINGS = { attribution: { commit: "", pr: "" } } as
 
 /**
  * The longest time limit a coding session's command may ask for (the
- * captain, 2026-11-04, INF-2490 and INF-2225's lost runs: "change highest to
+ * person, 2026-11-04, earlier tasks' lost runs: "change highest to
  * 3 days, not 24 which is too much"). The client counts a command's limit
  * from its start, so a heavy run waiting in its computer's line
  * (docs/heavy-runs.md) spends its limit while it waits; left to its default
@@ -118,7 +115,7 @@ export const CLAUDE_CODING_ENV = {
 const CLAUDE_COMPACTION_SETTINGS = claudeCompactionSettings(SESSION_COMPACTION);
 
 /**
- * The client's own window for a rule: its point plus the first mate's 8,192
+ * The client's own window for a rule: its point plus the GM's 8,192
  * answer allowance and the client's 13,000 buffer. Price steps are Pi's to
  * read, so only the ceiling crosses; a rule with none (each model's limit)
  * leaves the client's window at the model's own.
@@ -166,8 +163,8 @@ export const CLAUDE_FIVE_MINUTE_CACHE_ENV = {
 export const CLAUDE_ROLLING_ENV = { CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS: "1" } as const;
 
 export {
-  CLAUDE_FIRSTMATE_MCP_OUTPUT_TOKENS,
-  CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS,
+  CLAUDE_GM_MCP_OUTPUT_TOKENS,
+  CLAUDE_GM_TOOL_RESULT_CHARACTERS,
 } from "./claudeToolResults";
 
 /**
@@ -175,8 +172,8 @@ export {
  * seat: without it the installed 2.1.283 tells a seat that ran a few tool
  * calls without a word that "the user hasn't heard from you"
  * (`silent_turn_reminder`), and counts down a token budget after every
- * request. The Firstmate's turn ends with brief output by contract, and its
- * captain speaks only through the app. What the switch cannot reach - the
+ * request. The GM's turn ends with brief output by contract, and its
+ * person speaks only through the app. What the switch cannot reach - the
  * start-of-session `environment`, `model`, `session_context` and `date` -
  * is the accepted exposure in docs/claude-client.md, and
  * `claudeToolSurface.test.ts` holds the set on the real client. A coding
@@ -184,7 +181,7 @@ export {
  */
 export const CLAUDE_SEAT_ENV = {
   CLAUDE_CODE_DISABLE_ATTACHMENTS: "1",
-  MAX_MCP_OUTPUT_TOKENS: String(CLAUDE_FIRSTMATE_MCP_OUTPUT_TOKENS),
+  MAX_MCP_OUTPUT_TOKENS: String(CLAUDE_GM_MCP_OUTPUT_TOKENS),
 } as const;
 
 /** The priority a steer rides; measured, see the module comment. */
@@ -224,7 +221,7 @@ type ClaudeSessionOptionsInput = {
   autoReview?: AutoReviewRules;
   /**
    * A rolling session's client attachment: the model it asks for (never
-   * one the client swapped in), the captain's text served right now, and
+   * one the client swapped in), the person's text served right now, and
    * whether it resumes the recorded session or starts one under the
    * session's id.
    */
@@ -239,7 +236,7 @@ type ClaudeSessionOptionsInput = {
     /** A resume's shell folder put back before its first command (`shellFolderRestore`). */
     shellFolder?: HookCallback;
     /**
-     * A crewmate's action gate (`claudeActionGate`, docs/action-gate.md):
+     * A helper's action gate (`claudeActionGate`, docs/action-gate.md):
      * its hook before every call, and its answer to the client's prompts.
      */
     actionGate?: { hook: HookCallback; canUseTool: CanUseTool; after?: HookCallback };
@@ -272,7 +269,7 @@ export function autoModeSettings(rules: AutoReviewRules): { autoMode: Partial<Au
  * The mode a session asks for, and what goes with it: bypass needs the
  * SDK's own acknowledgement and takes no prompt answerer: the SDK approves
  * a call a managed `ask` rule holds whenever bypass has one, so with none
- * the client refuses that call itself. A crewmate's prompts in auto and
+ * the client refuses that call itself. A helper's prompts in auto and
  * ask-first mode are answered by its action gate (`gate`). A session of the
  * app's own tools in auto mode answers every prompt with a refusal that
  * says why (`claudeAutoAskRefusal`); in ask-first mode it passes nothing
@@ -314,7 +311,7 @@ function toolServer(
  * How long the client waits for the gate's callbacks, in seconds: a timer's
  * longest delay. A callback the client gives up on lets its call run, so the
  * gate's own wait - a person's hooks for up to 10 minutes each, a reviewer,
- * or the captain's yes - ends it, never the client's own 600-second default.
+ * or the person's yes - ends it, never the client's own 600-second default.
  */
 const GATE_HOOK_TIMEOUT_SECONDS = 2_147_483;
 
@@ -358,7 +355,7 @@ function sessionHooks(
  * Instructions", on the automatic fold as on `/compact`. Instructions that
  * only the system prompt carries reach the fold too, but a model folding a
  * conversation near 300,000 tokens long follows the prompt's own nine
- * sections instead (docs/claude-client.md, "The first mate's summary").
+ * sections instead (docs/claude-client.md, "The GM's summary").
  */
 export function claudeSummaryInstructions(instructions: string): HookCallback {
   return async () => ({ systemMessage: instructions });
@@ -437,7 +434,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       settingSources: [],
       // With the coding set, the client's own coding prompt with the role's
       // appended, then the working copy's instruction file. Without it, the
-      // byte-stable prompt is the cached static prefix and the captain's own
+      // byte-stable prompt is the cached static prefix and the person's own
       // instructions follow the boundary (docs/sequences.md).
       systemPrompt: coding
         ? {
@@ -462,7 +459,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       // (docs/orchestrator-contract.md).
       // A fenced session gets only the client's reads, each confined to its
       // working copy by the fence hook (`claudeFenceHook`).
-      // The rest of the coding set's client tools: the ones a crewmate never
+      // The rest of the coding set's client tools: the ones a helper never
       // gets are removed, and the tools plugin sends each one off the kept
       // list by name only (`claudeClientTools.ts`).
       ...(fenced ? { tools: [...CLAUDE_FENCED_TOOLS] } : coding ? {} : { tools: [] }),
@@ -475,7 +472,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
               ...(spec.providerSearch === false ? [CLAUDE_WEB_SEARCH_TOOL] : []),
             ],
             // Every staged project, personal, plugin and runbook skill plus the
-            // two bundled client skills crewmates use, so every other bundled
+            // two bundled client skills helpers use, so every other bundled
             // skill and any new one stays off (`claudeClientTools.ts`); omitted
             // when a staged skill has no SDK-acceptable alias so the session
             // still starts and keeps its staged skills.
@@ -490,7 +487,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
         ? {
             mcpServers: toolServer(
               spec.tools,
-              coding ? undefined : CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS,
+              coding ? undefined : CLAUDE_GM_TOOL_RESULT_CHARACTERS,
             ),
             allowedTools: [CLAUDE_TOOL_SERVER_RULE],
           }
@@ -573,7 +570,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       ...claudeSessionEnv(input.env, input.configDir),
       ...CLAUDE_SESSION_ENV,
       // A one-shot without an explicit bound uses the client's allowance,
-      // never an answer-only cap inherited from the shell (INF-1451).
+      // never an answer-only cap inherited from the shell.
       CLAUDE_CODE_MAX_OUTPUT_TOKENS: undefined,
       ...outputCap,
       ...(spec.promptCache === "5m" ? CLAUDE_FIVE_MINUTE_CACHE_ENV : {}),

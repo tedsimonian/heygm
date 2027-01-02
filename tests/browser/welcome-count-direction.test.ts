@@ -9,7 +9,7 @@ import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 
 /**
  * The welcome card's step count reads first step, then total, from left to
- * right in every language (INF-11075). A right-to-left frame lays the two
+ * right in every language. A right-to-left frame lays the two
  * numbers and the slash of "1 / 5" out right to left unless the count is
  * isolated, so an Arabic reader saw "5 / 1". The test draws the welcome body
  * in its own language, with its own script, in a sandboxed frame as the app
@@ -43,7 +43,7 @@ async function mounted(language: string): Promise<void> {
     const data = event.data as { type: string; document?: unknown };
     if (data.type === "ready")
       frame.contentWindow?.postMessage(
-        { fm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
+        { gm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
         "*",
       );
   });

@@ -7,7 +7,7 @@ import type { RetiredConstraintKind, SpawnConstraint, SpawnConstraintKind } from
 // imports a value back from the one re-exporting it.
 
 /**
- * INF-2796: work that needs the change merged first is an after-merge step
+ * Work that needs the change merged first is an after-merge step
  * on its story, which the merge card draws and the merge files.
  */
 export const AFTER_MERGE_DELIVERY_RULE =
@@ -38,13 +38,13 @@ export const USER_WORDS_PRECEDENCE =
  * step of its own (docs/sequences.md); a recorded spawn or a stored intent
  * that names it still reads, as a free constraint saying the same thing.
  */
-// i18n-exempt: served to the crewmate in its brief, stays English
+// i18n-exempt: served to the helper in its brief, stays English
 export const RETIRED_CONSTRAINT_TEXT: Record<RetiredConstraintKind, string> = {
   "plan-first":
     "plan first: present your plan as a decision card with the option you would take as its default, and wait for the choice before changing anything",
 };
 
-// i18n-exempt: served to the crewmate in its brief, stays English
+// i18n-exempt: served to the helper in its brief, stays English
 export const CONSTRAINT_TEXT: Record<Exclude<SpawnConstraintKind, "free">, string> = {
   "read-only":
     "read-only: find the answer without changing anything - commit nothing, push nothing, open no pull request",

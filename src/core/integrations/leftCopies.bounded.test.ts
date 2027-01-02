@@ -12,7 +12,7 @@ import { GOOGLE_DATA_KEPT } from "@shared/integrations";
 import { fencedAnswer, GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { appPathsFor, crewmateSessionsDir, crewmateTempDir } from "../paths";
+import { appPathsFor, helperSessionsDir, helperTempDir } from "../paths";
 import { openInMemoryDatabase } from "../storage/db";
 import type { TaskRecord } from "../storage/taskRecords";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
@@ -28,10 +28,10 @@ import {
 } from ".";
 
 /**
- * INF-18755, over every walk of up to four steps from each start: "Google or
+ * Over every walk of up to four steps from each start: "Google or
  * X content past its days, or deleted by the person, also goes from the task
  * folders a move leaves behind", and the words of a copy on a computer out of
- * reach "must not come back into the first mate's copy". The ledger, the
+ * reach "must not come back into the GM's copy". The ledger, the
  * passes, the replacement in each file and the home's own folders are the
  * app's; the two computers are folders beside them.
  */
@@ -66,7 +66,7 @@ const seeded = database.get(TASK) as TaskRecord;
 
 class Walk {
   readonly wrong: string[] = [];
-  private readonly root = scratchDir("fm-left-copies-");
+  private readonly root = scratchDir("gm-left-copies-");
   private readonly paths = appPathsFor(join(this.root, "userData"));
   private now = READ_AT;
   private words = 0;
@@ -103,13 +103,13 @@ class Walk {
   }
 
   private sessions(place?: Computer): string {
-    return place ? join(this.folder(place), "sessions") : crewmateSessionsDir(this.paths, TASK);
+    return place ? join(this.folder(place), "sessions") : helperSessionsDir(this.paths, TASK);
   }
 
   private handover(place?: Computer): string {
     return place
       ? join(this.folder(place), "handover")
-      : join(crewmateTempDir(this.paths, TASK), HANDOVER_IN_DIR_NAME);
+      : join(helperTempDir(this.paths, TASK), HANDOVER_IN_DIR_NAME);
   }
 
   /** The words and saved files a place holds, by the word's name. */
@@ -149,7 +149,7 @@ class Walk {
       kept: () => [{ label: GOOGLE_DATA_FENCE, ...GOOGLE_DATA_KEPT }],
       legacy: () => [],
       claudeConfigDirs: () => [],
-      firstmateClaudeSessions: () => [],
+      gmClaudeSessions: () => [],
       conversations: { busy: () => false, release: async () => true, held: () => false },
       placed: async (record, due, files, filesOnly) => {
         const computer = record.deviceId as Computer;

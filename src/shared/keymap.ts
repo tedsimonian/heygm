@@ -107,7 +107,7 @@ export type SavedKeymapRead = { saved: SavedKeymap; unreadable: boolean };
  * compatibility only. Catalog commands that became a panel's own
  * (docs/keyboard.md, "A panel's commands"): the Tasks panel's search and its
  * board, once the catalog's `tasks.*`, are the commands of its ordinary folder
- * now, and nothing else in the app knows the panel by its id. Group crew
+ * now, and nothing else in the app knows the panel by its id. Group studio
  * animation's switch became three choices (docs/keyboard.md), and its toggle
  * mostly turned grouping by project on, so its key runs that choice.
  */
@@ -117,13 +117,13 @@ export const RETIRED_COMMANDS: Readonly<Record<string, PanelCommandId | CommandI
   "tasks.board-find": "panel:now/board-find",
   "tasks.board-dropped": "panel:now/board-dropped",
   "tasks.board-move": "panel:now/board-move",
-  "crew-grouping.toggle": "crew-grouping.project",
+  "studio-grouping.toggle": "studio-grouping.project",
 };
 
 function carriedOver(changed: SavedKeymap["keys"]): SavedKeymap["keys"] {
   const keys: SavedKeymap["keys"] = {};
   for (const [id, bindings] of Object.entries(changed)) {
-    // INF-1879: Close retired; its custom binding cannot acquire another effect.
+    // Close retired; its custom binding cannot acquire another effect.
     if (id === "cards.close") continue;
     const now = RETIRED_COMMANDS[id];
     if (now === undefined) keys[id] = bindings;
@@ -567,7 +567,7 @@ function keyProblem(
   if (isTextMove(chord, id, system)) return null;
   // A prefix works while typing too, so it may take over only a Mac text field's
   // movement keys, as tmux's ⌃B does in a terminal; a Ctrl system's text-field
-  // keys are cut and paste, which no prefix takes (INF-3547's plan, piece 6).
+  // keys are cut and paste, which no prefix takes (a plan, piece 6).
   const prefixFree = prefix && system === "mac";
   const platform = reservedKeys(system).find(
     (entry) =>

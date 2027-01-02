@@ -5,13 +5,13 @@ import { frameAnswerSchema } from "./plugins/bridge";
 import { storedReviewModelPickSchema } from "./reviewModelPick";
 
 /**
- * An open card's unsent draft, as the first mate's computer keeps it for
+ * An open card's unsent draft, as the GM's computer keeps it for
  * every window that shows the card (docs/card-authoring.md, "Unsent picks
  * follow you"): the picks in the card's body by question, the words in the
  * card's own field, the notes waiting to go with them and the model picked on
  * its review button. A draft lasts as
  * long as its card is open and is never read by an agent; nothing it holds
- * is sent until the captain presses a button or sends a reply.
+ * is sent until the person presses a button or sends a reply.
  */
 
 /** The contract change that adds drafts (`src/shared/contract-changes/card-drafts.md`). */

@@ -123,7 +123,7 @@ function mount(options: { knowledge?: boolean; state?: unknown; home?: string } 
       setInterval: (callback: () => void) => {
         tick = callback;
       },
-      inf: {
+      gm: {
         action,
         state: options.state ?? null,
         onState: (callback: (value: unknown) => void) => {
@@ -190,7 +190,7 @@ function mount(options: { knowledge?: boolean; state?: unknown; home?: string } 
 
 const now = new Date("2026-09-16T14:30:00Z").getTime();
 function event(kind: TaskEventView["kind"], text: string, at = now - 120_000): TaskEventView {
-  return { id: at, at, actor: "crewmate", kind, text, data: null, ref: null, feed: false };
+  return { id: at, at, actor: "helper", kind, text, data: null, ref: null, feed: false };
 }
 function wholeOf(line: Node | string | undefined): string | null {
   if (!(line instanceof Node)) return null;
@@ -269,11 +269,11 @@ describe("compact task record frame", () => {
       }),
     );
     // Now is the host's shared fact, and the attention sentence the
-    // window's (INF-2261): the body has no second newest line.
+    // window's: the body has no second newest line.
     expect(wholeOf(frame.node("timeline").children[0])).toBe("Fixed. Full evidence.");
   });
 
-  it("shows the tab the host names, Info until it names another (INF-2261)", () => {
+  it("shows the tab the host names, Info until it names another", () => {
     const frame = mount({ state: { openSections: [], view: "activity" } });
     expect(frame.view()).toBe("activity");
     frame.state({ openSections: [], view: "cards" });
@@ -311,7 +311,7 @@ describe("compact task record frame", () => {
     expect((progress as Node).text()).toBe("2m Waiting on the checks.");
   });
 
-  // INF-27 (FI3-1540): the exact time behind each age reaches the keyboard
+  // The exact time behind each age reaches the keyboard
   // and assistive technology, not the native title alone.
   it("makes an age a stop named by its exact time, and an opening line's age part of its line's name", () => {
     const frame = mount();
@@ -390,7 +390,7 @@ describe("compact task record frame", () => {
     expect(closing?.text()).toContain("+1");
   });
 
-  it("opens a line to what the crewmate did, in time order with the events folded under it", () => {
+  it("opens a line to what the helper did, in time order with the events folded under it", () => {
     const frame = mount();
     const at = (minutes: number) => now - minutes * 60_000;
     const report = "The journey passes.\n\nVerified\nThree runs.";
@@ -462,7 +462,7 @@ describe("compact task record frame", () => {
         closedReason: "settled",
         outcome: result,
         outcomeSummary: "Set up the project Harbour.",
-        // INF-1484 E1: canonical status text must not override the closing result.
+        // An earlier task E1: canonical status text must not override the closing result.
         timeline: [
           {
             entry: {
@@ -514,7 +514,7 @@ describe("compact task record frame", () => {
     line.listeners.toggle?.();
     frame.push({ ...detail, updatedAt: now + 1 });
     const again = frame.node("timeline").children[0] as Node;
-    // INF-1140: preserve the node too, so an in-flight pointer press can finish.
+    // Preserve the node too, so an in-flight pointer press can finish.
     expect(again).toBe(line);
     expect(again.open).toBe(true);
     again.open = false;
@@ -523,7 +523,7 @@ describe("compact task record frame", () => {
     expect((frame.node("timeline").children[0] as Node).open).toBe(false);
   });
 
-  // INF-1138: a click opens a line at once and fires its toggle event a task
+  // A click opens a line at once and fires its toggle event a task
   // later, and an update between the two drew the line closed again - the
   // report's whole text in custom-api.spec.ts stayed hidden on the Mac. A
   // script's click on a line it found just before an update lands on the
@@ -541,7 +541,7 @@ describe("compact task record frame", () => {
     opened.open = true;
     frame.push({ ...detail, updatedAt: now + 1 });
     opened.listeners.toggle?.();
-    // INF-1140 strengthens this: the same disclosure survives, not only its open state.
+    // An earlier task strengthens this: the same disclosure survives, not only its open state.
     expect(line()).toBe(opened);
     expect(line().open).toBe(true);
     const closed = line();
@@ -557,7 +557,7 @@ describe("compact task record frame", () => {
     expect(line().open).toBe(true);
     frame.push({ ...detail, updatedAt: now + 4 });
     expect(line().open).toBe(true);
-    // When the summary itself changes, INF-1138's late-toggle handoff still applies.
+    // When the summary itself changes, an earlier task's late-toggle handoff still applies.
     const replaced = line();
     frame.push({ ...detail, activityLog: [row("report", "Fixed the search.")] });
     expect(line()).not.toBe(replaced);
@@ -567,7 +567,7 @@ describe("compact task record frame", () => {
     expect(line().open).toBe(false);
   });
 
-  // INF-1140: retained summaries must not freeze the content or lose the
+  // Retained summaries must not freeze the content or lose the
   // minute's age refresh, and a row leaving the tail keeps its open state.
   it("keeps a summary mounted as its folded content grows and reconciles the tail by event", () => {
     const frame = mount();
@@ -780,7 +780,7 @@ describe("compact task record frame", () => {
         assignee: "helper 21",
         model: "openai/gpt-6-sol",
         modelLabel: "GPT-6 Sol",
-        repo: { name: "firstmate-3000", branch: "fm/task-ab12" },
+        repo: { name: "gm-3000", branch: "heygm/task-ab12" },
         rigor: "standard",
         delivery: { mode: "direct-pr" },
         parentId: "task-parent",
@@ -790,7 +790,7 @@ describe("compact task record frame", () => {
       }),
     );
     // The project and the relations are the Info tab's own rows above this
-    // body (INF-2261), so More reads nothing of the parent.
+    // body, so More reads nothing of the parent.
     expect(frame.asked()).toEqual([]);
     const pairs = frame.node("facts").children as Node[];
     expect(
@@ -802,21 +802,21 @@ describe("compact task record frame", () => {
           value.text(),
         ]),
     ).toEqual([
-      ["crewmate", "Helper", "helper 21 on GPT-6 Sol"],
-      ["branch", "Branch", "fm/task-ab12"],
+      ["helper", "Helper", "helper 21 on GPT-6 Sol"],
+      ["branch", "Branch", "heygm/task-ab12"],
       ["delivery", "Delivery", "As a pull request · rigor: Default"],
     ]);
     expect(frame.node("more-preview").text()).toBe("branch · delivery");
     const facts = frame.node("facts").text();
     expect(facts).toContain("Helper helper 21 on GPT-6 Sol");
-    expect(facts).toContain("Branch fm/task-ab12");
+    expect(facts).toContain("Branch heygm/task-ab12");
     expect(facts).toContain("Delivery As a pull request · rigor: Default");
     expect(facts).not.toContain("openai/gpt-6-sol");
     frame.push(task({ rigor: "quick" }));
     expect(frame.section("details").hidden).toBe(false);
     expect(frame.node("facts").text()).toBe("Delivery rigor: Quick");
     expect(frame.fact("delivery")?.text()).toBe("rigor: Quick");
-    expect(frame.fact("crewmate")).toBeUndefined();
+    expect(frame.fact("helper")).toBeUndefined();
     frame.push(task());
     expect(frame.fact("delivery")).toBeUndefined();
     expect(frame.section("details").hidden).toBe(true);
@@ -866,7 +866,7 @@ describe("compact task record frame", () => {
     expect(frame.fact("personal")).toBeUndefined();
   });
 
-  it("words the computer where the first mate lives in the window's language, and by its name from a view", () => {
+  it("words the computer where the GM lives in the window's language, and by its name from a view", () => {
     const version = "c0ffee".repeat(10).concat("abcd");
     const here = mount();
     here.push(task({ personal: { version, since: now, files: 0, home: true } }));

@@ -192,7 +192,7 @@ export async function startSshServer(
   const port = await claimedPort();
   // A Linux computer's work needs Xvfb and FUSE there, the libraries the
   // AppImage needs, and a user namespace for Chromium's sandbox
-  // (src/core/devices/farSystems.ts), none of which the stand-in Firstmate
+  // (src/core/devices/farSystems.ts), none of which the stand-in GM
   // uses: one that does nothing stands in for each tool this computer lacks,
   // a library list that holds each library, and the namespace probe, which a
   // hosted runner's kernel may refuse, first on the search path every
@@ -338,12 +338,12 @@ export async function startSshServer(
     agent = { pid };
   };
   const agentSocket = (): string => {
-    socket ??= join(socketScratchDir("fm-a-"), "agent");
+    socket ??= join(socketScratchDir("gm-a-"), "agent");
     if (!agent && !quit) openAgent(socket);
     return socket;
   };
   const agentRuns = async (state: "open" | "quit" | "quit-left") => {
-    socket ??= join(socketScratchDir("fm-a-"), "agent");
+    socket ??= join(socketScratchDir("gm-a-"), "agent");
     const at = socket;
     quit = state !== "open";
     if (!quit) {

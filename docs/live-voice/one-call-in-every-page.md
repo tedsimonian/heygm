@@ -1,22 +1,22 @@
 # One call in every page
 
 One call is on at a time, and every page of this program draws it: the window, the overlay's panel and the chip over other apps.
-The page whose microphone and speaker carry the call tells the main process how it stands (`inf:call:share`),
+The page whose microphone and speaker carry the call tells the main process how it stands (`gm:call:share`),
 and `CallShare` (`src/main/callShare.ts`),
 the one owner of which page holds it,
-tells every other page (`inf:call:shared`).
+tells every other page (`gm:call:shared`).
 Such a page draws the call's row from that,
 its time counted from the holder's own start,
 and what it asks - mute,
 hold the microphone open,
 end,
-the card it shows - goes to the holder alone (`inf:call:ask`,
-then `inf:call:asked`).
+the card it shows - goes to the holder alone (`gm:call:ask`,
+then `gm:call:asked`).
 The panel names the card it shows while it is open; as it goes, the main process tells the holder the card is no longer named (`card-back`), and the window names its own card in front again.
 While the panel names its card,
 the voice was told that card is in front,
-so the holder passes each voice move on (`inf:call:ask` of kind `move`) and `CallShare` sends it to the panel,
-which runs it on its own stack and answers `inf:call:moved` itself;
+so the holder passes each voice move on (`gm:call:ask` of kind `move`) and `CallShare` sends it to the panel,
+which runs it on its own stack and answers `gm:call:moved` itself;
 a move that reaches the main process after the panel stopped naming goes back to the holder's own cards.
 A browser hand-off the voice pressed goes the same way (kind `browser`) and opens the task's page over the panel's cards,
 although a click on that button in the overlay is refused as one that opens HeyGM's window.

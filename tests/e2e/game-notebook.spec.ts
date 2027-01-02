@@ -68,7 +68,7 @@ async function launchGame() {
   git("init", "--initial-branch=main", dir);
   git("-C", dir, "config", "user.name", "Test");
   git("-C", dir, "config", "user.email", "test@localhost");
-  // e2e-fixture: input -- The game file the crewmate changes.
+  // e2e-fixture: input -- The game file the helper changes.
   writeFileSync(join(dir, "sword.txt"), "10\n");
   git("-C", dir, "add", "-A");
   git("-C", dir, "commit", "-m", "chore: seed the moth game");

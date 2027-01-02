@@ -23,11 +23,11 @@ export type ComputerReportedSteps = {
 
 /**
  * The home's reaction to a computer that runs work saying its sign-ins,
- * heard at once rather than at the next tick (docs/helper.md, "Its own
+ * heard at once rather than at the next tick (docs/work-mode.md, "Its own
  * sign-ins"): its setup card and placement read them, a task waiting for a
  * sign-in there may start, and - as for the home's own reading
  * (docs/quota.md, "Which account serves") - every quota-reset gate is
- * checked again and its read lists may say a model left (INF-11366's plan,
+ * checked again and its read lists may say a model left (a plan,
  * part 2).
  */
 export function computerReported(steps: ComputerReportedSteps): (deviceId: string) => void {

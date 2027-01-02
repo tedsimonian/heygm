@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { automationRunbookName, automationRunbookNote } from "./automationWords";
 
 /**
- * The runbook a rule comes with, as Settings, Automation names it (INF-16788's
+ * The runbook a rule comes with, as Settings, Automation names it (an earlier task's
  * review, builtin-runbook-name-untranslated): a built-in's name in the app's
  * words, as the Guides page shows it, and a person's own runbook as they
  * named it. The views are what the host sends for the Heartbeat runbook's

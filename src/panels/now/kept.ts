@@ -5,7 +5,7 @@ import { PANEL_GROUPS, type PanelGroup, type TagFilter } from "./rows";
  * Where a person left the Tasks panel, kept for its next page (`rail.keep`):
  * a page let go out of sight is born again from it, with the same groups
  * open, the same search and its words, the pressed tag and the list's stop
- * (docs/ui-plugins.md, "A panel let go"). The groups the captain collapsed,
+ * (docs/ui-plugins.md, "A panel let go"). The groups the person collapsed,
  * the grouping and the tag and priority groups are the panel's store's.
  */
 export type TasksPlace = {

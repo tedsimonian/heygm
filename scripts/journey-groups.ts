@@ -1,5 +1,5 @@
-// Splits a journey lane into groups of about equal measured time (INF-2987,
-// the captain: "Group journeys by measured time, add Linux groups and even
+// Splits a journey lane into groups of about equal measured time (an earlier task,
+// the person: "Group journeys by measured time, add Linux groups and even
 // out the three Mac jobs"). Playwright's own --shard cuts a lane's files into
 // equal counts in listing order, so the group that drew the slow files ran
 // minutes past the others and held up every batch run.

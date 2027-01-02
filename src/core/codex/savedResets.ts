@@ -12,7 +12,7 @@ import { redeemSavedReset, type SavedResetReach, signInForSavedResets } from "./
 
 /**
  * Where a computer's own accounts reach the saved-reset use
- * (docs/codex-client.md): the home's window and cards, the first mate, and
+ * (docs/codex-client.md): the home's window and cards, the GM, and
  * a computer that runs work for its own accounts. Each computer's account
  * store keeps the Codex home and the kept attempt; only the home says the
  * outcome in the feed and reads the allowance again.

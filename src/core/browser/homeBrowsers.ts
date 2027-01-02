@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { browserRuleValues, strictestPolicy } from "@shared/managedPolicy";
 import type { HomeDevices } from "../devices/homeDevices";
 import type { CoreEventSink } from "../events";
@@ -40,7 +40,7 @@ export function startHomeBrowsers({
   workDevices: HomeDevices["work"];
   devices: HomeDevices["pairing"];
   taskFacts: LateTaskFacts;
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   policy: Pick<ManagedPolicyOwner, "current" | "subscribe">;
   saidPolicies: SaidPolicies;
   placed: Pick<PlacedSessions, "browserCapability" | "legacyBrowserGrant">;
@@ -76,7 +76,7 @@ export function startHomeBrowsers({
     browserData && startTaskBrowsers({ ...browserOptions, stores: browserData });
   const refreshBrowserPolicy = (deviceId?: string) => {
     browserData?.policyChanged(deviceId);
-    emit("inf:policy:worker", null);
+    emit("gm:policy:worker", null);
     taskFacts.cardStack?.cards.scheduleBroadcast();
   };
   watchHomeBrowserPolicy(policy, () => refreshBrowserPolicy());

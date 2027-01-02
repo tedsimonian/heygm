@@ -10,7 +10,7 @@ import { openSize, openWindow } from "./window";
 /**
  * A sent message leaves its box at once: a card's reply box is already
  * empty when the reply paints in the thread, and the main message box
- * clears in the first render of its send. One window, as the captain keeps
+ * clears in the first render of its send. One window, as the person keeps
  * one: the card's replies come first, then the main box.
  */
 
@@ -32,7 +32,7 @@ async function boxWhenReplyPaints(text: string): Promise<string | null> {
   expect(box().value).toBe(text);
   let seen: string | null | undefined;
   const observer = new MutationObserver(() => {
-    const painted = [...document.querySelectorAll('[data-thread-message="captain"]')].some((el) =>
+    const painted = [...document.querySelectorAll('[data-thread-message="person"]')].some((el) =>
       el.textContent?.includes(text),
     );
     if (!painted || seen !== undefined) return;
@@ -54,20 +54,20 @@ test("a sent message leaves its box at once, in a card's reply box and in the ma
   const thread = (): CardThread => ({ cardId: CARD_ID, messages: [...messages] });
   const say = (who: CardMessage["who"], text: string) =>
     messages.push({ id: messages.length + 1, cardId: CARD_ID, who, text, at: Date.now() });
-  // The core records the reply and answers with the thread; the crewmate
+  // The core records the reply and answers with the thread; the helper
   // answers the first reply in the thread a moment later.
-  bridge.answer("inf:cards:reply", (_cardId, reply) => {
+  bridge.answer("gm:cards:reply", (_cardId, reply) => {
     const text = typeof reply === "string" ? reply : (reply.text ?? "");
-    say("captain", text);
+    say("person", text);
     if (text === PROSE_REPLY)
       setTimeout(() => {
-        say("crewmate", PROSE_ANSWER);
-        bridge.push("inf:cards:thread", thread());
+        say("helper", PROSE_ANSWER);
+        bridge.push("gm:cards:thread", thread());
       });
     return thread();
   });
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  bridge.answer("inf:converse", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
+  bridge.answer("gm:converse", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -94,7 +94,7 @@ test("a sent message leaves its box at once, in a card's reply box and in the ma
   await Promise.resolve();
   expect(field.value).toBe("");
   await expect
-    .poll(() => bridge.requests("inf:converse").map(([turn]) => JSON.stringify(turn)))
+    .poll(() => bridge.requests("gm:converse").map(([turn]) => JSON.stringify(turn)))
     .toEqual([expect.stringContaining("main composer immediate clear")]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

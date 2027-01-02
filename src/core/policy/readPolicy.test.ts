@@ -27,7 +27,7 @@ import {
 // "Sources" and "The strictest value wins"): the policy file and its drop-in
 // folder on real files, and the Windows policy keys from `reg query`'s own
 // answers, with a source that is there but cannot be read reading unreadable
-// (the captain's answer "unreadable") and one that is not there absent.
+// (the person's answer "unreadable") and one that is not there absent.
 
 const MACHINE = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\HeyGM";
 const USER = "HKEY_CURRENT_USER\\SOFTWARE\\Policies\\HeyGM";
@@ -598,7 +598,7 @@ describe("a reg that gives no answer in time", () => {
     unknownValues: [],
   };
   // No answer only where every program asked for the key was stopped at its
-  // time limit (INF-15837's plan, part policy-read-reason).
+  // time limit (a plan, part policy-read-reason).
   const unreadable = (kind: string, location: string, problem: "no-answer" | "refused") => ({
     kind,
     location,
@@ -1133,10 +1133,10 @@ describe("a policy list", () => {
 
 // The approval-modes-policy part of the approved enterprise controls plan
 // (docs/managed-policy.md, "Approval modes" and "How each source holds a
-// value"): `allowedApprovalModes`, an allow list of the crew's modes, and
+// value"): `allowedApprovalModes`, an allow list of the studio's modes, and
 // `autoReview`, Claude Code's `autoMode` rule lists by name, read from a
 // policy file and from both Windows readers alike.
-describe("the crew's approval modes and review rules", () => {
+describe("the studio's approval modes and review rules", () => {
   const fileSource = async (value: unknown) => {
     const folder = scratchDir("policy-approval-");
     writeFileSync(join(folder, "managed-policy.json"), JSON.stringify(value));
@@ -1616,7 +1616,7 @@ describe("an organization's hooks", () => {
  * object or a Windows value's JSON text alike, and a rule the browser must
  * not send (a header the browser owns) makes its source unreadable.
  */
-describe("the crew's browser header rules", () => {
+describe("the studio's browser header rules", () => {
   const SLACK = {
     urls: ["slack.com"],
     name: "X-Slack-Allowed-Workspaces",

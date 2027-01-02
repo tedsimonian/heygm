@@ -1,10 +1,10 @@
 import { type HoldAction, type HoldOwner, overridePasses } from "@shared/holds";
-import { stepAsksCaptain } from "@shared/requiredActions";
+import { stepAsksPerson } from "@shared/requiredActions";
 import type { TaskDelivery, TaskGate, TaskRecord } from "../storage/taskRecords";
 
 type Action = Extract<HoldAction, "close" | "start" | "move" | "merge">;
 type Subject = Pick<TaskRecord, "gate" | "status"> & {
-  delivery?: Pick<TaskDelivery, "captainWait" | "checkBack" | "override" | "headSha"> | null;
+  delivery?: Pick<TaskDelivery, "personWait" | "checkBack" | "override" | "headSha"> | null;
 };
 type Blocker = Pick<TaskRecord, "status" | "id" | "key">;
 type Facts<T extends Blocker = TaskRecord> = {
@@ -16,19 +16,19 @@ type Facts<T extends Blocker = TaskRecord> = {
   waitingOn?: () => readonly T[];
   approvedBase?: () => boolean;
   tagStartable?: () => boolean;
-  requested?: "captain" | "tool";
+  requested?: "person" | "tool";
   restingGate?: TaskGate | null;
 };
 
 type Pass =
   | "start_now"
   | "link_tasks.remove"
-  | "steer_crewmate"
+  | "steer_helper"
   | "override.waits"
   | "override.decisions";
 type Hold = {
   kind: "start-waits" | "waits" | "decisions";
-  reason: "gate" | "captain-wait" | "dependency" | "tag" | "assigned" | "job";
+  reason: "gate" | "person-wait" | "dependency" | "tag" | "assigned" | "job";
   endedBy: HoldOwner;
   calls: Pass[];
   task?: Blocker;
@@ -54,7 +54,7 @@ export function liveGate(record: Gated | undefined): TaskGate | null {
 
 /** Saved and proposed gates need words even when there is no live row yet. */
 export function gateFacts(gate: TaskGate | null | undefined) {
-  const decision = gate?.kind === "captain" ? gate : null;
+  const decision = gate?.kind === "person" ? gate : null;
   const continuation = gate?.kind === "at-time" ? gate : null;
   const allowance = gate?.kind === "quota-reset" ? gate : null;
   return {
@@ -69,17 +69,17 @@ export function liveGates(record: Gated | undefined) {
 }
 
 /**
- * The live captain gate that asks the captain now: none on a step whose card
- * is still held on its waits (`stepAsksCaptain`), whose gate names its card
+ * The live person gate that asks the person now: none on a step whose card
+ * is still held on its waits (`stepAsksPerson`), whose gate names its card
  * and holds it as before but asks nothing until the card comes up
  * (docs/required-actions.md, "A step's waits"). Holds read `liveGates`.
  */
 export function askingDecision(
-  record: (Gated & { delivery?: Pick<TaskDelivery, "captainAction"> | null }) | undefined,
+  record: (Gated & { delivery?: Pick<TaskDelivery, "personAction"> | null }) | undefined,
 ): TaskGate | null {
   const decision = liveGates(record).decision;
-  const step = record?.delivery?.captainAction;
-  return decision && step && !stepAsksCaptain(step) ? null : decision;
+  const step = record?.delivery?.personAction;
+  return decision && step && !stepAsksPerson(step) ? null : decision;
 }
 
 /** A timeline event can predate the current gate shape. */
@@ -109,7 +109,7 @@ function gateFor(record: Subject, action: Action, facts: Facts<Blocker>) {
   return gate;
 }
 
-/** Calls pass the named hold only. An override still requires the captain's words at its version. */
+/** Calls pass the named hold only. An override still requires the person's words at its version. */
 export function taskHolds<T extends Blocker = TaskRecord>(
   record: Subject,
   action: Action,
@@ -121,24 +121,24 @@ export function taskHolds<T extends Blocker = TaskRecord>(
   const head = action === "merge" ? facts.head : record.delivery?.headSha;
   const decisionsPassed = closing && overridePasses(record.delivery, "decisions", head);
   const waitsPassed = closing && overridePasses(record.delivery, "waits", head);
-  const wait = record.delivery?.captainWait;
-  const captainWait =
+  const wait = record.delivery?.personWait;
+  const personWait =
     closing &&
     !decisionsPassed &&
     !(action === "merge" && wait?.cardId && facts.passed?.has(wait.cardId))
       ? wait
       : undefined;
-  if (captainWait)
+  if (personWait)
     holds.push({
       kind: "decisions",
-      reason: "captain-wait",
-      endedBy: "captain",
-      calls: open ? ["override.decisions"] : ["steer_crewmate", "override.decisions"],
+      reason: "person-wait",
+      endedBy: "person",
+      calls: open ? ["override.decisions"] : ["steer_helper", "override.decisions"],
     });
   let gate = gateFor(record, action, facts);
   if (gate) {
-    const endedBy = gateFacts(gate).decision ? "captain" : "outside";
-    const decision = endedBy === "captain" || action === "merge";
+    const endedBy = gateFacts(gate).decision ? "person" : "outside";
+    const decision = endedBy === "person" || action === "merge";
     if (decision ? decisionsPassed : waitsPassed) gate = null;
     else
       holds.push({
@@ -155,15 +155,15 @@ export function taskHolds<T extends Blocker = TaskRecord>(
   let blockers: T[] = [];
   if (action === "move") {
     if (facts.assigned)
-      holds.push({ kind: "start-waits", reason: "assigned", endedBy: "firstmate", calls: [] });
+      holds.push({ kind: "start-waits", reason: "assigned", endedBy: "gm", calls: [] });
     // The dead-edge wake only watches open work. A dropped predecessor in the backlog has no mover.
     if (!holds.length)
       blockers = (facts.waitingOn?.() ?? []).filter((task) => open || liveBlocker(task));
     if (!holds.length && !blockers.length && facts.job?.())
-      holds.push({ kind: "start-waits", reason: "job", endedBy: "crewmate", calls: [] });
+      holds.push({ kind: "start-waits", reason: "job", endedBy: "helper", calls: [] });
   } else if (action === "start") {
-    // The captain's own Start of work already in the backlog is unconditional.
-    if (open || facts.requested !== "captain")
+    // The person's own Start of work already in the backlog is unconditional.
+    if (open || facts.requested !== "person")
       blockers = (facts.waitingOn?.() ?? []).filter((task) => !blockerCleared(task));
     if (open && blockers.length && facts.approvedBase?.()) blockers = [];
     if (open && !blockers.length && facts.tagStartable && !facts.tagStartable())
@@ -174,9 +174,8 @@ export function taskHolds<T extends Blocker = TaskRecord>(
       kind: closing ? "waits" : "start-waits",
       reason: "dependency",
       task,
-      endedBy:
-        task.status === "dropped" ? "firstmate" : task.status === "done" ? "outside" : "crewmate",
+      endedBy: task.status === "dropped" ? "gm" : task.status === "done" ? "outside" : "helper",
       calls: closing ? ["override.waits"] : task.status === "done" ? [] : ["link_tasks.remove"],
     });
-  return { holds, gate, ...gateFacts(gate), captainWait, blockers, decisionsPassed, waitsPassed };
+  return { holds, gate, ...gateFacts(gate), personWait, blockers, decisionsPassed, waitsPassed };
 }

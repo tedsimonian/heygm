@@ -62,9 +62,9 @@ async function webSite(): Promise<{ port: number }> {
 async function guarded(
   hosts: Record<string, string[]>,
   sitePort?: number,
-  /** The captain's private sites list (INF-3116, answer A). */
+  /** The person's private sites list (answer A). */
   sites: readonly string[] = [],
-  /** Hosts and ports the captain allowed with Open over http, as `host:port` (INF-8676, part 2). */
+  /** Hosts and ports the person allowed with Open over http, as `host:port`. */
   allowed: readonly string[] = [],
 ): Promise<Started> {
   const refused: GuardRefusal[] = [];
@@ -154,7 +154,7 @@ describe("the task browser's connection guard", () => {
     expect([lookups, connects, refused]).toEqual([[], [], []]);
   });
 
-  // The captain's choice on INF-10824: while an installed browser under the
+  // The person's choice on an earlier task: while an installed browser under the
   // organization's policy key installs its forced extensions, whose
   // installer never answers the sign-in, the guard carries it unsigned for
   // a bounded window, every address check still holding.
@@ -255,7 +255,7 @@ describe("the task browser's connection guard", () => {
     ]);
   });
 
-  // INF-3116, answer 1: a name with public and private answers connects
+  // Answer 1: a name with public and private answers connects
   // through its public answers only; the private ones are never dialed.
   it("tunnels a name with public and private answers to its public ones alone", async () => {
     const { port } = await site();
@@ -292,7 +292,7 @@ describe("the task browser's connection guard", () => {
     ]);
   });
 
-  // INF-3116, answer A: a listed name reaches its answers on a private network.
+  // Answer A: a listed name reaches its answers on a private network.
   it("tunnels a listed name and a name under a listed suffix to their private answers", async () => {
     const { port } = await site();
     const { guard, connects, refused } = await guarded(
@@ -325,7 +325,7 @@ describe("the task browser's connection guard", () => {
     ]);
   });
 
-  // INF-3129 review, the captain's ruling: a Remove stops every open task browser at once.
+  // An earlier task review, the person's ruling: a Remove stops every open task browser at once.
   it("ends a listed name's open tunnel once the name is removed, and keeps a public one", async () => {
     const { port } = await site();
     const sites = ["wiki.corp.example"];
@@ -354,7 +354,7 @@ describe("the task browser's connection guard", () => {
     void publicSite.closed.then(() => {
       publicClosed = true;
     });
-    // The list the guard reads changes, as the captain's Remove changes it.
+    // The list the guard reads changes, as the person's Remove changes it.
     sites.length = 0;
     guard.recheck?.();
     await listed.closed;
@@ -373,7 +373,7 @@ describe("the task browser's connection guard", () => {
       onRefused: (refusal) => refused.push(refusal),
       listed: (host) => listsPrivateSite(sites, host),
       lookup: hostsLookup({ "wiki.corp.example": ["10.20.30.40"] }),
-      // The captain's Remove lands as the guard dials the checked address.
+      // The person's Remove lands as the guard dials the checked address.
       connect: () => {
         sites.length = 0;
         return netConnect({ host: "127.0.0.1", port });
@@ -415,7 +415,7 @@ describe("the task browser's connection guard", () => {
     ]);
   });
 
-  // INF-9453, part 3: Azure's 168.63.129.16 is on the never-reach list and
+  // Azure's 168.63.129.16 is on the never-reach list and
   // must be refused even when a listed private name resolves to it.
   it("refuses a listed name that resolves to Azure's never-reach address", async () => {
     const { port } = await site();
@@ -435,7 +435,7 @@ describe("the task browser's connection guard", () => {
     ]);
   });
 
-  // INF-3116, answer 4: a listed site opens over plain http too.
+  // Answer 4: a listed site opens over plain http too.
   it("carries a plain http request for a listed name to the address it checked", async () => {
     const { port } = await webSite();
     const { guard, connects, lookups } = await guarded(
@@ -479,7 +479,7 @@ describe("the task browser's connection guard", () => {
 
   // An engine that sends loopback to its guard (Google Chrome, whose
   // websockets skip the request pausing) reaches only the origins its
-  // browser registered: the captain chose to close that gap at the guard.
+  // browser registered: the person chose to close that gap at the guard.
   it("carries this Mac's loopback only to a host and port its browser registered, resolving nothing", async () => {
     const echo = await site();
     const web = await webSite();
@@ -645,7 +645,7 @@ describe("the task browser's connection guard", () => {
 });
 
 /**
- * Intent: the captain's approved plan for Open over http (INF-8676, part 2):
+ * Intent: the person's approved plan for Open over http:
  * the guard forwards plain http for an allowed name to its public answers
  * only, never a private one.
  */

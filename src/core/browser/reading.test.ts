@@ -190,7 +190,7 @@ describe("which elements the window shows", () => {
 
 describe("where a page lays its text out", () => {
   // Read off the app's own browser: two texts in divs under a 3,000 pixel gap,
-  // two side by side in inline boxes, and one in a frame. INF-17633: a key
+  // two side by side in inline boxes, and one in a frame. A key
   // shown there must not read as joined to its label, nor half a key as whole.
   const snapshot = {
     documents: [

@@ -4,10 +4,10 @@ import type { CardEvidence } from "./cardEvidence";
 import type { CardServiceHost } from "./cardStackTypes";
 import { requiredActionCard, requiredActionProvenance } from "./requiredActionCard";
 
-/** A plan step's captain-action card: when it shows, comes down and is redrawn (docs/required-actions.md, "A plan's steps"). */
+/** A plan step's person-action card: when it shows, comes down and is redrawn (docs/required-actions.md, "A plan's steps"). */
 export class CardRequiredActions {
   /**
-   * Steps start_plan filed during the first mate's running turn. Their cards
+   * Steps start_plan filed during the GM's running turn. Their cards
    * wait for its end, so a link it makes by hand to work a step needs decides first
    * (docs/required-actions.md, "A plan's steps"). Kept in memory: after a
    * restart the gate sweep shows any that are ready.
@@ -26,12 +26,12 @@ export class CardRequiredActions {
     },
   ) {}
 
-  /** Steps the first mate's start_plan filed wait for its turn's end. */
+  /** Steps the GM's start_plan filed wait for its turn's end. */
   holdForTurn(taskIds: string[]): void {
     for (const taskId of taskIds) this.stepsAwaitingTurnEnd.add(taskId);
   }
 
-  /** The first mate's turn ended: each step it held is shown. */
+  /** The GM's turn ended: each step it held is shown. */
   presentHeld(): void {
     const steps = [...this.stepsAwaitingTurnEnd];
     this.stepsAwaitingTurnEnd.clear();
@@ -45,7 +45,7 @@ export class CardRequiredActions {
    * Only the body moves: its thread, title and choices stay.
    */
   refreshRequiredActionWaiters(taskId: string): void {
-    const action = this.host.tasks.get(taskId)?.delivery?.captainAction;
+    const action = this.host.tasks.get(taskId)?.delivery?.personAction;
     const shown = action ? this.cards.get(action.cardId) : undefined;
     if (!action || !shown || action.presentedGeneration !== action.generation) return;
     const next = requiredActionCard(
@@ -58,12 +58,12 @@ export class CardRequiredActions {
   }
 
   /**
-   * A shown step whose card went up before the first mate linked the work it
+   * A shown step whose card went up before the GM linked the work it
    * needs comes down until that work is done; the sweep shows it again then
    * (docs/required-actions.md, "A plan's steps").
    */
   holdRequiredAction(taskId: string): void {
-    const action = this.host.tasks.get(taskId)?.delivery?.captainAction;
+    const action = this.host.tasks.get(taskId)?.delivery?.personAction;
     if (!action) return;
     const shown = this.cards.has(action.cardId);
     // A wait recorded after Not now ends the deferral, as a tag or event wait
@@ -71,39 +71,39 @@ export class CardRequiredActions {
     // (docs/required-actions.md, "A step's way back"). A Run in Terminal still
     // out keeps its deferral: only its result ends it (`dropTerminalRun`).
     if (!shown && (action.state !== "deferred" || action.opened)) return;
-    if (this.host.tasks.delivery.captainActionReady(taskId)) return;
-    this.host.tasks.delivery.deferCaptainAction(taskId, { state: "blocked" });
+    if (this.host.tasks.delivery.personActionReady(taskId)) return;
+    this.host.tasks.delivery.deferPersonAction(taskId, { state: "blocked" });
     if (shown) this.seams.takeDown(action.cardId, "waiting-on-work-it-needs");
   }
 
   /**
-   * The first mate takes a step's card down only onto a wait that brings it
+   * The GM takes a step's card down only onto a wait that brings it
    * back (docs/required-actions.md, "A step's way back"): with none holding,
    * nothing would ever show it again, so the close is refused naming what
    * passes. With one, the step waits as blocked, so the sweep shows the same
-   * card once the wait clears. The captain's Not now and Decline never come here.
+   * card once the wait clears. The person's Not now and Decline never come here.
    */
-  firstmateCloseRefusal(card: { id: string; taskId?: string }): string | undefined {
+  gmCloseRefusal(card: { id: string; taskId?: string }): string | undefined {
     const row = card.taskId ? this.host.tasks.get(card.taskId) : undefined;
-    const action = row?.delivery?.captainAction;
+    const action = row?.delivery?.personAction;
     if (!row || row.status !== "open" || action?.cardId !== card.id) return undefined;
-    if (!this.host.tasks.delivery.captainActionReady(row.id)) return undefined;
-    // i18n-exempt: a refusal served only to the first mate's model
+    if (!this.host.tasks.delivery.personActionReady(row.id)) return undefined;
+    // i18n-exempt: a refusal served only to the GM's model
     return `Card "${card.id}" is a step the user has not done, and no wait is set to bring it back once it goes down, so it stays up. If it must wait, record the wait first, as the step-reply guidance says: for a release, link_tasks blocks from the task whose change it needs, then update_task side_effect true with moment tag and a moment_tag from the person's words or the project's own tag names; or link_tasks blocks from the task that does or watches the work; or update_task hold with on_event. Its card then comes down by itself and comes back when the wait clears. If the step is no longer needed, use update_task drop with a reason, naming replaced_by when another task does it.`;
   }
 
-  /** A step the first mate took down onto its wait waits as blocked, so the sweep brings it back. */
-  closedByFirstmate(card: { id: string; taskId?: string }): void {
+  /** A step the GM took down onto its wait waits as blocked, so the sweep brings it back. */
+  closedByGm(card: { id: string; taskId?: string }): void {
     const row = card.taskId ? this.host.tasks.get(card.taskId) : undefined;
-    if (row?.delivery?.captainAction?.cardId !== card.id || row.status !== "open") return;
-    this.host.tasks.delivery.deferCaptainAction(row.id, { state: "blocked" });
+    if (row?.delivery?.personAction?.cardId !== card.id || row.status !== "open") return;
+    this.host.tasks.delivery.deferPersonAction(row.id, { state: "blocked" });
   }
 
   /** Presentation state and the card commit together, so a crash cannot lose its first offer. */
   presentRequiredAction(taskId: string): boolean {
     if (this.stepsAwaitingTurnEnd.has(taskId)) return false;
-    if (!this.host.tasks.delivery.captainActionReady(taskId)) return false;
-    const current = this.host.tasks.get(taskId)?.delivery?.captainAction;
+    if (!this.host.tasks.delivery.personActionReady(taskId)) return false;
+    const current = this.host.tasks.get(taskId)?.delivery?.personAction;
     // Reopening an already shown generation must not erase a pending reply.
     if (
       current &&
@@ -113,7 +113,7 @@ export class CardRequiredActions {
       return true;
     this.host.tasks.atomic(
       () => {
-        const action = this.host.tasks.delivery.presentCaptainAction(taskId);
+        const action = this.host.tasks.delivery.presentPersonAction(taskId);
         if (!action) throw new Error("The required action is no longer ready.");
         const next = requiredActionCard(
           taskId,

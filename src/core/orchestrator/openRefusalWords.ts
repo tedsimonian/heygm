@@ -21,11 +21,11 @@ export function openLimitWords(
 ): string | undefined {
   const open = facts?.open;
   if (!facts?.branchThere || facts.canPush !== false || !open || open.pulls === 0) return undefined;
-  // i18n-exempt: open_change's answer, served to a crewmate, never shown to a person
+  // i18n-exempt: open_change's answer, served to a helper, never shown to a person
   const pulls = `${open.pulls} open pull request${open.pulls === 1 ? "" : "s"}`;
-  // i18n-exempt: open_change's answer, served to a crewmate, never shown to a person
+  // i18n-exempt: open_change's answer, served to a helper, never shown to a person
   const drafts = `${open.drafts} ${open.drafts === 1 ? "is a draft" : "are drafts"}`;
-  // i18n-exempt: open_change's answer, served to a crewmate, never shown to a person
+  // i18n-exempt: open_change's answer, served to a helper, never shown to a person
   return [
     `${place} refused to open the change: ${asSentence(message)}`,
     `This sign-in (${open.login}) cannot write to ${open.project} and has ${pulls} there (${drafts}).`,
@@ -44,11 +44,11 @@ export function refusedOpenWords(
   message: string,
   facts: OpenRefusalFacts | undefined,
 ): string {
-  // i18n-exempt: open_change's answer, served to a crewmate, never shown to a person
+  // i18n-exempt: open_change's answer, served to a helper, never shown to a person
   const refused = `${place} refused to open the change: ${asSentence(message)}`;
   if (facts?.branchThere)
-    // i18n-exempt: open_change's answer, served to a crewmate, never shown to a person
+    // i18n-exempt: open_change's answer, served to a helper, never shown to a person
     return `${refused} Your branch is already on ${place}, so pushing it again will not change this answer. Act on what ${place} said, or report this as a blocker.`;
-  // i18n-exempt: open_change's answer, served to a crewmate, never shown to a person
+  // i18n-exempt: open_change's answer, served to a helper, never shown to a person
   return `${refused} Push your branch first (git push)${facts ? "" : " if you have not"}, then call ${appTool("open_change")} again.`;
 }

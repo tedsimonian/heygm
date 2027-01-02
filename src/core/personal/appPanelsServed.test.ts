@@ -6,7 +6,7 @@ import batchesManifest from "../../../resources/runbooks/batches/panel/manifest.
 };
 import { appPanelChangeGrant } from "./appPanelsServed";
 
-// Intent: the approved plan's "the Batches panel and the first mate both call" one catalog line,
+// Intent: the approved plan's "the Batches panel and the GM both call" one catalog line,
 // with the panel's manifest granting `project-batch-control` and `project-batch-answer`. An app
 // panel ships with the app, so its manifest is its grant, and only while the panel is open.
 describe("an app panel's change grant", () => {
@@ -16,7 +16,7 @@ describe("an app panel's change grant", () => {
     ...runbookGatesOf([{ id: "batches", source: "builtin", enabled: batchesOn }]),
   });
 
-  // INF-16926: the grant names the panel by its title and by the catalog's words for it, which
+  // The grant names the panel by its title and by the catalog's words for it, which
   // Activity's line keeps so its reader names the panel in their own language.
   it("grants the Batches panel the changes its manifest names, under its title and its title's words, while its runbook is on", () => {
     for (const action of ["project-batch-control", "project-batch-answer"])

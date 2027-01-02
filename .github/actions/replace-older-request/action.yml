@@ -3,7 +3,7 @@ description: >-
   Name a check request by a hash of its branch and selection, mark its run with an artifact of that name, and cancel
   every older live first-attempt run holding the same mark. GitHub fails a run at creation, with no job, when its
   concurrency group name reaches 400 characters, and a selection may name any number of files or parts, so a request
-  is replaced here rather than through a group named for its selection (INF-3635). The job using it asks for
+  is replaced here rather than through a group named for its selection (HGM-3635). The job using it asks for
   actions: write.
 inputs:
   check:

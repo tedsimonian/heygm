@@ -10,7 +10,7 @@ import {
 import { endedBuiltOnVersions } from "./branchVersions";
 import { builtOnVersions } from "./line";
 
-// Intent: INF-17264. A change approved on a version of the open batch, whose crewmate moved it
+// Intent: A change approved on a version of the open batch, whose helper moved it
 // there with no rebuild tell, is read from that version when its repair is declared after the
 // batch ended, so the record keeps an ended batch's versions (docs/delivery-rigor.md, "Repairs").
 // `repairLineage.bounded.test.ts` owns the verdict they give; this file owns that each way a
@@ -36,7 +36,7 @@ const EXPORT_AGAIN: BatchChange = {
   ...EXPORT,
   head: "e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c5b4",
 };
-/** A change its crewmate moved onto the batch by itself: no batch or tell ever named it. */
+/** A change its helper moved onto the batch by itself: no batch or tell ever named it. */
 const LEGEND = "t-legend";
 /** The next change approved after the batch ended, whose approval saves the record again. */
 const AXIS: BatchChange = {

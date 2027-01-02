@@ -1,7 +1,7 @@
 import { HERE } from "@shared/deviceNames";
 import { describe, expect, it, vi } from "vitest";
 import { computerMoveHome, MINI, REAL_GIT_WAIT } from "../../../tests/helpers/computerMoveHome";
-import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
+import { fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 import type { AppMoveCheck } from "./computerMoves";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -10,13 +10,13 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// INF-16603's plan, part 3 (the captain's answer: "Yes, at its next safe
+// A plan, part 3 (the person's answer: "Yes, at its next safe
 // pause, unless you named or kept its computer"): a move the app asks for a
 // wait never lands mid-turn, says the wait and both computers when asked and
 // when done, and leaves the task free to be moved by the app again.
-describe("a move the app asks for a heavy run's wait (INF-16687, real git)", {
+describe("a move the app asks for a heavy run's wait (HGM-16687, real git)", {
   timeout: 10_000,
 }, () => {
   const { startedHere } = computerMoveHome();
@@ -31,7 +31,7 @@ describe("a move the app asks for a heavy run's wait (INF-16687, real git)", {
     const asked = await h.supervisor.moves.requestComputerMove(
       h.taskId,
       MINI,
-      "firstmate",
+      "gm",
       [],
       false,
       undefined,
@@ -48,7 +48,7 @@ describe("a move the app asks for a heavy run's wait (INF-16687, real git)", {
     });
 
     standing = "unread";
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     // With no current reading of that computer it waits, and says so.
     await vi.waitFor(async () => {
       await h.supervisor.moves.driveComputerMoves();
@@ -104,14 +104,14 @@ describe("a move the app asks for a heavy run's wait (INF-16687, real git)", {
       const asked = await h.supervisor.moves.requestComputerMove(
         h.taskId,
         MINI,
-        "firstmate",
+        "gm",
         [],
         false,
         undefined,
         own,
       );
       expect(asked.ok).toBe(true);
-      h.crewmate.finishPrompt();
+      h.helper.finishPrompt();
       await vi.waitFor(async () => {
         await h.supervisor.moves.driveComputerMoves();
         expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined();
@@ -126,7 +126,7 @@ describe("a move the app asks for a heavy run's wait (INF-16687, real git)", {
     },
   );
 
-  // docs/helper/stay-holder.md: a move that ends before its commit gives the
+  // docs/work-mode/stay-holder.md: a move that ends before its commit gives the
   // stay back, so the task's turns go on and the move can try again.
   it.each<[string, AppMoveCheck]>([
     ["has no current reading", async () => "unread"],
@@ -140,7 +140,7 @@ describe("a move the app asks for a heavy run's wait (INF-16687, real git)", {
         await h.supervisor.moves.requestComputerMove(
           h.taskId,
           MINI,
-          "firstmate",
+          "gm",
           [],
           false,
           undefined,
@@ -148,7 +148,7 @@ describe("a move the app asks for a heavy run's wait (INF-16687, real git)", {
         )
       ).ok,
     ).toBe(true);
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(
       () =>
         expect(h.tasks.get(h.taskId)?.shape?.computer_move?.problem).toContain(
@@ -159,11 +159,11 @@ describe("a move the app asks for a heavy run's wait (INF-16687, real git)", {
     await Promise.all(h.supervisor.moves.operations());
 
     expect(h.tasks.stays.hold(h.taskId).state).toBe("open");
-    await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.");
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
+    await h.supervisor.steer.steerHelper(h.taskId, "Check the header too.");
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
 
     h.supervisor.moves.checksAppMoves(async () => undefined);
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(async () => {
       await h.supervisor.moves.driveComputerMoves();
       expect(h.tasks.get(h.taskId)?.deviceId).toBe(MINI);
@@ -171,28 +171,22 @@ describe("a move the app asks for a heavy run's wait (INF-16687, real git)", {
     await h.supervisor.disposeAll();
   });
 
-  it("keeps the task where it is, for later waits too, once the captain cancels it", async () => {
+  it("keeps the task where it is, for later waits too, once the person cancels it", async () => {
     const h = await startedHere();
-    await h.supervisor.moves.requestComputerMove(
-      h.taskId,
-      MINI,
-      "firstmate",
-      [],
-      false,
-      undefined,
-      { waited: 47 },
-    );
-    expect((await h.supervisor.moves.cancelComputerMove(h.taskId, "captain")).ok).toBe(true);
+    await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "gm", [], false, undefined, {
+      waited: 47,
+    });
+    expect((await h.supervisor.moves.cancelComputerMove(h.taskId, "person")).ok).toBe(true);
     const record = h.tasks.get(h.taskId);
     expect(record?.shape?.computer_move).toBeUndefined();
     expect(record?.shape?.wait_move?.stays).toBeNull();
     await h.supervisor.disposeAll();
   });
 
-  it("marks a task the captain moves as theirs to place", async () => {
+  it("marks a task the person moves as theirs to place", async () => {
     const h = await startedHere();
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
-    h.crewmate.finishPrompt();
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "person")).ok).toBe(true);
+    h.helper.finishPrompt();
     await vi.waitFor(() => {
       expect(h.tasks.get(h.taskId)?.deviceId).toBe(MINI);
       expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined();

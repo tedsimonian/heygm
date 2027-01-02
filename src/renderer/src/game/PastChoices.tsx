@@ -53,7 +53,7 @@ export function PastChoiceLine({
   })();
   if (!line) return null;
   return (
-    <div className="fm-game-row fm-game-note" data-game-past={line.state}>
+    <div className="gm-game-row gm-game-note" data-game-past={line.state}>
       <span role="status">{line.words}</span>
       <Button type="button" variant="secondary" size="sm" disabled={busy} onClick={line.press}>
         {line.button}
@@ -69,8 +69,8 @@ export function RememberedChoices() {
   if (!memory) return null;
   const kept = PICKED_AGAIN.filter((id) => memory.remembered[id] !== undefined);
   return (
-    <section className="fm-game-memory" data-game-memory="">
-      <h2 className="fm-game-subtitle">{m.gameMemoryTitle()}</h2>
+    <section className="gm-game-memory" data-game-memory="">
+      <h2 className="gm-game-subtitle">{m.gameMemoryTitle()}</h2>
       <Switch
         checked={memory.suggest}
         disabled={busy}
@@ -78,13 +78,13 @@ export function RememberedChoices() {
         onChange={(suggest) => void changeMemory({ suggest })}
       />
       {kept.length === 0 ? (
-        <p className="fm-game-small">{m.gameMemoryEmpty()}</p>
+        <p className="gm-game-small">{m.gameMemoryEmpty()}</p>
       ) : (
-        <ul className="fm-game-files">
+        <ul className="gm-game-files">
           {kept.map((id) => (
             <li key={id} data-game-remembered={id}>
               <span>{QUESTION_WORDS[id].title()}</span>
-              <span className="fm-game-small">{pickWords({ [id]: memory.remembered[id] })}</span>
+              <span className="gm-game-small">{pickWords({ [id]: memory.remembered[id] })}</span>
               <Button
                 variant="secondary"
                 size="sm"

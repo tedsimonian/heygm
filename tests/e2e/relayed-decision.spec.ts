@@ -1,9 +1,8 @@
 import { writeFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { NEW_CHOICES_LABEL } from "../../src/shared/cardLeave";
-import { launchClaudeCrew } from "./claudeCrew";
-import { CLAUDE_CREW_PROMPT_MARKER } from "./crewScripts";
+import { launchClaudeStudio } from "./claudeStudio";
 import type { LaunchedApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import {
@@ -16,34 +15,35 @@ import {
   MOCK_CLAUDE_RELAY_ASK,
 } from "./scenarios/claudeRelay";
 import { cardReply, showCard } from "./stack";
+import { CLAUDE_STUDIO_PROMPT_MARKER } from "./studioScripts";
 
 /**
- * A decision the captain gives by reply reaches the Firstmate (FI3-710,
- * grounded on FI3-703). A Claude crewmate's plan card is up; the captain
- * approves it by replying under it. The crewmate answers in the thread with
+ * A decision the person gives by reply reaches the GM (an earlier task,
+ * grounded on an earlier task). A Claude helper's plan card is up; the person
+ * approves it by replying under it. The helper answers in the thread with
  * one line, leaves the card as it is, and reports his words with
- * needs_firstmate - and the Firstmate is woken with that request, though
- * the card is still up and the host cannot watch a Claude crewmate's
+ * needs_gm - and the GM is woken with that request, though
+ * the card is still up and the host cannot watch a Claude helper's
  * background work. Before, that report sorted like any other and woke
- * nobody until the captain asked again (FI3-696).
+ * nobody until the person asked again.
  *
  * The mock provider supplies the two models' words; the reply, the thread,
  * the report's sort and the wake are the app's own.
  */
 
-const TITLE = `plan the rivet threshold ${CLAUDE_CREW_PROMPT_MARKER} ${CLAUDE_RELAY_MARKER}`;
+const TITLE = `plan the rivet threshold ${CLAUDE_STUDIO_PROMPT_MARKER} ${CLAUDE_RELAY_MARKER}`;
 
 let launched: LaunchedApp;
 
 test.beforeAll(async () => {
-  launched = await launchClaudeCrew({ scenarios: [claudeRelay] });
+  launched = await launchClaudeStudio({ scenarios: [claudeRelay] });
 });
 
 test.afterAll(async () => {
   await launched.close();
 });
 
-/** The plan card's buttons: its crewmate's choices and the app's Decline (INF-3108). */
+/** The plan card's buttons: its helper's choices and the app's Decline. */
 const PLAN_BUTTONS = [...MOCK_CLAUDE_PLAN_ACTIONS, NEW_CHOICES_LABEL].sort();
 
 function actionLabels(card: { actions: { label: string }[] } | undefined): string[] {
@@ -67,11 +67,11 @@ function thread(page: Page) {
   return page.locator("[data-card-thread]");
 }
 
-test("an approval given by reply under a crewmate's plan card wakes the Firstmate, the card still up", async () => {
+test("an approval given by reply under a helper's plan card wakes the GM, the card still up", async () => {
   const { page, mockProvider } = launched;
-  const firstmateHeard = (text: string) =>
+  const gmHeard = (text: string) =>
     (mockProvider?.requestBodies() ?? []).some(
-      (body) => body.includes(FIRSTMATE_PERSONA) && body.includes(text),
+      (body) => body.includes(GM_PERSONA) && body.includes(text),
     );
   const input = page.getByRole("textbox", { name: "Task prompt" });
   await expect(input).toBeEnabled({ timeout: 30_000 });
@@ -79,7 +79,7 @@ test("an approval given by reply under a crewmate's plan card wakes the Firstmat
   await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
   await input.press("Enter");
 
-  // The plan card is on the stage once its crewmate reported.
+  // The plan card is on the stage once its helper reported.
   const planCard = () =>
     page.evaluate(
       async (title) => (await window.heygm.cards.list()).find((card) => card.title === title),
@@ -104,20 +104,20 @@ test("an approval given by reply under a crewmate's plan card wakes the Firstmat
   await showCard(page, MOCK_CLAUDE_PLAN_CARD_TITLE);
   await expect(
     thread(page)
-      .locator('[data-thread-message="crewmate"]')
+      .locator('[data-thread-message="helper"]')
       .filter({ hasText: MOCK_CLAUDE_RELAY_ANSWER }),
   ).toBeVisible({ timeout: 45_000 });
 
   await expect
-    .poll(() => firstmateHeard(`It asks the GM to act: ${MOCK_CLAUDE_RELAY_ASK}.`), {
+    .poll(() => gmHeard(`It asks the GM to act: ${MOCK_CLAUDE_RELAY_ASK}.`), {
       timeout: 45_000,
     })
     .toBe(true);
-  expect(firstmateHeard(CLAUDE_RELAY_APPROVAL)).toBe(true);
+  expect(gmHeard(CLAUDE_RELAY_APPROVAL)).toBe(true);
   const served = (mockProvider?.requestBodies() ?? [])
-    .filter((body) => body.includes(FIRSTMATE_PERSONA))
+    .filter((body) => body.includes(GM_PERSONA))
     .flatMap((body) => servedTexts(body, "It asks the GM to act"));
-  writeFileSync(test.info().outputPath("firstmate-wake.txt"), `${served.at(-1) ?? ""}\n`);
+  writeFileSync(test.info().outputPath("gm-wake.txt"), `${served.at(-1) ?? ""}\n`);
 
   expect(actionLabels(await planCard())).toEqual(PLAN_BUTTONS);
   await page.locator("[data-card-layer]").screenshot({

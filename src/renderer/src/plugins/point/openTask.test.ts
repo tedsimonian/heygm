@@ -20,7 +20,7 @@ const target = () => ({
 describe("opening a task", () => {
   it("brings the named card forward when the stack still holds it", () => {
     const shell = target();
-    // The captain's presses counted when he pointed go with it (INF-551).
+    // The person's presses counted when he pointed go with it.
     const since = 3;
     expect(openTaskOn({ taskId: "t1", cardId: "card-1" }, shell, since)).toBe("card");
     expect(shell.focusCard).toHaveBeenCalledWith("card-1", since);
@@ -54,8 +54,8 @@ describe("opening a task", () => {
 });
 
 /**
- * A Waiting on you row for a required action the captain put off with Not
- * now (INF-358; the captain's "it should directly open the decision card
+ * A Waiting on you row for a required action the person put off with Not
+ * now (the person's "it should directly open the decision card
  * that's waiting on the user, not the task card"): the row has no open card,
  * so the click runs the typed show-card operation and brings the card it
  * puts up forward; a task with neither a decision nor one to show opens its
@@ -64,9 +64,9 @@ describe("opening a task", () => {
 describe("opening a task whose required action was deferred", () => {
   const choice: Card["actions"] = [{ id: "ok", label: "I installed it", default: true }];
   const actionCard = (status: Card["status"]): Card => ({
-    id: "card-fm-required-action-op1",
+    id: "card-gm-required-action-op1",
     taskId: "op1",
-    author: "firstmate",
+    author: "gm",
     priority: 40,
     title: "Install the new version",
     meta: "Waiting on you",
@@ -84,7 +84,7 @@ describe("opening a task whose required action was deferred", () => {
       id: "op1",
       status,
       waitingCardId,
-      requiredAction: { cardId: "card-fm-required-action-op1", state, result: "Waiting on you" },
+      requiredAction: { cardId: "card-gm-required-action-op1", state, result: "Waiting on you" },
     }) as unknown as TaskDetail;
 
   afterEach(() => {
@@ -101,14 +101,14 @@ describe("opening a task whose required action was deferred", () => {
     const detail = vi
       .fn()
       .mockResolvedValueOnce(detailOf("deferred", null))
-      .mockResolvedValueOnce(detailOf("ready", "card-fm-required-action-op1"));
+      .mockResolvedValueOnce(detailOf("ready", "card-gm-required-action-op1"));
     vi.stubGlobal("window", { heygm: { tasks: { detail }, task: { run } } });
     useShellStore.setState({ cards: [], records: [], cardIndex: 0 });
     await openTask({ taskId: "op1" });
     expect(run).toHaveBeenCalledWith("op1", "show-card");
     expect(useShellStore.getState().records).toEqual([]);
     expect(useShellStore.getState().cardIndex).toBe(0);
-    expect(useShellStore.getState().cards[0]?.id).toBe("card-fm-required-action-op1");
+    expect(useShellStore.getState().cards[0]?.id).toBe("card-gm-required-action-op1");
   });
 
   it("opens the record when the operation refuses, and never asks for a blocked or closed one", async () => {
@@ -135,7 +135,7 @@ describe("row cards and task links", () => {
   const card = (id: string, createdAt: number, extra: Partial<Card> = {}): Card => ({
     id,
     taskId: "harbour",
-    author: "crewmate",
+    author: "helper",
     priority: 20,
     title: id,
     meta: "harbour",
@@ -184,10 +184,10 @@ describe("row cards and task links", () => {
       card("off-stage", 2, { awaiting: "answer" }),
       card("ended", 3, {
         ended: {
-          by: "crewmate",
+          by: "helper",
           reason: "withdrawn",
           at: 3,
-          ...endedLineOf("crewmate", "withdrawn"),
+          ...endedLineOf("helper", "withdrawn"),
         },
       }),
     ]);

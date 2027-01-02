@@ -1,6 +1,6 @@
 /**
- * Formal verification (bounded check, INF-9684 part 3 / #597):
- * Rule: "After the captain declines a card or makes a choice whose answers
+ * Formal verification (bounded check, an earlier task / #597):
+ * Rule: "After the person declines a card or makes a choice whose answers
  * name the question, a card with the same question name and options from the
  * same task or review chain is shown only with asks_again naming the newest
  * such card."
@@ -27,7 +27,7 @@ import { ANSWERED_QUESTION_WORDS, answeredQuestionRefusal } from "./answeredQues
 const QUESTION = "launch-checklist";
 const BODY = `<p>Which checklist should the launch use?</p><fieldset><legend>Checklist</legend><label><input type="radio" name="${QUESTION}" value="full"> Full</label><label><input type="radio" name="${QUESTION}" value="short"> Short</label></fieldset>`;
 const ANSWERS = [{ name: QUESTION, values: ["full"], labels: ["Full"], changed: true }];
-const TYPED_WORDS = "Settled in INF-9001";
+const TYPED_WORDS = "Settled in HGM-9001";
 
 type CloseKind =
   | "choose-answered"
@@ -48,7 +48,7 @@ const ALL_CLOSES: readonly CloseKind[] = [
   "withdraw",
 ];
 
-/** Independent rule oracle: only captain choices answering the question and captain Declines settle it. */
+/** Independent rule oracle: only person choices answering the question and person Declines settle it. */
 function isSettling(kind: CloseKind): boolean {
   return kind === "choose-answered" || kind === "decline-plain" || kind === "decline-words";
 }
@@ -70,7 +70,7 @@ function pastCardOf(id: string, kind: CloseKind, at: number): PastCard {
   const base = {
     id,
     taskId: "task-1",
-    author: "crewmate" as const,
+    author: "helper" as const,
     meta: "m",
     title: `Card ${id}`,
     body: BODY,
@@ -82,13 +82,13 @@ function pastCardOf(id: string, kind: CloseKind, at: number): PastCard {
       return {
         ...base,
         answers: ANSWERS,
-        ending: { how: "chose", by: "captain", at, actionId: "send", label: "Send" },
+        ending: { how: "chose", by: "person", at, actionId: "send", label: "Send" },
       };
     case "choose-unanswered":
       return {
         ...base,
         answers: [],
-        ending: { how: "chose", by: "captain", at, actionId: "send", label: "Send" },
+        ending: { how: "chose", by: "person", at, actionId: "send", label: "Send" },
       };
     case "decline-plain":
       return {
@@ -96,7 +96,7 @@ function pastCardOf(id: string, kind: CloseKind, at: number): PastCard {
         answers: [],
         ending: {
           how: "chose",
-          by: "captain",
+          by: "person",
           at,
           actionId: DECLINE_ACTION_ID,
           label: DECLINE_LABEL,
@@ -108,7 +108,7 @@ function pastCardOf(id: string, kind: CloseKind, at: number): PastCard {
         answers: withAnythingElse([], TYPED_WORDS),
         ending: {
           how: "chose",
-          by: "captain",
+          by: "person",
           at,
           actionId: DECLINE_ACTION_ID,
           label: DECLINE_LABEL,
@@ -118,19 +118,19 @@ function pastCardOf(id: string, kind: CloseKind, at: number): PastCard {
       return {
         ...base,
         answers: ANSWERS,
-        ending: { how: "chose", by: "captain", at, actionId: "not-now", label: "Not now" },
+        ending: { how: "chose", by: "person", at, actionId: "not-now", label: "Not now" },
       };
     case "put-off":
       return {
         ...base,
         answers: ANSWERS,
-        ending: { how: "chose", by: "captain", at, actionId: "later", label: "Not until I ask" },
+        ending: { how: "chose", by: "person", at, actionId: "later", label: "Not until I ask" },
       };
     case "withdraw":
       return {
         ...base,
         answers: [],
-        ending: { how: "author-withdrawal", by: "crewmate", at },
+        ending: { how: "author-withdrawal", by: "helper", at },
       };
   }
 }
@@ -251,7 +251,7 @@ describe("formal verification: bounded check on repeat-question settlement", () 
                 { id: "not-now", label: "Not now", declines: true as const },
                 { id: "later", label: "Not until I ask", until: { kind: "word" as const } },
               ];
-        const cardId = cards.emitCrewmateCard(
+        const cardId = cards.emitHelperCard(
           actorTask(step.actor),
           {
             id: `step-${i}`,
@@ -292,34 +292,34 @@ describe("formal verification: bounded check on repeat-question settlement", () 
           ],
         };
         if (expected === undefined) {
-          const emitted = cards.emitCrewmateCard(actorTask(nextActor), probeInput, "m");
+          const emitted = cards.emitHelperCard(actorTask(nextActor), probeInput, "m");
           expect(cards.get(emitted)).toBeDefined();
-          cards.close(emitted, { kind: "crewmate", taskId: actorTask(nextActor) });
+          cards.close(emitted, { kind: "helper", taskId: actorTask(nextActor) });
         } else {
-          expect(() => cards.emitCrewmateCard(actorTask(nextActor), probeInput, "m")).toThrow(
+          expect(() => cards.emitHelperCard(actorTask(nextActor), probeInput, "m")).toThrow(
             expected.id,
           );
           for (const earlier of history) {
             if (earlier.id === expected.id) continue;
             expect(() =>
-              cards.emitCrewmateCard(
+              cards.emitHelperCard(
                 actorTask(nextActor),
                 { ...probeInput, asksAgain: { card: earlier.id, why: "Old card" } },
                 "m",
               ),
             ).toThrow(expected.id);
           }
-          const emitted = cards.emitCrewmateCard(
+          const emitted = cards.emitHelperCard(
             actorTask(nextActor),
             { ...probeInput, asksAgain: { card: expected.id, why: "Facts changed." } },
             "m",
           );
           expect(cards.get(emitted)).toBeDefined();
-          cards.close(emitted, { kind: "crewmate", taskId: actorTask(nextActor) });
+          cards.close(emitted, { kind: "helper", taskId: actorTask(nextActor) });
         }
       }
 
-      const unrelated = cards.emitCrewmateCard(
+      const unrelated = cards.emitHelperCard(
         otherReviewId,
         {
           id: "unrelated",

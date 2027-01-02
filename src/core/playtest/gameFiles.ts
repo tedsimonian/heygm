@@ -17,12 +17,12 @@ export async function gameFile(gameDir: string, path: string): Promise<string> {
     root = await realpath(gameDir);
     file = await realpath(resolve(root, path));
   } catch {
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     throw new NotTested(`There is no ${path} in the game folder. Build the game first.`);
   }
   const inside = relative(root, file);
   if (inside === ".." || inside.startsWith(`..${sep}`) || isAbsolute(inside))
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     throw new NotTested(`${path} is outside the game folder.`);
   return file;
 }

@@ -1,6 +1,6 @@
 /**
- * A crewmate's Claude client let go while it waits, and reattached at its
- * next message (the approved plan of INF-7775, part A; docs/claude-client.md,
+ * A helper's Claude client let go while it waits, and reattached at its
+ * next message (the approved plan of an earlier task; docs/claude-client.md,
  * "A waiting client lets go"): the reattached client sends the model what a
  * kept one would, its shell goes back to the folder the conversation left
  * it in, and a message sent while the client exits is answered in the same
@@ -162,7 +162,7 @@ function withoutCacheMarks(value: unknown): unknown {
   return value;
 }
 
-describe("a crewmate's Claude client let go while it waits", () => {
+describe("a helper's Claude client let go while it waits", () => {
   it("sends the model the same rules, tools and history after it reattaches", async () => {
     const b = box();
     const session = await b.factory.open(b.spec);
@@ -291,7 +291,7 @@ describe("a crewmate's Claude client let go while it waits", () => {
 
   it("keeps the recorded personal instructions after a reattach, and lists a skill changed meanwhile only after the history", async () => {
     const b = box();
-    // The box's HOME is the personal root a crewmate reads.
+    // The box's HOME is the personal root a helper reads.
     const home = join(b.cwd, "..");
     const skill = (description: string) => {
       mkdirSync(join(home, ".agents", "skills", "rivet-tally"), { recursive: true });

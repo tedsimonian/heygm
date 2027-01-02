@@ -40,7 +40,7 @@ export type FormModel = {
    * Dropped once the line or the connection's checked settings change.
    */
   reasonsOnItsOwn?: boolean;
-  /** Its check that counts is the first mate's computer's; shown only while the line is Checked. */
+  /** Its check that counts is the GM's computer's; shown only while the line is Checked. */
   checkedOnHome?: boolean;
   reasoningProfile?: string;
   reasoningChoice?: "find" | "own";
@@ -138,10 +138,10 @@ export function CustomApiFormModels({
 }) {
   // A size the file leaves out stays open to type even when the rest of its definition is locked.
   return (
-    <fieldset className="fm-custom-body">
-      <div className="fm-custom-models">
-        <div className="fm-custom-models-head">
-          <span className="fm-custom-models-title">{m.accountsCustomApiModelsTitle()}</span>
+    <fieldset className="gm-custom-body">
+      <div className="gm-custom-models">
+        <div className="gm-custom-models-head">
+          <span className="gm-custom-models-title">{m.accountsCustomApiModelsTitle()}</span>
           {!locked && (
             <Button
               variant="secondary"
@@ -156,7 +156,7 @@ export function CustomApiFormModels({
           )}
         </div>
         {noList && (
-          <p className="fm-custom-hint" data-custom-no-list>
+          <p className="gm-custom-hint" data-custom-no-list>
             {m.accountsCustomApiNoList()}
           </p>
         )}
@@ -170,8 +170,8 @@ export function CustomApiFormModels({
           />
         )}
         {models.length ? (
-          <div className="fm-custom-rows">
-            <div className="fm-custom-cols" aria-hidden="true">
+          <div className="gm-custom-rows">
+            <div className="gm-custom-cols" aria-hidden="true">
               <span />
               <span>{m.accountsCustomApiModelId()}</span>
               <span>{m.accountsCustomApiContext()}</span>
@@ -186,12 +186,12 @@ export function CustomApiFormModels({
               const sizesFailed = rowError?.at === "sizes";
               return (
                 <div
-                  className="fm-custom-row"
+                  className="gm-custom-row"
                   key={model.uiId}
                   data-custom-model-row={model.id.trim()}
                   data-state={model.state}
                 >
-                  <span className="fm-custom-row-dot">
+                  <span className="gm-custom-row-dot">
                     <StatusDot
                       tone={dot.tone}
                       label={m.accountsCustomApiRowState({ name, state: dot.label })}
@@ -255,7 +255,7 @@ export function CustomApiFormModels({
                     sizesUnknown={sizesFailed}
                     onUse={(sizes) => changeModel(model.uiId, sizes)}
                   />
-                  <div className="fm-custom-capabilities">
+                  <div className="gm-custom-capabilities">
                     <CustomReasoningPicker
                       name={name}
                       model={model}
@@ -295,12 +295,12 @@ export function CustomApiFormModels({
                       <CustomCheckedOnHome home={home} />
                     )}
                     {profileFailure && (
-                      <p role="alert" className="fm-custom-hint">
+                      <p role="alert" className="gm-custom-hint">
                         {m.accountsCustomApiProfilesFailed()}
                       </p>
                     )}
                   </div>
-                  <fieldset className="fm-custom-body" disabled={locked}>
+                  <fieldset className="gm-custom-body" disabled={locked}>
                     <CustomModelPrice
                       idPrefix={`${id}-model-${index}`}
                       opening={openPrice !== undefined && model.id === openPrice}
@@ -313,7 +313,7 @@ export function CustomApiFormModels({
                     />
                   </fieldset>
                   {rowError && rowError.at !== "reasoning" && rowError.at !== "cache" && (
-                    <p role="alert" className="fm-custom-field-error fm-custom-row-error">
+                    <p role="alert" className="gm-custom-field-error gm-custom-row-error">
                       {rowError.text}
                     </p>
                   )}
@@ -322,11 +322,11 @@ export function CustomApiFormModels({
             })}
           </div>
         ) : (
-          <p className="fm-custom-hint">{m.accountsCustomApiNoModels()}</p>
+          <p className="gm-custom-hint">{m.accountsCustomApiNoModels()}</p>
         )}
         {error}
         <div hidden={locked}>
-          <button ref={addByHand} type="button" className="fm-custom-link" onClick={addModel}>
+          <button ref={addByHand} type="button" className="gm-custom-link" onClick={addModel}>
             {m.accountsCustomApiAddByHand()}
           </button>
         </div>

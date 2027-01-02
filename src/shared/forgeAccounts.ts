@@ -70,7 +70,7 @@ export function signInServingProject(
 }
 
 /**
- * The account work with no project uses on a host - the first mate's own
+ * The account work with no project uses on a host - the GM's own
  * calls, /feedback, the star ask: the host's first account, else the one
  * signed in longest.
  */

@@ -20,15 +20,15 @@ export type RankedCardSection = CardSectionDefinition & { rank: number };
 
 type Lookup = (id: string) => RankedCardSection | undefined;
 
-// i18n-exempt: served to the crewmate as a tool answer
+// i18n-exempt: served to the helper as a tool answer
 const NOT_SAVED = "The story was not saved.";
 
 /**
  * A story's sections filled at the home, once, as the saved story keeps
  * them (docs/forge.md, "A section"): each declared one checked against its
  * runbook's schema and drawn from its templates, each free one kept as the
- * crewmate wrote it. They are kept in the order that breaks ties at a
- * place: declared ones by runbook order, then id, then the crewmate's own in
+ * helper wrote it. They are kept in the order that breaks ties at a
+ * place: declared ones by runbook order, then id, then the helper's own in
  * the order given.
  */
 export function filledSections(
@@ -53,23 +53,23 @@ export function filledSections(
     }
     if (isCardSectionRecord(section.id))
       throw new Error(
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         `Refused: the card section ${section.id} is drawn by the app from ${CARD_SECTION_RECORD_WORDS[section.id]}, never from a story's data. Leave it out of sections. ${NOT_SAVED}`,
       );
     const definition = lookup(section.id);
     if (!definition)
       throw new Error(
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         `Refused: no runbook that is on declares the card section ${section.id}. Give only the sections your served guidance names, or write the section yourself with title, place, body and text. ${NOT_SAVED}`,
       );
     const refusal = sectionDataRefusal(definition, section.data);
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     if (refusal) throw new Error(`Refused: ${refusal} ${NOT_SAVED}`);
     const saved = fillCardSection(definition, section.data);
     const drawn = storyPartRefusal(saved.card, saved.title);
     if (drawn)
       throw new Error(
-        // i18n-exempt: served to the crewmate as a tool answer
+        // i18n-exempt: served to the helper as a tool answer
         `Refused: the ${saved.title} section's card template draws what a merge card cannot hold: ${drawn} Report this to the GM; the runbook's files need the fix. ${NOT_SAVED}`,
       );
     return { saved, rank: definition.rank, id: section.id, index };
@@ -103,10 +103,10 @@ export function unansweredAsk(
   const named = missing.map((id) => {
     const definition = lookup(id);
     return definition
-      ? // i18n-exempt: part of the refusal served to the crewmate below
+      ? // i18n-exempt: part of the refusal served to the helper below
         `${definition.declaration.title} (id ${id}, its data matching ${definition.schemaFile} in its runbook's folder)`
       : `id ${id}`;
   });
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   return `Refused: the guidance this task was served asks every story for the card section ${named.join(" or ")}, and this one gives none. Add it to sections as {id, data}. ${NOT_SAVED}`;
 }

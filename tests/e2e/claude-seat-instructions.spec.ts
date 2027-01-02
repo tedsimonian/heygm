@@ -8,7 +8,6 @@ import { catalogEntry } from "../../src/shared/providers";
 import { runbookManifestSchema } from "../../src/shared/runbooks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { CLAUDE_SEAT_MODEL, claudeSeatRequests, launchClaudeSeat, say } from "./claudeSeat";
-import { waitForFirstmateIdle } from "./crew";
 import type { LaunchedApp } from "./launch";
 import { sdkBundledClaudeClient } from "./mockClaudeClient";
 import {
@@ -22,10 +21,11 @@ import { feedLine } from "./rails";
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { pressKey } from "./windowKeys";
 
 /**
- * The captain switches the guidance the Firstmate uses while it answers on
+ * The person switches the guidance the GM uses while it answers on
  * Claude (docs/claude-client.md). A resumed Claude client serves the system
  * prompt it recorded when its session started, so the seat does not resume:
  * its next turn runs in a new conversation serving the new words, told what
@@ -33,15 +33,15 @@ import { pressKey } from "./windowKeys";
  * client the product would run: the installed one, else the SDK's own copy.
  */
 
-// INF-1177 moves app-managed guidance out of the duplicate workspace skill.
+// An earlier task moves app-managed guidance out of the duplicate workspace skill.
 // Read the actual runbook owner and change its supported switch, preserving
 // the instruction-renewal and conversation-continuity promises on Claude.
 const workflowRoot = join(process.cwd(), "resources/runbooks/sequences");
 const workflows = runbookManifestSchema.parse(
   JSON.parse(readFileSync(join(workflowRoot, "runbook.json"), "utf8")),
 );
-if (!workflows.firstmate) throw new Error("Common workflows has no first-mate section.");
-// INF-10098: the instructions name an on runbook's guide by its index line, read whole on demand.
+if (!workflows.gm) throw new Error("Common workflows has no gm section.");
+// The instructions name an on runbook's guide by its index line, read whole on demand.
 const workflowGuide = runbookIndexEntry(workflows);
 
 let launched: LaunchedApp;
@@ -69,7 +69,7 @@ test("changed instructions start a new conversation on Claude that serves them",
   });
   // A card can arrive before its session finishes. The old conversation must
   // be committed before changing instructions, or there is nothing to renew.
-  await waitForFirstmateIdle(page, 45_000);
+  await waitForGmIdle(page, 45_000);
   expect(
     claudeSeatRequests(mockProvider).some((body) =>
       servedInstructions(body).includes(workflowGuide),
@@ -77,7 +77,7 @@ test("changed instructions start a new conversation on Claude that serves them",
   ).toBe(true);
 
   await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
-  // INF-1988 gives guidance its own page; keep the instruction-renewal journey on that surface.
+  // An earlier task gives guidance its own page; keep the instruction-renewal journey on that surface.
   await openSettingsPlace(page, "guides", { keys: true });
   const control = settingRow(page, `runbook-${workflows.id}`).getByRole("switch", {
     name: workflows.name,

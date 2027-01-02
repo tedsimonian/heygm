@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { asAView } from "../askedFromAView";
-import { CaptainPlaces } from "../devices/captainPlaces";
+import { PersonPlaces } from "../devices/personPlaces";
 import { projectFilterOf } from "./projectFilter";
 
 /**
- * The filter a message says (INF-6860, the captain's answer to question 2:
+ * The filter a message says (the person's answer to question 2:
  * "Every project: say it came from the phone, which shows them all").
  */
 const MINI = { id: "device-mini", name: "Sam's Mac mini", system: "macos" as const };
 const PHONE = { id: "device-phone", name: "Sam's iPhone", system: "ios" as const };
-const places = new CaptainPlaces({ devices: () => [MINI, PHONE], now: () => 1_000 });
+const places = new PersonPlaces({ devices: () => [MINI, PHONE], now: () => 1_000 });
 
 function filterFrom(view: string | undefined, message: Parameters<typeof projectFilterOf>[0]) {
   const read = () => projectFilterOf(message, places.fromPhone());
@@ -36,7 +36,7 @@ describe("the project filter a message says", () => {
     expect(filterFrom(PHONE.id, { allProjects: true })).toBe("phone");
   });
 
-  // INF-2820 piece 2, the captain's answer "messages: focus": the phone's own focus rides its messages.
+  // The person's answer "messages: focus": the phone's own focus rides its messages.
   it("names the project a phone is focused on, saying it came from the phone", () => {
     expect(filterFrom(PHONE.id, { focusedProjectId: "project-site" })).toEqual({
       project: "project-site",

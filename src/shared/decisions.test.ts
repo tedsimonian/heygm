@@ -14,7 +14,7 @@ import {
 
 describe("decision consent wording", () => {
   it("treats a decision model like the person's other models, naming who answers and who pays", () => {
-    // Intent: the captain asked the approval screen to stop promising no
+    // Intent: the person asked the approval screen to stop promising no
     // code, no transcripts and no files - decision models are like the
     // person's other models - and to cover every use in one approval. This
     // generator owns the three rows; the journeys own how the dialog draws them.
@@ -61,7 +61,7 @@ describe("decision consent wording", () => {
     // Intent: the approved plan for OpenCode Go's decision models - the
     // approval screen names the provider, the maker and the cost, and a
     // subscription's call is charged to its allowance at list price. Plan part
-    // offer-checked (INF-8891) adds that turning it on asks one test question.
+    // offer-checked adds that turning it on asks one test question.
     const jev = { id: "jev-1.14", name: "Jev 1.14", vendor: "TypeSafe", inputPrice: 0.042 };
     const [shared, , cost] = providerDecisionConsent(jev, "opencode-go");
     expect(shared).toBe(

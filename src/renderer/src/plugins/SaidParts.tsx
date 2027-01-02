@@ -11,7 +11,7 @@ const DOT_SPACE = "--space-1";
 const FIT_SLACK_PX = 0.5;
 
 /**
- * Which parts the header draws in `room` px (INF-8181's plan, "Whole parts
+ * Which parts the header draws in `room` px (a plan, "Whole parts
  * only"): the parts in order, each whole, `dot` px between two drawn parts.
  * An `onRest` part is never drawn. The first part drawn always is, cut by
  * the header when even it does not fit; after it, the first part that does

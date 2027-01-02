@@ -13,8 +13,8 @@ import { hostPlatform } from "../platform";
  * its remote helpers as its own children: `git remote-http` and the
  * `git-remote-http` under it for an http origin, `ssh` for an ssh one.
  * Stopping git alone left them running with no parent, holding the host's
- * connection until the host dropped it, two more for every stopped attempt
- * (INF-3158). A program that put itself in a session of its own, as git's
+ * connection until the host dropped it, two more for every stopped attempt.
+ * A program that put itself in a session of its own, as git's
  * detached maintenance does, is not stopped. Windows has no process group
  * to signal: there a stop ends git alone, as before.
  *

@@ -267,7 +267,7 @@ class SecretsApprovalsJourney : SecretsJourney() {
         assertEquals("A Bring approved on this phone asks for no confirmation on the computer", asked, state.getInt("confirmed"))
 
         // A card that gives a kept secret to a connection carries one Allow, which asks for the screen lock once; the
-        // computer starts the connection's program with the secret on that signed Allow (INF-17632).
+        // computer starts the connection's program with the secret on that signed Allow.
         val give = home("secrets-give")
         val giveTitle = give.getString("title")
         showDrawnCard(giveTitle)
@@ -323,7 +323,7 @@ class SecretsApprovalsJourney : SecretsJourney() {
         Settings.Global.getString(instrumentation.targetContext.contentResolver, Settings.Global.DEVICE_NAME)?.takeIf { it.isNotBlank() }?.take(64)
             ?: Build.MODEL.take(64)
 
-    /** Secrets approvals, this phone's own page under This phone (INF-14041), where Devices held them. */
+    /** Secrets approvals, this phone's own page under This phone, where Devices held them. */
     private fun openApprovals() {
         tap(By.res("settings-button"))
         showThisPhoneSide()

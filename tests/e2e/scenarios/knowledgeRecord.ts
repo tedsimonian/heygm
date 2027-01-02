@@ -2,7 +2,7 @@ import type { Scenario } from "../mockProvider";
 import { calledTool, toolCallCount } from "../providerRequest";
 
 /**
- * Knowledge (docs/knowledge.md, knowledge.spec.ts). A crewmate whose task
+ * Knowledge (docs/knowledge.md, knowledge.spec.ts). A helper whose task
  * title carries KNOWLEDGE_RECORD_PROMPT_MARKER is granted saved references.
  * It records MOCK_KNOWLEDGE_CONCEPT from MOCK_KNOWLEDGE_ARTICLE, a finding
  * citing that article, then the same link again, which must not add a
@@ -43,9 +43,9 @@ export const MOCK_KNOWLEDGE_REUSE_REPORT =
 
 export const knowledgeRecord: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (isFirstmate || !wantsStream) return undefined;
-    if (!isFirstmate && body.includes(KNOWLEDGE_RECORD_PROMPT_MARKER) && wantsStream) {
+  ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (isGm || !wantsStream) return undefined;
+    if (!isGm && body.includes(KNOWLEDGE_RECORD_PROMPT_MARKER) && wantsStream) {
       const concept = /Recorded concept (c-[a-z0-9]{6})/.exec(latestUserTail)?.[1];
       const article = {
         url: MOCK_KNOWLEDGE_ARTICLE.url,
@@ -111,11 +111,11 @@ export const knowledgeRecord: Scenario =
         return { text: MOCK_KNOWLEDGE_RECORD_REPORT };
       }
     }
-    if (!isFirstmate && body.includes(KNOWLEDGE_REUSE_PROMPT_MARKER) && wantsStream) {
+    if (!isGm && body.includes(KNOWLEDGE_REUSE_PROMPT_MARKER) && wantsStream) {
       const concept = /(c-[a-z0-9]{6}) concept \\?"Inbox delivery/.exec(body)?.[1];
       const finding = /finding about this: (f-[a-z0-9]{6})/.exec(latestUserTail)?.[1];
       if (!calledTool(latestUserTail, "knowledge")) {
-        // Nothing saved is in the brief: the crewmate looks it up in its own words.
+        // Nothing saved is in the brief: the helper looks it up in its own words.
         return {
           calls: [{ name: "knowledge", args: { action: "search", query: "harbor wake queue" } }],
         };

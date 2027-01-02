@@ -1,9 +1,9 @@
 import type { AwakeLine } from "@shared/awake";
 import type { AccountBudget } from "@shared/budget";
-import type { ClaudeCrewMode } from "@shared/claudeCrewMode";
+import type { ClaudeStudioMode } from "@shared/claudeStudioMode";
 import type { AppCostLimitView, CostLimit } from "@shared/costLimit";
 import type { DeviceChip, DeviceInvite, DeviceInviteRequest, DeviceSystem } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { ForgeChangesView } from "@shared/forges";
 import type { ModelCheck } from "@shared/modelCheck";
 import type { OffPanel, PanelRemoveAnswer } from "@shared/personal/panelRemoval";
@@ -42,7 +42,6 @@ import type { EventScreenOffer } from "./decisions/eventScreenOffer";
 import type { startCorrections } from "./decisions/startCorrections";
 import type { startTaskTagger } from "./decisions/taskTagger";
 import type { HomeAnnouncement } from "./devices/announce";
-import type { CaptainPlaces } from "./devices/captainPlaces";
 import type { CardAdds } from "./devices/cardAdds";
 import type { Computers } from "./devices/computers";
 import type { DeviceSignIns } from "./devices/deviceSignIns";
@@ -50,6 +49,7 @@ import type { FarBuild } from "./devices/farBuilds";
 import type { HomeDevices } from "./devices/homeDevices";
 import type { NearbyMacs } from "./devices/nearby";
 import type { DevicePairing } from "./devices/pairing";
+import type { PersonPlaces } from "./devices/personPlaces";
 import type { RemoteLogin } from "./devices/remoteLogin";
 import type { ResetFarewells } from "./devices/resetFarewells";
 import type { SshConnections } from "./devices/sshConnections";
@@ -75,12 +75,12 @@ import type { ServedModels } from "./models/servedModels";
 import type { ObserveService } from "./observe/observeService";
 import type { AskBoard } from "./orchestrator/askBoard";
 import type { CardDrafts } from "./orchestrator/cardDrafts";
-import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
-import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
 import type { Flagship } from "./orchestrator/flagship";
+import type { GmAgent } from "./orchestrator/gmAgent";
 import type { LocalOrchestratorService } from "./orchestrator/localOrchestrator";
 import type { Scheduler } from "./orchestrator/scheduler";
 import type { SettingPressCards } from "./orchestrator/settingPressCards";
+import type { StudioSupervisor } from "./orchestrator/studioSupervisor";
 import type { TeamQueueLeft } from "./orchestrator/teamQueueLeft";
 import type { Ticker } from "./orchestrator/ticker";
 import type { AppPaths } from "./paths";
@@ -126,10 +126,10 @@ import type { AppDatabase } from "./storage/db";
 import type { SettingsStore } from "./storage/settingsStore";
 import type { StoryService } from "./story/storyService";
 import type { TailscaleService } from "./tailscale/tailscaleService";
-import type { CrewLiveText } from "./tasks/crewTranscript";
 import type { KeptFilesControl } from "./tasks/homeTaskFiles";
 import type { KeptRunning } from "./tasks/keptRunning";
 import type { LeftoverPrograms } from "./tasks/leftoverPrograms";
+import type { StudioLiveText } from "./tasks/studioTranscript";
 import type { TaskProtocol } from "./tasks/taskProtocol";
 import type { TaskService } from "./tasks/taskService";
 import type { TaskTimeline } from "./tasks/taskTimeline";
@@ -170,13 +170,13 @@ export type CoreServices = {
    * through the stores that own it.
    */
   recordDatabase: AppDatabase;
-  /** A card's files for the captain, read a piece at a time for a window's Save (docs/card-authoring.md). */
+  /** A card's files for the person, read a piece at a time for a window's Save (docs/card-authoring.md). */
   cardFiles: CardFileReads;
   /** Each open card's unsent draft, which every window follows (docs/card-authoring.md, "Unsent picks follow you"). */
   cardDrafts: CardDrafts;
-  /** Where the captain's input comes from: the computer or phone whose window sent it (docs/devices.md). */
-  captainPlaces: CaptainPlaces;
-  /** Whether someone is at a computer that shows this first mate, which holds a phone's pushes (docs/phone-push.md). */
+  /** Where the person's input comes from: the computer or phone whose window sent it (docs/devices.md). */
+  personPlaces: PersonPlaces;
+  /** Whether someone is at a computer that shows this GM, which holds a phone's pushes (docs/phone-push.md). */
   someoneHere: SomeoneHere;
   auth: PiAuthService;
   vault: AccountVault;
@@ -193,7 +193,7 @@ export type CoreServices = {
   jobs: JobManager;
   /** Stops HeyGM's own checks of games, with every program they started. */
   stopGameChecks: () => void;
-  /** Each crewmate shell's process group while its task is open (docs/axi-commands.md, "Never the crew's"). */
+  /** Each helper shell's process group while its task is open (docs/axi-commands.md, "Never the studio's"). */
   shellGroups: ShellGroups;
   /** Provider rows across every registered backend, for the Subscriptions tab. */
   providerViews: () => ProviderView[];
@@ -220,18 +220,18 @@ export type CoreServices = {
   stopWorkPresentation: () => void;
   /** Ends the start's reads ahead (`startReadsAhead`), settling once their copy of the record is closed. */
   stopStartReads: () => Promise<void>;
-  /** Closes the git endpoint and deletes its keys, once the crew's git has stopped (docs/forge.md, "Crew git through the app"). */
+  /** Closes the git endpoint and deletes its keys, once the studio's git has stopped (docs/forge.md, "Studio git through the app"). */
   stopGitRoute: () => void;
   corrections?: ReturnType<typeof startCorrections>;
   /** Automatic tagging and Check existing tasks (docs/task-tags.md). */
   tagging?: ReturnType<typeof startTaskTagger>;
-  supervisor: CrewSupervisor;
+  supervisor: StudioSupervisor;
   /** The one task writer (task-system P0/P1); the record every surface reads. */
   tasks: TaskService;
   /**
    * The one reader of a task's durable entries (docs/task-record.md, "The
    * unified timeline"): task events, card evidence and threads, and its
-   * crewmate's actions, read-only.
+   * helper's actions, read-only.
    */
   timeline: TaskTimeline;
   /** The task protocol's reads and emitter (P3): board, detail, projects, feed. */
@@ -240,14 +240,14 @@ export type CoreServices = {
   askBoard: AskBoard;
   /** Stops Your asks' release looks and its catch-up. */
   stopAsks: () => void;
-  firstmate: FirstmateAgent;
+  gm: GmAgent;
   /** The first launch: the gate on the stage and the once-only welcome (docs/first-launch.md). */
   firstRun: FirstRunService;
   /** The dev-only local seat (roadmap 1.7): boot, Settings reads and writes; refused packaged. */
   localOrchestrator: LocalOrchestratorService;
   observe: ObserveService;
-  /** What each crewmate is writing in its running turn, for its Crewmate tab. */
-  crewLive: CrewLiveText;
+  /** What each helper is writing in its running turn, for its Helper tab. */
+  studioLive: StudioLiveText;
   /** Settings → Usage (docs/usage.md): the ledger summed by period, work, day, model and place, and its recent tasks. */
   usage: {
     summary: (query: UsageQuery) => Promise<UsageSummary>;
@@ -279,25 +279,25 @@ export type CoreServices = {
   recordReader: import("./recordReads/recordReader").RecordReader;
   /** Personal extensions (talk-to-personalize Step 2): the seeded workspace, compiled and served. */
   personal: PersonalExtensions;
-  /** Removes one of the captain's own or added panels, as the first mate's remove does (`inf:plugins:remove`). */
+  /** Removes one of the person's own or added panels, as the GM's remove does (`gm:plugins:remove`). */
   removePanel: (id: string, confirmed?: OffPanel) => Promise<PanelRemoveAnswer>;
-  /** Checks what the person typed in Settings and puts up its add card (`inf:settings:runbooks:add`). */
+  /** Checks what the person typed in Settings and puts up its add card (`gm:settings:runbooks:add`). */
   addPlugin: (typed: string) => Promise<PluginAddAnswer>;
-  /** Removes an added runbook through the installer's queue, as the first mate's remove does (`inf:settings:runbooks:remove`). */
+  /** Removes an added runbook through the installer's queue, as the GM's remove does (`gm:settings:runbooks:remove`). */
   removeRunbook: (id: string) => Promise<string>;
   /** The public list of shared panels and runbooks (docs/personal-panels.md, "Adding a listed one"). */
   listings: Pick<ListingIndex, "view">;
-  /** What the window did with each panel, as it last said (`inf:plugins:personal:mounts`). */
+  /** What the window did with each panel, as it last said (`gm:plugins:personal:mounts`). */
   panelMounts: PanelMountsHolder;
   /**
    * Each task's own browser (docs/task-browser.md): this Mac's, and a task's
-   * on another computer as the captain reads and drives it from here.
+   * on another computer as the person reads and drives it from here.
    * Absent on a host with none.
    */
   browsers?: HomeBrowsers | undefined;
   browserData?: HomeBrowsers;
   browserDisabled?: (taskId: string) => boolean;
-  /** The task channel its crewmate's commands reach it by (docs/axi-commands.md); absent with no browser. */
+  /** The task channel its helper's commands reach it by (docs/axi-commands.md); absent with no browser. */
   taskCommands?: AxiChannel;
   /** The launch marker safe mode reads (Step 5); a clean quit settles it. */
   launchWatch: LaunchWatch;
@@ -317,7 +317,7 @@ export type CoreServices = {
   gameMemories: GameMemories;
   /** Each game's notebook of decisions (docs/game-notebook.md). */
   gameNotebook: GameNotebook;
-  /** The setup card: the Firstmate's proposal and the captain's click on it (docs/fleet.md). */
+  /** The setup card: the GM's proposal and the person's click on it (docs/fleet.md). */
   projectSetups: ProjectSetups;
   projectContributions: ProjectContributions;
   projectChanges: ProjectChanges;
@@ -325,7 +325,7 @@ export type CoreServices = {
   settingPress: SettingPressCards;
   /** The one look, per project, for files of the team queue the app once shipped. */
   teamQueueLeft: TeamQueueLeft;
-  /** The captain's own batches of approved changes, one line and one open batch per project. */
+  /** The person's own batches of approved changes, one line and one open batch per project. */
   batches: Batches;
   /** Worktree pool and background trash cleanup (also awaited by core integration tests). */
   workspace: WorkspaceService;
@@ -340,11 +340,11 @@ export type CoreServices = {
   integrationInbox: Inbox;
   /** The Discord binding's own asks: a new token for a row, and which team member is the person. */
   integrationDiscord: DiscordBinding;
-  /** Trusted Secrets controls; only its closed command facade reaches a crewmate. */
+  /** Trusted Secrets controls; only its closed command facade reaches a helper. */
   secrets: SecretsSettings;
   /** Bringing secrets from another tool: HeyGM's own card and the window's Bring (docs/secrets.md). */
   secretBrings: SecretBrings;
-  /** Words from outside in saved conversations: their sweep and the captain's delete. */
+  /** Words from outside in saved conversations: their sweep and the person's delete. */
   savedOutsideData: SavedOutsideData;
   /** Keep a closed task's working files: its length, the kept folder and Remove (docs/task-retention.md). */
   keptFiles: KeptFilesControl;
@@ -355,7 +355,7 @@ export type CoreServices = {
   devices: DevicePairing;
   /** This computer's own name, as its system gives it, under any name the person chose (`PairingNames.own`). */
   ownComputerName: string;
-  /** This computer's line about staying awake while its crew works, for its own row (`startHomeAwake`). */
+  /** This computer's line about staying awake while its studio works, for its own row (`startHomeAwake`). */
   ownAwakeLine: () => AwakeLine | undefined;
   /**
    * The wait before a merge, a push, a secret use or a computer's kept
@@ -380,7 +380,7 @@ export type CoreServices = {
    */
   appBundle: () => string | null;
   /**
-   * The Firstmate a computer that names its system and chip gets from this
+   * The GM a computer that names its system and chip gets from this
    * one (docs/devices.md, "HeyGM for another system"), or its Ubuntu
    * package when it asks for that (`deb`), or null when there is none to send.
    */
@@ -396,14 +396,14 @@ export type CoreServices = {
    */
   homeSource: () => HomeSource | null;
   /**
-   * Adding a Mac by its address over Remote Login, and updating Firstmate
-   * there (docs/devices.md, "Adding a computer by its address"): the captain's
+   * Adding a Mac by its address over Remote Login, and updating GM
+   * there (docs/devices.md, "Adding a computer by its address"): the person's
    * own click in Settings -> Devices runs each.
    */
   remoteLogin: RemoteLogin;
   /**
-   * The adds the first mate's card began (docs/devices.md, "Asking the first
-   * mate"): the card's click starts one, and the first mate hears its end once.
+   * The adds the GM's card began (docs/devices.md, "Asking the
+   * GM"): the card's click starts one, and the GM hears its end once.
    */
   cardAdds: CardAdds;
   /**
@@ -417,11 +417,11 @@ export type CoreServices = {
   tailscale: TailscaleService;
   /** The door a phone signed in over SSH asks for a link at; closed at dispose. */
   stopPhoneDoor: () => void;
-  /** The crew memory watch the heavy-run line reads on Linux (docs/helper.md); stopped at dispose. */
-  stopCrewWatch: () => void;
+  /** The studio memory watch the heavy-run line reads on Linux (docs/work-mode.md); stopped at dispose. */
+  stopStudioWatch: () => void;
   /**
    * The privacy watch on macOS (docs/macos-privacy.md): each "data from
-   * other apps" question a crewmate's search raises, on its task's
+   * other apps" question a helper's search raises, on its task's
    * timeline; null where there is no privacy log to read.
    */
   privacyWatch: AppDataWatch | null;
@@ -437,14 +437,14 @@ export type CoreServices = {
   /** The computers a reset could not tell they were removed (docs/reset.md, "Computers out of reach"). */
   resetFarewells: ResetFarewells;
   /**
-   * The home's side of a crewmate's conversation held on a computer that
+   * The home's side of a helper's conversation held on a computer that
    * runs work (src/core/placed/placedSessions.ts): the work requests such a
    * computer asks, answered for the task its record names on it.
    */
   placed: PlacedWork & Pick<PlacedSessions, "stopCopies" | "answersWritten">;
   /** The jobs kept running past their task's close, and each one's check and remove (docs/leftover-programs.md, "Kept running"). */
   keptRunning: KeptRunning;
-  /** What closed tasks left running, stopped at each close; a reset waits for every sweep (docs/reset.md), a first mate's move for every one begun (docs/leftover-programs.md, "A first mate's move"); its kept jobs record is the one the home writes. */
+  /** What closed tasks left running, stopped at each close; a reset waits for every sweep (docs/reset.md), a GM's move for every one begun (docs/leftover-programs.md, "A GM's move"); its kept jobs record is the one the home writes. */
   leftovers: Pick<LeftoverPrograms, "settled" | "allSettled" | "keptJobs">;
   /**
    * The core's way to the computers that run work (src/core/placed/workDevices.ts):
@@ -463,29 +463,29 @@ export type CoreServices = {
   computerDirections: () => ComputerDirected[];
   /**
    * Each computer that runs work signing in to its own subscriptions, as
-   * Settings -> Intelligence draws it (docs/helper.md, "Its own sign-ins").
+   * Settings -> Intelligence draws it (docs/work-mode.md, "Its own sign-ins").
    */
   deviceSignIns: DeviceSignIns;
   /** The search services the person added to the Web search list, their keys in Secrets (docs/web-search.md). */
   webSearchKeys: SearchKeys;
-  /** Live voice models in Settings, and the one call with the first mate (docs/live-voice.md). */
+  /** Live voice models in Settings, and the one call with the GM (docs/live-voice.md). */
   liveVoice: LiveVoiceModels;
   calls: Calls;
-  /** The crew's pictures from a Codex plan and the Image generation list (docs/image-generation.md). */
+  /** The studio's pictures from a Codex plan and the Image generation list (docs/image-generation.md). */
   images: HomeImages;
   /** Plays a built game and reports what it saw (docs/playtest.md). */
   playtests: Playtests;
   /** This computer's administrator policy (docs/managed-policy.md). */
   policy: ManagedPolicyOwner;
-  /** The yes at this computer before another device controls its first mate (docs/managed-policy.md, "A yes on this computer"). */
+  /** The yes at this computer before another device controls its GM (docs/managed-policy.md, "A yes on this computer"). */
   localYes: LocalYes;
-  /** The person's own hooks for crew work, Settings, General's Hooks row (docs/hooks.md). */
+  /** The person's own hooks for studio work, Settings, General's Hooks row (docs/hooks.md). */
   hooks: import("./hooks/homeHooks").HomeHooks;
   /**
    * How a Claude Code policy on this computer sets the mode Claude runs in,
    * read fresh, or null when its Claude settings cannot be read.
    */
-  claudePolicy: () => Promise<ClaudeCrewMode | null>;
+  claudePolicy: () => Promise<ClaudeStudioMode | null>;
   /** What each computer that runs work last said of its own. */
   saidPolicies: SaidPolicies;
   /**
@@ -503,9 +503,9 @@ export type CoreServices = {
   /** The code-host account a project at an origin is added with (`HomeForges.accountToAdd`). */
   forgeAccountToAdd: (origin: string) => Promise<import("./forge/homeForges").AccountToAdd>;
   /** The one event seam: feed, Observe, and the renderer. */
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   /**
-   * The captain's settled run whose line is Activity's newest, by id, or
+   * The person's settled run whose line is Activity's newest, by id, or
    * null when the newest line is any other (docs/orchestrator-contract.md,
    * "Settled runs"): only that run's next step rewrites its line in place.
    */
@@ -513,7 +513,7 @@ export type CoreServices = {
   quota: QuotaService;
   /**
    * An account's Keep going on credits switch (docs/quota.md): saved by the
-   * vault, read at once by routing and the first mate, and a crew run-out
+   * vault, read at once by routing and the GM, and a studio run-out
    * card offering it goes when it turns on. With `deviceId`, the account is
    * that computer that runs work's own, and its switch is saved there.
    */
@@ -571,7 +571,7 @@ export type CoreServices = {
   dictation: ComputerDictation;
   /** Says on this computer how an install ended, while no HeyGM window is in front. */
   setupNotice: (words: string) => void;
-  /** The one writer of the captain's presentation preferences; pushes every write. */
+  /** The one writer of the person's presentation preferences; pushes every write. */
   preferences: ShellPreferencesService;
   /** The two switches (roadmap 1.4): the one writer of `sharing` and the gate on what leaves for us. */
   sharing: SharingService;
@@ -581,7 +581,7 @@ export type CoreServices = {
   cardLinks: CardLinks;
   /**
    * Votes and notes people left on shared cards (docs/card-links.md, "What came in from the link"): strangers' words,
-   * read only by the author's windows through `inf:card-link-input:card`, never by an agent.
+   * read only by the author's windows through `gm:card-link-input:card`, never by an agent.
    */
   cardLinkInput: CardLinkInput;
   activity: ActivityStore;

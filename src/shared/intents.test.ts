@@ -5,7 +5,7 @@ import { type Card, onStage } from "./cards";
 import { type CardIntent, cardEvidence, foldCards, type IntentEvidence } from "./intents";
 
 /**
- * INF-2553 (the captain's direction B, "it is the only one with a single place
+ * An earlier task (the person's direction B, "it is the only one with a single place
  * to reason about rollback, conflicts and reconnects"): the shared intent
  * table replays the same fixture as the phone's fold, so every view that takes
  * the table predicts and settles a tap the way the phone does.

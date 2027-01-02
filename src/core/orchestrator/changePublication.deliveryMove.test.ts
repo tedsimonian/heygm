@@ -16,7 +16,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// INF-12624: show_merge_card on a task whose story was kept for a local merge
+// show_merge_card on a task whose story was kept for a local merge
 // before its delivery moved to a pull request, through the walk the tool takes.
 describe("a story kept for a local merge, after the task's delivery moves to a pull request", () => {
   async function moved() {
@@ -24,14 +24,14 @@ describe("a story kept for a local merge, after the task's delivery moves to a p
     const { repo } = await at.repos.setup({ kind: "init", name: "moved-delivery" });
     at.repos.configure(repo.id, { delivery: "direct-pr" });
     insertTask(at.tasks, { repoId: repo.id, repoDir: repo.path, worktreeDir: repo.path });
-    at.tasks.updateFields("ab12cd34", { policies: { delivery: "local-only" } }, "firstmate");
+    at.tasks.updateFields("ab12cd34", { policies: { delivery: "local-only" } }, "gm");
     const run = (...args: string[]) =>
       execFileSync("git", ["-C", repo.path, ...args])
         .toString()
         .trim();
     run("config", "user.email", "test@example.com");
     run("config", "user.name", "Test");
-    run("checkout", "-b", "fm/task-ab12cd34");
+    run("checkout", "-b", "heygm/task-ab12cd34");
     const base = run("rev-parse", "HEAD");
     writeFileSync(join(repo.path, "meter.txt"), "The meter keeps its reading\n");
     run("add", "meter.txt");
@@ -55,7 +55,7 @@ describe("a story kept for a local merge, after the task's delivery moves to a p
         return { ...at.forge.change };
       },
     });
-    // The saved story's own words, as a crewmate passes them again.
+    // The saved story's own words, as a helper passes them again.
     const story = storyFixture();
     const stage = () =>
       stageChangePresentation(
@@ -87,13 +87,13 @@ describe("a story kept for a local merge, after the task's delivery moves to a p
     const local = await at.service.mergeCard.walk("ab12cd34", await stage());
     expect(local).toMatchObject({ ready: { revision: 1, head } });
     expect(at.forge.calls).toEqual([]);
-    at.tasks.updateFields("ab12cd34", { policies: { delivery: "direct-pr" } }, "firstmate");
+    at.tasks.updateFields("ab12cd34", { policies: { delivery: "direct-pr" } }, "gm");
     const stale = await at.service.mergeCard.walk("ab12cd34");
     expect(stale.stop).toEqual({
       step: "story",
       missing:
         "Story revision 1 was prepared for a local merge, before this task's delivery moved where the project lives. Pass story again at this version, keeping its base and title.",
-      by: "crewmate",
+      by: "helper",
     });
     expect(opens(at)).toBe(0);
     const walk = await at.service.mergeCard.walk("ab12cd34", await stage());

@@ -78,7 +78,7 @@
   "mergeRuleWorkflows": "workflows requis",
   "mergeSentForReview": "{change} envoyée en revue ; {place} a demandé une revue à {who}.",
   "mergeSentForReviewUnnamed": "{change} envoyée en revue sur {place}.",
-  "mergeSetByFirstMate": "Défini par votre GM pour cette tâche.",
+  "mergeSetByGm": "Défini par votre GM pour cette tâche.",
   "mergeSetInProject": "Défini dans les réglages de ce projet.",
   "mergeStartHoldChanged": "Votre directive {id} a été modifiée ou retirée après le démarrage de cette tâche : cette fusion vous est donc demandée.",
   "mergeStartHoldElsewhere": "Votre directive {id} laisse fusionner des modifications sans vous uniquement dans une branche autre que la branche principale. L’app vous laisse chaque fusion relevant de cette directive.",

@@ -14,7 +14,7 @@ import { seedProject } from "../workspace/seedProject";
 // call can leave between them.
 
 const ID = "ab12cd34";
-const BRANCH = `fm/task-${ID}`;
+const BRANCH = `heygm/task-${ID}`;
 const TITLE = "fix: ship it";
 const DESTINATION = storyFixture().destination as HostedPresentationDestination;
 
@@ -161,7 +161,7 @@ describe("a task whose branch has two open requests (#354)", () => {
     const { at, host } = await ontoBoth();
     host.settle(25, true);
 
-    const read = await at.service.checks.run(ID, "crewmate");
+    const read = await at.service.checks.run(ID, "helper");
 
     expect(read.merged?.pull.number).toBe(25);
     expect(at.tasks.get(ID)?.delivery?.prNumber).toBe(25);
@@ -181,7 +181,7 @@ describe("a task whose branch has two open requests (#354)", () => {
         return checks(change);
       };
     });
-    const reading = at.service.checks.run(ID, "crewmate");
+    const reading = at.service.checks.run(ID, "helper");
     await asked;
     await offer(1, "staging");
     answer();

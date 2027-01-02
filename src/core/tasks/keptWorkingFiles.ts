@@ -13,10 +13,10 @@ import type { TaskService } from "./taskService";
 import { TEMP_DIR_NAME } from "./taskTemp";
 
 /**
- * Kept working files (INF-8658's approved plan; docs/task-retention.md,
+ * Kept working files (an approved plan; docs/task-retention.md,
  * "Keeping working files longer"): while the person keeps a closed task's
  * working files longer than a week, the passes that would delete them -
- * the temporary folder at the close, evidence and the crewmate's other
+ * the temporary folder at the close, evidence and the helper's other
  * leftovers a week on - move them here instead, one rename per part, into
  * `kept-files/<task key>/` beside a note saying they are not the task's
  * record. They go once the chosen time after the close ends, as leftovers
@@ -28,7 +28,7 @@ import { TEMP_DIR_NAME } from "./taskTemp";
  * and the long tool answers in `temp/answers/` - which go at the moment the
  * files would have gone today, so no pass has to reach this folder.
  *
- * This class decides when and what is kept on the first mate's computer;
+ * This class decides when and what is kept on the GM's computer;
  * the folder itself has one owner on every computer, `KeptFilesStore`, and
  * the pass that ends kept files here is the same order the home sends the
  * computers that run work, on the same clock.
@@ -37,7 +37,7 @@ import { TEMP_DIR_NAME } from "./taskTemp";
 type TasksReader = Pick<TaskService, "get" | "note">;
 
 export type KeptWorkingFilesOptions = {
-  paths: Pick<AppPaths, "keptFilesDir" | "worktreeTrashDir" | "crewmatesDir">;
+  paths: Pick<AppPaths, "keptFilesDir" | "worktreeTrashDir" | "helpersDir">;
   tasks: TasksReader;
   /** The person's chosen length, read at each decision so a change applies at once. */
   length: () => KeptFilesLength;
@@ -64,7 +64,7 @@ function dayOf(until: number): string {
   return `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}`;
 }
 
-/** "the evidence folder and 2 other things its crewmate left, 1.4 GB", as a fact. */
+/** "the evidence folder and 2 other things its helper left, 1.4 GB", as a fact. */
 export function leftoversSaid(names: readonly string[], bytes: number): SaidPart {
   const size = fileSizeWords(bytes);
   const count = names.filter((name) => name !== "evidence").length;

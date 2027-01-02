@@ -34,7 +34,7 @@ type Node = {
 const HEADINGS = new Set(["h1", "h2", "h3", "h4", "h5", "h6"]);
 const PICTURES = new Set(["img", "svg", "picture", "video"]);
 const CONTROLS = new Set(["input", "select", "textarea", "button", "fieldset", "canvas", "script"]);
-const CONTROL_HOOKS = ["data-inf-action", "data-inf-draft", "data-facts", "data-followups"];
+const CONTROL_HOOKS = ["data-gm-action", "data-gm-draft", "data-facts", "data-followups"];
 const WRAPPERS = new Set(["section", "article", "div", "main"]);
 
 const some = (node: Node, test: (node: Node) => boolean): boolean =>
@@ -52,20 +52,20 @@ const isPicture = (node: Node) => PICTURES.has(node.name ?? "");
  * Nobody says yes to what they cannot see.
  */
 const isTheirYes = (node: Node) =>
-  node.attribs?.["data-inf-call"] !== undefined ||
-  node.attribs?.["data-inf-after-merge"] !== undefined;
+  node.attribs?.["data-gm-call"] !== undefined ||
+  node.attribs?.["data-gm-after-merge"] !== undefined;
 
 /** Text the person takes out of the app: its Copy is no use where they do not see it. */
-const isToCopy = (node: Node) => node.attribs?.["data-inf-copy"] !== undefined;
+const isToCopy = (node: Node) => node.attribs?.["data-gm-copy"] !== undefined;
 
 /** The app's own stamp of the offer a page draws, which a page must hold to find a part in it (`frameScript.ts`, "reveal"). */
-const isStamp = (node: Node) => node.attribs?.["data-inf-revision-offer"] !== undefined;
+const isStamp = (node: Node) => node.attribs?.["data-gm-revision-offer"] !== undefined;
 
 /** A demo the person plays says more than words. */
-const isDemo = (node: Node) => node.attribs?.["data-inf-demo"] !== undefined;
+const isDemo = (node: Node) => node.attribs?.["data-gm-demo"] !== undefined;
 
 /** What the person must do once the work is added: they read it before they say yes. */
-const isTheirStep = (node: Node) => node.attribs?.["data-inf-after-merge-lead"] === "captain";
+const isTheirStep = (node: Node) => node.attribs?.["data-gm-after-merge-lead"] === "person";
 
 /** The words a reader sees without opening anything. */
 /** Words as a reader counts them; Chinese, Japanese and Thai leave no spaces, so two of their characters count as one. */
@@ -145,7 +145,7 @@ function alone(html: string, view: Node): string | null {
   if (named("img").length !== 1 || named("th").length !== 1 || !figure || !caption) return null;
   const written = ({ startIndex, endIndex }: Node) =>
     html.slice(startIndex ?? 0, (endIndex ?? 0) + 1);
-  return `<section class="inf-first-look">${written(figure)}${written(caption)}</section>`;
+  return `<section class="gm-first-look">${written(figure)}${written(caption)}</section>`;
 }
 
 /**
@@ -157,7 +157,7 @@ export function foldLongBody(body: string, readMore: string): string {
   const html = pictureFirst(body);
   const { children } = parseDocument(html, { withStartIndices: true, withEndIndices: true });
   const written = (children as Node[]).filter(
-    (node) => node.attribs?.["data-inf-bars"] === undefined,
+    (node) => node.attribs?.["data-gm-bars"] === undefined,
   );
   const bars = written.length < children.length;
   if (some({ type: "root", children: written }, (node) => node.name === "style") && !bars)
@@ -169,9 +169,9 @@ export function foldLongBody(body: string, readMore: string): string {
   const end = rest.at(-1)?.endIndex;
   if (typeof start !== "number" || typeof end !== "number") return html;
   if (rest.reduce((sum, part) => sum + wordsIn(part), 0) < FOLD_FROM_WORDS) return html;
-  const open = html.slice(start, end + 1).includes(" data-inf-changed=") ? " open" : "";
+  const open = html.slice(start, end + 1).includes(" data-gm-changed=") ? " open" : "";
   // i18n-exempt: not shown (markup); its words are the catalog's
-  return `${html.slice(0, start)}<details class="inf-more"${open}><summary>${escapeHtml(readMore)}</summary>${html.slice(start, end + 1)}</details>${html.slice(end + 1)}`;
+  return `${html.slice(0, start)}<details class="gm-more"${open}><summary>${escapeHtml(readMore)}</summary>${html.slice(start, end + 1)}</details>${html.slice(end + 1)}`;
 }
 
 /** With Advanced information beside it, a card says this much before the rest moves there. */
@@ -247,7 +247,7 @@ export function cutBody(body: string): CutBody | null {
   const now = parts.findIndex((part, at) => after >= 0 && at > after && some(part, isPicture));
   const picture = now >= 0 ? now : parts.findIndex((part) => some(part, isPicture));
   const isNew = (part: Node) =>
-    some(part, (node) => node.attribs?.["data-inf-changed"] !== undefined);
+    some(part, (node) => node.attribs?.["data-gm-changed"] !== undefined);
   let words = 0;
   let open = true;
   const kept = parts.map((part, at) => {

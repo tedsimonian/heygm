@@ -23,9 +23,9 @@
  */
 import type { DecisionAnswer } from "@shared/decisions";
 import { expect, it } from "vitest";
-import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { wordsRead } from "../../../tests/helpers/mergeReadings";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { fakeHelper, setup } from "../../../tests/helpers/studioHarness";
 import type { ComputerCopiesSide } from "../computers/copies";
 import { nativeServing } from "../decisions/decisionModel";
 import type { MergeDirection } from "../decisions/mergeQuestion";
@@ -61,7 +61,7 @@ const TESTS: MergeDirection = {
   id: "d-tests",
   text: "In meter, a pull request that only adds or repairs tests merges on its own once all checks pass.",
   revision: 1,
-  origin: "captain-turn",
+  origin: "person-turn",
   heard: { from: "turn" },
   scope: "meter",
 };
@@ -88,7 +88,7 @@ const permits = (read: Read | undefined) => read === "permits" || read === "perm
 const limits = (read: Read | undefined) => read === "bans-some" || read === "permits-bans-some";
 
 function harness() {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   const project = (id: string, autonomy: boolean) =>
     seedProject(h.db, {
       id,
@@ -150,7 +150,7 @@ function harness() {
       title: "Cover the meter export's dates",
       status: "running",
       repoId: setting === "merges by itself" ? merging.id : asking.id,
-      branch: `inf/${id}`,
+      branch: `heygm/${id}`,
     });
     if (setting === "set at start")
       h.tasks.updateFields(
@@ -161,7 +161,7 @@ function harness() {
             autonomyDirection: { id: TESTS.id, revision: TESTS.revision },
           },
         },
-        "firstmate",
+        "gm",
       );
     h.tasks.delivery.recordChangeEvidence(id, { headSha: HEAD });
     return () => {

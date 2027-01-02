@@ -78,7 +78,7 @@
   "mergeRuleWorkflows": "povinné workflow",
   "mergeSentForReview": "Změna {change} odeslána k posouzení. Služba {place} o posouzení požádala: {who}.",
   "mergeSentForReviewUnnamed": "Změna {change} odeslána k posouzení ve službě {place}.",
-  "mergeSetByFirstMate": "Nastavil váš GM pro tento úkol.",
+  "mergeSetByGm": "Nastavil váš GM pro tento úkol.",
   "mergeSetInProject": "Určeno nastavením tohoto projektu.",
   "mergeStartHoldChanged": "Vaše zásada {id} se po spuštění tohoto úkolu změnila nebo byla vyřazena, takže se vás toto sloučení zeptá.",
   "mergeStartHoldElsewhere": "Vaše zásada {id} dovoluje slučovat změny bez vás jen do jiné než hlavní větve. Každé sloučení podle ní nechává aplikace na vás.",

@@ -2,24 +2,24 @@ import type { Card } from "@shared/cards";
 import type { ChangePresentation } from "@shared/changePresentation";
 import { describe, expect, it, vi } from "vitest";
 import { commitId, OwnPullHost } from "../../../tests/helpers/batchHost";
+import { STORY } from "../../../tests/helpers/ownBatchChangeHome";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { STORY } from "../../../tests/helpers/ownBatchChangeHome";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import { mergeEffectOf } from "../../shared/cards";
 import { seedProject } from "../workspace/seedProject";
 import { type ChangeDelivery, createChangeDelivery } from "./changeDelivery";
 import { ChangePresentations } from "./changePresentations";
 import { BATCH_OPEN_WORDS } from "./changePublication";
-import type { CrewmateSpec } from "./crewSession";
+import type { HelperSpec } from "./studioSession";
 
-// Intent (INF-14726, found on its own change): a change of a project that gets batches of the
-// person's own whose crewmate first confirmed its story on the pushed branch for its batch,
+// Intent (found on its own change): a change of a project that gets batches of the
+// person's own whose helper first confirmed its story on the pushed branch for its batch,
 // then opened it as a pull request stacked on another change's branch at a newer version,
 // shows its merge card from the newest story once that story is published and confirmed on
 // the pull request at the version checked. Its story record keeps the older confirmation on
@@ -27,13 +27,13 @@ import type { CrewmateSpec } from "./crewSession";
 // story or the checked code changed before the merge card could be shown." A story that really
 // is stale, newer words never published, is still refused.
 //
-// The change delivery is wired as homeCrew.ts wires it, over the crew harness's record; the
+// The change delivery is wired as homeStudio.ts wires it, over the studio harness's record; the
 // stand-in is the host, which holds the pushed branch and the change's own pull request. The
 // working copy's checkout is read as the pushed branch at the pushed version: changePublication's
 // tests own reading it with git.
 
 /** The branch of the change this one is stacked on. */
-const UNDER = "fm/task-under";
+const UNDER = "heygm/task-under";
 /** The number GitHub gave the stacked pull request. */
 const STACKED = 1927;
 /** The version confirmed on the pushed branch for the batch, and the newer one the pull request carries. */
@@ -41,13 +41,13 @@ const CONFIRMED = commitId("fix(parser): read dates with a time zone");
 const NEWER = commitId("fix(parser): keep the offset on a stacked change");
 
 async function stacked() {
-  const crewmate = fakeCrewmate();
+  const helper = fakeHelper();
   let delivery: ChangeDelivery | undefined;
   const service = () => {
     if (!delivery) throw new Error("The change delivery is wired after the harness.");
     return delivery;
   };
-  const h = setup(crewmate, {
+  const h = setup(helper, {
     checkCi: async () => "green",
     checkChange: async () => "Checks passed.",
     prepareChange: (id, input) => service().publication.preparePresentation(id, input),
@@ -73,7 +73,7 @@ async function stacked() {
   await tick();
   vi.spyOn(h.supervisor.facts, "taskAutonomy").mockReturnValue(false);
   const branch = h.tasks.get(taskId)?.branch;
-  const spec = h.specs[0] as CrewmateSpec | undefined;
+  const spec = h.specs[0] as HelperSpec | undefined;
   if (!branch || !spec) throw new Error("The task started with no branch.");
   const forge = new OwnPullHost(CONFIRMED, branch, STACKED);
   delivery = createChangeDelivery({
@@ -109,7 +109,7 @@ async function stacked() {
   prepare(2, NEWER);
   expect(await open({ presentation: 2, base: UNDER })).not.toBe(BATCH_OPEN_WORDS.confirmed(branch));
   expect(forge.own).toMatchObject({ base: UNDER, state: "open" });
-  // The record as INF-14726 read it: published and confirmed on the pull request at the newer
+  // The record as an earlier task read it: published and confirmed on the pull request at the newer
   // version, beside the older confirmation on the pushed branch.
   expect(h.tasks.get(taskId)?.delivery).toMatchObject({ prNumber: STACKED, headSha: NEWER });
   expect(h.tasks.delivery.changePresentation(taskId, branch)).toMatchObject({
@@ -117,19 +117,19 @@ async function stacked() {
     published: { state: "confirmed", revision: 2, head: NEWER, number: STACKED },
     completion: { revision: 1, head: CONFIRMED },
   });
-  return { h, crewmate, spec, taskId, branch, forge, prepare };
+  return { h, helper, spec, taskId, branch, forge, prepare };
 }
 
 const merges = (card: Card | undefined) =>
   (card?.actions ?? []).filter((action) => mergeEffectOf(action) !== undefined);
 
-/** The merge card the task's crewmate put up, under the id it gave. */
+/** The merge card the task's helper put up, under the id it gave. */
 const mergeCard = (at: Awaited<ReturnType<typeof stacked>>) =>
   at.h.cards().find((card) => card.id.endsWith("merge-meter") && card.taskId === at.taskId);
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-describe("a batched change confirmed on its pushed branch, then opened as a stacked pull request (INF-14726)", () => {
+describe("a batched change confirmed on its pushed branch, then opened as a stacked pull request", () => {
   it("shows its merge card from the story published on the pull request through show_merge_card", async () => {
     const at = await stacked();
     const answer = String(await at.spec.onShowMergeCard?.({ card: { id: "merge-meter" } }));

@@ -2,14 +2,14 @@ import { readFileSync } from "node:fs";
 import { SOUND_HOLDS_PICTURES } from "../../../src/core/soundFormat";
 import { MOVING_BOX_SOUND_MP4, mp4 } from "../../helpers/mp4Fixture";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
-import { pictureFile, writeFilesCalls } from "../crewCards";
 import { DEMO_POSTER } from "../demoFixtures";
 import type { Scenario } from "../mockProvider";
 import { calledTool, toolCallCount } from "../providerRequest";
+import { pictureFile, writeFilesCalls } from "../studioCards";
 
 /**
  * Marker prompt (sound clips, `tests/e2e/card-sound.spec.ts`): the mock
- * crewmate writes a narration clip a local voice tool would make, a
+ * helper writes a narration clip a local voice tool would make, a
  * recording with pictures beside it, and a demo about a sound, which keeps
  * its sound track. It offers its note naming the recording as its sound
  * first - which the host refuses - then, reading the refusal, the clip,
@@ -28,7 +28,7 @@ export const SOUND_CLIP = {
 };
 
 /**
- * A demo about something that needs to be heard (INF-4543's ruling): the
+ * A demo about something that needs to be heard (an earlier task's ruling): the
  * real moving-box recording with a 3-second AAC tone beside its pictures.
  */
 export const SOUND_DEMO = {
@@ -43,15 +43,15 @@ function soundNote(clip: string): ScriptedCall {
     name: "emit_card",
     args: {
       title: SOUND_CARD_TITLE,
-      body: `<p>I made this week's narration with the local voice.</p><figure data-inf-sound="${clip}"><figcaption>${SOUND_CAPTION}</figcaption></figure><figure data-inf-demo="${SOUND_DEMO.path}"><img src="${DEMO_POSTER.path}" alt="${DEMO_POSTER.alt}"><figcaption>The alert sounds as the box slides in.</figcaption></figure>`,
+      body: `<p>I made this week's narration with the local voice.</p><figure data-gm-sound="${clip}"><figcaption>${SOUND_CAPTION}</figcaption></figure><figure data-gm-demo="${SOUND_DEMO.path}"><img src="${DEMO_POSTER.path}" alt="${DEMO_POSTER.alt}"><figcaption>The alert sounds as the box slides in.</figcaption></figure>`,
     },
   };
 }
 
 export const soundCard: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (isFirstmate || !wantsStream || !latestUserTail.includes(SOUND_PROMPT_MARKER)) return;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (isGm || !wantsStream || !latestUserTail.includes(SOUND_PROMPT_MARKER)) return;
     if (!hasToolResults) {
       return {
         calls: writeFilesCalls([

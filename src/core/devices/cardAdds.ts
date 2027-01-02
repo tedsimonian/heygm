@@ -4,24 +4,24 @@ import type { TypedWake } from "../orchestrator/wakes";
 import { type DeviceSetupEvent, RemoteLoginRefusedError } from "./remoteLogin";
 
 /**
- * How long the captain's click on the first mate's add card stays the start
+ * How long the person's click on the GM's add card stays the start
  * of the add at its address, measured from the click or the last question
- * the add asked (the check line, the password, another first mate there).
+ * the add asked (the check line, the password, another GM there).
  * An add that waits longer than this on an unanswered question was left,
- * and an add started later in Settings is the captain's own.
+ * and an add started later in Settings is the person's own.
  */
 export const CARD_ADD_WAIT_MS = 30 * 60_000;
 
 type Began = { at: number; running: boolean; finished: string[] };
 
 /**
- * The adds that began on the first mate's card (docs/devices.md, "Asking the
- * first mate"): the captain's Add it opens Settings -> Devices, which adds
- * the computer at the card's address over SSH. The first mate hears how
+ * The adds that began on the GM's card (docs/devices.md, "Asking the
+ * GM"): the person's Add it opens Settings -> Devices, which adds
+ * the computer at the card's address over SSH. The GM hears how
  * that add ended once, as a `device-add` wake: on the list, with the lines
  * that finished it, or refused, with the refusal's two lines. A question
  * the add asks on the way is not its end, an add typed in Settings with no
- * card is the captain's own and wakes nothing, and a second press while
+ * card is the person's own and wakes nothing, and a second press while
  * one runs is refused there without ending it.
  */
 export class CardAdds {
@@ -30,14 +30,14 @@ export class CardAdds {
 
   constructor(private readonly now: () => number = Date.now) {}
 
-  /** Who hears how an add ended: the first mate's lane, once it is built. */
+  /** Who hears how an add ended: the GM's lane, once it is built. */
   attach(tell: (wake: TypedWake) => void): void {
     this.tell = tell;
   }
 
   /**
    * A card's click, as the card's action answered it: an open effect that
-   * adds a computer by its address is the first mate's add card, the only
+   * adds a computer by its address is the GM's add card, the only
    * card whose button carries one.
    */
   chose(result: { effect?: { kind: string; add?: string | undefined } }): void {
@@ -53,7 +53,7 @@ export class CardAdds {
     if (began?.running) began.finished.push(event.text);
   }
 
-  /** Runs one press of an add at `text`, and tells the first mate how it ended when it began on the card. */
+  /** Runs one press of an add at `text`, and tells the GM how it ended when it began on the card. */
   async watch<T extends RemoteLoginAddAnswer>(text: string, add: () => Promise<T>): Promise<T> {
     const address = parseRemoteLoginAddress(text);
     const began = address ? this.began.get(address) : undefined;

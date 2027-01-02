@@ -4,7 +4,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import Database from "better-sqlite3";
 
 /**
- * How many runs on one computer choose their tests at once before they ask its load line (INF-17336). Choosing parses
+ * How many runs on one computer choose their tests at once before they ask its load line. Choosing parses
  * every test file and holds 0.7 to 1.4 GiB for some 15 seconds, before the run has a place that bounds it. An app
  * restart ends every waiting run and each is started again: after one, 31 `pnpm test:repeats` runs on a 64 GiB Mac
  * chose together, took up to three minutes each instead of 15 seconds, and swap grew by 5 GiB.

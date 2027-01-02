@@ -73,7 +73,7 @@ export type Row = {
   started_at: number | null;
   closed_at: number | null;
   test_path?: string | null;
-  captain_opened_at?: number | null;
+  person_opened_at?: number | null;
   verdict?: string | null;
   start_notice?: string | null;
   pinned_at?: number | null;
@@ -100,7 +100,7 @@ export type DeliveryRecords = { evidence?: EvidenceRow; permissions?: Permission
  * the record was read whenever it is first asked for. The field is an own,
  * enumerable property like any other, so a spread, a copy or a comparison
  * reads it; a write replaces it. A list of tasks whose readers never ask
- * for a field decodes none of it (INF-4314).
+ * for a field decodes none of it.
  */
 function onFirstRead<K extends keyof TaskRecord>(
   record: TaskRecord,
@@ -132,7 +132,7 @@ function onFirstRead<K extends keyof TaskRecord>(
 }
 
 /**
- * A record as it is read (INF-1296 pieces 2 to 4): its row, its shape with
+ * A record as it is read: its row, its shape with
  * its references and policy inputs, its running work as `task_execution`
  * holds it, and its delivery facts with their evidence and permission
  * rows. `execution` and `delivery` are undefined on a database from before
@@ -196,8 +196,8 @@ export function composed(
 
 /**
  * Fields an older build saved that nothing reads any more: a work shape's
- * `knowledge_access` (INF-1288 piece 3) and `issue`, the saved issue link
- * (INF-6845 piece 3), and the delivery facts' `landedAt`. A read leaves
+ * `knowledge_access` and `issue`, the saved issue link,
+ * and the delivery facts' `landedAt`. A read leaves
  * them out, so no surface shows them and the row's next write no longer
  * carries them. No migration rewrites the rows, so an older build still
  * opens the profile.
@@ -273,7 +273,7 @@ export function fromRow(row: Row): TaskRecord {
     startedAt: row.started_at,
     closedAt: row.closed_at,
     testPath: row.test_path ?? null,
-    captainOpenedAt: row.captain_opened_at ?? null,
+    personOpenedAt: row.person_opened_at ?? null,
     verdict: row.verdict ?? null,
     startNotice: row.start_notice ?? null,
     pinnedAt: row.pinned_at ?? null,

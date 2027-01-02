@@ -9,7 +9,7 @@ import { scratchDir } from "./scratchDirs";
 export const SECOND_HOME_NAME = "Test MacBook Pro";
 
 /**
- * INF-5265's phone part (`homes` in scripts/phone-test-plan.ts): a second computer beside the test home, as a person
+ * An earlier task's phone part (`homes` in scripts/phone-test-plan.ts): a second computer beside the test home, as a person
  * keeps one at home and one at work. It is the same disposable real home (`phoneSecondHomeProcess.ts`) in a process
  * of its own, so it has its own HOME, key, port and stand-in relay, and the phone joins it with its own link. Its
  * control answers the same commands as the test home's.

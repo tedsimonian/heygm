@@ -82,7 +82,7 @@ class PhoneHomeCardScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-10335's answer on graphics across phones: card bodies are capped by the phone's memory class. The neighbour
+     * An answer on graphics across phones: card bodies are capped by the phone's memory class. The neighbour
      * whose edge shows is composed by the pager either way, so the cap must hold its body back on a low-memory phone.
      */
     @Test fun aLowMemoryPhoneHoldsBackTheNeighboursBody() {
@@ -120,12 +120,12 @@ class PhoneHomeCardScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * The iPhone's footer (INF-2794): a live note has no choices, only its one button, Done or Got it, which sends
-     * `inf:cards:note-done` with the card and its submission. The live proof found Android drawing no button on a note.
+     * The iPhone's footer: a live note has no choices, only its one button, Done or Got it, which sends
+     * `gm:cards:note-done` with the card and its submission. The live proof found Android drawing no button on a note.
      */
     @Test fun aNoteShowsItsOneButtonAndPressingItSendsNoteDone() {
         val note = PhoneJson.obj(
-            "id" to JsonPrimitive("c-note"), "title" to JsonPrimitive("The tide note"), "author" to JsonPrimitive("firstmate"),
+            "id" to JsonPrimitive("c-note"), "title" to JsonPrimitive("The tide note"), "author" to JsonPrimitive("gm"),
             "body" to JsonPrimitive("<p>The next tide is in the morning.</p>"), "actions" to JsonArray(emptyList()),
             "noteDone" to PhoneJson.obj("label" to JsonPrimitive("Got it"), "restWords" to JsonPrimitive("Got it · the note stays saved"),
                 "closesTask" to JsonPrimitive(false)),
@@ -152,7 +152,7 @@ class PhoneHomeCardScreensTest : PhoneScreenFixture() {
     @Test fun aChoiceWiderThanTheRowWrapsItsWholeLabel() {
         val label = "Move the four newest builds to the backlog"
         val card = PhoneJson.obj(
-            "id" to JsonPrimitive("c-flip"), "title" to JsonPrimitive("Crewmates are waiting in the test line"), "author" to JsonPrimitive("firstmate"),
+            "id" to JsonPrimitive("c-flip"), "title" to JsonPrimitive("Helpers are waiting in the test line"), "author" to JsonPrimitive("gm"),
             "body" to JsonPrimitive("<p>Four builds wait behind one long check.</p>"),
             "actions" to JsonArray(listOf(
                 PhoneJson.obj("id" to JsonPrimitive("backlog"), "label" to JsonPrimitive(label)),
@@ -192,11 +192,11 @@ class PhoneHomeCardScreensTest : PhoneScreenFixture() {
      * Swipes a lone note's card down at its left edge, as the journeys do, then presses its minus with the clock held
      * `framesAfterLift` frames after the finger lifts. The note has nothing to scroll, yet the swipe leaves the card's
      * fling at its edge and then the row's settle in progress for a frame or two, and a scroll in progress takes the next
-     * press to stop itself; INF-11922 found the minus lost such a press.
+     * press to stop itself; an earlier task found the minus lost such a press.
      */
     private fun pressTheMinusRightAfterASwipe(framesAfterLift: Int): StandInComputer {
         val note = PhoneJson.obj(
-            "id" to JsonPrimitive("c-tide"), "title" to JsonPrimitive("The tide note"), "author" to JsonPrimitive("firstmate"),
+            "id" to JsonPrimitive("c-tide"), "title" to JsonPrimitive("The tide note"), "author" to JsonPrimitive("gm"),
             "body" to JsonPrimitive("<p>The next tide is in the morning.</p>"), "actions" to JsonArray(emptyList()),
             "noteDone" to PhoneJson.obj("label" to JsonPrimitive("Got it"), "restWords" to JsonPrimitive("Got it · the note stays saved"),
                 "closesTask" to JsonPrimitive(false)),
@@ -235,7 +235,7 @@ class PhoneHomeCardScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-11812's steer: a card that comes back under its id opens at its top, not at the place its earlier
+     * An earlier task's steer: a card that comes back under its id opens at its top, not at the place its earlier
      * opening was scrolled to. The computer opens a card that is off the stack again under a new lifecycle
      * (docs/card-evidence.md), so the chart leaves the stack scrolled to its last choice and comes back as a new opening.
      */
@@ -248,9 +248,9 @@ class PhoneHomeCardScreensTest : PhoneScreenFixture() {
         compose.waitForIdle()
         assertTrue("The chart scrolled to its last choice", scrolled(chart) > 0f)
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(listOf(buoys)))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(listOf(buoys)))
         until { session.cards.value.none { it.id == "c-chart" } }
-        computer.frame("t" to "push", "seq" to 2, "channel" to "inf:cards", "payload" to JsonArray(listOf(tallChart("life-chart-2"), buoys)))
+        computer.frame("t" to "push", "seq" to 2, "channel" to "gm:cards", "payload" to JsonArray(listOf(tallChart("life-chart-2"), buoys)))
         until { session.cards.value.any { it.id == "c-chart" } }
         compose.waitForIdle()
         assertEquals(0f, scrolled(chart))
@@ -282,7 +282,7 @@ class PhoneHomeCardScreensTest : PhoneScreenFixture() {
         val (chart, buoys, tide) = StandInComputer.home.list
         measures = false
         compose.waitForIdle()
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(listOf(chart, JsonObject(tide.jsonObject - "minimized"), buoys)))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "gm:cards", "payload" to JsonArray(listOf(chart, JsonObject(tide.jsonObject - "minimized"), buoys)))
         until { computer.answer(); session.cards.value.map { it.id to it.minimized } == listOf("c-chart" to false, "c-tide" to false, "c-buoys" to false) }
         session.show("c-tide")
         compose.waitForIdle()

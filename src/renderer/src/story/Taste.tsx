@@ -131,7 +131,7 @@ export function Taste({
                     {liked ? (
                       mine ? (
                         <span data-story-state="approved">
-                          <i className="fm-lamp" data-tone="done" />
+                          <i className="gm-lamp" data-tone="done" />
                           {m.storyTasteYours()}
                         </span>
                       ) : null

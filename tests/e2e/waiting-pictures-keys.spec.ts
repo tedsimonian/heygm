@@ -8,7 +8,7 @@ import { pastePictures, promptInput } from "./prompt";
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-14048 (the plan "see what is attached before sending", its Mac part), by keys as
+ * An earlier task (the plan "see what is attached before sending", its Mac part), by keys as
  * docs/keyboard.md asks of every feature: in the real window, Tab reaches a waiting picture's
  * thumbnail and shows its peek, Enter opens it in the viewer titled Pictures not sent yet, the
  * arrows page the box's pictures, Esc gives the focus back to the thumbnail with every picture

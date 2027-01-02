@@ -2,10 +2,10 @@ import type { WorkShape } from "@shared/routingPolicy";
 import { policyShapeFields, type TaskPolicyRow } from "./taskPolicyFields.ts";
 
 /**
- * The three relationships a task names one of at most (INF-1296 piece 2,
+ * The three relationships a task names one of at most (an earlier task,
  * `docs/task-record.md` "Relationships"): the task whose answer it builds
  * on (`basis`), the task whose last commit its working copy starts at
- * (`branch-source`), and the attempt the captain rejected that it retries
+ * (`branch-source`), and the attempt the person rejected that it retries
  * at a higher tier (`retry-of`). One row per task and kind keeps each to
  * one; none of them is a dependency, so the ready query never reads them.
  * This file imports nothing at run time but `taskPolicyFields.ts`, which
@@ -33,7 +33,7 @@ type SavedDatabase = {
 /**
  * For a tool that reads a saved database's `tasks` rows itself: each row's
  * `shape_json` as the app reads its shape, with its references under their
- * shape fields and its policy inputs under theirs (INF-1296 pieces 2 and 3).
+ * shape fields and its policy inputs under theirs.
  * A database from before migration 95, or before the policy row, kept them
  * in the shape already, so its rows read unchanged.
  */

@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 import { LEFT_OUT_WORDS } from "./combine";
 import { type BatchesViewSources, batchesView } from "./view";
 
-// Intent: the captain's approved plan for the Batches panel: `batches.list` gives each project
+// Intent: the person's approved plan for the Batches panel: `batches.list` gives each project
 // on batched pull requests its line, open batch, changes left out and the batches that ended
 // in the last day, each task by its key, so the panel can show them in the focused project.
 
@@ -211,7 +211,7 @@ describe("batches.list", () => {
     expect(older?.open?.hold).not.toHaveProperty("unconfirmed");
   });
 
-  // Intent: INF-9159's captain ask to update the Batches panel: expose per-change waiting-line
+  // Intent: An earlier task's person ask to update the Batches panel: expose per-change waiting-line
   // practice state and held-snapshot practice status cleanly on `batches.list`.
   it("reports waiting-line practice results and held-snapshot status", () => {
     const [repo] = batchesView({
@@ -237,7 +237,7 @@ describe("batches.list", () => {
     });
   });
 
-  // Intent: the captain's ask "why is that one not checked?" (INF-11415's answer): a waiting
+  // Intent: the person's ask "why is that one not checked?" (an answer): a waiting
   // change practice skipped for the change it is built on names that change by its key, with no
   // practice result of its own, so an older panel still counts it as not checked yet.
   it("names the change a waiting change waits for when practice skipped it for that change", () => {
@@ -262,7 +262,7 @@ describe("batches.list", () => {
     expect(legend).not.toHaveProperty("practiceAheadKey");
   });
 
-  // Intent: the captain's ask (INF-11973), "usually the waiting batch should show how many
+  // Intent: the person's ask, "usually the waiting batch should show how many
   // fits": while the held batch ahead is stale, the line shows its count on the early run with
   // the batch's fix, or says each change waits for that batch when no early run stands.
   describe("while the open batch is stale", () => {
@@ -326,7 +326,7 @@ describe("batches.list", () => {
     });
   });
 
-  // Intent: INF-6147's accepted plan, piece 1, with the captain's answer to its review (let the
+  // Intent: An accepted plan, piece 1, with the person's answer to its review (let the
   // first rebuild stand): a version told to rebuild while in line, whose batch merged first,
   // waits in no batch, so the panel lists it as left out with why and what it waits for.
   it("lists a version waiting for its rebuild on a batch that merged as left out, not in line", () => {
@@ -363,7 +363,7 @@ describe("batches.list", () => {
     ]);
   });
 
-  // Intent: INF-7728's approved plan, the captain's ask that each left-out row say "what are we
+  // Intent: An approved plan, the person's ask that each left-out row say "what are we
   // doing about each of these rows": a left-out change carries the open review of its task,
   // whether its kept approval carries to a newer version whose checks run, and whether it
   // merges alone, read from the app's own records.
@@ -385,7 +385,7 @@ describe("batches.list", () => {
       ],
     };
     const approvals: Record<string, { head: string; waits: string | null }> = {
-      // Its crewmate rebuilt it; the approval carries over and the new version's checks run.
+      // Its helper rebuilt it; the approval carries over and the new version's checks run.
       "t-legend": { head: rebuilt, waits: "checks" },
       // The approval still covers the version left out: nothing carries it anywhere.
       "t-parser": { head: "4444", waits: "checks" },
@@ -424,14 +424,14 @@ describe("batches.list", () => {
     expect(conflicted?.leftOut.find((entry) => entry.taskId === "t-legend")?.rejoins).toBe(false);
   });
 
-  // Intent: the captain's ask that a held batch's actual state be clear: `batches.list` names
+  // Intent: the person's ask that a held batch's actual state be clear: `batches.list` names
   // the hold's repair, whether it waits for that repair's fix, and whether a rerun passed; and
-  // INF-9564's approved part 2: the checks that declaration names, and whether a fix joins next.
+  // an earlier task: the checks that declaration names, and whether a fix joins next.
   it("names a held batch's repair, or a batch of one's own change, with its fix and a passed rerun", () => {
     const open = RECORD.open as NonNullable<BatchRecord["open"]>;
     const one = (record: BatchRecord) =>
       batchesView(sources([{ ...METER, batch: record }])).repos[0]?.open;
-    // A held batch of one: its own change's crewmate repairs it.
+    // A held batch of one: its own change's helper repairs it.
     expect(one(RECORD)).toMatchObject({
       repair: { taskId: "t-parser", key: "MTR-12", own: true, fixing: false, review: null },
       awaitsFix: false,
@@ -524,7 +524,7 @@ describe("batches.list", () => {
     expect(one({ ...RECORD, open: { ...checking, repair: "t-repair" } })?.repair).toBeNull();
   });
 
-  // Intent: outside request #1514, as INF-13559 reproduced it: while a held member's approval
+  // Intent: outside request #1514, as an earlier task reproduced it: while a held member's approval
   // ended, no combine can carry the declared fix, so `batches.list` must not say it joins next,
   // or the stuck rule and Settings read the batch as being fixed while nothing moves it.
   it("says no fix joins a held batch while a member's approval-ended refusal stands", () => {
@@ -621,7 +621,7 @@ describe("batches.list", () => {
     expect(one(RECORD)).toBeNull();
   });
 
-  // INF-10855's finding, the captain's ask to keep the run with a fix visible once it has a
+  // An earlier task's finding, the person's ask to keep the run with a fix visible once it has a
   // failure: the view names the early run while it stands, with its push time and how it reads.
   it("names the early run with a held batch's fix while it stands, failed or passed, with its push time", () => {
     const fix = {

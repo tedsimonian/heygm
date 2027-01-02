@@ -381,7 +381,7 @@ describe("createQuotaFetcher (per-account sensor)", () => {
     expect(http).toHaveBeenCalledTimes(1);
   });
 
-  // INF-8664's approved plan, part 2: a reading naming another plan reads the account's model list.
+  // An approved plan, part 2: a reading naming another plan reads the account's model list.
   it("hands on the plan each fresh reading names: Codex's own answer, Claude's saved login", async () => {
     const accepted: [string, string | undefined][] = [];
     const claudeLogin = managedFromClaudeStore({
@@ -457,7 +457,7 @@ describe("createQuotaFetcher (per-account sensor)", () => {
 });
 
 describe("buildModelsCatalog across accounts", () => {
-  // FI3-1806: a row names its provider by allowance id (claude, codex, grok),
+  // A row names its provider by allowance id (claude, codex, grok),
   // and every comparison with a served model goes through servedModelKey.
   it("names each row so it matches the served model it was built from", () => {
     const served = [
@@ -733,7 +733,7 @@ describe("a vendor 401 with no renewer", () => {
 });
 
 /**
- * The credential lifecycle the captain's Settings depends on: routine expiry
+ * The credential lifecycle the person's Settings depends on: routine expiry
  * has to recover on its own, and every way recovery can fail to happen has to
  * stay distinguishable from "this sign-in is finished".
  */
@@ -884,8 +884,8 @@ describe("delegated renewal (routine expiry recovers without a sign-in)", () => 
     expect(http).not.toHaveBeenCalled();
   });
 
-  it("a GitHub sign-in GitHub refuses is a lapsed one, with no renewal tried (INF-560)", async () => {
-    // The captain's answer on INF-560: an old Copilot account loads, and its
+  it("a GitHub sign-in GitHub refuses is a lapsed one, with no renewal tried", async () => {
+    // The person's answer on an earlier task: an old Copilot account loads, and its
     // row says to sign in again once its token has lapsed. Copilot's meter
     // reads with the GitHub sign-in itself, which no renewal replaces.
     const renew = vi.fn(async () => ({
@@ -1130,7 +1130,7 @@ describe("Claude Keychain VALUE refusal (CL-C / D-3)", () => {
     // A background tick suppresses the macOS dialog on purpose, so an item
     // HeyGM has not been granted access to yet fails here. That is a missing
     // grant, not a session that cannot show dialogs: the meter must ask for
-    // the one Always Allow rather than send the captain off to relaunch.
+    // the one Always Allow rather than send the person off to relaunch.
     const blocked = await fetchQuota("interval");
     expect(blocked.snapshot.providers[0]).toMatchObject({
       status: "unavailable",
@@ -1208,7 +1208,7 @@ describe("Claude usage asks", () => {
     expect(t.asks()).toBe(2);
     expect(after.snapshot.providers[0]?.status).toBe("ok");
   });
-  // INF-1079: the captain switched the machine's Claude login while the old
+  // The person switched the machine's Claude login while the old
   // one's allowance was spent, and the app kept showing the old reading.
   it("never serves an answer the previous login got, and drops one that lands after a switch", async () => {
     let at = NOW;
@@ -1230,7 +1230,7 @@ describe("Claude usage asks", () => {
       auth: {
         ...auth,
         resolve: async (accountId, options) => {
-          // INF-2318: only the store read, not a separate focus scan, observes the swap.
+          // Only the store read, not a separate focus scan, observes the swap.
           observedLogin = login;
           return auth.resolve(accountId, options);
         },

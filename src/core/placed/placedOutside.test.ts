@@ -47,18 +47,18 @@ import { ABILITIES_FILE, LIST_FILE } from "../devices/pairingRecords";
 import { CardFileReads } from "../files/cardFileReads";
 import { saveIntoDownloads } from "../files/downloadsSave";
 import * as hostEnvironment from "../hostEnv";
-import { CREWMATE_INTEGRATIONS_LINE, INTEGRATIONS_COMMAND } from "../integrations";
+import { HELPER_INTEGRATIONS_LINE, INTEGRATIONS_COMMAND } from "../integrations";
 import { READ_HOUR_MS } from "../integrations/outsideReads";
 import { renderWake } from "../orchestrator/wakes";
-import { crewmatePlacedDir, crewmateSessionsDir, crewmateTempDir } from "../paths";
+import { helperPlacedDir, helperSessionsDir, helperTempDir } from "../paths";
 import { backgroundJobReceipt } from "../pi/bashWords";
-import { CREWMATE_STOPS_LINE } from "../pi/piResources";
+import { HELPER_STOPS_LINE } from "../pi/piResources";
 import type { SecretAskEnded } from "../secrets/asks";
 import { type SecretBringEnded, SecretBrings } from "../secrets/bring";
 import {
-  CREWMATE_SECRETS_CATALOG_LINE,
-  CREWMATE_SECRETS_LINE,
-  CREWMATE_SECRETS_THERE_LINE,
+  HELPER_SECRETS_CATALOG_LINE,
+  HELPER_SECRETS_LINE,
+  HELPER_SECRETS_THERE_LINE,
   SECRET_ASK_WORDS,
   SECRET_BRING_WORDS,
   SECRETS_COMMAND,
@@ -105,7 +105,7 @@ placedWorldHooks({
 });
 
 function onlyFixtureTools(): void {
-  // INF-1038: this computer has only its fixture's tools, not the runner's
+  // This computer has only its fixture's tools, not the runner's
   // task commands. hostEnv also appends installer directories, so replacing
   // process.env.PATH alone does not isolate it. Keep git for working copies;
   // withTaskShell still adds the real command path when the task is granted it.
@@ -121,10 +121,10 @@ function onlyFixtureTools(): void {
   });
 }
 
-// INF-795: "A crewmate on a computer that runs work gets
+// "A helper on a computer that runs work gets
 // heygm-integrations-axi, whose list, show and call are forwarded to the
 // home ... so no sign-in leaves the home." The command runs in the
-// crewmate's shell there through the real launcher, command process and
+// helper's shell there through the real launcher, command process and
 // task channel, and each call crosses the real connection to this Mac's
 // own integrations, over a stand-in GitHub.
 describe("the integrations command on a computer that runs work", () => {
@@ -135,7 +135,7 @@ describe("the integrations command on a computer that runs work", () => {
 
   beforeEach(onlyFixtureTools);
 
-  it("lists, shows and calls this Mac's integrations from the crewmate's shell there, with the sign-in and the ask kept here", async () => {
+  it("lists, shows and calls this Mac's integrations from the helper's shell there, with the sign-in and the ask kept here", async () => {
     const github = await standInGitHub();
     const at = await world(undefined, {
       jobs: true,
@@ -157,7 +157,7 @@ describe("the integrations command on a computer that runs work", () => {
       INTEGRATIONS_KEPT,
       "The issue waits for the user.",
     );
-    // INF-950: this transport journey explicitly starts with the read always allowed.
+    // This transport journey explicitly starts with the read always allowed.
     at.home().integrations?.setRule("github", "read", true);
     const requests = api.requests.length;
     await at.start("t-reach");
@@ -165,7 +165,7 @@ describe("the integrations command on a computer that runs work", () => {
     await expect
       .poll(() => home.tasks.get("t-reach")?.outcome)
       .toBe("The issue waits for the user.");
-    expect(systemOf(api.requests[requests])).toContain(CREWMATE_INTEGRATIONS_LINE);
+    expect(systemOf(api.requests[requests])).toContain(HELPER_INTEGRATIONS_LINE);
     const [listed, shown, read, write] = answers;
 
     expect(listed?.exit).toBe(0);
@@ -180,8 +180,8 @@ describe("the integrations command on a computer that runs work", () => {
     expect(read?.output).toContain('"login": "octo"');
     expect(github.seen).toEqual([{ method: "GET", path: "/user", auth: `Bearer ${GITHUB_TOKEN}` }]);
 
-    // A change is kept here as the captain's ask; nothing is sent, so the
-    // command exits 1 and still names the ask (the captain's INF-824 choice:
+    // A change is kept here as the person's ask; nothing is sent, so the
+    // command exits 1 and still names the ask (the person's an earlier task choice:
     // "Return exit 1: the change was not sent.").
     if (!write) throw new Error("The write's answer did not reach the helper.");
     expect(write.exit).toBe(1);
@@ -206,14 +206,11 @@ describe("the integrations command on a computer that runs work", () => {
       ]),
     });
     // The call is kept by its id, so one asked again after a drop is answered once.
-    const calls = readFileSync(
-      join(crewmatePlacedDir(home.paths, "t-reach"), "calls.jsonl"),
-      "utf8",
-    )
+    const calls = readFileSync(join(helperPlacedDir(home.paths, "t-reach"), "calls.jsonl"), "utf8")
       .trim()
       .split("\n")
       .map((line) => (JSON.parse(line) as { channel: string }).channel);
-    expect(calls.filter((channel) => channel === "inf:work:use-integration")).toHaveLength(2);
+    expect(calls.filter((channel) => channel === "gm:work:use-integration")).toHaveLength(2);
 
     if (!approval) throw new Error("The host approval card is missing");
     model([{ text: "The issue request was refused." }]);
@@ -243,9 +240,9 @@ describe("the integrations command on a computer that runs work", () => {
     );
   });
 
-  // INF-7339 piece 3: an ask ahead from there crosses to this Mac, which keeps
+  // An ask ahead from there crosses to this Mac, which keeps
   // its rows on its own card for the task and runs none of them.
-  it("asks ahead from the crewmate's shell there, with the rows kept on this Mac's card and nothing sent", async () => {
+  it("asks ahead from the helper's shell there, with the rows kept on this Mac's card and nothing sent", async () => {
     const github = await standInGitHub();
     const at = await world(undefined, {
       jobs: true,
@@ -323,17 +320,17 @@ describe("the integrations command on a computer that runs work", () => {
     await at.inReach("t-older");
     await home.supervisor.starts.dispatchQueuedTask("t-older");
     await expect.poll(() => home.tasks.get("t-older")?.outcome).toBe("No integrations here.");
-    expect(systemOf(api.requests[requests])).toContain(CREWMATE_INTEGRATIONS_LINE);
+    expect(systemOf(api.requests[requests])).toContain(HELPER_INTEGRATIONS_LINE);
     expect(answers[0]?.exit).toBe(0);
     expect(answers[0]?.output).toContain("GitHub");
     expect(JSON.stringify(api.requests)).not.toContain("runner-installed command reached");
   });
 });
 
-// INF-4381's approved plan, piece 1, done criteria 6 and 7: a job the captain
-// asked to keep, recorded from the crewmate's shell on a computer that runs
+// An approved plan, piece 1, done criteria 6 and 7: a job the person
+// asked to keep, recorded from the helper's shell on a computer that runs
 // work through the real launcher, command process and task channel, is kept
-// there past a merged close and recorded here by that computer; a crewmate
+// there past a merged close and recorded here by that computer; a helper
 // running as another user on this Mac is refused, since the job would run as
 // that user.
 describe("a kept job on a computer that runs work", () => {
@@ -347,7 +344,7 @@ describe("a kept job on a computer that runs work", () => {
   it("keeps the job there past a merged close, and records it here by that computer", async () => {
     const at = await world(undefined, { jobs: true, taskChannel: entry, leftovers: true });
     // The world joins its computer as another user on this Mac; this case
-    // stands in a separate computer, whose crewmates may keep a job.
+    // stands in a separate computer, whose helpers may keep a job.
     vi.spyOn(at.pairing(), "onThisMac").mockReturnValue(false);
     const home = at.home();
     model([
@@ -358,7 +355,7 @@ describe("a kept job on a computer that runs work", () => {
     const requests = api.requests.length;
     await at.start("t-keep");
     await expect.poll(() => home.tasks.get("t-keep")?.outcome).toBe("The backup keeps running.");
-    expect(systemOf(api.requests[requests])).toContain(CREWMATE_STOPS_LINE);
+    expect(systemOf(api.requests[requests])).toContain(HELPER_STOPS_LINE);
     const folder = join(at.dataDir, "kept", "t-keep-s1");
     const kept = shellAnswer(api.requests[requests + 1]);
     expect(kept.exit).toBe(0);
@@ -392,7 +389,7 @@ describe("a kept job on a computer that runs work", () => {
     expect(existsSync(folder)).toBe(true);
   });
 
-  it("refuses a keep to a crewmate running as another user on this Mac", async () => {
+  it("refuses a keep to a helper running as another user on this Mac", async () => {
     const at = await world(undefined, { jobs: true, taskChannel: entry, leftovers: true });
     const home = at.home();
     model([{ tools: [shellCommand(KEEP)] }, { text: "The job cannot be kept here." }]);
@@ -408,7 +405,7 @@ describe("a kept job on a computer that runs work", () => {
   });
 });
 
-// INF-2468, the captain: "isn't this fundamentally about a file transport
+// The person: "isn't this fundamentally about a file transport
 // protocol between heygm connected machines?", then "Any file that
 // computer's user can read, except the app's own sign-ins and keys" with "No
 // click. Each copy adds one line to that task's record."
@@ -434,7 +431,7 @@ describe("the files command between this Mac and a computer that runs work", () 
     return { at, home: at.home(), homeFolder };
   }
 
-  /** A crewmate on the computer runs each command from its shell there and hears how each answered. */
+  /** A helper on the computer runs each command from its shell there and hears how each answered. */
   async function runThere(
     at: Awaited<ReturnType<typeof world>>,
     taskId: string,
@@ -446,7 +443,7 @@ describe("the files command between this Mac and a computer that runs work", () 
     return answers;
   }
 
-  it("copies a file and a database in use from this Mac into the hand-over folder of a task there, read there as its own user and never from the captain's private folders", async () => {
+  it("copies a file and a database in use from this Mac into the hand-over folder of a task there, read there as its own user and never from the person's private folders", async () => {
     const { at, home, homeFolder } = await withFiles();
     const clips = Buffer.from("clip,length\nintro,12\n".repeat(300_000));
     writeFileSync(join(homeFolder, "Projects", "clips.csv"), clips);
@@ -457,7 +454,7 @@ describe("the files command between this Mac and a computer that runs work", () 
       db.close();
     });
     db.pragma("journal_mode = WAL");
-    db.exec("create table tasks (key text); insert into tasks values ('INF-2468')");
+    db.exec("create table tasks (key text); insert into tasks values ('HGM-2468')");
     const requests = api.requests.length;
     const [computers, listed, copied, database, refused, closed] = await runThere(at, "t-files", [
       FILES_COMMAND,
@@ -467,7 +464,7 @@ describe("the files command between this Mac and a computer that runs work", () 
       `${FILES_COMMAND} get home:${join(home.paths.accountsDir, "registry.json")}`,
       `${FILES_COMMAND} get home:~/Documents/letter.txt`,
     ]);
-    // The computers paragraph rides the first turn, never the stamped prompt (INF-13309 finding 6).
+    // The computers paragraph rides the first turn, never the stamped prompt.
     expect(firstTurnOf(api.requests[requests])).toContain(
       `To read a file on another of these computers, copy it with ${FILES_COMMAND} in your shell`,
     );
@@ -488,7 +485,7 @@ describe("the files command between this Mac and a computer that runs work", () 
     expect(database?.output).toContain("copied through its own backup");
     const [keptDb] = readdirSync(handover).filter((name) => name.endsWith("record.db"));
     const copy = new Database(join(handover, keptDb ?? "missing"), { readonly: true });
-    expect(copy.prepare("select key from tasks").all()).toEqual([{ key: "INF-2468" }]);
+    expect(copy.prepare("select key from tasks").all()).toEqual([{ key: "HGM-2468" }]);
     copy.close();
 
     expect(refused?.exit).toBe(1);
@@ -506,7 +503,7 @@ describe("the files command between this Mac and a computer that runs work", () 
       `copied ${join(homeFolder, "Projects", "clips.csv")} from MacBook Pro into its hand-over folder (6.0 MB)`,
       expect.stringMatching(/^copied .*record\.db from MacBook Pro into its hand-over folder/),
     ]);
-    expect(existsSync(join(crewmateTempDir(home.paths, "t-files"), "handover"))).toBe(false);
+    expect(existsSync(join(helperTempDir(home.paths, "t-files"), "handover"))).toBe(false);
     // Each was read on that computer, as its own user, never by this Mac's own reader.
     expect(existsSync(join(home.paths.userData, "file-reach", "set-aside"))).toBe(false);
     expect(readdirSync(join(at.dataDir, "file-reach"))).toEqual([]);
@@ -529,7 +526,7 @@ describe("the files command between this Mac and a computer that runs work", () 
     ]);
     const copied = await files.copy(`${there}:${join(folder, "footage.mov")}`);
     const path = String(copied.data?.copied);
-    expect(path.startsWith(crewmateTempDir(home.paths, "t-here"))).toBe(true);
+    expect(path.startsWith(helperTempDir(home.paths, "t-here"))).toBe(true);
     expect(readFileSync(path).equals(footage)).toBe(true);
     expect(statSync(path).mode & 0o777).toBe(0o600);
     expect(readdirSync(join(at.dataDir, "file-reach"))).toEqual([]);
@@ -539,9 +536,9 @@ describe("the files command between this Mac and a computer that runs work", () 
     expect(refused.text).toContain("never copies");
   });
 
-  // INF-3757, direction C, under the captain's condition: "the file content
+  // Under the person's condition: "the file content
   // should not physically get attached to the card. data transfer should
-  // only happen when user click". A crewmate there puts a file on its card;
+  // only happen when user click". A helper there puts a file on its card;
   // the card reaches this Mac with the reference alone, and a Save in this
   // Mac's window reads the copy kept there over the connection.
   it("saves a card's file kept on the computer that runs work into this Mac's Downloads only on Save", async () => {
@@ -600,11 +597,11 @@ describe("the files command between this Mac and a computer that runs work", () 
   });
 });
 
-// INF-1109's revision spec: "Treat all crewmates consistently ... If metadata
+// An earlier task's revision spec: "Treat all helpers consistently ... If metadata
 // needs to travel to a work computer, use existing authenticated home/work
 // routes and send metadata only. Do not move values, grant remote execution
 // or construct production custody as a shortcut." The command runs in the
-// crewmate's shell there through the real launcher, command process and task
+// helper's shell there through the real launcher, command process and task
 // channel, and its list crosses the real connection to this Mac's Secrets,
 // whose custody is a disposable stand-in: no Keychain is touched.
 describe("the Secrets command on a computer that runs work", () => {
@@ -615,7 +612,7 @@ describe("the Secrets command on a computer that runs work", () => {
 
   beforeEach(onlyFixtureTools);
 
-  it("lists and shows this Mac's secrets from the crewmate's shell there, while a use, its value and custody stay here", async () => {
+  it("lists and shows this Mac's secrets from the helper's shell there, while a use, its value and custody stay here", async () => {
     const value = "invented-staging-database-password";
     const custody = disposableCustody();
     const dir = scratchDir("heygm-placed-secrets-");
@@ -695,10 +692,10 @@ describe("the Secrets command on a computer that runs work", () => {
     await expect.poll(() => home.tasks.get("t-secrets")?.outcome).toBe(done);
     // Its instructions there name the catalog alone, never requests.
     const system = systemOf(api.requests[requests]);
-    expect(system).toContain(CREWMATE_SECRETS_CATALOG_LINE);
-    expect(system).not.toContain(CREWMATE_SECRETS_LINE);
+    expect(system).toContain(HELPER_SECRETS_CATALOG_LINE);
+    expect(system).not.toContain(HELPER_SECRETS_LINE);
 
-    // List and show answer the catalog a crewmate here lists: reference, name, environment and version.
+    // List and show answer the catalog a helper here lists: reference, name, environment and version.
     expect(answers).toHaveLength(3);
     const [listed, shown, injected] = answers;
     expect(listed?.exit).toBe(0);
@@ -719,13 +716,13 @@ describe("the Secrets command on a computer that runs work", () => {
 
     // Only the metadata read crossed the connection, once for each list and show.
     const calls = readFileSync(
-      join(crewmatePlacedDir(home.paths, "t-secrets"), "calls.jsonl"),
+      join(helperPlacedDir(home.paths, "t-secrets"), "calls.jsonl"),
       "utf8",
     )
       .trim()
       .split("\n")
       .map((line) => (JSON.parse(line) as { channel: string }).channel);
-    expect(calls).toEqual(["inf:work:secrets", "inf:work:secrets"]);
+    expect(calls).toEqual(["gm:work:secrets", "gm:work:secrets"]);
 
     await at.stopComputer();
     expect(filesHolding(at.dataDir, value)).toEqual([]);
@@ -734,9 +731,9 @@ describe("the Secrets command on a computer that runs work", () => {
   });
 });
 
-// INF-4239's piece 2: "a crewmate on a computer that runs work can ask for a
+// "a helper on a computer that runs work can ask for a
 // secret, carried by one metadata-only work request to the home's ask." The
-// ask runs in the crewmate's shell there through the real launcher, command
+// ask runs in the helper's shell there through the real launcher, command
 // process and task channel, and crosses the real connection to this Mac's
 // Secrets, whose custody is a disposable stand-in. The plan: "A work computer
 // without the change keeps today's line saying it cannot ask."
@@ -750,7 +747,7 @@ describe("asking to keep a secret from a computer that runs work", () => {
 
   const ASK = `heygm-secrets-axi ask --name 'Stripe test key' --place 'Test' --reason 'Charge the test card in the checkout tests' --id checkout`;
 
-  /** This Mac's Secrets, a computer joined to it that lists `changes`, and a crewmate there that asks once. */
+  /** This Mac's Secrets, a computer joined to it that lists `changes`, and a helper there that asks once. */
   async function askThere(changes?: readonly string[]) {
     const raised: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];
     const heard: { task: string | null; ended: SecretAskEnded }[] = [];
@@ -810,9 +807,9 @@ describe("asking to keep a secret from a computer that runs work", () => {
   it("raises this Mac's own card for the task there, and the task hears the kept reference once, never the value", async () => {
     const value = `${["sk_test", "invented"].join("_")}_placed_ask_value`;
     const { at, settings, raised, heard, system, asked } = await askThere();
-    // Its instructions there say to ask, as a crewmate's here do.
-    expect(system).toContain(CREWMATE_SECRETS_LINE);
-    expect(system).not.toContain(CREWMATE_SECRETS_THERE_LINE);
+    // Its instructions there say to ask, as a helper's here do.
+    expect(system).toContain(HELPER_SECRETS_LINE);
+    expect(system).not.toContain(HELPER_SECRETS_THERE_LINE);
     expect(asked.exit).toBe(0);
     expect(asked.output).toContain("waiting");
     expect(asked.output).toContain(SECRET_ASK_WORDS.waiting);
@@ -845,21 +842,21 @@ describe("asking to keep a secret from a computer that runs work", () => {
   it("a computer without the change keeps its line saying it cannot ask, and nothing is asked here", async () => {
     const older = CONTRACT_CHANGES.names.filter((name) => name !== "secret-asks-elsewhere");
     const { raised, heard, system, asked } = await askThere(older);
-    expect(system).toContain(CREWMATE_SECRETS_THERE_LINE);
-    expect(system).not.toContain(CREWMATE_SECRETS_LINE);
+    expect(system).toContain(HELPER_SECRETS_THERE_LINE);
+    expect(system).not.toContain(HELPER_SECRETS_LINE);
     expect(asked.output).toContain(SECRET_ASK_WORDS.notHere);
     expect(raised).toEqual([]);
     expect(heard).toEqual([]);
   });
 });
 
-// INF-4718's plan, piece 4, approved by the captain: "a way for users who
+// A plan, piece 4, approved by the person: "a way for users who
 // have secrets stored in automic vault to easily migrate secrets into
 // heygm... we need to handle secrets safely not leaking it in plain text
 // into unintended places". The plan: "a tool on a computer that runs work:
 // bring runs there and values cross once to the home over the authenticated
 // work route, with a named contract change." The bring runs in the
-// crewmate's shell there through the real launcher, command process and task
+// helper's shell there through the real launcher, command process and task
 // channel, and crosses the real connection to this Mac's Secrets, whose
 // custody is a disposable stand-in; the tool is a /bin/sh program there
 // printing an invented value.
@@ -873,7 +870,7 @@ describe("bringing secrets from a tool on a computer that runs work", () => {
 
   const VALUE = "av_invented_placed_bring_value";
 
-  /** This Mac's Secrets, a computer joined to it that lists `changes`, and a crewmate there that brings once. */
+  /** This Mac's Secrets, a computer joined to it that lists `changes`, and a helper there that brings once. */
   async function bringThere(changes?: readonly string[]) {
     const raised: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];
     const heard: { task: string; ended: SecretBringEnded }[] = [];
@@ -997,10 +994,10 @@ describe("bringing secrets from a tool on a computer that runs work", () => {
 });
 
 describe("Google content on a computer that runs work", () => {
-  // INF-1094: "Gmail and Calendar content a crewmate read on another
+  // "Gmail and Calendar content a helper read on another
   // computer that runs work is replaced with the same note after 30 days
-  // and when the captain uses Delete Gmail and Calendar content, and the
-  // row's answer counts those conversations." The captain's INF-952
+  // and when the person uses Delete Gmail and Calendar content, and the
+  // row's answer counts those conversations." The person's an earlier task
   // answers hold there too: the passage is replaced and the conversation
   // stays, 30 days after it was read.
   const NOTE = outsideDataDeletedNote(GOOGLE_DATA_KEPT.what);
@@ -1030,13 +1027,13 @@ describe("Google content on a computer that runs work", () => {
     const outsideData = home.outsideData;
     if (!integrations || !outsideData) throw new Error("The home composes Google here.");
     await integrations.signIn("google", NOTICE_ACCEPTED);
-    // INF-950: content retention starts after the captain has allowed these reads.
+    // Content retention starts after the person has allowed these reads.
     allowIntegrationReads(integrations);
     return { google, at, home, outsideData };
   }
 
   /**
-   * A crewmate on the computer runs one integrations command from its shell
+   * A helper on the computer runs one integrations command from its shell
    * there, through this Mac's Google sign-in, and reports on what it heard;
    * answers what the command printed.
    */
@@ -1053,11 +1050,11 @@ describe("Google content on a computer that runs work", () => {
     return answers[0]?.output ?? "";
   }
 
-  // INF-10361: every Google call carries the agent's reason, which Google's own question shows.
+  // Every Google call carries the agent's reason, which Google's own question shows.
   const REASON = "Lena asked for an answer about her invoice.";
 
   /**
-   * A crewmate on the computer reads Lena's message through this Mac's
+   * A helper on the computer reads Lena's message through this Mac's
    * Google sign-in, from its shell there, and its turn ends.
    */
   async function readThere(changes?: readonly string[]) {
@@ -1070,18 +1067,18 @@ describe("Google content on a computer that runs work", () => {
     );
     expect(read).toContain(LENA.subject);
     const there = at.folders("t-lena").sessions;
-    const here = crewmateSessionsDir(home.paths, "t-lena");
-    const calls = join(crewmatePlacedDir(home.paths, "t-lena"), "calls.jsonl");
+    const here = helperSessionsDir(home.paths, "t-lena");
+    const calls = join(helperPlacedDir(home.paths, "t-lena"), "calls.jsonl");
     expect(filesHolding(there, LENA.subject)).not.toEqual([]);
     await expect.poll(() => filesHolding(here, LENA.subject)).not.toEqual([]);
     expect(readFileSync(calls, "utf8")).toContain(LENA.subject);
     return { at, home, outsideData, there, here, calls };
   }
 
-  // INF-2466, the captain's approved plan: a crewmate saves a Gmail
+  // The person's approved plan: a helper saves a Gmail
   // attachment "into the task's hand-over folder, kept until day 30 or the
   // task closes", and Delete Google content removes it at once.
-  it("saves an attachment into the task's hand-over folder there byte for byte, and the captain's delete removes it there", async () => {
+  it("saves an attachment into the task's hand-over folder there byte for byte, and the person's delete removes it there", async () => {
     const { google, at, home, outsideData } = await withGoogle();
     const pdf = randomBytes(48_211);
     const id = google.deliver({
@@ -1106,14 +1103,14 @@ describe("Google content on a computer that runs work", () => {
     expect(heard).toContain(path);
     expect(heard).not.toContain(pdf.subarray(0, 64).toString("base64url"));
     expect(
-      existsSync(join(crewmateTempDir(home.paths, "t-lena"), "handover", saved ?? "missing")),
+      existsSync(join(helperTempDir(home.paths, "t-lena"), "handover", saved ?? "missing")),
     ).toBe(false);
 
     await outsideData.deleteNow();
     expect(existsSync(path)).toBe(false);
   });
 
-  // INF-17555: a saved attachment that cannot be removed holds up none of the conversation's words,
+  // A saved attachment that cannot be removed holds up none of the conversation's words,
   // on the computer that runs it too, and is tried again later.
   it("replaces the words while a saved attachment there cannot be removed, and later asks for that file alone", async () => {
     const { google, at, home, outsideData } = await withGoogle();
@@ -1132,7 +1129,7 @@ describe("Google content on a computer that runs work", () => {
       `${INTEGRATIONS_COMMAND} call Google read_message '${JSON.stringify({ id })}' --reason '${REASON}' && ${INTEGRATIONS_COMMAND} call Google save_attachment '${JSON.stringify({ id, part: "1" })}' --reason '${REASON}'`,
     );
     const { sessions: there, temp } = at.folders("t-lena");
-    const here = crewmateSessionsDir(home.paths, "t-lena");
+    const here = helperSessionsDir(home.paths, "t-lena");
     await expect.poll(() => filesHolding(here, LENA.subject)).not.toEqual([]);
     const [file = "missing"] = readdirSync(join(temp, "handover"));
     const attachment = join(temp, "handover", file);
@@ -1149,7 +1146,7 @@ describe("Google content on a computer that runs work", () => {
     const asked = vi.spyOn(home.devices, "ask");
     const cleanUps = () =>
       asked.mock.calls.flatMap(([, channel, args]) =>
-        channel === "inf:session:delete-outside" ? [args] : [],
+        channel === "gm:session:delete-outside" ? [args] : [],
       );
     await outsideData.sweep();
     expect(existsSync(attachment)).toBe(true);
@@ -1165,7 +1162,7 @@ describe("Google content on a computer that runs work", () => {
     ]);
   });
 
-  // INF-18496's review of INF-17555: an unreadable list "holds no device, yet loses none", so a
+  // A review of an earlier task: an unreadable list "holds no device, yet loses none", so a
   // saved attachment due then "is tried again later" too, once the list reads again.
   it.each([LIST_FILE, ABILITIES_FILE])(
     "keeps the words and a saved attachment there to remove later while %s cannot be read",
@@ -1217,7 +1214,7 @@ describe("Google content on a computer that runs work", () => {
     },
   );
 
-  it("replaces what it read there and in this Mac's copy on the captain's delete, counts it, and its next turn reads the note", async () => {
+  it("replaces what it read there and in this Mac's copy on the person's delete, counts it, and its next turn reads the note", async () => {
     // The current work major includes deletion without the retired minor name.
     const { at, home, outsideData, there, here, calls } = await readThere([]);
 
@@ -1233,7 +1230,7 @@ describe("Google content on a computer that runs work", () => {
 
     model([{ text: "Lena's invoice is answered." }]);
     const requests = api.requests.length;
-    await home.supervisor.steer.steerCrewmate("t-lena", "What did Lena ask for?");
+    await home.supervisor.steer.steerHelper("t-lena", "What did Lena ask for?");
     await expect.poll(() => home.tasks.get("t-lena")?.outcome).toBe("Lena's invoice is answered.");
     const next = said(api.requests[requests]);
     expect(next).toContain("What did Lena ask for?");
@@ -1244,7 +1241,7 @@ describe("Google content on a computer that runs work", () => {
     expect(filesHolding(at.dataDir, LENA.subject)).toEqual([]);
   });
 
-  // Intent: guardrail before the placedSessions.ts split (INF-2625's plan):
+  // Intent: guardrail before the placedSessions.ts split (a plan):
   // a file that computer wrote again shorter comes home whole or not at all,
   // so a copy cut short leaves this Mac's copy as it was and waits for the
   // next pass, and a copied file named outside the record writes nothing.
@@ -1255,7 +1252,7 @@ describe("Google content on a computer that runs work", () => {
     let cut = 0;
     const asked = vi.spyOn(home.devices, "ask").mockImplementation(async (...args) => {
       const answer = await ask(...args);
-      if (args[1] !== "inf:session:copy") return answer;
+      if (args[1] !== "gm:session:copy") return answer;
       const copy = answer as { files: { name: string; data: string }[]; more: boolean };
       return {
         ...copy,
@@ -1333,7 +1330,7 @@ describe("Google content on a computer that runs work", () => {
 
       const ask = home.devices.ask.bind(home.devices);
       const asked = vi.spyOn(home.devices, "ask").mockImplementation(async (...args) => {
-        if (args[1] === "inf:session:copy") throw new Error("The connection dropped.");
+        if (args[1] === "gm:session:copy") throw new Error("The connection dropped.");
         return ask(...args);
       });
       expect(await outsideData.deleteNow()).toEqual({ conversations: 0, waiting: 1 });
@@ -1364,10 +1361,10 @@ describe("Google content on a computer that runs work", () => {
     expect(filesHolding(dirname(here), LENA.subject)).toEqual([]);
   });
 
-  // INF-17476: Google content also goes "from the task folders a move or join
-  // set aside under moved-away", on the computer the first mate left too. The
+  // Google content also goes "from the task folders a move or join
+  // set aside under moved-away", on the computer the GM left too. The
   // folder set aside there is a copy of what a real read and save left.
-  it("goes from a task folder set aside there on the captain's delete, a saved attachment with it", async () => {
+  it("goes from a task folder set aside there on the person's delete, a saved attachment with it", async () => {
     const { google, at, outsideData } = await withGoogle();
     const id = google.deliver({
       ...LENA,
@@ -1383,7 +1380,7 @@ describe("Google content on a computer that runs work", () => {
       "t-lena",
       `${INTEGRATIONS_COMMAND} call Google read_message '${JSON.stringify({ id })}' --reason '${REASON}' && ${INTEGRATIONS_COMMAND} call Google save_attachment '${JSON.stringify({ id, part: "1" })}' --reason '${REASON}'`,
     );
-    const aside = join(dirname(at.dataDir), "moved-away", "move-1", "crewmates", "t-closed");
+    const aside = join(dirname(at.dataDir), "moved-away", "move-1", "helpers", "t-closed");
     const live = at.folders("t-lena");
     cpSync(live.sessions, join(aside, "sessions"), { recursive: true });
     cpSync(join(live.temp, "handover"), join(aside, "temp", "handover"), { recursive: true });
@@ -1555,7 +1552,7 @@ function jobEnd(heard: string, job: string): Answered | undefined {
     renderWake({
       facts: {
         kind: "job-exit",
-        to: "crewmate",
+        to: "helper",
         jobId: job,
         command: HOLE,
         exitCode,
@@ -1640,15 +1637,15 @@ const SECRETS_KEPT = {
 };
 
 /**
- * A crewmate on the computer that runs work runs each command from its
+ * A helper on the computer that runs work runs each command from its
  * shell there, one after another, then ends its turn with `done`; what it
  * returns fills with how each command answered. A command whose answer is
  * kept past the shell's limit is collected as the product tells it to, by
  * the bare command, and a background job's receipt waits for the job's
  * end, which carries the command's exit and output. On a loaded computer
  * any command can outlast the shell's 3 s limit, so a case never depends
- * on that limit holding (INF-1534, INF-4283; the journeys' stand-ins do the
- * same, INF-1141).
+ * on that limit holding (the journeys' stand-ins do the
+ * same).
  */
 function collectEach(
   commands: readonly string[],

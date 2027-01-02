@@ -81,7 +81,7 @@ const ADDS_FILES = (body: unknown) => {
  * a job: files and branches, issues, pull and merge requests, their comments
  * and labels, milestones and a fork. Every other route, a child operation of
  * one of these (a merge, a review, a lock) and anything this list does not
- * know, asks the captain.
+ * know, asks the person.
  */
 const ORDINARY: Record<Dialect, readonly Route[]> = {
   github: [

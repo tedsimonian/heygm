@@ -2,7 +2,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-3851, the captain's plan for a phone that grew hot with the app open ("can we investigate what's making my phone
+/// The person's plan for a phone that grew hot with the app open ("can we investigate what's making my phone
 /// hot and how we can optimize?"): the scene keeps the screen's full rate as before ("keeping 120 fps at rest
 /// untouched", "leaving fps untouched"), and asks for 30 while Low Power Mode is on ("30 in low energy mode makes sense").
 @MainActor final class PhoneSceneRateTests: XCTestCase {

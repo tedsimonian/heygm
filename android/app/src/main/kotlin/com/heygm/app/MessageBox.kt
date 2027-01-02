@@ -154,7 +154,7 @@ fun MessageBox(
     onTop: Boolean = false,
     call: () -> Unit = {},
     /**
-     * The captain's full-screen cards: Home's bottom row, where the box stands beside the pager's pill. Not focused, it is
+     * The person's full-screen cards: Home's bottom row, where the box stands beside the pager's pill. Not focused, it is
      * the row's narrow field, with the short placeholder, no Photos and no last turn; focused, it takes the whole row and
      * they come back. Null elsewhere.
      */
@@ -164,7 +164,7 @@ fun MessageBox(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val lastTurn by session.lastTurn.collectAsState()
-    val busy by session.firstmateBusy.collectAsState()
+    val busy by session.gmBusy.collectAsState()
     val sets by session.homeTakesPictureSets.collectAsState()
     val changesOff by session.changesOff.collectAsState()
     val canMessage by session.canMessage.collectAsState()
@@ -193,7 +193,7 @@ fun MessageBox(
         SideEffect { beside.composerFocused = held }
         DisposableEffect(beside) { onDispose { beside.composerFocused = false } }
     }
-    // Report on the first mate's reply opens its sheet over the box (docs/sharing.md, "A report of a model's words").
+    // Report on the GM's reply opens its sheet over the box (docs/sharing.md, "A report of a model's words").
     var reportingReply by rememberSaveable { mutableStateOf(false) }
     val hides = focused && WindowInsets.isImeVisible
     val onCall by session.call.shown.collectAsState()
@@ -203,7 +203,7 @@ fun MessageBox(
     val rounds by session.stripRounds.collectAsState()
     // The sent words stand as the newest round until the computer's own last turn moves past the mark taken at the tap.
     // A message whose answer was lost stands, marked sending, until the snapshot after reconnecting settles it: the
-    // session's ledger lets it go, and a message taken back is back in the box (INF-2553).
+    // session's ledger lets it go, and a message taken back is back in the box.
     var sentFrom by remember { mutableStateOf<TurnMark?>(null) }
     var lost by remember { mutableStateOf(false) }
     LaunchedEffect(lastTurn) { if (sending != null && TurnMark.of(lastTurn) != sentFrom) sending = null }
@@ -461,7 +461,7 @@ fun MessageBox(
         val line = when {
             loading -> PhoneMessages.`phoneComposerAddingPhotos`()
             problem != null -> problem
-            // Reading only, the first mate still hears plain words, and the line says so rather than that changes are off.
+            // Reading only, the GM still hears plain words, and the line says so rather than that changes are off.
             else -> messageLine ?: changesOff
         }
         line?.let { Text(it, style = PhoneFonts.caption, color = if (problem != null) palette.warning else palette.secondary, modifier = Modifier.testTag("message-line")) }
@@ -482,11 +482,11 @@ private val LinesCentered = TextFieldDecorator { lines ->
 }
 
 /**
- * The last two rounds, the iPhone's strip (INF-6366): the session's rounds from the conversation page, so a card the
- * captain answered stands as a round beside the messages. A message round is the captain's bubble at the right, up to
- * three quarters of the column, and the first mate's line under it; a card round is one row, the card's mark and title
+ * The last two rounds, the iPhone's strip: the session's rounds from the conversation page, so a card the
+ * person answered stands as a round beside the messages. A message round is the person's bubble at the right, up to
+ * three quarters of the column, and the GM's line under it; a card round is one row, the card's mark and title
  * beside Chose “…” or the typed words. While a card is up only the newest round shows, as the iPhone's `lastTurn` draws
- * it (INF-13077). After 15 seconds of a complete newest round on screen the older round dissolves
+ * it. After 15 seconds of a complete newest round on screen the older round dissolves
  * and keeps its room, so the box never moves. A press on either opens the Conversation. `revertible` names the newest
  * message while it may be taken back: the revert icon stands beside it then, and a long press on it offers Revert and
  * Edit; a card round offers neither.
@@ -533,9 +533,9 @@ private fun LastRounds(
 private class TakeBackMoves(val revert: () -> Unit, val edit: () -> Unit)
 
 /**
- * One round: a message's bubble, or a card round's row, then the first mate's line 4dp under it. The line is 24dp tall;
+ * One round: a message's bubble, or a card round's row, then the GM's line 4dp under it. The line is 24dp tall;
  * a card round has none unless its words were also a message, and a message with no reply yet keeps the line's room
- * empty while the first mate is idle. The older round's tags carry `older`.
+ * empty while the GM is idle. The older round's tags carry `older`.
  */
 @Composable
 private fun Round(
@@ -561,7 +561,7 @@ private fun Round(
         } else false
     }
     val card = round.card
-    // The mark turns ember while the first mate works on the newest round: beside its line for a message, in the logo
+    // The mark turns ember while the GM works on the newest round: beside its line for a message, in the logo
     // column for a card round, which has no line.
     val working = busy && round.sentAsMessage
     Column(modifier.fillMaxWidth().then(press).then(keys).testTag(tag), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -624,7 +624,7 @@ private fun Round(
 
 /**
  * A card round's one row, drawn as the iPhone's `cardRow`: the card mark and title beside the bubble at the row's end.
- * The row's first 24dp are the first mate's logo column, so the card mark never stands where the mark does; while the
+ * The row's first 24dp are the GM's logo column, so the card mark never stands where the mark does; while the
  * newest card round is worked on, the ember mark stands there with no words, and leaving moves nothing.
  */
 @Composable
@@ -646,7 +646,7 @@ private fun CardRound(round: PhoneConversationRound, card: PhoneConversationRoun
     }
 }
 
-/** The iPhone's `CardRoundRow` (INF-8555's plan): logo column, then the name and the answer at the end, 8dp apart. */
+/** The iPhone's `CardRoundRow` (a plan): logo column, then the name and the answer at the end, 8dp apart. */
 private val CARD_LOGO_COLUMN = 24.dp
 private val CARD_GAP = 8.dp
 /** The answer keeps up to this share of the row; the name takes the room left. */
@@ -673,7 +673,7 @@ private fun CardRoundRow(modifier: Modifier, content: @Composable () -> Unit) {
 }
 
 /**
- * The captain's words in their solid bubble: typed words, or Chose “…” for a press of a card's button. A message taken
+ * The person's words in their solid bubble: typed words, or Chose “…” for a press of a card's button. A message taken
  * back reads as on the Mac: its words struck in the muted colour, its bubble faint. While the message may be taken back,
  * a long press on it opens `menu`; a tap still opens the Conversation.
  */
@@ -725,7 +725,7 @@ private fun TakeBackMenu(open: Boolean, close: () -> Unit, moves: TakeBackMoves,
     }
 }
 
-/** The long press's menu on the first mate's reply: Report, as the iPhone's. */
+/** The long press's menu on the GM's reply: Report, as the iPhone's. */
 @Composable
 private fun ReplyMenu(open: Boolean, close: () -> Unit, report: () -> Unit, tag: String) {
     val palette = LocalPalette.current

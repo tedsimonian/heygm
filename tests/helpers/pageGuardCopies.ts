@@ -8,7 +8,7 @@ import type { GuardCopyCase, GuardCopyReading } from "./browserProvided";
  * The task browser's page guard (`pickerGuard`, src/main/host/pageGuard.ts)
  * in a real Chromium page, installed as the host installs it: a binding and
  * a script every document runs before its own, held as the host holds it
- * while the captain holds the browser (`holdScript`,
+ * while the person holds the browser (`holdScript`,
  * src/main/host/pageHold.ts). Each case clicks a site's copy button, which
  * sets up a selection, runs the page's copy or cut command and may remove
  * what it selected, while the page's own copy handler does what the case
@@ -60,7 +60,7 @@ export async function pageGuardCopies(
       source: pickerGuard(binding, answer, key),
       runImmediately: true,
     });
-    // Every copy here is the captain's: the host holds the page while the captain holds its browser.
+    // Every copy here is the person's: the host holds the page while the person holds its browser.
     await session.send("Page.addScriptToEvaluateOnNewDocument", {
       source: holdScript(answer, key, true),
       runImmediately: true,

@@ -13,8 +13,8 @@ import { shownCard, shownEntry } from "./stack";
 import { focusOn, pressKey, pressWindowKey, runFromSearch, untilFocused } from "./windowKeys";
 
 /**
- * INF-10968's approved plan, part 1, for the outside request #901 (approving
- * a series of secret uses asked for the system password once per use): crew
+ * An approved plan, part 1, for the outside request #901 (approving
+ * a series of secret uses asked for the system password once per use): studio
  * uses that wait together share one Secrets card, answered fully by keys; in
  * Settings, Review request on a waiting row brings that shared card forward
  * and Cancel request takes only its own row off it (docs/secrets.md, "Uses
@@ -34,7 +34,7 @@ const TASKS = [
   { id: "shared-card-task-c", title: "Check the staging release" },
 ];
 
-test("crew uses that wait together share one Secrets card, answered by keys and from Settings", async () => {
+test("studio uses that wait together share one Secrets card, answered by keys and from Settings", async () => {
   test.setTimeout(180_000);
   const cwd = realpathSync(scratchDir("secrets-shared-card-"));
   const ran = join(cwd, "ran");

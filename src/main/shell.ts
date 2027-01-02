@@ -1,21 +1,21 @@
 import type { BrowserViewer } from "@core/browser/browserViews";
 import { dialHome } from "@core/devices/dial";
-import { FirstMates, OWN, PRIMARY, runsWorkFor } from "@core/devices/firstMates";
+import { Gms, OWN, PRIMARY, runsWorkFor } from "@core/devices/gms";
 import { reachShown } from "@core/devices/reachAnother";
 import {
   dictationHandlers,
   dispatchDictation,
   isDictationChannel,
 } from "@core/dispatcher/dictationHandlers";
-import { homeDialOptions } from "@core/helper/route";
-import { setUpWork } from "@core/helper/workSetup";
 import type { HostNotifications } from "@core/host";
 import type { Core } from "@core/index";
 import { ComputerDictation } from "@core/storage/computerDictation";
+import { homeDialOptions } from "@core/workMode/route";
+import { setUpWork } from "@core/workMode/workSetup";
 import { COMPUTER, HERE } from "@shared/deviceNames";
 import type { JoinOutcome, TakeOverOffer, ThisMac } from "@shared/devices";
 import { DEFAULT_DICTATION } from "@shared/dictation";
-import type { FirstMateReach, FirstMatesView, ShowFirstMateAnswer } from "@shared/firstMates";
+import type { GmReach, GmsView, ShowGmAnswer } from "@shared/gms";
 import {
   type CoreInvokeChannel,
   type InvokeResponse,
@@ -48,30 +48,30 @@ import { WorkGrant } from "./workGrant";
 export type { ShellOptions } from "./shellOptions";
 
 /**
- * The pushes about a first mate's own work - the ones a view shows from the
- * first mate it controls and an open card's draft - kept out of a
- * window showing another first mate.
+ * The pushes about a GM's own work - the ones a view shows from the
+ * GM it controls and an open card's draft - kept out of a
+ * window showing another GM.
  */
-const FIRST_MATE_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
+const GM_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   ...VIEW_PUSHES,
-  "inf:cards:draft",
+  "gm:cards:draft",
 ]);
 
 /**
  * What this app is on its Mac, and the one place the rest of the main
- * process asks (docs/view.md). It holds Firstmate itself - its own core,
- * served to paired devices over the connection - or it controls Firstmate
+ * process asks (docs/view.md). It holds GM itself - its own core,
+ * served to paired devices over the connection - or it controls GM
  * on another Mac as a view, with no core at all. The window's calls, its
  * pushes, its look, its frames and its card pictures all go through here,
  * so nothing else in the main process reads a core directly.
  *
- * A computer keeps several first mates and its window shows one at a time
- * (docs/view.md, "Several first mates"). One that hosts its own first mate
+ * A computer keeps several GMs and its window shows one at a time
+ * (docs/view.md, "Several GMs"). One that hosts its own GM
  * keeps its core running while the window shows another over that one's
- * link; one with no first mate of its own is a view of whichever it shows.
+ * link; one with no GM of its own is a view of whichever it shows.
  * Joining at a first launch where nothing was done yet switches in place as
  * it always has: the core stops and the window starts over as the other
- * Mac's. Leaving the last first mate, or being removed there, switches back:
+ * Mac's. Leaving the last GM, or being removed there, switches back:
  * the core starts - once per process, so a second start means relaunching
  * the app, as a window opened beside a command does, since its own profile
  * is not the data folder.
@@ -87,7 +87,7 @@ export class Shell {
    */
   readonly size: SizeCommandHandlers = sizeCommands(this);
   readonly reachAt = (text: string) =>
-    reachShown(text, this.firstMates, this.shownView(), this.options.work);
+    reachShown(text, this.gms, this.shownView(), this.options.work);
   private mode: HomeMode | ViewMode | BesideMode | null = null;
   /** Whether a window of this program is in front, as it last said (`windowFront`). */
   private inFront = false;
@@ -97,12 +97,12 @@ export class Shell {
   private readonly unsent = new Set<number>();
   /**
    * The times the window on this computer had to read everything again
-   * after a gap in what its first mate told it (docs/view.md, "The window
-   * on the first mate's own computer"), which the window follows as a
+   * after a gap in what its GM told it (docs/view.md, "The window
+   * on the GM's own computer"), which the window follows as a
    * view's `caughtUp`.
    */
   private homeCaughtUp = 0;
-  /** The times the window's link to its first mate came back after a drop, which the window follows. */
+  /** The times the window's link to its GM came back after a drop, which the window follows. */
   private homeLinkBack = 0;
   private switching: Promise<void> | null = null;
   /** This Mac's checks of its work half, for the window open now (`checkWork`). */
@@ -113,35 +113,35 @@ export class Shell {
     again: boolean;
   } = { view: null, connected: false, running: null, again: false };
   private readonly now: () => number;
-  /** The first mates this computer keeps (docs/view.md, "Several first mates"). */
-  readonly firstMates: FirstMates;
+  /** The GMs this computer keeps (docs/view.md, "Several GMs"). */
+  readonly gms: Gms;
   /**
-   * The link to each kept first mate, by its id, the shown one's included
-   * (docs/view.md, "Several first mates"): opened once and kept while the
-   * app runs, so its cards notify here whichever first mate the window shows.
+   * The link to each kept GM, by its id, the shown one's included
+   * (docs/view.md, "Several GMs"): opened once and kept while the
+   * app runs, so its cards notify here whichever GM the window shows.
    */
   private readonly links = new Map<string, ViewBackend>();
   /** Each link's reach and row Take over as the list last said them, so only a change is pushed again. */
   private readonly reachTold = new Map<string, string>();
   private readonly workGrant: WorkGrant;
-  /** This computer's own name, once read, which its own first mate's row says. */
+  /** This computer's own name, once read, which its own GM's row says. */
   private ownName: string | null = null;
   /** What `keepsOthers` last answered, which the list carries for the join question's words. */
   private keepsNow = false;
-  /** Joining another first mate, by its link or its address, and following along. */
+  /** Joining another GM, by its link or its address, and following along. */
   private readonly joins: ShellJoins;
-  /** This computer's own first mate's start, stop and move. */
+  /** This computer's own GM's start, stop and move. */
   private readonly home: ShellHome;
 
   constructor(private readonly options: ShellOptions) {
     this.tailscale = new ShellTailscale(() => this.mode, options);
     this.now = options.now ?? Date.now;
     this.keymap = new InstalledKeymap(this.preferences, options.keySystem ?? "mac");
-    this.firstMates = new FirstMates(options.joined.folder());
+    this.gms = new Gms(options.joined.folder());
     this.workGrant = new WorkGrant({
       workDir: options.work?.dataDir,
       joined: options.joined,
-      firstMates: this.firstMates,
+      gms: this.gms,
     });
     // Each owner reads and changes the shell's own state through these
     // accessors, never a copy, so a switch or a mode one sets the shell sees at once.
@@ -157,7 +157,7 @@ export class Shell {
         shell.switching = switching;
       },
       now: this.now,
-      firstMates: this.firstMates,
+      gms: this.gms,
       workGrant: this.workGrant,
       tailscale: this.tailscale,
       dispatch: (channel, rawArgs) => this.dispatch(channel, rawArgs),
@@ -177,7 +177,7 @@ export class Shell {
       },
       preferences: this.preferences,
       now: this.now,
-      firstMates: this.firstMates,
+      gms: this.gms,
       ownPush: (channel, payload) => this.ownPush(channel, payload),
       readAgainHere: () => this.readAgainHere(),
       linkBackHere: () => this.linkBackHere(),
@@ -187,16 +187,16 @@ export class Shell {
 
   /**
    * Starts as whatever this app was: a view of the Mac it joined, or this
-   * Mac's own Firstmate. A core that cannot start (saved data from a newer
+   * Mac's own GM. A core that cannot start (saved data from a newer
    * version) throws, as `startCore` does.
    */
-  // This app as a view of another first mate is a window on another computer
+  // This app as a view of another GM is a window on another computer
   // (src/shared/remoteAccess.ts), whatever else the policy leaves open.
   private readonly remoteOff = () => {
     const effective = this.options.policy?.current().effective;
     return effective !== undefined && !remoteAllowed(effective, "computer-windows");
   };
-  /** Whether the policy keeps this computer's work for another first mate closed. */
+  /** Whether the policy keeps this computer's work for another GM closed. */
   private readonly workOff = () => {
     const effective = this.options.policy?.current().effective;
     return effective !== undefined && !remoteAllowed(effective, "work-computers");
@@ -234,17 +234,17 @@ export class Shell {
       this.openLinks();
       return;
     }
-    this.firstMates.tidy();
+    this.gms.tidy();
     void this.readOwnName();
-    const list = this.firstMates.read();
+    const list = this.gms.read();
     if (this.remoteOff()) {
       await this.home.becomeHome();
       return;
     }
     // A grant the work keeps opens the window as that home's view, as it
     // always has for a computer added by a command or its address, unless this
-    // window kept its own first mate when that grant came (`WorkGrant.waiting`).
-    // A first mate started by a command never opens it: only a window does.
+    // window kept its own GM when that grant came (`WorkGrant.waiting`).
+    // A GM started by a command never opens it: only a window does.
     if (!list.own) {
       const joined = this.options.joined.read();
       if (joined) this.workGrant.follow(joined);
@@ -265,12 +265,12 @@ export class Shell {
   }
 
   /**
-   * The window opens on the first mate it showed last, beside this computer's
+   * The window opens on the GM it showed last, beside this computer's
    * own whether this program or a command runs it; never by itself on another.
    */
   private showLastShown(): void {
     const mode = this.mode;
-    const shown = this.firstMates.read().shown;
+    const shown = this.gms.read().shown;
     if (this.remoteOff() || this.options.headless || shown === OWN) return;
     if (mode?.kind !== "home" && mode?.kind !== "beside") return;
     mode.shown = { id: shown, view: this.linkFor(shown) };
@@ -281,7 +281,7 @@ export class Shell {
     return this.mode?.kind === "home" ? this.mode.core : null;
   }
 
-  /** The kept first mate the window shows, with its id, or null while it shows this computer's own. */
+  /** The kept GM the window shows, with its id, or null while it shows this computer's own. */
   private shownView(): { id: string; view: ViewBackend } | null {
     const mode = this.mode;
     if (mode?.kind === "view") return { id: mode.id, view: mode.view };
@@ -290,7 +290,7 @@ export class Shell {
   }
 
   /**
-   * Whether the window shows another first mate than this computer's own,
+   * Whether the window shows another GM than this computer's own,
    * which runs here or beside it in a command's program.
    */
   showsAnother(): boolean {
@@ -299,8 +299,8 @@ export class Shell {
   }
 
   /**
-   * This computer's own first mate's notifications (docs/view.md, "Several
-   * first mates"): while the window shows another, its window is not this
+   * This computer's own GM's notifications (docs/view.md, "Several
+   * GMs"): while the window shows another, its window is not this
    * one's, so it posts its cards as it does with no window in front, and a
    * click shows it again before its card opens.
    */
@@ -313,12 +313,12 @@ export class Shell {
         ...this.subtitleOf(OWN),
         opening: this.openerOf(OWN),
       }),
-    // The yes at this computer asks the person here whichever first mate the window shows (docs/managed-policy.md, "A yes on this computer").
+    // The yes at this computer asks the person here whichever GM the window shows (docs/managed-policy.md, "A yes on this computer").
     ask: (asked) => this.options.notifications.ask?.(asked) ?? null,
   };
 
   /**
-   * One kept first mate's notifications (docs/view.md, "Notifications"): the
+   * One kept GM's notifications (docs/view.md, "Notifications"): the
    * shown one's stay quiet while a window here has the focus, as ever; one
    * the window does not show posts with the window in front too, since its
    * window is not that one, and a click shows it before its card opens.
@@ -335,7 +335,7 @@ export class Shell {
   }
 
   /**
-   * What a notification's click does first: shows its first mate, when the
+   * What a notification's click does first: shows its GM, when the
    * window shows another then. It is read at the click, not when the card
    * posted, since the window may have switched between the two; it answers
    * whether the windows started over, false when nothing changed.
@@ -350,14 +350,13 @@ export class Shell {
     };
   }
 
-  /** Which first mate a notification is from, named while this computer keeps more than one. */
+  /** Which GM a notification is from, named while this computer keeps more than one. */
   private subtitleOf(id: string): { subtitle?: string } {
-    const list = this.firstMates.read();
+    const list = this.gms.read();
     if (list.entries.length + (list.own ? 1 : 0) < 2) return {};
     if (id === OWN) return { subtitle: this.ownName ?? HERE.This };
     const said = this.links.get(id)?.thisMac();
-    const name =
-      said?.role === "view" ? said.name : (this.firstMates.store(id).read()?.name ?? null);
+    const name = said?.role === "view" ? said.name : (this.gms.store(id).read()?.name ?? null);
     return name ? { subtitle: name } : {};
   }
 
@@ -379,10 +378,10 @@ export class Shell {
   }
 
   /**
-   * Control it from here, in this own window once the first mate its work
+   * Control it from here, in this own window once the GM its work
    * runs for turned its Can control back on (docs/view.md, "A computer that
    * cannot control"): the window follows that grant with no new link, even
-   * one it kept its own first mate beside, which a launch never adopts.
+   * one it kept its own GM beside, which a launch never adopts.
    */
   async controlFromHere(): Promise<boolean> {
     const joined = this.ownShown() && !this.switching ? this.workGrant.open(true) : null;
@@ -391,15 +390,15 @@ export class Shell {
     return this.show(PRIMARY);
   }
 
-  /** Whether this window shows this computer's own first mate, in a window of its own. */
+  /** Whether this window shows this computer's own GM, in a window of its own. */
   private ownShown(): boolean {
     return this.mode?.kind === "home" && !this.mode.shown && !this.options.headless;
   }
 
   /**
    * Stop, in Settings → General, beside a command (docs/run.md, "Quit and
-   * Stop"): its first mate and crew stop cleanly until the person starts
-   * HeyGM again. False where the window runs no first mate beside one.
+   * Stop"): its GM and studio stop cleanly until the person starts
+   * HeyGM again. False where the window runs no GM beside one.
    */
   stopCommand(): boolean {
     return this.mode?.kind === "beside" ? this.mode.beside.stop() : false;
@@ -407,8 +406,8 @@ export class Shell {
 
   /**
    * Whether this window's own Reset HeyGM runs here (docs/reset.md): as
-   * this computer's own first mate or beside its command. A view of another
-   * computer's first mate asks that computer first (`ResetAsk` "of-home").
+   * this computer's own GM or beside its command. A view of another
+   * computer's GM asks that computer first (`ResetAsk` "of-home").
    */
   resettable(): boolean {
     const mode = this.mode;
@@ -416,9 +415,9 @@ export class Shell {
   }
 
   /**
-   * Whether this window controls another computer's first mate, whose own
+   * Whether this window controls another computer's GM, whose own
    * reset its Reset HeyGM row asks before this computer resets itself
-   * (docs/reset.md, "From a computer that controls the first mate").
+   * (docs/reset.md, "From a computer that controls the GM").
    */
   controlsAnother(): boolean {
     return this.shownView() !== null;
@@ -426,7 +425,7 @@ export class Shell {
 
   /**
    * Reset HeyGM's last step before the app starts again: this
-   * computer's first mate stops - beside a command, whichever run holds
+   * computer's GM stops - beside a command, whichever run holds
    * the folder, with its starter let go for good - so nothing writes the
    * folder the next start wipes.
    */
@@ -437,7 +436,7 @@ export class Shell {
   /**
    * Start it here, on the notice over the window opened beside a command
    * that stopped (docs/run.md, "When the command stops"): the app starts
-   * again as this computer's own first mate. False when nothing offers it.
+   * again as this computer's own GM. False when nothing offers it.
    */
   startHere(): boolean {
     // A join under way stops no command it did not name, so none starts meanwhile.
@@ -464,7 +463,7 @@ export class Shell {
 
   /**
    * This program's own update is about to replace the copy and restart
-   * it: the first mate a command started ends with its crew's work saved
+   * it: the GM a command started ends with its studio's work saved
    * (docs/alpha.md, "Saving work before an update").
    */
   async updateReplacing(): Promise<void> {
@@ -496,20 +495,20 @@ export class Shell {
     }
     const shown = mode.kind === "view" ? null : mode.shown;
     // A panel reads the look as the window draws it, and asks the shown one only the rest.
-    if (shown && channel === "inf:settings:current")
+    if (shown && channel === "gm:settings:current")
       return (await settingsNowWithLook(
         rawArgs,
-        (rest) => shown.view.dispatch("inf:settings:current", [rest], viewer),
+        (rest) => shown.view.dispatch("gm:settings:current", [rest], viewer),
         (look) => this.dispatch(look, [], viewer),
       )) as InvokeResponse<C>;
     if (shown && !speech && !WINDOW_LOOK.has(channel))
       return shown.view.dispatch(channel, rawArgs, viewer);
-    if (shown && channel === "inf:shell:preferences")
+    if (shown && channel === "gm:shell:preferences")
       return this.preferences.get() as InvokeResponse<C>;
     if (mode.kind === "home")
       return mode.window
         ? mode.window.dispatch(channel, rawArgs, viewer)
-        : mode.core.dispatch(channel, rawArgs, { kind: "captain" }, viewer);
+        : mode.core.dispatch(channel, rawArgs, { kind: "person" }, viewer);
     if (mode.kind === "beside") return mode.beside.dispatch(channel, rawArgs, viewer);
     return mode.view.dispatch(channel, rawArgs, viewer);
   }
@@ -524,7 +523,7 @@ export class Shell {
         !this.switching && !this.remoteOff() && this.shownView()?.view === view
           ? this.thisMac()
           : null,
-      ask: (request) => view.dispatch("inf:admin-step:home", [request]),
+      ask: (request) => view.dispatch("gm:admin-step:home", [request]),
       ...(signal ? { signal } : {}),
     };
   }
@@ -550,7 +549,7 @@ export class Shell {
   }
 
   /**
-   * Leave (docs/view.md): tells one kept first mate's computer when it is in
+   * Leave (docs/view.md): tells one kept GM's computer when it is in
    * reach and forgets that one alone (`forget`) - the shown one, or `id`,
    * one the window shows or keeps a link to in the background. False when
    * it is not kept, or while a join or a switch is under way.
@@ -559,7 +558,7 @@ export class Shell {
     if (this.switching) return false;
     const shown = this.shownView();
     const leaving = id ?? shown?.id;
-    if (!leaving || !this.firstMates.kept().some((entry) => entry.id === leaving)) return false;
+    if (!leaving || !this.gms.kept().some((entry) => entry.id === leaving)) return false;
     const link = shown?.id === leaving ? shown.view : this.links.get(leaving);
     const said = link?.thisMac() ?? null;
     await link?.leave();
@@ -568,11 +567,11 @@ export class Shell {
   }
 
   /**
-   * Forgets one kept first mate, left here or removed there, and leaves every
-   * other kept first mate's grant as it was (docs/view.md, "Several first
-   * mates"). A window that showed it shows the most recently shown other,
-   * else this computer's own, else its own first launch. Leaving the first
-   * mate this computer runs work for stops that work, as it always has.
+   * Forgets one kept GM, left here or removed there, and leaves every
+   * other kept GM's grant as it was (docs/view.md, "Several
+   * GMs"). A window that showed it shows the most recently shown other,
+   * else this computer's own, else its own first launch. Leaving the
+   * GM this computer runs work for stops that work, as it always has.
    */
   private async forget(
     id: string,
@@ -583,8 +582,8 @@ export class Shell {
     const name =
       said?.role === "view"
         ? said.name
-        : ((said ? null : this.firstMates.store(id).read()?.name) ?? `the other ${COMPUTER.one}`);
-    const next = this.firstMates.leave(id, { name, reason, at: this.now() });
+        : ((said ? null : this.gms.store(id).read()?.name) ?? `the other ${COMPUTER.one}`);
+    const next = this.gms.leave(id, { name, reason, at: this.now() });
     const mode = this.mode;
     if ((mode?.kind === "home" || mode?.kind === "beside") && mode.shown?.id === id) {
       await this.switchTo(async () => {
@@ -606,36 +605,36 @@ export class Shell {
     }
     // One the window does not show goes with no start-over.
     this.dropLink(id);
-    this.tellFirstMates();
+    this.tellGms();
   }
 
-  /** Shows a kept first mate as `showFirstMate` does; false when it was refused. */
+  /** Shows a kept GM as `showGm` does; false when it was refused. */
   async show(id: string): Promise<boolean> {
-    return (await this.showFirstMate(id)).shown;
+    return (await this.showGm(id)).shown;
   }
 
   /**
-   * Shows another kept first mate, or this computer's own (docs/view.md,
-   * "Several first mates"): the shown link goes to the background, the list
+   * Shows another kept GM, or this computer's own (docs/view.md,
+   * "Several GMs"): the shown link goes to the background, the list
    * keeps the choice, and the window starts over on the one chosen, over the
-   * link already open to it. This computer's own first mate never stops,
+   * link already open to it. This computer's own GM never stops,
    * whether this program or a command runs it. A refusal says why: `busy`
    * while the app starts or a join or another switch is under way,
    * `not-kept` for one this computer no longer keeps, or
    * `remote-access-disabled` when policy forbids the remote view.
    */
-  async showFirstMate(id: string): Promise<ShowFirstMateAnswer> {
+  async showGm(id: string): Promise<ShowGmAnswer> {
     if (id !== OWN && this.remoteOff()) return { shown: false, refused: "remote-access-disabled" };
     const mode = this.mode;
     if (this.switching || !mode) return { shown: false, refused: "busy" };
     const current = this.shownView()?.id ?? OWN;
     if (id === current) return { shown: true };
-    if (!this.firstMates.show(id, this.now())) return { shown: false, refused: "not-kept" };
+    if (!this.gms.show(id, this.now())) return { shown: false, refused: "not-kept" };
     await this.showNow(id);
     return { shown: true };
   }
 
-  /** Switches the window to a kept first mate, or this computer's own, as `show` and a join do. */
+  /** Switches the window to a kept GM, or this computer's own, as `show` and a join do. */
   private showNow(id: string): Promise<void> {
     const mode = this.mode;
     if (mode?.kind === "home" || mode?.kind === "beside")
@@ -660,8 +659,8 @@ export class Shell {
   }
 
   /**
-   * The link to one kept first mate, opened the first time it is asked for
-   * and kept after (docs/view.md, "Several first mates"): showing one already
+   * The link to one kept GM, opened the first time it is asked for
+   * and kept after (docs/view.md, "Several GMs"): showing one already
    * connected needs no new dial. `shown` says whether the window shows it.
    */
   private linkFor(id: string, shown = true): ViewBackend {
@@ -681,27 +680,27 @@ export class Shell {
   }
 
   /**
-   * Opens a link to each kept first mate that has none, as the app starts
-   * and after a join that began again from one first mate, the window
+   * Opens a link to each kept GM that has none, as the app starts
+   * and after a join that began again from one GM, the window
    * opened beside a command included. A run with no window shows no other
-   * first mate and keeps none.
+   * GM and keeps none.
    */
   private openLinks(): void {
     const mode = this.mode;
     if (this.remoteOff() || this.options.headless || !mode) return;
     const shown = this.shownView()?.id;
-    for (const { id } of this.firstMates.kept())
+    for (const { id } of this.gms.kept())
       if (id !== shown && !this.links.has(id)) this.linkFor(id, false);
-    this.tellFirstMates();
+    this.tellGms();
   }
 
-  /** A link the window no longer shows: its first mate hears the window is not in front. */
+  /** A link the window no longer shows: its GM hears the window is not in front. */
   private toBackground(link: ViewBackend): void {
     link.showing(false);
     link.front(false);
   }
 
-  /** Ends one kept first mate's link, for Leave, a removal, or this app stopping. */
+  /** Ends one kept GM's link, for Leave, a removal, or this app stopping. */
   private dropLink(id: string): void {
     this.links.get(id)?.dispose();
     this.links.delete(id);
@@ -713,12 +712,12 @@ export class Shell {
   }
 
   /**
-   * Whether a kept first mate the window does not show answers from here, as its own link says
-   * (docs/view.md, "Several first mates"): `checking` while it dials, `answers` once welcomed,
+   * Whether a kept GM the window does not show answers from here, as its own link says
+   * (docs/view.md, "Several GMs"): `checking` while it dials, `answers` once welcomed,
    * `not-answering` after it lost it, `cannot-control` from its refusal of this computer's control
    * until it lets the link in again (retries included) or once the work hears control is off there.
    */
-  private reachOf(id: string, workSaysOff = false): FirstMateReach {
+  private reachOf(id: string, workSaysOff = false): GmReach {
     const said = this.links.get(id)?.thisMac();
     if (workSaysOff || (said?.role === "view" && said.controlOff)) return "cannot-control";
     if (said?.role !== "view" || said.contact === "reaching") return "checking";
@@ -727,13 +726,13 @@ export class Shell {
 
   /**
    * Take over on a row the window does not show (docs/view.md, "A computer that cannot
-   * control"): its link's offer, only for the first mate this computer runs work for, once
+   * control"): its link's offer, only for the GM this computer runs work for, once
    * its link heard control refused or the work hears control is off there, as Switch hides.
    */
   private rowTakeOver(id: string): TakeOverOffer | undefined {
-    const kept = this.firstMates.kept();
+    const kept = this.gms.kept();
     const working = runsWorkFor(
-      this.firstMates.read(),
+      this.gms.read(),
       (each) => kept.find((entry) => entry.id === each)?.record.grant.kind ?? null,
     );
     // `working` holds only PRIMARY, whose offer `keptMac` keeps as it is.
@@ -744,14 +743,14 @@ export class Shell {
   }
 
   /**
-   * Each kept first mate, as the switcher and Settings → Devices list them
-   * (docs/view.md, "Several first mates"): this computer's own first, where
+   * Each kept GM, as the switcher and Settings → Devices list them
+   * (docs/view.md, "Several GMs"): this computer's own first, where
    * it hosts one, then each kept one with how its link answers now.
    */
-  firstMatesView(): FirstMatesView {
-    const list = this.firstMates.read();
+  gmsView(): GmsView {
+    const list = this.gms.read();
     const shown = this.shownView()?.id ?? OWN;
-    const rows: FirstMatesView["rows"] = [];
+    const rows: GmsView["rows"] = [];
     if (list.own)
       rows.push({
         id: OWN,
@@ -761,7 +760,7 @@ export class Shell {
         runsWork: false,
         listedAsWork: false,
       });
-    const kept = this.firstMates.kept();
+    const kept = this.gms.kept();
     const working = runsWorkFor(
       list,
       (id) => kept.find((each) => each.id === id)?.record.grant.kind ?? null,
@@ -781,7 +780,7 @@ export class Shell {
     return {
       shown,
       rows,
-      // `joinable` holds as this computer's own first mate and beside a command its starter
+      // `joinable` holds as this computer's own GM and beside a command its starter
       // owns, which `joinAt` accepts too (outside report #1012).
       joinsByAddress:
         this.joins.joinable() || (this.mode?.kind === "view" && this.options.signIn !== undefined),
@@ -789,14 +788,14 @@ export class Shell {
     };
   }
 
-  /** The list as `firstMatesView` says it, with whether a join keeps the others read again now. */
-  async readFirstMates(): Promise<FirstMatesView> {
+  /** The list as `gmsView` says it, with whether a join keeps the others read again now. */
+  async readGms(): Promise<GmsView> {
     this.keepsNow = await this.joins.keepsOthers();
-    return this.firstMatesView();
+    return this.gmsView();
   }
 
-  private tellFirstMates(): void {
-    this.options.broadcast("inf:devices:first-mates", this.firstMatesView());
+  private tellGms(): void {
+    this.options.broadcast("gm:devices:gms", this.gmsView());
   }
 
   private async readOwnName(): Promise<void> {
@@ -805,13 +804,13 @@ export class Shell {
     } catch {
       return;
     }
-    this.tellFirstMates();
+    this.tellGms();
   }
 
   /**
-   * A kept first mate's state as the window reads it: one this computer only
+   * A kept GM's state as the window reads it: one this computer only
    * controls offers neither its work notice nor Take over, which stay with
-   * the first mate this computer runs work for (docs/view.md, "Several first mates").
+   * the GM this computer runs work for (docs/view.md, "Several GMs").
    */
   private keptMac(id: string, mac: ThisMac): ThisMac {
     if (id === PRIMARY || mac.role !== "view") return mac;
@@ -819,7 +818,7 @@ export class Shell {
     return { ...rest, runsWork: false };
   }
 
-  /** The window's look: this computer's own first mate's, with the shown one's panels switch. */
+  /** The window's look: this computer's own GM's, with the shown one's panels switch. */
   private followLook(): void {
     const mode = this.mode;
     if (mode?.kind !== "home" && mode?.kind !== "beside") return;
@@ -828,7 +827,7 @@ export class Shell {
   }
 
   /**
-   * Whether the command's first mate hears the window is in front: only
+   * Whether the command's GM hears the window is in front: only
    * while the window shows it, as only the shown link is told so (docs/view.md,
    * "The links in the background").
    */
@@ -838,23 +837,23 @@ export class Shell {
   }
 
   /**
-   * Take over: this Mac becomes the first mate's computer from the copy it
+   * Take over: this Mac becomes the GM's computer from the copy it
    * keeps, while that computer is out of reach (docs/devices.md, "Taking
-   * over"). On success the window starts over as its own first mate.
+   * over"). On success the window starts over as its own GM.
    */
-  async takeOver(firstMate?: string): Promise<{ ok: boolean; text: string }> {
+  async takeOver(gm?: string): Promise<{ ok: boolean; text: string }> {
     // Taking over is another computer's work, beside the window that asks.
     if (this.remoteOff() || this.workOff()) return { ok: false, text: this.refusal() };
     const refused = { ok: false, text: "This Mac cannot take over now." };
     if (this.switching) return refused;
     const shown = this.shownView();
-    if (firstMate !== undefined && firstMate !== shown?.id) {
-      // From a row: only where that row offers it, so only the first mate this computer runs work for.
-      const link = this.links.get(firstMate);
-      return link && this.rowTakeOver(firstMate) ? link.takeOver() : refused;
+    if (gm !== undefined && gm !== shown?.id) {
+      // From a row: only where that row offers it, so only the GM this computer runs work for.
+      const link = this.links.get(gm);
+      return link && this.rowTakeOver(gm) ? link.takeOver() : refused;
     }
     const mode = this.mode;
-    // Take over stays with the first mate this computer runs work for.
+    // Take over stays with the GM this computer runs work for.
     if (mode?.kind !== "view" || mode.id !== PRIMARY) return refused;
     return mode.view.takeOver();
   }
@@ -880,10 +879,10 @@ export class Shell {
   }
 
   /**
-   * A window of this program came to the front or left it. A first mate in
+   * A window of this program came to the front or left it. A GM in
    * this same program sees its own windows; one a command started, or one
    * on another Mac, hears it, so it pushes no card to a phone meanwhile
-   * (docs/phone-push.md). Kept here for the next first mate this window follows.
+   * (docs/phone-push.md). Kept here for the next GM this window follows.
    * A window whose work could not start checks it again as it comes back to
    * the front, so a trip to System Settings clears its notice
    * (docs/view.md, "Setting its work up again").
@@ -891,10 +890,10 @@ export class Shell {
   windowFront(inFront: boolean): void {
     this.inFront = inFront;
     // What the work last heard of this computer's Can control is read again as the window comes forward.
-    if (inFront && this.ownShown()) this.options.broadcast("inf:devices:this-mac", this.thisMac());
+    if (inFront && this.ownShown()) this.options.broadcast("gm:devices:this-mac", this.thisMac());
     this.besideFront();
     this.attendance?.front(inFront);
-    // Only the shown first mate's window is this one: every other kept one's stays out of the front.
+    // Only the shown GM's window is this one: every other kept one's stays out of the front.
     if (this.mode?.kind === "home" || this.mode?.kind === "beside")
       this.mode.shown?.view.front(inFront);
     if (this.mode?.kind === "view") {
@@ -907,15 +906,15 @@ export class Shell {
   }
 
   /**
-   * Whether someone is at this computer changed (./attendance.ts): a first
-   * mate in this program takes it from here, and one a command started, or
+   * Whether someone is at this computer changed (./attendance.ts): a
+   * GM in this program takes it from here, and one a command started, or
    * one on another Mac, hears it (docs/phone-push.md, "When the computer sends").
    */
   private tellHere(here: boolean): void {
     const mode = this.mode;
     if (mode?.kind === "home") mode.core.services.someoneHere.own(here);
     if (mode?.kind === "beside") mode.beside.here(here);
-    // Every kept first mate's link, shown or not: someone here sees its cards here either way.
+    // Every kept GM's link, shown or not: someone here sees its cards here either way.
     for (const link of this.links.values()) link.here(here);
   }
 
@@ -963,35 +962,35 @@ export class Shell {
           view.pictures.libraryPiece(fileName, offset, length),
       };
     }
-    if (mode?.kind === "beside") return { root: mode.beside.crewmatesDir() };
-    return { root: mode?.kind === "home" ? mode.core.paths.crewmatesDir : "" };
+    if (mode?.kind === "beside") return { root: mode.beside.helpersDir() };
+    return { root: mode?.kind === "home" ? mode.core.paths.helpersDir : "" };
   }
 
   /**
-   * A panel's built files, its own or one the captain added, as the first
-   * mate answers them: asked the way every core request is, so the window
-   * on the first mate's own computer, the window opened beside a first mate
+   * A panel's built files, its own or one the person added, as the
+   * GM answers them: asked the way every core request is, so the window
+   * on the GM's own computer, the window opened beside a GM
    * a command started and a window on another computer draw the same panel
    * (docs/view.md, "Panels in every window").
    */
   panelFiles(request: PanelFilesRequest): Promise<PanelFiles> {
-    return this.dispatch("inf:plugins:files", [request]);
+    return this.dispatch("gm:plugins:files", [request]);
   }
 
   /**
-   * The first mate's panel library at the version a panel's files were
+   * The GM's panel library at the version a panel's files were
    * built for, asked as a phone asks it, for a window on another version
-   * (docs/view.md, "Panels in every window"). Null when the first mate is
+   * (docs/view.md, "Panels in every window"). Null when the GM is
    * not on that version.
    */
   panelLibrary(version: string): Promise<PanelLibrary> {
-    return this.dispatch("inf:plugins:library", [{ version }]);
+    return this.dispatch("gm:plugins:library", [{ version }]);
   }
 
   /** Stops whatever this app is running, for a quit. */
   async dispose(): Promise<void> {
     this.stopPolicy?.();
-    // A start still going on finishes first, so its first mate is stopped too.
+    // A start still going on finishes first, so its GM is stopped too.
     await this.home.homing;
     await this.switching;
     const mode = this.mode;
@@ -1024,7 +1023,7 @@ export class Shell {
   private async becomeBeside(options: BesideOptions): Promise<void> {
     const beside = new BesideWindow({
       beside: options,
-      // As this program's own first mate's: kept out of the window while it shows another.
+      // As this program's own GM's: kept out of the window while it shows another.
       broadcast: (channel, payload) => this.ownPush(channel, payload),
       notifications: this.ownNotifications,
       updates: this.options.updates,
@@ -1037,7 +1036,7 @@ export class Shell {
       linkBack: () => this.linkBackHere(),
       restartWindows: this.options.restartWindows,
       changed: () => {
-        if (!this.showsAnother()) this.options.broadcast("inf:devices:this-mac", this.thisMac());
+        if (!this.showsAnother()) this.options.broadcast("gm:devices:this-mac", this.thisMac());
       },
       ...(this.options.localWindow ? { localWindow: this.options.localWindow } : {}),
       phoneActed: () => this.attendance?.phoneActed(),
@@ -1051,51 +1050,51 @@ export class Shell {
   }
 
   /**
-   * A push from this computer's own first mate to the windows. While another
-   * first mate is shown, the windows show only that one (docs/view.md,
-   * "Several first mates"): what the own first mate pushes about its work
-   * stays out of them, and its cards reach the captain as notifications
+   * A push from this computer's own GM to the windows. While another
+   * GM is shown, the windows show only that one (docs/view.md,
+   * "Several GMs"): what the own GM pushes about its work
+   * stays out of them, and its cards reach the person as notifications
    * instead (`ownNotifications`). Its look still reaches them, as the look
    * is this computer's own.
    */
   private ownPush(channel: PushChannel, payload: unknown): void {
-    if (this.showsAnother() && FIRST_MATE_PUSHES.has(channel)) return;
+    if (this.showsAnother() && GM_PUSHES.has(channel)) return;
     this.options.broadcast(channel, this.windowPush(channel, payload));
   }
 
   /**
-   * Beside this computer's own first mate, the window's look is `OwnLookOver`'s
-   * whichever pushed one: the shown first mate's link keeps a look of its own
-   * the window never wears (docs/view.md, "Several first mates").
+   * Beside this computer's own GM, the window's look is `OwnLookOver`'s
+   * whichever pushed one: the shown GM's link keeps a look of its own
+   * the window never wears (docs/view.md, "Several GMs").
    */
   private windowPush(channel: PushChannel, payload: unknown): unknown {
-    const ours = channel === "inf:shell:preferences" && this.showsAnother();
+    const ours = channel === "gm:shell:preferences" && this.showsAnother();
     return ours ? this.preferences.get() : payload;
   }
 
   /** The window here reads everything again, as a view does after a gap. */
   private readAgainHere(): void {
     this.homeCaughtUp += 1;
-    // The shown first mate's window reads from its own link, which says when it reads again.
+    // The shown GM's window reads from its own link, which says when it reads again.
     if (this.showsAnother()) return;
-    this.options.broadcast("inf:devices:this-mac", this.thisMac());
+    this.options.broadcast("gm:devices:this-mac", this.thisMac());
   }
 
   /** The window's link came back after a drop: it asks what it read only once again. */
   private linkBackHere(): void {
     this.homeLinkBack += 1;
     if (this.showsAnother()) return;
-    this.options.broadcast("inf:devices:this-mac", this.thisMac());
+    this.options.broadcast("gm:devices:this-mac", this.thisMac());
   }
 
   /**
-   * A link to one kept first mate (docs/view.md, "Several first mates"). Only
+   * A link to one kept GM (docs/view.md, "Several GMs"). Only
    * the top entry, the one this computer may run work for, dials over its
    * work's SSH route, folds with its work's entry, checks its work and
    * follows a move here; every other one this computer only controls. The
-   * look is the folder's top one, which every kept first mate shares. One
+   * look is the folder's top one, which every kept GM shares. One
    * the window does not show (`background`) reaches no window: its pushes
-   * stay out, its cards notify, and its first mate hears the window is not
+   * stay out, its cards notify, and its GM hears the window is not
    * in front (docs/view.md, "Notifications").
    */
   private makeView(
@@ -1106,7 +1105,7 @@ export class Shell {
     }: { background?: boolean; carriedOn?: { at: number; from: ViewBackend } } = {},
   ): ViewBackend {
     if (this.remoteOff()) throw new Error(this.refusal());
-    const store = this.firstMates.store(id);
+    const store = this.gms.store(id);
     const record = store.read();
     if (!record) throw new Error(`This app has joined no other ${COMPUTER.one}.`);
     const primary = id === PRIMARY;
@@ -1130,7 +1129,7 @@ export class Shell {
       lookStore: this.options.joined,
       record,
       ...(workDir ? { workDir } : {}),
-      // Only the shown first mate's pushes reach the window.
+      // Only the shown GM's pushes reach the window.
       broadcast: (channel, payload) => {
         if (this.shownView()?.view === view)
           this.options.broadcast(channel, this.windowPush(channel, payload));
@@ -1139,7 +1138,7 @@ export class Shell {
       ...(background ? { background } : {}),
       onThisMac: (thisMac) => {
         if (this.shownView()?.view === view)
-          this.options.broadcast("inf:devices:this-mac", this.keptMac(id, thisMac));
+          this.options.broadcast("gm:devices:this-mac", this.keptMac(id, thisMac));
         else this.reachChanged(id);
       },
       onRemoved: () => void this.removedThere(id, view),
@@ -1174,12 +1173,12 @@ export class Shell {
       },
       ...(this.options.keyReminders ? { keyReminders: this.options.keyReminders } : {}),
       dictation: async (channel, args) => {
-        if (channel !== "inf:voice:ensure-model") return this.dispatch(channel, args);
+        if (channel !== "gm:voice:ensure-model") return this.dispatch(channel, args);
         // The weight download can outlast the window answer wait. Acknowledge
         // its start; only a status read can confirm readiness.
         const request = parseInvokeRequest(channel, args);
         void this.dispatch(channel, request).catch((error: unknown) =>
-          console.warn(`[voice] Download requested by the first mate failed: ${String(error)}`),
+          console.warn(`[voice] Download requested by the GM failed: ${String(error)}`),
         );
         return { ok: true };
       },
@@ -1192,17 +1191,17 @@ export class Shell {
     return view;
   }
 
-  /** A kept first mate the window does not show answers now, or no longer: the list is pushed again. */
+  /** A kept GM the window does not show answers now, or no longer: the list is pushed again. */
   private reachChanged(id: string): void {
     if (!this.links.has(id)) return;
     // A row's Take over changes without its reach, as its copy, goodbye or answer moves.
     const reach = `${this.reachOf(id)} ${JSON.stringify(this.rowTakeOver(id) ?? null)}`;
     if (this.reachTold.get(id) === reach) return;
     this.reachTold.set(id, reach);
-    this.tellFirstMates();
+    this.tellGms();
   }
 
-  /** The window as a view of one kept first mate, on a computer with no first mate of its own. */
+  /** The window as a view of one kept GM, on a computer with no GM of its own. */
   private async becomeView(
     id: string = PRIMARY,
     carriedOn?: { at: number; from: ViewBackend },
@@ -1294,7 +1293,7 @@ export class Shell {
   }
 
   /**
-   * The other Mac removed this one: that first mate alone is forgotten, as
+   * The other Mac removed this one: that GM alone is forgotten, as
    * Leave forgets it (`forget`), saying so, whether the window shows it or
    * its link was kept in the background - unless this Mac's work still runs
    * for that same home as another entry, when it carries on as that one at
@@ -1327,7 +1326,7 @@ export class Shell {
           this.makeView(PRIMARY, { background: true, carriedOn: { at, from: view } }),
         );
         view.dispose();
-        this.tellFirstMates();
+        this.tellGms();
         return;
       }
       // The same home with the same record: the windows stay as they are,
@@ -1344,8 +1343,8 @@ export class Shell {
 
   /**
    * Opens the home whose grant was just kept, stopping this computer's own
-   * first mate, or beside a command only the run `owned` (none for null). The grant is kept
-   * already, so a first mate that does not stop cleanly still leaves the
+   * GM, or beside a command only the run `owned` (none for null). The grant is kept
+   * already, so a GM that does not stop cleanly still leaves the
    * window that home's view, the role a restart would give it.
    */
   private switchToView(owned?: OwnedRun | null): Promise<void> {
@@ -1356,7 +1355,7 @@ export class Shell {
       await this.home
         .stopHome(owned)
         .catch((error: unknown) =>
-          console.warn(`[shell] the first mate here did not stop cleanly: ${String(error)}`),
+          console.warn(`[shell] the GM here did not stop cleanly: ${String(error)}`),
         );
       await this.becomeView();
       this.openLinks();

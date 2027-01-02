@@ -1,11 +1,11 @@
 /**
- * INF-16179's goal: "A validation write's reviewer clearance and the captain's approval survive a
+ * An earlier task's goal: "A validation write's reviewer clearance and the person's approval survive a
  * new commit or scenario revision that leaves the write's request, body and scenario unchanged, so
- * the captain is not asked again." On INF-16040 the captain approved the same two GitHub
+ * the person is not asked again." On an earlier task the person approved the same two GitHub
  * environment writes four times, because an unrelated commit and then a rewording of another
- * scenario each voided the clearance and the click. This case drives a real CrewSupervisor through
- * the crew harness (tests/helpers/crewHarness.ts): the builder's report, the reviewer's typed
- * review, the captain's click on the builder's card and the forge write gate.
+ * scenario each voided the clearance and the click. This case drives a real StudioSupervisor through
+ * the studio harness (tests/helpers/studioHarness.ts): the builder's report, the reviewer's typed
+ * review, the person's click on the builder's card and the forge write gate.
  */
 
 import { execFileSync } from "node:child_process";
@@ -13,20 +13,20 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  createEnvironment,
+  environmentScopeScenario,
+  replayAgentsScenario,
+} from "../../../tests/helpers/liveValidation";
+import {
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   reviewTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
-import {
-  createEnvironment,
-  environmentScopeScenario,
-  replayAgentsScenario,
-} from "../../../tests/helpers/liveValidation";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -35,7 +35,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const CLEAR = {
   code: "clear",
@@ -50,10 +50,10 @@ const CLEAR = {
  * repository's first commit, and its reviewer, which cleared the code and the write there.
  */
 async function writeClearedAtFirstCommit(repo: ReturnType<typeof gitRepo>) {
-  const builder = fakeCrewmate();
-  const reviewer = fakeCrewmate();
+  const builder = fakeHelper();
+  const reviewer = fakeHelper();
   const { supervisor, tasks, repos, workspace, specs } = setup(builder, {
-    crewmates: [reviewer],
+    helpers: [reviewer],
   });
   const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
   repos.configure(view.id, { delivery: "direct-pr" });
@@ -121,8 +121,8 @@ async function writeClearedAtFirstCommit(repo: ReturnType<typeof gitRepo>) {
   };
 }
 
-describe("INF-16179: an approved validation write carries across changes that leave it alone", () => {
-  it("counts the captain's click after a new commit and another check's rewording, and sends once the code there is cleared", async () => {
+describe("an approved validation write carries across changes that leave it alone", () => {
+  it("counts the person's click after a new commit and another check's rewording, and sends once the code there is cleared", async () => {
     const repo = gitRepo();
     try {
       const {
@@ -190,7 +190,7 @@ describe("INF-16179: an approved validation write carries across changes that le
         supervisor.reportIntake.consumeValidationEffect(taskId, request.id, request.forgeWrite),
       ).rejects.toThrow(`code at the current version ${later}`);
       expect(permission()?.state).toBe("approved");
-      await supervisor.steer.steerCrewmate(reviewId, "Review the fix at its new version.");
+      await supervisor.steer.steerHelper(reviewId, "Review the fix at its new version.");
       await tick();
       expect(tasks.get(reviewId)?.delivery?.validationAssignment?.head).toBe(later);
       await reviewTurn(
@@ -231,7 +231,7 @@ describe("INF-16179: an approved validation write carries across changes that le
         commitFix,
       } = await writeClearedAtFirstCommit(repo);
       const later = commitFix();
-      await supervisor.steer.steerCrewmate(reviewId, "Review the fix at its new version.");
+      await supervisor.steer.steerHelper(reviewId, "Review the fix at its new version.");
       await tick();
       const assignment = () => tasks.get(reviewId)?.delivery?.validationAssignment;
       expect(assignment()).toMatchObject({ head: later, revision: 0 });

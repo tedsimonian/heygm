@@ -4,28 +4,28 @@ import type { PanelMoveResult, PanelTasks } from "@shared/personal/contracts";
 import { z } from "zod";
 
 /**
- * Moving the captain's tasks from a panel, the host's side (FI3-1014
+ * Moving the person's tasks from a panel, the host's side (an earlier task
  * piece 4; docs/ui-plugins.md "A panel's cards"): `PanelProps.tasks`, for a
  * panel whose manifest asks for `moves` - and, for one from elsewhere, that
- * the captain agreed to when he added it (the captain's answer on FI3-1014:
+ * the person agreed to when he added it (the person's answer on an earlier task:
  * "Asked for once, agreed when you add it, then each move on your click or
  * key").
  *
  * A move is one of the six the task record's own buttons and the task
- * board make, and runs the same `inf:task:run` with the same write-time
- * checks, so it lands on the task's record as the captain's own, naming
+ * board make, and runs the same `gm:task:run` with the same write-time
+ * checks, so it lands on the task's record as the person's own, naming
  * the panel it came from. It counts only from his own click or key in that
  * page (`gate`); one made otherwise writes nothing and says so. Merge and
  * discard are never moves: they stay on the task's own card. A pin
- * (`tasks.pin`, INF-3127) rides the same grant and the same gate: a fact
+ * (`tasks.pin`) rides the same grant and the same gate: a fact
  * on the task's record, not a move, written only on his click or key.
  */
 
-/** The id a panel's or a card's frame moves a task through (`inf.action`). */
+/** The id a panel's or a card's frame moves a task through (`gm.action`). */
 export const PANEL_TASKS_ACTIONS = ["tasks.run", "tasks.pin"] as const;
 
 /**
- * Why a move made without the captain's click or key wrote nothing: worded
+ * Why a move made without the person's click or key wrote nothing: worded
  * when it is answered, as `m.panelMoveNotAsked()`; this is those words as the
  * process speaks them when the module loads, for the tests that read them.
  */
@@ -36,7 +36,7 @@ const pinSchema = z.strictObject({
   pinned: z.boolean(),
 });
 
-/** What `inf:task:pin` needs from the window: a task's pin, from the panel the captain pressed it in. */
+/** What `gm:task:pin` needs from the window: a task's pin, from the panel the person pressed it in. */
 export type TaskPinner = (
   taskId: string,
   pinned: boolean,
@@ -52,7 +52,7 @@ const runSchema = z.strictObject({
   review: dropTaskReviewSchema.optional(),
 });
 
-/** What `inf:task:run` needs from the window: the task record's one way to move a task. */
+/** What `gm:task:run` needs from the window: the task record's one way to move a task. */
 export type TaskRunner = (
   taskId: string,
   op: z.infer<typeof taskLifecycleOpSchema>,
@@ -77,7 +77,7 @@ export function panelTasks(
   pin: TaskPinner = pinForReal,
 ): PanelTasks {
   return {
-    // A pin is checked and gated as a move is (INF-3127): only the captain's
+    // A pin is checked and gated as a move is: only the person's
     // own click or key in this page writes it, naming the panel.
     pin: async (taskId, pinned) => {
       const parsed = pinSchema.safeParse({ taskId, pinned });

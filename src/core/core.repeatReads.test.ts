@@ -30,10 +30,10 @@ function card(id: string, taskId: string, title: string): Card {
   return {
     id,
     taskId,
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title,
-    meta: "crewmate",
+    meta: "helper",
     body: `<p>${title}.</p>`,
     actions: [],
     status: "ready",
@@ -52,7 +52,7 @@ function seedRecord(dir: string): void {
   tasks.capture.closeAsk("closed-ask", "closed");
   tasks.note("closed", "Removed the two duplicate steps.", { news: false });
   cards.upsert(card("closed-card", "closed", "The checklist is trimmed"));
-  cards.appendMessage({ cardId: "closed-card", who: "captain", text: "Looks good." });
+  cards.appendMessage({ cardId: "closed-card", who: "person", text: "Looks good." });
   cards.resolve("closed-card", "merge");
   tasks.capture.markAnswered("closed-ask", "closed-card");
   tasks.close("closed", { status: "done", reason: "merged", actor: "host" });
@@ -60,7 +60,7 @@ function seedRecord(dir: string): void {
   seedTask(tasks, { id: "upload", title: "Fix the upload retry", status: "idle" });
   tasks.note("upload", "Found the retry that never waits.", { news: false });
   cards.upsert(card("upload-card", "upload", "Which retry limit should stay"));
-  cards.appendMessage({ cardId: "upload-card", who: "captain", text: "Keep three." });
+  cards.appendMessage({ cardId: "upload-card", who: "person", text: "Keep three." });
 
   seedTask(tasks, { id: "plan", title: "Ship the export plan", status: "idle" });
   for (const part of ["export", "import"]) {
@@ -85,7 +85,7 @@ function seedRecord(dir: string): void {
 
 // Outside issue #2091: on a large record, every repeated task-detail read and
 // the ready sweep's approval query prepared its SQLite statements again, and
-// SQLite's prepare took a fifth to three fifths of each read (INF-15502's lab). Count
+// SQLite's prepare took a fifth to three fifths of each read (an earlier task's lab). Count
 // the statements a repeated read prepares, not its time, and read different
 // tasks and a new row through the same statements so reuse never returns an
 // old result or binding.

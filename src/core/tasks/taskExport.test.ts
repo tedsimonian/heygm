@@ -64,37 +64,37 @@ function populated() {
     repoId: null,
     parentId: "b",
     startPolicy: "on-request",
-    gate: { kind: "captain", ref: "card-1", reason: "parked" },
+    gate: { kind: "person", ref: "card-1", reason: "parked" },
   });
   tick();
   tasks.starts.dispatch("a", {
-    workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "fm/a" },
+    workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "heygm/a" },
     accountId: "acct_1",
     assignee: "helper 1",
     model: { provider: "openai", id: "gpt-5" },
   });
   tick();
-  tasks.turns.setSessionFile("a", "/ud/crewmates/a/sessions/s.jsonl");
+  tasks.turns.setSessionFile("a", "/ud/helpers/a/sessions/s.jsonl");
   tick();
   tasks.capture.openAsk({
     id: "turn-1",
     text: "how is a going?",
     images: [{ mimeType: "image/png" }],
   });
-  tasks.capture.attachAsk("turn-1", "a", "tool:steer_crewmate");
+  tasks.capture.attachAsk("turn-1", "a", "tool:steer_helper");
   tasks.capture.closeAsk("turn-1", "closed");
   tick();
   tasks.turns.recordReport("a", { text: "Done the thing. Details follow." });
   tick();
   tasks.noteProgress("a", "halfway");
   tick();
-  tasks.graph.link("c", "a", "related", "firstmate");
+  tasks.graph.link("c", "a", "related", "gm");
   tick();
-  // A pin rides the task's line (INF-3127).
-  tasks.setPinned("b", true, { actor: "captain" });
+  // A pin rides the task's line.
+  tasks.setPinned("b", true, { actor: "person" });
   tick();
   // A short title rides the task's line (docs/task-record.md, "A task's short title").
-  tasks.updateFields("b", { shortTitle: "Gauge fix" }, "firstmate");
+  tasks.updateFields("b", { shortTitle: "Gauge fix" }, "gm");
   tick();
   seedDelivery(
     tasks,
@@ -106,7 +106,7 @@ function populated() {
   tasks.close("a", {
     status: "done",
     reason: "landed",
-    actor: "captain",
+    actor: "person",
     delivery: { landedMode: "fast-forward" },
   });
   tick();
@@ -142,7 +142,7 @@ describe("the task export (task-system P5)", () => {
     expect(exported.length).toBe(1 + 2 + 6 + 2 + 1 + (header.counts as { events: number }).events);
 
     const bundle = parseTaskExport(exported.join("\n"));
-    // An export Firstmate 3000 wrote before the HeyGM rename reads the same.
+    // An export GM 3000 wrote before the HeyGM rename reads the same.
     const older = exported.join("\n").replace(TASK_EXPORT_FORMAT, "fm3000-tasks/1");
     expect(parseTaskExport(older).tasks).toEqual(bundle.tasks);
     expect(bundle.tasks.find((task) => task.id === "a")).toMatchObject({
@@ -150,7 +150,7 @@ describe("the task export (task-system P5)", () => {
       status: "done",
       closedReason: "landed",
       workspaceState: "removed",
-      sessionFile: "/ud/crewmates/a/sessions/s.jsonl",
+      sessionFile: "/ud/helpers/a/sessions/s.jsonl",
       delivery: { mode: "direct-pr", prUrl: "https://x/pr/1", landedMode: "fast-forward" },
       intent: { goal: "The meter ships", userWords: "ship the meter" },
       // The record carries why it routed where it did, not just the tier.
@@ -198,7 +198,7 @@ describe("the task export (task-system P5)", () => {
     expect(next.key).toBe("NIA-4");
   });
 
-  // INF-5005: a project a move combined into another keeps where it went
+  // A project a move combined into another keeps where it went
   // through an export and a reload, so its reserved key still says so.
   it("carries a removed project's combined destination through an export and a reload", () => {
     const source = populated();
@@ -230,7 +230,7 @@ describe("the task export (task-system P5)", () => {
     ).not.toHaveProperty("combinedInto");
   });
 
-  // INF-1288 piece 3, the captain's "Remove the two fields nothing reads":
+  // The person's "Remove the two fields nothing reads":
   // an export an older build wrote still carries them.
   it("imports an older build's export with its retired fields, and exports it again without them", () => {
     const exported = exportTaskRecords(populated().tasks, 5_000);
@@ -283,7 +283,7 @@ describe("the task export (task-system P5)", () => {
     expect(target.list()).toEqual([]);
   });
 
-  // Pinned before the task service splits into its owners (INF-2625's plan,
+  // Pinned before the task service splits into its owners (a plan,
   // the task service row): every reference the bundle names must resolve,
   // and a refusal writes nothing.
   it("refuses every reference it cannot resolve, before writing", () => {

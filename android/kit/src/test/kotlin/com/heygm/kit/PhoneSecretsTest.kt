@@ -119,7 +119,7 @@ class PhoneSecretsTest {
                 val home = Home(requests.map(::row), listOf(PhoneDecision.rowsFormat))
                 val (secrets, key) = enrolled(home)
                 val answers = requests.zip(boxes).mapNotNull { (request, box) ->
-                    box.answer?.let { json(mapOf("name" to "inf-secret-allow-$request", "values" to it)) }
+                    box.answer?.let { json(mapOf("name" to "gm-secret-allow-$request", "values" to it)) }
                 }
                 val unreadable = boxes.any { it == Box.Other || it == Box.Twice }
                 val ticked = requests.zip(boxes).filter { it.second == Box.Absent || it.second == Box.Ticked }.map { it.first }
@@ -176,7 +176,7 @@ class PhoneSecretsTest {
     }
 
     /**
-     * INF-17632 ("the user should only need to grant permissions, never doing manual mechanical steps themselves"): a
+     * An earlier task ("the user should only need to grant permissions, never doing manual mechanical steps themselves"): a
      * card that hands a kept secret to a connection for good has one Allow, which an enrolled phone signs as one use
      * under a confirmation saying it is for every start; a phone not enrolled says where to set up. The row is as the
      * computer sends a give's.
@@ -204,7 +204,7 @@ class PhoneSecretsTest {
     }
 
     /**
-     * The captain's choice for a phone 320 dp wide, where a long sentence leaves the system's confirmation without its PIN
+     * The person's choice for a phone 320 dp wide, where a long sentence leaves the system's confirmation without its PIN
      * field: the confirmation names a program by its file name, and a recipient that is no path whole.
      */
     @Test fun theConfirmationNamesAProgramByItsFileName() = runTest {

@@ -6,12 +6,12 @@ import * as processResources from "./placed/processResources";
 import { ResourceSampler } from "./placed/resourceSampler";
 import { seedTask } from "./tasks/seedTask";
 
-// INF-16387's approved plan: "Turning it off while runs wait asks in place, naming how many; on
+// An approved plan: "Turning it off while runs wait asks in place, naming how many; on
 // Turn off each waiting run starts at its next claim and running runs keep going." This reaches
-// the first mate's computer's own answer to the switch, which the window's question reads.
+// the GM's computer's own answer to the switch, which the window's question reads.
 it("refuses turning the home's scheduler off while a run waits, naming how many, and starts it at its next claim once told to", async () => {
   const dir = scratchDir("home-scheduler-off-");
-  // The crewmate's shell, the load wrapper it runs and the run's own group.
+  // The helper's shell, the load wrapper it runs and the run's own group.
   const rows =
     processResources.processesFromPs(`  117 1 117 0:00.02 1984 Tue Oct 27 11:03:35 2026
   118 117 117 0:00.03 3100 Tue Oct 27 11:03:35 2026
@@ -39,7 +39,7 @@ it("refuses turning the home's scheduler off while a run waits, naming how many,
   try {
     core.services.ticker.stop();
     const turn = (on: boolean, startWaiting: boolean) =>
-      core.dispatch("inf:devices:set-scheduler", [null, on, startWaiting]);
+      core.dispatch("gm:devices:set-scheduler", [null, on, startWaiting]);
     expect(await turn(true, false)).toEqual({ ok: true });
     const task = seedTask(core.services.tasks, {
       id: "6a1f3c2e",

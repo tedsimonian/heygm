@@ -2,7 +2,7 @@ import { expect, type Frame, test } from "@playwright/test";
 import { body, card, envelope, open, option, share } from "./helpers";
 
 /**
- * Two rules from the plan on INF-14427 and the captain's "sealed: all" answer, checked across every kind of message
+ * Two rules from the plan on an earlier task and the person's "sealed: all" answer, checked across every kind of message
  * and request the page sends (the bound: hello, verify, vote, unvote, note, unnote, the card's read and a Report),
  * each made at least once in one visit:
  *
@@ -85,13 +85,13 @@ test("the link's key leaves only in a Report, and typed words never reach the ca
 
   // A vote on an option, one on the card's button, and the first taken back.
   await (await option(frame, "pace", "monthly")).click();
-  await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(1);
+  await expect(frame.locator("[data-gm-vote-mine]")).toHaveCount(1);
   await page.getByRole("button", { name: "Approve and build" }).click();
   await expect(page.locator(".under")).toContainText(`Counted as ${NAME}.`);
   await frame
-    .locator('[data-inf-vote-act][data-inf-vote-name="pace"]', { hasText: "Take it back" })
+    .locator('[data-gm-vote-act][data-gm-vote-name="pace"]', { hasText: "Take it back" })
     .click();
-  await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(0);
+  await expect(frame.locator("[data-gm-vote-mine]")).toHaveCount(0);
 
   // A Report.
   await page.getByRole("button", { name: "Report this page" }).click();
@@ -130,7 +130,7 @@ test("the link's key leaves only in a Report, and typed words never reach the ca
     () => (window as unknown as { __heard: string[] }).__heard,
   );
   // The frame heard the page: its document, its votes and its notes' places.
-  expect(heard.some((data) => data.includes('"infVotes"'))).toBe(true);
+  expect(heard.some((data) => data.includes('"gmVotes"'))).toBe(true);
   const shown = await cardFrame.evaluate(() => document.documentElement.outerHTML);
   for (const typed of [NAME, NOTE, REPLY]) {
     expect(heard.filter((data) => data.includes(typed))).toEqual([]);

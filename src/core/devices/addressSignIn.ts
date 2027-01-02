@@ -78,7 +78,7 @@ export type SignInStep = {
 const LOOK_TIMEOUT_MS = 90_000;
 
 /**
- * Join by its address on a computer with no first mate of its own
+ * Join by its address on a computer with no GM of its own
  * (docs/view.md, "Joining by its address"): its yeses and own key in
  * `dataDir`'s `sign-in/`, made the first time a join asks, and a
  * development run's ssh stand-in, so a test never signs in with this
@@ -106,7 +106,7 @@ export function shellSignIn(
 }
 
 /**
- * The yeses and own key of a computer with no first mate of its own, kept
+ * The yeses and own key of a computer with no GM of its own, kept
  * in `dir`, which the shell alone writes: the same files a core keeps in
  * its devices folder, read once here.
  */
@@ -130,7 +130,7 @@ export function shellSignInTrust(dir: string, onProblem: (text: string) => void)
  * "Your yes on the check line" and "The password, once"), and asking it for
  * a one-use link (docs/view.md, "Joining by its address"). Whoever builds it
  * hands in the store of yeses and the key it is the one writer of: the
- * core its devices folder's, and a computer with no first mate of its own
+ * core its devices folder's, and a computer with no GM of its own
  * the shell's sign-in folder.
  */
 export class AddressSignIn {
@@ -149,7 +149,7 @@ export class AddressSignIn {
    * in, then the one fixed command (`COMPUTER_LINK_COMMAND`). Nothing is
    * written to the feed, and nothing is installed or started there. It
    * comes with the host the person's SSH resolved the address to, which the
-   * join dials first; a link for `self`, this first mate's own pin, is
+   * join dials first; a link for `self`, this GM's own pin, is
    * refused.
    */
   async linkAt(text: string, options: JoinAtOptions, self: string | null): Promise<LinkAtAnswer> {
@@ -239,7 +239,7 @@ export class AddressSignIn {
   }
 
   /**
-   * Lets Firstmate's own key in there with that user's password, typed once,
+   * Lets GM's own key in there with that user's password, typed once,
    * only to the Mac whose check line is remembered (`placeOwnKey`). The
    * password is held as bytes for this one run and zeroed after it, whatever
    * happened. `wrong` is said in the feed and asked again; anything else
@@ -348,7 +348,7 @@ export class AddressSignIn {
 
   /**
    * The ssh to start, checking the remembered key when there is one, and
-   * offering Firstmate's own key first where it is let in.
+   * offering GM's own key first where it is let in.
    */
   sshFor(address: string): { ssh: SshProgram; address: string; options?: readonly string[] } {
     const extra = this.options.trust.sshOptions(address);

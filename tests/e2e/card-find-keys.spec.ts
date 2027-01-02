@@ -10,7 +10,7 @@ import { showCard, shownEntry, stageAtRest } from "./stack";
 import { focusOn, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
- * Vim's keys for finding in the shown card (INF-8998's plan; the captain's
+ * Vim's keys for finding in the shown card (a plan; the person's
  * ask: "when searching for content on a card, do we allow vim keybinds to
  * navigate search results?", and the answers "Move to the card, matches
  * still lit, so n and N step" and "Search the shown card; Find a task keeps
@@ -35,8 +35,8 @@ test("Vim's / opens Find, Enter leaves for the card, and n and ⇧N step", async
     const store = new CardStore(db);
     store.upsert({
       id: "card-find",
-      author: "firstmate",
-      meta: "first mate",
+      author: "gm",
+      meta: "GM",
       priority: 30,
       title: TITLE,
       body: BODY,
@@ -46,7 +46,7 @@ test("Vim's / opens Find, Enter leaves for the card, and n and ⇧N step", async
     });
     store.appendMessage({
       cardId: "card-find",
-      who: "captain",
+      who: "person",
       text: "Does the keyboard map change?",
     });
   } finally {

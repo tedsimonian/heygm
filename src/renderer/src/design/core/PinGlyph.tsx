@@ -1,5 +1,5 @@
 /**
- * The pin a task's pin control wears (INF-3127): Lucide's pin, outlined on a
+ * The pin a task's pin control wears: Lucide's pin, outlined on a
  * task that is not pinned and filled on one that is, so the glyph says the
  * state and a press changes it. Drawn in the control's own color.
  */

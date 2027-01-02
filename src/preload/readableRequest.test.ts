@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { readableRequest } from "./readableRequest";
 
-// A card's Save shows its refusal in the file's row, as act and reply show theirs (INF-3757).
-const channels = ["inf:cards:act", "inf:cards:reply", "inf:cards:save-file"] as const;
+// A card's Save shows its refusal in the file's row, as act and reply show theirs.
+const channels = ["gm:cards:act", "gm:cards:reply", "gm:cards:save-file"] as const;
 const FALLBACKS = {
-  "inf:cards:act": /^Could not use this choice\. Please try again\.$/,
-  "inf:cards:reply": /^Could not send this reply\. Please try again\.$/,
-  "inf:cards:save-file": /^Could not save this file\. Please try again\.$/,
+  "gm:cards:act": /^Could not use this choice\. Please try again\.$/,
+  "gm:cards:reply": /^Could not send this reply\. Please try again\.$/,
+  "gm:cards:save-file": /^Could not save this file\. Please try again\.$/,
 } as const;
 
 for (const channel of channels) {
@@ -68,34 +68,34 @@ for (const channel of channels) {
 }
 
 const settingsCases = [
-  ["inf:accounts:custom:review", "Could not review this server address"],
-  ["inf:quota:refresh", "Could not refresh your plan's allowance"],
-  ["inf:models:slots", "Could not load models"],
-  ["inf:accounts:add", "Could not add this account"],
-  ["inf:accounts:sign-in", "Could not sign in to this account"],
-  ["inf:settings:routing:set", "Could not save routing"],
-  ["inf:settings:firstmate-account:set", "Could not change your GM's account"],
-  ["inf:settings:dictation:set", "Could not save dictation"],
-  ["inf:settings:notifications:set", "Could not save notifications"],
-  ["inf:presence:set", "Could not save start-at-login and dock settings"],
-  ["inf:models:slots:set", "Could not save model slots"],
-  ["inf:models:slots:reset", "Could not reset model slots"],
-  ["inf:settings:decisions:set", "Could not save the decision model"],
-  ["inf:decisions:key:set", "Could not save the decision model key"],
-  ["inf:decisions:key:remove", "Could not remove the decision model key"],
-  ["inf:retention:purge", "Purge did not complete"],
-  ["inf:settings:firstmate-model:set", "Could not change your GM's model"],
-  ["inf:settings:appearance:set", "Could not save this setting"],
-  ["inf:settings:panels:set", "Could not change your panels"],
-  ["inf:settings:sharing:set", "Could not change sharing"],
-  ["inf:settings:sharing:ask", "Could not save your answer"],
-  ["inf:settings:sharing:viewed", "Could not save your answer"],
-  ["inf:accounts:list", "Could not read your accounts"],
-  ["inf:accounts:rename", "Could not rename this account"],
-  ["inf:accounts:pin", "Could not change which account your helpers prefer"],
-  ["inf:accounts:set-enabled", "Could not pause or resume this account"],
-  ["inf:accounts:keep-going", "Could not change whether this account keeps going on credits"],
-  ["inf:accounts:remove", "Could not disconnect this account"],
+  ["gm:accounts:custom:review", "Could not review this server address"],
+  ["gm:quota:refresh", "Could not refresh your plan's allowance"],
+  ["gm:models:slots", "Could not load models"],
+  ["gm:accounts:add", "Could not add this account"],
+  ["gm:accounts:sign-in", "Could not sign in to this account"],
+  ["gm:settings:routing:set", "Could not save routing"],
+  ["gm:settings:gm-account:set", "Could not change your GM's account"],
+  ["gm:settings:dictation:set", "Could not save dictation"],
+  ["gm:settings:notifications:set", "Could not save notifications"],
+  ["gm:presence:set", "Could not save start-at-login and dock settings"],
+  ["gm:models:slots:set", "Could not save model slots"],
+  ["gm:models:slots:reset", "Could not reset model slots"],
+  ["gm:settings:decisions:set", "Could not save the decision model"],
+  ["gm:decisions:key:set", "Could not save the decision model key"],
+  ["gm:decisions:key:remove", "Could not remove the decision model key"],
+  ["gm:retention:purge", "Purge did not complete"],
+  ["gm:settings:gm-model:set", "Could not change your GM's model"],
+  ["gm:settings:appearance:set", "Could not save this setting"],
+  ["gm:settings:panels:set", "Could not change your panels"],
+  ["gm:settings:sharing:set", "Could not change sharing"],
+  ["gm:settings:sharing:ask", "Could not save your answer"],
+  ["gm:settings:sharing:viewed", "Could not save your answer"],
+  ["gm:accounts:list", "Could not read your accounts"],
+  ["gm:accounts:rename", "Could not rename this account"],
+  ["gm:accounts:pin", "Could not change which account your helpers prefer"],
+  ["gm:accounts:set-enabled", "Could not pause or resume this account"],
+  ["gm:accounts:keep-going", "Could not change whether this account keeps going on credits"],
+  ["gm:accounts:remove", "Could not disconnect this account"],
 ] as const;
 
 for (const [channel, operation] of settingsCases) {
@@ -144,8 +144,8 @@ for (const [channel, operation] of settingsCases) {
 }
 
 // Outside report #508: Fetch from server showed Electron's wrapper around the address read's refusal.
-describe("inf:accounts:custom:address", () => {
-  const channel = "inf:accounts:custom:address";
+describe("gm:accounts:custom:address", () => {
+  const channel = "gm:accounts:custom:address";
 
   it("shows the refusal sentence alone, without Electron's wrapper", async () => {
     await expect(

@@ -8,8 +8,8 @@ import {
 } from "../scripts/evals/inputAdmission.ts";
 
 // Intent: the approved paired comparison's hard input ceiling, counted fresh plus cache read plus
-// cache write, must hold before a request starts, the client's side calls included (INF-16004's
-// goal, from INF-15999's approved plan: "40M input tokens ... capped run unsolved and its spend counts").
+// cache write, must hold before a request starts, the client's side calls included (an earlier task's
+// goal, from an approved plan: "40M input tokens ... capped run unsolved and its spend counts").
 
 type Outcome = "full" | "less" | "unread" | "upstream-error";
 type Event = { request: number; step: "start" | "end" };

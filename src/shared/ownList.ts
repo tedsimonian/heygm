@@ -1,5 +1,5 @@
 // The person's own ambient styles and own color themes as one list, kept by
-// the first mate's computer and shown by every window (docs/themes.md, "Your
+// the GM's computer and shown by every window (docs/themes.md, "Your
 // own themes"; docs/ambient-music.md, "Your own styles"). Each computer's own
 // look keeps only which one it plays and wears, by id.
 
@@ -16,7 +16,7 @@ export type OwnList = z.infer<typeof ownListSchema>;
 
 export const NO_OWN_LIST: OwnList = { styles: [], themes: [] };
 
-/** A whole replacement of either half, as the first mate's own-style and own-theme lines save it. */
+/** A whole replacement of either half, as the GM's own-style and own-theme lines save it. */
 export const ownListChangeSchema = z.strictObject({
   styles: ownStylesSchema.optional(),
   themes: ownColorThemesSchema.optional(),
@@ -84,7 +84,7 @@ function* numberedForms(name: string, count: number): Generator<{ name: string; 
 /**
  * A name for an item whose name another item already holds: the first
  * numbered form with a free id. The id is the new name's own, so asking the
- * first mate again under it changes that item.
+ * GM again under it changes that item.
  */
 function freeName(name: string, taken: ReadonlySet<string>): { name: string; id: string } {
   for (const form of numberedForms(name, taken.size)) if (!taken.has(form.id)) return form;
@@ -157,9 +157,9 @@ export function removeFromOwnList(list: OwnList, removal: OwnListRemoval): OwnLi
  * A computer's look once the list no longer holds the own style it played or
  * the own theme it wore: it plays the default and wears that theme's base,
  * which the look already names. Anything else it picks stays, a newer
- * build's shipped style among them. Given `held`, the same first mate's list
- * as last heard, only a pick that list held is gone: one from another first
- * mate's list stays (docs/view.md, "Your own styles and themes").
+ * build's shipped style among them. Given `held`, the same GM's list
+ * as last heard, only a pick that list held is gone: one from another
+ * GM's list stays (docs/view.md, "Your own styles and themes").
  */
 export function withoutGonePicks(look: Appearance, list: OwnList, held?: OwnList): Appearance {
   const has = (half: readonly Saved[], pick: string) => half.some((own) => own.id === pick);

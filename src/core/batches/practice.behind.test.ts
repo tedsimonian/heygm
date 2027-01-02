@@ -14,7 +14,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // Integration budget (docs/test-cohorts.md): real git against a bare host, as practice.test.ts.
 vi.setConfig({ testTimeout: 10_000 });
 
-// Intent: INF-17171, the captain's answer on INF-17152's card, "Behind every change that fits;
+// Intent: The person's answer on an earlier task's card, "Behind every change that fits;
 // start now": a clashing change is told to rebuild on a version carrying every waiting change
 // that fits, and goes in line behind them, so its return pushes none of them out.
 
@@ -46,19 +46,19 @@ function comesBack(
 }
 
 describe("a change told to rebuild while others wait", () => {
-  // The lab copy of INF-16995's return at 12:53 PM on Dec 23: approved before four changes that
+  // The lab copy of an earlier task's return at 12:53 PM on Dec 23: approved before four changes that
   // fit, it edits a list each of them edits, and clashes with one approved before it.
   it("is told a version carrying the four later changes that fit, and pushes none of them out when it comes back", async () => {
     const at = host();
-    const later = ["INF-16757", "INF-16591", "INF-16748", "INF-16186"];
+    const later = ["HGM-16757", "HGM-16591", "HGM-16748", "HGM-16186"];
     write(at.work, "README.md", "Lists\n");
     for (const [path, text] of Object.entries(lists(later, "main"))) write(at.work, path, text);
     run(at.work, "add", "-A");
     run(at.work, "commit", "-qm", "chore: start the lists");
     run(at.work, "push", "--quiet", "origin", "HEAD:refs/heads/main");
-    const first = report(at, "INF-FIRST", "'date', 'total', 'tax'", 1_000);
+    const first = report(at, "HGM-FIRST", "'date', 'total', 'tax'", 1_000);
     const rebuilds = change(at, {
-      taskId: "INF-16995",
+      taskId: "HGM-16995",
       title: "chore(checks): stop per-file lists failing batches",
       files: { [SHARED]: "export const rows = ['split'];\n", ...lists(later, "split") },
       approvedAt: 2_000,
@@ -74,10 +74,10 @@ describe("a change told to rebuild while others wait", () => {
     const home = practiceAt(at, { line: [first, rebuilds, ...four] });
     await home.run();
     expect(home.told.map(({ told }) => [told.taskId, ids(told.members)])).toEqual([
-      ["INF-16995", ["INF-FIRST", ...later]],
+      ["HGM-16995", ["HGM-FIRST", ...later]],
     ]);
     const [{ told }] = home.told as [Told];
-    // Its instruction is not repeated while its crewmate works.
+    // Its instruction is not repeated while its helper works.
     await home.run();
     expect(home.told).toHaveLength(1);
 
@@ -92,7 +92,7 @@ describe("a change told to rebuild while others wait", () => {
     await home.run();
     expect(home.told).toHaveLength(1);
     expect(home.snapshot()?.entries.map(({ taskId, state }) => [taskId, state])).toEqual(
-      ["INF-FIRST", ...later, "INF-16995"].map((taskId) => [taskId, "fits"]),
+      ["HGM-FIRST", ...later, "HGM-16995"].map((taskId) => [taskId, "fits"]),
     );
     const batch = await combine({
       repoDir: at.home,
@@ -101,10 +101,10 @@ describe("a change told to rebuild while others wait", () => {
       at: AT,
     });
     expect(batch.leftOut).toEqual([]);
-    expect(ids(batch.members)).toEqual(["INF-FIRST", ...later, "INF-16995"]);
+    expect(ids(batch.members)).toEqual(["HGM-FIRST", ...later, "HGM-16995"]);
   });
 
-  // The captain's Nov 28 choice, kept: a batch forms on time, and the late rebuild goes next.
+  // The person's Nov 28 choice, kept: a batch forms on time, and the late rebuild goes next.
   it("lets the batch form on time with every change that fits, telling the change still being rebuilt nothing more", async () => {
     const at = host();
     const first = report(at, "task-first", "'date', 'total', 'tax'", 1_000);
@@ -129,7 +129,7 @@ describe("a change told to rebuild while others wait", () => {
     expect(rebuildTold(home.record(), second)).toBe(true);
   });
 
-  // A version carrying many changes must not send its crewmate elsewhere each time one moves.
+  // A version carrying many changes must not send its helper elsewhere each time one moves.
   it("is told again when the change it clashes with leaves, never when another its version carries does", async () => {
     const at = host();
     const first = report(at, "task-first", "'date', 'total', 'tax'", 1_000);

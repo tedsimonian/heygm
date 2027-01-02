@@ -8,7 +8,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 
 const execute = promisify(execFile);
 
-// INF-886 / INF-965: starve the actual app, including detached descendants,
+// Starve the actual app, including detached descendants,
 // resume stopped-at-exec children, and bound/cancel an experiment without leaks.
 function experiment(mode: "complete" | "hold", timeout: number, env?: NodeJS.ProcessEnv) {
   const root = scratchDir("heygm-starvation-tree-");
@@ -97,7 +97,7 @@ it("resumes detached children stopped at birth and observes their real completed
   await assertStopped(work.lines);
 }, 20_000);
 
-// INF-982: a system-wide process listing can wait on an unrelated process in exec.
+// A system-wide process listing can wait on an unrelated process in exec.
 // Keep exercising real detached children when that global reader is unavailable.
 it("completes owned work without depending on the system-wide process listing", async () => {
   const tools = scratchDir("heygm-starvation-no-ps-");
@@ -117,7 +117,7 @@ it("completes owned work without depending on the system-wide process listing", 
   await assertStopped(work.lines);
 }, 20_000);
 
-// INF-886's paired native load runs: a fresh inspection stalled during resume.
+// An earlier task's paired native load runs: a fresh inspection stalled during resume.
 // The captured pause must be released even when discovery cannot answer.
 it("resumes its observed pause set without requiring another process inspection", async () => {
   const marker = join(scratchDir("heygm-starvation-resume-"), "completed");
@@ -125,7 +125,7 @@ it("resumes its observed pause set without requiring another process inspection"
   expect(readFileSync(marker, "utf8")).toBe("resumed work completed");
 });
 
-// INF-4366: the deadline is the limit's own alarm, sent once the whole tree is
+// The deadline is the limit's own alarm, sent once the whole tree is
 // frozen, so a loaded runner's slow starts cannot end the experiment first.
 it.each([
   ["signal", "SIGTERM", 143],
@@ -163,7 +163,7 @@ it.each([
   20_000,
 );
 
-// INF-886: the requested limit ends a command that is still running on its own.
+// The requested limit ends a command that is still running on its own.
 it("ends a command still running at its experiment limit", async () => {
   const ended = await execute("python3", [
     "scripts/starve-check.py",
@@ -183,7 +183,7 @@ it("ends a command still running at its experiment limit", async () => {
   expect(ended.stdout).toContain("experiment limit reached");
 });
 
-// INF-1145: on Linux a scan landed between a spawn's vfork and its exec; the
+// On Linux a scan landed between a spawn's vfork and its exec; the
 // stopped child held its parent in vfork short of T and the freeze never ended.
 it.skipIf(process.platform !== "linux")(
   "stops a parent waiting in vfork on a child stopped before exec",
@@ -212,13 +212,13 @@ it.skipIf(process.platform !== "linux")(
   20_000,
 );
 
-// INF-1083: a journey's quit ran the Mac's set-user-ID `ps`, a process of another
+// A journey's quit ran the Mac's set-user-ID `ps`, a process of another
 // user that this one may neither read nor signal; the experiment crashed on it.
 it.skipIf(process.platform !== "darwin")(
   "leaves a descendant of another user running and completes the owned work",
   async () => {
     // `top` is set-user-ID root on macOS, like `ps`, and lives long enough to be seen.
-    // INF-1107: with no process rows its output is a few header lines; a full
+    // With no process rows its output is a few header lines; a full
     // listing grows with the Mac's processes and overran the captured output.
     const { stdout } = await execute("python3", [
       "scripts/starve-check.py",

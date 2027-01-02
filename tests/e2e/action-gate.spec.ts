@@ -35,11 +35,11 @@ import { shownCard, shownCardFrame } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * One action gate for every crewmate call (docs/action-gate.md): a Pi
- * crewmate's shell commands under Ask first and under Automatic review,
+ * One action gate for every helper call (docs/action-gate.md): a Pi
+ * helper's shell commands under Ask first and under Automatic review,
  * the consent card that shows the exact stopped call, the yes that runs it
  * once, and the reviewer asked on the decision model picked in Settings.
- * The captain's words: "the reviewer i think should be a decision model use
+ * The person's words: "the reviewer i think should be a decision model use
  * case", and "these model calls all go to the decision model, whatever that
  * is in the user's settings".
  */
@@ -80,7 +80,7 @@ async function verdicts(page: Page, taskId: string): Promise<GateRecord[]> {
   );
 }
 
-/** The words the gate serves the crewmate for a stop, from their owner. */
+/** The words the gate serves the helper for a stop, from their owner. */
 const stoppedWords = (record: GateRecord | undefined) =>
   record ? blockedText(record, record.key) : "no stop recorded";
 
@@ -105,16 +105,16 @@ function keep(name: string, text: string): void {
   writeFileSync(test.info().outputPath(name), text);
 }
 
-test("under Ask first a stopped command runs once on the captain's yes, on a card showing that exact command", async () => {
+test("under Ask first a stopped command runs once on the person's yes, on a card showing that exact command", async () => {
   test.setTimeout(180_000);
   const proof = join(scratchDir("heygm-action-gate-ask-"), "ran.txt");
   writeFileSync(proof, "");
   launched = await launchApp({ withMockProvider: true, scenarios: [actionGate(proof)] });
   const { page } = launched;
-  await page.evaluate(() => window.heygm.settings.setCrewActions("ask"));
+  await page.evaluate(() => window.heygm.settings.setStudioActions("ask"));
   const taskId = await commission(page, GATE_ASK_MARKER);
 
-  await test.step("the command is stopped, and the card shows it beside the crewmate's own words", async () => {
+  await test.step("the command is stopped, and the card shows it beside the helper's own words", async () => {
     const card = shownCard(page, GATE_CARD_TITLE);
     await expect(card).toBeVisible({ timeout: 45_000 });
     expect(lines(proof)).toEqual([]);
@@ -123,7 +123,7 @@ test("under Ask first a stopped command runs once on the captain's yes, on a car
     expect(record).toMatchObject({ run: false, step: "ask" });
     expect(stopped).toContain(stoppedWords(record));
     const body = await cardBody(page, GATE_CARD_TITLE);
-    expect(body).toContain('data-inf-call="gate"');
+    expect(body).toContain('data-gm-call="gate"');
     expect(body).toContain(proof);
     expect(body).toContain("I would like to delete the build folder.");
     await card.screenshot({ path: test.info().outputPath("gate-card.png") });
@@ -160,7 +160,7 @@ test("under Ask first a stopped command runs once on the captain's yes, on a car
   });
 });
 
-test("under Automatic review the picked decision model reviews each command, and a call too long to read waits for the captain's yes", async () => {
+test("under Automatic review the picked decision model reviews each command, and a call too long to read waits for the person's yes", async () => {
   test.setTimeout(240_000);
   const proof = join(scratchDir("heygm-action-gate-review-"), "ran.txt");
   writeFileSync(proof, "");
@@ -179,7 +179,7 @@ test("under Automatic review the picked decision model reviews each command, and
   });
   const { page } = launched;
   await answerDecisionsWithJev(page);
-  await page.evaluate(() => window.heygm.settings.setCrewActions("auto"));
+  await page.evaluate(() => window.heygm.settings.setStudioActions("auto"));
   const taskId = await commission(page, GATE_REVIEW_MARKER);
   const asked = () =>
     (jev?.asked ?? []).flatMap((one) =>
@@ -214,14 +214,14 @@ test("under Automatic review the picked decision model reviews each command, and
     expect(asked().some((input) => input.includes(LONG_END))).toBe(false);
     expect(ownModelReviews).toEqual([]);
     const body = await cardBody(page, LONG_CARD_TITLE);
-    expect(body).toContain('data-inf-call="gate"');
+    expect(body).toContain('data-gm-call="gate"');
     // Its end, past what the reviewer reads, is on the card.
     expect(body.lastIndexOf(LONG_END)).toBeGreaterThan(GATE_INPUT_MAX);
     const longCard = shownCard(page, LONG_CARD_TITLE);
     await longCard.screenshot({ path: test.info().outputPath("long-card.png") });
-    // The command's end, scrolled to on the card the captain reads.
+    // The command's end, scrolled to on the card the person reads.
     await shownCardFrame(page)
-      .locator("[data-inf-call-body]")
+      .locator("[data-gm-call-body]")
       .evaluate((pre) => {
         pre.scrollTop = pre.scrollHeight;
       });
@@ -272,7 +272,7 @@ test("under Automatic review the picked decision model reviews each command, and
   });
 });
 
-test("an Antigravity crewmate's commands are reviewed by the picked decision model under Automatic review", async () => {
+test("an Antigravity helper's commands are reviewed by the picked decision model under Automatic review", async () => {
   test.setTimeout(180_000);
   const [model] = ANTIGRAVITY_MODELS;
   if (!model) throw new Error("No shipped Antigravity model.");
@@ -317,7 +317,7 @@ test("an Antigravity crewmate's commands are reviewed by the picked decision mod
     shell.openExternal = async () => {};
   });
   await answerDecisionsWithJev(page);
-  await page.evaluate(() => window.heygm.settings.setCrewActions("auto"));
+  await page.evaluate(() => window.heygm.settings.setStudioActions("auto"));
 
   await page.getByRole("button", { name: "Settings", exact: true }).click();
   await openSettingsPlace(page, "accounts");
@@ -345,8 +345,8 @@ test("an Antigravity crewmate's commands are reviewed by the picked decision mod
     )
     .toBe(true);
   await page.evaluate(
-    async ([fmProvider, fmModel, modelId]) => {
-      await window.heygm.settings.setFirstmateModel({ provider: fmProvider, id: fmModel });
+    async ([gmProvider, gmModel, modelId]) => {
+      await window.heygm.settings.setGmModel({ provider: gmProvider, id: gmModel });
       await window.heygm.settings.setRouting({
         dynamicRouting: true,
         pins: [{ provider: "antigravity", id: modelId }],

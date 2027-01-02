@@ -148,7 +148,7 @@ abstract class KeyboardJourney : CardBodyJourney() {
 
     /**
      * `steadyLook` for a screen that should hold the keyboard, reading `key` beside the keyboard's top. Android can report
-     * a keyboard up that it never drew, and the app then asks for it again (`KeyboardComesUp`, INF-14149), so a screen
+     * a keyboard up that it never drew, and the app then asks for it again (`KeyboardComesUp`), so a screen
      * without the keyboard, or without what `key` reads, is never still: the wait ends at a keyboard that holds still, or
      * at its limit, where the caller fails a last look without it.
      */
@@ -169,7 +169,7 @@ abstract class KeyboardJourney : CardBodyJourney() {
     /** Leaves the shown card holding a neighbour, so Android draws the pager the iPhone draws under any card. */
     protected fun withANeighbour(title: String) {
         // Android draws the pager only while the stage holds two cards or more, where the iPhone draws it under one card
-        // too; the first mate's reading note beside the card gives the pager facts a pager to read.
+        // too; the GM's reading note beside the card gives the pager facts a pager to read.
         home("stream-reset")
         requireVisible(By.res("card-pager"), "the pager under two cards")
         showCard(title)
@@ -363,7 +363,7 @@ abstract class KeyboardJourney : CardBodyJourney() {
     }
 
     /**
-     * INF-2568's KeyboardViewportProbe, for the captain's report: "both the main chat input and a card's reply input don't
+     * An earlier task's KeyboardViewportProbe, for the person's report: "both the main chat input and a card's reply input don't
      * always stay in viewport when ios keyboard is up. that makes typing very difficult". With the keyboard up on one
      * field, it records each way that field is not wholly between the bar's foot and the keyboard's top: the card's
      * scroller clipping it, the message box or the pager covering it, or the message box itself behind the keyboard.
@@ -401,7 +401,7 @@ abstract class KeyboardJourney : CardBodyJourney() {
             // The card's scroller clips its reply: a whole reply reads the same drawn and shown.
             if (f.bottom > field.shown.bottom + 1) problems += "its foot is ${inDp(f.bottom - field.shown.bottom)} past the card's lower edge"
             for (cover in listOfNotNull(composer, pager)) if (Rect.intersects(cover.shown, f)) problems += "${cover.tag} covers it at ${cover.shown}"
-            // INF-3468, the captain: "hide pager and everything below the card (the main chat input etc) to make more
+            // The person: "hide pager and everything below the card (the main chat input etc) to make more
             // space". While a card's reply holds the keyboard the message box steps aside and the pager leaves.
             if (composer != null) problems += "the message box stayed in view"
             if (pager != null) problems += "the pager stayed in view"
@@ -409,7 +409,7 @@ abstract class KeyboardJourney : CardBodyJourney() {
         } else if (composer == null) {
             problems += "the message box stepped aside"
         }
-        // The captain named both fields: whichever one holds the keyboard, the message box stays above it too.
+        // The person named both fields: whichever one holds the keyboard, the message box stays above it too.
         if (composer != null && composer.whole.bottom > keyTop + 1) problems += "the message box is ${inDp(composer.whole.bottom - keyTop)} behind the keyboard"
         val line = "KEYBOARD VIEWPORT $situation: held $held field $f shown ${field.shown} keyboard-top $keyTop bar-foot ${look.barFoot}" +
             " card-scroll ${look.scroller} pager ${pager?.shown ?: "absent"} composer ${composer?.shown ?: "aside"} window ${look.window} -> " +
@@ -420,8 +420,8 @@ abstract class KeyboardJourney : CardBodyJourney() {
     }
 
     /**
-     * INF-3468, the captain: "have a little margin between the focused textbox and the bottom edge of the card", and the
-     * captain's pick of where a card's reply comes to rest: with the card's choices showing under it where they fit,
+     * The person: "have a little margin between the focused textbox and the bottom edge of the card", and the
+     * person's pick of where a card's reply comes to rest: with the card's choices showing under it where they fit,
      * otherwise with 16 dp between it and the card's visible foot. Where the card shows less room than the box and that
      * margin, as on a phone on its side, the caret's line is the rule (the field's foot above the keyboard).
      */

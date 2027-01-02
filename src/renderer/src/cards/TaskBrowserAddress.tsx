@@ -6,8 +6,8 @@ import { useRestLabelWith } from "../design/core/restLabel";
 /**
  * The address in the task browser's row (docs/task-browser.md, "Typing an
  * address"; the design skill's TaskBrowser page): the page's host in mono,
- * the rest of its address quieter, then what the crewmate just did. One
- * field holds them: while the captain holds the page they type or paste an
+ * the rest of its address quieter, then what the helper just did. One
+ * field holds them: while the person holds the page they type or paste an
  * address there and Enter opens it; while they watch it is read-only, and a
  * click selects the whole address for copying.
  *
@@ -27,7 +27,7 @@ const MONO: React.CSSProperties = {
 const CUT: React.CSSProperties = { overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 };
 
 /**
- * Why an address the captain typed did not open, for the line under the row,
+ * Why an address the person typed did not open, for the line under the row,
  * with what they typed, since that load's failed https form may land after
  * the answer; and, when https did not answer at a public site, the same
  * address again for Open over http (docs/task-browser.md, "Open over http").
@@ -62,13 +62,13 @@ export function TaskBrowserAddress({
   site: string;
   /** The page is a website over plain http: the field says Not secure before its host. */
   notSecure?: boolean;
-  /** What the crewmate just did, or why it paused for the captain's help. */
+  /** What the helper just did, or why it paused for the person's help. */
   did?: string | undefined;
-  /** The captain holds the page and changes are on: what they type opens. */
+  /** The person holds the page and changes are on: what they type opens. */
   typable: boolean;
   /** Why the field takes no typing, as Back's label says why it is off. */
   readOnlyWhy?: string | undefined;
-  /** The page that takes the captain's keys back after Enter or Escape. */
+  /** The page that takes the person's keys back after Enter or Escape. */
   page: () => HTMLElement | null;
   /** The line under the row: why an address did not open, or null to clear it. */
   onRefusal: (refusal: AddressRefusal | null) => void;
@@ -106,7 +106,7 @@ export function TaskBrowserAddress({
     if (turn !== sent.current) return;
     setSending(false);
     if (refusal !== null) onRefusal(refusal);
-    // A slow page may end its load after the captain moved on, to another place or to a new
+    // A slow page may end its load after the person moved on, to another place or to a new
     // address not yet sent: the keys and that edit stay where they are.
     else if (document.activeElement === field.current && field.current?.value.trim() === typed)
       handBack();

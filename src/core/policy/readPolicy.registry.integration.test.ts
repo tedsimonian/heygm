@@ -18,7 +18,7 @@ import {
 // reg.exe, here a throwaway key under this account's hive with its own
 // Policies parent, so the real answers of a present key, a missing one, a
 // value of the wrong type and a key whose rights refuse the read are what
-// the reader takes; and, where reg.exe is refused (the captain's answer
+// the reader takes; and, where reg.exe is refused (the person's answer
 // "Read through PowerShell when reg.exe is blocked"), the same key read
 // through Windows PowerShell, in Full and in Constrained Language Mode. An
 // organization's block on registry tools is stood in for by a reg.exe that

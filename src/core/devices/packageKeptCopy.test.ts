@@ -6,10 +6,11 @@ import { HOME_APP, stops, world } from "../../../tests/helpers/computerUpdateWor
 import { deferred } from "../../../tests/helpers/deferred";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { execStart } from "../../../tests/helpers/unitExecStart";
-
-import { type BackgroundContext, readInstalled, rewriteInBackground } from "../helper/background";
-import { cleanUp } from "../helper/cleanUp";
-import * as packageCopy from "../helper/packageCopy";
+import { hostEnv } from "../hostEnv";
+import * as platform from "../platform";
+import { type BackgroundContext, readInstalled, rewriteInBackground } from "../workMode/background";
+import { cleanUp } from "../workMode/cleanUp";
+import * as packageCopy from "../workMode/packageCopy";
 import {
   beginTrial,
   endTrial,
@@ -20,9 +21,7 @@ import {
   setAside,
   setAsidePath,
   trialPathOf,
-} from "../helper/updateTrial";
-import { hostEnv } from "../hostEnv";
-import * as platform from "../platform";
+} from "../workMode/updateTrial";
 import { SANDBOX_PROBE } from "./farSystems";
 
 const mounts = vi.hoisted(() => ({ paths: null as { work: string; config: string } | null }));
@@ -53,7 +52,7 @@ afterEach(async () => {
 const oldVersion = "0.1.20";
 const build = "#!/bin/sh\nexit 1\n";
 
-// INF-7881's kept-copy route: the real home connection and watcher shell,
+// An earlier task's kept-copy route: the real home connection and watcher shell,
 // with a controllable Linux probe and user's service manager on test hosts.
 async function joinedPackage(
   eligible: boolean,
@@ -313,7 +312,7 @@ it("keeps the expired watcher from restoring while the installer is reloading th
   expect(readFileSync(service.file, "utf8")).toBe(unit);
 });
 
-// INF-7881 requires recovery even when the replacement never reaches the Mac.
+// An earlier task requires recovery even when the replacement never reaches the Mac.
 it.each(["before", "after"] as const)(
   "runs the package after a new user manager starts %s the rollback claim",
   async (phase) => {

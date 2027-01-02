@@ -43,7 +43,7 @@ it("keeps an uncertain numbered merge write awaiting its outcome", async () => {
 describe("preparing a review of a pull request named by its number", () => {
   it("refuses, storing nothing, a number, project, host or pull request it cannot review", async () => {
     const { service, task, host, reviews, forge } = await onGitHub();
-    const ask = (pull: number) => service.checkTool.checkForCrew(task.id, { pull });
+    const ask = (pull: number) => service.checkTool.checkForStudio(task.id, { pull });
     expect(await ask(0)).toBe("Merge review refused: pull must be the pull request's number.");
     expect(await ask(2.5)).toBe("Merge review refused: pull must be the pull request's number.");
     host.readFails = new ForgeError("refused", "GitHub answered 404 to GET /repos/x/y/pulls/23");
@@ -69,7 +69,7 @@ describe("preparing a review of a pull request named by its number", () => {
     );
     host.pull = openPull();
     const absent = (overrides: Partial<{ headSha: string; evidence: string; localGate: string }>) =>
-      service.checkTool.checkForCrew(task.id, {
+      service.checkTool.checkForStudio(task.id, {
         pull: 23,
         absentChecks: {
           headSha: HEAD,
@@ -90,7 +90,7 @@ describe("preparing a review of a pull request named by its number", () => {
     );
     const plain = setup();
     await insertDirectPrTask(plain.tasks, plain.repos);
-    expect(await plain.service.checkTool.checkForCrew("ab12cd34", { pull: 23 })).toBe(
+    expect(await plain.service.checkTool.checkForStudio("ab12cd34", { pull: 23 })).toBe(
       "Merge review refused: this project has no pull requests where it lives.",
     );
     expect(reviews()).toEqual([]);
@@ -99,16 +99,16 @@ describe("preparing a review of a pull request named by its number", () => {
   it("refuses skipRules without a pull request number, and a change id the task does not have", async () => {
     const { service, task } = await onGitHub();
     expect(
-      await service.checkTool.checkForCrew(task.id, {
+      await service.checkTool.checkForStudio(task.id, {
         skipRules: { headSha: HEAD, method: "squash" },
       }),
     ).toBe("Merge review refused: skipRules goes with pull, the pull request's number.");
-    expect(await service.checkTool.checkForCrew(task.id, { change: "ch-unknown" })).toMatch(
+    expect(await service.checkTool.checkForStudio(task.id, { change: "ch-unknown" })).toMatch(
       /^check_change refused: "ch-unknown" is not one of this task's changes; its changes are [0-9a-f]{8}\.$/,
     );
     const fresh = setup();
     insertTask(fresh.tasks);
-    expect(await fresh.service.checkTool.checkForCrew("ab12cd34", { change: "ch-unknown" })).toBe(
+    expect(await fresh.service.checkTool.checkForStudio("ab12cd34", { change: "ch-unknown" })).toBe(
       "check_change refused: this task has no change record yet; leave change out.",
     );
   });
@@ -124,9 +124,9 @@ describe("preparing a review of a pull request named by its number", () => {
       number: 23,
       headSha: HEAD,
       base: "main",
-      branch: "fm/task-ab12cd34",
+      branch: "heygm/task-ab12cd34",
       method: "squash",
-      title: "fix(crew): keep a renewed conversation's reason across a restart",
+      title: "fix(studio): keep a renewed conversation's reason across a restart",
     });
     expect(review.id).toMatch(/^mr[0-9a-f]{12}$/);
     expect(reviews()).toHaveLength(1);
@@ -134,11 +134,11 @@ describe("preparing a review of a pull request named by its number", () => {
   });
 });
 
-describe("check_change's own-pull absence declaration and its declarations (INF-1955, FI3-304)", () => {
+describe("check_change's own-pull absence declaration and its declarations", () => {
   it("refuses an own-pull absence declaration it cannot read, or on a host with no checks", async () => {
     const { service, task, forge } = await onGitHub();
     const declare = () =>
-      service.checkTool.checkForCrew(task.id, {
+      service.checkTool.checkForStudio(task.id, {
         absentChecks: {
           headSha: HEAD,
           evidence: "The project has no workflows.",
@@ -159,7 +159,7 @@ describe("check_change's own-pull absence declaration and its declarations (INF-
     const harness = setup({ forge: plain });
     await insertDirectPrTask(harness.tasks, harness.repos);
     expect(
-      await harness.service.checkTool.checkForCrew("ab12cd34", {
+      await harness.service.checkTool.checkForStudio("ab12cd34", {
         absentChecks: { headSha: HEAD, evidence: "none", localGate: "passed" },
       }),
     ).toBe(
@@ -171,7 +171,7 @@ describe("check_change's own-pull absence declaration and its declarations (INF-
     const { service, task, tasks } = await onGitHub();
     const before = tasks.get(task.id)?.delivery;
     expect(
-      await service.checkTool.checkForCrew(task.id, {
+      await service.checkTool.checkForStudio(task.id, {
         conflictRepair: {
           fromHead: HEAD,
           toHead: MERGED,
@@ -190,7 +190,7 @@ describe("check_change's own-pull absence declaration and its declarations (INF-
   });
 });
 
-describe("the captain's click on an ordinary review", () => {
+describe("the person's click on an ordinary review", () => {
   it("refuses a review, or a merge, that is not on the task", async () => {
     const { service, task } = await onGitHub();
     expect(await service.reviews.reviewGate(task.id, "mrmissing0000")).toBe(
@@ -210,7 +210,7 @@ describe("the captain's click on an ordinary review", () => {
     expect(await service.reviews.reviewGate(task.id, review.id)).toBe(
       "Card refused: that pull request is already merged.",
     );
-    host.pull = openPull({ branch: "fm/task-other" });
+    host.pull = openPull({ branch: "heygm/task-other" });
     expect(await click()).toEqual({
       ok: false,
       text: "Cannot merge: the pull request is not the one that was reviewed.",
@@ -319,7 +319,7 @@ describe("the captain's click on an ordinary review", () => {
     });
   });
 
-  it("holds a kept approval's click on the captain's newer words and on an approval that ended", async () => {
+  it("holds a kept approval's click on the person's newer words and on an approval that ended", async () => {
     const { service, task, prepare, forge } = await onGitHub();
     const review = await prepare();
     const guard = (overrides: Partial<MergeGuard> = {}): MergeGuard => ({
@@ -351,7 +351,7 @@ describe("the captain's click on an ordinary review", () => {
       await service.reviews.mergeReview(
         task.id,
         review.id,
-        guard({ head: MERGED, issuer: "captain" }),
+        guard({ head: MERGED, issuer: "person" }),
       ),
     ).toEqual({
       ok: false,
@@ -383,7 +383,7 @@ describe("the captain's click on an ordinary review", () => {
       number: 23,
       headSha: HEAD,
       base: "main",
-      branch: "fm/task-ab12cd34",
+      branch: "heygm/task-ab12cd34",
       method: "squash",
       title: openPull().title ?? "",
       at: 1,
@@ -399,15 +399,15 @@ describe("the captain's click on an ordinary review", () => {
   });
 });
 
-describe("the captain's click on a pull request the task did not open, while GitHub works it out (INF-457)", () => {
-  // PR #94 as GitHub served it on 2026-10-18 (INF-456): it answered
-  // mergeable null, which reads computing, to both of the captain's clicks
+describe("the person's click on a pull request the task did not open, while GitHub works it out", () => {
+  // PR #94 as GitHub served it on 2026-10-18: it answered
+  // mergeable null, which reads computing, to both of the person's clicks
   // just after main moved, and clean to reads seconds later.
   const PR94 = {
     number: 94,
     headSha: "44b8b3aaf25091de13081dc62eae268df3d9a148",
-    branch: "fm/task-3a9271dd",
-    title: "fix(crew): keep a renewed conversation's reason across a restart",
+    branch: "heygm/task-3a9271dd",
+    title: "fix(studio): keep a renewed conversation's reason across a restart",
   };
 
   class UndecidedForge extends FakeForge {
@@ -489,8 +489,8 @@ describe("the captain's click on a pull request the task did not open, while Git
     expect(forge.calls.some((call) => call.startsWith("putIn"))).toBe(false);
   });
 
-  // The captain's ask: retry on its own right away when GitHub says main
-  // moved, with no crewmate step. GitHub's refusal as it gave it to a batch's
+  // The person's ask: retry on its own right away when GitHub says main
+  // moved, with no helper step. GitHub's refusal as it gave it to a batch's
   // merges, then the pull request read as computing until GitHub decides.
   it("sends the host's merge GitHub refused because main moved again, once GitHub reads it clean", async () => {
     const { forge, click } = await adopted([
@@ -527,7 +527,7 @@ describe("the captain's click on a pull request the task did not open, while Git
 });
 
 describe("a review's click on a project that gets batches of the person's own (docs/forge.md, \"Batches of your own\")", () => {
-  // Intent: the captain's answer on the plan for batches of their own, for a pull request
+  // Intent: the person's answer on the plan for batches of their own, for a pull request
   // someone else opened in such a project: it merges "As its own pull request through merge
   // review, so the host shows it merged".
   it("merges a pull request someone else opened at the click, as its own pull request", async () => {
@@ -547,9 +547,9 @@ describe("a review's click on a project that gets batches of the person's own (d
 });
 
 describe('a review\'s click on a host whose merge names no version (docs/forge.md, "Bitbucket pull requests")', () => {
-  // Intent: the captain's ask for Bitbucket "just like github and gitlab" (INF-5193): Bitbucket's
+  // Intent: the person's ask for Bitbucket "just like github and gitlab": Bitbucket's
   // merge holds to no version, so a push in the moment it merges goes in too; the review's
-  // receipt names the version that merged, never the approved one, and the crewmate hears it.
+  // receipt names the version that merged, never the approved one, and the helper hears it.
   it("records the version the host merged when a push landed after the approved one", async () => {
     const { service, forge, task, host, prepare, reviews } = await onGitHub();
     host.pull = openPull({ branch: "their/reading" });

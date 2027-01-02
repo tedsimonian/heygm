@@ -1,9 +1,9 @@
 /**
- * A start that loses its computer (INF-5142 part 4) and a task that branches
+ * A start that loses its computer and a task that branches
  * from work kept here starting on a computer that runs work (part 5), over
  * the real connection (`tests/helpers/placedWorld.ts`): the real home and
  * task record, the computer's own work mode, real git on both sides. The
- * captain's words: "it shouldn't have required any user intervention".
+ * person's words: "it shouldn't have required any user intervention".
  * The scripted cases for each step are in `starts.lost.test.ts`; these show
  * the same over the wire, where only the connection itself can say a
  * computer went.
@@ -48,9 +48,9 @@ placedWorldHooks({
 type Home = ReturnType<Awaited<ReturnType<typeof world>>["home"]>;
 
 /**
- * What the first mate heard of a task's start: its start failing or its
- * queued start beginning. None is the quiet the captain asked for; the
- * crewmate's own report at its turn's end is the work, not the start.
+ * What the GM heard of a task's start: its start failing or its
+ * queued start beginning. None is the quiet the person asked for; the
+ * helper's own report at its turn's end is the work, not the start.
  */
 const startWakesOf = (home: Home, taskId: string) =>
   home.wakes.filter(
@@ -71,7 +71,7 @@ function dropDuring(home: Home, channel: string): string[] {
   let dropped = false;
   vi.spyOn(home.devices, "ask").mockImplementation(((deviceId, sent, args, options) => {
     const answer = ask(deviceId, sent, args, options);
-    if (sent === "inf:session:open")
+    if (sent === "gm:session:open")
       void answer.then(
         (said) => opened.push((said as { state: { sessionId: string } }).state.sessionId),
         () => {},
@@ -87,8 +87,8 @@ function dropDuring(home: Home, channel: string): string[] {
 
 describe("a start whose computer goes mid-start, over the real connection", () => {
   for (const [channel, step] of [
-    ["inf:working-copy:prepare", "working-copy"],
-    ["inf:session:open", "conversation"],
+    ["gm:working-copy:prepare", "working-copy"],
+    ["gm:session:open", "conversation"],
   ] as const) {
     it(`goes back in line when the connection goes during ${step}, and starts by itself once it is back`, async () => {
       const project = await gitProject();
@@ -131,7 +131,7 @@ describe("a start whose computer goes mid-start, over the real connection", () =
           .slice(first)
           .filter((request) => JSON.stringify(request.body).includes("Fix the footer.")),
       ).toHaveLength(1);
-      // The first mate heard nothing of the start: neither the loss nor the recovery.
+      // The GM heard nothing of the start: neither the loss nor the recovery.
       expect(startWakesOf(home, "t-lost")).toEqual([]);
     });
   }
@@ -186,7 +186,7 @@ describe("a task that branches from work kept here, over the real connection", (
     const carried = await carriedRefs(work);
     expect(carried).toHaveLength(1);
     expect(await git(work, ["rev-parse", carried[0] as string])).toBe(tip);
-    // The brief the crewmate there read names that ref and the guarded reset.
+    // The brief the helper there read names that ref and the guarded reset.
     const brief = JSON.stringify(api.requests.at(-1)?.body);
     expect(brief).toContain(`git reset --hard ${carried[0]}`);
     expect(brief).toContain("git status --porcelain");
@@ -202,7 +202,7 @@ describe("a task that branches from work kept here, over the real connection", (
     const { at, home, tip } = await branchingTask();
     model([{ text: "Started from the release footer." }]);
     const first = api.requests.length;
-    const opened = dropDuring(home, "inf:working-copy:source-ref");
+    const opened = dropDuring(home, "gm:working-copy:source-ref");
     await home.supervisor.starts.dispatchQueuedTask("t-next");
     expect(home.tasks.get("t-next")).toMatchObject({
       status: "open",
@@ -224,7 +224,7 @@ describe("a task that branches from work kept here, over the real connection", (
     expect(carried).toHaveLength(1);
     expect(await git(work, ["rev-parse", carried[0] as string])).toBe(tip);
     // The retry opened that same conversation again, by the session id the
-    // computer answered, and it took the brief once; the first mate heard
+    // computer answered, and it took the brief once; the GM heard
     // nothing of the start.
     expect(opened.length).toBeGreaterThanOrEqual(2);
     expect(new Set(opened)).toEqual(new Set([opened[0]]));
@@ -242,7 +242,7 @@ describe("a task that branches from work kept here, over the real connection", (
  * here (`PlacedCopies.retire`), so a program's next part filed in that gap
  * names work not home yet. The approved plan's answer: it waits for that
  * work with a saved wait, never a failure, and starts once it is home
- * (INF-10622, part wait-for-work-home).
+ * (part wait-for-work-home).
  */
 describe("a task that branches from a part closed on the computer, over the real connection", () => {
   it("waits for that part's work to come home, then starts at its saved commit", async () => {
@@ -260,7 +260,7 @@ describe("a task that branches from a part closed on the computer, over the real
     // The part closes while that computer is out of reach: its work stays there.
     await home.drop();
     await expect.poll(() => home.devices.inReach(at.deviceId)).toBe(false);
-    await home.supervisor.sessions.interruptCrewmate("t-part", "cancel");
+    await home.supervisor.sessions.interruptHelper("t-part", "cancel");
     const part = home.tasks.get("t-part");
     expect(part).toMatchObject({ status: "dropped", workspaceState: "present" });
     const key = part?.key ?? "t-part";
@@ -293,7 +293,7 @@ describe("a task that branches from a part closed on the computer, over the real
     }
     // Its Activity line says the same wait once, as a fact worded in the reader's language.
     expect(
-      home.events.filter((event) => event.type === "firstmate_note" && event.taskId === "t-next"),
+      home.events.filter((event) => event.type === "gm_note" && event.taskId === "t-next"),
     ).toEqual([
       expect.objectContaining({
         text: `"website": Waiting for ${key}'s work to come back from Mac mini. It starts by itself once that work is saved.`,
@@ -366,8 +366,8 @@ async function combiningTask(runsOn: "computer" | "here") {
 }
 
 /**
- * A program part that combines several parts' work (INF-10622 part
- * combine-parts, the captain's Approve and build): on a computer that runs
+ * A program part that combines several parts' work (an earlier task part
+ * combine-parts, the person's Approve and build): on a computer that runs
  * work the home carries each listed part's commit there, each into its own
  * ref, through the source-ref order every computer already takes.
  */

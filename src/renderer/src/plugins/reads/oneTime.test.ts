@@ -11,10 +11,10 @@ it("shares one round across duplicate readers, never across welcomes or differen
     const calls: string[] = [];
     const delivered: number[] = [];
     const requests = [
-      ["inf:cards:thread", "c-buoys"],
-      ["inf:cards:thread", "c-buoys"],
-      ["inf:cards:thread", "c-lights"],
-      ["inf:tasks:detail", "c-buoys"],
+      ["gm:cards:thread", "c-buoys"],
+      ["gm:cards:thread", "c-buoys"],
+      ["gm:cards:thread", "c-lights"],
+      ["gm:tasks:detail", "c-buoys"],
     ] as const;
     for (const [index, [channel, id]] of requests.entries()) {
       const stop = reads.follow(async (round) => {
@@ -51,7 +51,7 @@ it.each(["shared", "older home", "gap"])(
       onResync,
       onEvent: () => () => {},
       onPush: (channel, listener) => {
-        if (channel === "inf:tasks:delta") delta = listener;
+        if (channel === "gm:tasks:delta") delta = listener;
         return () => {};
       },
     });

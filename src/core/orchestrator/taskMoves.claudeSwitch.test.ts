@@ -4,28 +4,28 @@ import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { describe, expect, it, vi } from "vitest";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
 import { claudeSwitchCard } from "./hostCards";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// The captain's claude-midtask answer: work whose Claude account ran out
-// waits, and the captain's click on the switch card moves it to another
+// The person's claude-midtask answer: work whose Claude account ran out
+// waits, and the person's click on the switch card moves it to another
 // Claude account on the same model, carrying the conversation.
 describe("the Claude switch card's Move", () => {
   it("reopens each idle task on the spent account in the same conversation on the other account", async () => {
     const opus = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" };
-    const crewmate = fakeCrewmate({ model: opus });
-    const moved = fakeCrewmate({ model: opus });
-    const { supervisor, cards, tasks, sessionSpecs, specs, inbox } = setup(crewmate, {
+    const helper = fakeHelper({ model: opus });
+    const moved = fakeHelper({ model: opus });
+    const { supervisor, cards, tasks, sessionSpecs, specs, inbox } = setup(helper, {
       routedModel: opus,
-      crewmates: [moved],
+      helpers: [moved],
       accounts: {
         selectForSpawn: () => "acct_max",
         reselectForResume: (_taskId, accountId) => ({
@@ -40,10 +40,10 @@ describe("the Claude switch card's Move", () => {
       intent: intentOf("do something"),
     });
     await started;
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
-    await endTurn(crewmate, taskId, "Waiting for the allowance.");
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
+    await endTurn(helper, taskId, "Waiting for the allowance.");
     expect(tasks.get(taskId)?.accountId).toBe("acct_max");
-    // The captain's words that met the spent allowance, held to its reset.
+    // The person's words that met the spent allowance, held to its reset.
     const held = inbox.enqueue(taskId, "Carry on with the login fix.");
     inbox.markDelivered([held]);
     inbox.releaseAfterProviderFailure([held], { notBefore: Date.now() + 2 * 60 * 60 * 1000 });
@@ -72,23 +72,23 @@ describe("the Claude switch card's Move", () => {
     await vi.waitFor(() =>
       expect(moved.promptCalls.join("\n")).toContain("Carry on with the login fix."),
     );
-    expect(crewmate.dispose).toHaveBeenCalled();
+    expect(helper.dispose).toHaveBeenCalled();
     expect(tasks.timeline(taskId).map((event) => [event.actor, event.text])).toContainEqual([
-      "captain",
-      m.crewmateClaudeSwitched({ account: "alex+pro@example.com" }),
+      "person",
+      m.helperClaudeSwitched({ account: "alex+pro@example.com" }),
     ]);
     expect(cards().find((card) => card.id === "card-claude-switch-acct_max")).toBeUndefined();
   });
 
-  // INF-8296's plan, the captain's answer "First mate and crew": once the
+  // A plan, the person's answer "GM and studio": once the
   // account ran out, the host makes the same move by itself and says why.
   it("moves a task off a spent account by itself, saying so on its timeline as the host", async () => {
     const opus = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" };
-    const crewmate = fakeCrewmate({ model: opus });
-    const moved = fakeCrewmate({ model: opus });
-    const { supervisor, tasks, sessionSpecs, inbox } = setup(crewmate, {
+    const helper = fakeHelper({ model: opus });
+    const moved = fakeHelper({ model: opus });
+    const { supervisor, tasks, sessionSpecs, inbox } = setup(helper, {
       routedModel: opus,
-      crewmates: [moved],
+      helpers: [moved],
       accounts: {
         selectForSpawn: () => "acct_max",
         reselectForResume: (_taskId, accountId) => ({
@@ -103,8 +103,8 @@ describe("the Claude switch card's Move", () => {
       intent: intentOf("do something"),
     });
     await started;
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
-    await endTurn(crewmate, taskId, "Waiting for the allowance.");
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
+    await endTurn(helper, taskId, "Waiting for the allowance.");
     const held = inbox.enqueue(taskId, "Carry on with the login fix.");
     inbox.markDelivered([held]);
     inbox.releaseAfterProviderFailure([held], { notBefore: Date.now() + 2 * 60 * 60 * 1000 });
@@ -119,19 +119,19 @@ describe("the Claude switch card's Move", () => {
     );
     expect(tasks.timeline(taskId).map((event) => [event.actor, event.text])).toContainEqual([
       "host",
-      m.crewmateClaudeRanOutMoved({ from: "alex@example.com", account: "alex+pro@example.com" }),
+      m.helperClaudeRanOutMoved({ from: "alex@example.com", account: "alex+pro@example.com" }),
     ]);
   });
 
-  // The captain's ask (docs/subscriptions-tab.md, "Use on"): no move, by
-  // the host or by the captain's click, puts a task on an account whose Use
+  // The person's ask (docs/subscriptions-tab.md, "Use on"): no move, by
+  // the host or by the person's click, puts a task on an account whose Use
   // on leaves its project out.
   it("leaves a task on its account when the other account's Use on leaves its project out", async () => {
     const opus = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" };
-    const crewmate = fakeCrewmate({ model: opus });
-    const { supervisor, tasks } = setup(crewmate, {
+    const helper = fakeHelper({ model: opus });
+    const { supervisor, tasks } = setup(helper, {
       routedModel: opus,
-      crewmates: [fakeCrewmate({ model: opus })],
+      helpers: [fakeHelper({ model: opus })],
       accounts: {
         selectForSpawn: () => "acct_max",
         reselectForResume: (_taskId, accountId) => ({
@@ -147,12 +147,12 @@ describe("the Claude switch card's Move", () => {
       intent: intentOf("do something"),
     });
     await started;
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
-    await endTurn(crewmate, taskId, "Waiting for the allowance.");
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
+    await endTurn(helper, taskId, "Waiting for the allowance.");
     const answer = await supervisor.moves.switchAccount(taskId, "acct_seat", {
       fromLabel: "alex@example.com",
     });
-    expect(answer).toMatchObject({ ok: false, said: { m: "crewmateSwitchNotForProject" } });
+    expect(answer).toMatchObject({ ok: false, said: { m: "helperSwitchNotForProject" } });
     supervisor.cards.hostCards.raiseHostCard(
       claudeSwitchCard({
         from: { id: "acct_max", label: "alex@example.com" },
@@ -166,12 +166,12 @@ describe("the Claude switch card's Move", () => {
     expect(tasks.get(taskId)?.accountId).toBe("acct_max");
   });
 
-  // The captain's ask (docs/subscriptions-tab.md, "Use on"): the card's
+  // The person's ask (docs/subscriptions-tab.md, "Use on"): the card's
   // click moves only the work the card names, never work that came after.
   it("moves only the work the card names", async () => {
     const opus = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" };
-    const crewmate = fakeCrewmate({ model: opus });
-    const { supervisor, tasks } = setup(crewmate, {
+    const helper = fakeHelper({ model: opus });
+    const { supervisor, tasks } = setup(helper, {
       routedModel: opus,
       accounts: {
         selectForSpawn: () => "acct_max",
@@ -187,8 +187,8 @@ describe("the Claude switch card's Move", () => {
       intent: intentOf("do something"),
     });
     await started;
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
-    await endTurn(crewmate, taskId, "Waiting for the allowance.");
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
+    await endTurn(helper, taskId, "Waiting for the allowance.");
     supervisor.cards.hostCards.raiseHostCard(
       claudeSwitchCard({
         from: { id: "acct_max", label: "alex@example.com" },
@@ -206,8 +206,8 @@ describe("the Claude switch card's Move", () => {
   // approved no particular work, so it moves nothing and the feed says so.
   it("moves nothing on a card saved before it named its work", async () => {
     const opus = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" };
-    const crewmate = fakeCrewmate({ model: opus });
-    const { supervisor, tasks, events } = setup(crewmate, {
+    const helper = fakeHelper({ model: opus });
+    const { supervisor, tasks, events } = setup(helper, {
       routedModel: opus,
       accounts: {
         selectForSpawn: () => "acct_max",
@@ -223,8 +223,8 @@ describe("the Claude switch card's Move", () => {
       intent: intentOf("do something"),
     });
     await started;
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
-    await endTurn(crewmate, taskId, "Waiting for the allowance.");
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
+    await endTurn(helper, taskId, "Waiting for the allowance.");
     const card = claudeSwitchCard({
       from: { id: "acct_max", label: "alex@example.com" },
       to: { id: "acct_pro", label: "alex+pro@example.com" },
@@ -243,25 +243,25 @@ describe("the Claude switch card's Move", () => {
     await tick();
     expect(tasks.get(taskId)?.accountId).toBe("acct_max");
     expect(events).toContainEqual(
-      expect.objectContaining({ type: "firstmate_note", text: m.cardClaudeSwitchOutdated() }),
+      expect.objectContaining({ type: "gm_note", text: m.cardClaudeSwitchOutdated() }),
     );
   });
 
-  // INF-9071 part 1: clicking Make B active on a one-active provider goes through
+  // Clicking Make B active on a one-active provider goes through
   // the real activateOneActiveAndMoveTasks helper, sets the pin, updates the
-  // first mate seat, moves mid-turn work once its turn ends in a new
+  // GM seat, moves mid-turn work once its turn ends in a new
   // conversation, and writes the provider-neutral new-conversation timeline line.
   it("activates a one-active account and moves mid-turn work in a new conversation after its turn ends", async () => {
     const gemini = { provider: ANTIGRAVITY_PROVIDER_ID, id: "gemini-3-pro" };
-    const crewmate = fakeCrewmate({ model: gemini });
-    const moved = fakeCrewmate({ model: gemini });
+    const helper = fakeHelper({ model: gemini });
+    const moved = fakeHelper({ model: gemini });
     let activeId = "acct_ag1";
     const pinned: { providerId: string; accountId: string | null }[] = [];
     const seatUpdates: (string | null)[] = [];
     const applyAccountSetting = vi.fn(async () => {});
-    const { supervisor, tasks, sessionSpecs, specs, events } = setup(crewmate, {
+    const { supervisor, tasks, sessionSpecs, specs, events } = setup(helper, {
       routedModel: gemini,
-      crewmates: [moved],
+      helpers: [moved],
       accounts: {
         selectForSpawn: () => activeId,
         reselectForResume: (_taskId, accountId) => ({
@@ -304,10 +304,10 @@ describe("the Claude switch card's Move", () => {
                 }) as never,
             },
             settings: {
-              getFirstmateModel: () => gemini,
-              setFirstmateAccount: (id) => seatUpdates.push(id),
+              getGmModel: () => gemini,
+              setGmAccount: (id) => seatUpdates.push(id),
             },
-            firstmate: { applyAccountSetting },
+            gm: { applyAccountSetting },
             tasks,
             boundAccount: (taskId) => supervisor.boundAccount(taskId),
             switchAccount: (taskId, to, opts) => supervisor.moves.switchAccount(taskId, to, opts),
@@ -320,7 +320,7 @@ describe("the Claude switch card's Move", () => {
       intent: intentOf("do something"),
     });
     await started;
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
     // Task is currently mid-turn (busy).
     supervisor.cards.hostCards.raiseHostCard(
       claudeSwitchCard({
@@ -340,23 +340,23 @@ describe("the Claude switch card's Move", () => {
     // Still mid-turn: not cut short yet.
     expect(tasks.get(taskId)?.accountId).toBe("acct_ag1");
     // Turn finishes: queued account switch runs at the idle boundary with a new conversation.
-    await endTurn(crewmate, taskId, "Finished this turn.");
+    await endTurn(helper, taskId, "Finished this turn.");
     await vi.waitFor(() => expect(tasks.get(taskId)?.accountId).toBe("acct_ag2"));
     await vi.waitFor(() =>
       expect(sessionSpecs.at(-1)?.binding).toMatchObject({ accountId: "acct_ag2" }),
     );
     expect(specs.at(-1)?.resumeToken).toBeUndefined();
     expect(tasks.timeline(taskId).map((event) => [event.actor, event.text])).toContainEqual([
-      "captain",
-      m.crewmateAccountSwitchedNewConversation({ account: "Work" }),
+      "person",
+      m.helperAccountSwitchedNewConversation({ account: "Work" }),
     ]);
   });
 
   it("drops a queued one-active switch when the task's own account becomes active again before its turn ends", async () => {
     const gemini = { provider: ANTIGRAVITY_PROVIDER_ID, id: "gemini-3-pro" };
-    const crewmate = fakeCrewmate({ model: gemini });
+    const helper = fakeHelper({ model: gemini });
     let activeId = "acct_ag1";
-    const { supervisor, tasks, sessionSpecs, events } = setup(crewmate, {
+    const { supervisor, tasks, sessionSpecs, events } = setup(helper, {
       routedModel: gemini,
       accounts: {
         selectForSpawn: () => activeId,
@@ -375,21 +375,20 @@ describe("the Claude switch card's Move", () => {
       intent: intentOf("do something"),
     });
     await started;
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
-    // Mid-turn switch queued toward acct_ag2, then captain makes acct_ag1 active again before turn ends.
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
+    // Mid-turn switch queued toward acct_ag2, then person makes acct_ag1 active again before turn ends.
     activeId = "acct_ag2";
     const queued = await supervisor.moves.switchAccount(taskId, "acct_ag2", { queueIfBusy: true });
     expect(queued.ok).toBe(true);
     activeId = "acct_ag1";
     const opensBefore = sessionSpecs.length;
-    await endTurn(crewmate, taskId, "Finished this turn.");
+    await endTurn(helper, taskId, "Finished this turn.");
     await tick();
     expect(tasks.get(taskId)?.accountId).toBe("acct_ag1");
     expect(sessionSpecs).toHaveLength(opensBefore);
     expect(
       events.filter(
-        (event) =>
-          event.type === "firstmate_note" && event.text.includes("already runs on that account"),
+        (event) => event.type === "gm_note" && event.text.includes("already runs on that account"),
       ),
     ).toEqual([]);
   });
@@ -397,10 +396,10 @@ describe("the Claude switch card's Move", () => {
   it("refuses a cross-provider target in switchAccount and drops a queued switch after a provider change", async () => {
     const gemini = { provider: ANTIGRAVITY_PROVIDER_ID, id: "gemini-3-pro" };
     const opus = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" };
-    const crewmate = fakeCrewmate({ model: gemini });
+    const helper = fakeHelper({ model: gemini });
     let currentModel = gemini;
     let activeId = "acct_ag1";
-    const { supervisor, tasks, sessionSpecs, events } = setup(crewmate, {
+    const { supervisor, tasks, sessionSpecs, events } = setup(helper, {
       accounts: {
         selectForSpawn: () => activeId,
         reselectForResume: (_taskId, accountId) => ({
@@ -431,7 +430,7 @@ describe("the Claude switch card's Move", () => {
       intent: intentOf("do something"),
     });
     await started;
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
     // Queue a one-active switch mid-turn toward acct_ag2.
     activeId = "acct_ag2";
     const queued = await supervisor.moves.switchAccount(taskId, "acct_ag2", { queueIfBusy: true });
@@ -439,30 +438,30 @@ describe("the Claude switch card's Move", () => {
     // Before the turn ends, the task's routed provider changes to Claude.
     currentModel = opus;
     const opensBefore = sessionSpecs.length;
-    await endTurn(crewmate, taskId, "Finished this turn.");
+    await endTurn(helper, taskId, "Finished this turn.");
     await tick();
     // Queued Antigravity switch is dropped cleanly; no reopen onto acct_ag2 and no error note.
     expect(tasks.get(taskId)?.accountId).toBe("acct_ag1");
     expect(sessionSpecs).toHaveLength(opensBefore);
-    expect(events.filter((event) => event.type === "firstmate_note")).toEqual([]);
+    expect(events.filter((event) => event.type === "gm_note")).toEqual([]);
     // Direct switchAccount with a target on another provider is refused cleanly.
     const refused = await supervisor.moves.switchAccount(taskId, "acct_ag2");
     expect(refused.ok).toBe(false);
-    expect(refused.said.m).toBe("crewmateSwitchOtherProvider");
+    expect(refused.said.m).toBe("helperSwitchOtherProvider");
   });
 
-  // INF-9997's review: a turn the app stopped under twice stays held until the first
-  // mate answers it; an account switch, the host's own or the captain's click on the
+  // A review: a turn the app stopped under twice stays held until the
+  // GM answers it; an account switch, the host's own or the person's click on the
   // card naming every task on a spent account, answers nothing about the crash.
   describe("on a turn held after the app stopped under it twice", () => {
     const opus = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" };
     const codex = { provider: "openai-codex", id: "gpt-6.1-sol" };
     async function crashHeld(offersModel: boolean) {
-      const crewmate = fakeCrewmate({ model: opus });
-      const moved = fakeCrewmate({ model: offersModel ? opus : codex });
-      const h = setup(crewmate, {
+      const helper = fakeHelper({ model: opus });
+      const moved = fakeHelper({ model: offersModel ? opus : codex });
+      const h = setup(helper, {
         routedModel: opus,
-        crewmates: [moved],
+        helpers: [moved],
         movePick: () => codex,
         accounts: {
           selectForSpawn: () => "acct_max",
@@ -480,8 +479,8 @@ describe("the Claude switch card's Move", () => {
         intent: intentOf("do something"),
       });
       await started;
-      await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
-      await endTurn(crewmate, taskId, "Running the release checklist.");
+      await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
+      await endTurn(helper, taskId, "Running the release checklist.");
       const held = h.inbox.enqueue(taskId, "Run the release checklist.");
       for (let end = 0; end < 2; end += 1) {
         h.inbox.markDelivered([held]);

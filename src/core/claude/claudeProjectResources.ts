@@ -27,8 +27,8 @@ import {
 import { type ClaudePlugin, carriedPluginEntries } from "./claudePlugins";
 
 /**
- * A Claude crewmate's share of its working copy's own instructions and
- * skills (FI3-789, `projectResources.ts`). The client loads a project's
+ * A Claude helper's share of its working copy's own instructions and
+ * skills (`projectResources.ts`). The client loads a project's
  * CLAUDE.md, AGENTS.md and `.claude/skills` only through its project
  * settings source, and that source also brings the project's
  * `.claude/settings.json` - its hooks, permission rules, environment,
@@ -204,7 +204,7 @@ export function claudePersonalHome(
 /**
  * A coding session's working copy as one attach hands it to the client: its
  * instruction file, read now, and its skills, staged in the session's own
- * folder `staged` beside its record (INF-2054); with the personal opt-in, the
+ * folder `staged` beside its record; with the personal opt-in, the
  * person's instructions and skills too, whose digests the served stamp keeps;
  * and the runbook skills no other skill already names. A stage that fails
  * costs those skills, never the attach.

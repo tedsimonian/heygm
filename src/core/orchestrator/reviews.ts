@@ -26,7 +26,7 @@ import { branchWorkGoesInto } from "@shared/workingBranch";
 import { keepAppToolMentions, renderKeptAppToolMentions } from "../axi/appToolWords";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { capWithOverflow } from "../overflow";
-import { crewmateCardPicturesDir, crewmateEvidenceDir, crewmateSourceCardsDir } from "../paths";
+import { helperCardPicturesDir, helperEvidenceDir, helperSourceCardsDir } from "../paths";
 import { verifyKeptValidationRunsSync } from "../pi/validationEvidence";
 import { tierFor } from "../routing/policy";
 import type { RouteResult } from "../routing/router";
@@ -53,11 +53,8 @@ import {
   routineRepairReviewDeferred,
 } from "./carefulRepair";
 import { checkedOutHead } from "./checkedOutHead";
-import { briefCarriesPictures } from "./crewBrief";
-import type { TaskRuntime } from "./crewRuntime";
-import type { CrewSupervisorOptions, FirstmateHooks } from "./crewSupervisorOptions";
 import {
-  type CaptainCardFacts,
+  type PersonCardFacts,
   type RepairAssessmentFacts,
   type ReviewBriefFacts,
   renderRepairAssessmentBrief,
@@ -72,10 +69,13 @@ import {
 import { fixFindings, fixOnce } from "./repeatedFixes";
 import type { ReviewReturn, ReviewVerdictFacts } from "./reportWakes";
 import { readingBasesOf, reviewCoversHead, sameFilesOf } from "./reviewCarry";
-import { earlierHistory, isCaptainAnswer, reviewHistory } from "./reviewHistory";
+import { earlierHistory, isPersonAnswer, reviewHistory } from "./reviewHistory";
 import { type ReviewPick, reviewPick, reviewPickSaid } from "./reviewPick";
 import type { SettleOwners } from "./settleOwners";
 import { decideHeld } from "./spentStarts";
+import { briefCarriesPictures } from "./studioBrief";
+import type { TaskRuntime } from "./studioRuntime";
+import type { GmHooks, StudioSupervisorOptions } from "./studioSupervisorOptions";
 import { innerFactsOf, type TypedWake } from "./wakes";
 import { withBasisVerdict } from "./workShape";
 
@@ -106,12 +106,12 @@ export type ReviewsHost = {
   readonly cards: CardService;
   /** Settling and closing: the kept merge, and closing a review or an assessment. */
   readonly settling: SettleOwners;
-  notifyOp: FirstmateHooks["notifyOp"];
+  notifyOp: GmHooks["notifyOp"];
   /** Steer a task as the host, answering no message or card. */
   steer(taskId: string, wake: TypedWake): Promise<unknown>;
-  /** Take back a task's messages no turn was handed (`CrewSteer.takeBack`). */
+  /** Take back a task's messages no turn was handed (`StudioSteer.takeBack`). */
   takeBack(taskId: string, ids: readonly number[]): void;
-  /** A task's messages its conversation has not read (`CrewFacts.unheardRows`). */
+  /** A task's messages its conversation has not read (`StudioFacts.unheardRows`). */
   unheardRows(taskId: string): InboxRow[];
   startTask(spec: {
     taskId: string;
@@ -123,9 +123,9 @@ export type ReviewsHost = {
   }): Promise<unknown>;
   /** The builder a review task reads: its parent, the one stored join. */
   reviewBuilderOf(record: TaskRecord | undefined): TaskRecord | undefined;
-  /** The captain's model for a computer and level a spent allowance stopped, while it holds (`SpentStarts.held`). */
+  /** The person's model for a computer and level a spent allowance stopped, while it holds (`SpentStarts.held`). */
   heldModel(deviceId: string, bucket: Slot): string | undefined;
-  /** The runbook sections for the files the builder's change touches (`CrewBrief.reviewSections`). */
+  /** The runbook sections for the files the builder's change touches (`StudioBrief.reviewSections`). */
   reviewSections(builderId: string, changes: readonly string[]): Promise<string[]>;
   /** Whether the decision model's merge question is on now (`changedWorkDecider`); absent, off. */
   mergeQuestionOn?(): boolean;
@@ -133,22 +133,22 @@ export type ReviewsHost = {
 
 /**
  * An independent review's reads and verdict, and the independent assessment
- * of a repair its crewmate declared unknown (delivery rigor phase 2,
- * FI3-663): what a reviewer is briefed with, how its typed verdict lands on
+ * of a repair its helper declared unknown (delivery rigor phase 2,
+ * an earlier task): what a reviewer is briefed with, how its typed verdict lands on
  * the builder, and how an assessment's verdict decides the kept merge.
  */
 export class Reviews {
   private readonly preparingAssessments = new Set<string>();
   /**
    * A builder's report whose return to its reviewer lost the builder's
-   * computer (INF-5142): by builder, the computer it waits for and the
+   * computer: by builder, the computer it waits for and the
    * return to try again once that computer is back.
    */
   private readonly lostReturns = new Map<string, { device: string; retry: () => Promise<void> }>();
   /** A return being tried again after a loss, by builder: the computer it lost. */
   private readonly retriedReturns = new Map<string, string>();
   constructor(
-    private readonly options: CrewSupervisorOptions,
+    private readonly options: StudioSupervisorOptions,
     private readonly host: ReviewsHost,
   ) {}
 
@@ -156,14 +156,14 @@ export class Reviews {
    * The review target and evidence are read where the builder actually runs.
    * The target is the commit the builder's working copy there has checked
    * out (`checkedOutHead`), even when an older pull request already records
-   * a different head (INF-288).
+   * a different head.
    */
   async reviewFacts(
     builder: TaskRecord,
     /** The version a reviewer conversation last read: the facts name the commits and paths since. */
     since?: string,
   ): Promise<ReviewBriefFacts> {
-    // Only a pull request's page: a batched branch's compare page (INF-4196)
+    // Only a pull request's page: a batched branch's compare page
     // is no pull request, and the brief calls this one.
     const prUrl = builder.delivery?.prNumber !== undefined ? builder.delivery.prUrl : undefined;
     const machines = this.options.machines;
@@ -180,7 +180,7 @@ export class Reviews {
     let builtOnHead: string | undefined;
     // The branch read in place of origin's default branch, named only where the read used one.
     let base: string | undefined;
-    // The reading measures from the batch or practice version a rebuild was built on (INF-8988).
+    // The reading measures from the batch or practice version a rebuild was built on.
     const readingBases = readingBasesOf(this.options.repos, builder);
     if (device) {
       const folders = machines?.folders(device, builder.id);
@@ -265,7 +265,7 @@ export class Reviews {
         headSha && since && since !== headSha
           ? ((await this.options.workspace.sinceRead(builder.repoDir, since, headSha)) ?? undefined)
           : undefined;
-      evidenceDir = crewmateEvidenceDir(this.options.paths, builder.id);
+      evidenceDir = helperEvidenceDir(this.options.paths, builder.id);
       // The reading above measured from the branch work goes into; the brief names the same ref.
       const working = builder.repoId
         ? branchWorkGoesInto(builder, this.options.repos.get(builder.repoId))
@@ -277,7 +277,7 @@ export class Reviews {
       throw new Error(
         `${builder.key || builder.id} has no commits on its branch to review yet. Steer the helper to commit its work and report first.`,
       );
-    const captainCard = this.captainCardFacts(builder);
+    const personCard = this.personCardFacts(builder);
     const story = storyLedgerOf(builder.delivery, builder.branch, builder.branch)?.revisions.at(-1);
     const offer = builder.delivery?.requiredActionOffer;
     const requiredActions =
@@ -291,11 +291,11 @@ export class Reviews {
     const proofRuns = runWithCarried(builder.delivery?.liveValidation, proof);
     verifyKeptValidationRunsSync(
       proofRuns,
-      crewmateCardPicturesDir(this.options.paths, builder.id),
+      helperCardPicturesDir(this.options.paths, builder.id),
       builder.id,
     );
     const keptFile = async (name: string): Promise<string> => {
-      const file = join(crewmateCardPicturesDir(this.options.paths, builder.id), name);
+      const file = join(helperCardPicturesDir(this.options.paths, builder.id), name);
       if (!device) return file;
       if (!machines?.sourceFile)
         throw new Error("The kept proof cannot be copied to the reviewer's computer.");
@@ -333,7 +333,7 @@ export class Reviews {
       ...(changeReading ? { changeReading } : {}),
       ...(lines ? { changeLines: roundLinesOf(lines) } : {}),
       ...(filesTree ? { filesTree } : {}),
-      ...(captainCard ? { captainCard } : {}),
+      ...(personCard ? { personCard } : {}),
       ...(requiredActions?.length ? { requiredActions } : {}),
       history: reviewHistory(this.options.tasks, builder),
       ...(standing ? { override: standing } : {}),
@@ -352,18 +352,18 @@ export class Reviews {
   }
 
   /**
-   * The merge card the captain pressed Review first on (INF-562), as
+   * The merge card the person pressed Review first on, as
    * the stage showed it: the newest card on the builder whose chosen action
    * set care. Saved whole beside the builder's other source cards when the
    * work runs here; quoted in the brief when it runs on another computer.
    */
-  private captainCardFacts(builder: TaskRecord): CaptainCardFacts | undefined {
+  private personCardFacts(builder: TaskRecord): PersonCardFacts | undefined {
     const [raised] = this.options.cardStore.resolvedSince(
       0,
       1,
       ({ card, offer, ending }) => {
         const actions = offer?.actions ?? card.actions;
-        const chosen = declaredChoice(ending, actions, ["captain", "host"]);
+        const chosen = declaredChoice(ending, actions, ["person", "host"]);
         return actions.some((entry) => entry.id === chosen && entry.care);
       },
       builder.id,
@@ -377,14 +377,14 @@ export class Reviews {
             `- ${RISK_WORDS[dimension].label}: ${declared[dimension].level} - ${declared[dimension].why}`,
         )
       : undefined;
-    const files = cardPictureFiles(shown.body, this.options.paths.crewmatesDir);
-    const facts: CaptainCardFacts = {
+    const files = cardPictureFiles(shown.body, this.options.paths.helpersDir);
+    const facts: PersonCardFacts = {
       title: shown.title,
       ...(files.pictures.length && !builder.deviceId ? { pictures: files.pictures } : {}),
       ...(risk ? { risk } : {}),
     };
     if (!builder.deviceId) {
-      const dir = crewmateSourceCardsDir(this.options.paths, builder.id);
+      const dir = helperSourceCardsDir(this.options.paths, builder.id);
       const file = join(dir, `merge-card-${raised.card.id.replace(/[^A-Za-z0-9_-]/g, "-")}.html`);
       try {
         mkdirSync(dir, { recursive: true });
@@ -398,8 +398,8 @@ export class Reviews {
   }
 
   /**
-   * A repair its crewmate declared unknown gets one independent assessment
-   * (FI3-663; FI3-304's guard = builder: "uncertainty receives an
+   * A repair its helper declared unknown gets one independent assessment
+   * (an earlier task's guard = builder: "uncertainty receives an
    * independent bounded assessment"). The kept merge calls this whenever it
    * reads the undecided repair - at the builder's idle boundary, on the
    * tick and at boot - so the assessment starts once the builder's turn is
@@ -416,7 +416,7 @@ export class Reviews {
     if (!builder || !undecided || TaskService.isClosed(builder)) return;
     const open = undecided.assessment;
     if (open?.review) {
-      // The Careful review of the repaired version settles it (INF-8988 part 2):
+      // The Careful review of the repaired version settles it:
       // left to answer within the bound, and once it closed without an impact
       // line, answered without one or ran past the bound, the separate
       // assessment below decides instead, so the merge never waits on it forever.
@@ -441,7 +441,7 @@ export class Reviews {
         void this.retireAssessments(builderId, said("recordClosedReviewSupersededPastTime"));
       return;
     } else if (authorization && this.reviewWillSettle(builder, undecided)) return;
-    // One still reading a repair the crewmate has since replaced answers nothing.
+    // One still reading a repair the helper has since replaced answers nothing.
     void this.retireAssessments(builderId, said("recordClosedReviewSupersededNewerRepair"));
     const assessorId = randomUUID().slice(0, 8);
     this.preparingAssessments.add(assessorId);
@@ -478,7 +478,7 @@ export class Reviews {
         const avoidProvider = this.options.router?.servedProvider(builder.id);
         // The builder's pictures ride its brief (its basis): a model that takes text only is skipped.
         const images = briefCarriesPictures(this.options.tasks, assessorId, asked);
-        // A model a standing direction calls for reviews it (INF-5021). It
+        // A model a standing direction calls for reviews it. It
         // runs on this Mac, and never waits: a wait would end the approval.
         const router = this.options.router;
         const pick = await reviewPick(
@@ -549,7 +549,7 @@ export class Reviews {
         else await create();
         if (!this.options.tasks.get(assessorId)) return;
       } catch (caught) {
-        console.warn("[crew] a repair assessment could not be made:", caught);
+        console.warn("[studio] a repair assessment could not be made:", caught);
         this.repairDecided(builderId, assessorId, "failed");
         return;
       } finally {
@@ -576,7 +576,7 @@ export class Reviews {
           fresh: true,
         })
         .catch((caught: unknown) => {
-          console.warn("[crew] a repair assessment could not start:", caught);
+          console.warn("[studio] a repair assessment could not start:", caught);
           this.repairDecided(builderId, assessorId, "failed");
         });
     })();
@@ -584,7 +584,7 @@ export class Reviews {
 
   /**
    * Whether the Careful review of an unknown repair's version is to settle
-   * its impact (INF-8988 part 2): the builder is Careful and no passed review
+   * its impact: the builder is Careful and no passed review
    * covers that version, so its review is owed, while the repair is younger
    * than the assessment's bound. The separate assessment then waits for that
    * review to be assigned the version; once a pass covers it, or past the
@@ -601,7 +601,7 @@ export class Reviews {
   /**
    * What a reader of the builder's undecided repair is told about it, off
    * the record: the approval's heads, the repair, the version the approved
-   * head was built on, the paths both changes touch and the crewmate's account.
+   * head was built on, the paths both changes touch and the helper's account.
    */
   private async repairFacts(
     builder: TaskRecord,
@@ -650,7 +650,7 @@ export class Reviews {
   }
 
   /**
-   * The repair a review assigned at `head` settles (INF-8988 part 2): the
+   * The repair a review assigned at `head` settles: the
    * builder's undecided repair to that very version, while no separate
    * assessment reads it. Undefined otherwise, so the brief asks nothing.
    */
@@ -673,7 +673,7 @@ export class Reviews {
 
   /**
    * Record the review assigned at `head` as the one that settles the
-   * builder's undecided repair to that version (INF-8988 part 2), so no
+   * builder's undecided repair to that version, so no
    * separate assessment starts while it reads. A review already recorded
    * keeps the time it was first recorded, so its bound never restarts.
    */
@@ -701,7 +701,7 @@ export class Reviews {
 
   /**
    * A review that settles the builder's undecided repair reported its typed
-   * verdict at that version (INF-8988 part 2): the impact line its report
+   * verdict at that version: the impact line its report
    * opens with decides the repair as an assessment's would. A report with
    * no such line leaves it to the separate assessment, which starts now.
    */
@@ -729,12 +729,12 @@ export class Reviews {
   }
 
   /**
-   * An independent assessment's verdict on its builder's undecided repair
-   * (FI3-663). Accepted, the kept merge runs again under every gate; any
+   * An independent assessment's verdict on its builder's undecided repair.
+   * Accepted, the kept merge runs again under every gate; any
    * other verdict ended the approval, and the builder is told so once, to
-   * put up a new completion card, which the captain decides unless the task
-   * merges on its own (INF-9847) or the merge question decides its merges
-   * (INF-15301, `changedWorkDecider`).
+   * put up a new completion card, which the person decides unless the task
+   * merges on its own or the merge question decides its merges
+   * (`changedWorkDecider`).
    */
   private repairDecided(
     builderId: string,
@@ -760,7 +760,7 @@ export class Reviews {
           once: `repair-assessed:${assessorId}`,
         })
         .catch((caught: unknown) => {
-          console.warn("[crew] the repair assessment's steer was not delivered:", caught);
+          console.warn("[studio] the repair assessment's steer was not delivered:", caught);
         });
       return;
     }
@@ -776,16 +776,16 @@ export class Reviews {
       // The accepted repair follows the part under it at its version, as a declared one does.
       void followBase(this.options.tasks, builderId, decided.head)
         .catch((caught: unknown) => {
-          console.warn("[crew] the part under a repaired change could not be followed:", caught);
+          console.warn("[studio] the part under a repaired change could not be followed:", caught);
         })
         .then(() => this.host.settling.kept.runMergeAuthorization(builderId))
         .catch((caught: unknown) => {
-          console.warn("[crew] kept merge could not run:", caught);
+          console.warn("[studio] kept merge could not run:", caught);
         });
       return;
     }
-    // An end that holds ends the task's other approvals, and its crewmate hears which;
-    // one without a hold lets the next stand in its place (INF-2746, INF-9847).
+    // An end that holds ends the task's other approvals, and its helper hears which;
+    // one without a hold lets the next stand in its place.
     if (decided.decided === "ended") this.host.settling.approvals.promoteQueued(builderId);
     if (decided.decided !== "ended" || verdict === "none") return;
     const wake: TypedWake = {
@@ -802,7 +802,7 @@ export class Reviews {
     };
     void this.host.steer(builderId, wake).catch((caught: unknown) => {
       // The record and the feed already say the approval ended.
-      console.warn("[crew] the repair assessment's steer was not delivered:", caught);
+      console.warn("[studio] the repair assessment's steer was not delivered:", caught);
     });
   }
 
@@ -825,7 +825,7 @@ export class Reviews {
   }
 
   /**
-   * An independent repair assessment reported (FI3-663): its first line is
+   * An independent repair assessment reported: its first line is
    * its verdict, and its first report is its only one - the host records
    * the verdict on the builder's approval, then closes the assessment.
    */
@@ -857,7 +857,7 @@ export class Reviews {
 
   /**
    * A review task reported (delivery rigor phase 2; verdict semantics
-   * revised by the captain 2026-09-19; the typed record, INF-1875). The
+   * revised by the person 2026-09-19; the typed record). The
    * verdict is the typed review record the turn reported on
    * report.validation at the assigned head: its code judgment maps to the
    * verdict, its findings and risk ride along, and nothing is read off the
@@ -871,7 +871,7 @@ export class Reviews {
    * timeline event, the risk beside CI and never a hold (Q4). A pass
    * closes the review task done - the one feed line is the builder's own
    * "review passed" event, the close itself is silent; the wake to the
-   * Firstmate then refs the builder, because the next move is on it and
+   * GM then refs the builder, because the next move is on it and
    * a wake naming a closed task would be purged with it. Findings and
    * blocked leave the reviewer idle and steerable for a re-review, and
    * the wake refs the review task.
@@ -888,9 +888,9 @@ export class Reviews {
     if (!review || !builder) {
       this.host.notifyOp(
         {
-          facts: { kind: "review-orphan", task: reviewTask, crewmate: task.crewmate, excerpt },
+          facts: { kind: "review-orphan", task: reviewTask, helper: task.helper, excerpt },
         },
-        "crewmate-report",
+        "helper-report",
         task.id,
       );
       return;
@@ -903,15 +903,15 @@ export class Reviews {
             kind: "review-unstated",
             task: reviewTask,
             builder: builderTask,
-            crewmate: task.crewmate,
+            helper: task.helper,
             excerpt: words,
           },
         },
-        "crewmate-report",
+        "helper-report",
         task.id,
       );
-    // The typed review record on the turn's report is the verdict
-    // (INF-1875). A report without one states nothing (captain ruling,
+    // The typed review record on the turn's report is the verdict.
+    // A report without one states nothing (person ruling,
     // 2026-09-19): a reviewer's acknowledgment - "standing by", "no new
     // head yet" - is a plain report, never a verdict and never a round.
     // The merge stays held either way, so this still fails toward the
@@ -919,24 +919,23 @@ export class Reviews {
     if (!typed) {
       // While the reviewer's own card is up, a report with no record is its
       // card's turn or an answer under it, at the version its verdict read.
-      // A declared needs_firstmate still reaches the first mate, and a turn
+      // A declared needs_gm still reaches the GM, and a turn
       // assigned a newer version that ends with no verdict is unstated.
-      const needsFirstmate = this.options.tasks.lastReportEntries(task.id).at(-1)
-        ?.declared.needsFirstmate;
-      if (needsFirstmate)
+      const needsGm = this.options.tasks.lastReportEntries(task.id).at(-1)?.declared.needsGm;
+      if (needsGm)
         this.host.notifyOp(
           {
             facts: {
               kind: "report",
               task: builderTask,
-              crewmate: task.crewmate,
+              helper: task.helper,
               excerpt,
               filed: [],
               cards: this.host.cards.shownCards(task.id),
-              needsFirstmate,
+              needsGm,
             },
           },
-          "crewmate-report",
+          "helper-report",
           builder.id,
         );
       else if (!this.reviewCardOpen(task.id) || !this.assignedAsRead(review, builder)) unstated();
@@ -984,9 +983,8 @@ export class Reviews {
       reviewedAt: at,
     };
     if (verdict === "findings") this.takeBackRead(review, builder);
-    const needsFirstmate = this.options.tasks.lastReportEntries(task.id).at(-1)
-      ?.declared.needsFirstmate;
-    if (needsFirstmate) {
+    const needsGm = this.options.tasks.lastReportEntries(task.id).at(-1)?.declared.needsGm;
+    if (needsGm) {
       this.options.tasks.delivery.recordChangeEvidence(builder.id, facts, {
         kind: "review",
         text: `review ${verdict} at ${shortSha}, ${riskText}`,
@@ -998,20 +996,20 @@ export class Reviews {
           facts: {
             kind: "report",
             task: builderTask,
-            crewmate: task.crewmate,
+            helper: task.helper,
             excerpt,
             filed: [],
             cards: this.host.cards.shownCards(task.id),
-            needsFirstmate,
+            needsGm,
           },
         },
-        "crewmate-report",
+        "helper-report",
         builder.id,
       );
       return;
     }
     if (verdict === "pass") {
-      // INF-2672: whether the builder's live proof is accepted here decides
+      // Whether the builder's live proof is accepted here decides
       // the next step the wake names - prove once, read it, or push.
       const validation = this.options.tasks.get(builder.id)?.delivery?.liveValidation;
       this.options.tasks.delivery.recordChangeEvidence(builder.id, facts, {
@@ -1094,7 +1092,7 @@ export class Reviews {
       kind: "review-verdict",
       task: reviewTask,
       builder: builderTask,
-      crewmate: task.crewmate,
+      helper: task.helper,
       verdict,
       excerpt,
       ...(findings.length > 0 ? { findings } : {}),
@@ -1127,13 +1125,13 @@ export class Reviews {
             ?.at ?? at,
         ),
       });
-    // A finding for the captain goes back to the reviewer that read the
-    // change, which puts it to them on its own card (INF-4338's direction
-    // D); the first mate is not on that path.
+    // A finding for the person goes back to the reviewer that read the
+    // change, which puts it to them on its own card (an earlier task's direction
+    // D); the GM is not on that path.
     const asks = (typed.findings ?? [])
       .filter((finding) => finding.action === "ask-user")
       .map(renderFinding);
-    // The card opens by reminding the captain what the builder set out to do,
+    // The card opens by reminding the person what the builder set out to do,
     // and the brief carries its goal only when no words of the user's stand.
     const goal = builder.goal?.trim();
     if (asks.length > 0)
@@ -1144,7 +1142,7 @@ export class Reviews {
           head: sha,
           stage: "card",
           ...(lines ? { lines } : {}),
-          // i18n-exempt: served to the reviewer crewmate in its card handoff, stays English
+          // i18n-exempt: served to the reviewer helper in its card handoff, stays English
           excerpt: `Your review of "${builder.title}" holds ${asks.length === 1 ? "a finding" : `${asks.length} findings`} for the user.${goal ? ` The builder's goal: ${JSON.stringify(goal)}` : ""}`,
           findings: asks,
           history,
@@ -1152,17 +1150,17 @@ export class Reviews {
         },
         once: `review-card:${task.id}:${sha}:${typed.revision}`,
       });
-    // The first mate makes decisions, not routine deliveries. The complete
+    // The GM makes decisions, not routine deliveries. The complete
     // verdict and its summary remain on the builder's record for its next read.
     if (
       verdict === "blocked" ||
       typed.findings?.some((finding) => finding.action === "no-op" && finding.severity !== "info")
     )
-      this.host.notifyOp({ facts: verdictFacts }, "crewmate-report", task.id);
+      this.host.notifyOp({ facts: verdictFacts }, "helper-report", task.id);
   }
 
   /**
-   * Whether a review's own Review finding card is up (INF-4338's direction
+   * Whether a review's own Review finding card is up (an earlier task's direction
    * D): a report its reviewer makes while one is, without a review record,
    * is the card's turn or an answer under it, never an unstated verdict.
    */
@@ -1233,7 +1231,7 @@ export class Reviews {
   /**
    * The newest review verdict a builder knows, named by when it was recorded:
    * none while a verdict's findings still wait for it to read them. Findings
-   * the lane set aside are the first mate's to pass on and wait no longer. A
+   * the lane set aside are the GM's to pass on and wait no longer. A
    * report answers only the verdict its builder knew when it wrote it.
    */
   verdictHeard(builderId: string): number | undefined {
@@ -1256,7 +1254,7 @@ export class Reviews {
     ).length;
   }
 
-  /** A failed delivery is a decision for the first mate, never a lost verdict. */
+  /** A failed delivery is a decision for the GM, never a lost verdict. */
   private async deliverToBuilder(builder: TaskRecord, wake: TypedWake): Promise<void> {
     await this.deliverTo(builder, builder.id, wake);
   }
@@ -1271,14 +1269,14 @@ export class Reviews {
           facts: {
             kind: "report",
             task: { id: builder.id, title: builder.title },
-            crewmate: "The host",
+            helper: "The host",
             excerpt: `Review handoff failed: ${problem}`,
             filed: [],
             cards: this.host.cards.shownCards(builder.id),
-            needsFirstmate: "Recover the review handoff; the verdict remains on the task's record",
+            needsGm: "Recover the review handoff; the verdict remains on the task's record",
           },
         },
-        "crewmate-report",
+        "helper-report",
         builder.id,
       );
     }
@@ -1299,24 +1297,24 @@ export class Reviews {
 
   /**
    * Whether a builder's report made now is due to return to its open
-   * review at the version its findings verdict read (INF-9867): `spent`
+   * review at the version its findings verdict read: `spent`
    * once one report against that verdict was returned. A report that is
    * no `answer` - a check-back or closing words while its work still
-   * moves - is `held`, so its wake asks for no steer. It is the captain's turn, not the reviewer's,
+   * moves - is `held`, so its wake asks for no steer. It is the person's turn, not the reviewer's,
    * while that verdict holds an ask-user finding (from the verdict on, so
    * a report landing before the reviewer's card turn is not read early),
    * the reviewer's own Review finding card is up, or the builder's merge
-   * card is; and once the captain's merge click came after the verdict,
+   * card is; and once the person's merge click came after the verdict,
    * or the builder closed: the
-   * captain's answer or click decides, and a reread then would re-review
-   * a version the captain holds. A report whose builder had `heard` no more
+   * person's answer or click decides, and a reread then would re-review
+   * a version the person holds. A report whose builder had `heard` no more
    * than an earlier verdict is `early`: it answers none of these findings.
    */
   answerReturn(
     builder: TaskRecord,
     answer: boolean,
     heard: number | undefined,
-  ): "due" | "spent" | "early" | "held" | "captain" | "backlog" | undefined {
+  ): "due" | "spent" | "early" | "held" | "person" | "backlog" | undefined {
     const review = this.openReviewOf(builder.id);
     if (!review) return undefined;
     // A change waiting in the backlog returns no version to review until a recorded start (#357).
@@ -1324,12 +1322,12 @@ export class Reviews {
     if (!answer) return "held";
     const once = this.answerOnce(review, builder);
     if (!once) return undefined;
-    if (this.captainDecides(review, builder)) return "captain";
+    if (this.personDecides(review, builder)) return "person";
     if (heard !== builder.delivery?.reviewedAt) return "early";
     return this.options.inbox.woken(review.id, once) ? "spent" : "due";
   }
 
-  private captainDecides(review: TaskRecord, builder: TaskRecord): boolean {
+  private personDecides(review: TaskRecord, builder: TaskRecord): boolean {
     const delivery = builder.delivery;
     const verdict = delivery?.liveValidation?.reviews.findLast(
       (entry) => entry.reviewer === review.id,
@@ -1337,7 +1335,7 @@ export class Reviews {
     if (verdict?.findings?.some((finding) => finding.action === "ask-user")) return true;
     if (this.reviewCardOpen(review.id) || this.host.cards.openMergeAction(builder.id) !== undefined)
       return true;
-    // The captain already decided once their merge click came after the
+    // The person already decided once their merge click came after the
     // verdict, or the builder closed: the merge card is down by then, so its
     // being up alone left a window (batch #805 sent back a same-version
     // re-review recorded after the merge click). An override is no such
@@ -1361,8 +1359,8 @@ export class Reviews {
   /**
    * Return a builder's report to its existing reader: once per assignment
    * when its head, evidence revision or validation state changed or the
-   * captain answered the reviewer's card, and otherwise once per findings
-   * verdict as an answer at the same version (`answerReturn`; INF-9867: on
+   * person answered the reviewer's card, and otherwise once per findings
+   * verdict as an answer at the same version (`answerReturn`; an earlier task: on
    * Dec 6 a builder's no-commit answer to a finding waited on a reviewer
    * that never heard it). `spent` says an answer against this verdict
    * already went and nothing changed since; `again` says this version
@@ -1378,7 +1376,7 @@ export class Reviews {
     if (reported.status === "active" && reported.backlogSince != null) return "backlog";
     const facts = await this.reviewFacts(reported);
     this.lostReturns.delete(reported.id);
-    // The read waits on git, and the captain's merge click may land
+    // The read waits on git, and the person's merge click may land
     // meanwhile: it takes the merge card down and keeps its approval on the
     // record, so the record read before the read holds neither and the
     // report would go back as a re-read of the version already judged (a
@@ -1397,20 +1395,18 @@ export class Reviews {
     const validation = builder.delivery?.liveValidation;
     const revision = validationRevision(validation);
     const state = validationStateRevision(validation);
-    // The captain's answer on the reviewer's own card since its verdict is
+    // The person's answer on the reviewer's own card since its verdict is
     // new to the reviewer too, even when the builder changed nothing (an
     // As built answer): the reviewer reads it at the same version.
     const read = this.lastRead(review, builder);
     const answered = this.options.tasks
       .timeline(review.id)
-      .findLast(
-        (event) => isCaptainAnswer(event) && event.at > (builder.delivery?.reviewedAt ?? 0),
-      );
+      .findLast((event) => isPersonAnswer(event) && event.at > (builder.delivery?.reviewedAt ?? 0));
     // What the last verdict read: a card or reply turn takes the builder's
     // newest commit and evidence as its assignment without reading them.
     const unchanged =
       facts.headSha === read.head && revision === read.revision && state === read.stateRevision;
-    // INF-11899 part F: a new run at the version already read, which a read
+    // A new run at the version already read, which a read
     // could only judge inconclusive, waits for the builder's observation or
     // gap request; the report's receipt told the builder what passes. An
     // effect waiting at this version still goes, a write approved at an
@@ -1461,11 +1457,11 @@ export class Reviews {
 
   /**
    * A builder's report whose return to its reviewer lost the builder's
-   * computer mid-read (INF-5142, as a lost start does): the return waits
+   * computer mid-read (as a lost start does): the return waits
    * for that computer and is tried again by itself once it is back
-   * (`resumeLostReturns`), with nothing for the first mate. Lost again on
+   * (`resumeLostReturns`), with nothing for the GM. Lost again on
    * that try, it is news a retry does not change: `twice`, and the caller
-   * tells the first mate with these words. Anything else is no loss.
+   * tells the GM with these words. Anything else is no loss.
    */
   waitForLostReturn(
     builder: TaskRecord,
@@ -1520,7 +1516,7 @@ export class Reviews {
       try {
         await lost.retry();
       } catch (caught) {
-        console.warn("[crew] a lost review return could not be tried again:", caught);
+        console.warn("[studio] a lost review return could not be tried again:", caught);
       } finally {
         this.retriedReturns.delete(builderId);
       }

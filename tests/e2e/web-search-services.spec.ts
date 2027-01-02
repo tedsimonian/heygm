@@ -3,7 +3,7 @@ import { createServer, type IncomingHttpHeaders } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -13,21 +13,21 @@ import { promptInput } from "./prompt";
 import { isTaskRequest, sinceLastUser } from "./providerRequest";
 import { readSavedData } from "./savedData";
 import {
-  WEB_SEARCH_CREW_MARKER,
   WEB_SEARCH_QUERIES,
-  webSearchCrew,
-} from "./scenarios/webSearchCrew";
+  WEB_SEARCH_STUDIO_MARKER,
+  webSearchStudio,
+} from "./scenarios/webSearchStudio";
 import { launchSecrets } from "./secretsHarness";
 import { settingRow, settingsSection } from "./settings";
 import { openSettingsPlace, settingsPanel } from "./settingsPlaces";
 import { focusOn, pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
- * INF-10079's approved plan, part 4 (docs/web-search.md, "Services you
+ * An approved plan, part 4 (docs/web-search.md, "Services you
  * add"): under the Web search list the person adds Brave Search and Exa with
  * their own API key, by keyboard, each key in a hidden field and kept in
  * Secrets, never in a file of the data folder. Each service becomes a row
- * after the plans and before Exa Free; a crewmate's search tries them in that
+ * after the plans and before Exa Free; a helper's search tries them in that
  * order, each with its own key in its own header, a refused key and a limit
  * pass the search on, and the refused key says so on its row. Remove asks on
  * its row and forgets the key. The services and Exa Free are local stand-ins
@@ -152,7 +152,7 @@ async function commission(page: Page, title: string): Promise<void> {
   await input.press("Enter");
 }
 
-test("the person adds Brave Search and Exa with their keys by keyboard, a crewmate searches them in order, and Remove forgets the key", async () => {
+test("the person adds Brave Search and Exa with their keys by keyboard, a helper searches them in order, and Remove forgets the key", async () => {
   test.setTimeout(4 * 60_000);
   const brave = await standIn([BRAVE_REFUSED], "/res/v1/web/search");
   const exa = await standIn([EXA_LIMITED, EXA_PAGES], "/search");
@@ -160,7 +160,7 @@ test("the person adds Brave Search and Exa with their keys by keyboard, a crewma
   const userDataDir = scratchDir("heygm-web-search-services-");
   launched = await launchSecrets({
     userDataDir,
-    scenarios: [webSearchCrew],
+    scenarios: [webSearchStudio],
     env: {
       HEYGM_BRAVE_SEARCH_URL: brave.url,
       HEYGM_EXA_SEARCH_URL: exa.url,
@@ -202,12 +202,12 @@ test("the person adds Brave Search and Exa with their keys by keyboard, a crewma
     await pressKey(list.locator('[data-web-search-remove="exa-key"]'), "Escape");
   });
 
-  const title = `Electron ${WEB_SEARCH_CREW_MARKER}`;
-  await test.step("a crewmate's search tries Brave Search, then Exa, then Exa Free, each with its own key", async () => {
+  const title = `Electron ${WEB_SEARCH_STUDIO_MARKER}`;
+  await test.step("a helper's search tries Brave Search, then Exa, then Exa Free, each with its own key", async () => {
     await commission(app.page, title);
     const answered = () => {
       const last = (app.mockProvider?.requestBodies() ?? [])
-        .filter((body) => !body.includes(FIRSTMATE_PERSONA) && isTaskRequest(body, title))
+        .filter((body) => !body.includes(GM_PERSONA) && isTaskRequest(body, title))
         .at(-1);
       return last ? sinceLastUser(last).results : [];
     };

@@ -11,7 +11,7 @@ Tones, each named for what it says and drawn in its token:
 - `danger` (`--danger`): sign in again, or it stopped.
 - `idle` (`--idle`): paused, or nobody at it.
 - `busy` (`--hot`): work in flight on this row, such as a panel a helper is still building.
-- `captain` (`--captain`): the person's own hold on this row, such as a task's browser while they drive it.
+- `person` (`--person`): the person's own hold on this row, such as a task's browser while they drive it.
 
 Always pass `label`; it is the dot's only text.
 Pass `nativeTitle={false}` only where those same words are already shown; the accessible name stays.

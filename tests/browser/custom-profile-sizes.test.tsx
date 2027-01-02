@@ -8,7 +8,7 @@ import {
   CustomSizeFields,
 } from "../../src/renderer/src/accounts/CustomModelSizes";
 
-// Intent: INF-9929's approved plan, part 7, chosen by the captain ("fill") -
+// Intent: An approved plan, part 7, chosen by the person ("fill") -
 // a custom model line the server left without sizes, whose picked profile's
 // catalog entry states a context window and an output limit, offers that
 // profile's sizes showing both numbers; one press fills both fields as typed

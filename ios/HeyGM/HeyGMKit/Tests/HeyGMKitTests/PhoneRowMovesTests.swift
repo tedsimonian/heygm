@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-2928 piece 3 (the captain's "Every move the Mac allows on that row"): a long press on a Tasks row offers the Mac's
+/// An earlier task (the person's "Every move the Mac allows on that row"): a long press on a Tasks row offers the Mac's
 /// task board menu for that row with what its Tasks panel row shows at rest, and a swipe on a Backlog row the Mac's row
 /// Start. These replay the desktop's own reading of one row in each state they read (`boardMenuOf`, `boardMoveOf`,
 /// `rowStartOf`, `rowControlsOf`, `dropAskOf`), which scripts/generate-phone-scene.ts records, so the phone offers, refuses
@@ -104,7 +104,7 @@ struct PhoneRowMovesTests {
         }
     }
 
-    /// The captain's "long press on a task row in the ios app should at least give all the actions i can take when hovering
+    /// The person's "long press on a task row in the ios app should at least give all the actions i can take when hovering
     /// the same task row in desktop app tasks panel": in every state, the phone reads what the Mac's Tasks panel row shows at
     /// rest where it lists (`rowControlsOf`), and the long press offers each of it as that row does, keeps Open record on
     /// every row with a task, and keeps every other move the board's menu offers.

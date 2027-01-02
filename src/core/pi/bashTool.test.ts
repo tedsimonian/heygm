@@ -2,7 +2,7 @@ import type { ExtensionToolContext } from "@earendil-works/pi-coding-agent";
 import { describe, expect, it } from "vitest";
 import { createEventBashTool, type EventBashInput } from "./bashTool";
 
-describe("the crewmate's event-driven bash", () => {
+describe("the helper's event-driven bash", () => {
   it("takes the line the record shows for a command, and runs the command alone", async () => {
     const ran: EventBashInput[] = [];
     const tool = createEventBashTool(async (input) => {
@@ -27,7 +27,7 @@ describe("the crewmate's event-driven bash", () => {
     expect(result.content).toEqual([{ type: "text", text: "exit 0\nok" }]);
   });
 
-  // INF-11899 part H: the receipt names the command that stops the job, only
+  // The receipt names the command that stops the job, only
   // in a shell that has it.
   it.each([
     {

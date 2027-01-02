@@ -175,7 +175,7 @@ export async function scriptedClaudeWorld(
   const homeDir = join(root, "home");
   const claudeDir = join(root, "claude");
   mkdirSync(homeDir, { recursive: true });
-  // One store per record dir, as production keeps: the seat's, and a crewmate's.
+  // One store per record dir, as production keeps: the seat's, and a helper's.
   const records = new Map<string, SessionRecordStore>();
   const recordsIn = (dir: string): SessionRecordStore => {
     let kept = records.get(dir);
@@ -540,7 +540,7 @@ export async function scriptedClaudeWorld(
         return;
       }
       client.turn = { steers: [], toolDone: false, requests: 0 };
-      // LAB (INF-293 reproduction): the real client opens every query with a
+      // LAB (an earlier task reproduction): the real client opens every query with a
       // system init that names the model it runs, the spec's or its default.
       if (!(client as { inited?: boolean }).inited) {
         (client as { inited?: boolean }).inited = true;
@@ -592,7 +592,7 @@ export async function scriptedClaudeWorld(
         records: recordsIn,
       }),
     ),
-    // INF-341 F1: a background completion starts work without another prompt.
+    // An earlier task F1: a background completion starts work without another prompt.
     continueTurn: () => {
       const attachment = attachments.at(-1);
       if (!attachment) throw new Error("No client is attached.");
@@ -601,7 +601,7 @@ export async function scriptedClaudeWorld(
       attachment.emit(says.running);
       void request(client);
     },
-    // INF-379: the client's whole list of the background tasks it runs, each
+    // The client's whole list of the background tasks it runs, each
     // time it changes, in the shape measured on 2.1.234.
     listBackgroundTasks: (tasks) => {
       const attachment = attachments.at(-1);
@@ -618,7 +618,7 @@ export async function scriptedClaudeWorld(
         session_id: clientOf(attachment).sessionId,
       });
     },
-    // INF-2599: the client folds its context on its own, between requests,
+    // The client folds its context on its own, between requests,
     // and says so with its compact boundary (the shape `claudeSession.test.ts`
     // reads).
     fold: () => {
@@ -690,9 +690,9 @@ export async function scriptedClaudeWorld(
     model: { provider: CLAUDE_MODEL_PROVIDER, id: MODEL },
     homeDir,
     paths: {
-      firstmateHomeDir: homeDir,
-      firstmateSessionsDir: join(root, "sessions"),
-      firstmateClaudeDir: claudeDir,
+      gmHomeDir: homeDir,
+      gmSessionsDir: join(root, "sessions"),
+      gmClaudeDir: claudeDir,
     },
     answer: (next) => {
       reply = next;

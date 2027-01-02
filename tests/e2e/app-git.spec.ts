@@ -16,16 +16,16 @@ import { MAC_ONLY_TAG } from "./tags";
 
 /**
  * The app brings its own git (git integration phase 2, `docs/forge.md`
- * "The app's own git"). Most people who use Firstmate have never installed
+ * "The app's own git"). Most people who use GM have never installed
  * developer tools, so their Mac has no git a Dock-launched app could run.
  *
  * This launches the app on a search path that holds no git at all - the
  * system folders without /usr/bin, whose `git` is Apple's installer
  * prompt - with a login shell that adds nothing, on a project kept on this
- * Mac, and asks for work whose crewmate runs `git --version` and
+ * Mac, and asks for work whose helper runs `git --version` and
  * `git status` in its working copy. The host made that working copy with
- * the app's git, and the crewmate's shell found the app's git first: the
- * captain reads its version and the working copy's branch in the feed.
+ * the app's git, and the helper's shell found the app's git first: the
+ * person reads its version and the working copy's branch in the feed.
  */
 
 // Only the Mac app brings its own git; on Linux the app runs the git on its
@@ -74,7 +74,7 @@ test.afterAll(async () => {
   await launched.close();
 });
 
-test("a crewmate's git works on a Mac whose search path holds no git", {
+test("a helper's git works on a Mac whose search path holds no git", {
   tag: MAC_ONLY_TAG,
 }, async () => {
   const { page } = launched;

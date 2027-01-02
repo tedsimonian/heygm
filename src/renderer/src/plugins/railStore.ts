@@ -26,21 +26,21 @@ import { useSyncExternalStore } from "react";
  * rendered, keeps the choice, and the CORE holds it (the `layout` KV,
  * src/shared/preferences.ts) so a relaunch keeps it too - even one with a
  * fresh window profile, which is what the `localStorage` copy this replaced
- * could not survive. Since talk-to-personalize Step 1 the Firstmate writes
+ * could not survive. Since talk-to-personalize Step 1 the GM writes
  * it too ("hide tasks", "put activity on the right"), and every write comes
  * back through `hydrate` with the core's push, so the same record serves a
- * click here and a sentence to the Firstmate.
+ * click here and a sentence to the GM.
  *
  * A plain external store, read through `useSyncExternalStore` like a
  * PanelSource, so the same snapshot serves client and static renders.
  *
  * Activity, Tasks and Knowledge start collapsed; every other panel starts open. A
- * missing key means that default. Only the captain's own clicks are
+ * missing key means that default. Only the person's own clicks are
  * persisted from here - a collapse toggle, the whisper's reveal, a Hide or
  * Show, a panel moved by its header or in Settings → Panels, a More pick,
  * Reset to defaults, the project focus and a panel's projects.
  *
- * The arrangement (INF-2344) is the one saved record of where every panel
+ * The arrangement is the one saved record of where every panel
  * sits; a move here is computed over it with the panels this window has
  * registered (`known`), and a panel it lists that this window does not
  * have keeps its place.
@@ -74,7 +74,7 @@ function persist(next: Layout, moved?: string): void {
   // Once there is an arrangement, every write carries it; a home built
   // before the arrangement refuses such a write, and the record here still
   // serves this session. A write that moved one panel names it, so the
-  // Activity line names the panel the captain moved.
+  // Activity line names the panel the person moved.
   void settings.setLayout(copyLayout(next), moved ? { moved } : undefined).catch(() => {
     // The in-memory record still serves this session.
   });
@@ -134,7 +134,7 @@ export const railStore = {
   /**
    * Adopt the core's record: once before the first render, so a collapsed
    * or hidden panel is never painted on the way to being so, and again on
-   * every push, so a change the Firstmate made lands as it is written.
+   * every push, so a change the GM made lands as it is written.
    */
   hydrate(next: Layout): void {
     layout = copyLayout(next);
@@ -158,14 +158,14 @@ export const railStore = {
     return current().morePick;
   },
   /**
-   * A More pick (captain's answer on INF-2344: "Yes, to the end of its
+   * A More pick (person's answer on an earlier task: "Yes, to the end of its
    * slot, saved in the layout where you can see it"): a lasting move to its
    * slot's edge, not a collapse or hide.
    */
   promote(panelId: string, known: readonly ArrangedPanel[]): void {
     arrange(pickToEdge(railStore.arrangement(known), panelId), panelId, true);
   },
-  /** The captain's drop of a panel's header, or a move in Settings → Panels. */
+  /** The person's drop of a panel's header, or a move in Settings → Panels. */
   move(panelId: string, move: PanelMove, known: readonly ArrangedPanel[]): void {
     arrange(movePanel(railStore.arrangement(known), panelId, move), panelId);
   },
@@ -205,7 +205,7 @@ export const railStore = {
    * A user gesture that must END with the panel on screen (the whisper's
    * click): clears the panel's hidden and collapsed deviations together.
    * Hidden is normally the core's write (personalize); this and `hide` are
-   * the renderer-side exceptions, and each is still the captain's own click.
+   * the renderer-side exceptions, and each is still the person's own click.
    */
   reveal(panelId: string): void {
     const hidden = { ...current().hiddenPanels, [panelId]: false };
@@ -218,8 +218,8 @@ export const railStore = {
     notify();
   },
   /**
-   * The captain's own click on a Hide (the create-your-own-panel slot's):
-   * hidden in the same record "hide it" to the Firstmate writes, so "show
+   * The person's own click on a Hide (the create-your-own-panel slot's):
+   * hidden in the same record "hide it" to the GM writes, so "show
    * it again" brings it back.
    */
   hide(panelId: string): void {
@@ -228,7 +228,7 @@ export const railStore = {
     notify();
   },
   /**
-   * The captain's own Show in Settings → Panels: back on its rail where the
+   * The person's own Show in Settings → Panels: back on its rail where the
    * arrangement keeps it, open or collapsed as it was.
    */
   show(panelId: string): void {
@@ -271,7 +271,7 @@ export const railStore = {
     persist(layout);
     notify();
   },
-  /** Kept off its rail by the captain's word, whatever its data says. */
+  /** Kept off its rail by the person's word, whatever its data says. */
   isHidden(panelId: string): boolean {
     return isPanelHidden(current(), panelId);
   },
@@ -285,7 +285,7 @@ export const railStore = {
   },
   /**
    * Focus the window on one project, or on All projects with null: the
-   * captain's own pick on the top bar's pill, a Tasks or board chip, or a
+   * person's own pick on the top bar's pill, a Tasks or board chip, or a
    * command (docs/project-focus.md). Saved with the layout, so it outlives
    * a relaunch.
    */
@@ -301,7 +301,7 @@ export const railStore = {
     return panelProjectsOf(current(), panelId);
   },
   /**
-   * The captain's own Save in a panel's projects picker (Settings → Panels):
+   * The person's own Save in a panel's projects picker (Settings → Panels):
    * a list of project ids, or null for All projects. Saved with the layout,
    * so the core's one writer keeps it.
    */

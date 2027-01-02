@@ -171,7 +171,7 @@ fun HomeUpdateControls(session: PhoneSession, row: Boolean = false) {
 private val STOPS_LIST_HEIGHT = 200.dp
 
 /**
- * The confirmation Update asks (the captain: "this gigantic text blob is bad UX that needs improvement"): open lines that
+ * The confirmation Update asks (the person: "this gigantic text blob is bad UX that needs improvement"): open lines that
  * say only how many tasks finish first, how many background jobs stop, the computers that follow and that nothing undoes
  * it from afar; the names wait closed under What stops, in a box of capped height, so the two buttons always sit right
  * under the question.
@@ -193,7 +193,7 @@ private fun HomeUpdateConfirmBody(confirm: PhoneHomeUpdate.Confirm) {
 }
 
 /**
- * Task names and whose background jobs stop, closed under a toggle that counts them (the captain: "this gigantic text
+ * Task names and whose background jobs stop, closed under a toggle that counts them (the person: "this gigantic text
  * blob is bad UX that needs improvement"): open, one row per name in a box of capped height, so what follows stays in
  * reach. The confirmation lists what stops under What stops, and the computer's row what a save waits on.
  */

@@ -1,6 +1,6 @@
 import Foundation
 
-/// INF-9611's approved plan: Swipe to decide, a device-only switch under Settings → Appearance, off by default,
+/// An approved plan: Swipe to decide, a device-only switch under Settings → Appearance, off by default,
 /// saved beside this device's Theme and never sent to the computer.
 public enum PhoneSwipeToDecide {
     static let key = "phone-swipe-to-decide"
@@ -14,7 +14,7 @@ public enum PhoneSwipeToDecide {
     }
 }
 
-/// The motion and timing constants from INF-9611's submitted `swipe-settings`.
+/// The motion and timing constants from an earlier task's submitted `swipe-settings`.
 public enum PhoneSwipeDecideMotion {
     public static let leanDeg: Double = 8
     public static let decidePercent: Double = 0.40
@@ -47,7 +47,7 @@ public enum PhoneSwipeDecideMotion {
     }
 }
 
-/// INF-10660's bookmark, the captain's pick for the throw's label: a tab drawn behind the card's face on the edge the
+/// An earlier task's bookmark, the person's pick for the throw's label: a tab drawn behind the card's face on the edge the
 /// card moves away from, which slides out as the card travels so its label stays on screen through the whole throw.
 public enum PhoneSwipeBookmark {
     /// From the card's top to the bookmark's top edge.
@@ -386,7 +386,7 @@ public struct PhoneSwipeCardVersion: Equatable, Sendable {
 }
 
 /// Pure state machine for the 4-second Undo hold on a thrown choice or menu pick.
-/// Enforces INF-9611's Rule 2: a held choice is sent at most once, and never after Undo,
+/// Enforces an earlier task's Rule 2: a held choice is sent at most once, and never after Undo,
 /// after its card changed or closed, or after the phone lost its computer.
 public struct PhoneSwipeHold<Payload: Equatable & Sendable>: Equatable, Sendable {
     public struct Entry: Equatable, Sendable {
@@ -411,7 +411,7 @@ public struct PhoneSwipeHold<Payload: Equatable & Sendable>: Equatable, Sendable
     }
 
     public private(set) var current: Entry?
-    /// INF-11143: the cards whose choice went to be sent and that the stack still holds, hidden from the deck until the
+    /// The cards whose choice went to be sent and that the stack still holds, hidden from the deck until the
     /// stack drops them or their send settles, so a sent card never shows again among the cards underneath and is never
     /// the card that comes up.
     public private(set) var leaving: Set<String> = []

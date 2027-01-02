@@ -1,6 +1,6 @@
 /**
  * The approval card names the account that would act once a service has two
- * connections (INF-14501 part 1, "Approval cards show the account once the
+ * connections ("Approval cards show the account once the
  * service has two rows"; docs/integrations.md, "Several accounts"). A card
  * for a service with one connection carries no account line.
  */
@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { integrationApprovalCard } from "./integrationApprovalCard";
 
 const ACCOUNT_LINE =
-  '<p data-inf-ask-account>Signed in as <span class="inf-mono">sam@studio.example</span>.</p>';
+  '<p data-gm-ask-account>Signed in as <span class="gm-mono">sam@studio.example</span>.</p>';
 
 const ask: IntegrationAsk = {
   id: "draft",
@@ -29,10 +29,10 @@ const ask: IntegrationAsk = {
 const task = { id: "task-1", title: "Reply to the venue" };
 
 describe("the account on an integration approval card", () => {
-  it("names the account on the first mate's single card, after who asks", () => {
+  it("names the account on the GM's single card, after who asks", () => {
     const body = integrationApprovalCard({
       ...ask,
-      by: "firstmate",
+      by: "gm",
       account: "sam@studio.example",
     }).body;
     expect(body).toContain(
@@ -40,7 +40,7 @@ describe("the account on an integration approval card", () => {
     );
   });
 
-  it("names it at the top of a crewmate's card that offers the rest of its task", () => {
+  it("names it at the top of a helper's card that offers the rest of its task", () => {
     const body = integrationApprovalCard(
       {
         ...ask,
@@ -61,21 +61,21 @@ describe("the account on an integration approval card", () => {
         ],
         task,
       ).body ?? "";
-    expect(body.split("data-inf-ask-account").length - 1).toBe(1);
-    expect(body).toMatch(/asks to run these on [^<]*<\/p><p data-inf-ask-account>/);
+    expect(body.split("data-gm-ask-account").length - 1).toBe(1);
+    expect(body).toMatch(/asks to run these on [^<]*<\/p><p data-gm-ask-account>/);
   });
 
   it("carries no account line on a service with one connection", () => {
     for (const card of [
-      integrationApprovalCard({ ...ask, by: "firstmate" }),
+      integrationApprovalCard({ ...ask, by: "gm" }),
       integrationApprovalCard({ ...ask, scope: { key: "drafts", words: "drafts in Gmail" } }, task),
       integrationApprovalCard([ask, { ...ask, id: "draft-2" }], task),
     ])
-      expect(card.body).not.toContain("data-inf-ask-account");
+      expect(card.body).not.toContain("data-gm-ask-account");
   });
 
   it("escapes an account the service gave as written", () => {
-    const body = integrationApprovalCard({ ...ask, by: "firstmate", account: "<b>sam</b>" }).body;
-    expect(body).toContain('<span class="inf-mono">&lt;b&gt;sam&lt;/b&gt;</span>');
+    const body = integrationApprovalCard({ ...ask, by: "gm", account: "<b>sam</b>" }).body;
+    expect(body).toContain('<span class="gm-mono">&lt;b&gt;sam&lt;/b&gt;</span>');
   });
 });

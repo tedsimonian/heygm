@@ -12,7 +12,7 @@ export async function firstScreen(home: Answers, name: string) {
   // The story can finish with its pointer over a button. A first screen has no hovered control.
   frame.style.cssText = "position:fixed;inset:0;border:0;pointer-events:none";
   const bridge = fakeBridge(home);
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   document.body.append(frame);
   try {
     const view = frame.contentWindow;
@@ -24,7 +24,7 @@ export async function firstScreen(home: Answers, name: string) {
     // This frame has no test runner or mocks, just like the browser project's worker realms.
     Object.assign(view, {
       heygm: bridge.api,
-      firstmate: bridge.api,
+      gm: bridge.api,
       __vitest_browser_runner__: { wrapDynamicImport: (load: () => Promise<unknown>) => load() },
     });
     const script = doc.createElement("script");

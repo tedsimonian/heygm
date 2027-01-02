@@ -18,7 +18,7 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * The warp fidgets of character/warp.ts and crew/warp.ts on the desktop: the whole crew travelling at warp speed through
+ * The warp fidgets of character/warp.ts and studio/warp.ts on the desktop: the whole studio travelling at warp speed through
  * a wormhole, in all three of the prototype's treatments. The settings, the schedule, the travel table and the very
  * stars come generated from the desktop owners; the shapes are ported here.
  */
@@ -64,8 +64,8 @@ object CharacterWarp {
         return table[i] + (table[i + 1] - table[i]) * (f - i)
     }
 
-    /** The crew's travel speed during a warp, times normal. */
-    fun crewTravel(variant: Fidget, speed: Double): Double =
+    /** The studio's travel speed during a warp, times normal. */
+    fun studioTravel(variant: Fidget, speed: Double): Double =
         1 + (data.lead[variant.raw] ?: 0.0) * data.travelPerSecond * data.warpSpeed * speed
 
     /** One warp this frame, as the desktop's WarpFrame. */
@@ -81,7 +81,7 @@ object CharacterWarp {
         return Frame(variant, et, envelope(et), speed(et), travel(et), pose.milliseconds / 1000, coreR, pose.heat)
     }
 
-    /** The crew's side of the warp (the desktop's CrewWarp): a warp cut short lets the crew go home over the release. */
+    /** The studio's side of the warp (the desktop's StudioWarp): a warp cut short lets the studio go home over the release. */
     class Ride {
         private var last: Frame? = null
         private var cutAt: Double? = null
@@ -98,7 +98,7 @@ object CharacterWarp {
         }
     }
 
-    /** What a warp asks of the first mate's own body this frame. */
+    /** What a warp asks of the GM's own body this frame. */
     data class Pose(
         val sa: Double = 0.0, val sb: Double = 0.0, val scale: Double = 1.0, val jitter: Double = 0.0, val lid: Double = 0.0,
         val look: Pair<Double, Double> = 0.0 to 0.0,
@@ -123,7 +123,7 @@ object CharacterWarp {
         return pose(variant, of.progress)
     }
 
-    /** The sphere's radius: it opens, swells as the crew pass through, and closes. */
+    /** The sphere's radius: it opens, swells as the studio pass through, and closes. */
     fun sphereRadius(et: Double, r: Double): Double = r * 1.12 * easeInOut(clamp01(envelope(et) * 1.4)) * (1 + 0.22 * pulse(et, 0.45, 0.13))
 
     /** The sphere: vertex `index` takes its place on the rim, inner cell first, swirling in as the black hole's do. */
@@ -142,7 +142,7 @@ object CharacterWarp {
     private fun ring(x: Double, y: Double, r: Double) = circlePath(x, y, r)
     private val reach get() = data.reachPx
 
-    /** Everything fades before the crew square's edge. */
+    /** Everything fades before the studio square's edge. */
     private fun vignette(r: Double): Double = 1 - easeInOut(clamp01((r - reach * 0.62) / (reach * 0.38)))
 
     private class Backdrop(val w: Frame, val cx: Double, val cy: Double, val col: RGB, val boost: Double) {
@@ -212,7 +212,7 @@ object CharacterWarp {
         starsHead(b, 0.0, pen)
     }
 
-    /** The hourglass wormhole's half-height at `x` px from the first mate. */
+    /** The hourglass wormhole's half-height at `x` px from the GM. */
     fun tubeRadius(x: Double, r: Double): Double = sqrt((r * 1.3) * (r * 1.3) + 0.72 * x * x)
     private const val SPAN = 560.0
     private const val Q = 0.3
@@ -264,10 +264,10 @@ object CharacterWarp {
         }
     }
 
-    /** A place on the corkscrew's spiral, desktop pixels from the first mate, and its nearness, -1 far to 1 near. */
+    /** A place on the corkscrew's spiral, desktop pixels from the GM, and its nearness, -1 far to 1 near. */
     data class Helix(val x: Double, val y: Double, val z: Double)
 
-    /** The corkscrew's place `s` along its spiral for `n` riders, in the desktop's pixels from the first mate. */
+    /** The corkscrew's place `s` along its spiral for `n` riders, in the desktop's pixels from the GM. */
     fun helix(s: Double, n: Int, w: Frame): Helix {
         val count = max(n, 1).toDouble(); val gap = min(35.0, 253 / count); val x = -(64 + gap * s)
         val rho = tubeRadius(x, w.coreR) * 0.62; val ph = w.tv * 2.2 + w.t * 0.8 - s * min(0.78, 9 / count)
@@ -275,8 +275,8 @@ object CharacterWarp {
     }
 
     /**
-     * The backdrop, under every crewmate: the wormhole and its stars, the corkscrew's faint track, and the jump and exit
-     * rings. `scale` is the phone's share of the desktop's orbits, which the crew's own moves use.
+     * The backdrop, under every helper: the wormhole and its stars, the corkscrew's faint track, and the jump and exit
+     * rings. `scale` is the phone's share of the desktop's orbits, which the studio's own moves use.
      */
     fun drawBackdrop(w: Frame, center: Pt, riders: Int, scale: Double, palette: Palette, pen: ScenePen) {
         if (w.k <= 0.001) return
@@ -309,8 +309,8 @@ object CharacterWarp {
     }
 
     /**
-     * The sphere itself, under the first mate's wires: the background swallowing what is inside, the far side's stars
-     * bent into arcs toward the rim, and a bright rim that flares as the crew pass through.
+     * The sphere itself, under the GM's wires: the background swallowing what is inside, the far side's stars
+     * bent into arcs toward the rim, and a bright rim that flares as the studio pass through.
      */
     fun drawSphere(et: Double, c: Double, r: Double, time: Double, bright: RGB, background: RGB, boost: Double, pen: ScenePen) {
         val k = envelope(et); val rs = sphereRadius(et, r)
@@ -333,9 +333,9 @@ object CharacterWarp {
     private const val TRAIL_POINTS = 6
 
     /**
-     * Move one orbiting crewmate for the warp, after the orbit placed it: `index` is its place among the `count` riders
-     * and `center` the first mate's center. The desktop's pixel moves are drawn at `scale`. Every move is scaled by the
-     * envelope, so at its end each crewmate is back on its seat.
+     * Move one orbiting helper for the warp, after the orbit placed it: `index` is its place among the `count` riders
+     * and `center` the GM's center. The desktop's pixel moves are drawn at `scale`. Every move is scaled by the
+     * envelope, so at its end each helper is back on its seat.
      */
     fun ride(g: SceneGlyph, index: Int, count: Int, center: Pt, w: Frame, scale: Double) {
         val k = w.k; val sp = w.sp; val et = w.et

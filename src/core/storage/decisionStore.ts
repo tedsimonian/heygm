@@ -5,7 +5,7 @@ import {
   decisionAnswerSchema,
   decisionOutcomeSchema,
 } from "@shared/decisions";
-import type { CandidateOutcome, CrewDecidedBy, ReviewerOutcomeKind } from "@shared/modelChoice";
+import type { CandidateOutcome, ReviewerOutcomeKind, StudioDecidedBy } from "@shared/modelChoice";
 import type { Slot } from "@shared/modelSlots";
 import type { SpendBand } from "@shared/quotaSignals";
 import { z } from "zod";
@@ -24,11 +24,11 @@ import { prepared } from "./statements";
  * - `routing` - which model a spawn was routed to and at what tier, with
  *   the shape's rule (`Router`).
  * - `account` - which account of that provider serves it (`AccountSelector`).
- * - `correction` - one typed model receipt per immutable captain-input
+ * - `correction` - one typed model receipt per immutable person-input
  *   identity, including quiet results, without an invented task.
  * - `sort` - the whose-turn sort and the idle ladder's rungs (the
- *   crew's `CrewTurns.recordSort`), and the retired triage session's verdicts
- *   before them: the wake, its typed facts, routine or captain, and why.
+ *   studio's `StudioTurns.recordSort`), and the retired triage session's verdicts
+ *   before them: the wake, its typed facts, routine or person, and why.
  *   Append-only apart from the one write-once missed-escalation label
  *   (migration 16). A decision and its effect commit in one transaction
  *   (`transaction`), so nothing about a handled wake ever depends on
@@ -90,7 +90,7 @@ const mergeReceiptSchema = z.object({
   stoppedBy: z.string().optional().catch(undefined),
   /**
    * On a task set at its start to merge by itself: the direction and item the
-   * first mate cited, and why its merge waits for the person when it does
+   * GM cited, and why its merge waits for the person when it does
    * (`startHold`). The setting merges it otherwise; `choice` stays the
    * question's own answer. The hold is read when the merge card goes up: a
    * later revision or retirement of the direction does not end the setting's
@@ -144,7 +144,7 @@ const correctionFactsSchema = z.object({
   answer: decisionAnswerSchema.omit({ detail: true }),
 });
 
-/** The model receipt, not an active instruction or a copy of the captain's words. */
+/** The model receipt, not an active instruction or a copy of the person's words. */
 export type CorrectionDecisionInput = {
   sourceKey: string;
   taskId?: string;
@@ -155,9 +155,9 @@ export type CorrectionDecisionInput = {
 };
 export type CorrectionDecision = CorrectionDecisionInput & { id: number };
 
-export type SupervisionVerdict = "routine" | "captain";
+export type SupervisionVerdict = "routine" | "person";
 
-/** A `sort` row as the Firstmate's log and label tool read it. */
+/** A `sort` row as the GM's log and label tool read it. */
 export type SupervisionOutcome = {
   id: number;
   taskId: string;
@@ -213,7 +213,7 @@ export type RoutingCandidateFact = {
   spendPriority?: number;
   /** Projected to last through every reset (true) or to run out first (false). */
   lastsThroughReset?: boolean;
-  /** The band of its unadjusted reading (INF-1714); absent on rows before it. */
+  /** The band of its unadjusted reading; absent on rows before it. */
   band?: SpendBand;
   /** The score before placed work, when placed work adjusted `spendPriority`. */
   rawSpendPriority?: number;
@@ -228,11 +228,11 @@ export type RoutingCandidateFact = {
   /** What became of it: picked, eligible (ranked, not picked), or why it was skipped. */
   status: string;
   /**
-   * The same as a typed fact (INF-11730), so a reader never parses the
+   * The same as a typed fact, so a reader never parses the
    * status words; absent on rows before it, and on a model placed at no level.
    */
   outcome?: CandidateOutcome;
-  /** The levels it was placed at when the decision was made; absent on rows before INF-11730. */
+  /** The levels it was placed at when the decision was made; absent on rows before an earlier task. */
   levels?: Slot[];
   charge?: ChargeFact;
 };
@@ -252,20 +252,20 @@ export type AccountCandidateFact = {
 };
 
 /**
- * How a crew routing choice was made (INF-1714), versioned so a reader
+ * How a studio routing choice was made, versioned so a reader
  * tells a row of this policy from an older one: what decided it, the
  * near-floor boundary it ranked under, and the computer it routed for
  * (`home`, or the computer that runs work by name).
  */
 export type SelectionFacts = {
   version: 1;
-  decidedBy: CrewDecidedBy;
+  decidedBy: StudioDecidedBy;
   floorPercent: number;
   computer: string;
-  /** Models with no allowance reading took turns for it (INF-3782). */
+  /** Models with no allowance reading took turns for it. */
   turns?: true;
   /**
-   * The reviewer placement changed which model a review got (INF-9161):
+   * The reviewer placement changed which model a review got:
    * it stayed on the builder's provider (`kept`) or left it (`away`),
    * passing over `passedOver`, as `provider/id`.
    */
@@ -285,13 +285,13 @@ export type CandidateFacts =
       selection?: SelectionFacts;
       /** The task named a model (rule R0): whether this choice serves it. */
       named?: boolean;
-      /** How many offered models sat at no level (INF-11730); absent on rows before it. */
+      /** How many offered models sat at no level; absent on rows before it. */
       unplaced?: number;
     }
   | {
       kind: "account-candidates";
       candidates: AccountCandidateFact[];
-      /** The provider's account pin chose it (INF-1714). */
+      /** The provider's account pin chose it. */
       pinned?: true;
       /** The computer that runs work whose accounts these are, by id; absent for the home. */
       computer?: string;
@@ -381,7 +381,7 @@ export type MissedEscalationInput = {
 /**
  * Every honest end of a label attempt. Refusals are values, not throws:
  * the tool renders them as plain text so a rejected label never breaks a
- * captain turn.
+ * person turn.
  */
 export type MissedEscalationResult =
   | { status: "flagged"; outcome: SupervisionOutcome }
@@ -732,9 +732,9 @@ export class DecisionStore {
   /**
    * Label one routine outcome as a confirmed missed escalation (PoC-2 C3).
    * Write-once and only over `routine`: an escalated verdict cannot be a
-   * miss, and a second flag must not silently overwrite the captain's own
+   * miss, and a second flag must not silently overwrite the person's own
    * words. Without an explicit outcome id the newest routine outcome on the
-   * task is the target, because that is the wake a captain is talking about
+   * task is the target, because that is the wake a person is talking about
    * when he says it should have reached him.
    */
   flagMissedEscalation(input: MissedEscalationInput): MissedEscalationResult {
@@ -782,7 +782,7 @@ export class DecisionStore {
     );
   }
 
-  /** The newest sort outcomes, newest first - the Firstmate's log. */
+  /** The newest sort outcomes, newest first - the GM's log. */
   recent(limit = 20): SupervisionOutcome[] {
     const rows = this.db
       .prepare(`SELECT ${SORT_COLUMNS} FROM decisions WHERE kind = 'sort' ORDER BY id DESC LIMIT ?`)
@@ -825,8 +825,8 @@ export class DecisionStore {
   }
 
   /**
-   * Each model's newest routing row that chose it, by id, for taking turns
-   * (INF-3782): a model never chosen is absent. Seeks the
+   * Each model's newest routing row that chose it, by id, for taking turns:
+   * a model never chosen is absent. Seeks the
    * `decisions_routing_model_recent` index once per model, never the history.
    */
   lastChosenIds(models: readonly { provider: string; id: string }[]): Map<string, number> {

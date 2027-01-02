@@ -41,10 +41,10 @@ import { browserCommand } from "../browser/commandWords";
 import { cardMutationText } from "../orchestrator/cardMutationText";
 import {
   CARD_PARAMS,
-  CREWMATE_EMIT_CARD_DESCRIPTION,
-  crewCardActionsDescription,
-  crewmateEmitCardDescription,
-  FIRSTMATE_EMIT_CARD_DESCRIPTION,
+  GM_EMIT_CARD_DESCRIPTION,
+  HELPER_EMIT_CARD_DESCRIPTION,
+  helperEmitCardDescription,
+  studioCardActionsDescription,
 } from "../prompts/cardContract";
 import {
   STEP_CHECK_FIRST,
@@ -57,13 +57,13 @@ import {
   bindTool,
   boundTool,
   CardRefusedError,
-  type CrewmateTool,
-  type CrewmateToolDelegate,
   callWithSignal,
   cardRefusalOf,
-  crewmateTool,
   type DeclaredAction,
   type EmittedAction,
+  type HelperTool,
+  type HelperToolDelegate,
+  helperTool,
   labeledActions,
   OutcomeUnknownError,
   stringEnum,
@@ -71,16 +71,11 @@ import {
 } from "../session/tools";
 import { parsePlanParts } from "../tasks/planChain";
 import { MAX_CARD_BODY_LENGTH, readCardBodyFile } from "./cardBodyFile";
-import {
-  type CardFileRoot,
-  cardFileRoot,
-  keepCardFiles,
-  keepFirstmateCardFiles,
-} from "./cardFiles";
+import { type CardFileRoot, cardFileRoot, keepCardFiles, keepGmCardFiles } from "./cardFiles";
 import {
   type CardPictureRoot,
   cardPictureRoot,
-  type FirstmateCardFolders,
+  type GmCardFolders,
   verifyCardImages,
 } from "./cardImages";
 
@@ -89,7 +84,7 @@ import {
  * emits cards - one shape, its actions carrying effects (cards/tasks/agents
  * P1). The description IS the card contract (`src/core/prompts/
  * cardContract.ts`, contract v2.0) plus the caller's role addendum, and the
- * crewmate's tool is one entry of the crewmate tool spec
+ * helper's tool is one entry of the helper tool spec
  * (`../session/tools.ts`) that both runtimes generate their tool from, so
  * the two cannot drift.
  *
@@ -113,16 +108,16 @@ export function closeCardToolDescription(mode?: AppToolWordsMode): string {
 const STABLE_CARD_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const STABLE_CARD_ID_MAX = 64;
 
-/** The crewmate's emit_card description: the contract plus the merge card. */
-export const EMIT_CARD_TOOL_DESCRIPTION = CREWMATE_EMIT_CARD_DESCRIPTION;
+/** The helper's emit_card description: the contract plus the merge card. */
+export const EMIT_CARD_TOOL_DESCRIPTION = HELPER_EMIT_CARD_DESCRIPTION;
 
 /**
- * The Firstmate persona's emit_card description: the contract plus attach
- * first (task-system P1) and steer-not-answer (WI-12). A crewmate's cards
+ * The GM persona's emit_card description: the contract plus attach
+ * first (task-system P1) and steer-not-answer (WI-12). A helper's cards
  * attach to its own task by construction, so its description stays without
  * them, and so does its schema.
  */
-export const FIRSTMATE_EMIT_CARD_TOOL_DESCRIPTION = FIRSTMATE_EMIT_CARD_DESCRIPTION;
+export const GM_EMIT_CARD_TOOL_DESCRIPTION = GM_EMIT_CARD_DESCRIPTION;
 
 /**
  * A declared card action as the tools carry it: `default` is WI-10's
@@ -175,9 +170,9 @@ function signInOf(signIn: string): string {
 }
 
 /**
- * A crewmate's reader for an account's allowance reader sheet (docs/quota.md,
+ * A helper's reader for an account's allowance reader sheet (docs/quota.md,
  * "Offering a reader"): the button opens Settings -> Intelligence on that
- * sheet with the command filled in, and only the captain's Save sets it.
+ * sheet with the command filled in, and only the person's Save sets it.
  */
 function readerFill(effect: Extract<EffectParam, { kind: "open" }>): {
   item?: string;
@@ -254,7 +249,7 @@ export function agentEffect(effect: EffectParam): AgentEffect {
 }
 
 /**
- * A put-off as the model passes it ("Not until…", INF-3846 piece 3): flat,
+ * A put-off as the model passes it ("Not until…"): flat,
  * a task key for a close, an ISO time for a date, and an integration, its
  * event and filter for an event, as an Automation event rule names them.
  * The home resolves the key to its task and refuses an unknown task, a time
@@ -285,7 +280,7 @@ export function putOffUntil(until: UntilParam): PutOffUntil {
 
 /**
  * The emit_card action parameter's own fields, shared by the Pi and Claude
- * tools. A crewmate's action may come without a label (`DeclaredAction`).
+ * tools. A helper's action may come without a label (`DeclaredAction`).
  */
 export function emittedAction(action: {
   id: string;
@@ -313,7 +308,7 @@ export type EmittedCard = {
   body: string;
   /** A completion from the current saved change story; resolved by the home before any card lint. */
   presentationRevision?: number;
-  /** The crewmate's summary of what changed since the captain's last merge card (`since_seen`). */
+  /** The helper's summary of what changed since the person's last merge card (`since_seen`). */
   sinceSeen?: string;
   actions: EmittedAction[];
   id?: string;
@@ -321,15 +316,15 @@ export type EmittedCard = {
    * The task the card is about (task-system P1, attach first): an answer
    * about existing work, or a decision gating it - a settle effect needs
    * it. Consumed at the tool boundary; it does not ride into the rendered
-   * card. Only the Firstmate's schema carries it.
+   * card. Only the GM's schema carries it.
    */
   taskId?: string;
-  /** The independent review whose findings the first mate relays; host validates reviewOf. */
+  /** The independent review whose findings the GM relays; host validates reviewOf. */
   reviewTaskId?: string;
   /**
-   * The tasks the card mentions, by id or key (INF-2714): the host links
+   * The tasks the card mentions, by id or key: the host links
    * each one's record to the card's own record as related. The card stays
-   * the first mate's own. Only the Firstmate's schema carries it.
+   * the GM's own. Only the GM's schema carries it.
    */
   relatedTaskIds?: string[];
   /**
@@ -338,8 +333,8 @@ export type EmittedCard = {
    */
   pictures?: CardPicture[];
   /**
-   * The files for the captain the host kept where the crewmate runs
-   * (`files`, docs/card-authoring.md "Files for the captain"): references,
+   * The files for the person the host kept where the helper runs
+   * (`files`, docs/card-authoring.md "Files for the person"): references,
    * never the bytes.
    */
   files?: CardFile[];
@@ -350,30 +345,30 @@ export type EmittedCard = {
   width?: "wide" | "full";
   /** Replies stay shown and arrivals come forward; every choice still closes. */
   holdsPlace?: boolean;
-  /** The short answer to the captain's reply in this card's thread, posted beside a revision. */
+  /** The short answer to the person's reply in this card's thread, posted beside a revision. */
   reply?: string;
   /**
-   * The label of the button that opens the crewmate's task browser
+   * The label of the button that opens the helper's task browser
    * (`browser_button`, only on a task that has one): the host resolves it
    * into the card's live attachment, or refuses the card.
    */
   browserButton?: string;
   /**
-   * The HTML file in the crewmate's task's project that its browser button
+   * The HTML file in the helper's task's project that its browser button
    * opens (`browser_page`, only beside `browser_button`): the host checks it
    * and turns the button into the card's page from the project, or refuses
    * the card.
    */
   browserPage?: string;
   /**
-   * The live reads and views a crewmate's card body may use while the card
+   * The live reads and views a helper's card body may use while the card
    * is open (`reads`, `sql`; docs/ui-plugins.md "A card's reads"), checked
    * against the panels' list (`cardReadsOf`).
    */
   reads?: string[];
   sql?: SqlViewName[];
   /**
-   * A request that the captain take over the crewmate's task browser
+   * A request that the person take over the helper's task browser
    * (`browser_handoff`, only on a task that has one): the host pauses the
    * browser before the card goes up, or refuses the card; `signIn`
    * (`browser_sign_in`) asks for a sign-in, which the computer keeps.
@@ -387,12 +382,12 @@ export type EmittedCard = {
   };
   /** Bind the shown ordinary action to a recorded validation request. */
   validationDecision?: { request: string; action: string; gaps?: string[] };
-  /** The ordinary action whose click the app keeps as the captain's yes, and what it covers (`allows`). */
+  /** The ordinary action whose click the app keeps as the person's yes, and what it covers (`allows`). */
   allows?: { action: string; covers: string; gate?: string };
   /** The standing yes a kept write's card offers beside its send, and the direction's words (`standing`). */
   standing?: { covers: string };
   /**
-   * The crewmate's risk assessment of its change (`risk`, only on its
+   * The helper's risk assessment of its change (`risk`, only on its
    * merge card; docs/card-authoring.md "The risk chart"): the host
    * measures the change beside it and draws both as the card's radar.
    */
@@ -404,17 +399,17 @@ export type EmittedCard = {
   asking?: boolean;
   /** Declared: this offer is design-only. Not inferred from its sentences. */
   designOnly?: boolean;
-  /** Declared: the captain's choice on it is not the task's answer (INF-1226). */
+  /** Declared: the person's choice on it is not the task's answer. */
   continues?: boolean;
-  /** Declared: it answers the captain's message it is about (INF-1610). */
+  /** Declared: it answers the person's message it is about. */
   answering?: boolean;
   /** Declared: it asks again, on purpose, a question answered on this earlier card. */
   asksAgain?: { card: string; why: string };
 };
 
 /**
- * The first mate's own card shown with a thread line (INF-5202): its id and
- * the words saying what that line did to the captain's question.
+ * The GM's own card shown with a thread line: its id and
+ * the words saying what that line did to the person's question.
  */
 export type ShownWithLine = { shown: string; line: string };
 
@@ -423,7 +418,7 @@ type CardWriteResult = string | CardMutation | NotedMutation | ShownWithLine | u
 export type OnCardEmitted = (card: EmittedCard) => CardWriteResult | Promise<CardWriteResult>;
 
 /**
- * The first mate's emit_card with its body left out (INF-6128): one line
+ * The GM's emit_card with its body left out: one line
  * on the thread of the card its id names, which stays as it is.
  */
 export type ReplyAlone = {
@@ -432,16 +427,16 @@ export type ReplyAlone = {
   text: string;
   answersMessage?: number;
   operationId?: string;
-  /** The first mate judged the captain's words say they are done with the card (INF-6317). */
+  /** The GM judged the person's words say they are done with the card. */
   signsOff?: boolean;
-  /** What the first mate judged the captain's words decided, ending its decision (#454). */
+  /** What the GM judged the person's words decided, ending its decision (#454). */
   settles?: string;
-  /** When the captain's words asked to see the card again, putting it off until then (INF-13176). */
+  /** When the person's words asked to see the card again, putting it off until then. */
   putsOff?: PutOffUntil;
   /** Passed only beside `settles` or `putsOff`, so the host refuses the mark on a progress line. */
   interim?: boolean;
   /**
-   * What the call names beside its words (INF-17128), as it passed them. Only the host knows which
+   * What the call names beside its words, as it passed them. Only the host knows which
    * task the card is on, so it carries each out or refuses it in words (`lineNamesRefusal`), or says
    * in the receipt that answering did nothing on someone else's card (`answeringOnCommentWords`).
    */
@@ -453,7 +448,7 @@ export type ReplyAlone = {
 /**
  * A write on someone else's card with words its receipt adds after the
  * host's, which only the writer's turn knows, such as a message its line
- * leaves open (INF-16917).
+ * leaves open.
  */
 export type NotedMutation = { mutation: CardMutation; note: string };
 
@@ -466,25 +461,25 @@ export function mutationReceipt(written: CardMutation | NotedMutation): string {
 /** Writes the line and answers with its receipt's words; a refusal of the call is thrown. */
 export type OnReplyAlone = (reply: ReplyAlone) => string | Promise<string>;
 
-/** The refusal of a first mate emit_card that marks signs_off beside a body (INF-6317). */
-// i18n-exempt: a refusal served only to the first mate's model
-export const FIRSTMATE_SIGN_OFF_BODY_REFUSAL =
+/** The refusal of a GM emit_card that marks signs_off beside a body. */
+// i18n-exempt: a refusal served only to the GM's model
+export const GM_SIGN_OFF_BODY_REFUSAL =
   "Card refused: signs_off, settles and puts_off go on a reply alone. Leave body out, keep id, reply and answers_message. Nothing was shown.";
 
 /**
- * The refusal of a first mate emit_card that gives no body and is no reply alone. Its title is
+ * The refusal of a GM emit_card that gives no body and is no reply alone. Its title is
  * optional too, so the refusal names both, and a call that follows it is shown.
  */
-// i18n-exempt: a refusal served only to the first mate's model
+// i18n-exempt: a refusal served only to the GM's model
 export const REPLY_ALONE_REFUSAL =
   "Card refused: give title and body. Leave them out only to write reply alone, with id naming the card whose thread it writes on. Nothing was shown.";
 
 /**
- * The refusal of a first mate reply alone that names reads, sql, files, actions, required_actions,
+ * The refusal of a GM reply alone that names reads, sql, files, actions, required_actions,
  * validation_request, holds_place, width, asks_again or review_task_id. A write with no body adds a
  * line to the thread and leaves the card as it is, so whatever it named would be dropped with no
  * word; a card's reads, views, files, buttons, steps and gap request change only with its body.
- * None of the last four can act on a line either (INF-17102, INF-17128): holds_place brings a card
+ * None of the last four can act on a line either: holds_place brings a card
  * forward only when it arrives, and a line never moves its card; width sizes a body the line leaves
  * as it is; asks_again only lets a decision past the repeated-question refusal, and a line asks
  * nothing; review_task_id labels the findings a body relays.
@@ -506,28 +501,28 @@ function replyAloneReachRefusal(params: EmitCardParams): string | undefined {
     params.review_task_id?.trim() && "review_task_id",
   ].filter(Boolean);
   if (named.length === 0) return undefined;
-  // i18n-exempt: a refusal served only to the first mate's model
+  // i18n-exempt: a refusal served only to the GM's model
   return `Card refused: a write without body only adds reply to the card's thread, so it would drop the ${named.join(", ")} it names. To change them on your own card, send it again with title and body; leave them out to write reply alone. Nothing was written.`;
 }
 
 /**
- * The refusal of a card with no title. Only the first mate's schema leaves title optional, for
- * its reply alone (INF-15553: a first mate on commands opened every sign-off with a reply alone
- * and no --title, which the command refused before it ran); every crewmate's requires it.
+ * The refusal of a card with no title. Only the GM's schema leaves title optional, for
+ * its reply alone (a GM on commands opened every sign-off with a reply alone
+ * and no --title, which the command refused before it ran); every helper's requires it.
  */
-// i18n-exempt: a refusal served only to the first mate's model
-export const FIRSTMATE_TITLE_REFUSAL =
+// i18n-exempt: a refusal served only to the GM's model
+export const GM_TITLE_REFUSAL =
   "Card refused: give title beside body. Only a reply alone, with body left out, goes without one. Nothing was shown.";
 
 /**
  * What a schema refusal of answers_message adds: the field takes a thread
  * line's number, never a message's id, and a message typed outside any card
  * has none. The type's own refusal says only that a number passes, which
- * tells a first mate holding a message's open_asks id nothing about where
+ * tells a GM holding a message's open_asks id nothing about where
  * that id goes or that the field can be left out. It reaches only a call
  * that parses, such as a quoted id; an unquoted one is refused by the model
- * client first, so the first mate's schema also serves the rule
- * (`CARD_PARAMS.firstmateAnswersMessage`).
+ * client first, so the GM's schema also serves the rule
+ * (`CARD_PARAMS.gmAnswersMessage`).
  */
 // i18n-exempt: a refusal served only to the model
 export const ANSWERS_MESSAGE_REFUSAL_HINT =
@@ -558,16 +553,16 @@ export function parseStableCardId(raw: string | undefined): string | undefined {
   if (!id) return undefined;
   if (id.length > STABLE_CARD_ID_MAX || !STABLE_CARD_ID.test(id)) {
     throw new Error(
-      "Card id must be kebab-case and at most 64 characters (for example fm-feed-scroll).",
+      "Card id must be kebab-case and at most 64 characters (for example gm-feed-scroll).",
     );
   }
   return id;
 }
 
-export function resolveFirstmateCardId(stableId: string): string {
-  if (stableId.startsWith("card-fm-")) return stableId;
-  if (stableId.startsWith("fm-")) return `card-${stableId}`;
-  return `card-fm-${stableId}`;
+export function resolveGmCardId(stableId: string): string {
+  if (stableId.startsWith("card-gm-")) return stableId;
+  if (stableId.startsWith("gm-")) return `card-${stableId}`;
+  return `card-gm-${stableId}`;
 }
 
 const settleEffectParam = Type.Object({
@@ -578,8 +573,8 @@ const settleEffectParam = Type.Object({
 });
 
 /**
- * The one merge effect (INF-2744): the merge card of any of the task's pull
- * requests. Its words ride the actions parameter, so a Claude crewmate reads them.
+ * The one merge effect: the merge card of any of the task's pull
+ * requests. Its words ride the actions parameter, so a Claude helper reads them.
  */
 const mergeEffectParam = Type.Object({
   kind: Type.Literal("merge"),
@@ -589,7 +584,7 @@ const mergeEffectParam = Type.Object({
   proceed_with_open: Type.Optional(Type.Boolean()),
 });
 
-/** A crewmate's ask to send a write it kept (FI3-1571 piece 4); no Firstmate schema carries it. */
+/** A helper's ask to send a write it kept; no GM schema carries it. */
 const requestWriteEffectParam = Type.Object({
   kind: Type.Literal("request_write"),
   ask: Type.String(),
@@ -607,33 +602,33 @@ const openEffectParam = Type.Object({
 });
 
 /**
- * A crewmate's open effect: the same, and the reader it wrote for an
+ * A helper's open effect: the same, and the reader it wrote for an
  * account's allowance reader sheet (`readerFill`).
  */
 const readerFillParams = {
   reader_account: Type.Optional(Type.String()),
   reader_command: Type.Optional(Type.String()),
 };
-const crewOpenEffectParam = Type.Object({
+const studioOpenEffectParam = Type.Object({
   ...openEffectParam.properties,
   ...readerFillParams,
 });
 
 /**
- * The Firstmate's open effect: the same, `folder` on `projects` for a
+ * The GM's open effect: the same, `folder` on `projects` for a
  * Choose folder button (docs/fleet.md, "A folder that is not there"), and
  * `wrapped` for Open Wrapped (docs/usage.md, "The December door"). Its words
  * ride the actions parameter.
  */
-const firstmateOpenEffectParam = Type.Object({
+const gmOpenEffectParam = Type.Object({
   ...openEffectParam.properties,
   target: stringEnum(["settings", "subscriptions", "projects", "wrapped"]),
   folder: Type.Optional(Type.Boolean()),
 });
 
 /**
- * The open effect a crewmate whose task has its own browser may also
- * declare: its browser's view, with the captain in control, on a card that
+ * The open effect a helper whose task has its own browser may also
+ * declare: its browser's view, with the person in control, on a card that
  * asks for his help (`browser_handoff`).
  */
 const browserOpenEffectParam = Type.Object({
@@ -676,13 +671,13 @@ function actionParam<Effect extends TSchema>(effect: Effect) {
 }
 
 /**
- * A crewmate's declared action: the same, with its label optional (FI3-249).
- * The crewmate is told the host attaches a merge card's buttons
+ * A helper's declared action: the same, with its label optional.
+ * The helper is told the host attaches a merge card's buttons
  * and to declare no labels, so a schema that asked for one refused that
  * card before the host saw it. The host words its own buttons and refuses
  * any other action without words (`labeledActions`).
  */
-function crewActionParam<Effect extends TSchema>(effect: Effect) {
+function studioActionParam<Effect extends TSchema>(effect: Effect) {
   return Type.Object(
     { ...actionParam(effect).properties, label: Type.Optional(Type.String()) },
     { additionalProperties: true },
@@ -690,27 +685,27 @@ function crewActionParam<Effect extends TSchema>(effect: Effect) {
 }
 
 /**
- * The first mate's card is never a plan card: it declares no parts or plan
+ * The GM's card is never a plan card: it declares no parts or plan
  * steps a prerequisite could name, the host refuses a step's `when` there and
  * reads no `now`, so its copy leaves those words out (docs/orchestrator-contract.md,
  * "The fixed-context budget"). The terminal and site fields, a step's waits,
  * its own card and the check before declaring one are its required-actions
  * guide's (`requiredActionWords.ts`).
- * Every other word is the crewmate's, but the closing sentence on what the first
- * mate may declare at once, which a crewmate is never served: it can't use it.
+ * Every other word is the helper's, but the closing sentence on what the
+ * GM may declare at once, which a helper is never served: it can't use it.
  */
 function requiredActionsDescription(role: EmitCardRole): string {
-  const crewmate = role === "crewmate";
-  // i18n-exempt: a tool description served to the first mate and its crew
-  const declaring = crewmate
+  const helper = role === "helper";
+  // i18n-exempt: a tool description served to the GM and its studio
+  const declaring = helper
     ? `, ${STEP_TERMINAL_FIELD}, ${STEP_SITE_FIELD}, and on a plan card's step only, when? {question, values}. ${STEP_WAITS} Merge never performs them; only the user can. ${STEP_OWN_CARD}`
     : ". Merge never performs them; only the user can.";
-  // i18n-exempt: a tool description served to the first mate and its crew
-  return `Required on merge cards, [] when none. Display-only obligations: id (stable kebab-case), optional sharedId (explicitly shared outstanding action), target, title (imperative), consequence, instructions (list), whyOnlyYou (one line, at most 100 characters, naming what the helpers lack), criterion, prerequisites (task keys${crewmate ? ", or a plan card's part or step ids" : ""}, [] when none), completion (manual with label, device-version with deviceId and minVersion, or terminal)${declaring}${crewmate ? ` ${STEP_CHECK_FIRST}` : ""} Declare only the user's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack. Helper work goes in the story's afterMerge, website work a task's browser can do included: that task's browser asks for the sign-in it needs, so the sign-in is never declared. For helper work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a user step another task also needs is still declared, with that step's sharedId.${crewmate ? " A plan card declares its steps only the user can give the same way, which wait for approval, not a merge; a helper's step with now: true on a card without a merge goes up on its own card at once instead, such as an administrator command a look needs before any approval." : " The GM may declare immediately required actions on a non-merge card."}`;
+  // i18n-exempt: a tool description served to the GM and its studio
+  return `Required on merge cards, [] when none. Display-only obligations: id (stable kebab-case), optional sharedId (explicitly shared outstanding action), target, title (imperative), consequence, instructions (list), whyOnlyYou (one line, at most 100 characters, naming what the helpers lack), criterion, prerequisites (task keys${helper ? ", or a plan card's part or step ids" : ""}, [] when none), completion (manual with label, device-version with deviceId and minVersion, or terminal)${declaring}${helper ? ` ${STEP_CHECK_FIRST}` : ""} Declare only the user's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack. Helper work goes in the story's afterMerge, website work a task's browser can do included: that task's browser asks for the sign-in it needs, so the sign-in is never declared. For helper work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a user step another task also needs is still declared, with that step's sharedId.${helper ? " A plan card declares its steps only the user can give the same way, which wait for approval, not a merge; a helper's step with now: true on a card without a merge goes up on its own card at once instead, such as an administrator command a look needs before any approval." : " The GM may declare immediately required actions on a non-merge card."}`;
 }
 
 /**
- * The ids of a crewmate's steps marked `now: true`, read before the step
+ * The ids of a helper's steps marked `now: true`, read before the step
  * schema strips the mark: `now` is the card's fact, never the step's, so the
  * card's saved steps and every later copy of them keep their one shape.
  */
@@ -741,7 +736,7 @@ const requiredActionsParam = (role: EmitCardRole) =>
  * tool's own description (`CARD_PARAMS`).
  */
 const sharedCardParams = {
-  required_actions: requiredActionsParam("crewmate"),
+  required_actions: requiredActionsParam("helper"),
   title: Type.String({ description: CARD_PARAMS.title }),
   body: Type.String({ description: CARD_PARAMS.body }),
   id: Type.Optional(Type.String({ description: CARD_PARAMS.id })),
@@ -753,14 +748,14 @@ const sharedCardParams = {
   // (docs/orchestrator-contract.md, "The fixed-context budget"): the refusal
   // of a write there says to pass expected_revision with the revision read,
   // or reply alone for the thread; a resent operation_id's receipt says it
-  // already ran; and every refusal, wake and receipt about a waiting captain
+  // already ran; and every refusal, wake and receipt about a waiting person
   // question names answers_message, as reply's description does.
   expected_revision: Type.Optional(Type.String()),
   contribution_reason: Type.Optional(Type.String()),
   operation_id: Type.Optional(Type.String()),
   answers_message: Type.Optional(Type.Integer({ minimum: 1 })),
   // The refusal of a repeated question says when to pass it and what the
-  // card then opens with (INF-6523 part 4); its fields are named here, since
+  // card then opens with; its fields are named here, since
   // a nested field carries no description of its own.
   asks_again: Type.Optional(
     Type.Object(
@@ -769,15 +764,14 @@ const sharedCardParams = {
     ),
   ),
   actions: Type.Optional(
-    Type.Array(
-      actionParam(Type.Union([mergeEffectParam, settleEffectParam, firstmateOpenEffectParam])),
-      { description: CARD_PARAMS.actions },
-    ),
+    Type.Array(actionParam(Type.Union([mergeEffectParam, settleEffectParam, gmOpenEffectParam])), {
+      description: CARD_PARAMS.actions,
+    }),
   ),
 };
 
 /**
- * A crewmate's risk assessment, on its merge card alone: every dimension,
+ * A helper's risk assessment, on its merge card alone: every dimension,
  * each rated. Its shape rides the top-level description, which names the
  * dimensions and the {level, why} each takes; the host refuses a declaration
  * that does not read and names the field (`RISK_MISSING_REFUSAL`, `labeledActions`'
@@ -785,40 +779,40 @@ const sharedCardParams = {
  */
 const riskParam = Type.Object({}, { additionalProperties: true, description: CARD_PARAMS.risk });
 
-/** The Firstmate's attribution and attach-first fields (task-system P1); no crewmate schema carries them. */
-const firstmateCardParams = {
-  required_actions: requiredActionsParam("firstmate"),
-  // The first mate's fixed context is held to its boundary
-  // (tests/firstmate-fixed-context.test.ts), and its descriptor already says
+/** The GM's attribution and attach-first fields (task-system P1); no helper schema carries them. */
+const gmCardParams = {
+  required_actions: requiredActionsParam("gm"),
+  // The GM's fixed context is held to its boundary
+  // (tests/gm-fixed-context.test.ts), and its descriptor already says
   // what body and id are (`CARD_MECHANICS`: a raw HTML fragment; reuse an open
   // card's id to revise it in place) and when to pass task_id
-  // (`FIRSTMATE_CARD_ADDENDUM`), so id and task_id are served bare to it, and
-  // body says only what leaving it out does: a reply alone (INF-6128).
-  body: Type.Optional(Type.String({ description: CARD_PARAMS.firstmateBody })),
-  title: Type.Optional(Type.String({ description: CARD_PARAMS.firstmateTitle })),
-  // Top-level, so a Claude first mate reads it whole (INF-6317 part 1).
-  signs_off: Type.Optional(Type.Boolean({ description: CARD_PARAMS.firstmateSignsOff })),
-  settles: Type.Optional(Type.String({ description: CARD_PARAMS.firstmateSettles })),
+  // (`GM_CARD_ADDENDUM`), so id and task_id are served bare to it, and
+  // body says only what leaving it out does: a reply alone.
+  body: Type.Optional(Type.String({ description: CARD_PARAMS.gmBody })),
+  title: Type.Optional(Type.String({ description: CARD_PARAMS.gmTitle })),
+  // Top-level, so a Claude GM reads it whole.
+  signs_off: Type.Optional(Type.Boolean({ description: CARD_PARAMS.gmSignsOff })),
+  settles: Type.Optional(Type.String({ description: CARD_PARAMS.gmSettles })),
   puts_off: Type.Optional(
-    Type.Unsafe<UntilParam>({ ...untilParamSchema, description: CARD_PARAMS.firstmatePutsOff }),
+    Type.Unsafe<UntilParam>({ ...untilParamSchema, description: CARD_PARAMS.gmPutsOff }),
   ),
   // Described here though the shared field is served bare: an unquoted id
-  // here never reaches the app's refusal (`CARD_PARAMS.firstmateAnswersMessage`).
+  // here never reaches the app's refusal (`CARD_PARAMS.gmAnswersMessage`).
   answers_message: Type.Optional(
-    Type.Integer({ minimum: 1, description: CARD_PARAMS.firstmateAnswersMessage }),
+    Type.Integer({ minimum: 1, description: CARD_PARAMS.gmAnswersMessage }),
   ),
   id: Type.Optional(Type.String()),
   task_id: Type.Optional(Type.String()),
   review_task_id: Type.Optional(Type.String({ description: CARD_PARAMS.review_task_id })),
   related: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.related })),
-  // A crewmate card's reach (docs/live-prototype-security.md, "Who may
+  // A helper card's reach (docs/live-prototype-security.md, "Who may
   // declare"), described in a few words, since every word counts in the
-  // first mate's fixed context.
-  reads: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.firstmateReads })),
-  sql: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.firstmateSql })),
-  files: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.firstmateFiles })),
-  // INF-11899 part G: the captain accepts a task's proof gaps on the first
-  // mate's card, recorded on that task as its builder's gap card records them.
+  // GM's fixed context.
+  reads: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.gmReads })),
+  sql: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.gmSql })),
+  files: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.gmFiles })),
+  // The person accepts a task's proof gaps on the
+  // GM's card, recorded on that task as its builder's gap card records them.
   validation_request: Type.Optional(
     Type.Object(
       {
@@ -826,17 +820,17 @@ const firstmateCardParams = {
         action: Type.String(),
         gaps: Type.Optional(Type.Array(Type.String())),
       },
-      { description: CARD_PARAMS.firstmateValidationRequest },
+      { description: CARD_PARAMS.gmValidationRequest },
     ),
   ),
 };
 
-export type EmitCardRole = "crewmate" | "firstmate";
+export type EmitCardRole = "helper" | "gm";
 
-type EmitCardParams = Omit<Static<typeof crewmateCardParams>, "actions" | "risk" | "title"> & {
-  /** Required by every crewmate's schema; the first mate's leaves it out of a reply alone. */
+type EmitCardParams = Omit<Static<typeof helperCardParams>, "actions" | "risk" | "title"> & {
+  /** Required by every helper's schema; the GM's leaves it out of a reply alone. */
   title?: string;
-  actions?: Static<typeof crewmateBrowserCardParams>["actions"];
+  actions?: Static<typeof helperBrowserCardParams>["actions"];
   signs_off?: boolean;
   settles?: string;
   puts_off?: UntilParam;
@@ -855,35 +849,35 @@ type EmitCardParams = Omit<Static<typeof crewmateCardParams>, "actions" | "risk"
 };
 
 /**
- * The yes the app keeps (INF-3170 piece 2): a top-level parameter, so a
- * Claude crewmate reads it whole.
+ * The yes the app keeps: a top-level parameter, so a
+ * Claude helper reads it whole.
  */
 export const ALLOWS_PARAM =
   "Mark the yes action of a consent ask: action names an ordinary action with no effect, covers says what a yes allows, as the card asks it. The user's own click on it is recorded and served as already allowed to later turns of this task, its reviewer, a stronger-model retry and a takeover of its work, so none asks again. gate, for a call the action gate stopped, names the action key its refusal gave: the app shows the user that exact call and its yes lets it run once; a key the gate has not stopped on this task is refused.";
 
 /**
  * The standing yes beside a kept write's send (docs/forge.md, "A yes that
- * still stands"): a top-level parameter, so a Claude crewmate reads it
- * whole. When to offer it is the crewmate's judgment; the host checks only
+ * still stands"): a top-level parameter, so a Claude helper reads it
+ * whole. When to offer it is the helper's judgment; the host checks only
  * that the card sends one kept write where the project lives.
  */
 export function standingParam(mode?: AppToolWordsMode): string {
-  // i18n-exempt: a tool description served to a crewmate
+  // i18n-exempt: a tool description served to a helper
   return `Only on a card asking to send one write kept by ${appTool("github_write", mode)} on your project, with at most one other action: the host adds another button, Yes, and make it standing, beside its send. Offer it when the task record, the rule's notes or your Already allowed list show the user approved this same kind of write before. covers is the standing direction in the user's voice, naming the kind of write and where, such as: Post replies to reporters on this project's issues. That click sends this write and asks the GM to keep covers as a project direction heard from this card, so later writes it covers go with no card, naming it as ${appTool("github_write", mode)} allowance.`;
 }
 
 /**
- * The summary of what changed since the captain's last merge card
- * (INF-3715): a top-level parameter, so a Claude crewmate reads it whole.
+ * The summary of what changed since the person's last merge card:
+ * a top-level parameter, so a Claude helper reads it whole.
  * It says what the summary is for and who reads it, and leaves the words to
- * the crewmate: no sections, length or required items.
+ * the helper: no sections, length or required items.
  */
 export const SINCE_SEEN_PARAM =
   "If the user saw an earlier merge card, summarize changes since in your words. Only the user reads it.";
 
 /**
- * The saved-story rule, said once (INF-416 piece J). A top-level parameter,
- * so a Claude crewmate reads it whole. The prompt, the brief and the other
+ * The saved-story rule, said once. A top-level parameter,
+ * so a Claude helper reads it whole. The prompt, the brief and the other
  * tools do not restate it.
  */
 export function savedStoryRule(mode?: AppToolWordsMode): string {
@@ -899,13 +893,13 @@ export function savedStoryRule(mode?: AppToolWordsMode): string {
 export const SAVED_STORY_RULE = savedStoryRule("tools");
 
 /**
- * Files for the captain on a crewmate's card (docs/card-authoring.md, "Files
- * for the captain"). A top-level parameter, so a Claude crewmate reads it whole.
+ * Files for the person on a helper's card (docs/card-authoring.md, "Files
+ * for the person"). A top-level parameter, so a Claude helper reads it whole.
  */
 export const CARD_FILES_PARAM = [
   "Files for the user to open, edit, attach or send (absolute or working-copy-relative paths, <=1 GB each).",
   "Never give a path instead (least of all on another computer or in temp/evidence folders). A revision's list replaces the card's.",
-  // i18n-exempt: a parameter description served only to the crewmate's model
+  // i18n-exempt: a parameter description served only to the helper's model
   "A merge card's files go in its story's files instead.",
 ].join(" ");
 
@@ -914,7 +908,7 @@ function cardReadsRefusal(what: string): CardRefusedError {
 }
 
 /**
- * A crewmate card's declared reads and views, checked: each read one a
+ * A helper card's declared reads and views, checked: each read one a
  * custom panel may name (`PANEL_READ_NAMES`), each view one this version
  * publishes, each named once in the order given. Refused in words that name
  * what to drop.
@@ -950,15 +944,15 @@ export function cardReadsOf(
  * missed it on every two-part card; emit_card refuses a careful question
  * written in the body all the same (`carefulAskRefusal`).
  */
-const PLAN_PARTS_DESCRIPTION = `Only on an answer task's plan card: the tasks its approval files, each {id (kebab-case), title (at most ${TASK_TITLE_MAX} characters), short_title (its name in at most ${SHORT_TITLE_WORDS} words and ${SHORT_TITLE_MAX} characters, in the title's language), goal (at most ${servedNumber(PLAN_PART_GOAL_MAX)} characters), repo? (project name, the plan's own when absent), kind (what it delivers: implement, fix or chore ships a change through its project's delivery; research, reproduce, retrieval or plan, a read-only plan of its own, finds something out, changes nothing and opens no pull request), area? (required in a game, as spawn_crewmate's area), when? {question, values}: filed only when the user's answer holds one, review? (why you recommend a careful review of it), needs: [{on: a part id, step id or task key, moment: approved (default: it needs that work's code, files or output) or merged (only when something outside its working copy must see that work merged or released), why: what must see it, required with merged}], [] when none, waits_for?: {integration, event, filter?, why: a few words read after Waiting for, such as the runtime library's 1.8.0 release}: an outside event as an Automation rule names it, such as another project's release, which the part also waits for, moment?: tag with moment_tag?: a tag name expression, such as ^v[0-9], as update_task sets them: it starts only once a tag, matching moment_tag when given, holds the work it needs merged}. A step's prerequisites may name part ids. The app draws a careful review tick on each change part's row, one part included, ticked for a part with a review; an answer part takes no review and no merged need on it; the body asks no careful question.`;
+const PLAN_PARTS_DESCRIPTION = `Only on an answer task's plan card: the tasks its approval files, each {id (kebab-case), title (at most ${TASK_TITLE_MAX} characters), short_title (its name in at most ${SHORT_TITLE_WORDS} words and ${SHORT_TITLE_MAX} characters, in the title's language), goal (at most ${servedNumber(PLAN_PART_GOAL_MAX)} characters), repo? (project name, the plan's own when absent), kind (what it delivers: implement, fix or chore ships a change through its project's delivery; research, reproduce, retrieval or plan, a read-only plan of its own, finds something out, changes nothing and opens no pull request), area? (required in a game, as spawn_helper's area), when? {question, values}: filed only when the user's answer holds one, review? (why you recommend a careful review of it), needs: [{on: a part id, step id or task key, moment: approved (default: it needs that work's code, files or output) or merged (only when something outside its working copy must see that work merged or released), why: what must see it, required with merged}], [] when none, waits_for?: {integration, event, filter?, why: a few words read after Waiting for, such as the runtime library's 1.8.0 release}: an outside event as an Automation rule names it, such as another project's release, which the part also waits for, moment?: tag with moment_tag?: a tag name expression, such as ^v[0-9], as update_task sets them: it starts only once a tag, matching moment_tag when given, holds the work it needs merged}. A step's prerequisites may name part ids. The app draws a careful review tick on each change part's row, one part included, ticked for a part with a review; an answer part takes no review and no merged need on it; the body asks no careful question.`;
 
-function crewmateCardParamsFor(mode?: AppToolWordsMode) {
+function helperCardParamsFor(mode?: AppToolWordsMode) {
   return Type.Object({
     ...sharedCardParams,
     files: Type.Optional(Type.Array(Type.String(), { description: CARD_FILES_PARAM })),
     reads: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.reads })),
     sql: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.sql })),
-    // INF-2884: a revision's reply that names no captain message is refused
+    // A revision's reply that names no person message is refused
     // while one waits, unless it is marked a progress note.
     interim: Type.Optional(Type.Boolean({ description: CARD_PARAMS.interim })),
     title: Type.String({
@@ -982,16 +976,16 @@ function crewmateCardParamsFor(mode?: AppToolWordsMode) {
     ),
     actions: Type.Optional(
       Type.Array(
-        crewActionParam(
+        studioActionParam(
           Type.Union([
             mergeEffectParam,
             settleEffectParam,
             requestWriteEffectParam,
-            crewOpenEffectParam,
+            studioOpenEffectParam,
           ]),
         ),
         {
-          description: crewCardActionsDescription(mode),
+          description: studioCardActionsDescription(mode),
         },
       ),
     ),
@@ -1034,12 +1028,12 @@ function crewmateCardParamsFor(mode?: AppToolWordsMode) {
   });
 }
 
-const crewmateCardParams = crewmateCardParamsFor("tools");
+const helperCardParams = helperCardParamsFor("tools");
 
 /**
- * The browser button, on the emit_card of a crewmate whose task has its own
- * browser (docs/task-browser.md, "From a card"); every other crewmate's
- * schema, and the Firstmate's, go without it. Its rules ride its own
+ * The browser button, on the emit_card of a helper whose task has its own
+ * browser (docs/task-browser.md, "From a card"); every other helper's
+ * schema, and the GM's, go without it. Its rules ride its own
  * description, which a Claude model reads.
  */
 const BROWSER_BUTTON_DESCRIPTION = [
@@ -1049,7 +1043,7 @@ const BROWSER_BUTTON_DESCRIPTION = [
 ].join(" ");
 
 /**
- * The page a crewmate's browser button opens from its task's project
+ * The page a helper's browser button opens from its task's project
  * (docs/task-browser.md, "A page from the project"). Its rules ride its own
  * description, which a Claude model reads.
  */
@@ -1058,14 +1052,14 @@ const BROWSER_PAGE_DESCRIPTION = [
   "Serves only project files (opens current file or says missing); needs no open browser; never beside browser_handoff.",
 ].join(" ");
 
-/** The label the request's description gives as its example of the captain's step to sign in. */
+/** The label the request's description gives as its example of the person's step to sign in. */
 export const BROWSER_SIGN_IN_STEP = "Open browser and sign in";
-/** And its example of the captain's step to pay, which the browser's purchase review names. */
+/** And its example of the person's step to pay, which the browser's purchase review names. */
 export { BROWSER_PAY_STEP } from "@shared/taskBrowser";
 
 /**
- * The request for the captain to take over the browser, on the same
- * crewmate's emit_card (docs/task-browser.md, "Asking for help"). Its rules
+ * The request for the person to take over the browser, on the same
+ * helper's emit_card (docs/task-browser.md, "Asking for help"). Its rules
  * ride the top-level description, which a Claude model reads.
  */
 const BROWSER_HANDOFF_DESCRIPTION = [
@@ -1073,19 +1067,19 @@ const BROWSER_HANDOFF_DESCRIPTION = [
   `Give site (host), reason (why) and after (next step), each <=${TASK_BROWSER_REQUEST_MAX} chars.`,
   `A hand-off is a decision naming site and why, with exactly one action whose effect is { kind: "open", target: "browser" }, labeled as their step such as ${BROWSER_SIGN_IN_STEP}, beside one such as Leave waiting.`,
   "The app pauses your browser until control returns (resuming you once, earlier refs gone); put steps and values to copy in the body.",
-  // i18n-exempt: served to a crewmate; a link pasted in the address field is kept nowhere (docs/task-browser.md, "Typing an address").
+  // i18n-exempt: served to a helper; a link pasted in the address field is kept nowhere (docs/task-browser.md, "Typing an address").
   "While the user holds the browser they can type or paste an address there, so never ask for a link in a reply.",
   `Returning control gives the signed-in site, never permission to buy, pay or submit something that matters; ${browserCommand("stop")} withdraws a waiting request.`,
   // What a purchase review names lives in the browser's home view and the
   // help of the commands that press (`BROWSER_RULES.review`), read when the
-  // work reaches a purchase; this keeps who makes it (INF-6570's budget card).
+  // work reaches a purchase; this keeps who makes it (an earlier task's budget card).
   "A purchase, booking or other submission that commits the user is the user's to make: prepare it up to its last step and ask here, with the card as its review; your browser's home view says what a review names.",
 ].join(" ");
 
 /**
  * The handoff's sign-in mark (docs/task-browser.md, "Signed-in sites"): the
- * captain's Take control opens the site in the computer's kept profile, so
- * the sign-in stays there for later tasks under the captain's rule. Its
+ * person's Take control opens the site in the computer's kept profile, so
+ * the sign-in stays there for later tasks under the person's rule. Its
  * rules ride its own top-level description, which a Claude model reads.
  */
 const BROWSER_SIGN_IN_DESCRIPTION = [
@@ -1094,12 +1088,12 @@ const BROWSER_SIGN_IN_DESCRIPTION = [
   "Never for a code, a payment or a review alone.",
 ].join(" ");
 
-function crewmateBrowserCardParamsFor(mode?: AppToolWordsMode) {
+function helperBrowserCardParamsFor(mode?: AppToolWordsMode) {
   return Type.Object({
-    ...crewmateCardParamsFor(mode).properties,
+    ...helperCardParamsFor(mode).properties,
     actions: Type.Optional(
       Type.Array(
-        crewActionParam(
+        studioActionParam(
           Type.Union([
             mergeEffectParam,
             settleEffectParam,
@@ -1108,7 +1102,7 @@ function crewmateBrowserCardParamsFor(mode?: AppToolWordsMode) {
           ]),
         ),
         {
-          description: crewCardActionsDescription(mode),
+          description: studioCardActionsDescription(mode),
         },
       ),
     ),
@@ -1120,7 +1114,7 @@ function crewmateBrowserCardParamsFor(mode?: AppToolWordsMode) {
           site: Type.String(),
           reason: Type.String(),
           after: Type.String(),
-          // The saved-sign-in notice says when; it is not fixed context (INF-1849).
+          // The saved-sign-in notice says when; it is not fixed context.
           saved_failed: Type.Optional(Type.Boolean()),
         },
         { description: BROWSER_HANDOFF_DESCRIPTION },
@@ -1130,7 +1124,7 @@ function crewmateBrowserCardParamsFor(mode?: AppToolWordsMode) {
   });
 }
 
-const crewmateBrowserCardParams = crewmateBrowserCardParamsFor("tools");
+const helperBrowserCardParams = helperBrowserCardParamsFor("tools");
 
 /** The refusal for a merge card of the task's own change that declares no risk. */
 export const RISK_MISSING_REFUSAL = `a merge card carries risk: give each of ${RISK_DIMENSIONS.join(", ")} a level (low, medium or high) and why, one line of at most ${RISK_WHY_MAX} characters, and emit it again.`;
@@ -1138,7 +1132,7 @@ export const RISK_MISSING_REFUSAL = `a merge card carries risk: give each of ${R
 export const RISK_ELSEWHERE_REFUSAL = "risk rides only on a merge card: drop it from this card.";
 
 /**
- * A crewmate's declared risk, read again whatever its runtime's schema let
+ * A helper's declared risk, read again whatever its runtime's schema let
  * through: every dimension, a level from the three and a line of words. A
  * line's spaces are folded, so a line the model wrapped reads as one.
  * Refused in words that name what to fix.
@@ -1168,16 +1162,16 @@ export function riskDeclarationOf(raw: unknown): RiskDeclaration {
 
 /**
  * Why a saved-story merge card is refused: its story is the saved
- * revision's, and a copy of its facts that differs from it competes with it
- * (INF-2744). The tool says it for the call's shape; the home says it for a
- * copy that differs from the story it holds (`CrewmateCards`).
+ * revision's, and a copy of its facts that differs from it competes with it.
+ * The tool says it for the call's shape; the home says it for a
+ * copy that differs from the story it holds (`HelperCards`).
  */
 const SAVED_STORY_REFUSAL =
   "A saved-story merge card gives presentation and one merge action for your task's current change, without body, risk, required_actions or browser controls; those facts come from its saved revision.";
 
 /**
- * The saved-story refusal naming each field it refused (INF-3717 piece 1),
- * so a crewmate drops exactly those rather than guessing.
+ * The saved-story refusal naming each field it refused,
+ * so a helper drops exactly those rather than guessing.
  */
 export function savedStoryRefusal(refused: readonly string[]): string {
   return refused.length
@@ -1220,7 +1214,7 @@ function savedStoryRefusedFields(params: EmitCardParams, note = false): string[]
         return Array.isArray(value) ? value.length > 0 : Boolean(value);
       })
       // The story's own files ride its merge card (`STORY_FILES_RULE`).
-      // i18n-exempt: a refusal served only to the crewmate's model
+      // i18n-exempt: a refusal served only to the helper's model
       .map((field) => (field === "files" ? "files (name them in the story's files)" : field)),
   ];
 }
@@ -1228,7 +1222,7 @@ function savedStoryRefusedFields(params: EmitCardParams, note = false): string[]
 /**
  * The copies of a saved story's risk and required actions a merge card's
  * call passed, read as the home compares them; one that does not read is
- * no copy of the story, so it is the saved-story refusal (INF-3060).
+ * no copy of the story, so it is the saved-story refusal.
  */
 function savedStoryCopies(params: EmitCardParams): {
   facts: Pick<DeclaredCard, "riskDeclaration" | "requiredActions">;
@@ -1260,7 +1254,7 @@ function savedStoryCopies(params: EmitCardParams): {
 }
 
 function cardTitle(params: EmitCardParams): string {
-  if (params.title === undefined) throw new Error(FIRSTMATE_TITLE_REFUSAL);
+  if (params.title === undefined) throw new Error(GM_TITLE_REFUSAL);
   return params.title;
 }
 
@@ -1273,24 +1267,24 @@ async function emitCard(
   params: EmitCardParams,
   options: {
     onCard: (card: DeclaredCard) => CardWriteResult | Promise<CardWriteResult>;
-    firstmate?: boolean;
-    /** The first mate's reply alone: absent, a call without body is refused. */
+    gm?: boolean;
+    /** The GM's reply alone: absent, a call without body is refused. */
     onReplyAlone?: OnReplyAlone;
     pictures?: CardPictureRoot;
-    /** Where a crewmate's card files are kept; absent, a card naming files is refused. */
+    /** Where a helper's card files are kept; absent, a card naming files is refused. */
     files?: CardFileRoot;
     /**
-     * The first mate's: the evidence folders of the tasks a card names, by
-     * the names it gave; absent, a first mate card naming a file is refused.
+     * The GM's: the evidence folders of the tasks a card names, by
+     * the names it gave; absent, a GM card naming a file is refused.
      */
-    folders?: (refs: string[]) => FirstmateCardFolders;
+    folders?: (refs: string[]) => GmCardFolders;
     cardBodiesDir?: string;
-    /** The schema offered `browser_button`: the crewmate's task has its own browser. */
+    /** The schema offered `browser_button`: the helper's task has its own browser. */
     browserButton?: boolean;
     contributionNotes?: boolean;
   },
 ): Promise<string> {
-  if (!options.firstmate && params.presentation !== undefined) {
+  if (!options.gm && params.presentation !== undefined) {
     const actions = params.actions ?? [];
     const merges =
       actions.length === 1 && actions[0]?.effect?.kind === "merge" && !actions[0].effect.review;
@@ -1299,8 +1293,8 @@ async function emitCard(
     // The risk and required actions of a saved-story merge card are the
     // saved revision's facts. A copy is handed on for the home to hold
     // against the story, which leaves out one that repeats it exactly and
-    // refuses one that differs (INF-3060: three repeats refused in a day;
-    // the captain's "we should not take any guesses here"). A body is
+    // refuses one that differs (three repeats refused in a day;
+    // the person's "we should not take any guesses here"). A body is
     // refused here as before: the story's body carries media names the home
     // mints as it shows the card, so no copy could match it.
     // A story note with no action is allowed where contribution notes are.
@@ -1339,17 +1333,17 @@ async function emitCard(
     const said = `Card shown from presentation ${params.presentation}${shown ? ` (${shown})` : ""}`;
     return dropped ? `${said}. ${dropped}` : said;
   }
-  // The first mate answers in a thread without sending the card again
-  // (INF-6128): with a body required, the placeholder it sent beside its
+  // The GM answers in a thread without sending the card again:
+  // with a body required, the placeholder it sent beside its
   // answer replaced the card's own body. Left out, only the line is written.
   if (
-    options.firstmate &&
+    options.gm &&
     (params.signs_off === true || params.settles !== undefined || params.puts_off !== undefined) &&
     params.body !== undefined
   ) {
-    throw new Error(FIRSTMATE_SIGN_OFF_BODY_REFUSAL);
+    throw new Error(GM_SIGN_OFF_BODY_REFUSAL);
   }
-  if (options.firstmate && params.body === undefined && params.body_file === undefined) {
+  if (options.gm && params.body === undefined && params.body_file === undefined) {
     const reach = replyAloneReachRefusal(params);
     if (reach) throw new Error(reach);
     const text = params.reply?.trim();
@@ -1374,16 +1368,16 @@ async function emitCard(
   }
   const title = cardTitle(params);
   if ((params.body !== undefined) === (params.body_file !== undefined)) {
-    // INF-961: a merge card given neither may have meant its saved story.
+    // A merge card given neither may have meant its saved story.
     const story =
-      !options.firstmate &&
+      !options.gm &&
       params.body === undefined &&
       (params.actions ?? []).some((action) => action.effect?.kind === "merge");
     throw new Error(
       `Card refused: give exactly one of body or body_file.${story ? ` A saved-story merge card gives presentation: the newest revision ${appTool("prepare_change")} returned at the committed version. Publish it with ${appTool("open_change")} before the card, except on local-only work, which skips publication. After a push the host republishes the published story; a story whose words changed needs a new revision.` : ""}`,
     );
   }
-  if (options.firstmate && params.body_file !== undefined) {
+  if (options.gm && params.body_file !== undefined) {
     throw new Error("Card refused: the GM's cards use inline body, not body_file.");
   }
   const sourceBody =
@@ -1395,10 +1389,10 @@ async function emitCard(
       `Card body too large: ${servedNumber(sourceBody.length)} characters, over the ${servedNumber(MAX_CARD_BODY_LENGTH)}-character (64 KB) limit; emit a smaller card.`,
     );
   }
-  // Measured as the window will receive it, against the window's own limit (INF-3887).
+  // Measured as the window will receive it, against the window's own limit.
   const tooLarge = cardSizeRefusal(sourceBody);
   if (tooLarge) throw new Error(tooLarge);
-  // keeps_open is retired (contract 4.65, FI3-642): dropping it would turn
+  // keeps_open is retired (contract 4.65): dropping it would turn
   // a revise button into a closing choice, so a leftover is refused instead.
   const keptOpen = (params.actions ?? []).find((action) => Object.hasOwn(action, "keeps_open"));
   if (keptOpen) {
@@ -1407,17 +1401,17 @@ async function emitCard(
     );
   }
   const id = parseStableCardId(params.id);
-  const firstmate = options.firstmate === true;
-  // A crewmate's merge card carries its risk, and no other card does
+  const gm = options.gm === true;
+  // A helper's merge card carries its risk, and no other card does
   // (docs/card-authoring.md "The risk chart"): the merge card of its own
   // change always, and one of another pull request when it chooses. The
-  // Firstmate's schema has no risk to give.
+  // GM's schema has no risk to give.
   const mergeEffects = (params.actions ?? []).flatMap((action) =>
     action.effect?.kind === "merge" ? [action.effect] : [],
   );
   const merges = mergeEffects.some((effect) => !effect.review);
   let riskDeclaration: RiskDeclaration | undefined;
-  if (!firstmate && params.risk !== undefined) {
+  if (!gm && params.risk !== undefined) {
     if (mergeEffects.length === 0) {
       throw new CardRefusedError(
         `Card refused: ${RISK_ELSEWHERE_REFUSAL}`,
@@ -1426,7 +1420,7 @@ async function emitCard(
       );
     }
     riskDeclaration = riskDeclarationOf(params.risk);
-  } else if (!firstmate && merges) {
+  } else if (!gm && merges) {
     throw new CardRefusedError(
       `Card refused: ${RISK_MISSING_REFUSAL}`,
       "shape",
@@ -1434,9 +1428,9 @@ async function emitCard(
     );
   }
   const live = cardReadsOf(params.reads, params.sql);
-  // A first mate card names files from the evidence folders of the tasks it
+  // A GM card names files from the evidence folders of the tasks it
   // names (docs/live-prototype-security.md, "Who may declare").
-  const folders = firstmate
+  const folders = gm
     ? (options.folders?.(
         relatedOf([...(params.task_id ? [params.task_id] : []), ...(params.related ?? [])]),
       ) ?? { tasks: [] })
@@ -1445,12 +1439,11 @@ async function emitCard(
   // working-copy path is verified, copied under the task and rewritten
   // before the lint reads the card, so the lint never sees a path.
   const { body, pictures } = await verifyCardImages(sourceBody, folders ?? options.pictures);
-  // Files for the captain are kept where the crewmate runs; the card holds their references.
+  // Files for the person are kept where the helper runs; the card holds their references.
   const files = folders
-    ? await keepFirstmateCardFiles(params.files ?? [], folders)
+    ? await keepGmCardFiles(params.files ?? [], folders)
     : await keepCardFiles(params.files ?? [], options.files);
-  const planParts =
-    firstmate || params.parts === undefined ? undefined : parsePlanParts(params.parts);
+  const planParts = gm || params.parts === undefined ? undefined : parsePlanParts(params.parts);
   if (planParts && !Array.isArray(planParts))
     throw new CardRefusedError(`Card refused: ${planParts.refused}`, "shape", planParts.refused);
   const card: DeclaredCard = {
@@ -1459,7 +1452,7 @@ async function emitCard(
     ...(pictures.length ? { pictures } : {}),
     ...(files.length ? { files } : {}),
     ...live,
-    actions: (options.browserButton || firstmate
+    actions: (options.browserButton || gm
       ? (params.actions ?? [])
       : withoutBrowserActions(params.actions ?? [])
     ).map(emittedAction),
@@ -1468,14 +1461,14 @@ async function emitCard(
     ...(params.holds_place ? { holdsPlace: true } : {}),
     ...(params.reply?.trim() ? { reply: params.reply.trim() } : {}),
     ...(params.reply?.trim() && params.interim === true ? { interim: true } : {}),
-    // Only the schema of a crewmate whose task has a browser offers them.
+    // Only the schema of a helper whose task has a browser offers them.
     ...(options.browserButton && params.browser_button !== undefined
       ? { browserButton: params.browser_button }
       : {}),
     ...(params.validation_request ? { validationDecision: params.validation_request } : {}),
     ...(params.allows ? { allows: params.allows } : {}),
-    ...(!firstmate && params.standing ? { standing: params.standing } : {}),
-    ...(!firstmate && params.since_seen?.trim() ? { sinceSeen: params.since_seen.trim() } : {}),
+    ...(!gm && params.standing ? { standing: params.standing } : {}),
+    ...(!gm && params.since_seen?.trim() ? { sinceSeen: params.since_seen.trim() } : {}),
     ...(options.browserButton && params.browser_handoff !== undefined
       ? {
           browserHandoff: {
@@ -1500,7 +1493,7 @@ async function emitCard(
           ),
         }
       : {}),
-    ...(!firstmate && stepsNowOf(params.required_actions).length
+    ...(!gm && stepsNowOf(params.required_actions).length
       ? { stepsNow: stepsNowOf(params.required_actions) }
       : {}),
     ...(planParts ? { planParts } : {}),
@@ -1511,13 +1504,11 @@ async function emitCard(
     ...(params.asks_again?.card.trim() && params.asks_again.why.trim()
       ? { asksAgain: { card: params.asks_again.card.trim(), why: params.asks_again.why.trim() } }
       : {}),
-    // The attribution and attach-first fields exist only in the Firstmate's schema; a
-    // crewmate's runtime never passes them.
-    ...(firstmate && params.task_id?.trim() ? { taskId: params.task_id.trim() } : {}),
-    ...(firstmate && params.review_task_id?.trim()
-      ? { reviewTaskId: params.review_task_id.trim() }
-      : {}),
-    ...(firstmate && relatedOf(params.related).length > 0
+    // The attribution and attach-first fields exist only in the GM's schema; a
+    // helper's runtime never passes them.
+    ...(gm && params.task_id?.trim() ? { taskId: params.task_id.trim() } : {}),
+    ...(gm && params.review_task_id?.trim() ? { reviewTaskId: params.review_task_id.trim() } : {}),
+    ...(gm && relatedOf(params.related).length > 0
       ? { relatedTaskIds: relatedOf(params.related) }
       : {}),
     // On someone else's card (docs/card-threads.md, "Shared cards").
@@ -1544,9 +1535,9 @@ function relatedOf(refs: string[] | undefined): string[] {
   return [...new Set((refs ?? []).map((ref) => ref.trim()).filter(Boolean))];
 }
 
-function crewmateEmitCard(
-  delegate: CrewmateToolDelegate,
-  onCard: NonNullable<CrewmateToolDelegate["onCard"]>,
+function helperEmitCard(
+  delegate: HelperToolDelegate,
+  onCard: NonNullable<HelperToolDelegate["onCard"]>,
   browserButton: boolean,
 ): (params: EmitCardParams & { title: string }, signal?: AbortSignal) => Promise<ToolOutput> {
   const pictures = cardPictureRoot(delegate);
@@ -1565,9 +1556,9 @@ function crewmateEmitCard(
       };
     } catch (error) {
       // A refused merge card is a fact the host keeps, whichever
-      // step refused it: the crewmate's report may still say it went up.
+      // step refused it: the helper's report may still say it went up.
       // One whose request went out and was never answered may already be
-      // up, so it is no refusal: its error tells the crewmate what to check.
+      // up, so it is no refusal: its error tells the helper what to check.
       if (
         !(error instanceof OutcomeUnknownError) &&
         (params.actions ?? []).some(
@@ -1582,22 +1573,22 @@ function crewmateEmitCard(
 }
 
 /**
- * The crewmate's emit_card, one entry of the crewmate tool spec: the
+ * The helper's emit_card, one entry of the helper tool spec: the
  * contract plus the merge card, and no task_id or related. A
- * crewmate whose task has its own browser gets `browser_button` beside the
- * rest; every other crewmate's schema stays as it was.
+ * helper whose task has its own browser gets `browser_button` beside the
+ * rest; every other helper's schema stays as it was.
  */
 export function emitCardToolFor(
   mode?: AppToolWordsMode,
-): CrewmateTool<typeof EMIT_CARD_TOOL_NAME, typeof crewmateBrowserCardParams> {
-  const description = crewmateEmitCardDescription(mode);
-  const browserParams = crewmateBrowserCardParamsFor(mode);
-  const plainParams = crewmateCardParamsFor(mode);
+): HelperTool<typeof EMIT_CARD_TOOL_NAME, typeof helperBrowserCardParams> {
+  const description = helperEmitCardDescription(mode);
+  const browserParams = helperBrowserCardParamsFor(mode);
+  const plainParams = helperCardParamsFor(mode);
   return {
     name: EMIT_CARD_TOOL_NAME,
     label: "Emit card",
     description,
-    // Everything the tool can take; each crewmate's bound schema is its own.
+    // Everything the tool can take; each helper's bound schema is its own.
     parameters: browserParams,
     bind: (delegate) => {
       const onCard = delegate.onCard;
@@ -1609,25 +1600,23 @@ export function emitCardToolFor(
         description,
         // The narrower schema is the same one less its optional field: a
         // call it validates is one the wider type describes.
-        parameters: (browserButton
-          ? browserParams
-          : plainParams) as typeof crewmateBrowserCardParams,
-        run: crewmateEmitCard(delegate, onCard, browserButton),
+        parameters: (browserButton ? browserParams : plainParams) as typeof helperBrowserCardParams,
+        run: helperEmitCard(delegate, onCard, browserButton),
         refusalHints: EMIT_CARD_REFUSAL_HINTS,
       });
     },
   };
 }
 
-export const EMIT_CARD_TOOL: CrewmateTool<
+export const EMIT_CARD_TOOL: HelperTool<
   typeof EMIT_CARD_TOOL_NAME,
-  typeof crewmateBrowserCardParams
+  typeof helperBrowserCardParams
 > = emitCardToolFor("tools");
 
 /**
- * The emit_card tool for one role: the crewmate's (the default) reads the
+ * The emit_card tool for one role: the helper's (the default) reads the
  * contract plus the merge card and never sees task_id or related;
- * the Firstmate's reads the contract plus attach-first and carries both.
+ * the GM's reads the contract plus attach-first and carries both.
  */
 export function createEmitCardTool(
   onCard: OnCardEmitted,
@@ -1635,21 +1624,19 @@ export function createEmitCardTool(
   options: {
     role?: EmitCardRole;
     pictures?: CardPictureRoot;
-    /** The first mate's: where a card's files come from (`FirstmateCardFolders`). */
-    folders?: (refs: string[]) => FirstmateCardFolders;
+    /** The GM's: where a card's files come from (`GmCardFolders`). */
+    folders?: (refs: string[]) => GmCardFolders;
     cardBodiesDir?: string;
-    /** The first mate's reply alone, which writes a line and no card, so no lint reads it. */
+    /** The GM's reply alone, which writes a line and no card, so no lint reads it. */
     onReplyAlone?: OnReplyAlone;
   } = {},
 ) {
-  const firstmate = options.role === "firstmate";
+  const gm = options.role === "gm";
   return boundTool({
     name: EMIT_CARD_TOOL_NAME,
     label: "Emit card",
-    description: firstmate ? FIRSTMATE_EMIT_CARD_TOOL_DESCRIPTION : EMIT_CARD_TOOL_DESCRIPTION,
-    parameters: firstmate
-      ? Type.Object({ ...sharedCardParams, ...firstmateCardParams })
-      : crewmateCardParams,
+    description: gm ? GM_EMIT_CARD_TOOL_DESCRIPTION : EMIT_CARD_TOOL_DESCRIPTION,
+    parameters: gm ? Type.Object({ ...sharedCardParams, ...gmCardParams }) : helperCardParams,
     run: async (params) => {
       const text = await emitCard(params as EmitCardParams, {
         // No host words these buttons, so every action carries its own
@@ -1662,11 +1649,11 @@ export function createEmitCardTool(
           }
           return onCard(card);
         },
-        firstmate,
+        gm,
         cardBodiesDir: options.cardBodiesDir,
-        ...(firstmate && options.onReplyAlone ? { onReplyAlone: options.onReplyAlone } : {}),
+        ...(gm && options.onReplyAlone ? { onReplyAlone: options.onReplyAlone } : {}),
         ...(options.pictures ? { pictures: options.pictures } : {}),
-        ...(firstmate && options.folders ? { folders: options.folders } : {}),
+        ...(gm && options.folders ? { folders: options.folders } : {}),
       });
       return { text };
     },
@@ -1674,9 +1661,9 @@ export function createEmitCardTool(
   });
 }
 
-/** close_card, shared by the Firstmate and every crewmate on both runtimes. */
+/** close_card, shared by the GM and every helper on both runtimes. */
 export function closeCardToolFor(mode?: AppToolWordsMode) {
-  return crewmateTool({
+  return helperTool({
     name: CLOSE_CARD_TOOL_NAME,
     label: "Close card",
     description: closeCardToolDescription(mode),

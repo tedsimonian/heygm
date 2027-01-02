@@ -113,9 +113,9 @@ export function CustomCertificatesField({
   };
 
   return (
-    <fieldset className="fm-custom-box" data-custom-certificates>
+    <fieldset className="gm-custom-box" data-custom-certificates>
       <legend>{m.accountsCustomApiCertificatesTitle()}</legend>
-      <p className="fm-custom-hint">{m.accountsCustomApiCertificatesHint()}</p>
+      <p className="gm-custom-hint">{m.accountsCustomApiCertificatesHint()}</p>
       <label htmlFor={`${id}-ca`}>{m.accountsCustomApiChooseCertificate()}</label>
       <input
         id={`${id}-ca`}
@@ -125,37 +125,37 @@ export function CustomCertificatesField({
       />
       {choice.certificates.length > 0 && (
         <>
-          <ul className="fm-custom-certificates">
+          <ul className="gm-custom-certificates">
             {choice.certificates.map((certificate) => (
               <li key={certificate.fingerprint} data-custom-certificate-reviewed>
                 <p>{certificate.subject}</p>
-                <p className="fm-custom-hint">
+                <p className="gm-custom-hint">
                   {m.accountsCustomApiIssuer({
                     issuer: certificate.issuer,
                     from: certificate.validFrom,
                     to: certificate.validTo,
                   })}
                 </p>
-                <p className="fm-custom-mono">{certificate.fingerprint}</p>
+                <p className="gm-custom-mono">{certificate.fingerprint}</p>
               </li>
             ))}
           </ul>
           {choice.skipped.length > 0 && (
             <div data-custom-certificates-skipped>
-              <p className="fm-custom-hint">{m.accountsCustomApiCertificatesSkipped()}</p>
-              <ul className="fm-custom-certificates">
+              <p className="gm-custom-hint">{m.accountsCustomApiCertificatesSkipped()}</p>
+              <ul className="gm-custom-certificates">
                 {choice.skipped.map((skip, index) => (
                   // A file may name one subject twice, so its place keeps each row apart.
                   // biome-ignore lint/suspicious/noArrayIndexKey: the list is fixed per review.
                   <li key={index} data-custom-certificate-skipped>
                     <p>{skip.subject}</p>
-                    <p className="fm-custom-hint">{SKIPPED[skip.reason]()}</p>
+                    <p className="gm-custom-hint">{SKIPPED[skip.reason]()}</p>
                   </li>
                 ))}
               </ul>
             </div>
           )}
-          <label className="fm-custom-choice">
+          <label className="gm-custom-choice">
             <input
               type="checkbox"
               checked={approved}

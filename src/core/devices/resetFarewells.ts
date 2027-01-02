@@ -36,10 +36,10 @@ export const RESET_QUIET_MS = 30_000;
 /** Waits between tries over Remote Login, as `SshConnections` waits for its own removals; the last repeats. */
 export const RESET_SSH_RETRY_MS = [60_000, 5 * 60_000, 15 * 60_000, 30 * 60_000] as const;
 
-/** How often the fresh first mate looks whether a reset's 30 days are up. */
+/** How often the fresh GM looks whether a reset's 30 days are up. */
 const HORIZON_LOOK_MS = 60 * 60_000;
 
-/** What the removal over Remote Login there came to: `done` once nothing of the old first mate's is left there. */
+/** What the removal over Remote Login there came to: `done` once nothing of the old GM's is left there. */
 export type ResetRemoveThere = (
   reset: Pick<ResetRemoval, "home">,
   computer: ResetRemovalComputer & { ssh: NonNullable<ResetRemovalComputer["ssh"]> },
@@ -50,7 +50,7 @@ export type ResetFarewellsOptions = {
   dataDir: string;
   /** Says one computer's outcome once on the feed. */
   said: (computer: { id: string; name: string }, outcome: ResetFarewellOutcome) => void;
-  /** Removes what the old first mate set up on a computer reached over Remote Login. */
+  /** Removes what the old GM set up on a computer reached over Remote Login. */
   removeThere?: ResetRemoveThere;
   now?: () => number;
   retryMs?: readonly number[];
@@ -58,9 +58,9 @@ export type ResetFarewellsOptions = {
 };
 
 /**
- * The fresh first mate's side of a reset's computers out of reach
+ * The fresh GM's side of a reset's computers out of reach
  * (docs/reset.md, "Computers out of reach"). It never treats one as paired:
- * its dial is answered with the old first mate's key only so it can hear it
+ * its dial is answered with the old GM's key only so it can hear it
  * was removed, and one reached over Remote Login has the removal asked there,
  * on the waits Remote Login's own removals use. Each is dropped from the
  * record once it heard it, and the record with its keys once none is left or
@@ -125,7 +125,7 @@ export class ResetFarewells {
    * comes first, and a dial showing a waiting computer's key is refused,
    * which it reads as removed at the second time in a row. While `paired` listens
    * for nothing of its own, every dial is shown the newest reset's key, so
-   * the fresh first mate makes no key of its own until it pairs something;
+   * the fresh GM makes no key of its own until it pairs something;
    * once it does, its own key is shown, and an address whose dial gave up on
    * it is shown each reset's old key in turn from its next dial
    * (`identityFor`).
@@ -171,7 +171,7 @@ export class ResetFarewells {
    * A dial finished its handshake: one that showed a waiting computer's key
    * is shown that computer's old key from its address's next dial; one an
    * old key was shown that is no waiting computer's, or that shows no key,
-   * such as a computer's join probe, is shown the first mate's own key again.
+   * such as a computer's join probe, is shown the GM's own key again.
    */
   noticed(socket: TLSSocket, servedCert: string): void {
     const peer = socketPeerAddress(socket);
@@ -195,7 +195,7 @@ export class ResetFarewells {
   /**
    * A dial gave up on the key it was shown, as a device does on a key it does
    * not expect, and says nothing of its own: its address is shown the next
-   * key - the first mate's own, then each waiting reset's from the newest -
+   * key - the GM's own, then each waiting reset's from the newest -
    * from its next dial. A device that expects the key after next gives up
    * once more, at most once for each reset waiting.
    */
@@ -439,11 +439,11 @@ function bound(paired: PairedDevices): PairedDevices {
 }
 
 /**
- * Asks the old first mate's removal on a computer it reached over Remote
- * Login (`work remove --from-home`), with the old first mate's pin and that
+ * Asks the old GM's removal on a computer it reached over Remote
+ * Login (`work remove --from-home`), with the old GM's pin and that
  * computer's id, which the work mode there checks before it touches
- * anything; the host key the captain checked is the only one SSH takes.
- * `done` once it removed it, or nothing of the old first mate's is there.
+ * anything; the host key the person checked is the only one SSH takes.
+ * `done` once it removed it, or nothing of the old GM's is there.
  */
 export function removeThereOverSsh(options: {
   ssh: SshProgram;
@@ -469,7 +469,7 @@ export function removeThereOverSsh(options: {
           "/bin/sh",
           "-c",
           REMOVE,
-          "firstmate",
+          "gm",
           ...farFolderArgs(options.flavor),
           reset.home.pin,
           computer.id,
@@ -477,9 +477,9 @@ export function removeThereOverSsh(options: {
         timeoutMs: options.timeoutMs ?? 90_000,
       });
       const outcome = readWorkOutcome(ran.stdout);
-      if (outcome?.firstmate === "removed") return "done";
+      if (outcome?.gm === "removed") return "done";
       if (
-        outcome?.firstmate === "refused" &&
+        outcome?.gm === "refused" &&
         (outcome.reason === "not-joined" || outcome.reason === "other-home")
       )
         return "done";

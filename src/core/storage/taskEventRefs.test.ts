@@ -5,7 +5,7 @@ import { TaskService } from "../tasks/taskService";
 import { type AppDatabase, openDatabase } from "./db";
 import { TaskEventStore } from "./taskEventStore";
 
-// INF-2059 (the captain: "every several seconds it freezes for a few
+// An earlier task (the person: "every several seconds it freezes for a few
 // seconds"): each lookup of the tasks a message attached to walked every
 // task event. Exercise the store's own statements on reopened saved data
 // and read SQLite's chosen access path, never the source text.
@@ -28,8 +28,8 @@ it("seeks a message's and a card's tasks by kind and ref on saved data opened ag
   seedTask(tasks, { id: "panels", title: "Build personal panels", status: "running" });
   seedTask(tasks, { id: "meter", title: "Fix the meter", status: "running" });
   tasks.capture.openAsk({ id: "m1", text: "build the personal panels" });
-  tasks.capture.attachAsk("m1", "panels", "tool:spawn_crewmate");
-  tasks.capture.attachAsk("m1", "meter", "tool:steer_crewmate");
+  tasks.capture.attachAsk("m1", "panels", "tool:spawn_helper");
+  tasks.capture.attachAsk("m1", "meter", "tool:steer_helper");
   tasks.note("panels", "Started the panels.", { news: false });
   // Saved data from a build without the index.
   before.exec("DROP INDEX IF EXISTS task_events_ref");
@@ -38,7 +38,7 @@ it("seeks a message's and a card's tasks by kind and ref on saved data opened ag
   const db = openDatabase(dir);
   try {
     const events = new TaskEventStore(db);
-    // The store compiles each of these reads once per database (INF-4464),
+    // The store compiles each of these reads once per database,
     // so each statement is caught on its first read.
     const statements = [
       statementOf(db, () => events.taskIdsWithRef("ask", "m1")),
@@ -58,7 +58,7 @@ it("seeks a message's and a card's tasks by kind and ref on saved data opened ag
   }
 });
 
-// INF-2070: the board names what replaced each dropped row it shows, and
+// The board names what replaced each dropped row it shows, and
 // found a stronger-model move by reading the row's whole timeline. The moves
 // are read through the same index, so the read grows with the moves alone.
 it("seeks every stronger-model move by kind and ref on saved data opened again", () => {
@@ -102,7 +102,7 @@ it("seeks every stronger-model move by kind and ref on saved data opened again",
   }
 });
 
-// INF-17271: which messages wait on a requested answer is one task's
+// Which messages wait on a requested answer is one task's
 // question, and it read every message in the record: 6,751 of them for a
 // task that has at most 14, up to 8.8 seconds when they were not in memory.
 it("seeks the messages waiting on a requested answer by their task alone on saved data opened again", () => {

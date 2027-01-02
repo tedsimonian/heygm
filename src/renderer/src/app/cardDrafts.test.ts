@@ -10,7 +10,7 @@ import { DRAFT_QUIET_MS } from "./draftSync";
 import type { ShellState } from "./store";
 import { holdsUnsentWords } from "./unsentWords";
 
-// Intent (INF-5446's plan): a window whose first mate's computer lacks the
+// Intent (a plan): a window whose GM's computer lacks the
 // `card-drafts` change keeps today's behavior - it reads no draft and sends
 // none, and its picks stay its own.
 
@@ -38,9 +38,9 @@ function windowWith(
   thisMac: object = { role: "home", left: null },
   start: Partial<ShellState> = {},
 ) {
-  /** The drafts the first mate's computer holds, as a reading answers them. */
+  /** The drafts the GM's computer holds, as a reading answers them. */
   const held: CardDraft[] = [];
-  // The first mate's own computer asks its first mate; a view reads its `ThisMac` instead.
+  // The GM's own computer asks its GM; a view reads its `ThisMac` instead.
   const healthcheck = vi.fn(async () => ({ changes }));
   const drafts = vi.fn(async (): Promise<CardDraft[]> => [...held]);
   let hear: (draft: CardDraft) => void = () => {};
@@ -103,7 +103,7 @@ function windowWith(
   /** The card's body on screen reads its answers, as its frame posts them. */
   const read = (reading: FrameAnswers) =>
     change({ cardAnswers: { ...state.cardAnswers, "card-1": reading } });
-  /** The captain picks on the card's review button menu, or takes it back to Auto. */
+  /** The person picks on the card's review button menu, or takes it back to Auto. */
   const pickModel = (pick: StoredReviewModelPick | null) =>
     change({
       reviewModelPicks: pick
@@ -134,7 +134,7 @@ const PICKED = {
   answers: [{ name: "harbour", values: ["south"], changed: true }],
 };
 
-// A card whose body asks for a harbour and takes a note for the crew in a text field.
+// A card whose body asks for a harbour and takes a note for the studio in a text field.
 const SOUTH: FrameAnswer = {
   name: "harbour",
   values: ["south"],
@@ -143,7 +143,7 @@ const SOUTH: FrameAnswer = {
 };
 const NORTH: FrameAnswer = { ...SOUTH, values: ["north"], labels: ["North Basin"] };
 const note = (words: string): FrameAnswer => ({
-  name: "crew_note",
+  name: "studio_note",
   values: [words],
   changed: true,
 });
@@ -161,7 +161,7 @@ afterEach(() => {
 });
 
 describe("startCardDrafts", () => {
-  it("reads and sends nothing when the first mate's computer lacks the change", async () => {
+  it("reads and sends nothing when the GM's computer lacks the change", async () => {
     vi.useFakeTimers();
     for (const thisMac of [undefined, OLDER_VIEW]) {
       const at = windowWith([], thisMac);
@@ -189,7 +189,7 @@ describe("startCardDrafts", () => {
     expect(at.draft.mock.calls[0]?.[1]).toMatchObject({ words: "Start after the tide" });
   });
 
-  // Intent (the captain's choice on this change's review: "Share the pick with
+  // Intent (the person's choice on this change's review: "Share the pick with
   // every window in this change"): the review button's model pick goes up
   // with the card's draft, and another window's pick, or its return to Auto,
   // shows here.
@@ -248,7 +248,7 @@ describe("startCardDrafts", () => {
     expect(at.draft).not.toHaveBeenCalled();
   });
 
-  // Intent (the captain's typed-there choice on INF-5374's review): a card's
+  // Intent (the person's typed-there choice on a review): a card's
   // words or notes taken from another window hold no app's restart here, as
   // the home keeps them; words typed in this window do, even over them.
   it("holds a restart only for card words and notes typed in this window", async () => {
@@ -283,7 +283,7 @@ describe("startCardDrafts", () => {
     at.stack([]);
   });
 
-  // Intent (the captain's wait-for-draft and typed-there choices on INF-5374's
+  // Intent (the person's wait-for-draft and typed-there choices on an earlier task's
   // review): a card answered or withdrawn at another computer leaves the
   // stack, and the words it held here show in no field, so they hold nothing;
   // a page's own queue of notes, with no card, still does.
@@ -364,7 +364,7 @@ describe("startCardDrafts", () => {
     });
   });
 
-  // Intent (INF-6671): a pick of the recommended option reads unchanged, yet
+  // Intent: a pick of the recommended option reads unchanged, yet
   // one this window kept as unsent still goes after its restart.
   it("sends a recommended pick restored at start that was never sent, though its answer reads unchanged", async () => {
     vi.useFakeTimers();
@@ -409,7 +409,7 @@ describe("startCardDrafts", () => {
     expect(at.state().replyDrafts).toEqual({ "card-1": "For the new offer" });
   });
 
-  // Intent (INF-9066, the captain's "Re-pick the newest recommendation where
+  // Intent (the person's "Re-pick the newest recommendation where
   // you have not touched the pick"): the revised draft arrives while the
   // earlier body is still on screen, which cannot show a newly added option;
   // the window's own answers still take it, so the revised body is born with
@@ -443,11 +443,11 @@ describe("startCardDrafts", () => {
     expect(at.draft).not.toHaveBeenCalled();
   });
 
-  // Intent (INF-5446, docs/card-authoring.md "Unsent picks follow you"):
+  // Intent (docs/card-authoring.md "Unsent picks follow you"):
   // another window's change to a question being typed in waits until focus
-  // leaves it, then shows only if the captain typed nothing there since it
+  // leaves it, then shows only if the person typed nothing there since it
   // arrived. The body's reading while it waits still shows the words typed
-  // before; once the captain pauses longer than the quiet window, those
+  // before; once the person pauses longer than the quiet window, those
   // words went back as this window's change and replaced the waiting one
   // (tests/browser/card-drafts.test.tsx failing on a loaded runner).
   it("never sends back the words a body holds over another window's change to the question being typed in", async () => {
@@ -455,7 +455,7 @@ describe("startCardDrafts", () => {
     stubStorage();
     const typed = reading([SOUTH, note("Bring the chart")]);
     const at = windowWith([CARD_DRAFTS], undefined, { cardAnswers: { "card-1": typed } });
-    // The home holds the words this window sent once the captain paused.
+    // The home holds the words this window sent once the person paused.
     at.live({
       cardId: "card-1",
       lifecycle: "opening-1",
@@ -479,7 +479,7 @@ describe("startCardDrafts", () => {
     at.read(reading([NORTH, note("Bring the chart")]));
     await vi.advanceTimersByTimeAsync(DRAFT_QUIET_MS * 2);
     expect(at.draft).not.toHaveBeenCalled();
-    // Words the captain types there after the change arrived are theirs, and go.
+    // Words the person types there after the change arrived are theirs, and go.
     at.read(reading([NORTH, note("Bring the chart and the tide table")]));
     await vi.advanceTimersByTimeAsync(DRAFT_QUIET_MS * 2);
     expect(at.draft).toHaveBeenCalledTimes(1);
@@ -490,21 +490,21 @@ describe("startCardDrafts", () => {
     });
   });
 
-  // Formal verification, bounded check (INF-5446, docs/card-authoring.md
+  // Formal verification, bounded check (docs/card-authoring.md
   // "Unsent picks follow you"): another window's change to a question being
-  // typed in shows once focus leaves it only if the captain typed nothing
+  // typed in shows once focus leaves it only if the person typed nothing
   // there since it arrived, and a part changed here and not yet sent goes
   // next as the later change; so this window sends the question's words only
-  // when the captain typed them, and once focus has left, the home holds
+  // when the person typed them, and once focus has left, the home holds
   // what the body shows. Every order of the change (C), typing on (T, only
   // while the field holds focus) and leaving the field (L), each with or
   // without a pause past the quiet window before it, runs on the real
   // `startCardDrafts`; the body follows the bridge's documented rules.
   // Each order may also hold another window's change to the other question
-  // alone (H, INF-15141): C then changes only the typed question, which the
+  // alone (H): C then changes only the typed question, which the
   // body holds back and reads nothing for, so H can arrive before the body
   // reads again.
-  it("sends a typed question's words only when the captain typed them, in every order of another window's changes, typing, pauses and leaving the field", async () => {
+  it("sends a typed question's words only when the person typed them, in every order of another window's changes, typing, pauses and leaving the field", async () => {
     const BEFORE = "Bring the chart";
     const OTHER = "From the other window";
     const TYPED = "Bring the chart and the tide table";
@@ -581,7 +581,7 @@ describe("startCardDrafts", () => {
           vi.mocked(fillShownBodies).mockImplementation((_cardId, answers) => {
             for (const answer of answers as FrameAnswer[]) {
               if (answer.name === "harbour") body.harbour = answer;
-              if (answer.name !== "crew_note") continue;
+              if (answer.name !== "studio_note") continue;
               const words = String(answer.values[0] ?? "");
               if (body.focused) body.waiting = { words, over: body.words };
               else {
@@ -624,14 +624,14 @@ describe("startCardDrafts", () => {
           await vi.advanceTimersByTimeAsync(DRAFT_QUIET_MS * 2);
           const sent = at.draft.mock.calls.flatMap(([, change]) =>
             (change.answers ?? [])
-              .filter((answer) => answer.name === "crew_note")
+              .filter((answer) => answer.name === "studio_note")
               .map((answer) => answer.values[0]),
           );
           const got = {
             sent,
             shown: body.words,
             held: order.includes("leave")
-              ? held.answers.find((answer) => answer.name === "crew_note")?.values[0]
+              ? held.answers.find((answer) => answer.name === "studio_note")?.values[0]
               : undefined,
           };
           const want = expected(order, pausedBefore);

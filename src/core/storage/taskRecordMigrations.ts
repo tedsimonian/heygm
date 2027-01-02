@@ -8,7 +8,7 @@ import { splitTurn } from "./taskExecutionStore";
 import { splitPolicies } from "./taskPolicyStore";
 
 /**
- * The task record's migrations (task-system design P0 and INF-1296), in the
+ * The task record's migrations (task-system design P0 and an earlier task), in the
  * order the ledger runs them (migrations.ts): the record itself, its graph
  * and timeline, the backfills that keep its rows truthful, and the moves of
  * a task's references, running work, policies and delivery facts to rows of
@@ -42,7 +42,7 @@ const TASK_RECORD_COLUMNS = `
   ALTER TABLE tasks ADD COLUMN recovery_count INTEGER NOT NULL DEFAULT 0;
   ALTER TABLE tasks ADD COLUMN recovery_at INTEGER;
   ALTER TABLE tasks ADD COLUMN test_path TEXT;
-  ALTER TABLE tasks ADD COLUMN captain_opened_at INTEGER;
+  ALTER TABLE tasks ADD COLUMN person_opened_at INTEGER;
   ALTER TABLE tasks ADD COLUMN verdict TEXT;
 `;
 
@@ -59,10 +59,10 @@ type LegacyTaskRow = {
  * The status mapping (design section 4.1), applied once at migration:
  * queued -> open (the gate stays as the hold); running/idle/interrupted ->
  * active with that activity; completed -> done/finished (WI-11 retired the
- * `delivered` status - an idle crewmate with unlanded work stays `active`,
+ * `delivered` status - an idle helper with unlanded work stays `active`,
  * and a completed legacy row is closed history either way); cancelled/failed
  * -> dropped with the reason; a parked decision row -> kind decision, open,
- * still held by its captain gate (the card id stays in gate_ref).
+ * still held by its person gate (the card id stays in gate_ref).
  */
 export function mapLegacyStatus(row: { status: string; worktree_dir: string }): {
   status: string;
@@ -180,7 +180,7 @@ export function migrateTaskGraph(db: AppDatabase): void {
     );
     CREATE INDEX task_events_task ON task_events (task_id, at);
     CREATE INDEX task_events_at ON task_events (at);
-    CREATE TABLE captain_asks (
+    CREATE TABLE person_asks (
       id TEXT PRIMARY KEY,
       at INTEGER NOT NULL,
       text TEXT NOT NULL,
@@ -191,7 +191,7 @@ export function migrateTaskGraph(db: AppDatabase): void {
       attached_at INTEGER,
       turn_state TEXT NOT NULL
     );
-    CREATE INDEX captain_asks_task ON captain_asks (task_id);
+    CREATE INDEX person_asks_task ON person_asks (task_id);
   `);
   // The after-task gate was a one-to-one forward pointer; the same wait as
   // a blocks edge, only when its target still exists (a missing target
@@ -367,7 +367,7 @@ export function migrateCapGates(db: AppDatabase): void {
       migrated_at INTEGER NOT NULL
     );
   `);
-  // Retired caps never create new captain gates; the table preserves historical rows.
+  // Retired caps never create new person gates; the table preserves historical rows.
 }
 
 export function migrateTaskReferences(db: AppDatabase): void {
@@ -561,7 +561,7 @@ export function migrateTaskDeliveryRecords(db: AppDatabase): void {
       check_target_json TEXT,
       write_asks_json TEXT,
       required_action_offer_json TEXT,
-      captain_action_json TEXT,
+      person_action_json TEXT,
       card_refusal_json TEXT,
       override_json TEXT,
       validation_permissions_json TEXT,
@@ -600,10 +600,10 @@ export function migrateTaskDeliveryRecords(db: AppDatabase): void {
 }
 
 /**
- * Migration 107 (INF-1876): the `blocks` edge the host recorded from each
+ * Migration 107: the `blocks` edge the host recorded from each
  * review it raised onto that review's builder goes, live or closed, and
  * nothing else - a `blocks_me` filing, a required action's prerequisite
- * and a wait the first mate recorded keep their rows and marks
+ * and a wait the GM recorded keep their rows and marks
  * (`docs/saved-data-compatibility.md`, "The review's edge").
  */
 export function retireReviewEdges(db: AppDatabase): void {

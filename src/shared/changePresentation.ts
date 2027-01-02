@@ -17,7 +17,7 @@ import {
 import { newRequiredActionsSchema, requiredActionsSchema } from "./requiredActions";
 import { NO_MEDIA_REFUSAL } from "./storyRefusal";
 
-/** INF-132: one explicit story, not a scraper for arbitrary card HTML. */
+/** One explicit story, not a scraper for arbitrary card HTML. */
 const words = z.string().trim().min(1).max(4000);
 const paragraphs = z.array(words).min(1).max(20);
 const head = z.string().regex(/^[0-9a-f]{40,64}$/);
@@ -40,8 +40,8 @@ export const presentationMediaSchema = z.strictObject({
 export type PresentationMedia = z.infer<typeof presentationMediaSchema>;
 
 /**
- * The crewmate's answer, for one After picture or poster's final take, to
- * what a person using that view would call wrong in it (INF-3814's
+ * The helper's answer, for one After picture or poster's final take, to
+ * what a person using that view would call wrong in it (an earlier task's
  * direction B): each fault it noticed, with whose it is. The app sees no
  * picture; it carries this declaration and refuses a story only while a
  * fault is the change's own (`ownFaults`). The answer stays on the task's
@@ -84,8 +84,8 @@ export const presentationViewSchema = z.strictObject({
 });
 
 /**
- * A file the merge card carries for the captain to save (docs/forge.md,
- * "Files on a merge card"), as the crewmate names it: a file the change
+ * A file the merge card carries for the person to save (docs/forge.md,
+ * "Files on a merge card"), as the helper names it: a file the change
  * touches by its project path, whose bytes are taken from the story's
  * version; or, with `madeFrom`, a file made from a version, such as a
  * render, by its absolute or working-copy-relative path.
@@ -124,7 +124,7 @@ export function presentationCardFiles(story: {
   }));
 }
 
-/** INF-467: a checked fact is a short subject and its observed result, not a command transcript. */
+/** A checked fact is a short subject and its observed result, not a command transcript. */
 export const presentationCheckSchema = z.strictObject({
   check: words,
   result: words,
@@ -153,7 +153,7 @@ const squashText = z.strictObject({
 /**
  * Typed publication intent: the author, not a prose classifier, decides what is safe to share.
  * `publishable` is the author's declaration that it read the story once as a stranger who
- * can see the project would, and it names nothing personal or local (INF-2142).
+ * can see the project would, and it names nothing personal or local.
  */
 export const changePresentationDraftSchema = z
   .strictObject({
@@ -165,8 +165,8 @@ export const changePresentationDraftSchema = z
     why: z.array(words).min(1).max(2),
     whatChanged: z.array(words).min(1).max(5),
     /**
-     * The crewmate's own drawing of what changed (INF-3749's free-form part,
-     * as the captain amended it): the path of an HTML file the merge card
+     * The helper's own drawing of what changed (an earlier task's free-form part,
+     * as the person amended it): the path of an HTML file the merge card
      * draws under What changed in place of the bullets, which the pull
      * request and the squash message keep. The story parameter's own words
      * say it (`WHAT_CHANGED_PART_RULE`), so the field carries no copy.
@@ -178,16 +178,16 @@ export const changePresentationDraftSchema = z
     noPicture: words.optional(),
     files: z.array(presentationFileDraftSchema).max(50).optional(),
     checked,
-    /** Merge card sections, declared by a runbook or the crewmate's own (`cardSectionDraftSchema`). */
+    /** Merge card sections, declared by a runbook or the helper's own (`cardSectionDraftSchema`). */
     sections: z.array(cardSectionDraftSchema).max(CARD_SECTIONS_MAX).optional(),
     /** Public words only; the host fills results from the validation record. */
     validationRows: validationRows.optional(),
     verification: z.array(words).max(20),
     // The served shape leaves every length out (`zodParameter`), so the one a writer plans around is said.
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     risk: riskDeclarationSchema.describe(`Each why: at most ${RISK_WHY_MAX} characters.`),
     requiredActions: newRequiredActionsSchema,
-    /** Work the crew starts once the merge goes through (INF-2796); optional, never published. */
+    /** Work the studio starts once the merge goes through; optional, never published. */
     afterMerge: afterMergeStepsSchema.optional(),
     unfinished: z.array(words).max(20),
     /** Public project-required fields, issue references or template text, outside the owned region. */
@@ -317,7 +317,7 @@ export const presentationRecoverySchema = z.strictObject({
 });
 export type PresentationRecovery = z.infer<typeof presentationRecoverySchema>;
 
-/** INF-497: one exact passage of the words around a published story, and what replaces it. */
+/** One exact passage of the words around a published story, and what replaces it. */
 export const storyAroundSchema = z.strictObject({
   from: z.string().max(200000),
   to: z.string().max(200000),
@@ -327,8 +327,8 @@ export type StoryAround = z.infer<typeof storyAroundSchema>;
 export const openChangeInputSchema = z.object({
   title: z.string(),
   /**
-   * The project the change opens on, as the crewmate names it (INF-1873): the
-   * task's own or another project the app manages (INF-2510), by name, id,
+   * The project the change opens on, as the helper names it: the
+   * task's own or another project the app manages, by name, id,
    * owner/name or origin where it lives. A project the app does not manage
    * is refused.
    */
@@ -336,9 +336,9 @@ export const openChangeInputSchema = z.object({
   /** The branch the change targets, when not the default branch: another change's branch for a stacked change. */
   base: z.string().optional(),
   /**
-   * An existing branch the captain asked to open the change from, instead of
-   * the task's own (INF-2184): it opens from that branch as it is, and the
-   * change becomes the task's current one (INF-2490).
+   * An existing branch the person asked to open the change from, instead of
+   * the task's own: it opens from that branch as it is, and the
+   * change becomes the task's current one.
    */
   branch: z.string().optional(),
   body: z.string().optional(),
@@ -355,8 +355,8 @@ export const openChangeInputSchema = z.object({
 export type OpenChangeInput = z.infer<typeof openChangeInputSchema>;
 
 /**
- * The merge card show_merge_card raises (INF-3717 piece 2): its id and the
- * crewmate's own words beside it. The app builds the one merge action and
+ * The merge card show_merge_card raises: its id and the
+ * helper's own words beside it. The app builds the one merge action and
  * takes the rest from the saved story, so no body, risk, required actions
  * or other action can be given.
  */
@@ -364,18 +364,18 @@ export const mergeCardRequestSchema = z.object({
   id: z.string(),
   reply: z.string().optional(),
   interim: z.boolean().optional(),
-  /** The captain's message number the reply answers (`answers_message`). */
+  /** The person's message number the reply answers (`answers_message`). */
   answersMessage: z.number().int().min(1).optional(),
-  /** What follows the merge: the task closes, or its crewmate continues. */
+  /** What follows the merge: the task closes, or its helper continues. */
   after: z.enum(["close", "continue"]).optional(),
-  /** Why a standing direction leaves this merge to the captain. */
+  /** Why a standing direction leaves this merge to the person. */
   asksFirst: z.string().optional(),
-  /** What changed since the captain saw an earlier merge card (`since_seen`). */
+  /** What changed since the person saw an earlier merge card (`since_seen`). */
   sinceSeen: z.string().optional(),
 });
 export type MergeCardRequest = z.infer<typeof mergeCardRequestSchema>;
 
-/** show_merge_card as the home takes it: the story staged where the crewmate runs, if given, and the card. */
+/** show_merge_card as the home takes it: the story staged where the helper runs, if given, and the card. */
 export const showMergeCardInputSchema = z.object({
   story: stagedChangePresentationSchema.optional(),
   card: mergeCardRequestSchema,
@@ -402,12 +402,12 @@ export type PresentationPublication = {
   /** The content the completion offer approved; the host's republication inherits it. */
   contentHash?: string;
   /**
-   * INF-2509: the revision the author published, when this one is the host's
+   * The revision the author published, when this one is the host's
    * republication of it at a pull request's later version, words unchanged.
    * A completion card naming that revision shows this one.
    */
   refreshOf?: number;
-  /** INF-717: the title the change carries once this write lands, absent where the app sent none. */
+  /** The title the change carries once this write lands, absent where the app sent none. */
   title?: string;
   /** A contributor or legacy request can keep a native title the app never wrote. */
   observedTitle?: string;
@@ -436,7 +436,7 @@ export type PresentationCompletion = {
 };
 export type ChangePresentationRecord = {
   /**
-   * The branch of the change this ledger is for (INF-2490): each change of a
+   * The branch of the change this ledger is for: each change of a
    * task keeps its own story, two open requests from one branch included
    * (#354). A ledger saved before then names none and is the task's own
    * branch's.
@@ -460,7 +460,7 @@ export type ChangePresentationRecord = {
     story?: true;
   };
   /**
-   * A crewmate asked for the review record at the end of the story (`OpenChangeInput.record`),
+   * A helper asked for the review record at the end of the story (`OpenChangeInput.record`),
    * for a check its project's files do not name; it holds for every later publication.
    */
   pipelineRecord?: true;
@@ -538,7 +538,7 @@ function evidenceRelations(
         viewIndex,
         "layout",
       ]);
-    // INF-2660: an older Before keeps its own version; the base stays the comparison.
+    // An older Before keeps its own version; the base stays the comparison.
     for (const [mediaIndex, media] of view.before.entries()) {
       if (media.captureHead !== draft.base && !media.applicability) {
         const picture = media.path ?? media.asset ?? `before[${mediaIndex}]`;
@@ -569,8 +569,8 @@ function evidenceRelations(
 }
 
 /**
- * INF-3814's direction B: a story is saved only once no After picture shows a
- * fault its change caused. The crewmate judged the picture; the host only
+ * A story is saved only once no After picture shows a
+ * fault its change caused. The helper judged the picture; the host only
  * reads the cause it declared.
  */
 function ownFaults(

@@ -6,7 +6,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
 /**
- * INF-3296's phone piece, the iPhone's `PhoneCardNotes`: the notes a card's field holds for its next reply. A note is the
+ * An earlier task's phone piece, the iPhone's `PhoneCardNotes`: the notes a card's field holds for its next reply. A note is the
  * Mac's `CardNote` (src/shared/cardNotes.ts), built by the card's own page from the part's identity; native code adds
  * only its comment.
  */

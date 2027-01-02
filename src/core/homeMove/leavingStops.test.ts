@@ -2,13 +2,13 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { lockFolder } from "../helper/lock";
 import { readStops, stopsFile, taskStopsCommand } from "../tasks/taskStops";
+import { lockFolder } from "../workMode/lock";
 import { takeStopsLeftHere } from "./leavingStops";
 import { MOVED_AWAY_DIR } from "./record";
 
 /**
- * Outside request #2057: after a first mate moves to another computer, each
+ * Outside request #2057: after a GM moves to another computer, each
  * task's registered stops and keeps are still run or decided on the computer
  * that holds them. The computer the move left keeps them, so once its record
  * went aside each task's stops go to that task's folder in its own work,
@@ -22,22 +22,22 @@ const BACKUP = {
   remove: "launchctl bootout gui/501/com.example.backup",
 };
 
-/** A data folder whose first mate moved away: its record aside, its work folder beside it. */
+/** A data folder whose GM moved away: its record aside, its work folder beside it. */
 function leftHome() {
   const userData = scratchDir("heygm-leaving-stops-");
   const aside = join(userData, MOVED_AWAY_DIR, "move-1");
   const workDir = join(userData, "work");
-  const task = join(aside, "crewmates", "task-1");
+  const task = join(aside, "helpers", "task-1");
   const stops = taskStopsCommand(task, NOW);
   stops.add({ label: "the dev server", command: "kill 4242" });
   const kept = stops.keep(BACKUP).kept;
   if (!kept) throw new Error("the keep was refused");
-  mkdirSync(join(aside, "crewmates", "task-2", "sessions"), { recursive: true });
-  writeFileSync(join(aside, "crewmates", "task-2", "sessions", "one.jsonl"), "{}\n");
+  mkdirSync(join(aside, "helpers", "task-2", "sessions"), { recursive: true });
+  writeFileSync(join(aside, "helpers", "task-2", "sessions", "one.jsonl"), "{}\n");
   return { aside, workDir, task, file: readStops(task) };
 }
 
-describe("the stops a first mate's move left here", () => {
+describe("the stops a GM's move left here", () => {
   it("go to each task's folder in this computer's work, as they were registered", async () => {
     const { aside, workDir, task, file } = leftHome();
     await expect(takeStopsLeftHere(aside, workDir, () => {})).resolves.toEqual(["task-1"]);

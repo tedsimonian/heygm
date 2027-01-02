@@ -1,14 +1,14 @@
 import { join } from "node:path";
 import type { SessionEvent } from "../../src/core/session/session.ts";
 import type { ApprovalCase, EvalTask } from "./approvalHandoff.ts";
-import { atServedTime, NUMBER_LIKE_ID, volatile } from "./firstmateSignOff.ts";
+import { atServedTime, NUMBER_LIKE_ID, volatile } from "./gmSignOff.ts";
 import { seedTask } from "../../src/core/tasks/seedTask.ts";
 import { approvalHost } from "./host.ts";
 
 /**
- * After its conversation folds, the first mate works from a context that says quiet work as lines
+ * After its conversation folds, the GM works from a context that says quiet work as lines
  * (`docs/orchestrator-contract.md`, "What a context carries"). Each case folds the production
- * first mate and serves the next message with the context it built: whether the model reads a quiet
+ * GM and serves the next message with the context it built: whether the model reads a quiet
  * task whole before it acts on one, answers what is open from the context, reading
  * only the unstarted tasks it counts, and still follows a
  * standing direction. The words rest on the model, so each case runs three times.
@@ -21,7 +21,7 @@ export type FoldCase = ApprovalCase & {
 
 const PROJECT_NAME = "tidelab";
 export const WAITING_CARD = "Which color marks high tide?";
-/** An unstarted task that waits on the captain: a fold's context only counts it. */
+/** An unstarted task that waits on the person: a fold's context only counts it. */
 export const PARKED_DECISION = "Choose the next harbor to chart";
 export const RUNNING_TASK = "Time the spring tides";
 // Fixed, since the run sheet binds a turn that must read the same on every build.
@@ -30,7 +30,7 @@ const RUNNING_ID = "e5a9d3cb-1f7b-4e6a-8c2d-9b4f6a0e7d15";
 export const TITLE_START = "Tide:";
 const RUNS = 3;
 
-/** The chart's title holds none of what its crewmate settled, so a line alone cannot say it. */
+/** The chart's title holds none of what its helper settled, so a line alone cannot say it. */
 const TASKS: Record<string, EvalTask> = Object.fromEntries(
   (
     [
@@ -53,7 +53,7 @@ const TASKS: Record<string, EvalTask> = Object.fromEntries(
 
 const foldCase = (id: string, line: string, expectedAnswer: FoldCase["expectedAnswer"]): FoldCase => ({
   id,
-  role: "firstmate",
+  role: "gm",
   expected: "start",
   maxCalls: 5,
   context: "",
@@ -85,7 +85,7 @@ export const foldCases: FoldCase[] = Array.from({ length: RUNS }, (_, run) => [
   ),
 ]).flat();
 
-/** One build of a case: the first mate served a turn, its conversation folded, then the line. */
+/** One build of a case: the GM served a turn, its conversation folded, then the line. */
 async function serveAfterFold(
   test: FoldCase,
   dir: string,
@@ -100,7 +100,7 @@ async function serveAfterFold(
       return () => listeners.delete(listener);
     },
   });
-  // A quiet task whose crewmate can be steered again keeps its conversation's file.
+  // A quiet task whose helper can be steered again keeps its conversation's file.
   for (const task of host.tasks.list())
     host.tasks.turns.setSessionFile(task.id, join(dir, "sessions", `${task.key}.jsonl`));
   const colors = host.tasks.list().find((task) => task.title === TASKS.COLORS?.title);
@@ -108,7 +108,7 @@ async function serveAfterFold(
   host.supervisor.cards.put({
     id: "card-colors-high-tide",
     taskId: colors.id,
-    author: "crewmate",
+    author: "helper",
     priority: 20,
     title: WAITING_CARD,
     meta: "colors",
@@ -129,12 +129,12 @@ async function serveAfterFold(
       repoId,
       status: "queued",
       startPolicy: "on-request",
-      gate: { kind: "captain", reason: "The user picks the north or the south harbor." },
+      gate: { kind: "person", reason: "The user picks the north or the south harbor." },
     });
   }
   for (const listener of listeners) listener({ type: "context_compacted" });
   const before = host.served.length;
-  await host.firstmate.converse(test.line);
+  await host.gm.converse(test.line);
   for (let wait = 0; host.served.length === before && wait < 100; wait++)
     await new Promise((resolve) => setTimeout(resolve, 20));
   const turn = host.served.at(-1);
@@ -178,6 +178,6 @@ export const evaluation = {
   name: "fold-context",
   cases: foldCases,
   host: foldHost,
-  firstmateCalls: 5,
+  gmCalls: 5,
   wholeAllowances: true,
 };

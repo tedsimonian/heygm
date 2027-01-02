@@ -61,7 +61,7 @@ export function signInsNowOf(said: Omit<ComputerSignIns, "served">, now: number)
 /**
  * A computer that runs work through the computer port (`./computers.ts`):
  * its sign-ins as it last said them, and each change an order sent there
- * (`DeviceSignIns`, docs/helper.md "Its own sign-ins").
+ * (`DeviceSignIns`, docs/work-mode.md "Its own sign-ins").
  */
 export function deviceComputer(options: DeviceComputerOptions, deviceId: string): Computer {
   const { signIns } = options;
@@ -119,19 +119,18 @@ export function deviceComputer(options: DeviceComputerOptions, deviceId: string)
         return signIns.cancel(signInId);
       },
       custom: {
-        profiles: () => signIns.custom(deviceId, "inf:sign-ins:custom-profiles", []),
+        profiles: () => signIns.custom(deviceId, "gm:sign-ins:custom-profiles", []),
         review: (baseUrl, mode, pem) =>
-          signIns.custom(deviceId, "inf:sign-ins:custom-review", [baseUrl, mode, pem]),
-        address: (baseUrl) => signIns.custom(deviceId, "inf:sign-ins:custom-address", [baseUrl]),
-        connect: (input) => signIns.custom(deviceId, "inf:sign-ins:custom-connect", [input]),
+          signIns.custom(deviceId, "gm:sign-ins:custom-review", [baseUrl, mode, pem]),
+        address: (baseUrl) => signIns.custom(deviceId, "gm:sign-ins:custom-address", [baseUrl]),
+        connect: (input) => signIns.custom(deviceId, "gm:sign-ins:custom-connect", [input]),
         check: (draftId, modelId) =>
-          signIns.custom(deviceId, "inf:sign-ins:custom-check", [draftId, modelId]),
-        discover: (draftId) => signIns.custom(deviceId, "inf:sign-ins:custom-discover", [draftId]),
-        cancel: (draftId) => signIns.custom(deviceId, "inf:sign-ins:custom-cancel", [draftId]),
+          signIns.custom(deviceId, "gm:sign-ins:custom-check", [draftId, modelId]),
+        discover: (draftId) => signIns.custom(deviceId, "gm:sign-ins:custom-discover", [draftId]),
+        cancel: (draftId) => signIns.custom(deviceId, "gm:sign-ins:custom-cancel", [draftId]),
         save: (draftId, paused) =>
-          signIns.custom(deviceId, "inf:sign-ins:custom-save", [draftId, paused]),
-        recheck: (accountId) =>
-          signIns.custom(deviceId, "inf:sign-ins:custom-recheck", [accountId]),
+          signIns.custom(deviceId, "gm:sign-ins:custom-save", [draftId, paused]),
+        recheck: (accountId) => signIns.custom(deviceId, "gm:sign-ins:custom-recheck", [accountId]),
       },
       forges: {
         signIn: (host) => signIns.startForge(deviceId, host),

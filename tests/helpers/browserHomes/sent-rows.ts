@@ -18,15 +18,15 @@ export type SentRowsHome = {
 const root = join(__dirname, "../../..");
 const png = (path: string) => readFileSync(join(root, path)).toString("base64");
 
-/** The captain's first line is the card's first message; its pictures are read by that line. */
+/** The person's first line is the card's first message; its pictures are read by that line. */
 export const asked: HomeRead[] = [
-  ["inf:cards:thread", ["fm-sent-rows"]],
-  ["inf:pictures:sent", [{ kind: "card-message", id: 1 }, 1]],
-  ["inf:pictures:sent", [{ kind: "card-message", id: 1 }, 2]],
+  ["gm:cards:thread", ["gm-sent-rows"]],
+  ["gm:pictures:sent", [{ kind: "card-message", id: 1 }, 1]],
+  ["gm:pictures:sent", [{ kind: "card-message", id: 1 }, 2]],
 ];
 
 /**
- * A first mate's card whose thread holds a line the captain sent with two
+ * A GM's card whose thread holds a line the person sent with two
  * pictures, the second's kept copy since removed, and a line they sent with a
  * pasted log, written through the stores the card reply path writes.
  */
@@ -45,8 +45,8 @@ export default function seed(userDataDir: string, home: SentRowsHome): void {
     const cards = new CardStore(db);
     cards.upsert({
       id: home.card.id,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       priority: 30,
       title: home.card.title,
       body: "<p>Keep the current layout, or move to two columns.</p>",
@@ -71,9 +71,9 @@ export default function seed(userDataDir: string, home: SentRowsHome): void {
     ]);
     const line = cards.appendMessage({
       cardId: home.card.id,
-      who: "captain",
+      who: "person",
       text: `${home.pictureWords}\n[attached 2 pictures]`,
-      captainText: home.pictureWords,
+      personText: home.pictureWords,
       attachments: kept,
       at: start + 60_000,
     });
@@ -83,9 +83,9 @@ export default function seed(userDataDir: string, home: SentRowsHome): void {
     const files: MessageFile[] = [];
     cards.appendMessage({
       cardId: home.card.id,
-      who: "captain",
-      text: withPastedFiles(home.pasteWords, [{ text: home.log }], files, "firstmate"),
-      captainText: home.pasteWords,
+      who: "person",
+      text: withPastedFiles(home.pasteWords, [{ text: home.log }], files, "gm"),
+      personText: home.pasteWords,
       files,
       at: start + 120_000,
     });

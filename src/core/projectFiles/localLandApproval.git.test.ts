@@ -1,8 +1,8 @@
 /**
  * In a project that lives only on the computer, a project file change the
- * app lands takes effect at the next read, whether the captain's merge
- * click or the app on its own sent the land (INF-14971; INF-14974, the
- * captain's words: "Autonomy merges should count the same as merges I
+ * app lands takes effect at the next read, whether the person's merge
+ * click or the app on its own sent the land (the
+ * person's words: "Autonomy merges should count the same as merges I
  * clicked myself"), and one that reached the default branch outside the
  * app waits for Apply (docs/project-files.md, "Which text runs").
  *
@@ -15,9 +15,9 @@
  *   or not, landed into a default branch left as it was, moved by an
  *   unrelated commit, moved by a commit changing the file, or already
  *   holding the branch merged by hand, with the folder on the default
- *   branch or on another, by the captain's click or not;
+ *   branch or on another, by the person's click or not;
  * - every sequence of up to three lands of one change kept open between
- *   them, each by the captain's click or not.
+ *   them, each by the person's click or not.
  */
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -37,7 +37,7 @@ import { TaskService } from "../tasks/taskService";
 import { RepoRegistry } from "../workspace/repoRegistry";
 import { seedProject } from "../workspace/seedProject";
 import { WorkspaceService } from "../workspace/workspaceService";
-import { captainMergeCommits } from "./captainMerges";
+import { personMergeCommits } from "./personMerges";
 import { ProjectFileRules } from "./projectFileRules";
 
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -97,7 +97,7 @@ const workspace = new WorkspaceService(appPathsFor(scratchDir("heygm-local-land-
 
 /**
  * The registry, task record and reader over one project folder, its first
- * read's waiting settings applied, as the captain's Apply leaves them.
+ * read's waiting settings applied, as the person's Apply leaves them.
  */
 async function world(dir: string) {
   const db = freshDatabase();
@@ -117,7 +117,7 @@ async function world(dir: string) {
     repositories: () => [{ id: "harbour", name: "harbour", path: dir }],
     projectOf: (repoId) => registry.projectOf(repoId),
     head: async (folder) => git(folder, "rev-parse", "main"),
-    captainMerges: (repoId) => captainMergeCommits(changes.list(), repoId),
+    personMerges: (repoId) => personMergeCommits(changes.list(), repoId),
     notify: () => {},
     now: () => NOW,
     zone: () => "America/Los_Angeles",
@@ -161,17 +161,17 @@ async function land(
   taskId: string,
   dir: string,
   branch: string,
-  byCaptain: boolean,
+  byPerson: boolean,
   close: boolean,
 ) {
   const head = git(dir, "rev-parse", branch);
   const { mode, landed } = await workspace.landTaskWork({ taskId, cwd: dir, branch, repoDir: dir });
-  const facts = { landedMode: mode, landedHead: head, ...localLandFacts(landed, byCaptain) };
+  const facts = { landedMode: mode, landedHead: head, ...localLandFacts(landed, byPerson) };
   if (close)
     tasks.close(taskId, {
       status: "done",
       reason: "landed",
-      actor: byCaptain ? "captain" : "firstmate",
+      actor: byPerson ? "person" : "gm",
       delivery: facts,
     });
   else tasks.delivery.recordChangeEvidence(taskId, { ...facts, ciAt: NOW });
@@ -205,8 +205,8 @@ describe("a local land's project file changes", () => {
     for (const shape of shapes)
       for (const state of STATES)
         for (const folder of ["on main", "elsewhere"] as const)
-          for (const byCaptain of [true, false]) {
-            const name = `${shape.map((touches) => (touches ? "S" : "o")).join("")} ${state} folder ${folder} ${byCaptain ? "captain" : "not user"}`;
+          for (const byPerson of [true, false]) {
+            const name = `${shape.map((touches) => (touches ? "S" : "o")).join("")} ${state} folder ${folder} ${byPerson ? "person" : "not user"}`;
             const dir = project();
             const { tasks, view, read } = await world(dir);
             startTask(tasks, "tides", "heygm/tides");
@@ -225,7 +225,7 @@ describe("a local land's project file changes", () => {
             };
             moved[state]();
             if (folder === "elsewhere") git(dir, "checkout", "-q", "-b", "chapter-1");
-            await land(tasks, "tides", dir, "heygm/tides", byCaptain, true);
+            await land(tasks, "tides", dir, "heygm/tides", byPerson, true);
             await read();
 
             // The land's sender changes nothing: only a commit that reached
@@ -253,15 +253,15 @@ describe("a local land's project file changes", () => {
         const { tasks, view, read } = await world(dir);
         startTask(tasks, "tides", "heygm/tides");
         const scopes = clicks.map((_, i) => `The harbour tide tables, land ${i}.`);
-        for (const [i, byCaptain] of clicks.entries()) {
+        for (const [i, byPerson] of clicks.entries()) {
           git(dir, "checkout", "-q", ...(i === 0 ? ["-b"] : []), "heygm/tides");
           commit(dir, { scope: scopes[i] as string });
           git(dir, "checkout", "-q", "main");
-          await land(tasks, "tides", dir, "heygm/tides", byCaptain, i === clicks.length - 1);
+          await land(tasks, "tides", dir, "heygm/tides", byPerson, i === clicks.length - 1);
           await read();
           // Each land takes effect at once, so a later land never inherits
           // an earlier one's waiting change.
-          const name = `${clicks.map((click) => (click ? "captain" : "not")).join(", ")}, after land ${i}`;
+          const name = `${clicks.map((click) => (click ? "person" : "not")).join(", ")}, after land ${i}`;
           expect(view().scope, name).toBe(scopes[i]);
           expect(view().fileSettings?.pending?.commit, name).toBeUndefined();
         }

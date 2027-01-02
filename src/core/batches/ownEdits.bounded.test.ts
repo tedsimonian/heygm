@@ -13,7 +13,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // Integration budget (docs/test-cohorts.md): every pair below runs real git.
 vi.setConfig({ testTimeout: 90_000 });
 
-// Intent: INF-17168's ask, from INF-17152's finding that one old change held back every change
+// Intent: An earlier task's ask, from an earlier task's finding that one old change held back every change
 // after it: a clashing change waits for an earlier rebuild only when their own edits clash,
 // generated files left out (docs/forge.md, "A change rebuilt while it waits"). As one rule: two
 // waiting changes clash by their own edits exactly when both edit the same place themselves,
@@ -84,7 +84,7 @@ class Versions {
     this.out.push(
       `commit refs/versions/${this.mark}`,
       `mark :${this.mark}`,
-      "committer Ada Crew <ada@example.com> 0 +0000",
+      "committer Ada Studio <ada@example.com> 0 +0000",
       "data 1",
       "x",
       ...(parent === undefined ? [] : [`from :${parent}`]),

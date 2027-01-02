@@ -10,16 +10,16 @@ import { useEffect, useRef, useState } from "react";
 import { usePresence } from "../ambient/presence";
 import { describeOwnStyle, STYLE_GROUPS, STYLE_WORDS, styleWords } from "../ambient/styleList";
 import type { AppearanceChoice } from "../app/appearance";
-import { useCrewGroupingShown } from "../app/crewGroupingShown";
 import { useCommandKeys } from "../app/keyHints";
 import { notePickerChange, takePickerFocus, windowDefaultLanguage } from "../app/language";
 import { useQuietStudio } from "../app/side/sideStore";
 import { useShellStore } from "../app/store";
+import { useStudioGroupingShown } from "../app/studioGroupingShown";
 import { Button, GroupedPills, KeyWords, Switch } from "../design";
 import { SelectGroup } from "../design/core/SelectGroup";
 import { isView } from "../devices/viewWords";
 import { railStore } from "../plugins/railStore";
-import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { GM_SELECT_STYLE } from "./GeneralTab";
 import { SettingError, SettingRow } from "./settingRows";
 import { ThemeTiles } from "./ThemeTiles";
 
@@ -38,8 +38,8 @@ const STEP_KEYS = new Set(["ArrowUp", "ArrowDown", "Home", "End", "PageUp", "Pag
  * language, or one of the catalog's languages, each named in its own words.
  * The default is English until the app follows the computer
  * (`FOLLOWS_COMPUTER`), when it names the computer's language instead. On a
- * view the choice sets only this window's words, since the crew follows the
- * first mate's computer.
+ * view the choice sets only this window's words, since the studio follows the
+ * GM's computer.
  */
 export function LanguageRow({
   computer = windowDefaultLanguage(),
@@ -128,7 +128,7 @@ export function LanguageRow({
           onBlur={() => {
             if (draft !== null) apply(draft);
           }}
-          style={FIRSTMATE_SELECT_STYLE}
+          style={GM_SELECT_STYLE}
         >
           <option value={NO_CHOICE}>
             {FOLLOWS_COMPUTER
@@ -351,57 +351,57 @@ export function StudioOpenRow() {
 }
 
 /** What each helper's label on Home shows. */
-export function CrewLabelsRow() {
-  const crewLabels = useShellStore((s) => s.crewLabels);
-  const setCrewLabels = useShellStore((s) => s.setCrewLabels);
-  const error = useAppearanceError("crewLabels");
+export function StudioLabelsRow() {
+  const studioLabels = useShellStore((s) => s.studioLabels);
+  const setStudioLabels = useShellStore((s) => s.setStudioLabels);
+  const error = useAppearanceError("studioLabels");
   return (
     <SettingRow
-      id="crew-labels"
+      id="studio-labels"
       error={error}
-      title={m.settingsAppearanceCrewLabels()}
-      description={m.settingsAppearanceCrewLabelsDescription()}
+      title={m.settingsAppearanceStudioLabels()}
+      description={m.settingsAppearanceStudioLabelsDescription()}
       control={
         <GroupedPills
-          name={m.settingsAppearanceCrewLabels()}
-          htmlName="crew-labels"
-          value={crewLabels}
+          name={m.settingsAppearanceStudioLabels()}
+          htmlName="studio-labels"
+          value={studioLabels}
           options={[
-            { value: "model", label: m.settingsAppearanceCrewLabelsModel() },
-            { value: "key", label: m.settingsAppearanceCrewLabelsKey() },
-            { value: "short", label: m.settingsAppearanceCrewLabelsShort() },
-            { value: "off", label: m.settingsAppearanceCrewLabelsOff() },
+            { value: "model", label: m.settingsAppearanceStudioLabelsModel() },
+            { value: "key", label: m.settingsAppearanceStudioLabelsKey() },
+            { value: "short", label: m.settingsAppearanceStudioLabelsShort() },
+            { value: "off", label: m.settingsAppearanceStudioLabelsOff() },
           ]}
-          onChange={setCrewLabels}
+          onChange={setStudioLabels}
         />
       }
     />
   );
 }
 
-/** How Home groups the helpers, where there is a choice (`useCrewGroupingShown`). */
-export function CrewGroupingRow() {
-  const crewGrouping = useShellStore((s) => s.crewGrouping);
-  const setCrewGrouping = useShellStore((s) => s.setCrewGrouping);
-  const error = useAppearanceError("crewGrouping");
-  if (!useCrewGroupingShown()) return null;
+/** How Home groups the helpers, where there is a choice (`useStudioGroupingShown`). */
+export function StudioGroupingRow() {
+  const studioGrouping = useShellStore((s) => s.studioGrouping);
+  const setStudioGrouping = useShellStore((s) => s.setStudioGrouping);
+  const error = useAppearanceError("studioGrouping");
+  if (!useStudioGroupingShown()) return null;
   return (
     <SettingRow
-      id="crew-grouping"
+      id="studio-grouping"
       error={error}
-      title={m.settingsAppearanceCrewGrouping()}
-      description={m.settingsAppearanceCrewGroupingDescription()}
+      title={m.settingsAppearanceStudioGrouping()}
+      description={m.settingsAppearanceStudioGroupingDescription()}
       control={
         <GroupedPills
-          name={m.settingsAppearanceCrewGrouping()}
-          htmlName="crew-grouping"
-          value={crewGrouping}
+          name={m.settingsAppearanceStudioGrouping()}
+          htmlName="studio-grouping"
+          value={studioGrouping}
           options={[
-            { value: "computer", label: m.settingsAppearanceCrewGroupingComputer() },
-            { value: "project", label: m.settingsAppearanceCrewGroupingProject() },
-            { value: "none", label: m.settingsAppearanceCrewGroupingNone() },
+            { value: "computer", label: m.settingsAppearanceStudioGroupingComputer() },
+            { value: "project", label: m.settingsAppearanceStudioGroupingProject() },
+            { value: "none", label: m.settingsAppearanceStudioGroupingNone() },
           ]}
-          onChange={setCrewGrouping}
+          onChange={setStudioGrouping}
         />
       }
     />
@@ -467,7 +467,7 @@ export function MusicPage() {
             aria-label={m.settingsSoundStyle()}
             value={style}
             onChange={(event) => setAmbientStyle(event.target.value)}
-            style={FIRSTMATE_SELECT_STYLE}
+            style={GM_SELECT_STYLE}
           >
             {STYLE_GROUPS.map(([group, styles]) => (
               <SelectGroup key={styles[0]} label={group()}>

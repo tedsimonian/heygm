@@ -2,7 +2,7 @@ import type { Scenario } from "../mockProvider";
 
 /**
  * A task whose title carries this is one a standing direction keeps off
- * every computer now (INF-14679, piece 1 of INF-14670's plan).
+ * every computer now (piece 1 of a plan).
  */
 export const DIRECTION_HOLD_MARKER = "waits while its computer is used";
 
@@ -19,7 +19,7 @@ export const heldQuestions: string[] = [];
  * `pnpm score:computers`.
  */
 export const directionHold: Scenario = () => (request) => {
-  if (request.isFirstmate) return undefined;
+  if (request.isGm) return undefined;
   if (!request.body.includes("Answer what the standing directions say about running this task on"))
     return undefined;
   if (!request.body.includes(DIRECTION_HOLD_MARKER)) return undefined;

@@ -1,24 +1,24 @@
-import { type CrewApproval, FULL_ACCESS } from "@shared/approvalMode";
+import { FULL_ACCESS, type StudioApproval } from "@shared/approvalMode";
 import { describe, expect, it } from "vitest";
-import type { CrewCore } from "./crewCore";
+import type { StudioCore } from "./studioCore";
 import { approvalLeftOut } from "./useOnHold";
 
 /**
- * Review INF-11094's R2, under docs/managed-policy.md's "A change is applied
- * at once, whichever way it goes": a conversation the crew's approval no
+ * Review an earlier task, under docs/managed-policy.md's "A change is applied
+ * at once, whichever way it goes": a conversation the studio's approval no
  * longer fits lets go before its next turn, so its reopen starts under the
  * approval as it is now.
  */
-describe("a crewmate's conversation after the crew's approval changes", () => {
-  function core(now: () => CrewApproval) {
+describe("a helper's conversation after the studio's approval changes", () => {
+  function core(now: () => StudioApproval) {
     return {
-      options: { crewApproval: now },
+      options: { studioApproval: now },
       facts: { machineOf: () => "local" },
-    } as unknown as Pick<CrewCore, "options" | "facts">;
+    } as unknown as Pick<StudioCore, "options" | "facts">;
   }
   const RULES = { environment: [], allow: [], soft_deny: ["Never push to main"], hard_deny: [] };
-  const AUTO: CrewApproval = { mode: "auto", autoReview: RULES };
-  const opened = (backend: "claude" | "pi", approval: CrewApproval) => ({
+  const AUTO: StudioApproval = { mode: "auto", autoReview: RULES };
+  const opened = (backend: "claude" | "pi", approval: StudioApproval) => ({
     id: "task-1",
     backend,
     openedApproval: JSON.stringify(approval),
@@ -57,7 +57,7 @@ describe("a crewmate's conversation after the crew's approval changes", () => {
     ).toBe(false);
   });
 
-  // INF-10838: every model's crewmate works under every mode, and its
+  // Every model's helper works under every mode, and its
   // instructions name the mode it opened under, so any backend lets go alike.
   it("lets a Pi conversation go when its mode changed, and keeps it when unchanged", () => {
     expect(

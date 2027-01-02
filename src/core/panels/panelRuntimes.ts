@@ -15,9 +15,9 @@ import {
 import type { PanelRuntimeIdentity, PanelStop, PanelStops } from "./panelStops";
 
 /**
- * The one owner of every panel's background work (INF-2205 piece B,
+ * The one owner of every panel's background work (an earlier task,
  * docs/personal-panels.md "Background work runs apart"). Whatever a panel's
- * source - the app's own, the captain's, or one added from elsewhere - its
+ * source - the app's own, the person's, or one added from elsewhere - its
  * permitted background module runs here the same way: in a process of its
  * own, one per running panel version and live or draft runtime, never in
  * the app's. The source decides only whether a panel may have background
@@ -120,7 +120,7 @@ export class PanelStoppedError extends Error {
   }
 }
 
-/** The words a refused call and a crewmate's lint read for a stopped runtime. */
+/** The words a refused call and a helper's lint read for a stopped runtime. */
 export function stoppedLine(stop: PanelStop): string {
   return stop.reason === "exited"
     ? "Its background work ended on its own, so the app stopped it; Retry it from its panel once it is fixed."
@@ -197,7 +197,7 @@ export class PanelRuntimes {
     return this.options.stops.holding(identity);
   }
 
-  /** The captain's Retry, or the panel's removal: the runtime may start again. */
+  /** The person's Retry, or the panel's removal: the runtime may start again. */
   clear(identity: Omit<PanelRuntimeIdentity, "version">): boolean {
     return this.options.stops.clear(identity);
   }

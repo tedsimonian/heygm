@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { crewSpeedSchema } from "../crewSpeed";
 import { localOrchestratorSettingSchema, localOrchestratorViewSchema } from "../localOrchestrator";
 import { modelCheckSchema } from "../modelCheck";
 import { modelSlotsViewSchema, reasoningChoiceSchema, slotSchema } from "../modelSlots";
@@ -9,32 +8,33 @@ import {
   quotaSnapshotViewSchema,
   routingSettingsSchema,
 } from "../quota";
+import { studioSpeedSchema } from "../studioSpeed";
 import type { ChannelDeclaration } from "./common";
 
-/** The first mate's account and model, quota, routing and the models crewmates use. */
+/** The GM's account and model, quota, routing and the models helpers use. */
 export const modelChannels = {
-  "inf:settings:firstmate-account:get": {
+  "gm:settings:gm-account:get": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.string().nullable(),
   },
-  "inf:settings:firstmate-account:set": {
+  "gm:settings:gm-account:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().nullable()]),
     response: z.string().nullable(),
   },
-  "inf:quota:snapshot": {
+  "gm:quota:snapshot": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: quotaSnapshotViewSchema.nullable(),
   },
-  "inf:quota:refresh": {
+  "gm:quota:refresh": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -43,7 +43,7 @@ export const modelChannels = {
   },
   // The person opened Subscriptions: an allowance read only on a press is
   // read now (docs/quota.md).
-  "inf:quota:opened": {
+  "gm:quota:opened": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -54,42 +54,42 @@ export const modelChannels = {
   // with no model turn (docs/model-lists.md, "Checking one account now").
   // A last element names the computer that runs work whose own account it
   // is (`model-check-on-computers`).
-  "inf:models:check": {
+  "gm:models:check": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(200), z.string().min(1).max(64).optional()]),
     response: modelCheckSchema,
   },
-  "inf:quota:models": {
+  "gm:quota:models": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: modelsCatalogViewSchema.nullable(),
   },
-  "inf:settings:routing:get": {
+  "gm:settings:routing:get": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: routingSettingsSchema,
   },
-  "inf:settings:routing:set": {
+  "gm:settings:routing:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([routingSettingsSchema]),
     response: routingSettingsSchema,
   },
-  "inf:settings:firstmate-model:get": {
+  "gm:settings:gm-model:get": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: piModelRefViewSchema.nullable(),
   },
-  "inf:settings:firstmate-model:set": {
+  "gm:settings:gm-model:set": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -98,35 +98,35 @@ export const modelChannels = {
   },
   // The dev-only local seat (roadmap 1.7): a packaged build answers
   // `available: false` and refuses the write; docs/local-orchestrator.md.
-  "inf:settings:local-orchestrator:get": {
+  "gm:settings:local-orchestrator:get": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: localOrchestratorViewSchema,
   },
-  "inf:settings:local-orchestrator:set": {
+  "gm:settings:local-orchestrator:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([localOrchestratorSettingSchema]),
     response: localOrchestratorViewSchema,
   },
-  "inf:models:available": {
+  "gm:models:available": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.array(piModelRefViewSchema),
   },
-  "inf:models:slots": {
+  "gm:models:slots": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: modelSlotsViewSchema,
   },
-  "inf:models:slots:set": {
+  "gm:models:slots:set": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -134,14 +134,14 @@ export const modelChannels = {
     request: z.tuple([z.string(), slotSchema, z.boolean()]),
     response: modelSlotsViewSchema,
   },
-  "inf:models:speed:set": {
+  "gm:models:speed:set": {
     effect: "change",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string(), crewSpeedSchema]),
+    request: z.tuple([z.string(), studioSpeedSchema]),
     response: modelSlotsViewSchema,
   },
-  "inf:models:reasoning:set": {
+  "gm:models:reasoning:set": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -153,14 +153,14 @@ export const modelChannels = {
    * (docs/model-lists.md, "Persistent"): saved as Max with a Persistent mark,
    * refused where no account's list offers it.
    */
-  "inf:models:reasoning:persistent:set": {
+  "gm:models:reasoning:persistent:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), slotSchema]),
     response: modelSlotsViewSchema,
   },
-  "inf:models:slots:reset": {
+  "gm:models:slots:reset": {
     effect: "change",
     surface: "core",
     reach: "views",

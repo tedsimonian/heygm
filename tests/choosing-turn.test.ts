@@ -9,7 +9,7 @@ import { computerLines, repoRoot, start } from "./helpers/heavyRunLine";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
- * INF-17336: after an app restart, waiting heavy runs return to their places in line without all loading their test
+ * After an app restart, waiting heavy runs return to their places in line without all loading their test
  * selections into memory at the same time. The rule: on one computer at most two runs choose their tests at once
  * before they join the load line, whatever order they start, finish or are killed in, and a run gets its turn as soon
  * as one is free.

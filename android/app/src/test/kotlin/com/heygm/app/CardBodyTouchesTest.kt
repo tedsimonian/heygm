@@ -13,8 +13,8 @@ import org.robolectric.annotation.Config
 
 /**
  * Which of a touch on a card's body reaches its page and when the row is asked to let it be (`CardBodyTouches`,
- * `docs/android.md`, "Home"): a touch on a slider reaches the page only once its drag goes sideways or the finger lifts
- * (INF-13060), and a drag that starts on any claim and goes sideways keeps the row from paging (INF-11855).
+ * `docs/android.md`, "Home"): a touch on a slider reaches the page only once its drag goes sideways or the finger lifts,
+ * and a drag that starts on any claim and goes sideways keeps the row from paging.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [35])

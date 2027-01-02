@@ -48,21 +48,21 @@ export function reasonRefusal(
   row: PlaceRow,
   name: string,
   action: string,
-  caller: "task" | "firstmate" | "reader" | "panel",
+  caller: "task" | "gm" | "reader" | "panel",
   reason: string | undefined,
 ): IntegrationAnswer | undefined {
   if (!row.binding.asksItself || caller === "panel") return undefined;
   if (typeof reason === "string" && reason.trim()) return undefined;
   return {
-    // i18n-exempt: words served to the crew, which stay English
+    // i18n-exempt: words served to the studio, which stay English
     text: `Not run: ${name} may ask the user about ${action} itself, and its question shows your reason. Call again with ${caller === "task" ? "--reason" : "reason"} explaining why this action is needed.`,
     refused: "invalid",
   };
 }
 
-/** What a connection whose place asks itself tells the crew beside its actions. */
+/** What a connection whose place asks itself tells the studio beside its actions. */
 export function placeAsksWords(place: string): string {
-  // i18n-exempt: words served to the crew, which stay English
+  // i18n-exempt: words served to the studio, which stay English
   return `${place} asks the user itself before reading or changing what others own or see. An action at allow has no card of the app's, yet ${place}'s own question may still hold a call for the user's click. Every call here needs a reason, which that question shows.`;
 }
 

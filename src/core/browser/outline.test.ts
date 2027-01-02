@@ -14,7 +14,7 @@ import {
 } from "./outline";
 
 /**
- * The page as a crewmate reads it. The tree below has the shape Chromium's
+ * The page as a helper reads it. The tree below has the shape Chromium's
  * accessibility tree gives for a small sign-up form (a label wrapping its
  * field, a select with its popup, a password field drawn as bullets).
  */
@@ -124,9 +124,9 @@ const signUp = (): BrowserNode[] =>
   });
 
 /**
- * A payment page the captain handed back: card fields he typed into and
+ * A payment page the person handed back: card fields he typed into and
  * never sent - each with the inner text Chromium gives an input - a name
- * the crewmate typed, a country a list completed as he typed, a card type
+ * the helper typed, a country a list completed as he typed, a card type
  * chosen from the site's own list, and a note in an editable part of the
  * page.
  */
@@ -278,7 +278,7 @@ describe("frames", () => {
     expect(refs.resolve("g1:e4")?.check).toBeUndefined();
   });
 
-  it("hides what the captain typed inside a frame, as on the page itself", () => {
+  it("hides what the person typed inside a frame, as on the page itself", () => {
     const refs = book();
     refs.noteTyped(2147483710, "Sam Rivera");
     const outline = outlinePage(framedCheckout(), refs, { typedOnly: true });
@@ -315,7 +315,7 @@ describe("the page outline", () => {
     expect(outline.words).toContain("nothing yet");
   });
 
-  it("reads links without their query and fragment on a page that may show the captain's account", () => {
+  it("reads links without their query and fragment on a page that may show the person's account", () => {
     const nodes = tree({
       role: "RootWebArea",
       name: "My bookings",
@@ -343,7 +343,7 @@ describe("the page outline", () => {
     ]);
   });
 
-  it("reads only the text the crewmate typed itself, once the captain has held the page", () => {
+  it("reads only the text the helper typed itself, once the person has held the page", () => {
     const refs = book();
     refs.noteTyped(40, "Sam Rivera");
     const outline = outlinePage(checkout(), refs, { typedOnly: true });
@@ -374,7 +374,7 @@ describe("the page outline", () => {
     ]);
   });
 
-  it("reads a field only while it holds just what the crewmate typed", () => {
+  it("reads a field only while it holds just what the helper typed", () => {
     const refs = book();
     // Its typing did not replace all he had typed: what is left may be his.
     refs.noteTyped(41, "4111");
@@ -383,7 +383,7 @@ describe("the page outline", () => {
     expect(outline.text).not.toContain("4111");
   });
 
-  it("reads every value on a page the captain has not held, and names nothing withheld", () => {
+  it("reads every value on a page the person has not held, and names nothing withheld", () => {
     const outline = outlinePage(checkout(), book());
     expect(outline.text).toContain('textbox "Card number" [g1:e2]: "4111 1111 1111 1111"');
     expect(outline.text).toContain('spinbutton "Security code" [g1:e4]: "737"');
@@ -391,11 +391,11 @@ describe("the page outline", () => {
     expect(outline.withheld).toEqual([]);
   });
 
-  it("forgets what the crewmate typed with its book, and names everything it holds back", () => {
+  it("forgets what the helper typed with its book, and names everything it holds back", () => {
     const refs = book();
     refs.noteTyped(40, "Sam Rivera");
     outlinePage(checkout(), refs, { typedOnly: true });
-    // The captain handed the page back again: a new book, and nothing the crewmate typed before.
+    // The person handed the page back again: a new book, and nothing the helper typed before.
     const fresh = outlinePage(checkout(), book(), { typedOnly: true });
     expect(fresh.lines[0]?.text).toBe('heading "Review and pay" (level 1)');
     expect(fresh.lines).toHaveLength(10);
@@ -465,7 +465,7 @@ describe("the page outline", () => {
     expect(refusedRefWords("g9:e1", { kind: "unknown" })).toContain(
       "There is no g9:e1 in this browser.",
     );
-    // Each one but the other page's sends the crewmate to the refs it has now.
+    // Each one but the other page's sends the helper to the refs it has now.
     expect(refusedRefWords("g1:e44", { kind: "earlier-page" })).toContain(
       "Use a ref from the latest answer, or run `heygm-browser-axi snapshot` for the page's refs now.",
     );
@@ -555,7 +555,7 @@ describe("the page outline", () => {
     expect(outline.text).toContain('title: "Oct 8, 2026, 2:52 PM PDT"');
   });
 
-  it("reads a cut passage in full, and still hides what the captain typed", () => {
+  it("reads a cut passage in full, and still hides what the person typed", () => {
     const passage = `${"n".repeat(FULL_TEXT_MAX + 25)}`;
     const nodes = tree({
       role: "RootWebArea",

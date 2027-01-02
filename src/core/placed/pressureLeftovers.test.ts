@@ -7,7 +7,7 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { recordedPressureLeftovers, resolveClearedLeftovers } from "./pressureLeftovers";
 
-// INF-3497 finding 5: pressure lines read the predecessor's saved close
+// Pressure lines read the predecessor's saved close
 // outcomes by task and computer, not all closed tasks or guessed process use.
 it("reads only unresolved close outcomes on their recorded computer after reopening", () => {
   const dir = scratchDir("heygm-pressure-leftovers-");
@@ -88,7 +88,7 @@ it("reads only unresolved close outcomes on their recorded computer after reopen
   }
 });
 
-// INF-3592's review, the captain's choice "Mark it resolved too, so later
+// A review, the person's choice "Mark it resolved too, so later
 // notices stop naming it": once the computer's list shows a task keeps
 // nothing there, its close report stops being named; a report from a close
 // that kept no file is left as it was.

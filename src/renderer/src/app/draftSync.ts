@@ -11,20 +11,20 @@ import type { StoredReviewModelPick } from "@shared/reviewModelPick";
 
 /**
  * Unsent picks follow you (docs/card-authoring.md): this window's side of
- * each open card's draft, which the first mate's computer keeps for every
+ * each open card's draft, which the GM's computer keeps for every
  * window that shows the card. The window reads every draft at each welcome,
- * sends what the captain changed here - the body's answers by question, the
+ * sends what the person changed here - the body's answers by question, the
  * card field's words, its queued notes and the review button's model pick -
  * and takes what another window
- * changed from the `inf:cards:draft` live frame.
+ * changed from the `gm:cards:draft` live frame.
  *
- * A change goes up once the captain pauses (`DRAFT_QUIET_MS`), so words
+ * A change goes up once the person pauses (`DRAFT_QUIET_MS`), so words
  * typed into a field never go up keystroke by keystroke, and one request per
  * card is in flight at a time, the newest change waiting behind it. A part
  * changed here and not yet sent is never overwritten by another window's
  * change: it goes next and is the later change. Each request names the
  * draft revision it goes against (`since`): the newest this window took, or
- * for a part changed while the first mate's computer was out of reach, the
+ * for a part changed while the GM's computer was out of reach, the
  * one it had then, so that pick goes on return unless another window
  * changed the same question meanwhile. Those revisions and the card's
  * opening are kept in this window's own storage beside its saved picks
@@ -32,7 +32,7 @@ import type { StoredReviewModelPick } from "@shared/reviewModelPick";
  */
 
 /**
- * How long the captain pauses before a change goes up: a run of keystrokes
+ * How long the person pauses before a change goes up: a run of keystrokes
  * or quick picks goes as one request. A typing pause, not a measured
  * optimum; shorter sends more requests, longer shows other windows the words later.
  */
@@ -86,7 +86,7 @@ export type DraftDeps = {
   /** Shows another window's change here; its write may reach `changed` before it returns. */
   apply: (cardId: string, parts: DraftParts) => void;
   send: (cardId: string, change: CardDraftChange) => Promise<CardDraftChanged>;
-  /** Whether a change can reach the first mate's computer now. */
+  /** Whether a change can reach the GM's computer now. */
   canSend: () => boolean;
   loadBase: (cardId: string) => DraftBase | null;
   saveBase: (cardId: string, base: DraftBase | null) => void;
@@ -127,7 +127,7 @@ function draftParts(parts: Parts): DraftParts {
   return named;
 }
 
-/** An answer worth a draft where the draft holds none for its question: the captain's own. */
+/** An answer worth a draft where the draft holds none for its question: the person's own. */
 const ownAnswer = (answer: FrameAnswer) =>
   !answer.skipped && (answer.changed || answer.written !== undefined);
 
@@ -147,7 +147,7 @@ type Base = number | null;
 type Flying = { parts: Parts; bases: Map<string, Base>; done: Promise<void> };
 
 export class DraftSync {
-  /** The draft as the first mate's computer last said it, by card. */
+  /** The draft as the GM's computer last said it, by card. */
   private readonly heard = new Map<string, CardDraft>();
   /** Live frames heard before the first welcome's reading answered, by card. */
   private readonly early = new Map<string, CardDraft>();
@@ -158,7 +158,7 @@ export class DraftSync {
   /**
    * Questions this window's reading moved from no pick to a pick, by card.
    * A pick of the option the card recommends reads unchanged, as the card
-   * proposed it, yet it is the captain's own and worth a draft; a question
+   * proposed it, yet it is the person's own and worth a draft; a question
    * another window's draft filled in is here too, but the draft already
    * holds it, so it sends nothing.
    */
@@ -184,7 +184,7 @@ export class DraftSync {
 
   constructor(private readonly deps: DraftDeps) {}
 
-  /** Whether the first mate's computer keeps drafts, as its last welcome said. */
+  /** Whether the GM's computer keeps drafts, as its last welcome said. */
   get enabled(): boolean {
     return this.welcomed;
   }
@@ -215,7 +215,7 @@ export class DraftSync {
       const saved = first ? this.saved(cardId) : null;
       if (saved) {
         const marked = this.dirtyOf(cardId);
-        // A part this window kept as unsent is the captain's own change.
+        // A part this window kept as unsent is the person's own change.
         for (const [part, value] of this.localParts(cardId, true))
           if (
             !marked.has(part) &&
@@ -299,7 +299,7 @@ export class DraftSync {
   /**
    * Sends every change still waiting out its pause now, and answers once
    * nothing is on its way: a window about to go, such as the card overlay
-   * (docs/card-overlay.md), leaves its words with the first mate.
+   * (docs/card-overlay.md), leaves its words with the GM.
    */
   async settle(): Promise<void> {
     for (const [cardId, timer] of [...this.timers]) {
@@ -326,7 +326,7 @@ export class DraftSync {
 
   /**
    * Sends what changed here, one request per card at a time and never
-   * before the captain pauses. One request carries the parts changed at the
+   * before the person pauses. One request carries the parts changed at the
    * oldest revision, naming it; parts changed later go next with their own.
    */
   private flush(cardId: string): void {
@@ -418,9 +418,9 @@ export class DraftSync {
   }
 
   /**
-   * Takes a draft the first mate's computer said: each part another window
+   * Takes a draft the GM's computer said: each part another window
    * changed, or that refused what this window sent, shows here, unless the
-   * captain changed it here since and that change has yet to go.
+   * person changed it here since and that change has yet to go.
    */
   private adopt(draft: CardDraft, sent?: Parts): void {
     const cardId = draft.cardId;
@@ -541,7 +541,7 @@ export class DraftSync {
     return partsOfDraft(this.heard.get(cardId) ?? emptyDraft(cardId));
   }
 
-  /** Whether a value here is worth sending against the draft's; `own` marks the captain's pick. */
+  /** Whether a value here is worth sending against the draft's; `own` marks the person's pick. */
   private differs(part: string, value: unknown, heard: Parts, own = false): boolean {
     const there = heard.get(part);
     if (there === undefined) return own || ownAnswer(value as FrameAnswer);

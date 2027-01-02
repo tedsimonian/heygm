@@ -7,7 +7,7 @@ import { TURN_IMAGES_MAX, turnImageSchema } from "./cards.ts";
  * limits"). A message takes pictures up to `MESSAGE_PICTURES_MAX_BYTES`
  * together, each at most `TURN_IMAGE_MAX_BYTES`, with no count of its own:
  * the first `TURN_IMAGES_MAX`, the most one model request carries, ride with
- * the words, and a crewmate gets the rest as copies in its task's hand-over
+ * the words, and a helper gets the rest as copies in its task's hand-over
  * folder, named by path. Every later request of a session sends its pictures
  * again, so the riding count stays small however many the message took.
  */

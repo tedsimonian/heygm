@@ -16,7 +16,7 @@ export const QUEUE_SETUP_WITHDRAWN =
  * What a project still carries of the team queue the app once shipped
  * (docs/forge.md, "A project that still carries the team queue's files").
  * Nothing in the app reads those files now. Each project is looked at once:
- * the first mate hears of the files found there, once, and offers their
+ * the GM hears of the files found there, once, and offers their
  * removal. The card a waiting batched choice put up comes down too.
  */
 export class TeamQueueLeft {

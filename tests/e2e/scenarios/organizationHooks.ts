@@ -2,7 +2,7 @@ import type { Scenario } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
- * A Pi crewmate under an organization's hooks (docs/hooks.md, "An
+ * A Pi helper under an organization's hooks (docs/hooks.md, "An
  * organization's hooks"): each task whose ask holds one of the marks below
  * runs one shell command that appends its mark to the journey's proof file
  * and names it, so the file says which commands ran and the hooks read
@@ -23,13 +23,13 @@ export function organizationAsk(mark: OrganizationMark): string {
   return `seal the hull behind the organization's hooks ${mark}`;
 }
 
-/** What each task's crewmate read after its command, by mark, for the journey to assert on. */
+/** What each task's helper read after its command, by mark, for the journey to assert on. */
 export const organizationResults = new Map<OrganizationMark, string>();
 
 export function organizationHooks(file: string): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream }) => {
-      if (isFirstmate || !wantsStream) return undefined;
+    ({ body, isGm, wantsStream }) => {
+      if (isGm || !wantsStream) return undefined;
       const mark = ORGANIZATION_MARKS.find((each) => body.includes(organizationAsk(each)));
       if (!mark) return undefined;
       const { user, results } = sinceLastUser(body);

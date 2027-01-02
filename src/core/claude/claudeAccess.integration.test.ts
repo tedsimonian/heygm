@@ -8,9 +8,9 @@ import {
   startStubApi,
   writeAnthropicError,
 } from "../../../tests/helpers/anthropicDialect";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
+import { helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
@@ -26,9 +26,9 @@ import { createClaudeSessionFactory } from "./session";
 vi.setConfig({ testTimeout: 15_000 });
 
 /**
- * A Claude crewmate signs in with a person's own Claude Code gateway: the
- * token command and the address from their Claude settings (INF-3449, the
- * captain's words: "Take the gateway address and token command from the
+ * A Claude helper signs in with a person's own Claude Code gateway: the
+ * token command and the address from their Claude settings (the
+ * person's words: "Take the gateway address and token command from the
  * person's own Claude settings too"). The client the product would run is
  * boxed by the e2e stub with no key and no address of its own
  * (`credential: "settings"`), so the only way its turn reaches the stand-in
@@ -73,8 +73,8 @@ function tokenCommand(home: string): { command: string; runs: () => number } {
   return { command, runs: () => Number(readFileSync(count, "utf8")) };
 }
 
-/** A crewmate in a throwaway HOME whose client signs in only through `access`. */
-function boxedCrewmate(
+/** A helper in a throwaway HOME whose client signs in only through `access`. */
+function boxedHelper(
   access: (home: string) => ClaudeAccessSettings | Promise<ClaudeAccessSettings>,
 ) {
   const home = scratchDir("heygm-claude-access-home-");
@@ -96,10 +96,10 @@ function boxedCrewmate(
     },
     accessSettings: () => settings,
   });
-  const spec = crewmateSessionSpec(
+  const spec = helperSessionSpec(
     appPathsFor(scratchDir("heygm-claude-access-app-")),
     {
-      ...crewmateToolDelegate(),
+      ...helperToolDelegate(),
       machineId: LOCAL_MACHINE_ID,
       cwd: home,
       model: { provider: CLAUDE_MODEL_PROVIDER, id: MODEL },
@@ -109,10 +109,10 @@ function boxedCrewmate(
   return { factory, spec };
 }
 
-describe("a Claude crewmate on the gateway in the person's Claude settings", () => {
+describe("a Claude helper on the gateway in the person's Claude settings", () => {
   it("finishes its turn on the token the command prints, renewed after a refusal", async () => {
     let token: ReturnType<typeof tokenCommand> | undefined;
-    const crewmate = boxedCrewmate((home) => {
+    const helper = boxedHelper((home) => {
       token = tokenCommand(home);
       return { apiKeyHelper: token.command, env: { ANTHROPIC_BASE_URL: api.url } };
     });
@@ -124,7 +124,7 @@ describe("a Claude crewmate on the gateway in the person's Claude settings", () 
       answerText(request, res, "Aye from the gateway.");
     });
     const from = api.requests.length;
-    const session = await crewmate.factory.open(crewmate.spec);
+    const session = await helper.factory.open(helper.spec);
     const events: unknown[] = [];
     session.subscribe((event) => events.push(event));
     await session.prompt("Say aye.");
@@ -151,7 +151,7 @@ describe("a Claude crewmate on the gateway in the person's Claude settings", () 
       settings: "X-Team-Id: platform",
     },
   ])("sends the gateway's custom header from $from", async ({ shell, settings }) => {
-    const crewmate = boxedCrewmate(async (home) => {
+    const helper = boxedHelper(async (home) => {
       const token = tokenCommand(home);
       const config = join(home, "claude-settings");
       mkdirSync(config, { recursive: true });
@@ -174,7 +174,7 @@ describe("a Claude crewmate on the gateway in the person's Claude settings", () 
     });
     api.answer((request, res) => answerText(request, res, "Aye from the gateway."));
     const from = api.requests.length;
-    const session = await crewmate.factory.open(crewmate.spec);
+    const session = await helper.factory.open(helper.spec);
     await session.prompt("Say aye.");
     session.dispose();
     await session.closed();

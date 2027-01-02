@@ -104,7 +104,7 @@ it("uses the selected account's Pi sign-in, bounds choices, records the served m
       "upstage/solar-decide",
     ]),
   );
-  // Plan part offer-checked (INF-8891): every System One model the catalog lists
+  // Plan part offer-checked: every System One model the catalog lists
   // is offered under its maker, Respan's yes/no-only Span models included.
   expect(models.find((model) => model.id === "respan/span-01")).toMatchObject({
     name: "Span-01",
@@ -258,7 +258,7 @@ it("uses the selected account's Pi sign-in, bounds choices, records the served m
     });
     expect(refusals).toEqual({ openrouter: ["respan/span-01"] });
     // OpenRouter's 408 is its request timeout: the plan lists timeouts as
-    // unreachable, which never mark a model (INF-8910 review).
+    // unreachable, which never mark a model (an earlier task review).
     status = 408;
     const slow = await service.setSettings({
       ...settings,

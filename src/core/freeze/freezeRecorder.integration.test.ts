@@ -38,12 +38,12 @@ import { MEMORY_READING_MS, readMemoryRecord } from "./memoryRecorder";
 import { PassSteps, type PassTiming } from "./passSteps";
 import { armWatchdog } from "./watchdog";
 
-// INF-2066, INF-2061's approved plan: "A test holds the main thread in a
+// An approved plan: "A test holds the main thread in a
 // named function and finds that function in the record." It reads the
 // record's lines and their order, never a wall-clock budget. It reads the
 // record through `readFreezes`, as every reader does: beside the line a case
 // looks for, the record can hold the start of a later stall still underway,
-// such as one a busy runner causes while the case reads it (INF-2205).
+// such as one a busy runner causes while the case reads it.
 
 // Each case holds the main thread 800 ms on the real clock; its fastest
 // measured run is 1.1 s, and 1.4 s for the case that first loads 30 MB of
@@ -61,7 +61,7 @@ afterEach(() => {
  * Starts a recorder on a scratch record, on a watchdog armed first, as the
  * app's entry arms it (src/main/index.ts): arming returns once the watchdog
  * has started and connected to the main thread, so the recorder names a
- * stall from its first heartbeat (INF-2515).
+ * stall from its first heartbeat.
  * `arm: false` leaves the arming to the test, for one that arms before it
  * loads code. `hold` then holds the main thread at once, and the answer is the
  * line recorded for it: the first completed one. The recorder beats as it
@@ -115,7 +115,7 @@ async function recordStall(
   }
 }
 
-// INF-7493: time spent collecting readings before posting is not part of the
+// Time spent collecting readings before posting is not part of the
 // difference between the stamps the watchdog receives.
 function watchHeartbeatStamps(): unknown[] {
   const stamps: unknown[] = [];
@@ -423,7 +423,7 @@ afterEach(() => {
 
 /**
  * Loads as much source as the app's main process holds - 30 MB in 2,000
- * scripts, beside its 33 MB in 2,880 (INF-2071) - each a script of its own
+ * scripts, beside its 33 MB in 2,880 - each a script of its own
  * named functions.
  */
 function loadAppSizedCode(): void {
@@ -437,7 +437,7 @@ function loadAppSizedCode(): void {
 }
 
 describe("the freeze recorder", () => {
-  // INF-3896's piece 4, the captain's pick: "Record whether the window was
+  // The person's pick: "Record whether the window was
   // hidden and how fast the main thread ran, at each pause."
   it("notes whether the window was shown and how fast the main thread ran at a pause", async () => {
     const recordPath = join(scratchDir("heygm-freeze-context-"), "freezes.jsonl");
@@ -456,7 +456,7 @@ describe("the freeze recorder", () => {
     expect(written).toMatchObject({ window: "hidden", speed });
   });
 
-  // The captain's pick on INF-4224: "Stall record: note sleep, wake and
+  // The person's pick on an earlier task: "Stall record: note sleep, wake and
   // memory paged back in, so a stall like the 3-second one can be explained."
   // The hold brings 128 MB into the process, as paging memory back in does; a
   // computer that stayed awake through it notes no sleep.
@@ -480,7 +480,7 @@ describe("the freeze recorder", () => {
     expect(written).toMatchObject({ paging });
   });
 
-  // INF-12444's approved plan, part freeze-disk-reads: "record disk reads
+  // An approved plan, part freeze-disk-reads: "record disk reads
   // beside each stall, for the unknown waiting", so a stall mostly off the
   // processor tells a wait on the disk from other waits. The hold reads a
   // file, then waits in the kernel for a pipe a child writes once its sleep
@@ -514,7 +514,7 @@ describe("the freeze recorder", () => {
     expect(written).toMatchObject({ waits });
   });
 
-  // INF-4506's diagnosis: the record named where a 500 to 735 ms stall began
+  // An earlier task's diagnosis: the record named where a 500 to 735 ms stall began
   // but could not say whether the main thread spent it collecting garbage,
   // so each completed stall notes the collections the main thread ran in it.
   it("notes the garbage collections the main thread ran during a stall", async () => {
@@ -538,7 +538,7 @@ describe("the freeze recorder", () => {
     expect(written).toMatchObject({ gc });
   });
 
-  // The captain's pick on INF-4076: "Start timing each minute-pass step",
+  // The person's pick on an earlier task: "Start timing each minute-pass step",
   // tagging each stall with the step that was running.
   it("tags a stall with the minute pass's step running and the work still unsettled, and keeps each pass's timing", async () => {
     const dir = scratchDir("heygm-freeze-steps-");
@@ -586,7 +586,7 @@ describe("the freeze recorder", () => {
     expect(sweep?.cpuMs).toBeGreaterThan(0);
   });
 
-  // INF-7202's diagnosis plan, which the captain started: two thirds of the
+  // An earlier task's diagnosis plan, which the person started: two thirds of the
   // stall time fell outside every step, and stalls looked like several short
   // pieces run back to back, so each stall says which steps ran in it and
   // their own time, a nested step counted once.
@@ -623,11 +623,11 @@ describe("the freeze recorder", () => {
     expect(written?.step?.ran).toEqual(ran);
   });
 
-  // INF-7494 & INF-9428's captain pick: minute-passes.jsonl retains tallied steps
+  // An earlier task & an earlier task's person pick: minute-passes.jsonl retains tallied steps
   // (message:*, handler:*) and step triggers, while freezes.jsonl records step triggers,
   // taskWrites per stall, and scheduling facts (loadAvg, priority, nice, QoS, cpuShare).
   // A thread that starts with the recorder reads the priority, nice and QoS, so the refresh
-  // waits until one line has carried them (INF-18726).
+  // waits until one line has carried them.
   it("persists tallied steps and triggers in minute-passes.jsonl, and triggers, taskWrites and scheduling beside each stall", async () => {
     const recordPath = join(scratchDir("heygm-freeze-measure-"), "freezes.jsonl");
     const passPath = join(scratchDir("heygm-freeze-measure-passes-"), "minute-passes.jsonl");
@@ -641,8 +641,8 @@ describe("the freeze recorder", () => {
       await stallUntilPriorityRead(lines);
     }
     steps.passStarted();
-    steps.run("message:inf:tasks:list", () => walkEveryRow(5), { tally: true });
-    steps.run("handler:inf:tasks:list", () => walkEveryRow(4), { tally: true });
+    steps.run("message:gm:tasks:list", () => walkEveryRow(5), { tally: true });
+    steps.run("handler:gm:tasks:list", () => walkEveryRow(4), { tally: true });
     writes += 7;
     steps.run("presentation-refresh", () => walkEveryRow(FREEZE_THRESHOLD_MS * 6), {
       triggers: ["task:progress@turn-end", "inbox"],
@@ -681,8 +681,8 @@ describe("the freeze recorder", () => {
     });
     const [pass] = passes;
     expect(pass?.tallied?.map((entry) => entry.name)).toEqual([
-      "message:inf:tasks:list",
-      "handler:inf:tasks:list",
+      "message:gm:tasks:list",
+      "handler:gm:tasks:list",
     ]);
     expect(pass?.tallied?.[0]?.runs).toBe(1);
     expect(pass?.steps.find((entry) => entry.name === "presentation-refresh")?.triggers).toEqual([
@@ -691,13 +691,13 @@ describe("the freeze recorder", () => {
     ]);
   });
 
-  // INF-7202's diagnosis plan: macOS cut the core's resident memory to a
+  // An earlier task's diagnosis plan: macOS cut the core's resident memory to a
   // quarter of its footprint for 38 minutes and stalls rose elevenfold, and
   // nothing in the record said what the system's memory was doing then. A
   // stall's line carries the system's own reading; the swap total is checked
   // against the system's answer here. The thread that reads it starts with the
   // recorder, and a busy runner once started it only after a hold made at once
-  // had ended, so the hold waits for the first reading (INF-18726).
+  // had ended, so the hold waits for the first reading.
   it.runIf(process.platform === "darwin" || process.platform === "linux")(
     "notes the system's memory pressure and swap with a stall",
     async () => {
@@ -753,7 +753,7 @@ describe("the freeze recorder", () => {
     expect(readFreezes(recordPath)).toContainEqual(seen);
   });
 
-  // INF-4535: the watchdog reads the call path from the stack where the main
+  // The watchdog reads the call path from the stack where the main
   // thread runs. The debugger pause it used read every frame's scopes there,
   // and that time joined the stall it named. The read takes the whole path,
   // whatever stack limit and format the app set for its own errors, leaves
@@ -824,7 +824,7 @@ describe("the freeze recorder", () => {
   });
 
   it("names a stall as the recorder starts, armed before the app's own code loaded", async () => {
-    // INF-2071: the app's entry arms the watchdog before the app's code
+    // The app's entry arms the watchdog before the app's code
     // loads, and the core starts the recorder on it later, so a stall from
     // the recorder's first heartbeat is named however much code loaded in
     // between.
@@ -841,7 +841,7 @@ describe("the freeze recorder", () => {
     expect(readFreezes(recordPath)).toContainEqual(seen);
   });
 
-  // INF-2262: native CPU work can defer the inspector to subsequent short JS.
+  // Native CPU work can defer the inspector to subsequent short JS.
   // The observed location is retained without claiming where V8 must pause.
   it("retains capture timing through high-CPU native work followed by short JavaScript", async () => {
     const recordPath = join(scratchDir("heygm-freeze-native-"), "freezes.jsonl");
@@ -866,7 +866,7 @@ describe("the freeze recorder", () => {
     console.log("Native work capture (location, not cause):", JSON.stringify(seen));
   });
 
-  // INF-9755: with an alpha user's record of 1.5 MB, the watchdog rewrote it
+  // With an alpha user's record of 1.5 MB, the watchdog rewrote it
   // twice before asking for the call path, and a third of the paths it read
   // came after their stall had ended, naming the work that ran next. Here the
   // stall start's rewrite cannot finish until the stall is over: its file is a
@@ -890,7 +890,7 @@ describe("the freeze recorder", () => {
     },
   );
 
-  // INF-17299: "The freeze recorder asks for the call path of every stall while
+  // "The freeze recorder asks for the call path of every stall while
   // it goes on, even when its own write of the record waits on the disk." The
   // write of the first stall's start waits on a pipe nobody reads until a
   // second stall has come and gone.
@@ -934,7 +934,7 @@ describe("the freeze recorder", () => {
     expect(readFreezes(recordPath)).toContainEqual(seen);
   });
 
-  it("completes the same incident whose start was visible before recovery (INF-2205)", async () => {
+  it("completes the same incident whose start was visible before recovery", async () => {
     const dir = scratchDir("heygm-freeze-start-");
     const recordPath = join(dir, "freezes.jsonl");
     const release = new Int32Array(new SharedArrayBuffer(4));
@@ -992,15 +992,14 @@ describe("the freeze recorder", () => {
     }
   });
 
-  it("retains start before a native wait replies, then interruption after process death (INF-2205)", async () => {
+  it("retains start before a native wait replies, then interruption after process death", async () => {
     // Real recorder in a disposable Node process: no personal app or data.
     // Reuses the synchronous-wait fixture above, but never releases the wait.
     // The process enters the wait as soon as its recorder starts, so the
     // watchdog gets one heartbeat and records one stall, which never ends.
     // Given time to beat first, the process could stall before the wait, as
     // a busy runner makes it, and that stall could be the started line the
-    // case reads, end before the kill and leave nothing to interrupt
-    // (INF-2974).
+    // case reads, end before the kill and leave nothing to interrupt.
     const dir = scratchDir("heygm-freeze-interrupted-");
     const ENDED = "0.0.1-alpha.1";
     const recordPath = join(dir, "freezes.jsonl");
@@ -1047,13 +1046,13 @@ describe("the freeze recorder", () => {
       // The watchdog rewrites a start as its capture facts arrive, each time
       // with the system's newest memory reading (docs/freeze-recorder.md,
       // "The record"), so the start read above can be an earlier snapshot
-      // than the one the process died with, which recovery keeps (INF-7713).
+      // than the one the process died with, which recovery keeps.
       const last = readFreezes(recordPath).find((line) => line.incidentId === started.incidentId);
       const { system: _readingThen, ...observed } = started;
       expect(last).toMatchObject(observed);
       console.info("At process death:", JSON.stringify(last));
       // The next version's first start recovers the stall, then summarizes
-      // the version that had it, counting it (INF-3044).
+      // the version that had it, counting it.
       let interrupted: FreezeIncident | undefined;
       const summaries = await new Promise<VersionSummary[]>((done) => {
         recorder = new FreezeRecorder({
@@ -1088,7 +1087,7 @@ describe("the freeze recorder", () => {
     }
   });
 
-  // INF-7493: with a record an alpha user's size, stalls just past the line
+  // With a record an alpha user's size, stalls just past the line
   // were recorded 8 to 16 ms longer than the main thread's real gap, the
   // watchdog's own record writes counted in, and many, whatever the record's
   // size, were never recorded.
@@ -1109,7 +1108,7 @@ describe("the freeze recorder", () => {
     }
   });
 
-  // INF-7493: a gap that falls while the watchdog cannot look, here because it
+  // A gap that falls while the watchdog cannot look, here because it
   // hears of the recorder only once the gap is over, is recorded from its
   // ending heartbeat, at its real length and with no names.
   it("records a gap the watchdog could not see while it lasted", async () => {
@@ -1136,7 +1135,7 @@ describe("the freeze recorder", () => {
     ]);
   });
 
-  // INF-15537's approved plan, part quiet-heartbeat: the heartbeat posts the
+  // An approved plan, part quiet-heartbeat: the heartbeat posts the
   // watchdog a message only when it ends a silence near the line, and the
   // four test spins must still be timed as the recorder timed them when it
   // posted every beat. A prototype that slept between looks read its own
@@ -1188,7 +1187,7 @@ describe("the freeze recorder", () => {
     }
   });
 
-  // INF-15537's quiet-heartbeat part: the speed probe and the collections a
+  // An earlier task's quiet-heartbeat part: the speed probe and the collections a
   // stall notes still describe the span from the heartbeat before it. After
   // the recorder rests, collections, 128 MB brought in, five task writes and
   // a step's run come before that heartbeat, and none of them is the stall's.
@@ -1237,7 +1236,7 @@ describe("the freeze recorder", () => {
     expect(seen.step?.ran?.map((each) => each.name)).toEqual(["board-push"]);
   });
 
-  // INF-15537's quiet-heartbeat part: a gap the watchdog could not see takes
+  // An earlier task's quiet-heartbeat part: a gap the watchdog could not see takes
   // its processor time from the heartbeat just before it, which the ending
   // heartbeat carries, never from an older message: counted from the
   // recorder's first beat, the shorter hold before it would be in it too.
@@ -1266,7 +1265,7 @@ describe("the freeze recorder", () => {
     expect(seen.cpuMs).toBeLessThanOrEqual(seen.wallMs + 1);
   });
 
-  // INF-15537's quiet-heartbeat part, and docs/freeze-recorder.md: a pause of
+  // An earlier task's quiet-heartbeat part, and docs/freeze-recorder.md: a pause of
   // the whole process is no freeze. The watchdog sleeps until a silence would
   // reach the line, and only a look the line or more past its due time is a
   // pause, so a process stopped 300 ms at rest, well past that, records no stall.
@@ -1331,7 +1330,7 @@ describe("the freeze recorder", () => {
     expect(record).toContainEqual(old.at(-1));
   });
 
-  // INF-16354: the watchdog unrefs its worker as it starts, and the recorder's first "message"
+  // The watchdog unrefs its worker as it starts, and the recorder's first "message"
   // listener refs it again in Node, so a plain Node process that started a recorder stayed alive
   // after its own work ended, until it stopped the recorder. The recorder holds nothing open, as
   // its heartbeat holds nothing. Node lists a worker's hold among the process's active resources
@@ -1347,7 +1346,7 @@ describe("the freeze recorder", () => {
   });
 });
 
-// INF-2392's plan, step 1: the alpha recorder also reads the main process's
+// A plan, step 1: the alpha recorder also reads the main process's
 // memory, split between native and JavaScript, from the moment it starts.
 describe("the recorder's memory reading", () => {
   it("starts with the recorder and takes a reading at once", async () => {
@@ -1367,7 +1366,7 @@ describe("the recorder's memory reading", () => {
     expect(footprint).toHaveBeenCalledOnce();
   });
 
-  // INF-7202's diagnosis plan: each memory reading also carries the system's
+  // An earlier task's diagnosis plan: each memory reading also carries the system's
   // memory pressure and swap, the watchdog's newest reading.
   it.runIf(process.platform === "darwin" || process.platform === "linux")(
     "carries the system's newest memory reading in each later reading",
@@ -1400,7 +1399,7 @@ describe("the recorder's memory reading", () => {
   );
 });
 
-// INF-16197: a merge batch's Linux run failed the alpha boot test's removal of
+// A merge batch's Linux run failed the alpha boot test's removal of
 // the app's folder with ENOTEMPTY after the core's dispose resolved, while the
 // recorder's threads, which write there, could still run. Each case has one
 // writer underway as the stop comes; the threads decide how far it got.
@@ -1466,12 +1465,12 @@ describe("stopping the recorder", () => {
   );
 });
 
-// INF-17458: the alpha app ended at 4:25 AM while the watchdog joined a day of minute passes into
+// The alpha app ended at 4:25 AM while the watchdog joined a day of minute passes into
 // one text, 38,107,354 bytes in the file and twice that as text, since one letter outside Latin-1
-// makes every letter of a text take two bytes. INF-17478's ask: write each pass and each stall
+// makes every letter of a text take two bytes. An earlier task's ask: write each pass and each stall
 // "without building one text that grows with the whole record".
 describe("writing a record that is already full", () => {
-  /** A day of passes as INF-17479 measured them on that computer: 234 step runs a line, about 26 KB. */
+  /** A day of passes as an earlier task measured them on that computer: 234 step runs a line, about 26 KB. */
   function fillPasses(path: string): void {
     const names = ["board-push", "presentation-refresh", "card-order"];
     for (let line = 0; line < PASS_RECORD_MAX_LINES; line += 1) {

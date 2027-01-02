@@ -1,15 +1,15 @@
-import type { CrewCore } from "./crewCore";
+import type { StudioCore } from "./studioCore";
 
 /** How long the home waits to hear whether a command moved: the client's own three seconds and a work computer's link. */
 const MOVE_COMMANDS_MS = 5_000;
 
 /**
  * Moves the shell commands a running turn waits on to the background, when a
- * steer would enter that turn now: a Claude crewmate reads nothing until the
+ * steer would enter that turn now: a Claude helper reads nothing until the
  * command it waits on ends. True once one moved; the rest are steered as any.
  */
 export async function moveWaitingCommands(
-  core: CrewCore,
+  core: StudioCore,
   taskId: string,
 ): Promise<true | undefined> {
   const task = core.tasks.get(taskId);

@@ -1,9 +1,9 @@
 {
   "timelineActorApp": "Zapisane przez aplikację",
-  "timelineActorCaptain": "Zapisane przez ciebie",
   "timelineActorCardScript": "Zapisane przez skrypt karty",
-  "timelineActorCrewmate": "Zapisane przez pomocnika",
-  "timelineActorFirstmate": "Zapisane przez GM",
+  "timelineActorGm": "Zapisane przez GM",
+  "timelineActorHelper": "Zapisane przez pomocnika",
+  "timelineActorPerson": "Zapisane przez ciebie",
   "timelineActorUnknown": "Autor nieznany",
   "timelineBriefRevised": "Opis zadania został zmieniony.",
   "timelineCardChoiceRecommended": "{label} (polecana)",

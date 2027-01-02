@@ -4,7 +4,7 @@ import { IncomingHomeMove } from "../../src/core/homeMove/arriving";
 /**
  * Entry a move's tests bundle and run as the destination's app, so a test
  * can end it as a crash does: it takes one arrive, or one takeover, from its
- * argument and never starts a first mate.
+ * argument and never starts a GM.
  */
 export type ArriveRun = {
   folders: { homeData: string; arrivingDir: string; homeDir: string };

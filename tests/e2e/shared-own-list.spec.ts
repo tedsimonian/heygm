@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { JoinedHome } from "../../src/core/devices/joinedHome";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { regionShot } from "./pictures";
@@ -12,17 +12,17 @@ import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 
 /**
- * INF-9312's approved plan, part 2: the person's own ambient styles and own
- * color themes are one list kept by the first mate's computer and shown by
+ * An approved plan, part 2: the person's own ambient styles and own
+ * color themes are one list kept by the GM's computer and shown by
  * every window, while each computer keeps its own pick of what plays and
- * what it wears. A computer controlling the first mate's joins its own list
+ * what it wears. A computer controlling the GM's joins its own list
  * once, on its first connect after the update: a theme whose name is taken
  * by different colors joins under a new name, and that computer keeps
- * wearing it. A style the first mate saves shows on every computer. Remove in
+ * wearing it. A style the GM saves shows on every computer. Remove in
  * Settings on any computer takes it off every computer, and one wearing it
  * goes back to its theme's base. Settings says so under Yours.
  * Data: two fresh profiles, the plan's lofi style and two own themes.
- * Completion: each window's look and the first mate's saved list.
+ * Completion: each window's look and the GM's saved list.
  */
 
 const MOSS = {
@@ -33,7 +33,7 @@ const MOSS = {
     accent: "#7fe08f",
     hot: "#ffd23d",
     danger: "#ff5a4d",
-    captain: "#c79bff",
+    person: "#c79bff",
   },
 };
 /** Studio's own Moss from before the update: the same name, a different accent. */
@@ -46,7 +46,7 @@ const DUSK = {
     accent: "#ff9ad5",
     hot: "#ffd23d",
     danger: "#ff5a4d",
-    captain: "#7fd6ff",
+    person: "#7fd6ff",
   },
 };
 
@@ -72,7 +72,7 @@ test("own styles and themes are one list every computer shows, joined once and r
     });
     opened.push(home);
     const ask = (change: Record<string, unknown>) =>
-      askFirstmate(home.page, APP_CATALOG_PROMPT_MARKER + JSON.stringify(change));
+      askGm(home.page, APP_CATALOG_PROMPT_MARKER + JSON.stringify(change));
     await ask({ action: "own-theme", value: { save: MOSS } });
     await ask({ action: "theme", value: { theme: "own-moss" } });
     await expect.poll(() => wearing(home.page)).toBe("own-moss");
@@ -124,7 +124,7 @@ test("own styles and themes are one list every computer shows, joined once and r
       expect(studioAccent).toBe(STUDIO_MOSS.colors.accent);
     });
 
-    await test.step("a style the first mate saves shows on every computer and plays on none", async () => {
+    await test.step("a style the GM saves shows on every computer and plays on none", async () => {
       await ask({ action: "ambient-own-style", value: { save: LOFI_STYLE } });
       await expect.poll(() => styleNames(studio.page)).toEqual([LOFI_STYLE.name]);
       expect(await styleNames(home.page)).toEqual([LOFI_STYLE.name]);
@@ -154,7 +154,7 @@ test("own styles and themes are one list every computer shows, joined once and r
       expect(await wearing(home.page)).toBe("own-moss");
     });
 
-    await test.step("Remove on the first mate's computer takes its theme off Studio too", async () => {
+    await test.step("Remove on the GM's computer takes its theme off Studio too", async () => {
       await openAppearance(home.page);
       await settingRow(home.page, "theme")
         .getByRole("button", { name: m.settingsAppearanceThemeOwnRemove(), exact: true })

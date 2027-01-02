@@ -4,7 +4,7 @@ import { openInMemoryDatabase } from "../storage/db";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { createScheduleTools } from "./scheduleTools";
 
-// INF-7712 part 4: the first mate makes one rule that runs at several times a
+// The GM makes one rule that runs at several times a
 // day, as outside intake's three rounds become one rule.
 describe("schedule_prompt", () => {
   function setup() {
@@ -49,7 +49,7 @@ describe("schedule_prompt", () => {
     expect(store.list()).toEqual([]);
   });
 
-  // INF-11295 part 2: a clock under the floor is refused with the ways to
+  // A clock under the floor is refused with the ways to
   // hear sooner, a watch first among them, and nothing is saved.
   it("refuses every_minutes under 15, pointing to a watch, an event and the inbox", async () => {
     const { store, schedule } = setup();

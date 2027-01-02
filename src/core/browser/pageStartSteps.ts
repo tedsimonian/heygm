@@ -1,22 +1,22 @@
 import { browserCommand } from "./commandWords";
-import type { BrowserAnswer, BrowserNavigateInput } from "./crewmateCommands";
+import type { BrowserAnswer, BrowserNavigateInput } from "./helperCommands";
 import { type AnswerProbe, type AnswerTarget, answerTarget, probeLoopback } from "./pageAnswers";
 import type { PageStart, PageStarts, StartOutcome } from "./pageStarts";
 
 /**
  * The steps around a page's saved start that the task's browser takes
  * (docs/task-browser.md, "Starting a page again"): the refusals, the words a
- * crewmate's open answers with, and when a start is kept, run or missing.
+ * helper's open answers with, and when a start is kept, run or missing.
  * The start's own process is `PageStarts`'s, which this file reads only as a
  * type, so the browser's own code loads no process or shell code with it.
  */
 
-/** The open command as a crewmate writes it with a start. */
-// i18n-exempt: a command's usage, read in the crewmate's shell
+/** The open command as a helper writes it with a start. */
+// i18n-exempt: a command's usage, read in the helper's shell
 const OPEN_WITH_START = "open <url> --start '<command>' --within <seconds>";
 
 /**
- * Why a crewmate's `--start` is refused before anything is kept, or none:
+ * Why a helper's `--start` is refused before anything is kept, or none:
  * only for a page this computer serves, from the shell's folder.
  */
 export function startRefusal(input: {
@@ -24,20 +24,20 @@ export function startRefusal(input: {
   target: AnswerTarget | undefined;
   asked: NonNullable<BrowserNavigateInput["start"]>;
 }): string | undefined {
-  // i18n-exempt: a command answer served to the crewmate, not shown to a person
+  // i18n-exempt: a command answer served to the helper, not shown to a person
   if (!input.starts) return "This computer cannot keep a start command for a page.";
   if (!input.target) {
-    // i18n-exempt: a command answer served to the crewmate, not shown to a person
+    // i18n-exempt: a command answer served to the helper, not shown to a person
     return `--start is only for a page a project serves on this computer (localhost, 127.0.0.1, a name ending in .localhost): HeyGM starts nothing for any other address. Open it without --start.`;
   }
-  // i18n-exempt: a command answer served to the crewmate, not shown to a person
+  // i18n-exempt: a command answer served to the helper, not shown to a person
   if (!input.asked.cwd)
     return "--start needs the folder your shell is in, which this command did not send.";
   return undefined;
 }
 
-/** What a crewmate's open with `--start` says happened, in its words. */
-// i18n-exempt: command answers served to the crewmate, not shown to a person
+/** What a helper's open with `--start` says happened, in its words. */
+// i18n-exempt: command answers served to the helper, not shown to a person
 export const startWords = {
   saved: (start: PageStart): string =>
     `Saved your --start command for ${start.origin}: when the user opens this page and nothing answers there, HeyGM runs it in ${start.folder} and asks you only if it fails. A program it starts needs no registered stop: it stops with this browser.`,
@@ -52,7 +52,7 @@ export const startWords = {
 };
 
 /**
- * A crewmate's open is answered: a build the host started for it stops when
+ * A helper's open is answered: a build the host started for it stops when
  * no browser was left to keep it, and the answer says what the start did.
  */
 export function startAfterOpen(
@@ -77,9 +77,9 @@ export function startMissing(
 }
 
 /**
- * A crewmate's open with `--start`, before its page is opened: the start
+ * A helper's open with `--start`, before its page is opened: the start
  * is kept, and run at once when nothing answers there. It runs outside the
- * task's command queue, so the captain's own moves on the browser never
+ * task's command queue, so the person's own moves on the browser never
  * wait behind a build; the open follows with the line it returns.
  */
 export async function startBeforeOpen(input: {

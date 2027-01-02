@@ -84,7 +84,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
-import com.heygm.app.scene.CrewSceneHost
+import com.heygm.app.scene.StudioSceneHost
 import com.heygm.kit.PhoneCard
 import com.heygm.kit.PhoneCardDeckOrder
 import com.heygm.kit.PhoneChrome
@@ -138,7 +138,7 @@ class CardDeckBridge {
 /** The throw's menu, kept with the card version it opened on, so a card that changes under it closes it. */
 /**
  * The menu a throw opened. `under` and `stack` are the cards underneath and the deck as they stood at the throw, so a card
- * arriving while the menu is open never changes the card a row brings up (INF-11143).
+ * arriving while the menu is open never changes the card a row brings up.
  */
 private class DeckMenu(
     val version: PhoneSwipeCardVersion, val rows: List<PhoneSwipeMenuRow>, val openedAt: Long,
@@ -161,7 +161,7 @@ private class DeckDrag(val side: PhoneSwipeSide, val outcome: PhoneSwipeOutcome,
 internal fun CardDeck(
     session: PhoneSession, stage: List<PhoneCard>, bodies: MutableMap<String, Int>, fieldPhotos: CardFieldPhotos, modifier: Modifier, panels: PanelsModel?,
     pagerKeys: PagerKeys?, keeper: CardBodyKeeper?, typing: CardTyping?, pagerAside: Boolean, snug: Boolean, inView: (PhoneCard?) -> Unit,
-    onHidePast: () -> Unit, scene: CrewSceneHost,
+    onHidePast: () -> Unit, scene: StudioSceneHost,
 ) {
     val palette = LocalPalette.current
     val context = LocalContext.current
@@ -209,7 +209,7 @@ internal fun CardDeck(
     val under = (kept + fresh.filter { it !in kept }).take(2).mapNotNull { id -> stage.firstOrNull { it.id == id } }
     val showable = stage.filter { it.id !in hidden }
 
-    // The frame rate the crew scene's level allows (docs/android.md, "The crew scene"), asked of the window while the deck
+    // The frame rate the studio scene's level allows (docs/android.md, "The studio scene"), asked of the window while the deck
     // moves; a still scene still lets the deck move at the lean level's 30.
     val level by scene.kept
     val moving = drag != null || flights.flying || x != 0f
@@ -655,7 +655,7 @@ internal fun CardDeck(
 
 /**
  * The Undo capsule in the count's place while a choice is held: the undo mark, "Undo · <choice>" and a ring that drains
- * over the 4 seconds, drawn again no faster than the crew scene's level allows, and whole and still with animations off.
+ * over the 4 seconds, drawn again no faster than the studio scene's level allows, and whole and still with animations off.
  */
 @Composable
 private fun UndoCapsule(label: String, since: Long, motion: Boolean, rate: Float, onUndo: () -> Unit) {

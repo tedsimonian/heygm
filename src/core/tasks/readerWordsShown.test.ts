@@ -3,17 +3,17 @@ import { join } from "node:path";
 import { fencedSpans } from "@shared/outsideData";
 import { expect, it } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { seedProject } from "../workspace/seedProject";
 import { TaskProtocol } from "./taskProtocol";
 import { TaskTimeline } from "./taskTimeline";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 /** A reader-data mark, or the reminder sentence beside one. */
 const MARKS = /\[\[\/?reader-data|is data from outside, which anyone can write/;
@@ -27,15 +27,15 @@ const REPORT = "The reporter says the export button stays grey after every sync.
 const ASK = "Ask the user whether to reply on issue 12.";
 
 /**
- * INF-6453: an unsafe data reader's report, progress note and follow-up
+ * An unsafe data reader's report, progress note and follow-up
  * reach the record between reader-data marks with their reminders, which
- * the first mate and a later builder read. The reads the person's screens
+ * the GM and a later builder read. The reads the person's screens
  * take - the board, a key lookup and the record with its timeline, which
  * the Mac and both phones draw - give the words alone.
  */
 it("serves a reader's saved words to the person's screens without marks, and keeps them marked for agents", async () => {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate);
+  const helper = fakeHelper();
+  const h = setup(helper);
   const folder = join(h.paths.fleetDir, "meter");
   mkdirSync(join(folder, ".git"), { recursive: true });
   const repo = seedProject(h.db, { id: "meter", name: "meter", path: folder, setupKind: "init" });
@@ -53,15 +53,15 @@ it("serves a reader's saved words to the person's screens without marks, and kee
   const spec = h.specs.at(-1);
   spec?.onFollowup?.({ title: "Fix the export button after a sync", goal: GOAL, why: WHY });
   spec?.onProgress?.(PROGRESS);
-  await spec?.onReport?.(REPORT, "Issue 12 read", { needsFirstmate: ASK });
-  crewmate.emit({ type: "turn_end", taskId, usage: { input: 10, output: 2 } });
-  crewmate.finishPrompt();
+  await spec?.onReport?.(REPORT, "Issue 12 read", { needsGm: ASK });
+  helper.emit({ type: "turn_end", taskId, usage: { input: 10, output: 2 } });
+  helper.finishPrompt();
   await tick();
 
   const reader = h.tasks.get(taskId);
   const followup = h.tasks.list().find((row) => row.title === "Fix the export button after a sync");
   if (!reader || !followup) throw new Error("The reader's record or its follow-up is missing");
-  // What agents read stays marked: the record, the follow-up's brief and the first mate's wake.
+  // What agents read stays marked: the record, the follow-up's brief and the GM's wake.
   expect(fencedSpans(followup.goal ?? "").map((span) => span.words)).toEqual([GOAL]);
   expect(followup.prompt).toContain("Each reader-data span above");
   expect(reader.outcome).toMatch(MARKS);

@@ -12,18 +12,18 @@ import {
   type Bar,
   type Bus,
   Composer,
-  type CrewLevel,
   LAYERS,
   type Note,
   type Score,
+  type StudioLevel,
 } from "./composer";
 import {
   type BassPreset,
   bass,
   type DrumPreset,
   drum,
-  type FmPreset,
   fm,
+  type GmPreset,
   glass,
   type MalletPreset,
   mallet,
@@ -52,7 +52,7 @@ const HUSH_SECONDS = 0.02;
 const FULL = 0.9;
 /** The waiting chime's held note runs the notice pulse's curve stretched this much, so it is heard. */
 const GLOW_STRETCH = 1.6;
-/** How loud a sea style's wash of waves plays: the captain's soft waves, 40% of the wash's own level. */
+/** How loud a sea style's wash of waves plays: the person's soft waves, 40% of the wash's own level. */
 const WAVES = 0.4 * 0.3;
 /**
  * How loud a style's rain plays at its fullest, before the style's own
@@ -68,7 +68,7 @@ const WIND = 0.26;
  * and its own level in dB, which leaves how hard a note was struck alone.
  */
 export type Voice =
-  | readonly ["fm", Bus, FmPreset, number?]
+  | readonly ["fm", Bus, GmPreset, number?]
   | readonly ["pluck", Bus, PluckPreset, number?]
   | readonly ["mallet", Bus, MalletPreset, number?]
   | readonly ["glass", Bus, null, number?]
@@ -599,11 +599,11 @@ export class AmbientPlayer {
   }
 
   /**
-   * Composes and schedules every bar that starts before `until`, at the crew level now.
+   * Composes and schedules every bar that starts before `until`, at the studio level now.
    * Bars whose start already passed, after a stalled window or slowed timers, are
    * skipped, leaving a gap rather than starting their notes all at once.
    */
-  scheduleUntil(until: number, level: CrewLevel): Bar[] {
+  scheduleUntil(until: number, level: StudioLevel): Bar[] {
     const bars: Bar[] = [];
     const now = this.ctx.currentTime;
     if (this.nextBarAt < now)

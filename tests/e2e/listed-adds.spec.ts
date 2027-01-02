@@ -8,7 +8,6 @@ import { runbookAddedLine, runbookConsentTitle } from "../../src/core/runbooks/w
 import * as m from "../../src/shared/i18n/messages.generated";
 import { fencedSpans } from "../../src/shared/outsideData";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { cardBody, panelBody } from "./frames";
 import { redirectGitClones } from "./homeFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -19,16 +18,17 @@ import { feedLine } from "./rails";
 import { readSavedData } from "./savedData";
 import { ADD_LISTED_MARKER, FIND_LISTED_MARKER, listedAdds } from "./scenarios/listedAdds";
 import { expectNoCard, showCard, shownCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { pressKey } from "./windowKeys";
 
 /**
- * Adding a panel or runbook someone shared (INF-17153's approved plan, part
- * "add-from-registry"): asking the first mate for a listed one raises the
+ * Adding a panel or runbook someone shared (an approved plan, part
+ * "add-from-registry"): asking the GM for a listed one raises the
  * app's consent card, and Add it serves it; a moved index entry or an
  * unlisted commit is refused in plain words; it works from a window on
  * another computer; and an organization's sources judge it as the GitHub
  * repository it is. The index and the author's GitHub repository are this
- * computer's own (./listedItems.ts); the first mate's words are scripted.
+ * computer's own (./listedItems.ts); the GM's words are scripted.
  */
 
 const CLOCK_TITLE = panelConsentTitle("Tokyo", AUTHOR);
@@ -90,7 +90,7 @@ async function say(page: Page, words: string): Promise<void> {
   await promptInput(page).press("Enter");
 }
 
-/** What the first mate's call was answered, read from its next request. */
+/** What the GM's call was answered, read from its next request. */
 async function answered(at: LaunchedApp, marker: string): Promise<string> {
   let said: string | undefined;
   await expect
@@ -150,7 +150,7 @@ test("asking for a shared panel and runbook raises the consent card, and only wh
       expect(span?.words).toContain(NOTES_ID);
       expect(span?.words).toContain("without asking");
       expect(text.slice(span?.end)).not.toContain("without asking");
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
       expect(added(userDataDir)).toEqual([]);
       await expectNoCard(page, CLOCK_TITLE);
     });
@@ -167,7 +167,7 @@ test("asking for a shared panel and runbook raises the consent card, and only wh
       const reads = cardBody(page, CLOCK_TITLE).locator("dl").first().locator("dd").nth(1);
       await expect(reads).toHaveText("Your tasks");
       expect(existsSync(join(userDataDir, "plugins", PANEL_ID))).toBe(false);
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
       await pressKey(page.getByRole("button", { name: "Add it", exact: true }), "Enter");
       await expect(feedLine(page, panelAddedLine("Tokyo", AUTHOR))).toBeVisible({
         timeout: 30_000,
@@ -183,14 +183,14 @@ test("asking for a shared panel and runbook raises the consent card, and only wh
       const body = cardBody(page, title).locator("body");
       await expect(body).toContainText(m.cardConsentListedGuidance());
       await expect(body).not.toContainText("without asking");
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
       await pressKey(page.getByRole("button", { name: "Don't add", exact: true }), "Enter");
       await expectNoCard(page, title);
       expect(existsSync(join(userDataDir, "plugins", NOTES_ID))).toBe(false);
 
       await say(page, ADD_LISTED_MARKER + NOTES_ID);
       await expect(shownCard(page, title)).toBeVisible({ timeout: 30_000 });
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
       await pressKey(page.getByRole("button", { name: "Add it", exact: true }), "Enter");
       await expect(feedLine(page, runbookAddedLine(NOTES, AUTHOR))).toBeVisible({
         timeout: 30_000,
@@ -204,7 +204,7 @@ test("asking for a shared panel and runbook raises the consent card, and only wh
             .some((text) => text.includes(NOTES)),
         )
         .toBe(true);
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
       expect(added(userDataDir)).toEqual([
         {
           id: NOTES_ID,
@@ -237,7 +237,7 @@ test("asking for a shared panel and runbook raises the consent card, and only wh
       ] as const) {
         await say(page, ADD_LISTED_MARKER + id);
         expect(await answered(at, why)).toContain("Not added");
-        await waitForFirstmateIdle(page);
+        await waitForGmIdle(page);
       }
     });
 
@@ -245,7 +245,7 @@ test("asking for a shared panel and runbook raises the consent card, and only wh
       const title = runbookConsentTitle(NOTES);
       await say(page, ADD_LISTED_MARKER + NOTES_ID);
       await expect(shownCard(page, title)).toBeVisible({ timeout: 30_000 });
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
       index.serve(
         listings.map((one) => (one.id === NOTES_ID ? { ...one, versions: [v(later)] } : one)),
       );
@@ -273,7 +273,7 @@ test("asking for a shared panel and runbook raises the consent card, and only wh
   }
 });
 
-test("a window on another computer adds a shared panel at the first mate's computer", async () => {
+test("a window on another computer adds a shared panel at the GM's computer", async () => {
   test.setTimeout(120_000);
   const { repo, index, launch } = await desk();
   const home = await launch({
@@ -329,7 +329,7 @@ test("an organization's sources judge a shared panel as its author's GitHub repo
   try {
     await say(at.page, ADD_LISTED_MARKER + PANEL_ID);
     expect(await answered(at, "allowedInstallSources")).toContain("Not added");
-    await waitForFirstmateIdle(at.page);
+    await waitForGmIdle(at.page);
     await expectNoCard(at.page, CLOCK_TITLE);
 
     // This run's git settings send the author's address to a folder here, which is judged too.

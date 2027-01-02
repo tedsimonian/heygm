@@ -3,13 +3,13 @@ import { existsSync, readFileSync, readlinkSync } from "node:fs";
 import { basename, join } from "node:path";
 import { APP_IDENTITIES, SPELLINGS, type Spelling } from "@shared/codeNames";
 import type { BuildFlavor } from "@shared/userDataFolders";
-import { readInstalled, type Service } from "../helper/background";
-import { folderHolder, holderAlive, processAlive, STOPPED_RUN_WAIT_MS } from "../helper/lock";
-import { loginAgentFile, sessionAgentFile } from "../helper/runAgent";
 import { hostEnv } from "../hostEnv";
+import { readInstalled, type Service } from "../workMode/background";
+import { folderHolder, holderAlive, processAlive, STOPPED_RUN_WAIT_MS } from "../workMode/lock";
+import { loginAgentFile, sessionAgentFile } from "../workMode/runAgent";
 
 /**
- * Taking over from the older copy that holds the saved work (INF-5468's
+ * Taking over from the older copy that holds the saved work (an earlier task's
  * plan, piece 3; docs/saved-data-compatibility.md, "An older copy still
  * running"): before the one-time move, the older folder may still be held
  * by an earlier HeyGM, under either name, with no window - its background
@@ -66,19 +66,19 @@ export type TakeOver =
 /**
  * The names our programs run under: each spelling's Mac app for each flavor,
  * whose bundle's program carries the app's name, and the Linux packages'
- * programs, `/opt/heygm/heygm` and Firstmate 3000's
- * `/opt/firstmate-3000/firstmate-3000` (docs/linux-packages.md).
+ * programs, `/opt/heygm/heygm` and GM 3000's
+ * `/opt/gm-3000/gm-3000` (docs/linux-packages.md).
  */
 export const OUR_PROGRAMS: readonly string[] = [
   ...SPELLINGS.flatMap((spelling) => Object.values(APP_IDENTITIES[spelling].app)),
   "heygm",
-  "firstmate-3000",
+  "gm-3000",
 ];
 
 /**
  * The start entry a run of the older copy may have: the run agent the
  * window or `start-at-boot` sets up, under that identity's bundle id and
- * `.run` (`runLabelOf`, src/core/helper/runAgent.ts); none on other systems.
+ * `.run` (`runLabelOf`, src/core/workMode/runAgent.ts); none on other systems.
  */
 export function olderRunAgent(options: {
   spelling: Spelling;

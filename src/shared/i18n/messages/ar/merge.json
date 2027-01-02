@@ -78,7 +78,7 @@
   "mergeRuleWorkflows": "مسارات سير العمل المطلوبة",
   "mergeSentForReview": "أُرسل {change} للمراجعة؛ وطلب {place} المراجعة من {who}.",
   "mergeSentForReviewUnnamed": "أُرسل {change} للمراجعة على {place}.",
-  "mergeSetByFirstMate": "ضبطه GM لهذه المهمة.",
+  "mergeSetByGm": "ضبطه GM لهذه المهمة.",
   "mergeSetInProject": "مضبوط في إعدادات هذا المشروع.",
   "mergeStartHoldChanged": "تغيّر توجيهك {id} أو سُحب بعد بدء هذه المهمة، لذلك يسألك هذا الدمج.",
   "mergeStartHoldElsewhere": "يسمح توجيهك {id} بدمج التغييرات من دونك في فرع غير الفرع الرئيسي فقط. يترك التطبيق لك كل عملية دمج بموجبه.",

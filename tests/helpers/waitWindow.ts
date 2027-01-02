@@ -3,9 +3,9 @@ import { GRADES_BUDGETS, startUnitLoadClock } from "./budgets";
 
 /**
  * A wait for a state ends when the state arrives, or when its window runs out
- * on the clock its run keeps (captain, INF-857: "we should fix the tests
- * instead and make them robust even during heavy load"; INF-1083, the
- * captain's choice for unit tests: "Yes, as a third piece after these two:
+ * on the clock its run keeps (person, an earlier task: "we should fix the tests
+ * instead and make them robust even during heavy load"; an earlier task, the
+ * person's choice for unit tests: "Yes, as a third piece after these two:
  * today a stuck unit test waits with no clock until GitHub's six-hour limit").
  *
  * On an ordinary run the window counts load time: this setup file starts the

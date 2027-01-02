@@ -1,4 +1,4 @@
-import type { CaptainAction, RequiredAction, StepReceipt } from "@shared/requiredActions";
+import type { PersonAction, RequiredAction, StepReceipt } from "@shared/requiredActions";
 import { type TerminalComputer, unknownComputersRefusal } from "@shared/terminalStep";
 
 /**
@@ -31,13 +31,13 @@ export class TerminalComputerList {
 }
 
 /**
- * Whether `mode` may finish the captain's action: their own confirmation
+ * Whether `mode` may finish the person's action: their own confirmation
  * finishes manual and terminal steps it was presented for, a typed
- * observation finishes device versions, and a run the captain started
+ * observation finishes device versions, and a run the person started
  * that exited 0 (`ran`) finishes terminal steps.
  */
 export function completionAllowed(
-  action: CaptainAction,
+  action: PersonAction,
   generation: number,
   mode: "confirmed" | "checked" | "ran",
   ran: StepReceipt | undefined,

@@ -41,7 +41,7 @@ vi.mock("../app/projectFocus", async (original) => {
 
 /**
  * A panel's cards, the host's side (docs/ui-plugins.md, "A panel's cards"):
- * `cards.emit` checked like any input from a panel, the captain's own click
+ * `cards.emit` checked like any input from a panel, the person's own click
  * or key bringing a card to the front and anything else putting it behind,
  * the named cards a header button or a command puts up, the asks a button
  * presses into its panel, and the panel's commands as the window's keys and
@@ -66,7 +66,7 @@ beforeEach(() => {
 });
 
 /**
- * The reading list panel, the captain's own unless `own` registers it as
+ * The reading list panel, the person's own unless `own` registers it as
  * one of the app's own, whose own code then decides whether it shows.
  */
 function registerReading(own = false): () => void {
@@ -275,7 +275,7 @@ describe("a panel's commands", () => {
     expect(panelCommandRefusal(pluginHost, find, false)).toBeNull();
   });
 
-  // INF-12223: a panel set to other projects is off its rail under the
+  // A panel set to other projects is off its rail under the
   // project filter, and its commands that press into it say so.
   it("say a panel is off for the project filter, naming the focused project, and run at All projects", () => {
     const find = panelCommandId("reading", "find");

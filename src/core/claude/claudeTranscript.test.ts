@@ -52,10 +52,10 @@ describe("locateClaudeTranscriptAsync", () => {
   });
 });
 
-// INF-2248: rolling sessions must discover missing/renamed paths without a synchronous project walk.
+// Rolling sessions must discover missing/renamed paths without a synchronous project walk.
 it("shares asynchronous discovery, keeps found paths and retries a missing or removed file", async () => {
   const configDir = scratchDir("heygm-claude-lookup-");
-  const cwd = "/work/crew";
+  const cwd = "/work/studio";
   const lookup = new ClaudeTranscriptLookup(configDir, cwd);
   expect(await lookup.find("session")).toBeNull();
   const dir = join(configDir, "projects", "different-encoding");
@@ -83,9 +83,9 @@ it("shares asynchronous discovery, keeps found paths and retries a missing or re
   expect(await lookup.find("session")).toBe(file);
 });
 
-// INF-6587's approved plan: the person's connection carries the first mate's turns on Claude's own
+// An approved plan: the person's connection carries the GM's turns on Claude's own
 // client too, which the client finishes writing after the app's copy was made.
-it("reads the first mate seat's session from the client's own transcript while it holds more than the app's copy", () => {
+it("reads the GM seat's session from the client's own transcript while it holds more than the app's copy", () => {
   const recordDir = scratchDir("heygm-seat-records-");
   const configDir = scratchDir("heygm-claude-cfg-");
   // The seat's home as the app names it; the client names its folder after the resolved one.
@@ -110,10 +110,7 @@ it("reads the first mate seat's session from the client's own transcript while i
     },
   };
   const served = join(recordDir, `${session}.served.jsonl`);
-  writeFileSync(
-    served,
-    `${JSON.stringify({ kind: "contract", at: 1_000, version: "firstmate" })}\n`,
-  );
+  writeFileSync(served, `${JSON.stringify({ kind: "contract", at: 1_000, version: "gm" })}\n`);
   const clientDir = join(configDir, "projects", encodeClaudeProjectDir(realpathSync(home)));
   mkdirSync(clientDir, { recursive: true });
   const client = join(clientDir, `${session}.jsonl`);
@@ -136,12 +133,12 @@ it("reads the first mate seat's session from the client's own transcript while i
   expect(seatSessionFiles(recordDir, servedAt + 60_000, clientFile)).toEqual([copy]);
 });
 
-// Review finding N1: after the first mate's seat moves to another Claude
+// Review finding N1: after the GM's seat moves to another Claude
 // account, the usage report reads the copy that holds its words now.
 describe("newestClientTranscript", () => {
   it("picks the copy written last, not the terminal folder's frozen one", () => {
-    const home = scratchDir("fm-newest-transcript-");
-    const cwd = join(home, "firstmate");
+    const home = scratchDir("gm-newest-transcript-");
+    const cwd = join(home, "gm");
     mkdirSync(cwd, { recursive: true });
     const session = "6a1d3b5f-2222-4333-8444-a55566667777";
     const place = (folder: string, seconds: number) => {

@@ -65,10 +65,10 @@ export const secretMetadataSchema = z.strictObject({
    * what the Secrets page names beside when.
    */
   lastTask: z.string().optional(),
-  /** That use was the captain's own Copy value (docs/secrets.md, "Copying a value"). */
+  /** That use was the person's own Copy value (docs/secrets.md, "Copying a value"). */
   lastCopied: z.literal(true).optional(),
   /**
-   * A sign-in the app keeps for one of its own services, hidden from the crew
+   * A sign-in the app keeps for one of its own services, hidden from the studio
    * (docs/secrets.md, "App sign-ins"): the page offers its Integrations row,
    * never Replace, Forget or a saved decision.
    */
@@ -96,7 +96,7 @@ export const secretUseSchema = z.strictObject({
   reason: z.string(),
   recipient: z.string(),
   facts: z.array(z.strictObject({ name: z.string(), value: z.string() })),
-  /** Each secret as the use prepared it; an empty environment means the captain gave none. */
+  /** Each secret as the use prepared it; an empty environment means the person gave none. */
   secrets: z.array(
     z.strictObject({
       ref: z.string(),
@@ -138,7 +138,7 @@ export const secretHistorySchema = z.strictObject({
   computer: z.string().optional(),
   /** A bring, by the tool it brought secrets from (docs/secrets.md, "Bringing secrets from another tool"). */
   brought: z.string().optional(),
-  /** The captain copied the value in Settings (docs/secrets.md, "Copying a value"); no program received it. */
+  /** The person copied the value in Settings (docs/secrets.md, "Copying a value"); no program received it. */
   copied: z.literal(true).optional(),
   /**
    * Its task's allowance covered it, which the person confirmed on an earlier
@@ -200,7 +200,7 @@ export const secretReadPermissionSchema = z.strictObject({
 });
 /**
  * A device enrolled to approve uses from elsewhere (docs/secrets.md, "Remote
- * decisions"), as Settings lists it: never its key, only the code the captain
+ * decisions"), as Settings lists it: never its key, only the code the person
  * compared when it enrolled.
  */
 export const secretApprovalDeviceSchema = z.strictObject({
@@ -210,12 +210,12 @@ export const secretApprovalDeviceSchema = z.strictObject({
   code: z.string(),
   /** The paired device that offered this key, whose row in Settings -> Devices carries its switch. */
   paired: z.string().optional(),
-  /** The question that stops its approvals is waiting for the captain. */
+  /** The question that stops its approvals is waiting for the person. */
   stopping: z.boolean().optional(),
 });
 /**
  * A paired phone on its way to approving uses (docs/secrets.md, "Remote
- * decisions"): the captain turned its switch on in Settings -> Devices and the
+ * decisions"): the person turned its switch on in Settings -> Devices and the
  * home waits for it to offer its key (`waiting`), or its key's card, with the
  * code to compare, is up (`comparing`).
  */
@@ -312,7 +312,7 @@ export const secretsViewSchema = z.strictObject({
    */
   allowances: z.array(secretTaskAllowanceSchema).optional(),
   /**
-   * The captain's own secrets set to Always allowed (docs/secrets.md, "Always
+   * The person's own secrets set to Always allowed (docs/secrets.md, "Always
    * allowed"), each used with no card; absent from an older home, which offers
    * no such setting, so a newer view shows no switch for it.
    */
@@ -324,7 +324,7 @@ export const secretsViewSchema = z.strictObject({
    */
   alwaysOff: z.literal(true).optional(),
   devices: z.array(secretApprovalDeviceSchema),
-  /** Paired phones the captain is turning on; absent from an older home. */
+  /** Paired phones the person is turning on; absent from an older home. */
   phones: z.array(secretPhoneSetupSchema).optional(),
   /**
    * Whether Copy value can work here (docs/secrets.md, "Copying a value"):
@@ -334,10 +334,10 @@ export const secretsViewSchema = z.strictObject({
    */
   copy: z.enum(["ready", "no-confirmation"]).optional(),
   /**
-   * Where a crewmate's use of a secret can be allowed (`secretAllowsWhere`,
+   * Where a helper's use of a secret can be allowed (`secretAllowsWhere`,
    * docs/secrets.md, "On a computer that cannot confirm you"): `here` with this
    * computer's own confirmation, `elsewhere` only once from an enrolled phone
-   * or Mac, `nowhere` when neither can, and then the crew's part is off.
+   * or Mac, `nowhere` when neither can, and then the studio's part is off.
    * Absent while storage is not open, or from an older home.
    */
   allows: z.enum(["here", "elsewhere", "nowhere"]).optional(),
@@ -346,7 +346,7 @@ export const secretsViewSchema = z.strictObject({
   /**
    * Why this computer's own desktop cannot confirm the person (docs/secrets.md,
    * "On a computer that cannot confirm you"), read only for the notice that
-   * names its way out by it: the crew's part off on a deb, rpm or Arch install.
+   * names its way out by it: the studio's part off on a deb, rpm or Arch install.
    * `none` where no seat can show a desktop, `remote` where the session
    * polkit asks is remote. Only Linux answers it; absent where the desktop
    * is local or logind cannot say, or from an older home.
@@ -416,7 +416,7 @@ export const secretEntryInputSchema = z.strictObject({
     .nullable(),
   environment: z.string(),
   /**
-   * A new secret the captain set to Always allowed as they added it, which
+   * A new secret the person set to Always allowed as they added it, which
    * asks this computer's own confirmation once the value is kept; absent, it
    * asks you.
    */
@@ -541,7 +541,7 @@ const secretApprovalsShape = {
   /** An enrollment offer from this device is waiting on the computer. */
   offered: z.boolean(),
   /**
-   * The captain turned on this paired device's switch in Settings -> Devices,
+   * The person turned on this paired device's switch in Settings -> Devices,
    * so it offers its key now; absent from an older home.
    */
   asked: z.boolean().optional(),
@@ -561,7 +561,7 @@ const secretApprovalsShape = {
       /**
        * Each secret as the use prepared it: its name, with the environment label
        * and reference that tell two of one name apart. An empty environment
-       * means the captain gave none.
+       * means the person gave none.
        */
       secrets: z.array(
         z.strictObject({
@@ -653,7 +653,7 @@ export interface SecretApprovalsSchema
   extends z.ZodObject<typeof secretApprovalsShape, z.core.$strict> {}
 export const secretApprovalsSchema: SecretApprovalsSchema = z.strictObject(secretApprovalsShape);
 /**
- * The most rows one Secrets card lists: a crew use that finds every card full
+ * The most rows one Secrets card lists: a studio use that finds every card full
  * raises a card of its own, which later uses join (docs/secrets.md, "Uses that
  * wait together").
  */
@@ -665,7 +665,7 @@ export const secretEnrollConfirmInputSchema = z.strictObject({
 });
 /** Whether the home saved the approving device. */
 export const secretEnrollConfirmSchema = z.strictObject({ saved: z.boolean() });
-/** An enrollment offer: the captain confirms it on the computer before it counts. */
+/** An enrollment offer: the person confirms it on the computer before it counts. */
 export const secretEnrollInputSchema = z
   .strictObject({
     device: approvalDeviceIdSchema,
@@ -749,18 +749,18 @@ export type SecretDecision = z.infer<typeof secretDecisionSchema>;
 
 /**
  * How long a value Copy value put on the clipboard stays there before
- * HeyGM clears it: the captain's choice of 90 seconds on the plan.
+ * HeyGM clears it: the person's choice of 90 seconds on the plan.
  */
 export const SECRET_COPY_SECONDS = 90;
 
 /**
  * The start of a Settings item that opens one secret's row (`settingsItem`),
- * followed by the secret's name or reference: the first mate's
- * `secrets-page` offer for a value the captain reads back with Copy value.
+ * followed by the secret's name or reference: the GM's
+ * `secrets-page` offer for a value the person reads back with Copy value.
  */
 export const SECRET_ROW_ITEM = "secret:";
 
-/** Captain's bounded-read choice, shared by enforcement and its visible permission label. */
+/** Person's bounded-read choice, shared by enforcement and its visible permission label. */
 export const SHORT_READ_SECONDS = 600;
 export const SHORT_READ_USES = 20;
 
@@ -819,13 +819,13 @@ export const SECRET_COPY_WORDS = {
 };
 
 /**
- * Whether Secrets keeps what it holds here but no crewmate's use that needs a
+ * Whether Secrets keeps what it holds here but no helper's use that needs a
  * new approval can be allowed: it can write, cannot confirm the person and
  * has no approving phone, Mac or Windows PC. A use a saved Allow or the task's own
  * allowance covers still runs (docs/secrets.md, "On a computer that cannot
  * confirm you").
  */
-export function secretsCrewOff(view: Pick<SecretsView, "availability" | "allows">): boolean {
+export function secretsStudioOff(view: Pick<SecretsView, "availability" | "allows">): boolean {
   return (
     (view.availability === "available" || view.availability === "uninitialized") &&
     view.allows === "nowhere"
@@ -834,7 +834,7 @@ export function secretsCrewOff(view: Pick<SecretsView, "availability" | "allows"
 
 /**
  * A paired recovery signs on the approving computer, never through the
- * first mate's own confirmation. An older home omits `allows`.
+ * GM's own confirmation. An older home omits `allows`.
  */
 export function secretsRecoveryCannotConfirm(
   view: Pick<SecretsView, "availability" | "allows" | "signedRecoveryHere" | "seal">,
@@ -849,16 +849,16 @@ export function secretsRecoveryCannotConfirm(
 }
 
 /**
- * Settings' words where the crew's part of Secrets is off or limited because
+ * Settings' words where the studio's part of Secrets is off or limited because
  * this computer cannot confirm the person (docs/secrets.md, "On a computer
  * that cannot confirm you").
  */
-export const SECRETS_CREW_OFF_WORDS = {
+export const SECRETS_STUDIO_OFF_WORDS = {
   get title() {
-    return m.settingsSecretsCrewOffTitle();
+    return m.settingsSecretsStudioOffTitle();
   },
   get body() {
-    return m.settingsSecretsCrewOffBody();
+    return m.settingsSecretsStudioOffBody();
   },
   /**
    * The way out, by how this app was installed. A package install whose own
@@ -868,33 +868,33 @@ export const SECRETS_CREW_OFF_WORDS = {
    */
   wayOut: (install: SecretsInstall | undefined, desktop?: SecretsDesktop) =>
     install === "nix"
-      ? m.settingsSecretsCrewOffNix()
+      ? m.settingsSecretsStudioOffNix()
       : install === "package"
         ? desktop === "none"
-          ? m.settingsSecretsCrewOffNoDesktop()
+          ? m.settingsSecretsStudioOffNoDesktop()
           : desktop === "remote"
-            ? m.settingsSecretsCrewOffRemote()
-            : m.settingsSecretsCrewOffPackage()
+            ? m.settingsSecretsStudioOffRemote()
+            : m.settingsSecretsStudioOffPackage()
         : install === "appimage"
-          ? m.settingsSecretsCrewOffAppImage()
-          : m.settingsSecretsCrewOffOther(),
+          ? m.settingsSecretsStudioOffAppImage()
+          : m.settingsSecretsStudioOffOther(),
   /** The way out where this person's Windows account has no password, whatever the install. */
   get noPassword() {
-    return m.settingsSecretsCrewOffNoPassword();
+    return m.settingsSecretsStudioOffNoPassword();
   },
   /** The other way out there, which needs no confirmation here and so restores nothing. */
   get approver() {
-    return m.settingsSecretsCrewOffApprover();
+    return m.settingsSecretsStudioOffApprover();
   },
   /** Beside each control that needs this computer's confirmation. */
   get note() {
-    return m.settingsSecretsCrewOffNote();
+    return m.settingsSecretsStudioOffNote();
   },
-  /** The same, in a window on another computer, naming the first mate's computer. */
-  noteThere: (there: string) => m.settingsSecretsCrewOffNoteThere({ mac: there }),
+  /** The same, in a window on another computer, naming the GM's computer. */
+  noteThere: (there: string) => m.settingsSecretsStudioOffNoteThere({ mac: there }),
   /** With an enrolled phone, Mac or Windows PC, which can still allow each use once. */
-  elsewhere: (devices: string) => m.settingsSecretsCrewElsewhere({ devices }),
-  /** The custody line while no crewmate's use can be newly allowed; saved Allows still run. */
+  elsewhere: (devices: string) => m.settingsSecretsStudioElsewhere({ devices }),
+  /** The custody line while no helper's use can be newly allowed; saved Allows still run. */
   get custody() {
     return m.settingsSecretsCustodySignIns();
   },
@@ -907,7 +907,7 @@ export const SECRETS_CREW_OFF_WORDS = {
 /**
  * Unlock and Set up keyring in a window on another computer (docs/secrets.md,
  * "From a window on another computer"), and Unlock on a computer with no
- * screen. `there` names the first mate's computer.
+ * screen. `there` names the GM's computer.
  */
 export const SECRETS_KEYRING_WORDS = {
   get password() {
@@ -933,7 +933,7 @@ export const SECRETS_KEYRING_WORDS = {
   /** Beside Unlock in a window, where only that computer's own screen opens its store. */
   screenThere: (there: string) => m.settingsSecretsUnlockScreenThere({ mac: there }),
   /**
-   * Unlock on the first mate's computer itself when it has no screen for the
+   * Unlock on the GM's computer itself when it has no screen for the
    * store's prompt: `keyring` where a window elsewhere can open it with the
    * keyring password.
    */
@@ -958,7 +958,7 @@ export const SECRETS_WORDS = {
   historyAndRecovery: "History and recovery",
   /**
    * On Linux any program the person runs can read the unlocked secret store
-   * (docs/secrets.md, "Native custody"), so only a Mac promises the crew never
+   * (docs/secrets.md, "Native custody"), so only a Mac promises the studio never
    * sees a value.
    */
   custody: (mac: boolean) =>
@@ -1034,7 +1034,7 @@ export const SECRETS_WORDS = {
   historySummary: (count: number, newest: string) =>
     `${count} ${count === 1 ? "use" : "uses"}, newest ${newest}`,
   noHistory: "Nothing yet",
-  /** `there` names the first mate's computer when the page shows in a window on another one. */
+  /** `there` names the GM's computer when the page shows in a window on another one. */
   storageUse: (size: string, there?: string | null) =>
     there ? m.settingsSecretsStorageThere({ size, mac: there }) : `${size} kept on this computer`,
 } as const;
@@ -1151,7 +1151,7 @@ export const SECRET_DEVICE_WORDS = {
   cancelled: "The switch was turned off before this device was confirmed.",
   /** Why a code card an earlier run of HeyGM raised comes down as Secrets starts. */
   restarted:
-    // i18n-exempt: the card's withdrawal record, which the first mate reads and no window shows
+    // i18n-exempt: the card's withdrawal record, which the GM reads and no window shows
     "HeyGM restarted before this device was confirmed. Turn on Approves secret uses on its row in Settings, Devices to ask it again.",
 } as const;
 
@@ -1224,8 +1224,8 @@ export function secretsListed(names: readonly string[]): string {
 
 /**
  * What Settings says once a protected write whose outcome is unknown stopped
- * Secrets (`restart` on the view): only restarting HeyGM, on the first
- * mate's computer named as `there` when the window is on another one.
+ * Secrets (`restart` on the view): only restarting HeyGM, on the
+ * GM's computer named as `there` when the window is on another one.
  */
 export function secretsRestartWords(there: string | null): string {
   return there === null
@@ -1251,7 +1251,7 @@ const NOT_KEPT_WORDS: Record<SecretDecisionNotKept, () => string> = {
 };
 
 /**
- * The approval card's own words (INF-1690's plan, piece 2): its title names the
+ * The approval card's own words (a plan, piece 2): its title names the
  * secrets and who asks, its body says who asks, what runs and why, and its
  * answers include the two decisions a person can save.
  */
@@ -1261,7 +1261,7 @@ export const SECRET_APPROVAL_CARD_WORDS = {
     task ? m.secretsApprovalTitleTask({ secrets, task }) : m.secretsApprovalTitleApp({ secrets }),
   /**
    * A program's run names the program, which receives the secrets; the task
-   * stays in the line above the title (INF-7339's plan).
+   * stays in the line above the title (a plan).
    */
   titleProgram: (names: readonly string[], program: string) =>
     names.length === 1
@@ -1294,9 +1294,9 @@ export const SECRET_APPROVAL_CARD_WORDS = {
   get request() {
     return m.secretsApprovalRequest();
   },
-  /** The reason row's label: the crewmate's when a task asked, otherwise its own. */
+  /** The reason row's label: the helper's when a task asked, otherwise its own. */
   reason: (task: string | null) =>
-    task ? m.secretsApprovalReasonCrewmate() : m.secretsApprovalReason(),
+    task ? m.secretsApprovalReasonHelper() : m.secretsApprovalReason(),
   /** One line per allow button, beside its label, saying what that button covers. */
   get once() {
     return m.secretsApprovalOnce();
@@ -1401,7 +1401,7 @@ export function secretProgramName(path: string): string {
 
 /**
  * The secrets an approval card's title names, in the person's language:
- * one or two by name, more by count (`secretsNamed` is the English the crew reads).
+ * one or two by name, more by count (`secretsNamed` is the English the studio reads).
  */
 export function secretsNamedWords(names: readonly string[]): string {
   if (names.length > 2) return m.secretsApprovalNamedMany({ count: names.length });
@@ -1418,7 +1418,7 @@ export function secretsNamedWords(names: readonly string[]): string {
  * Mac or Windows PC window reads the same name to sign every ticked row at
  * once, or, from an older home, the oldest ticked row.
  */
-export const SECRET_ROW_FIELD = "inf-secret-allow-";
+export const SECRET_ROW_FIELD = "gm-secret-allow-";
 /** The id every use card starts with (`UseCards` in src/core/secrets/useCards.ts). */
 export const SECRET_USE_CARD = "card-secrets-use-";
 /** The id every code card for setting up an approving device starts with, then its device (`SecretEnrollments`). */
@@ -1522,7 +1522,7 @@ export const SECRET_ROWS_WORDS = {
 
 /**
  * The checked facts under an approval card's "Everything that was checked",
- * one line each (docs/secrets.md, "The crew's pre-check"): what was checked
+ * one line each (docs/secrets.md, "The studio's pre-check"): what was checked
  * on the left, what it was checked to be on the right, in words, with a
  * fingerprint's first characters where a file was bound by its content.
  */
@@ -1576,7 +1576,7 @@ export const SECRET_CHECKED_WORDS = {
 /** The words of the questions Settings asks on a row (`secretQuestionSchema`), and what each answer reports. */
 export const SECRET_QUESTION_WORDS = {
   forgetTitle: (name: string) => `Forget the ${name} secret?`,
-  /** `home` names the first mate's computer when the question shows in a window on another one. */
+  /** `home` names the GM's computer when the question shows in a window on another one. */
   forgetLines: (home?: string) => [
     home
       ? m.settingsSecretsForgetRemovesThere({ mac: home })
@@ -1615,7 +1615,7 @@ export const SAVED_DECISION_WORDS = {
 export { SECRET_USE_ANSWERS, type SecretUseAnswer, secretUseAnswerOf } from "./secretUseAnswer.ts";
 
 /**
- * One secret an agent asked the captain to keep (docs/secrets.md, "Asking to
+ * One secret an agent asked the person to keep (docs/secrets.md, "Asking to
  * keep a secret"): a name, an optional place, and the kept secret it
  * replaces with the version the card named. Never a value.
  */
@@ -1661,7 +1661,7 @@ export function secretKeepFields(card: {
 }
 
 /**
- * The window's Keep on an ask card (`inf:secrets:keep`): its pass and one
+ * The window's Keep on an ask card (`gm:secrets:keep`): its pass and one
  * value per field. The values go straight to the protected owner and are
  * zero-filled there; nothing records them.
  */
@@ -1678,7 +1678,7 @@ export const secretKeepSchema = z.strictObject({
 export type SecretKeep = z.infer<typeof secretKeepSchema>;
 
 /**
- * The ask card's own words (INF-4239, direction A; INF-5516's plan): Add
+ * The ask card's own words (a plan): Add
  * and Save, never Keep, in the person's language. Its title names the
  * secrets alone; who asks is said under the reason.
  */
@@ -1699,19 +1699,18 @@ export const SECRET_ASK_CARD_WORDS = {
       : m.secretsAskTitleOne({ name: first });
   },
   /** Under the reason: who wrote it, the task by its title. */
-  asked: (task: string | null) =>
-    task ? m.secretsAskAskedTask({ task }) : m.secretsAskAskedFirstMate(),
+  asked: (task: string | null) => (task ? m.secretsAskAskedTask({ task }) : m.secretsAskAskedGm()),
   /** The heading over the asker's how-to. */
   how: (many: boolean) => (many ? m.secretsAskHowMany() : m.secretsAskHowOne()),
   /** Under the how-to: who wrote it, and to check each address. */
-  by: (task: string | null) => (task ? m.secretsAskByCrewmate() : m.secretsAskByFirstMate()),
+  by: (task: string | null) => (task ? m.secretsAskByHelper() : m.secretsAskByGm()),
   /** Beside a field's name: the place it is saved under, and the version it replaces. */
   place: (place: string) => m.secretsAskPlace({ place }),
   replaces: (version: number) => m.secretsAskReplaces({ version: formatNumber(version) }),
   get placeholder() {
     return m.secretsAskPlaceholder();
   },
-  /** Under the fields: where each value goes, and what the crew gets. */
+  /** Under the fields: where each value goes, and what the studio gets. */
   note: (many: boolean) => (many ? m.secretsAskNoteMany() : m.secretsAskNoteOne()),
   /** The fields' group, for screen readers. */
   get fields() {
@@ -1766,8 +1765,8 @@ export const SECRET_ASK_CARD_WORDS = {
           button: m.secretsAskCheckAgain(),
         },
   /**
-   * The card's notice in place of Unlock or Set up keyring where the first
-   * mate's computer has no screen for the store's prompt.
+   * The card's notice in place of Unlock or Set up keyring where the
+   * GM's computer has no screen for the store's prompt.
    */
   noScreen: (computer: string) => m.secretsAskNoScreen({ computer }),
   /** What to do after an Unlock that left storage locked, on the card and in Settings. */

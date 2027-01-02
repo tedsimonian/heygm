@@ -31,7 +31,7 @@ import {
   tabTargetOf,
   tabTaskOf,
 } from "../cards/taskTabs";
-import { crewRoster } from "../character/crew/crewSignal";
+import { studioRoster } from "../character/studio/studioSignal";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { focusWithRing } from "../design/focus";
 import { openGamePath } from "../game/gamePathStore";
@@ -152,13 +152,13 @@ function toTab(command: TabCommand): void {
   const entry = shownEntry(shell);
   if (entry && !isHeldEntry(entry)) {
     // A card about a task: its tab opens in front of the card, which Hide
-    // returns to (INF-358); the refusal already said when it cannot.
+    // returns to; the refusal already said when it cannot.
     const task = cardTaskOf(entry);
     const wanted = tabKindOf(command);
     if (!task || !wanted) return;
     const from = { cardId: entry.id };
     if (isRecordView(wanted)) shell.openRecord(task.id, from, wanted);
-    else if (wanted === "crewmate") shell.openCrewmateView(task.id, from);
+    else if (wanted === "helper") shell.openHelperView(task.id, from);
     else shell.openBrowserView(task.id, from);
     return;
   }
@@ -253,7 +253,7 @@ function editTags(): void {
   toShownPart(editTagsButton, (button) => button.click());
 }
 
-/** The shown card's jump down in its thread, while the captain reads above its foot. */
+/** The shown card's jump down in its thread, while the person reads above its foot. */
 const threadJumpButton = (entryId: string) => shownPart(entryId, "[data-thread-jump]");
 
 /** The shown card's sound strip's Play or Pause (docs/card-authoring.md, "Sound clips"). */
@@ -275,7 +275,7 @@ function litListRowPart(entryId: string, selector: string): HTMLElement | null {
   return part && available(part) ? part : null;
 }
 
-/** The shown decision's way to say no (INF-3108): the app's Decline or the author's own. */
+/** The shown decision's way to say no: the app's Decline or the author's own. */
 const declineButton = (entryId: string) =>
   shownPart(entryId, `${CARD_BUTTONS} button[data-card-declines]:not(:disabled)`);
 
@@ -283,20 +283,20 @@ const declineButton = (entryId: string) =>
 const replyField = (cardId: string) =>
   shownPart(cardId, `[data-card-reply="${CSS.escape(cardId)}"] textarea`) ??
   shownPart(cardId, "[data-browser-request] [data-card-reply] textarea") ??
-  shownPart(cardId, "[data-browser-crew] [data-crew-composer] textarea");
+  shownPart(cardId, "[data-browser-studio] [data-studio-composer] textarea");
 
 /** The request folded to its latest line under a shown browser's page. */
 const foldedRequest = (entryId: string) =>
-  shownPart(entryId, "[data-browser-request-folded], [data-browser-crew-folded]");
+  shownPart(entryId, "[data-browser-request-folded], [data-browser-studio-folded]");
 
 /** The Chat of a card whose thread opens before its field (an ask to keep a secret). */
 const chatOpens = (entryId: string) => shownPart(entryId, "[data-card-chat-opens]");
 
-/** The shown browser's page, while the captain holds it and it takes his keys. */
+/** The shown browser's page, while the person holds it and it takes his keys. */
 const browserPage = (entryId: string) =>
-  shownPart(entryId, '[data-browser-page][data-browser-input="captain"]');
+  shownPart(entryId, '[data-browser-page][data-browser-input="person"]');
 
-/** The shown browser's address field, while the captain holds its page and may type there. */
+/** The shown browser's address field, while the person holds its page and may type there. */
 const browserAddress = (entryId: string) =>
   shownPart(entryId, "[data-browser-address] input:not([readonly])");
 
@@ -505,12 +505,12 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "regions.right": (via) => {
     if (moveToRegionToward("right") && via === "key") noteNativeFocusPress();
   },
-  "computers.previous": () => crewRoster().setPage(crewRoster().page - 1),
-  "crew.browse": () => window.dispatchEvent(new Event("inf:browse-crew")),
-  "computers.next": () => crewRoster().setPage(crewRoster().page + 1),
+  "computers.previous": () => studioRoster().setPage(studioRoster().page - 1),
+  "studio.browse": () => window.dispatchEvent(new Event("gm:browse-studio")),
+  "computers.next": () => studioRoster().setPage(studioRoster().page + 1),
   "project-focus.open": () => projectFocus.askOpen(),
   "project-focus.clear": () => projectFocus.pick(null),
-  "first-mates.open": () => useShellStore.setState({ firstMatesOpen: true }),
+  "gms.open": () => useShellStore.setState({ gmsOpen: true }),
   "cards.go-to": () => openCommandSearch("cards"),
   "game.open": () => openGamePath(),
   "settings.find": () => openCommandSearch("settings"),
@@ -530,7 +530,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "views.left": () => stepView(-1),
   "views.right": () => stepView(1),
   "cards.minimize": () => onShownCard((stage) => stage.minimize?.()),
-  // INF-4002: every entry aside, or on an empty stage every card put aside back.
+  // Every entry aside, or on an empty stage every card put aside back.
   "cards.minimize-all": () => {
     const shell = useShellStore.getState();
     if (shownEntry(shell)) shell.putEveryCardAside();
@@ -558,7 +558,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.select-words": () => selectCardWords(),
   "cards.next-revision": () =>
     toShownPart(cardBody, (body) =>
-      body.dispatchEvent(new Event("fm-next-revision", { bubbles: true })),
+      body.dispatchEvent(new Event("gm-next-revision", { bubbles: true })),
     ),
   "cards.next-question": () => {
     if (!stepCardCursorQuestion(1)) toShownPart(cardBody, (body) => askQuestionStep(body, 1));
@@ -592,7 +592,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.show-cards": () => toTab("cards.show-cards"),
   "cards.show-files": () => toTab("cards.show-files"),
   "cards.show-activity": () => toTab("cards.show-activity"),
-  "cards.show-crewmate": () => toTab("cards.show-crewmate"),
+  "cards.show-helper": () => toTab("cards.show-helper"),
   "browser.control": () => toShownPart(browserControlButton, (button) => button.click()),
   "browser.page": () => toShownPart(browserPage, (page) => focusWithRing(page)),
   // Focus selects the whole address, so typing or pasting replaces it.
@@ -638,7 +638,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     void updateLater();
   },
   // Settings' version page, with focus on Check for updates, which it presses.
-  // On a window that controls another, the first mate's computer's release source is the one read.
+  // On a window that controls another, the GM's computer's release source is the one read.
   "updates.check": () => {
     if (homeLeads(useShellStore.getState().thisMac)) {
       openSettingsAt("version", HOME_UPDATE_CHECK);
@@ -648,7 +648,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     openSettingsAt("version", UPDATE_CHECK);
     void checkForUpdates();
   },
-  // Settings' version page, with focus on the first mate's computer's update row.
+  // Settings' version page, with focus on the GM's computer's update row.
   "updates.home": () => openSettingsAt("version", HOME_UPDATE_ROW),
   "whats-new.show": () => showReleaseNote(null),
   // Home, with /feedback started in the message box for the person's words.
@@ -660,10 +660,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   },
   "call.toggle": () => {
     if (anyCallOn()) endCall();
-    else callFirstMate();
+    else callGm();
   },
   "call.mute": () => toggleMute(),
-  "firstmate.reply": () => {
+  "gm.reply": () => {
     const s = useShellStore.getState();
     if (s.view !== "home") s.setView("home");
     s.showView("conversation");
@@ -686,7 +686,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
       console.warn("[heygm] Pause all automations did not run:", error);
     });
   },
-  // The first mate's recheck: a card paused on a spent allowance says it checks.
+  // The GM's recheck: a card paused on a spent allowance says it checks.
   "allowance.recheck": () => {
     void window.heygm.quota.refresh().catch(() => {});
   },
@@ -768,9 +768,9 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     const s = useShellStore.getState();
     s.setPrivateDetailsShown(!s.privateDetailsShown);
   },
-  "crew-grouping.computer": () => useShellStore.getState().setCrewGrouping("computer"),
-  "crew-grouping.project": () => useShellStore.getState().setCrewGrouping("project"),
-  "crew-grouping.none": () => useShellStore.getState().setCrewGrouping("none"),
+  "studio-grouping.computer": () => useShellStore.getState().setStudioGrouping("computer"),
+  "studio-grouping.project": () => useShellStore.getState().setStudioGrouping("project"),
+  "studio-grouping.none": () => useShellStore.getState().setStudioGrouping("none"),
   // The other unit, saved by the core, seen in Usage.
   "usage.unit": () => {
     const s = useShellStore.getState();
@@ -792,7 +792,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
  * focus on the first `place` there once the section draws it. A window that
  * paints late draws it many frames on, after a person may already have
  * pressed into the section: focus they moved there since stays where they
- * put it (INF-963).
+ * put it.
  */
 function openSettingsAt(
   section: string,
@@ -813,14 +813,14 @@ function openSettingsAt(
 }
 
 /** Usage's Choose models: Settings' page of models, at its first control, or, with no account to list models from, the GM's own model. */
-export function openCrewModels(): void {
+export function openStudioModels(): void {
   void window.heygm.accounts
     .list()
     .catch(() => [])
     .then((accounts) =>
       accounts.length > 0
-        ? openSettingsAt("models", "#fm-subs-models-panel button:not([disabled])")
-        : openSettingsAt("ai", '[data-setting="firstmate-model"] select:enabled'),
+        ? openSettingsAt("models", "#gm-subs-models-panel button:not([disabled])")
+        : openSettingsAt("ai", '[data-setting="gm-model"] select:enabled'),
     );
 }
 
@@ -917,11 +917,11 @@ export function openLiveVoiceKey(): void {
 }
 
 /**
- * Every way to call the first mate ends here, so none starts a call beside a
+ * Every way to call the GM ends here, so none starts a call beside a
  * recording, whose own key the call would take. With no live voice model
  * picked yet, Settings opens where one is picked.
  */
-export function callFirstMate(): void {
+export function callGm(): void {
   if (callRefusal(useShellStore.getState()) !== null) return;
   // The card overlay opens neither Settings nor a question of macOS over the game.
   if (isCardOverlayPage()) {
@@ -1016,7 +1016,7 @@ function windowFacts(s: ShellState): WindowFacts {
     })(),
     ...(() => {
       const thisMac = useShellStore.getState().thisMac;
-      // A window that controls another acts on the first mate's computer's update.
+      // A window that controls another acts on the GM's computer's update.
       if (!homeLeads(thisMac))
         return {
           updateAvailable: useUpdateState.getState().status?.updateAvailable ?? false,
@@ -1032,9 +1032,9 @@ function windowFacts(s: ShellState): WindowFacts {
     })(),
     savingForUpdate: savingForUpdate(useUpdateState.getState().status),
     computers: {
-      page: crewRoster().page,
-      pages: crewRoster().pages,
-      byProject: crewRoster().byProject,
+      page: studioRoster().page,
+      pages: studioRoster().pages,
+      byProject: studioRoster().byProject,
     },
     projectFocus: { shown: projectFocus.state().shown, focus: projectFocus.state().focus },
     panelCommand: (id, recording) => panelCommandRefusal(pluginHost, id, recording),
@@ -1054,7 +1054,7 @@ export function windowCommandRefusal(
 }
 
 /**
- * How long a panel's card takes focus whatever the captain pressed since it
+ * How long a panel's card takes focus whatever the person pressed since it
  * was put up, in frames (about two seconds): a key pressed right after the
  * one that opened the board is meant for the board.
  */
@@ -1071,10 +1071,10 @@ const PANEL_PAGE_STOPPED = "[data-frame-mount-failed], [data-frame-mount-unrespo
  * for it (stage/CardLayer.tsx). So the move waits for the card, not for a
  * time, because the page's own script cannot take focus (FRAME_ALLOW).
  *
- * Once the captain pages away or opens command search, the pending move is
+ * Once the person pages away or opens command search, the pending move is
  * forgotten, even if that card comes to the front again before it draws.
  * Past PANEL_CARD_PROMPT_FRAMES any press begun since forgets it too, as for
- * a card the captain pointed at (./presses.ts): by then they may be writing
+ * a card the person pointed at (./presses.ts): by then they may be writing
  * in the main message.
  */
 export function focusPanelCard(entryId: string): void {
@@ -1099,7 +1099,7 @@ export function focusPanelCard(entryId: string): void {
         s.view !== "home" ||
         pressesSoFar() !== since ||
         (entry !== null && entry.querySelector(PANEL_PAGE_STOPPED) !== null);
-    // Finish the wait without entering a card the captain moved on from.
+    // Finish the wait without entering a card the person moved on from.
     if (forgotten) return true;
     if (entry === null || !available(entry) || entry.style.opacity === "0") return false;
     // The card's view loads the first time one is shown and draws nothing

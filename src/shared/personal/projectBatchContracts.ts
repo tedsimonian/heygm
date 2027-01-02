@@ -38,11 +38,11 @@ export type PanelBatchRepo = {
   gap: number | null;
   /** When the next batch may form under the gap, or null for at once. */
   nextBatchAt: number | null;
-  /** When the captain paused new batches, or null while they form; absent from a home before batch controls. */
+  /** When the person paused new batches, or null while they form; absent from a home before batch controls. */
   paused?: number | null;
   /** Since when a Start now waits for its batch to open; absent with none, or from an older home. */
   starting?: number;
-  /** The last Start now, when it started no batch, and why in the captain's language. */
+  /** The last Start now, when it started no batch, and why in the person's language. */
   startFailed?: { at: number; reason: string };
   /** Waiting-line practice ran against a verified snapshot of the currently held batch. */
   practiceOnHeld?: boolean;
@@ -93,7 +93,7 @@ export type PanelBatchRepo = {
     /** The declared fixes for its hold, by key. */
     fixKeys: string[];
     /**
-     * Ready to merge, the members whose crewmates have not yet answered your newer words, each
+     * Ready to merge, the members whose helpers have not yet answered your newer words, each
      * since the batch first waited for it; absent with none, and from an older home.
      */
     waits?: (PanelBatchTask & { since: number })[];
@@ -149,7 +149,7 @@ export type PanelBatchRepo = {
     formed: number;
     ended: number;
     outcome: "merged" | "closed";
-    /** Closed by the captain's Stop. */
+    /** Closed by the person's Stop. */
     stopped?: boolean;
     /** How many times it was held. */
     holds: number;

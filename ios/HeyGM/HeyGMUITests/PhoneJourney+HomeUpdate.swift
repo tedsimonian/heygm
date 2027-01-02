@@ -1,11 +1,11 @@
 import XCTest
 
-/// The talk-drafts part's steps on the first mate's computer's update (scripts/phone-test-plan.ts).
+/// The talk-drafts part's steps on the GM's computer's update (scripts/phone-test-plan.ts).
 extension PhoneJourney {
-    /// INF-14651's plan, part 2 (docs/ios.md, "Updating the computer"): the line under the message box and the
+    /// A plan, part 2 (docs/ios.md, "Updating the computer"): the line under the message box and the
     /// computer's row say "Version … is available. Checked 3h ago.", Check for updates sits beside Update and asks the
     /// computer, a failed check keeps the known update, and Update confirms with counts in the open and the names in a
-    /// closed list (the captain: "this gigantic text blob is bad UX that needs improvement"), with 0, 1, 3 and 25 running tasks.
+    /// closed list (the person: "this gigantic text blob is bad UX that needs improvement"), with 0, 1, 3 and 25 running tasks.
     func homeUpdateChecks() async throws {
         let available = "Version 0.7.2-alpha.590 is available. Checked 3h ago."
         _ = try await home("home-update", body: homeUpdateFixture(tasks: 1, checkedAgo: 3 * 3600))
@@ -25,7 +25,7 @@ extension PhoneJourney {
             XCTAssertEqual(app.staticTexts["home-update-confirm-title"].label, "Update Test Mac mini to 0.7.2-alpha.590?")
             let lines = app.descendants(matching: .any).matching(identifier: "home-update-stops-line").allElementsBoundByIndex.map(\.label)
             XCTAssertEqual(lines.first.map { $0.replacingOccurrences(of: "•, ", with: "").replacingOccurrences(of: "• ", with: "") },
-                           count == 0 ? "No crewmate is running work there now."
+                           count == 0 ? "No helper is running work there now."
                                : count == 1 ? "1 running task finishes what it is running, for up to 2 minutes, then carries on after the restart."
                                : "\(count) running tasks finish what they are running, for up to 2 minutes, then carry on after the restart.",
                            lines.joined(separator: " | "))
@@ -61,7 +61,7 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "Version 0.7.2-alpha.590 is available. Checked just now."),
                                              object: status, timeout: 20), .completed, app.debugDescription)
         let checked = try await home("home-update-state", method: "GET")
-        XCTAssertEqual((checked["asks"] as? [String] ?? []).filter { $0 != "inf:home-update:status" }, ["inf:home-update:check"], "\(checked)")
+        XCTAssertEqual((checked["asks"] as? [String] ?? []).filter { $0 != "gm:home-update:status" }, ["gm:home-update:check"], "\(checked)")
         picture("home-update-checked")
         // The release source cannot be reached: the check's answer keeps the checkedAt the phone read, so it failed.
         _ = try await home("home-update", body: homeUpdateFixture(tasks: 1, checkedAgo: 3 * 3600, checkFails: true))
@@ -72,10 +72,10 @@ extension PhoneJourney {
                                                          "Updates could not be checked on Test Mac mini. Version 0.7.2-alpha.590 is still available."),
                                              object: status, timeout: 20), .completed, app.debugDescription)
         let asked = try await home("home-update-state", method: "GET")
-        XCTAssertTrue((asked["asks"] as? [String] ?? []).contains("inf:home-update:check"), "\(asked)")
+        XCTAssertTrue((asked["asks"] as? [String] ?? []).contains("gm:home-update:check"), "\(asked)")
         XCTAssertTrue(app.buttons["home-update"].exists, "A failed check keeps Update")
         picture("home-update-check-failed")
-        // The captain's choice on the saving line: while the computer saves work, the row counts the tasks it waits on
+        // The person's choice on the saving line: while the computer saves work, the row counts the tasks it waits on
         // and keeps their names closed under Running tasks.
         _ = try await home("home-update", body: homeUpdateFixture(tasks: 3, checkedAgo: 3 * 3600, saving: true))
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@",
@@ -96,7 +96,7 @@ extension PhoneJourney {
     /// The computer's answer as src/shared/homeUpdate.ts shapes it: a newer version offered, `tasks` running tasks whose
     /// work finishes first, seven background jobs of two of them, and two computers that follow by themselves.
     /// `checkFails` marks the release source unreachable (tests/helpers/phoneHome.ts).
-    /// `saving` puts the computer at saving its crew's work, waiting on those tasks.
+    /// `saving` puts the computer at saving its studio's work, waiting on those tasks.
     func homeUpdateFixture(tasks count: Int, checkedAgo seconds: Double, checkFails: Bool = false, saving: Bool = false) -> String {
         let tasks = Array(Self.runningTasks().prefix(count))
         let jobsBy: [[String: Any]] = count == 0 ? [] : [["task": tasks[0], "jobs": 4]] + (count > 1 ? [["task": tasks[1], "jobs": 3]] : [])
@@ -115,7 +115,7 @@ extension PhoneJourney {
         return String(decoding: data, as: UTF8.self)
     }
 
-    /// Running tasks' titles as a busy first mate's computer lists them: two long ones, then short ones, since the test
+    /// Running tasks' titles as a busy GM's computer lists them: two long ones, then short ones, since the test
     /// home takes a control request of at most 1024 bytes (tests/helpers/phoneControlBody.ts) and 25 titles must fit.
     /// A function, not a stored property: scripts/affected-phone.ts reads a stored property as global setup and then
     /// selects every phone part for any wait helper edit.

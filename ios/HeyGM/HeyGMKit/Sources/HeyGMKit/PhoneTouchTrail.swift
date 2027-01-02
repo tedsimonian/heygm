@@ -1,6 +1,6 @@
 import Foundation
 
-/// INF-5408: one finger's way across a card swipe, read from every sample its touch carried. The app can hear a swipe
+/// One finger's way across a card swipe, read from every sample its touch carried. The app can hear a swipe
 /// late: a busy main thread hands it the whole swipe in one event, and a system that hands the touch over late begins the
 /// pan after the finger has moved. Neither when the app heard a move nor where the pan began says when the finger moved or
 /// how far it went; the samples' own places and times do.

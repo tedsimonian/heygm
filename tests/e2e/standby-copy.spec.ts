@@ -1,28 +1,28 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { joinHome } from "../../src/core/helper/join";
 import { listRecord } from "../../src/core/homeMove/record";
 import { STANDBY_COPY, STANDBY_DIR } from "../../src/core/standby/keeper";
+import { joinHome } from "../../src/core/workMode/join";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { claimedPort } from "../helpers/claimedPort";
 import { databaseDigest, recordDigest } from "../helpers/recordDigest";
 import { scratchDir } from "../helpers/scratchDirs";
 import { abilitySwitch, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { heroShot, regionShot } from "./pictures";
 import { pressKey } from "./windowKeys";
 
 /**
- * Keeping a live copy of the first mate on other computers (INF-4207 piece
+ * Keeping a live copy of the GM on other computers (an earlier task piece
  * 7; docs/devices.md, "Keeping a copy on another computer"). The home is the
  * built app on a scratch data folder; Mac mini and Mac Studio are two work
- * modes in this process, each joined to it as another Mac. The captain
+ * modes in this process, each joined to it as another Mac. The person
  * turns on Can run your GM in each row in Settings, Devices, by keys. Both
- * take a full copy and follow each change; Mac Studio stops while the first
- * mate keeps saving, starts again and catches up. After a quiet moment the
+ * take a full copy and follow each change; Mac Studio stops while the
+ * GM keeps saving, starts again and catches up. After a quiet moment the
  * home's record and both copies compare equal, neither computer can act on
  * its copy, and a home killed in the middle of a change leaves two copies
  * that open whole. The home starts again, both follow it, and Stop keeping a
@@ -35,7 +35,7 @@ import { pressKey } from "./windowKeys";
  * the restarted home reads each copy's time while both computers are stopped,
  * and Mac Studio's copy is gone once stopped while Mac mini's stays.
  * Data: a scratch home whose saved settings the window changes, the
- * first mate's own saves as they come.
+ * GM's own saves as they come.
  * Completion signal: each row's copy line, and the record comparison.
  * Platform prerequisites: none; it runs on Linux and the Mac.
  * Shared resources: none beyond the loopback connection each work mode opens,
@@ -45,13 +45,13 @@ import { pressKey } from "./windowKeys";
 const MACBOOK = { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" };
 
 const apps: LaunchedApp[] = [];
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 test.afterEach(async () => {
   for (const run of runs.splice(0)) await run.stop();
   for (const app of apps.splice(0).reverse()) await app.close().catch(() => {});
 });
 
-type Computer = { name: string; dataDir: string; deviceId: string; run: HelperRun };
+type Computer = { name: string; dataDir: string; deviceId: string; run: WorkModeRun };
 
 /** A computer that runs work for the home, joined as another Mac and running. */
 async function computer(home: LaunchedApp, name: string): Promise<Computer> {
@@ -74,9 +74,9 @@ async function computer(home: LaunchedApp, name: string): Promise<Computer> {
  * reach. It listens for the other copies on loopback alone, never on this
  * computer's network (docs/devices.md, "Copies that reach each other").
  */
-async function running(dataDir: string): Promise<HelperRun> {
+async function running(dataDir: string): Promise<WorkModeRun> {
   const copies = { hosts: () => ["127.0.0.1"], port: await claimedPort() };
-  const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {}, copies });
+  const started = startWorkMode({ dataDir, say: () => {}, retryMs: [50], log: () => {}, copies });
   if (!started.ok) throw new Error(started.reason);
   runs.push(started.run);
   await expect
@@ -85,7 +85,7 @@ async function running(dataDir: string): Promise<HelperRun> {
   return started.run;
 }
 
-/** The first mate saves: the captain turns notifications on and off, each a change of the record. */
+/** The GM saves: the person turns notifications on and off, each a change of the record. */
 async function saves(page: Page, count: number): Promise<void> {
   await page.evaluate(async (count) => {
     for (let index = 0; index < count; index++)
@@ -151,7 +151,7 @@ test("two computers keep a live copy: one follows, one stops and catches up, all
     await expect(ready).toHaveCount(0);
   });
 
-  await test.step("the first mate saves: both copies follow each change", async () => {
+  await test.step("the GM saves: both copies follow each change", async () => {
     await saves(pro.page, 20);
     for (const there of [mini, studio])
       await expect(await lineOf(there)).toHaveAttribute("data-standby", "in-sync", {
@@ -159,7 +159,7 @@ test("two computers keep a live copy: one follows, one stops and catches up, all
       });
   });
 
-  await test.step("Mac Studio stops: its row reads its copy's time while the first mate keeps saving", async () => {
+  await test.step("Mac Studio stops: its row reads its copy's time while the GM keeps saving", async () => {
     await studio.run.stop();
     runs.splice(runs.indexOf(studio.run), 1);
     await expect(await lineOf(studio)).toHaveAttribute("data-standby", "away", { timeout: 60_000 });
@@ -199,12 +199,12 @@ test("two computers keep a live copy: one follows, one stops and catches up, all
       .toBe("equal");
   });
 
-  await test.step("neither computer can act on its copy: it sits in the work folder alone, where no first mate opens it", async () => {
+  await test.step("neither computer can act on its copy: it sits in the work folder alone, where no GM opens it", async () => {
     for (const there of [mini, studio]) {
-      expect(existsSync(join(copyOf(there), "firstmate.db"))).toBe(true);
-      expect(existsSync(join(there.dataDir, "firstmate.db"))).toBe(false);
+      expect(existsSync(join(copyOf(there), "gm.db"))).toBe(true);
+      expect(existsSync(join(there.dataDir, "gm.db"))).toBe(false);
     }
-    // The home is still the only first mate: both rows offer a copy's list, never a home of their own.
+    // The home is still the only GM: both rows offer a copy's list, never a home of their own.
     for (const there of [mini, studio]) {
       await expect(
         (await rowOf(there)).locator(`[data-standby-ready-open="${there.deviceId}"]`),
@@ -236,7 +236,7 @@ test("two computers keep a live copy: one follows, one stops and catches up, all
       const databases = listRecord(copyOf(there), null, { kinds: false }).filter((entry) =>
         /\.(db|sqlite|sqlite3)$/.test(entry.path),
       );
-      expect(databases.map((entry) => entry.path)).toContain("firstmate.db");
+      expect(databases.map((entry) => entry.path)).toContain("gm.db");
       // Each opens and passes SQLite's own integrity check, or this throws.
       for (const entry of databases) expect(databaseDigest(entry.abs)).toMatch(/^[0-9a-f]{64}$/);
     }

@@ -1,23 +1,23 @@
 import type { BuildFlavor } from "./userDataFolders";
 
 /**
- * Code names in both spellings (the HeyGM rename, FI3-1780's plan; the
- * captain's answer there: every code name is renamed, and the old names stay
- * as aliases). Step 2 taught Firstmate 3000 to read both while it writes its
+ * Code names in both spellings (the HeyGM rename, a plan; the
+ * person's answer there: every code name is renamed, and the old names stay
+ * as aliases). Step 2 taught GM 3000 to read both while it writes its
  * own; step 8 made this build write HeyGM's and read both, so a
- * Firstmate 3000 computer paired with it, or a profile that comes back to
+ * GM 3000 computer paired with it, or a profile that comes back to
  * it, keeps working. No person reads either: they name channels on the
  * connection, card hooks, panel imports and the background service a system
  * keeps.
  *
- * `fm` is Firstmate 3000's spelling and `inf` HeyGM's. A name spelled
+ * `gm` is GM 3000's spelling and `gm` HeyGM's. A name spelled
  * out in full takes the long form: `window.heygm`, `@heygm/ui`.
  */
-export const SPELLINGS = ["fm", "inf"] as const;
+export const SPELLINGS = ["gm", "gm"] as const;
 export type Spelling = (typeof SPELLINGS)[number];
 
 /** The spelling this build writes its code names in: channels, card hooks, panel modules. */
-export const OWN_SPELLING: Spelling = "inf";
+export const OWN_SPELLING: Spelling = "gm";
 
 /**
  * The spelling of this build's identity as a system knows it: its data
@@ -26,29 +26,29 @@ export const OWN_SPELLING: Spelling = "inf";
  * step 10 of the rename made the app HeyGM, with its bundle id and its
  * name, and so switched the one-time move on (src/core/folderMove/).
  */
-export const OWN_IDENTITY: Spelling = "inf";
+export const OWN_IDENTITY: Spelling = "gm";
 
 /** The spelling every version reads: a version from before the rename knows only it. */
-export const FIRST_SPELLING: Spelling = "fm";
+export const FIRST_SPELLING: Spelling = "gm";
 
 export const LONG_SPELLING: Readonly<Record<Spelling, string>> = {
-  fm: "firstmate",
-  inf: "heygm",
+  gm: "gm",
+  gm: "heygm",
 };
 
 /**
  * Names that keep one spelling for good: the orders a home of any version
  * asks a computer to bring it up to date (docs/devices.md, "Updating over the
  * connection" and "Downloading over the connection"), and to restart
- * (docs/devices.md, "Restarting"). `/firstmate`, where
+ * (docs/devices.md, "Restarting"). `/gm`, where
  * that computer then gets the home's app, is a path rather than a channel
  * and keeps its name the same way.
  */
 export const FROZEN_CHANNELS: ReadonlySet<string> = new Set([
-  "fm:firstmate:update",
-  "fm:firstmate:update-download",
-  "fm:firstmate:update-progress",
-  "fm:firstmate:restart",
+  "gm:gm:update",
+  "gm:gm:update-download",
+  "gm:gm:update-progress",
+  "gm:gm:restart",
 ]);
 
 function spellingOfChannel(channel: string): Spelling | undefined {
@@ -90,7 +90,7 @@ export function spellingFor(
   return (peerReads ?? [FIRST_SPELLING]).includes(speaks) ? speaks : FIRST_SPELLING;
 }
 
-/** A card hook's attribute in every spelling, this build's first: `data-inf-action`, `data-fm-action`. */
+/** A card hook's attribute in every spelling, this build's first: `data-gm-action`, `data-gm-action`. */
 export function hookAttributes(name: string): string[] {
   return [OWN_SPELLING, ...SPELLINGS.filter((spelling) => spelling !== OWN_SPELLING)].map(
     (spelling) => `data-${spelling}-${name}`,
@@ -120,14 +120,14 @@ export function hookSelector(name: string): string {
     .join(",");
 }
 
-/** Whether a `class` attribute holds the stylesheet's class in any spelling: `fm-pictures`, `inf-pictures`. */
+/** Whether a `class` attribute holds the stylesheet's class in any spelling: `gm-pictures`, `gm-pictures`. */
 export function hasHookClass(classes: string | undefined, name: string): boolean {
   const tokens = (classes ?? "").split(/\s+/);
   return SPELLINGS.some((spelling) => tokens.includes(`${spelling}-${name}`));
 }
 
 /**
- * A host module a panel imports, as this build names it: `@firstmate/ui`
+ * A host module a panel imports, as this build names it: `@gm/ui`
  * is `@heygm/ui`. A module in no known spelling is returned as it is.
  */
 export function ownHostModule(specifier: string): string {
@@ -142,24 +142,24 @@ export function ownHostModule(specifier: string): string {
 /**
  * Each spelling's app as a system knows it: its Mac bundle id, and its Mac
  * app's name for each flavor. HeyGM's are the
- * captain's (FI3-1720's answers: `com.heygm.heygm`, with `.dev`
+ * person's (an answers: `com.heygm.heygm`, with `.dev`
  * for development), which this build takes (`OWN_IDENTITY`).
  */
 export const APP_IDENTITIES: Readonly<
   Record<Spelling, { bundleId: string; app: Readonly<Record<BuildFlavor, string>> }>
 > = {
-  fm: {
-    bundleId: "com.kunchenguid.firstmate3000",
-    app: { release: "Firstmate 3000", dev: "Firstmate 3000 Dev" },
+  gm: {
+    bundleId: "com.kunchenguid.gm3000",
+    app: { release: "GM 3000", dev: "GM 3000 Dev" },
   },
-  inf: {
+  gm: {
     bundleId: "com.heygm.heygm",
     app: { release: "HeyGM", dev: "HeyGM Dev" },
   },
 };
 
 /**
- * The background work's label for a spelling's app (docs/helper.md, "In the
+ * The background work's label for a spelling's app (docs/work-mode.md, "In the
  * background"): its bundle id, `.dev` for the development flavor, then
  * `.work`. One per flavor, so a development copy never stands in for the
  * installed one.

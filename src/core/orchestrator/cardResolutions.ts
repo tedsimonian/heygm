@@ -9,7 +9,7 @@ import type { CardServiceHost } from "./cardStackTypes";
 /**
  * What a card's resolution does and records: its task's `card_resolved`, the
  * close of a decision or answer task it answered, a duplicate stamp, and the
- * reads of the captain's resolutions (`CardService`).
+ * reads of the person's resolutions (`CardService`).
  */
 export class CardResolutions {
   constructor(
@@ -24,7 +24,7 @@ export class CardResolutions {
   ) {}
 
   /**
-   * The captain confirmed a card repeats an earlier one (WI-14,
+   * The person confirmed a card repeats an earlier one (WI-14,
    * flag_duplicate): the label is stamped write-once, and a duplicate still
    * on the stack closes with resolution `duplicate` and one feed line. No
    * card and no setting: the label is data for the duplicate metric.
@@ -40,10 +40,10 @@ export class CardResolutions {
       if (result.status === "flagged" && open) {
         this.host.cardStore.resolve(open.id, "duplicate", undefined, {
           how: "duplicate",
-          by: "firstmate",
+          by: "gm",
         });
-        // The Firstmate's tool stamps the label the captain confirmed.
-        observation = this.evidence.noteExit(open, "firstmate", "tool", {
+        // The GM's tool stamps the label the person confirmed.
+        observation = this.evidence.noteExit(open, "gm", "tool", {
           reason: "duplicate",
           duplicateOf: input.duplicateOf,
           ...(input.note.trim() ? { note: input.note.trim() } : {}),
@@ -55,11 +55,11 @@ export class CardResolutions {
     if (result.status !== "flagged") return result;
     if (open) {
       this.seams.drop(open.id);
-      this.record(open, { how: "duplicate", action: "closed" }, "captain", undefined, observation);
+      this.record(open, { how: "duplicate", action: "closed" }, "person", undefined, observation);
       this.seams.scheduleBroadcast();
     }
     this.host.broadcastEvent({
-      type: "firstmate_note",
+      type: "gm_note",
       text: `Closed "${result.card.title}" as a duplicate of "${result.original.title}".`,
     });
     return result;
@@ -67,22 +67,22 @@ export class CardResolutions {
 
   /**
    * An explicit card resolution (P1): its task hears `card_resolved`,
-   * and a decision task the Firstmate raised without a task closes with it -
+   * and a decision task the GM raised without a task closes with it -
    * answered on a choice, Done, sign-off or settle, superseded when its
-   * author withdrew the card or the captain confirmed it a duplicate. Which
+   * author withdrew the card or the person confirmed it a duplicate. Which
    * of these it was is `resolved.how`, never the action's spelling: a
-   * declared id may equal one of the app's own ending names (INF-1898).
+   * declared id may equal one of the app's own ending names.
    *
-   * On an ANSWER task the captain's choice is also the CLOSE (Task B,
-   * captain F2 A): the card was the deliverable, and answering it closes
-   * the row `done/answered`, unless its crewmate declared the card
-   * `continues` (INF-1226). Explicit Done also receipts a marked saved
+   * On an ANSWER task the person's choice is also the CLOSE (Task B,
+   * person F2 A): the card was the deliverable, and answering it closes
+   * the row `done/answered`, unless its helper declared the card
+   * `continues`. Explicit Done also receipts a marked saved
    * answer. The corner never ends work: aside and saved-answer reads send
    * no author notification. Only an ordinary read or duplicate closure
    * reaches the live author, through the separate `tellCardClosed` path;
    * only the ordinary read acknowledges its note.
    * Returns whether it closed, because the click's ordinary round-trip to a
-   * still-running crewmate has nowhere to go once the task is closed.
+   * still-running helper has nowhere to go once the task is closed.
    * `observation` is the card evidence's record of the same resolution,
    * which the task's event names as that occurrence (its alias on
    * the unified timeline, docs/task-record.md).
@@ -100,7 +100,7 @@ export class CardResolutions {
   private answeredListener: ((card: Card, said: string | undefined) => void) | undefined;
 
   /**
-   * Hears each card the captain or its author answered, with the chosen button's words when the answer was a choice:
+   * Hears each card the person or its author answered, with the chosen button's words when the answer was a choice:
    * its card links close voting (docs/card-links.md, "Update, decide and end"). A withdrawal and a put-off answer
    * nothing, so it hears neither.
    */
@@ -111,7 +111,7 @@ export class CardResolutions {
   record(
     card: Card,
     resolved: CardResolved,
-    by: "captain" | "firstmate" | "crewmate" | "host" = "captain",
+    by: "person" | "gm" | "helper" | "host" = "person",
     answers?: CardAnswer[],
     observation?: string,
     carried?: ChoiceCarriedRecord,
@@ -132,13 +132,13 @@ export class CardResolutions {
       ...(carried ? { carried } : {}),
     };
     let closedAnswer = false;
-    if (card.taskId && tasks.get(card.taskId)?.delivery?.captainAction) {
+    if (card.taskId && tasks.get(card.taskId)?.delivery?.personAction) {
       // The required-action card's own Not now (`requiredActionCard.ts`).
-      if (how === "chose" && action === "defer") tasks.delivery.deferCaptainAction(card.taskId);
+      if (how === "chose" && action === "defer") tasks.delivery.deferPersonAction(card.taskId);
       tasks.capture.recordCardResolved(card.taskId, event);
       return false;
     }
-    // A put-off choice (INF-3846 piece 3) answers nothing yet: the host
+    // A put-off choice answers nothing yet: the host
     // keeps the card, so its task stays as it is and its row stays open.
     // Read from the chosen action itself, as `answerTaskResponse` reads it.
     const putOff =
@@ -146,7 +146,7 @@ export class CardResolutions {
       card.actions.some((entry) => entry.id === action && entry.until !== undefined);
     if (card.taskId && tasks.get(card.taskId)) {
       tasks.capture.recordCardResolved(card.taskId, event);
-      // This explicit resolution resynchronizes the captain gate, with
+      // This explicit resolution resynchronizes the person gate, with
       // the action as its timeline reason. A real gate change restarts the
       // idle clock; putting a card aside never enters this path.
       this.seams.syncGates(card);
@@ -178,32 +178,32 @@ export class CardResolutions {
         ...quiet,
       });
     }
-    this.host.broadcastCrewCounts();
+    this.host.broadcastStudioCounts();
     return closedAnswer;
   }
 
   /**
-   * The cards the captain resolved since `since`, newest first, at most
+   * The cards the person resolved since `since`, newest first, at most
    * `limit`: Got it or Done on a note, or their choice of one of the card's
    * own actions. Everything else that resolves a card - an emitter's
    * close_card reason, a duplicate stamp, a settled task retiring its cards -
-   * is the app or an agent, not the captain, whatever its row's spelling.
+   * is the app or an agent, not the person, whatever its row's spelling.
    */
-  captainResolutionsSince(since: number, limit: number): CardResolution[] {
-    return this.captainResolutionHeadsSince(since)
+  personResolutionsSince(since: number, limit: number): CardResolution[] {
+    return this.personResolutionHeadsSince(since)
       .slice(0, limit)
       .flatMap(({ cardId }) => this.resolutionOf(cardId) ?? []);
   }
 
   /**
-   * The captain's resolutions since `since`, newest first, each without its
-   * card's words: the one selection `captainResolutionsSince` reads too.
+   * The person's resolutions since `since`, newest first, each without its
+   * card's words: the one selection `personResolutionsSince` reads too.
    * `resolutionOf` reads one whole for a reader that shows it.
    */
-  captainResolutionHeadsSince(since: number): ResolutionHead[] {
+  personResolutionHeadsSince(since: number): ResolutionHead[] {
     return this.host.cardStore
       .resolutionHeadsSince(since)
-      .filter(({ ending, actions }) => byCaptain(ending, actions));
+      .filter(({ ending, actions }) => byPerson(ending, actions));
   }
 
   /** One resolved card whole, words and closing offer included. */
@@ -226,20 +226,20 @@ export class CardResolutions {
       1,
       ({ card, offer, ending }) =>
         (cardId === undefined || card.id === cardId) &&
-        byCaptain(ending, offer?.actions ?? card.actions, app),
+        byPerson(ending, offer?.actions ?? card.actions, app),
       taskId,
     )[0];
   }
 }
 
 /**
- * The captain's Got it or Done on a note, or their choice of one of
+ * The person's Got it or Done on a note, or their choice of one of
  * `actions`; with `app`, the app's choice too. Never an agent's choice or an
  * ending of the app's, whatever its row's spelling (`rowEnding`).
  */
-function byCaptain(ending: CardRowEnding, actions: Card["actions"], app = false): boolean {
+function byPerson(ending: CardRowEnding, actions: Card["actions"], app = false): boolean {
   return (
     readsNote(ending) ||
-    declaredChoice(ending, actions, app ? ["captain", "host"] : ["captain"]) !== undefined
+    declaredChoice(ending, actions, app ? ["person", "host"] : ["person"]) !== undefined
   );
 }

@@ -9,11 +9,11 @@ import { PrivateSites } from "./privateSites";
 
 /**
  * A page's own dialogs (docs/task-browser.md, "A page's dialog"), against the
- * stand-in host. Intent: INF-14662, where a site's Next opened
+ * stand-in host. Intent: Where a site's Next opened
  * `confirm('Are you sure you have reviewed all information?...')`, the
- * browser answered it Cancel, and the captain holding the page could not go
- * on to pay. While the captain holds the browser in a window that shows
- * dialogs, one waits for the captain's OK or Cancel; what a crewmate meets
+ * browser answered it Cancel, and the person holding the page could not go
+ * on to pay. While the person holds the browser in a window that shows
+ * dialogs, one waits for the person's OK or Cancel; what a helper meets
  * stays Cancel, as it was. The host's real protocol is driven by
  * src/main/host/chrome/chromeEngine.integration.test.ts, and the view by
  * tests/e2e/task-browser-dialogs.spec.ts.
@@ -32,59 +32,59 @@ const POINTER = {
   modifiers: 0,
 } as const;
 
-/** A browser on the site, held by the captain from a window that shows dialogs unless `shows` is false. */
+/** A browser on the site, held by the person from a window that shows dialogs unless `shows` is false. */
 async function held(options: { shows?: boolean } = {}) {
   const h = harness();
   const browser = h.browsers.forTask("t1");
   await browser.navigate({ url: URL });
   const page = h.pages[0] as FakePage;
   const handle = { session: h.browsers.session, generation: 1 };
-  h.browsers.captainAt("t1", true, options.shows !== false);
+  h.browsers.personAt("t1", true, options.shows !== false);
   expect(await h.browsers.takeControl("t1", handle)).toEqual({ ok: true });
   return { ...h, browser, page, handle };
 }
 
-describe("a page's dialog while the captain holds the browser", () => {
-  it("waits for the captain's OK, which the page gets, and takes no other input meanwhile", async () => {
+describe("a page's dialog while the person holds the browser", () => {
+  it("waits for the person's OK, which the page gets, and takes no other input meanwhile", async () => {
     const { browsers, page } = await held();
     const confirm = page.dialog("confirm", CONFIRM);
     await flush();
     expect(browsers.fact("t1")).toMatchObject({
       dialog: { id: 1, kind: "confirm", site: SITE, message: CONFIRM },
     });
-    expect(await browsers.captainInput("t1", POINTER)).toEqual({
+    expect(await browsers.personInput("t1", POINTER)).toEqual({
       ok: false,
       text: "Answer the page's dialog first.",
     });
-    expect(await browsers.captainInput("t1", { kind: "dialog", id: 1, accept: true })).toEqual({
+    expect(await browsers.personInput("t1", { kind: "dialog", id: 1, accept: true })).toEqual({
       ok: true,
     });
     expect(await confirm.answer).toEqual({ accept: true });
     expect(browsers.fact("t1")).not.toHaveProperty("dialog");
-    // The page takes the captain's input again, and an answer to the gone dialog is refused.
-    expect(await browsers.captainInput("t1", POINTER)).toEqual({ ok: true });
-    expect(await browsers.captainInput("t1", { kind: "dialog", id: 1, accept: true })).toEqual({
+    // The page takes the person's input again, and an answer to the gone dialog is refused.
+    expect(await browsers.personInput("t1", POINTER)).toEqual({ ok: true });
+    expect(await browsers.personInput("t1", { kind: "dialog", id: 1, accept: true })).toEqual({
       ok: false,
       text: "The page no longer shows that dialog.",
     });
   });
 
-  it("gives a prompt the captain's words, or the answer the page filled in", async () => {
+  it("gives a prompt the person's words, or the answer the page filled in", async () => {
     const { browsers, page } = await held();
     const name = page.dialog("prompt", "Your name?", "Sam");
     await flush();
     expect(browsers.fact("t1")).toMatchObject({
       dialog: { id: 1, kind: "prompt", message: "Your name?", text: "Sam" },
     });
-    await browsers.captainInput("t1", { kind: "dialog", id: 1, accept: true });
+    await browsers.personInput("t1", { kind: "dialog", id: 1, accept: true });
     expect(await name.answer).toEqual({ accept: true, text: "Sam" });
     const again = page.dialog("prompt", "Your name?", "Sam");
     await flush();
-    await browsers.captainInput("t1", { kind: "dialog", id: 2, accept: true, text: "Ada" });
+    await browsers.personInput("t1", { kind: "dialog", id: 2, accept: true, text: "Ada" });
     expect(await again.answer).toEqual({ accept: true, text: "Ada" });
   });
 
-  it("is Cancel from a window that does not show it, and tells the crewmate nothing", async () => {
+  it("is Cancel from a window that does not show it, and tells the helper nothing", async () => {
     const { browsers, browser, page, handle } = await held({ shows: false });
     expect(await page.dialog("confirm", CONFIRM).answer).toEqual({ accept: false });
     expect(browsers.fact("t1")).not.toHaveProperty("dialog");
@@ -93,8 +93,8 @@ describe("a page's dialog while the captain holds the browser", () => {
   });
 });
 
-describe('a page\'s dialog while the crewmate drives (docs/task-browser.md, "What a crewmate reads")', () => {
-  it("is Cancel at once, and the crewmate is told", async () => {
+describe('a page\'s dialog while the helper drives (docs/task-browser.md, "What a helper reads")', () => {
+  it("is Cancel at once, and the helper is told", async () => {
     const { browsers, pages } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: URL });
@@ -106,7 +106,7 @@ describe('a page\'s dialog while the crewmate drives (docs/task-browser.md, "Wha
 });
 
 /**
- * The window the captain uses, through the home's own browsers: a paired
+ * The window the person uses, through the home's own browsers: a paired
  * view, such as a laptop controlling the home computer, shows the dialog
  * once it lists `browser-page-dialogs`; one that does not would leave a page
  * its dialog holds, so the dialog is Cancel as before.
@@ -145,11 +145,11 @@ describe("a page's dialog for a paired view of the home", () => {
     const confirm = page.dialog("confirm", CONFIRM);
     await flush();
     expect(browsers.fact("t1")).toMatchObject({ dialog: { id: 1, kind: "confirm" } });
-    await asAView(() => browsers.captainInput("t1", { kind: "dialog", id: 1, accept: true }), view);
+    await asAView(() => browsers.personInput("t1", { kind: "dialog", id: 1, accept: true }), view);
     expect(await confirm.answer).toEqual({ accept: true });
   });
 
-  it("is Cancel for a view without the change, and once the captain turns to one", async () => {
+  it("is Cancel for a view without the change, and once the person turns to one", async () => {
     const { browsers, page, handle } = await home();
     await asAView(() => browsers.takeControl("t1", handle), { view: "laptop", changes: [] });
     expect(await page.dialog("confirm", CONFIRM).answer).toEqual({ accept: false });
@@ -158,19 +158,19 @@ describe("a page's dialog for a paired view of the home", () => {
     const waiting = page.dialog("confirm", CONFIRM);
     await flush();
     expect(browsers.fact("t1")).toMatchObject({ dialog: { id: 1 } });
-    await asAView(() => browsers.captainInput("t1", POINTER), { view: "laptop", changes: [] });
+    await asAView(() => browsers.personInput("t1", POINTER), { view: "laptop", changes: [] });
     expect(await waiting.answer).toEqual({ accept: false });
   });
 });
 
 /**
- * Formal verification, bounded check. The rule, from the captain's words
+ * Formal verification, bounded check. The rule, from the person's words
  * ("shown to them to accept or cancel, instead of being dismissed as
- * Cancel"; "leave what a crewmate may do with a dialog as it is now"): a
- * page's dialog is answered OK only by the captain's own OK on that dialog
+ * Cancel"; "leave what a helper may do with a dialog as it is now"): a
+ * page's dialog is answered OK only by the person's own OK on that dialog
  * while holding the browser in a window that shows it; every other dialog is
  * Cancel, a page leaving is let go, and no dialog still waits once the
- * browser leaves the captain's hands or the captain turns to a window that
+ * browser leaves the person's hands or the person turns to a window that
  * cannot show it. Every sequence of up to `BOUND` steps below runs on the
  * real core, and each step's outcome is checked against `expected`, which
  * works the rule out on its own.
@@ -193,9 +193,9 @@ const BOUND = 4;
 
 /** What the rule says the browser holds: who has it, whether the window shows dialogs, and the dialog waiting. */
 type Model = {
-  captain: boolean;
+  person: boolean;
   shows: boolean;
-  /** How many dialogs waited on the captain so far: the next one's number follows. */
+  /** How many dialogs waited on the person so far: the next one's number follows. */
   held: number;
   waiting?: { dialog: number; id: number; kind: "confirm" | "prompt" };
   /** Each dialog the page raised, by its order: its answer, or none while it waits. */
@@ -222,24 +222,24 @@ function expected(model: Model, step: Step): Model {
   switch (step) {
     case "take":
       next.shows = true;
-      next.captain = true;
+      next.person = true;
       break;
     case "take-old-window":
       next.shows = false;
       cancelWaiting();
-      next.captain = true;
+      next.person = true;
       break;
     case "return":
-      next.results.push(next.captain);
-      if (next.captain) {
+      next.results.push(next.person);
+      if (next.person) {
         cancelWaiting();
-        next.captain = false;
+        next.person = false;
         next.shows = false;
       }
       break;
     case "confirm":
     case "prompt":
-      if (next.captain && next.shows && !next.waiting) {
+      if (next.person && next.shows && !next.waiting) {
         next.held += 1;
         next.waiting = { dialog: next.answers.length, id: next.held, kind: step };
         next.answers.push(undefined);
@@ -250,7 +250,7 @@ function expected(model: Model, step: Step): Model {
       break;
     case "ok":
     case "cancel": {
-      const answers = next.captain && next.waiting;
+      const answers = next.person && next.waiting;
       next.results.push(Boolean(answers));
       if (next.waiting && answers) {
         next.answers[next.waiting.dialog] =
@@ -273,7 +273,7 @@ function expected(model: Model, step: Step): Model {
     }
     case "press":
       next.shows = true;
-      next.results.push(next.captain && !next.waiting);
+      next.results.push(next.person && !next.waiting);
       break;
   }
   return next;
@@ -294,14 +294,14 @@ async function check(steps: readonly Step[]): Promise<void> {
   const page = h.pages[0] as FakePage;
   const handle = { session: h.browsers.session, generation: 1 };
   const raised: { end: () => void; settled?: HostDialogAnswer }[] = [];
-  let model: Model = { captain: false, shows: false, held: 0, answers: [], results: [] };
+  let model: Model = { person: false, shows: false, held: 0, answers: [], results: [] };
   for (const [at, step] of steps.entries()) {
     const results: boolean[] = [];
     const want = expected(model, step);
     switch (step) {
       case "take":
       case "take-old-window":
-        h.browsers.captainAt("t1", true, step === "take");
+        h.browsers.personAt("t1", true, step === "take");
         await h.browsers.takeControl("t1", handle);
         break;
       case "return":
@@ -323,23 +323,21 @@ async function check(steps: readonly Step[]): Promise<void> {
       case "cancel": {
         const id = model.waiting?.id ?? Math.max(1, model.held);
         const input = { kind: "dialog", id, accept: step === "ok", text: "Ada" } as const;
-        results.push((await h.browsers.captainInput("t1", input)).ok);
+        results.push((await h.browsers.personInput("t1", input)).ok);
         break;
       }
       case "ok-another": {
-        // A number no dialog has had yet: the captain's answer names the dialog it means.
+        // A number no dialog has had yet: the person's answer names the dialog it means.
         const id = (model.waiting?.id ?? model.held) + 1;
-        results.push(
-          (await h.browsers.captainInput("t1", { kind: "dialog", id, accept: true })).ok,
-        );
+        results.push((await h.browsers.personInput("t1", { kind: "dialog", id, accept: true })).ok);
         break;
       }
       case "closed":
         raised.at(-1)?.end();
         break;
       case "press":
-        h.browsers.captainAt("t1", true, true);
-        results.push((await h.browsers.captainInput("t1", POINTER)).ok);
+        h.browsers.personAt("t1", true, true);
+        results.push((await h.browsers.personInput("t1", POINTER)).ok);
         break;
     }
     await flush();

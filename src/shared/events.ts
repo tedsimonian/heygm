@@ -4,7 +4,7 @@ import { sentLineFields } from "./attachments";
 import { CUT_OFF_CLASSES } from "./authFailure";
 import { deviceAbilitySchema } from "./deviceAbilities";
 import { deviceKindSchema, foundToolsSchema } from "./devices";
-import { emoteWords, FIRSTMATE_EMOTES } from "./emotes";
+import { emoteWords, GM_EMOTES } from "./emotes";
 import { saidPartSchema, saidSchema } from "./i18n/said";
 import { lastTurnEligibilitySchema } from "./lastTurn";
 import { slotSchema } from "./modelSlots";
@@ -21,7 +21,7 @@ import { toolSpendSchema } from "./toolSpend";
 import { workPostureSchema } from "./workPosture";
 
 /**
- * The normalized crewmate event union. Pi's raw events never cross IPC
+ * The normalized helper event union. Pi's raw events never cross IPC
  * (docs/architecture.md section 4): the main process narrows them to this
  * schema first, defensively (`unknown` in, narrow out).
  */
@@ -158,7 +158,7 @@ export const usageSchema = usageCountsSchema.extend({
    */
   measured: usageMeasuredSchema,
 });
-export type FmUsage = z.infer<typeof usageSchema>;
+export type GmUsage = z.infer<typeof usageSchema>;
 /**
  * Requests no accounting reader ever had a record for (one that went through
  * with no usage at all, or a summary's calls when Pi gave no combined result),
@@ -166,7 +166,7 @@ export type FmUsage = z.infer<typeof usageSchema>;
  * never in it, so a home that does not know them records nothing.
  */
 const observedSchema = usageSchema.optional();
-export type FmModelUsage = NonNullable<FmUsage["models"]>[number];
+export type GmModelUsage = NonNullable<GmUsage["models"]>[number];
 
 export const cutOffSchema = z.object({
   class: z.enum(CUT_OFF_CLASSES),
@@ -234,7 +234,7 @@ export const turnFailedSchema = z.object({
   serverReason: z.string().optional(),
   /**
    * A Claude Code policy left the client in neither permission bypass nor
-   * auto mode, so a crewmate's commands and edits would each wait for a yes
+   * auto mode, so a helper's commands and edits would each wait for a yes
    * nobody can give: the turn stopped before its work (docs/claude-client.md, "A
    * policy that turns bypass off"). Absent on an older side.
    */
@@ -254,22 +254,22 @@ export const turnFailedSchema = z.object({
    */
   unexpected: z.literal(true).optional(),
   /**
-   * The Firstmate's seat paused on this cut-off: its pause line and card
+   * The GM's seat paused on this cut-off: its pause line and card
    * speak for the failure. Absent when the cut-off paused nothing (a
    * spent allowance with no known reset), which is an ordinary failure.
    */
   paused: z.boolean().optional(),
-  crewmate: z.string().optional(),
+  helper: z.string().optional(),
   title: z.string().optional(),
 });
 
-export const fmEventSchema = z.discriminatedUnion("type", [
+export const gmEventSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("task_started"),
     taskId: z.string(),
     title: z.string(),
     machineId: z.string(),
-    crewmate: z.string(),
+    helper: z.string(),
   }),
   z.object({ type: z.literal("assistant_delta"), taskId: z.string(), text: z.string() }),
   z.object({ type: z.literal("thinking_delta"), taskId: z.string(), text: z.string() }),
@@ -300,7 +300,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
   /**
    * A turn that ended in a provider error (Pi resolves these instead of
    * throwing, so without this event the failure would be invisible). The
-   * supervisor enriches crewmate ones with the crewmate name and task title.
+   * supervisor enriches helper ones with the helper name and task title.
    */
   turnFailedSchema,
   z.object({
@@ -314,7 +314,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     type: z.literal("task_report"),
     taskId: z.string(),
     title: z.string(),
-    crewmate: z.string(),
+    helper: z.string(),
     /** First sentence of the report, capped, for the feed line. */
     summary: z.string().optional(),
   }),
@@ -329,12 +329,12 @@ export const fmEventSchema = z.discriminatedUnion("type", [
   /** The fleet changed (agent-operated); display surfaces refresh on these. */
   z.object({
     type: z.literal("repo_setup"),
-    actor: z.enum(["captain", "firstmate"]).optional(),
+    actor: z.enum(["person", "gm"]).optional(),
     repoId: z.string(),
     name: z.string(),
     path: z.string(),
     kind: repoSetupKindSchema,
-    /** The project it joined, by name, when that project holds another repository (INF-4220). */
+    /** The project it joined, by name, when that project holds another repository. */
     project: z.string().optional(),
   }),
   z.object({
@@ -347,8 +347,8 @@ export const fmEventSchema = z.discriminatedUnion("type", [
      * English (docs/i18n.md, "Saved facts").
      */
     said: saidSchema.optional(),
-    actor: z.enum(["captain", "firstmate"]).optional(),
-    /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
+    actor: z.enum(["person", "gm"]).optional(),
+    /** The panel the person changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
     panel: z.string().optional(),
     /**
      * That title as a saved fact, for one of the app's own panels, so the line names
@@ -364,7 +364,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     type: z.literal("repo_unregistered"),
-    actor: z.enum(["captain", "firstmate"]).optional(),
+    actor: z.enum(["person", "gm"]).optional(),
     repoId: z.string(),
     name: z.string(),
   }),
@@ -408,14 +408,14 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     type: z.literal("runbooks_changed"),
   }),
   /**
-   * A project's Runs on changed (docs/helper.md, "Runs on"): where its next
+   * A project's Runs on changed (docs/work-mode.md, "Runs on"): where its next
    * task starts, a computer that runs work by its id or null for this Mac.
    * `text` is the whole feed line, in the design skill's words.
    */
   z.object({
     type: z.literal("repo_runs_on"),
-    actor: z.enum(["captain", "firstmate"]).optional(),
-    /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
+    actor: z.enum(["person", "gm"]).optional(),
+    /** The panel the person changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
     panel: z.string().optional(),
     /**
      * That title as a saved fact, for one of the app's own panels, so the line names
@@ -457,8 +457,8 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     can: deviceAbilitySchema.optional(),
   }),
   /**
-   * A step of adding a Mac by its address, updating Firstmate there, or
-   * removing what Firstmate set up there, over Remote Login (docs/devices.md,
+   * A step of adding a Mac by its address, updating GM there, or
+   * removing what GM set up there, over Remote Login (docs/devices.md,
    * "Adding a computer by its address"). `text` is the whole feed line, in the
    * design skill's words; a refusal is two of them, each `warn`. `stage`
    * and `deviceId` are typed facts Settings -> Devices follows; nothing of a
@@ -476,7 +476,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     tone: z.enum(["info", "warn"]),
     /** The line as a saved fact, worded in each reader's language (docs/i18n.md, "Saved facts"); `text` is its English. */
     said: saidSchema.optional(),
-    /** How far the copy of Firstmate has gone there, while it is set up or found again. */
+    /** How far the copy of GM has gone there, while it is set up or found again. */
     copy: remoteLoginCopySchema.optional(),
     /**
      * The run of lines this one belongs to (`feedRunSchema`): each later
@@ -500,7 +500,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     tone: z.enum(["info", "warn"]),
   }),
   /**
-   * One step of updating Firstmate on a computer that runs work over the
+   * One step of updating GM on a computer that runs work over the
    * connection (docs/devices.md, "Updating over the connection"): what the
    * feed says, and each refusal's two `warn` lines. Nothing secret rides it.
    */
@@ -514,7 +514,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     /** The line as a saved fact, worded in each reader's language (docs/i18n.md, "Saved facts"); `text` is its English. */
     said: saidSchema.optional(),
     /**
-     * How far Firstmate has gone there (docs/devices.md, "Downloading over
+     * How far GM has gone there (docs/devices.md, "Downloading over
      * the connection"): its download's count, this computer's send's, or
      * starting it again.
      */
@@ -533,10 +533,10 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     kind: deviceKindSchema,
   }),
   /**
-   * The captain turned one of a computer's switches (docs/devices.md, "What a
-   * computer can do"): Can control your first mate or Can take work.
+   * The person turned one of a computer's switches (docs/devices.md, "What a
+   * computer can do"): Can control your GM or Can take work.
    * `changedOn` names the computer whose window turned it, when that is not
-   * the first mate's own.
+   * the GM's own.
    */
   z.object({
     type: z.literal("device_ability"),
@@ -547,10 +547,10 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     changedOn: z.string().optional(),
   }),
   /**
-   * The captain turned a computer's System resource scheduler on or off
+   * The person turned a computer's System resource scheduler on or off
    * (docs/heavy-runs.md, "When the scheduler is off"). `deviceId` is absent
-   * for the first mate's own computer; `changedOn` names the computer whose
-   * window turned it, when that is not the first mate's own.
+   * for the GM's own computer; `changedOn` names the computer whose
+   * window turned it, when that is not the GM's own.
    */
   z.object({
     type: z.literal("device_scheduler"),
@@ -563,7 +563,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
    * A server the system had paused was woken by its guard, or ended by it
    * and started again (docs/run.md, "When the system pauses it"), after
    * `silentMs` without a sign of life. `deviceId` and `name` are absent for
-   * the first mate's own computer.
+   * the GM's own computer.
    */
   z.object({
     type: z.literal("server_silent"),
@@ -576,7 +576,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
    * A paired computer out of reach when HeyGM was reset came back and
    * heard it was removed, or stayed out of reach for the 30 days the reset
    * waits (docs/reset.md, "Computers out of reach"). `name` is how the old
-   * first mate's list named it.
+   * GM's list named it.
    */
   z.object({
     type: z.literal("device_reset_removal"),
@@ -586,9 +586,9 @@ export const fmEventSchema = z.discriminatedUnion("type", [
   }),
   /**
    * A computer that runs work signed in to one of its own subscriptions
-   * (docs/helper.md, "Its own sign-ins"). `who` is how the home names it -
+   * (docs/work-mode.md, "Its own sign-ins"). `who` is how the home names it -
    * its own name, or the macOS user it runs as here - and `provider` the
-   * subscription's name; nothing the captain typed rides it.
+   * subscription's name; nothing the person typed rides it.
    */
   z.object({
     type: z.literal("device_signed_in"),
@@ -597,9 +597,9 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     provider: z.string(),
   }),
   /**
-   * The captain signed a computer that runs work out of one of its own
+   * The person signed a computer that runs work out of one of its own
    * subscriptions (Disconnect). For Claude, `login` is what became of that
-   * computer's own Claude login: signed out when Firstmate made it there
+   * computer's own Claude login: signed out when GM made it there
    * from a pasted code, kept when it did not; absent when the computer did
    * not say.
    */
@@ -611,13 +611,13 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     login: machineLoginOutcomeSchema.optional(),
   }),
   /**
-   * A short FYI line from the Firstmate agent for the activity feed. One
+   * A short FYI line from the GM agent for the activity feed. One
    * that names its task is a row on that task's record, which the feed
    * reads back (docs/task-record.md, "What Activity holds"), so it never
    * reaches a client as itself.
    */
   z.object({
-    type: z.literal("firstmate_note"),
+    type: z.literal("gm_note"),
     text: z.string(),
     taskId: z.string().optional(),
     /** A task-less host notice may carry a physical warning; older views still receive its text. */
@@ -627,17 +627,17 @@ export const fmEventSchema = z.discriminatedUnion("type", [
   }),
   /**
    * A character reaction, drained by the character renderer: one the
-   * Firstmate wrote as an emote mark in its words, or a reply emote the host
-   * fired for a captain turn's steer (nod), note (tuck) or personalize
+   * GM wrote as an emote mark in its words, or a reply emote the host
+   * fired for a person turn's steer (nod), note (tuck) or personalize
    * (tick). A mark carries no words; `text` is only on a reply the host
    * fired, the app's own words (`AUTOMATIC_EMOTE_WORDS`) already clean by
    * the shared rule (`emoteWords`), marked `automatic`. The
    * window shows them only as the turn's reply line, which the core chooses
-   * and sends as `firstmate_reply`.
+   * and sends as `gm_reply`.
    */
   z.object({
-    type: z.literal("firstmate_emote"),
-    emote: z.enum(FIRSTMATE_EMOTES),
+    type: z.literal("gm_emote"),
+    emote: z.enum(GM_EMOTES),
     text: z
       .string()
       .refine((text) => {
@@ -653,17 +653,17 @@ export const fmEventSchema = z.discriminatedUnion("type", [
    */
   z.object({ type: z.literal("memory_noted"), text: z.string() }),
   /**
-   * The Firstmate applied a preference on the captain's word (talk-to-
+   * The GM applied a preference on the person's word (talk-to-
    * personalize Step 1: theme, a panel's rail or visibility, a surface
    * removed). One feed line, never a card; the
    * text is the whole line. Catalog actions stamp their actor; older events
-   * without one retain the Firstmate personalization wording.
+   * without one retain the GM personalization wording.
    */
   z.object({
     type: z.literal("personalized"),
     text: z.string(),
-    actor: z.enum(["captain", "firstmate"]).optional(),
-    /** The panel the captain changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
+    actor: z.enum(["person", "gm"]).optional(),
+    /** The panel the person changed it in, by its title (docs/ui-plugins.md, "Changing settings"). */
     panel: z.string().optional(),
     /**
      * That title as a saved fact, for one of the app's own panels, so the line names
@@ -677,7 +677,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
      */
     said: saidSchema.optional(),
     /**
-     * The captain's settled run this line belongs to (docs/orchestrator-contract.md,
+     * The person's settled run this line belongs to (docs/orchestrator-contract.md,
      * "Settled runs"): a later step of the same run rewrites the run's line
      * in place while it is still Activity's newest, and `withdrawn` takes
      * the line away because the run came back where it started.
@@ -685,25 +685,25 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     run: feedRunSchema.optional(),
   }),
   /**
-   * A closed card was brought forward as a read-only past card (FI3-579
-   * piece 4, `inf:cards:show-past`). The shell opens its held entry; nothing
+   * A closed card was brought forward as a read-only past card (an earlier task
+   * piece 4, `gm:cards:show-past`). The shell opens its held entry; nothing
    * is stored and no card is raised.
    */
   z.object({ type: z.literal("past_card_shown"), cardId: z.string() }),
   /**
    * A card still on the stack was brought to its front (What's new,
-   * `inf:release-notes:show`). The shell shows it; nothing is stored.
+   * `gm:release-notes:show`). The shell shows it; nothing is stored.
    */
   z.object({ type: z.literal("open_card_shown"), cardId: z.string() }),
   /**
-   * The first mate opened a task's record in the captain's window
-   * (`show-task`, `inf:tasks:show`). The shell opens it; nothing is stored.
+   * The GM opened a task's record in the person's window
+   * (`show-task`, `gm:tasks:show`). The shell opens it; nothing is stored.
    * A window from before ignores a type it does not know.
    */
   z.object({ type: z.literal("task_record_shown"), taskId: z.string() }),
   /**
-   * The first mate opened Settings in the captain's window on a section and
-   * what it shows (`show-settings`, `inf:settings:show`), as a panel's
+   * The GM opened Settings in the person's window on a section and
+   * what it shows (`show-settings`, `gm:settings:show`), as a panel's
    * `point.openSettings` does. Nothing is stored.
    */
   z.object({
@@ -712,7 +712,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     item: z.string().optional(),
   }),
   /**
-   * A task's own browser changed for the captain (docs/task-browser.md, "The
+   * A task's own browser changed for the person (docs/task-browser.md, "The
    * view"): it opened, moved, acted or stopped. Per-task invalidation for
    * `tasks.detail`, which carries its fact; nothing is stored or shown.
    */
@@ -723,13 +723,13 @@ export const fmEventSchema = z.discriminatedUnion("type", [
    * stored or shown, and only an alpha or development build sends it.
    */
   z.object({ type: z.literal("knowledge_changed") }),
-  /** The captain submitted a home-input turn (text and/or images). */
+  /** The person submitted a home-input turn (text and/or images). */
   z.object({
     type: z.literal("user_turn"),
     text: z.string(),
-    /** Sent from the captain's own command, `heygm-axi`, not the window. */
+    /** Sent from the person's own command, `heygm-axi`, not the window. */
     through: throughSchema.optional(),
-    /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+    /** Spoken on a call with the GM (docs/live-voice.md), not typed. */
     spoken: z.literal(true).optional(),
     /** The call's turn it was spoken in (docs/live-voice.md, "Turns"). Absent from an older core. */
     callTurn: z.string().optional(),
@@ -738,20 +738,20 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     /** When the core accepted the message, in ms since the epoch. Absent from an older core. */
     sentAt: z.number().optional(),
     /**
-     * The text files it sent and the captain's own words, as the last turn
+     * The text files it sent and the person's own words, as the last turn
      * reads them back (`LastTurn`'s `files` and `words`); `text` names the
      * files for a view that draws no row. Absent from an older core.
      */
     ...sentLineFields,
   }),
   /**
-   * The Firstmate's reply line to the captain's last message, sent as the
+   * The GM's reply line to the person's last message, sent as the
    * turn that read it ends and before its busy signal falls (src/shared/
    * lastTurn.ts, docs/composer.md "The last turn"); the same line is kept
    * beside the message for the next launch.
    */
   z.object({
-    type: z.literal("firstmate_reply"),
+    type: z.literal("gm_reply"),
     text: z.string(),
     problem: z.boolean().optional(),
     /** Typed completion: absent is unknown, and the line stays. */
@@ -761,30 +761,30 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     /** Taken back before any turn read it (src/shared/lastTurn.ts). */
     withdrawn: z.literal(true).optional(),
     /**
-     * The message the line stands beside: the newest, or one the captain
+     * The message the line stands beside: the newest, or one the person
      * took back, whose undo the turn did or no turn read (docs/task-capture.md,
      * "Taking back a message"). Absent from an older core, and the line is the newest's.
      */
     askId: z.string().optional(),
   }),
   /**
-   * The Firstmate's words so far in the running model request of the turn
-   * that read the captain's newest message, emote marks taken out, each
+   * The GM's words so far in the running model request of the turn
+   * that read the person's newest message, emote marks taken out, each
    * time more arrive (docs/composer.md "The last turn"). `text` is the
    * whole of them, so a view that missed one draws the next whole. The
-   * reply line (`firstmate_reply`) replaces them when the turn ends; a view
+   * reply line (`gm_reply`) replaces them when the turn ends; a view
    * draws them only beside the message `askId` names, and never keeps them.
    */
   z.object({
-    type: z.literal("firstmate_writing"),
+    type: z.literal("gm_writing"),
     askId: z.string(),
     text: z.string(),
   }),
   /**
    * A task record changed (task-system P3): per-task invalidation for
    * `tasks.detail`. `seq` is the board sequence the change committed
-   * under, the same one the next board push carries (`inf:tasks` first and
-   * after rows vanish, `inf:tasks:delta` otherwise). Emitted after
+   * under, the same one the next board push carries (`gm:tasks` first and
+   * after rows vanish, `gm:tasks:delta` otherwise). Emitted after
    * the commit, never from memory.
    */
   z.object({
@@ -804,7 +804,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     workPosture: workPostureSchema.optional(),
     /**
      * A work task's served slot as the board reads it (`TaskView.tier`),
-     * for the crew's own model of who is out; null when it never
+     * for the studio's own model of who is out; null when it never
      * routed. Absent on a non-work row.
      */
     tier: slotSchema.nullable().optional(),
@@ -813,8 +813,8 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     /** Actual task placement, not the project's current Runs on. */
     executionDeviceId: z.string().nullable().optional(),
     /**
-     * A work task's project, so the crew stage grouped by project seats a
-     * starting crewmate before the board, pushed later, names it. Absent from
+     * A work task's project, so the studio stage grouped by project seats a
+     * starting helper before the board, pushed later, names it. Absent from
      * an older core, and on a non-work row.
      */
     projectId: z.string().optional(),
@@ -838,7 +838,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
    * A timeline event landed on a task (task-system P3): the feed's source.
    * `text` is the feed-ready line the core authored from the event and its
    * record (src/core/tasks/taskFeed.ts), `feed` whether it belongs in the
-   * global feed (a crewmate's own progress notes do not).
+   * global feed (a helper's own progress notes do not).
    */
   z.object({
     type: z.literal("task_event"),
@@ -849,8 +849,8 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     at: z.number(),
     feed: z.boolean(),
     /**
-     * Something sent reached the crewmate: words entered its turn, its turn
-     * was stopped, its task closed under it or was edited (INF-759). The
+     * Something sent reached the helper: words entered its turn, its turn
+     * was stopped, its task closed under it or was edited. The
      * center draws one spark out to it then. An announcement of its own,
      * never on a recorded event: `kind` is `reached`, `text` is empty and
      * `feed` false. Absent on every timeline event.
@@ -860,24 +860,24 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     said: saidSchema.optional(),
   }),
   /**
-   * The Firstmate agent's own busy state (drives the thinking phase), and
+   * The GM agent's own busy state (drives the thinking phase), and
    * whether it is shortening its conversation now (the character's thinking face);
    * absent means not.
    */
   z.object({
-    type: z.literal("firstmate_state"),
+    type: z.literal("gm_state"),
     busy: z.boolean(),
     folding: z.boolean().optional(),
   }),
-  /** Live crew strip counts: runtimes plus queued work. */
+  /** Live studio strip counts: runtimes plus queued work. */
   z.object({
-    type: z.literal("crew_counts"),
+    type: z.literal("studio_counts"),
     working: z.number(),
     idle: z.number(),
     queued: z.number(),
   }),
 ]);
-export type FmEvent = z.infer<typeof fmEventSchema>;
+export type GmEvent = z.infer<typeof gmEventSchema>;
 
 /**
  * A streamed piece of a reply or of its thinking, or a tool's start or end
@@ -889,13 +889,13 @@ export type FmEvent = z.infer<typeof fmEventSchema>;
  * (`observed`), stays numbered, since the usage reads follow it.
  */
 export function isStreamedEvent(
-  event: Pick<FmEvent, "type"> & { usage?: unknown; observed?: unknown },
+  event: Pick<GmEvent, "type"> & { usage?: unknown; observed?: unknown },
 ): boolean {
   switch (event.type) {
     case "assistant_delta":
     case "thinking_delta":
     case "tool_start":
-    case "firstmate_writing":
+    case "gm_writing":
       return true;
     case "tool_end":
       return event.usage === undefined && event.observed === undefined;
@@ -904,15 +904,15 @@ export function isStreamedEvent(
   }
 }
 
-export const crewCountsSchema = z.object({
+export const studioCountsSchema = z.object({
   working: z.number(),
   idle: z.number(),
   queued: z.number(),
 });
-export type CrewCounts = z.infer<typeof crewCountsSchema>;
+export type StudioCounts = z.infer<typeof studioCountsSchema>;
 
 /**
- * The events that point the captain's window at a place (`show-task`,
+ * The events that point the person's window at a place (`show-task`,
  * `show-settings`): each moves the window once, as it arrives. One a
  * welcome sends again after a drop is an old ask and moves nobody, as an
  * old page to open is never opened.
@@ -921,7 +921,7 @@ const POINTING_EVENTS: ReadonlySet<string> = new Set(["task_record_shown", "sett
 
 /** Whether a push a welcome sent again after a drop is an old pointing event, which no window applies. */
 export function replayedPointing(channel: string, payload: unknown, replayed: boolean): boolean {
-  if (!replayed || channel !== "inf:event") return false;
+  if (!replayed || channel !== "gm:event") return false;
   const type = (payload as { type?: unknown } | null)?.type;
   return typeof type === "string" && POINTING_EVENTS.has(type);
 }

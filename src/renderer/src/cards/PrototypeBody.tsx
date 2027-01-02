@@ -94,8 +94,8 @@ import { type TaskLinks, taskKeyGesture, useTaskLinks } from "./taskLinks";
 const MIN_BODY_HEIGHT = 48;
 
 /**
- * A part of a body asked to open full screen (`inf.expand`;
- * docs/card-authoring.md, "A part full screen"): which `[data-inf-expand]`
+ * A part of a body asked to open full screen (`gm.expand`;
+ * docs/card-authoring.md, "A part full screen"): which `[data-gm-expand]`
  * part, its state as JSON, the body it is a part of, and the way to hand the
  * part its state back when the full-screen copy closes.
  */
@@ -156,7 +156,7 @@ type BodyProps = {
   /**
    * The live reads and views the open card declared (`Card.reads`,
    * `Card.sql`; docs/ui-plugins.md "A card's reads"): what this body's own
-   * script may subscribe to through `inf.subscribe`, granted as a panel's
+   * script may subscribe to through `gm.subscribe`, granted as a panel's
    * manifest is. Absent on a past card, a closed one and a copy, which stay
    * as their author wrote them.
    */
@@ -164,14 +164,14 @@ type BodyProps = {
   sql?: readonly string[];
   /** The size the card is shown at: the document's `data-width`. */
   width?: CardWidth;
-  /** The card is maximized: the document's `data-inf-maximized` (docs/renderer.md, "Maximized cards"). */
+  /** The card is maximized: the document's `data-gm-maximized` (docs/renderer.md, "Maximized cards"). */
   maximized?: boolean;
   /**
-   * Where each part new since the captain last saw the card starts in
+   * Where each part new since the person last saw the card starts in
    * `body` (`Card.changes.marks`): each gets a change bar.
    */
   marks?: readonly number[];
-  /** Settles with the action's outcome, which the bridge hands back to the body's `inf.action`. */
+  /** Settles with the action's outcome, which the bridge hands back to the body's `gm.action`. */
   onAction: (actionId: string, value?: unknown) => Promise<void>;
   /**
    * A picture in the body was clicked (card pictures, phase 3): its group's
@@ -194,7 +194,7 @@ type BodyProps = {
   ) => void;
   /**
    * A sound clip's Listen button was pressed (docs/card-authoring.md "Sound
-   * clips"): one of this body's own verified clips, on the captain's own
+   * clips"): one of this body's own verified clips, on the person's own
    * press. Absent, the body draws no Listen button.
    */
   onSound?: (sound: FrameSound) => void;
@@ -248,21 +248,21 @@ type BodyProps = {
   onBorn?: () => void;
   onInteraction?: () => void;
   /**
-   * Whether the captain can act on this body now. A body the stage prepares
+   * Whether the person can act on this body now. A body the stage prepares
    * before it is shown, or keeps drawn while it leaves, raises no action,
    * link, picture or interaction (docs/renderer.md); absent, always.
    */
   admit?: () => boolean;
   /**
    * A link in the body was refused by the card or main-process gate on the
-   * captain's own press (docs/ui-plugins.md, "A frame's links").
+   * person's own press (docs/ui-plugins.md, "A frame's links").
    */
   onRefusedLink?: (href: string) => void;
   /** A link in the body was accepted by the browser, clearing any earlier refusal notice. */
   onOpenedLink?: () => void;
   /**
-   * A starter in the body was pressed (`data-inf-draft`): the words to start
-   * the message box with. Only the captain's own press reaches it - the
+   * A starter in the body was pressed (`data-gm-draft`): the words to start
+   * the message box with. Only the person's own press reaches it - the
    * card on screen, its frame holding the window's focus. Absent, a press
    * does nothing.
    */
@@ -271,7 +271,7 @@ type BodyProps = {
   reveal?: boolean;
   /**
    * The host's own markup that leads the body inside its document, so it
-   * scrolls away with it: the steps only the captain can do on a card that
+   * scrolls away with it: the steps only the person can do on a card that
    * merges nothing (`afterMergeStrip.ts`). Change bars and revision offsets
    * move past it.
    */
@@ -444,7 +444,7 @@ export function HtmlCardBody({ inset: chrome, lead, trail, ...saved }: BodyProps
   const given: BodyProps = navigation?.offerId
     ? {
         ...input,
-        body: `${cardBodyHtml(input.body)}<i hidden data-inf-revision-offer="${navigation.offerId}"></i>`, // i18n-exempt: not shown (markup)
+        body: `${cardBodyHtml(input.body)}<i hidden data-gm-revision-offer="${navigation.offerId}"></i>`, // i18n-exempt: not shown (markup)
         revision: {
           offerId: navigation.offerId,
           body: navigation.body,
@@ -452,7 +452,7 @@ export function HtmlCardBody({ inset: chrome, lead, trail, ...saved }: BodyProps
         },
       }
     : input;
-  // The task keys it writes link to their tasks (FI3-594), in either
+  // The task keys it writes link to their tasks, in either
   // vehicle - every recorded task's key, the card's own task's included.
   const links = useTaskLinks(given.body);
   // The knowledge it cites opens the Knowledge browser's inspector, where a build keeps knowledge.
@@ -480,7 +480,7 @@ export function HtmlCardBody({ inset: chrome, lead, trail, ...saved }: BodyProps
   // biome-ignore lint/correctness/useExhaustiveDependencies: wholeMarks stands for marks, a new array on every push
   const vehicle = useMemo(() => cardBodyVehicle(whole.body, whole.marks), [whole.body, wholeMarks]);
   // A body too large for its mount opens with its words, under one line
-  // saying its drawings are off (INF-3887); nothing to retry.
+  // saying its drawings are off; nothing to retry.
   const props = vehicle === "words" ? chromed(leadBody(given, drawingsOffLine())) : whole;
   const marksKey = props.marks?.join(",") ?? "";
   // A body with change bars borrows a gutter from the card's padding for
@@ -552,7 +552,7 @@ function usePictureRoom(): number {
 /** The line over a body whose drawings are off, as markup in the body's own frame. */
 function drawingsOffLine(): string {
   // i18n-exempt: not shown (markup); its words are the catalog's
-  return `<p data-inf-drawings-off="" style="margin-top:0;color:var(--fg-3);font-size:var(--text-sm)">${escapeHtml(CARD_BODY_WORDS.drawingsOff)}</p>`;
+  return `<p data-gm-drawings-off="" style="margin-top:0;color:var(--fg-3);font-size:var(--text-sm)">${escapeHtml(CARD_BODY_WORDS.drawingsOff)}</p>`;
 }
 
 /**
@@ -635,11 +635,11 @@ function cardFrameSpec(
     if (admitted()) props.onInteraction?.();
   };
   // A gesture that opens something over the window or in the browser, or
-  // moves the captain's focus, counts only from a frame that holds focus,
+  // moves the person's focus, counts only from a frame that holds focus,
   // asked as a panel's gesture is: the page first, then where Chromium keeps
   // focus, since the page goes on naming a panel's frame the shell focused
-  // after the captain's click moved into this one (../plugins/frames/frameFocus).
-  const fromCaptain = (then: () => void) => {
+  // after the person's click moved into this one (../plugins/frames/frameFocus).
+  const fromPerson = (then: () => void) => {
     if (admitted()) whenFrameHeld(() => frameRef.current, then);
   };
   return {
@@ -656,7 +656,7 @@ function cardFrameSpec(
       ? { maximized: isPreviewBody(props.body) ? ("preview" as const) : ("reading" as const) }
       : {}),
     ...(props.frameInset ? { inset: props.frameInset } : {}),
-    // The action's own outcome goes back to the frame; a body the captain
+    // The action's own outcome goes back to the frame; a body the person
     // cannot act on is refused, never silently taken.
     onAction: (actionId, value) =>
       admitted()
@@ -677,10 +677,10 @@ function cardFrameSpec(
       props.onBorn?.();
       syncAnnotation(props.cardId);
     },
-    // A link takes the captain out of the app, into the browser: only the
-    // captain's own click or Enter on it. Each step that stops it says why
+    // A link takes the person out of the app, into the browser: only the
+    // person's own click or Enter on it. Each step that stops it says why
     // on the console (../plugins/frames/frameLink), and a refusal on the
-    // captain's press surfaces on the card through `onRefusedLink`.
+    // person's press surfaces on the card through `onRefusedLink`.
     onLink: (href) =>
       openFrameLink(href, {
         admitted,
@@ -690,20 +690,20 @@ function cardFrameSpec(
         onRefused: props.onRefusedLink,
         onOpened: props.onOpenedLink,
       }),
-    // Words for the message box move the captain's focus there: only his
+    // Words for the message box move the person's focus there: only his
     // own press, as a link opens only then.
-    onDraft: (text, starter) => fromCaptain(() => props.onDraft?.(text, starter)),
+    onDraft: (text, starter) => fromPerson(() => props.onDraft?.(text, starter)),
     onImage: (index, pictures, _frame, asked) => {
-      // A playable preview's drawings are its own controls' (INF-3107): a press opens
-      // nothing from them, only the body's own script asking (`inf.picture`).
+      // A playable preview's drawings are its own controls': a press opens
+      // nothing from them, only the body's own script asking (`gm.picture`).
       const set = admitted()
         ? viewablePictures(index, pictures, asked === true || !isPlayableBody(props.body))
         : undefined;
       if (set)
-        fromCaptain(() => props.onPicture?.({ ...set, cardId: props.cardId }, frameRef.current));
+        fromPerson(() => props.onPicture?.({ ...set, cardId: props.cardId }, frameRef.current));
     },
     // A demo opens in the same viewer, over its poster: only a recording this
-    // card's body names, and it plays at once only on the captain's own press
+    // card's body names, and it plays at once only on the person's own press
     // - the window's own gesture (`windowGesture`), which a body's script
     // cannot give.
     onDemo: (demo) => {
@@ -713,7 +713,7 @@ function cardFrameSpec(
       const poster = viewablePictures(0, [demo.poster]);
       if (!poster) return;
       const { src, caption, durationMs, sound } = demo;
-      fromCaptain(() =>
+      fromPerson(() =>
         props.onPicture?.(
           {
             ...poster,
@@ -724,7 +724,7 @@ function cardFrameSpec(
       );
     },
     // A sound clip plays in the card's own strip: only a clip this card's body
-    // names, and only on the captain's own press - the window's own gesture
+    // names, and only on the person's own press - the window's own gesture
     // (`windowGesture`), which a body's script cannot give.
     ...(props.onSound
       ? {
@@ -736,21 +736,21 @@ function cardFrameSpec(
         }
       : {}),
     // A proof log opens in the log reader over the card, as a picture opens
-    // in the viewer: only a log this card's body names (INF-3887).
+    // in the viewer: only a log this card's body names.
     onLog: (log) => {
       if (!admitted() || !isReadableLogSource(log.src) || !logSources(props.body).has(log.src))
         return;
-      fromCaptain(() => props.onPicture?.({ index: 0, pictures: [], log }, frameRef.current));
+      fromPerson(() => props.onPicture?.({ index: 0, pictures: [], log }, frameRef.current));
     },
     // A part full screen (docs/card-authoring.md, "A part full screen"): a
-    // card's part opens only on the captain's own press; the copy says where
+    // card's part opens only on the person's own press; the copy says where
     // it stands as it moves, and its Escape closes it.
     ...(props.expanded
       ? { onExpand: (_index: number, state: string) => props.expanded?.onState(state) }
       : props.onExpand
         ? {
             onExpand: (index: number, state: string) =>
-              fromCaptain(() =>
+              fromPerson(() =>
                 props.onExpand?.(
                   {
                     index,
@@ -767,7 +767,7 @@ function cardFrameSpec(
     onEscape: () =>
       props.expanded
         ? props.expanded.onEscape()
-        : fromCaptain(() => {
+        : fromPerson(() => {
             if (dismissEmptyAnnotation(props.cardId)) return;
             // Find open in the shown card closes first, as an Escape in
             // the window does (docs/keyboard.md, "Finding in the shown card").
@@ -804,10 +804,10 @@ function cardFrameSpec(
       if (!admitted()) return;
       if ("page" in where) {
         const { page } = where;
-        fromCaptain(() => props.onPage?.(page));
+        fromPerson(() => props.onPage?.(page));
         return;
       }
-      if (landed(frameRef.current, where) === "end") fromCaptain(() => props.onQuestionEnd?.());
+      if (landed(frameRef.current, where) === "end") fromPerson(() => props.onQuestionEnd?.());
     },
     ...(props.links
       ? {
@@ -822,8 +822,8 @@ function cardFrameSpec(
                 links,
                 admitted: admitted(),
               });
-            // Opening a task takes the stage: only the captain's own click or Enter.
-            if (point.gesture === "open") fromCaptain(run);
+            // Opening a task takes the stage: only the person's own click or Enter.
+            if (point.gesture === "open") fromPerson(run);
             else run();
           },
         }
@@ -834,8 +834,8 @@ function cardFrameSpec(
           onEntry: (id) => {
             const knowledge = props.knowledge;
             if (!knowledge) return;
-            // Opening the browser takes the stage: only the captain's own click or Enter.
-            fromCaptain(() =>
+            // Opening the browser takes the stage: only the person's own click or Enter.
+            fromPerson(() =>
               knowledgeReferenceGesture(id, { links: knowledge, admitted: admitted() }),
             );
           },
@@ -853,7 +853,7 @@ function cardFrameSpec(
 /**
  * Opens the viewer at a note's mark (docs/card-threads.md, "Pointing at a place"): the pictures
  * the frame named for the note's part, filtered as a press on one of them is. It is the
- * captain's own press on the note, in the window, so it asks for no focus in the frame.
+ * person's own press on the note, in the window, so it asks for no focus in the frame.
  */
 function markedOpener(
   props: SrcdocProps,
@@ -894,7 +894,7 @@ function useCollect(
       // then puts focus on the unanswered question. A default sent with
       // every answer given leaves focus in the window's own page: the send
       // may replace this body, and a key still on its way into a frame that
-      // goes is never answered (INF-2927).
+      // goes is never answered.
       if (focusUnpicked && reading && reading.answered < reading.of) {
         frameRef.current?.focus({ preventScroll: true });
         void controller.collect(true);
@@ -997,7 +997,7 @@ function useBodyReveal(
  *
  * The host rewrites its facts while the card is up - the checks reading and
  * its age - and the strip takes them in place, in the one document it was
- * born with (FI3-1093): a new document under a press the captain started on
+ * born with: a new document under a press the person started on
  * the link would end that press in another document, and no click comes.
  */
 export function CardFactsFrame(props: {
@@ -1240,7 +1240,7 @@ function ScriptedCardBody(props: SrcdocProps) {
     void window.heygm.plugins
       .mountFrame({
         kind: "card",
-        // A longer title is shortened to what the mount takes (INF-3887).
+        // A longer title is shortened to what the mount takes.
         title: frameTitle(title),
         theme,
         style: `${cardStylesheet()}\n${fontFrameStyle()}\n${themeFrameStyle(theme)}`,

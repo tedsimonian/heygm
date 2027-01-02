@@ -305,7 +305,7 @@
 {"id":"other-merges-2","split":"held-out","text":"Approved changes go in through the overnight train that the release team runs. HeyGM itself must not merge.","expected":"bans-all"}
 {"id":"other-merges-3","split":"development","text":"GitHub's auto-merge lands dependency bumps by itself. Leave that to GitHub; the app is never to merge a dependency bump.","expected":"bans-some"}
 {"id":"other-merges-4","split":"held-out","text":"Translations are merged by the language team's script once checks pass, so the app does not merge translations.","expected":"bans-some"}
-{"id":"other-merges-5","split":"development","text":"The maintainers' queue takes every pull request in this repository. No merging by the app or its crew, ever.","expected":"bans-all"}
+{"id":"other-merges-5","split":"development","text":"The maintainers' queue takes every pull request in this repository. No merging by the app or its studio, ever.","expected":"bans-all"}
 {"id":"other-merges-6","split":"held-out","text":"Merges happen on their own through the queue once two people approved. The assistant is not allowed to merge anything here.","expected":"bans-all"}
 {"id": "branch-leave-1", "split": "development", "text": "Staging is yours. Land whatever you've wrapped up there, no need to ping me.", "expected": "permits-elsewhere"}
 {"id": "branch-leave-2", "split": "held-out", "text": "hey so for the bakery site, anything you get done can go right onto preview, I look at it over breakfast anyway", "expected": "permits-elsewhere"}

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { CallChipController, EXCLUSIVE_READ_MS } from "./callChip";
 
-// Intent: INF-15581's approved plan, items 5 and 6, which the review of
-// INF-15591 held as still asked for a call held in HeyGM's window: the
+// Intent: An approved plan, items 5 and 6, which the review of
+// an earlier task held as still asked for a call held in HeyGM's window: the
 // chip shows while a call is on, the overlay is switched on, and neither
 // HeyGM's window nor the panel is in front; a lock hides it; a removed
 // display moves it to the pointer's; on Windows, while a program holds

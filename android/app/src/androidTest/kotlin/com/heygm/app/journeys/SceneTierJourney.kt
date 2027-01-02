@@ -15,17 +15,17 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The `scene-tier` part (scripts/android-test-plan.ts), approved Android plan part android-device-tiers (INF-10381) and
- * item 4 of docs/android.md's "Quality without a phone of our own": the crew scene runs on each emulator shape and holds the
+ * The `scene-tier` part (scripts/android-test-plan.ts), approved Android plan part android-device-tiers and
+ * item 4 of docs/android.md's "Quality without a phone of our own": the studio scene runs on each emulator shape and holds the
  * level that shape names, low Lean or better, mid Light or better, and high, foldable and tablet Full.
  *
  * Fixture: the emulator the runner made for the shape (scripts/android-devices.ts), whose memory, refresh rate and width
  * class the journey first checks against what the runner was told, then the app joined to a test home with twenty-four
- * crewmates (`tests/helpers/phoneSceneDrift.ts`, as `scene-drift`), the scene on the stage for a minute after the drift
+ * helpers (`tests/helpers/phoneSceneDrift.ts`, as `scene-drift`), the scene on the stage for a minute after the drift
  * card leaves it with no accessibility service listening, in a process that read the animator scale while animations were
  * still off.
  * Completion: the level the scene keeps at the end is the shape's floor or better, and the windows of frames the renderer
- * logs (`CrewScene`, `FrameTally`) after its start back on the stage show the shape's frame budget held. A pass says the
+ * logs (`StudioScene`, `FrameTally`) after its start back on the stage show the shape's frame budget held. A pass says the
  * scene's pacing and level logic holds on that memory, screen and rate with the emulator's software graphics driver and no
  * heat; it says nothing of a real phone's graphics chip (docs/android.md, "What a pass proves").
  */
@@ -41,7 +41,7 @@ class SceneTierJourney : Journey() {
         // The journey runs in the app's own process, which reaches the window manager here, while animations are still
         // off, as the app's own start can before a person turns them on: a scene that read the process's copy of the
         // animator scale rather than the setting would then stand still for the whole minute (docs/android.md,
-        // "The crew scene").
+        // "The studio scene").
         ViewConfiguration.get(instrumentation.targetContext)
         // The emulator action turns animations off for steady journeys; the scene draws nothing then, so give them back.
         for (scale in listOf("animator_duration_scale", "transition_animation_scale", "window_animation_scale")) {
@@ -51,11 +51,11 @@ class SceneTierJourney : Journey() {
         launchFresh()
         join()
         val pressedAt = pressDriftCard(home("scene-drift-card"))
-        requireVisible(By.res("crew-scene"), "the crew scene")
+        requireVisible(By.res("studio-scene"), "the studio scene")
         watchWithNoAccessibility()?.let { problems += it }
 
         // Epoch times, which System.currentTimeMillis shares, place each window before or after the card's press.
-        val log = device.executeShellCommand("logcat -d -v epoch -s CrewScene:I")
+        val log = device.executeShellCommand("logcat -d -v epoch -s StudioScene:I")
         val windows = log.lines().mapNotNull { Window.of(it) }
         val kept = log.lines().mapNotNull { Regex("kept (\\w+)").find(it)?.groupValues?.get(1) }
         // The scene draws on Home's empty stage from the join until the card takes it, for however long the test home
@@ -99,10 +99,10 @@ class SceneTierJourney : Journey() {
     /**
      * Watches the scene for [WATCH_MS] with the journey's UiAutomation off accessibility, and answers what kept a service
      * listening, if anything did.
-     * UiAutomator is an accessibility service, and while one listens the stage lays out a control per crewmate ten times a
-     * second (`CrewStage`), each a frame of the whole window that the emulator draws in software beside the scene: with it
+     * UiAutomator is an accessibility service, and while one listens the stage lays out a control per helper ten times a
+     * second (`StudioStage`), each a frame of the whole window that the emulator draws in software beside the scene: with it
      * on, the scene drew a quarter to a half fewer frames, each with up to twice the work, and a few slow seconds of the
-     * runner took phone-high past its budget (INF-15026). So the minute runs as on a phone with no accessibility service, and
+     * runner took phone-high past its budget. So the minute runs as on a phone with no accessibility service, and
      * UiAutomator's next call connects its UiAutomation with accessibility again.
      */
     private fun watchWithNoAccessibility(): String? {

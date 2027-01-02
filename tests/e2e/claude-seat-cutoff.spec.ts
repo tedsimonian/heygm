@@ -1,8 +1,8 @@
 import { createServer, type Server } from "node:http";
 import { expect, type Page, test } from "@playwright/test";
 import {
-  firstmatePauseCard,
-  firstmatePauseTitle,
+  gmPauseCard,
+  gmPauseTitle,
   RECHECK_ALLOWANCE_LABEL,
 } from "../../src/core/orchestrator/hostCards";
 import { SEAT_MOVED_OPENING } from "../../src/core/orchestrator/noticeWakes";
@@ -26,7 +26,7 @@ import {
   say,
 } from "./claudeSeat";
 import { cardBody } from "./frames";
-import { bubbleWords, mateBubble, yourBubble } from "./lastTurn";
+import { bubbleWords, gmBubble, yourBubble } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import {
   claudeFolderIdentity,
@@ -47,18 +47,18 @@ import { starterFor } from "./starters";
 import { pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
- * The Firstmate's Claude seat cut off (W1 S12; the cut-off contract,
+ * The GM's Claude seat cut off (W1 S12; the cut-off contract,
  * docs/architecture.md §16 "A paused seat"). The real client meets each
  * refusal the vendor can answer with - a 401, a 429 on a spent plan with
  * its reset, a 403 organisation refusal - and types it; the seat pauses on
- * the class's own card, in product words, and keeps the captain's words on
+ * the class's own card, in product words, and keeps the person's words on
  * its durable inbox rather than trying them into the wall again. Each
- * class's way back is the one fact that clears it: the captain's "Try
+ * class's way back is the one fact that clears it: the person's "Try
  * Claude again", a new sign-in on this Mac. A paused seat is still the
- * app's seat: the first-launch gate stays down and the captain can type.
+ * app's seat: the first-launch gate stays down and the person can type.
  * With Codex connected and allowance left there, the card asks to move
- * Firstmate there instead, and a Codex seat that runs out is offered
- * Claude; nothing moves unless the captain clicks, and the first turn on
+ * GM there instead, and a Codex seat that runs out is offered
+ * Claude; nothing moves unless the person clicks, and the first turn on
  * the new seat is told it moved.
  */
 
@@ -68,7 +68,7 @@ function cardTitles(page: Page): Promise<string[]> {
 }
 
 /**
- * The Firstmate requests the Claude client made that asked the model about
+ * The GM requests the Claude client made that asked the model about
  * `words`: its latest user message carries them, not a tool's result.
  */
 function tried(mockProvider: MockProviderServer, words: string): number {
@@ -92,7 +92,7 @@ async function refreshQuota(page: Page): Promise<void> {
 
 /**
  * A paused seat is still the app's seat: after a quota push re-reads the
- * first-launch gate, the gate stays down and the captain can still type.
+ * first-launch gate, the gate stays down and the person can still type.
  */
 async function stillOpen(page: Page): Promise<void> {
   await refreshQuota(page);
@@ -102,12 +102,12 @@ async function stillOpen(page: Page): Promise<void> {
 }
 
 /**
- * The feed line the seat writes once it runs on the model Firstmate is set
+ * The feed line the seat writes once it runs on the model GM is set
  * to now, named the way the app names its provider. Every move here crosses
  * backends (Claude and a Pi subscription), so none carries its conversation.
  */
 async function movedLine(page: Page): Promise<string> {
-  const model = await page.evaluate(() => window.heygm.settings.getFirstmateModel());
+  const model = await page.evaluate(() => window.heygm.settings.getGmModel());
   if (!model) throw new Error("GM has no model.");
   return seatMovedLine(
     { provider: catalogEntry(model.provider)?.name ?? model.provider, model: model.id },
@@ -120,7 +120,7 @@ function startingWith(words: string): RegExp {
   return new RegExp(`^${words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`);
 }
 
-/** The Firstmate requests any other seat made (a Pi seat's) whose latest user message carries `words`. */
+/** The GM requests any other seat made (a Pi seat's) whose latest user message carries `words`. */
 function triedElsewhere(mockProvider: MockProviderServer, words: string): number {
   return otherSeatRequests(mockProvider).filter((body) =>
     body.slice(body.lastIndexOf('"role":"user"')).includes(words),
@@ -153,13 +153,13 @@ test("a refusal pauses the seat on its own card, and Try Claude again answers th
   const words = `check the moorings ${ANSWER_PROMPT_MARKER}`;
   await say(page, words);
 
-  const title = firstmatePauseTitle("refused", "Claude");
+  const title = gmPauseTitle("refused", "Claude");
   await expect(shownCard(page, title)).toBeVisible({ timeout: 45_000 });
   const body = cardBody(page, title);
   await expect(feedLine(page, seatPausedLine("refused", `${title}.`, "Claude"))).toBeVisible();
   // Signing in again does not clear a refusal, so the card never says it
   // does: none of a sign-out pause card's own words are on it.
-  const signedOut = firstmatePauseCard("signed-out", {
+  const signedOut = gmPauseCard("signed-out", {
     pause: "signed_out",
     providerName: "Claude",
     accountId: "claude",
@@ -184,14 +184,14 @@ test("a refusal pauses the seat on its own card, and Try Claude again answers th
   const refusal = await page.evaluate(
     (model) =>
       window.heygm.settings
-        .setFirstmateModel(model)
+        .setGmModel(model)
         .then(() => null)
         .catch((error: Error) => error.message),
     CLAUDE_SEAT_MODEL,
   );
   expect(refusal).toContain("Claude is not answering your GM right now.");
 
-  // Claude answers again, and the captain says so: the kept words go through.
+  // Claude answers again, and the person says so: the kept words go through.
   mock.cutClaudeSeat(null);
   await page.getByRole("button", { name: "Try Claude again" }).click();
   await expect.poll(() => cardTitles(page), { timeout: 45_000 }).toContain(MOCK_ANSWER_TITLE);
@@ -199,25 +199,25 @@ test("a refusal pauses the seat on its own card, and Try Claude again answers th
   expect(await cardTitles(page)).not.toContain(title);
 });
 
-test("a message the paused seat keeps after its card is put away says it is saved, where the captain typed it", async () => {
+test("a message the paused seat keeps after its card is put away says it is saved, where the person typed it", async () => {
   const mock = await startMockProvider();
   mockProvider = mock;
   launched = await launchClaudeSeat({ mockProvider: mock });
   const { page } = launched;
   mock.cutClaudeSeat({ class: "refused" });
   await say(page, `check the moorings ${ANSWER_PROMPT_MARKER}`);
-  const title = firstmatePauseTitle("refused", "Claude");
+  const title = gmPauseTitle("refused", "Claude");
   await expect(shownCard(page, title)).toBeVisible({ timeout: 45_000 });
 
-  // INF-1879: the captain puts the pause card aside, then writes again.
+  // The person puts the pause card aside, then writes again.
   // The saved card stays open but off stage; no words are tried into the
-  // paused seat, and the captain's new message is not met with silence.
+  // paused seat, and the person's new message is not met with silence.
   await closeOpenCards(page);
   const later = "are you there?";
   await say(page, later);
   const saved = keptMessageWords(`${title}.`, "refused", "Claude");
   await expect(bubbleWords(yourBubble(page))).toHaveText(later);
-  await expect(bubbleWords(mateBubble(page))).toHaveText(saved, { timeout: 30_000 });
+  await expect(bubbleWords(gmBubble(page))).toHaveText(saved, { timeout: 30_000 });
   await expect(feedLine(page, saved)).toBeVisible();
   expect(await pauseCard(page, title)).toMatchObject({ status: "ready", minimized: true });
   await expect(shownCard(page, title)).toBeHidden();
@@ -235,7 +235,7 @@ test("a lost sign-in pauses the seat, and signing in again on this Mac answers t
   const words = `count the fenders ${ANSWER_PROMPT_MARKER}`;
   await say(page, words);
 
-  const title = firstmatePauseTitle("signed_out", "Claude");
+  const title = gmPauseTitle("signed_out", "Claude");
   await expect(shownCard(page, title)).toBeVisible({ timeout: 45_000 });
   await expect(
     feedLine(page, seatPausedLine("signed_out", signedOutSentence(CLAUDE_SEAT_LABEL), "Claude")),
@@ -268,10 +268,10 @@ test("a lost sign-in pauses the seat, and signing in again on this Mac answers t
   expect(await cardTitles(launched.page)).not.toContain(title);
 });
 
-test("a reply under the paused seat's card is kept, and the card stays until the first mate answers it there", async () => {
-  // Intent: INF-6994's approved plan, piece 2, and the captain's pick: "Yes,
-  // every card but the welcome; a reply waits until your first mate is back."
-  const title = firstmatePauseTitle("signed_out", "Claude");
+test("a reply under the paused seat's card is kept, and the card stays until the GM answers it there", async () => {
+  // Intent: An approved plan, piece 2, and the person's pick: "Yes,
+  // every card but the welcome; a reply waits until your GM is back."
+  const title = gmPauseTitle("signed_out", "Claude");
   const mock = await startMockProvider({ scenarios: [downCardReply(title)] });
   mockProvider = mock;
   const homeDir = scratchDir("heygm-home-");
@@ -293,7 +293,7 @@ test("a reply under the paused seat's card is kept, and the card stays until the
         (message) => [message.who, message.text],
       ),
     )
-    .toEqual([["captain", DOWN_CARD_REPLY]]);
+    .toEqual([["person", DOWN_CARD_REPLY]]);
   const saved = keptMessageWords(signedOutSentence(CLAUDE_SEAT_LABEL), "signed_out", "Claude");
   await expect(feedLine(page, saved)).toBeVisible({ timeout: 30_000 });
   expect(tried(mock, DOWN_CARD_REPLY)).toBe(0);
@@ -301,7 +301,7 @@ test("a reply under the paused seat's card is kept, and the card stays until the
   launched = undefined;
 
   // Signed in again on this Mac: the seat serves, and the card stays up
-  // while the first mate's answer to the kept reply is still owed.
+  // while the GM's answer to the kept reply is still owed.
   mock.cutClaudeSeat(null);
   launched = await launchClaudeSeat({
     mockProvider: mock,
@@ -316,15 +316,15 @@ test("a reply under the paused seat's card is kept, and the card stays until the
   expect(await pauseCard(back, title)).not.toHaveProperty("ended");
 
   // The answer lands in the card's thread and signs the card off: the
-  // captain saw it, so it stays on screen marked ended until they close it.
+  // person saw it, so it stays on screen marked ended until they close it.
   mock.releaseThreadAnswer();
   await expect
     .poll(async () => (await pauseCard(back, title))?.ended?.by, { timeout: 30_000 })
-    .toBe("firstmate");
+    .toBe("gm");
   const thread = await back.evaluate((id) => window.heygm.cards.thread(id), cardId);
   expect(thread.messages.map((message) => [message.who, message.text])).toEqual([
-    ["captain", DOWN_CARD_REPLY],
-    ["firstmate", DOWN_CARD_ANSWER],
+    ["person", DOWN_CARD_REPLY],
+    ["gm", DOWN_CARD_ANSWER],
   ]);
 });
 
@@ -338,7 +338,7 @@ test("a spent allowance pauses with its reset, asks to move to Codex, and tries 
   await say(page, words);
 
   // Rung 2: Codex has allowance left, so the one card asks to move there.
-  const title = firstmatePauseTitle("no_headroom", "Claude");
+  const title = gmPauseTitle("no_headroom", "Claude");
   await expect(shownCard(page, title)).toBeVisible({ timeout: 45_000 });
   await expect(page.getByRole("button", { name: "Move to Codex" })).toBeVisible();
   // The reset the line ends with is the allowance reading's own.
@@ -351,27 +351,27 @@ test("a spent allowance pauses with its reset, asks to move to Codex, and tries 
   expect(tried(mock, words)).toBe(1);
   await stillOpen(page);
   expect(tried(mock, words)).toBe(1);
-  expect(await page.evaluate(() => window.heygm.settings.getFirstmateModel())).toMatchObject({
+  expect(await page.evaluate(() => window.heygm.settings.getGmModel())).toMatchObject({
     provider: "anthropic-claude",
   });
   expect(triedElsewhere(mock, words)).toBe(0);
 
-  // The captain moves it: the Codex seat answers the kept words, and its
+  // The person moves it: the Codex seat answers the kept words, and its
   // first turn is told it moved and why (the owner's Q4 b).
   await page.getByRole("button", { name: "Move to Codex" }).click();
   await expect.poll(() => triedElsewhere(mock, words), { timeout: 45_000 }).toBeGreaterThan(0);
   await expect.poll(() => cardTitles(page), { timeout: 45_000 }).toContain(MOCK_ANSWER_TITLE);
   expect(otherSeatRequests(mock)[0]).toContain(SEAT_MOVED_OPENING);
-  expect(await page.evaluate(() => window.heygm.settings.getFirstmateModel())).toMatchObject({
+  expect(await page.evaluate(() => window.heygm.settings.getGmModel())).toMatchObject({
     provider: "openai-codex",
   });
   await expect(feedLine(page, await movedLine(page))).toBeVisible();
   expect(tried(mock, words)).toBe(1);
 });
 
-// INF-1079, the captain: "it would be great to have a button here to trigger
+// The person: "it would be great to have a button here to trigger
 // a recheck" after switching Claude accounts elsewhere.
-// INF-2318: the captain replaced the independent focus scan with the next shared store read.
+// The person replaced the independent focus scan with the next shared store read.
 // This journey must use the real allowance path, not a finished-snapshot fixture.
 test("a spent allowance's Recheck allowance, by key, keeps the card on one login, and a reading after a switch answers the kept words once", async () => {
   const mock = await startMockProvider();
@@ -406,7 +406,7 @@ test("a spent allowance's Recheck allowance, by key, keeps the card on one login
   mock.cutClaudeSeat({ class: "no_headroom", resetsAt: Date.now() + 2 * 3600_000 });
   const words = `chart the shoals ${ANSWER_PROMPT_MARKER}`;
   await say(page, words);
-  const title = firstmatePauseTitle("no_headroom", "Claude");
+  const title = gmPauseTitle("no_headroom", "Claude");
   await expect(shownCard(page, title)).toBeVisible({ timeout: 45_000 });
   const recheck = shownCard(page, title).getByRole("button", { name: RECHECK_ALLOWANCE_LABEL });
   await expect(recheck).toBeVisible();
@@ -436,7 +436,7 @@ test("a spent allowance's Recheck allowance, by key, keeps the card on one login
   });
 
   await test.step("another login: the next reading hears it and answers the kept words", async () => {
-    // The captain signed the seat's folder in to an account with room outside
+    // The person signed the seat's folder in to an account with room outside
     // the app, then asks for its allowance through the same key as before.
     claudeFolderIdentity(homeDir, CLAUDE_SEAT_ACCOUNT, {
       accountUuid: "account-b",
@@ -466,20 +466,20 @@ test("a Codex seat that runs out is offered Claude, moves only on the click, and
   launched = await launchClaudeSeat({ mockProvider: mock, withCodex: true, codexPercent: 0 });
   const { page } = launched;
   await page.evaluate(
-    (id) => window.heygm.settings.setFirstmateModel({ provider: "openai-codex", id }),
+    (id) => window.heygm.settings.setGmModel({ provider: "openai-codex", id }),
     starterFor("openai-codex", "high"),
   );
   const words = `sound the channel ${ANSWER_PROMPT_MARKER}`;
   await say(page, words);
 
   // Rung 2 (the owner's Q6 a): Claude has room, so the card asks to move there.
-  const title = firstmatePauseTitle("no_headroom", "Codex");
+  const title = gmPauseTitle("no_headroom", "Codex");
   await expect(shownCard(page, title)).toBeVisible({ timeout: 45_000 });
   await expect(page.getByRole("button", { name: "Move to Claude" })).toBeVisible();
   await page.screenshot({ path: test.info().outputPath("codex-seat-move-to-claude.png") });
 
   await stillOpen(page);
-  expect(await page.evaluate(() => window.heygm.settings.getFirstmateModel())).toMatchObject({
+  expect(await page.evaluate(() => window.heygm.settings.getGmModel())).toMatchObject({
     provider: "openai-codex",
   });
   expect(tried(mock, words)).toBe(0);
@@ -489,7 +489,7 @@ test("a Codex seat that runs out is offered Claude, moves only on the click, and
   await expect.poll(() => tried(mock, words), { timeout: 45_000 }).toBe(1);
   await expect.poll(() => cardTitles(page), { timeout: 45_000 }).toContain(MOCK_ANSWER_TITLE);
   expect(claudeSeatRequests(mock)[0]).toContain(SEAT_MOVED_OPENING);
-  expect(await page.evaluate(() => window.heygm.settings.getFirstmateModel())).toMatchObject({
+  expect(await page.evaluate(() => window.heygm.settings.getGmModel())).toMatchObject({
     provider: "anthropic-claude",
   });
   await expect(feedLine(page, await movedLine(page))).toBeVisible();

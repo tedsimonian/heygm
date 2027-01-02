@@ -17,7 +17,7 @@ import { isDefaultClaudeConfigDir } from "./claudeQuota";
  * a Claude subscription reachable at all: its OAuth is refused for any other
  * client, so HeyGM runs it rather than reimplementing it.
  *
- * The client is the one the person installed (F14, captain lock of
+ * The client is the one the person installed (F14, person lock of
  * 2026-09-20): the app ships no copy and downloads none. It is the same
  * install that keeps every Claude account's login, each in its own config
  * folder, so "installed" and "signed in" are established the same way. The SDK still
@@ -419,7 +419,7 @@ export function claudeClientIssueText(check: ClaudeClientCheck): string | undefi
  * asar-aware (Electron's "Executing binaries inside asar archive" rule).
  * That is a lie we must not repeat: a status read that fails this way looks
  * exactly like a signed-out account, which drops the whole provider out of
- * the models catalog and raises a false "sign in again" (captain dogfood,
+ * the models catalog and raises a false "sign in again" (person dogfood,
  * packaged build, 2026-09-01). So an in-archive path is mapped to the
  * unpacked copy, and only a real on-disk file is returned.
  */
@@ -440,7 +440,7 @@ export const HEYGM_ENTRYPOINT = "heygm";
 /**
  * The environment a Claude client run sees: the login kept in `configDir`
  * and nothing ambient, on the host search path (`hostEnv.ts`) so every
- * shell the client runs for a crewmate sees what the person installed.
+ * shell the client runs for a helper sees what the person installed.
  * The terminal's own folder (`~/.claude`, the default) runs with
  * CLAUDE_CONFIG_DIR unset: setting it even to ~/.claude would suffix the
  * Keychain name and miss the terminal's login. An account's own folder runs
@@ -497,7 +497,7 @@ export type RunClaude = (
  * What a run's `BROWSER` names when no browser may open on this Mac: a
  * program that takes the link and does nothing. The client runs the opener
  * `BROWSER` names rather than the system's (measured on Claude Code 2.1.288,
- * `docs/helper.md` "Its own sign-ins").
+ * `docs/work-mode.md` "Its own sign-ins").
  */
 export const NO_BROWSER = "/usr/bin/true";
 

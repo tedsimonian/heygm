@@ -16,7 +16,7 @@ import {
 import { hostEnv } from "../src/core/hostEnv";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// Captain's "Prepare reuse": keep the original build and all installed checks,
+// Person's "Prepare reuse": keep the original build and all installed checks,
 // without a new Apple submission. Metadata below comes from run 40141491758;
 // tiny ZIPs exercise integrity/provenance, not signing or native installation.
 const recordedPlan: InstallerReusePlan = {
@@ -75,7 +75,7 @@ it("accepts the successful signed build even though its installed checks failed"
   expect(() => installerReusePlan.parse({ ...recordedPlan, sameApplication: false })).toThrow();
 });
 
-// INF-2413: a signed build named trigger first, as verify.yml's installer-only
+// A signed build named trigger first, as verify.yml's installer-only
 // request named it (docs/testing.md, "CI job names"), is the same original build.
 it("finds the signed build by its trigger-first name", () => {
   const { run, artifact, jobs } = records();
@@ -107,7 +107,7 @@ it("accepts copies a build job kept after its own installed check failed", () =>
   expect(checkReuseMetadata(recordedPlan, run, artifact, jobs).build.id).toBe(jobs[0]?.id);
 });
 
-// INF-8488: an alpha's publication gate in release.yml calls the same build
+// An alpha's publication gate in release.yml calls the same build
 // job, which keeps its copies when its own installed check fails. These are
 // alpha run 47006533527's records as GitHub gave them, with run 47020547564's
 // reuse request, which they refused. The artifact's own record has expired:
@@ -173,7 +173,7 @@ it("accepts the copies a failed alpha's publication gate kept", () => {
   expect(checkReuseMetadata(alphaPlan, run, artifact, [build]).build.id).toBe(build.id);
 });
 
-// INF-8488's rule, bounded: a reuse accepts the copies of exactly one build
+// An earlier task's rule, bounded: a reuse accepts the copies of exactly one build
 // job, named as the run's own workflow calls mac-installer.yml (verify.yml's
 // installer request or release.yml's publication gate), under any trigger.
 // Every trigger; verify.yml, release.yml and a workflow that calls neither;
@@ -245,7 +245,7 @@ it.each([
 
 const env = () => ({ ...hostEnv(), GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" });
 function repository() {
-  const scratch = scratchDir("inf-installer-reuse-");
+  const scratch = scratchDir("gm-installer-reuse-");
   const root = join(scratch, "source");
   mkdirSync(join(root, "tests/fixtures/installed-updates"), { recursive: true });
   writeFileSync(

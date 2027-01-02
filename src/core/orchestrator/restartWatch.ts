@@ -1,7 +1,7 @@
 import { englishOf, type SaidPart, said } from "@shared/i18n/said";
-import type { CrewStatusEntry } from "../pi/crewTools";
+import type { StudioStatusEntry } from "../pi/studioTools";
 import { RESTART_RESUMED_WORDS } from "../tasks/recordActivity";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 
 /** What the restart watch reaches of the supervisor beyond its options. */
 export type RestartWatchHost = {
@@ -9,8 +9,8 @@ export type RestartWatchHost = {
 };
 
 /**
- * The crew a restart or an update cut, watched until each carries on or
- * stops (INF-1272): when it was cut, and the last outcome its timeline
+ * The studio a restart or an update cut, watched until each carries on or
+ * stops: when it was cut, and the last outcome its timeline
  * says. Observing boot recovery never sends guidance or wakes an agent;
  * writing or reading these facts only records what was seen.
  */
@@ -19,7 +19,7 @@ export class RestartWatch {
   private readonly restartObservations = new Map<string, { at: number; last?: string }>();
 
   constructor(
-    private readonly options: Pick<CrewSupervisorOptions, "tasks">,
+    private readonly options: Pick<StudioSupervisorOptions, "tasks">,
     private readonly host: RestartWatchHost,
   ) {}
 
@@ -47,7 +47,7 @@ export class RestartWatch {
   }
 
   /** The latest durable observation, not an inference from the running flag. */
-  restartFact(taskId: string): CrewStatusEntry["restart"] {
+  restartFact(taskId: string): StudioStatusEntry["restart"] {
     const event = this.options.tasks.restartObservation(taskId);
     if (!event) return undefined;
     return { at: new Date(event.at).toISOString(), text: event.text };

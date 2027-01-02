@@ -3,9 +3,9 @@ import type { TaskRecord } from "../storage/taskRecords";
 
 /**
  * The model a task's user named (`override_model_id`) beside the model that
- * took it (FI3-444). A start never falls back to another model: it waits for
+ * took it. A start never falls back to another model: it waits for
  * a computer that serves the named model (`evaluatePlacement`).
- * The Firstmate still hears which model took a started task, so it never
+ * The GM still hears which model took a started task, so it never
  * reports the named model on its own word. `took` is the record's dispatched
  * model, `provider/id`, or null when none is recorded. `served` is routing's
  * own answer when it is read: whether `took` is the offering routing
@@ -59,8 +59,8 @@ function servedNamed({ named, took, served }: NamedModel): boolean {
 /**
  * Whether a start has news about its model: the model that took it is not
  * the one named, or no model is recorded to confirm it. A start on the named
- * model says nothing the first mate's own call did not, so it wakes no one;
- * the crew list carries the model instead (INF-5123).
+ * model says nothing the GM's own call did not, so it wakes no one;
+ * the studio list carries the model instead.
  */
 export function namedModelDiffers(model: NamedModel): boolean {
   return !servedNamed(model);

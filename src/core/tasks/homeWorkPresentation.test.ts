@@ -8,7 +8,7 @@ import { TaskService } from "./taskService";
 import { PRESENTATION_WAIT_MS } from "./workPresentation";
 
 const INSPECTION = {
-  id: "crew-1",
+  id: "studio-1",
   title: "Inspect the input preparation",
   status: "idle",
   outcome: "Inspection recorded; waiting for the next request.",
@@ -52,7 +52,7 @@ function startPresentation(
   return { tasks, runs, presentation, close };
 }
 
-// INF-15995: the start asked for its pass before the freeze recorder's first
+// The start asked for its pass before the freeze recorder's first
 // beat, and on a slow processor the start outlasted the pass's wait, so the
 // pass ran inside the start's own stall.
 it("runs the start's presentation pass a wait after the start ends, not after its ask", async () => {
@@ -73,7 +73,7 @@ it("runs the start's presentation pass a wait after the start ends, not after it
   }
 });
 
-// INF-15995: a push builds the board from nothing a page per turn, and a page
+// A push builds the board from nothing a page per turn, and a page
 // of the build a write in the start asked for shared the turn of boot
 // recovery's idle sweep, which held the main thread near the freeze line on a
 // slow processor.
@@ -104,7 +104,7 @@ it("builds the board a write in the start asked for once the start ends", async 
     expect(pushed).toEqual([]);
     presentation.startEnded();
     await firstPushed;
-    expect(pushed).toEqual(["inf:tasks"]);
+    expect(pushed).toEqual(["gm:tasks"]);
   } finally {
     close();
   }

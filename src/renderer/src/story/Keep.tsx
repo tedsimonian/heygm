@@ -170,7 +170,7 @@ export function MustStayTrue({
       {facts.map((fact, at) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: a statement is its place in the list; its words change as they are typed
         <div key={at} data-story-kept="">
-          <i className="fm-lamp" data-tone="done" />
+          <i className="gm-lamp" data-tone="done" />
           {editing ? (
             <NamedTextArea
               line

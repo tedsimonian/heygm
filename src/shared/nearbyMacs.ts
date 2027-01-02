@@ -9,7 +9,7 @@ import { addressParts } from "./remoteLogin";
  * skill `components/devices/AddAMac`, "Nearby"). Remote Login announces
  * itself over Bonjour, and this Mac only listens for that: it never tries
  * the addresses around it. Picking one fills the address field with this
- * Mac's own user name at that Mac's name on the network, which the captain
+ * Mac's own user name at that Mac's name on the network, which the person
  * may change before Add it; typing an address still works.
  */
 
@@ -42,7 +42,7 @@ export type NearbyMacsState = z.infer<typeof nearbyMacsStateSchema>;
 
 export const nearbyMacsViewSchema = z.strictObject({
   state: nearbyMacsStateSchema,
-  /** The user Firstmate runs as here, filled in before each Mac's name; null when no address could carry it. */
+  /** The user GM runs as here, filled in before each Mac's name; null when no address could carry it. */
   user: nearbyUserSchema.nullable(),
   /** Every Mac but this one, in the order they answered. */
   macs: z.array(nearbyMacSchema).max(64),

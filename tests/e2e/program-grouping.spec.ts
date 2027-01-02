@@ -10,7 +10,7 @@ import { boardEntry, boardTile, laneCount, openBoardButton } from "./taskBoard";
 
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
-// INF-1137 friction 8, captain: only programs. A 29-part program folds
+// Person: only programs. A 29-part program folds
 // while ordinary parents and children stay separate, and Find opens a
 // folded part by keys. Private HOME/userData, no shared account or native input.
 test("only programs fold their parts in Activity and the board, and Find keeps a part reachable", async () => {

@@ -5,7 +5,7 @@ import {
   SUGGESTED_PAGE_KINDS,
 } from "@shared/story/types";
 import { Type } from "typebox";
-import { callWithSignal, crewmateTool, stringEnum } from "../session/tools";
+import { callWithSignal, helperTool, stringEnum } from "../session/tools";
 
 /**
  * The `story` tool (docs/story.md, "What a helper reads"): the approved story
@@ -39,17 +39,17 @@ export type StoryToolInput = {
   note?: string;
 };
 
-/** The story, bound to one reader: a crewmate's own project, or the project the first mate names. */
+/** The story, bound to one reader: a helper's own project, or the project the GM names. */
 export type StoryBinding = (input: StoryToolInput) => string;
 
 /** The brief's one line on a project whose story has approved pages. */
 export function renderBriefStory(pages: number): string {
-  // i18n-exempt: a crewmate's brief, served to a model
+  // i18n-exempt: a helper's brief, served to a model
   return `This game has an approved story of ${pages} ${pages === 1 ? "page" : "pages"}. Before you make or change anything a player sees, reads or hears, read the pages it touches with the ${STORY_TOOL_NAME} tool, and check your words with it when you are done. Say in your report which pages you followed and anything the story did not settle.`;
 }
 
 // i18n-exempt: a tool served to a model
-export const STORY_TOOL = crewmateTool({
+export const STORY_TOOL = helperTool({
   name: STORY_TOOL_NAME,
   label: "Story",
   description: [

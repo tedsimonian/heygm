@@ -18,7 +18,7 @@ import { TASK_BROWSER_IDLE_MS } from "./taskBrowsers";
 /**
  * Each task's own browser, against the stand-in host whose page records every
  * effect it is asked for (tests/helpers/taskBrowserStandIn.ts): what a
- * crewmate reads and does on a page: opening, outlines, refs, actions,
+ * helper reads and does on a page: opening, outlines, refs, actions,
  * pictures, notices and the guarded diagnostic lists. The host's real page is
  * the desktop's (src/main/host/taskBrowser.ts), driven end to end by the task
  * browser journeys (tests/e2e/task-browser*.spec.ts).
@@ -75,14 +75,14 @@ describe("guarded diagnostic lists", () => {
     page.opened.onConsole("error", "user secret");
     page.opened.onNetwork({
       kind: "request",
-      id: "captain",
+      id: "person",
       method: "POST",
       type: "Fetch",
-      url: "https://example.com/captain",
+      url: "https://example.com/person",
     });
     expect((await browser.inspect({ show: "network" })).text).toContain("user has control");
     await h.browsers.returnControl("t1", handle);
-    page.opened.onNetwork({ kind: "response", id: "captain", status: 200 });
+    page.opened.onNetwork({ kind: "response", id: "person", status: 200 });
     expect((await browser.inspect({ show: "network" })).text).toContain("0 requests; 0 kept");
     page.opened.onConsole("error", "returned secret");
     const console = (await browser.inspect({ show: "console" })).text;
@@ -133,10 +133,10 @@ describe("a task's own browser", () => {
     expect(browsers.isOpen("t1")).toBe(true);
   });
 
-  // INF-3116, answers A, 4 and 5: the captain's private sites list, read
-  // again at each open, lets the crewmate and any page reach a listed site
+  // Answers A, 4 and 5: the person's private sites list, read
+  // again at each open, lets the helper and any page reach a listed site
   // over https or http; a list that cannot be read keeps the last one.
-  it("opens a private site once the captain lists it, over http too, and lets its pages reach it", async () => {
+  it("opens a private site once the person lists it, over http too, and lets its pages reach it", async () => {
     let sites: string[] = [];
     let reachable = true;
     const asked: string[] = [];
@@ -165,7 +165,7 @@ describe("a task's own browser", () => {
     expect((await browser.navigate({ url: "http://docs.corp.example/" })).text).toContain(
       "Opened http://docs.corp.example/.",
     );
-    // INF-3129 review, the captain's ruling: a Remove takes effect in the open
+    // An earlier task review, the person's ruling: a Remove takes effect in the open
     // browser at once - its pages and its guard refuse the site, and the
     // guard ends the connections the listing let through.
     browsers.privateSitesChanged([]);
@@ -176,9 +176,9 @@ describe("a task's own browser", () => {
     expect(guards[0]?.rechecks).toBe(1);
   });
 
-  // The captain's choice on the Chrome engine's review: an engine that sends
-  // loopback to the guard reaches only the origins its crewmate opened.
-  it("lets its guard reach only the loopback origins the crewmate opened, a live-reload socket's port included", async () => {
+  // The person's choice on the Chrome engine's review: an engine that sends
+  // loopback to the guard reaches only the origins its helper opened.
+  it("lets its guard reach only the loopback origins the helper opened, a live-reload socket's port included", async () => {
     const { browsers, guards } = harness();
     const browser = browsers.forTask("t1");
     expect((await browser.navigate({ url: "http://localhost:5173/" })).text).toContain(
@@ -234,11 +234,11 @@ describe("a task's own browser", () => {
     expect(look).toContain("Could not find what the page asked for: ads.nowhere.example.");
     // Its own load refused at the connection says why, by the guard's word.
     page.loadOutcome = { ok: false, code: "ERR_TUNNEL_CONNECTION_FAILED" };
-    // INF-3116: it names the address and its kind, and that the captain can allow it (answer A).
+    // It names the address and its kind, and that the person can allow it (answer A).
     guards[0]?.onRefused(guardSaw("wiki.corp.example", "private", "10.20.30.40"));
     const refused = await browser.navigate({ url: "https://wiki.corp.example:8443/" });
     expect(refused.text).toContain(
-      "wiki.corp.example:8443 leads to 10.20.30.40, an address on a private network such as an office or VPN network, so the browser refused it at the connection. Task browsers reach public websites, the pages on this computer you open and the private sites the user allowed. The user can allow it for task browsers: if the task needs wiki.corp.example, ask the GM in your report (needs_firstmate), naming wiki.corp.example.",
+      "wiki.corp.example:8443 leads to 10.20.30.40, an address on a private network such as an office or VPN network, so the browser refused it at the connection. Task browsers reach public websites, the pages on this computer you open and the private sites the user allowed. The user can allow it for task browsers: if the task needs wiki.corp.example, ask the GM in your report (needs_gm), naming wiki.corp.example.",
     );
     // Its lead says it once; the summary does not say it again.
     expect(refused.text).not.toContain("Blocked what the page asked for");
@@ -324,7 +324,7 @@ describe("a task's own browser", () => {
     );
   });
 
-  it("tells the crewmate a site asked for a passkey, which the browser said it does not have", async () => {
+  it("tells the helper a site asked for a passkey, which the browser said it does not have", async () => {
     const { browsers, pages } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "https://skyfare.example/" });
@@ -539,7 +539,7 @@ describe("a task's own browser", () => {
       {
         id: "3",
         role: "link",
-        name: "Firstmate 3000 0.2.1-alpha.52",
+        name: "GM 3000 0.2.1-alpha.52",
         ignored: false,
         childIds: [],
         target: 90,
@@ -549,7 +549,7 @@ describe("a task's own browser", () => {
     page.boxes.set(90, { x: 10, y: 40, width: 240, height: 20 });
     const opened = await browser.inspect({});
     const ref = opened.text.match(
-      new RegExp(`link "Firstmate 3000 0.2.1-alpha.52" \\[(${REF_PATTERN})\\]`),
+      new RegExp(`link "GM 3000 0.2.1-alpha.52" \\[(${REF_PATTERN})\\]`),
     )?.[1];
     expect(ref).toBeTruthy();
     let armed = false;
@@ -564,12 +564,12 @@ describe("a task's own browser", () => {
         reads += 1;
         if (reads >= 3) {
           page.current = "http://localhost:5173/releases/tag/alpha";
-          page.pageTitle = "Firstmate 3000 0.2.1-alpha.52";
+          page.pageTitle = "GM 3000 0.2.1-alpha.52";
           page.nodeList = [
             {
               id: "1",
               role: "RootWebArea",
-              name: "Firstmate 3000 0.2.1-alpha.52",
+              name: "GM 3000 0.2.1-alpha.52",
               ignored: false,
               childIds: ["2"],
               properties: {},
@@ -577,7 +577,7 @@ describe("a task's own browser", () => {
             {
               id: "2",
               role: "heading",
-              name: "Firstmate 3000 0.2.1-alpha.52",
+              name: "GM 3000 0.2.1-alpha.52",
               ignored: false,
               childIds: [],
               properties: { level: 1 },
@@ -592,7 +592,7 @@ describe("a task's own browser", () => {
     const clicked = await browser.act({ action: "click", ref: ref as string });
     expect(clicked.text).toContain("Clicked link");
     expect(clicked.text).toContain("http://localhost:5173/releases/tag/alpha");
-    expect(clicked.text).toContain('heading "Firstmate 3000 0.2.1-alpha.52"');
+    expect(clicked.text).toContain('heading "GM 3000 0.2.1-alpha.52"');
     expect(clicked.text).not.toContain('heading "Releases"');
     expect(reads).toBeGreaterThanOrEqual(3);
     expect(reads).toBeLessThan(16);
@@ -649,7 +649,7 @@ describe("a task's own browser", () => {
     expect(clicked.text).not.toContain("could not click");
   });
 
-  it("reads a cut passage in full, and still hides what the captain typed", async () => {
+  it("reads a cut passage in full, and still hides what the person typed", async () => {
     const { browsers, pages } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/" });
@@ -730,7 +730,7 @@ describe("a task's own browser", () => {
     });
     page.boxes.set(44, { x: 10, y: 40, width: 200, height: 20 });
     page.boxes.set(45, { x: 10, y: 700, width: 60, height: 20 });
-    // The crewmate opens the releases list, its own page's second read.
+    // The helper opens the releases list, its own page's second read.
     page.nodeList = [root(["2"]), link("2", "0.2.1-alpha.53", 44)];
     page.current = "http://localhost:5173/releases";
     page.opened.onNavigated(page.current);
@@ -909,7 +909,7 @@ describe("a task's own browser", () => {
     );
   });
 
-  it("stops a browser left unused for half an hour, tells its crewmate once, and opens fresh", async () => {
+  it("stops a browser left unused for half an hour, tells its helper once, and opens fresh", async () => {
     const { browsers, pages, notes, fire } = harness();
     const browser = browsers.forTask("t1");
     await browser.navigate({ url: "http://localhost:5173/" });
@@ -953,7 +953,7 @@ describe("a task's own browser", () => {
     );
   });
 
-  it("closes on the crewmate's word, and says when there is nothing to close", async () => {
+  it("closes on the helper's word, and says when there is nothing to close", async () => {
     const { browsers, pages } = harness();
     const browser = browsers.forTask("t1");
     expect((await browser.close()).text).toBe("No browser is open for this task.");

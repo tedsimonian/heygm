@@ -12,18 +12,18 @@ import { dockBody, expandDock, nowFrame, nowRow, nowRowGroup } from "./rails";
 import { focusOn, pressWindowKey } from "./windowKeys";
 
 /**
- * Closing the Tasks panel's search (FI3-1068, the captain's choice on
- * FI3-1067): Close search beside the field, Esc in the search, and the
+ * Closing the Tasks panel's search (the person's choice on
+ * an earlier task): Close search beside the field, Esc in the search, and the
  * header's Search tasks each close it, and closing lets go of the words, so
  * every task is listed again. A project chip is the window's project focus
- * (INF-1091: one focus with the top bar's pill), so closing keeps it: the
+ * (one focus with the top bar's pill), so closing keeps it: the
  * list goes back to every task of that project, and All projects lets it go.
  * Esc first empties the words, and a second Esc closes; closed from the
  * keyboard, focus goes to the list.
  *
  * A panel whose only tasks are answered questions, as a new profile's
  * welcome is, lists no row, so its page draws nothing: Search tasks still
- * opens the search there, and the words find those answers (FI3-1547).
+ * opens the search there, and the words find those answers.
  */
 
 /** One word of an answered question's title, which the search finds it by. */
@@ -45,11 +45,11 @@ function seedTasks(userDataDir: string): void {
   const now = Date.now();
   let clock = now - 60 * 60_000;
   seedProject(db, {
-    id: "repo-fm",
-    path: repo(join(userDataDir, "fm")),
-    name: "firstmate",
+    id: "repo-gm",
+    path: repo(join(userDataDir, "gm")),
+    name: "gm",
     setupKind: "clone",
-    origin: "https://github.com/o/fm.git",
+    origin: "https://github.com/o/gm.git",
     runsOn: null,
     delivery: "direct-pr",
     addedAt: now,
@@ -70,17 +70,17 @@ function seedTasks(userDataDir: string): void {
   seedHostedOrigins(db, userDataDir);
   const tasks = new TaskService({ db, strict: true, now: () => clock });
   const seeds: [string, string, string][] = [
-    ["release", "Tidy the release checklist", "repo-fm"],
-    ["voice", "Fix the voice hint under the input", "repo-fm"],
-    ["icon", "Round the legacy app icon", "repo-fm"],
-    ["care", "Read a task's care from its record", "repo-fm"],
+    ["release", "Tidy the release checklist", "repo-gm"],
+    ["voice", "Fix the voice hint under the input", "repo-gm"],
+    ["icon", "Round the legacy app icon", "repo-gm"],
+    ["care", "Read a task's care from its record", "repo-gm"],
     ["site", "Refresh the website's front page", "repo-web"],
   ];
   for (const [id, title, repoId] of seeds) {
     clock += 60_000;
     const worktreeDir = join(userDataDir, "worktrees", id);
     mkdirSync(worktreeDir, { recursive: true });
-    // A crewmate that finished and went idle: a Working row that stays put.
+    // A helper that finished and went idle: a Working row that stays put.
     seedTask(tasks, { id, title, repoId, status: "completed", worktreeDir });
   }
   clock = now;
@@ -113,10 +113,10 @@ test("the Tasks search closes by its close, by Esc and by Search tasks, and ever
     const query = frame.locator("[data-now-query]");
     const close = frame.locator("[data-now-close]");
     const allChip = frame.locator('[data-now-project="all"]');
-    const fmChip = frame.getByRole("button", { name: "FM3K", exact: true });
+    const gmChip = frame.getByRole("button", { name: "FM3K", exact: true });
     const everyTaskListed = () => expect.poll(() => listedKeys(page)).toEqual(keys);
-    const fmKeys = keys.filter((key) => key?.startsWith("FM3K-"));
-    const everyFmTaskListed = () => expect.poll(() => listedKeys(page)).toEqual(fmKeys);
+    const gmKeys = keys.filter((key) => key?.startsWith("FM3K-"));
+    const everyGmTaskListed = () => expect.poll(() => listedKeys(page)).toEqual(gmKeys);
     const listHasFocus = () =>
       dockBody(page, "now")
         .locator("body")
@@ -127,7 +127,7 @@ test("the Tasks search closes by its close, by Esc and by Search tasks, and ever
       await searchTasks.click();
       await expect(query).toBeFocused();
       await expect(close).toBeVisible();
-      await fmChip.evaluate((chip) => (chip as HTMLElement).click());
+      await gmChip.evaluate((chip) => (chip as HTMLElement).click());
       await focusOn(query);
       await query.pressSequentially("icon");
       await expect.poll(() => listedKeys(page)).toEqual([iconKey]);
@@ -135,7 +135,7 @@ test("the Tasks search closes by its close, by Esc and by Search tasks, and ever
       await expect(close).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(filters).toBeHidden();
-      await everyFmTaskListed();
+      await everyGmTaskListed();
       await expect.poll(listHasFocus).toBe(true);
       // Open again, the search starts empty, still on the focused project.
       // The press reaches the panel's own page after the click returns, so
@@ -143,7 +143,7 @@ test("the Tasks search closes by its close, by Esc and by Search tasks, and ever
       await searchTasks.click();
       await expect(query).toBeFocused();
       await expect(query).toHaveValue("");
-      await expect(fmChip).toHaveAttribute("aria-pressed", "true");
+      await expect(gmChip).toHaveAttribute("aria-pressed", "true");
       await allChip.evaluate((chip) => (chip as HTMLElement).click());
       await expect(allChip).toHaveAttribute("aria-pressed", "true");
       await everyTaskListed();
@@ -166,16 +166,16 @@ test("the Tasks search closes by its close, by Esc and by Search tasks, and ever
       await pressWindowKey(app, "f", ["meta", "shift"]);
       await expect(filters).toBeVisible();
       await expect(query).toBeFocused();
-      await fmChip.evaluate((chip) => (chip as HTMLElement).click());
+      await gmChip.evaluate((chip) => (chip as HTMLElement).click());
       await query.fill("icon");
       await expect.poll(() => listedKeys(page)).toEqual([iconKey]);
       await searchTasks.click();
       await expect(filters).toBeHidden();
-      await everyFmTaskListed();
+      await everyGmTaskListed();
       await searchTasks.click();
       await expect(query).toBeFocused();
       await expect(query).toHaveValue("");
-      await expect(fmChip).toHaveAttribute("aria-pressed", "true");
+      await expect(gmChip).toHaveAttribute("aria-pressed", "true");
       await allChip.evaluate((chip) => (chip as HTMLElement).click());
       await everyTaskListed();
     });

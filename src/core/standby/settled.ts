@@ -10,7 +10,7 @@ export class SettledBeforeAct {
   private wait: (() => Promise<void>) | null = null;
   /**
    * Two homes answer with one number (docs/devices.md, "Two homes with one
-   * number"): every act waits until the captain keeps one. This home goes on
+   * number"): every act waits until the person keeps one. This home goes on
    * with the act once kept, or stops before it once it steps down.
    */
   private held: { released: Promise<void>; release: () => void } | null = null;

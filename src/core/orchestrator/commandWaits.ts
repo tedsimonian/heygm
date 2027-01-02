@@ -5,7 +5,7 @@ import { seatTool } from "../axi/appToolWords";
 import { capWithOverflow } from "../overflow";
 import { COMMAND_WAIT_MS, STILL_RUNNING_DETAILS } from "../session/stillRunning";
 import type { BoundTool, ToolOutput } from "../session/tools";
-import { FIRSTMATE_RECIPIENT, type InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, type InboxStore } from "../storage/inboxStore";
 import type { SettingsStore } from "../storage/settingsStore";
 import {
   COMMAND_ANSWERED_REF,
@@ -15,8 +15,8 @@ import {
 } from "./commandWakes";
 
 /**
- * No single command holds the first mate's turn
- * (docs/firstmate-runaway-hardening.md, "A command that does not answer").
+ * No single command holds the GM's turn
+ * (docs/gm-runaway-hardening.md, "A command that does not answer").
  * A command with no answer after `COMMAND_WAIT_MS` leaves its turn: the turn
  * reads that it is still running, the command goes on, and its answer
  * arrives once, as a wake. While it runs, and until that wake is read, the
@@ -44,12 +44,12 @@ export type CommandStore = {
 
 export function commandStore(settings: SettingsStore, inbox: InboxStore): CommandStore {
   return {
-    saved: () => settings.getFirstmateLeftCommands(),
-    save: (commands) => settings.setFirstmateLeftCommands(commands),
+    saved: () => settings.getGmLeftCommands(),
+    save: (commands) => settings.setGmLeftCommands(commands),
     queue: (facts, alongside) =>
       inbox.transaction(() => {
         alongside();
-        inbox.enqueue(FIRSTMATE_RECIPIENT, { facts }, COMMAND_ANSWERED_REF, "agent");
+        inbox.enqueue(GM_RECIPIENT, { facts }, COMMAND_ANSWERED_REF, "agent");
       }),
     takeBack: (row) => inbox.withdraw([row]).length > 0,
     unread: () => inbox.allOfKind("command-answered").map(({ id, facts }) => ({ row: id, facts })),
@@ -62,7 +62,7 @@ export type CommandWaitsHost<Turn> = {
   disposed(): boolean;
   /** What the running turn holds, kept for a command that outlives it. */
   heldTurn(): Turn;
-  /** The captain's messages a call is for. */
+  /** The person's messages a call is for. */
   asksOf(params: unknown): readonly string[];
   store(): CommandStore;
   drain(): void;
@@ -115,12 +115,12 @@ function seconds(ms: number): number {
 function keptAnswer(facts: CommandAnsweredFacts): ToolOutput {
   if (facts.outcome === "lost")
     throw new Error(
-      // i18n-exempt: served to the first mate in English
+      // i18n-exempt: served to the GM in English
       "Nothing was run: this same command was running when HeyGM closed, so its answer is lost and it may have taken effect whole, in part or not at all. Check what took effect; run it again only if that shows it did not.",
     );
   if (facts.outcome === "refused") throw new Error(facts.answer ?? "");
   return {
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     text: `This command was already running and has now answered, so it was not run again. Its answer:\n${facts.answer ?? ""}${picturesLine(facts)}`,
   };
 }
@@ -306,12 +306,12 @@ export class CommandWaits<Turn> {
 
   private stillRunning(call: Call<Turn>, again: boolean): ToolOutput {
     const since = seconds(this.host.now() - call.startedAt);
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     const lead = again
       ? `Nothing was run: this same command has been running for ${since} seconds.`
       : `Still running after ${since} seconds: ${call.command} has not answered yet, and it goes on by itself.`;
     return {
-      // i18n-exempt: served to the first mate in English
+      // i18n-exempt: served to the GM in English
       text: `${lead} Its answer arrives as a message once it has one. Do not run it again, and do not say it worked or failed before then. Go on with anything that does not need its answer, or end your turn.`,
       details: { ...STILL_RUNNING_DETAILS },
     };

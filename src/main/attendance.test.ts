@@ -3,7 +3,7 @@ import { Attendance } from "./attendance";
 import { PresenceWatch } from "./presenceWatch";
 
 /**
- * INF-7038's approved plan, Part 2, with the captain's answers: someone is at
+ * An approved plan, Part 2, with the person's answers: someone is at
  * a computer until 5 minutes pass without the keyboard or mouse (question 2),
  * a sure sign such as a lock says nobody at once, and acting on a phone says
  * nobody until the next touch unless the computer was touched in the 10

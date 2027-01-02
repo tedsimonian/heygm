@@ -8,8 +8,8 @@ import { HOST_MODULES } from "./phone-card-modules.ts";
 import { ANDROID_ASSETS, ANDROID_WEBVIEW_TARGET } from "./phone-android.ts";
 
 /**
- * INF-64 piece 4: bundle the actual desktop bridge/styles, not a second form implementation.
- * The bundle stays unminified (INF-3066): a readable file lets parallel changes to the card code merge line by line instead of conflicting on one long line.
+ * Bundle the actual desktop bridge/styles, not a second form implementation.
+ * The bundle stays unminified: a readable file lets parallel changes to the card code merge line by line instead of conflicting on one long line.
  */
 const directory = join(REPO_ROOT, "ios/HeyGM/HeyGMApp/CardAssets");
 /** The Android app's copy, built for the Android System WebView's Chromium (docs/android-build.md, "Generated files"). */
@@ -44,7 +44,7 @@ async function bundle(entry: string, name: string, file: string, target = "safar
     .map((id) => relative(REPO_ROOT, id.replace(/\?.*$/, ""))).filter((path) => !path.startsWith("..") && !path.includes("node_modules/")).sort();
 }
 await bundle("cardHost.ts", "PhoneCardHost", "CardHost.generated.js");
-// INF-3830 piece 2: the parent page of each of the captain's panels, built from the desktop's frame controller.
+// The parent page of each of the person's panels, built from the desktop's frame controller.
 await bundle("panelHost.ts", "PhonePanelHost", "PanelHost.generated.js");
 await bundle("cardHost.ts", "PhoneCardHost", "CardHost.generated.js", ANDROID_WEBVIEW_TARGET, androidDirectory);
 await bundle("panelHost.ts", "PhonePanelHost", "PanelHost.generated.js", ANDROID_WEBVIEW_TARGET, androidDirectory);

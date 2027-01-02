@@ -69,7 +69,7 @@ const STANDS: MergeDirection = {
   ...CITED,
   text: WORDS,
   scope: "meter",
-  origin: "captain-turn",
+  origin: "person-turn",
   heard: { from: "turn" },
 };
 const DIRECTIONS: [string, MergeDirection | undefined][] = [

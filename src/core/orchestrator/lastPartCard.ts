@@ -5,9 +5,9 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { hostCard } from "./hostCards";
 
 /**
- * The host's decision about a part the captain stopped that is left as the
+ * The host's decision about a part the person stopped that is left as the
  * only open part of its parent (docs/report-sort.md, "The last part the
- * captain stopped"). The next-move check (`nextMove.ts`) decides when it
+ * person stopped"). The next-move check (`nextMove.ts`) decides when it
  * goes up and takes it down; this owns its id, its words, its figure and
  * its choices.
  */
@@ -46,7 +46,7 @@ const branch = (last: boolean) => {
 };
 
 /**
- * The figure the captain asked for: the parent, then its parts under it -
+ * The figure the person asked for: the parent, then its parts under it -
  * the closed ones counted, and the stopped one it waits on, lit.
  */
 function figure(part: TaskRecord, parent: TaskRecord, closed: ClosedParts): string {
@@ -75,10 +75,10 @@ function figure(part: TaskRecord, parent: TaskRecord, closed: ClosedParts): stri
  * catalog's (`docs/i18n.md`, "Saved facts"): the body carries each run as a
  * fact and the title's and buttons' facts in one mark, so each view words
  * it in its own language. Start now runs the host's own start, the
- * captain's start of a task on request; Keep it waiting has no effect and
+ * person's start of a task on request; Keep it waiting has no effect and
  * only closes the card, which the once-per-close rule then keeps down.
- * Dropping is not a card effect (`HOST_OPS`), so a reply goes to the first
- * mate, which can drop or change the part for the captain (INF-1670's rule
+ * Dropping is not a card effect (`HOST_OPS`), so a reply goes to the
+ * GM, which can drop or change the part for the person (an earlier task's rule
  * for the host's own cards).
  */
 export function lastPartCard(
@@ -103,7 +103,7 @@ export function lastPartCard(
         `<p>${saidMark(said("cardLastPartWays"))}</p>`,
         cardWordsMark([title, start, keep]),
       ].join(""),
-      answeredBy: "firstmate",
+      answeredBy: "gm",
       actions: [
         {
           id: "start",

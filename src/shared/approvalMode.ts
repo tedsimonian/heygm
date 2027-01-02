@@ -2,10 +2,10 @@ import { z } from "zod";
 import type { EffectivePolicy } from "./managedPolicy";
 
 /**
- * How much a crewmate may do without a person's yes (docs/managed-policy.md,
+ * How much a helper may do without a person's yes (docs/managed-policy.md,
  * "Approval modes"): `full` runs every action, `auto` lets a reviewer decide
  * each one under the administrator's review rules, and `ask` waits for a
- * person. The person picks one in Settings, Crew actions (the captain's
+ * person. The person picks one in Settings, Studio actions (the person's
  * answer "everyone-full": a setting for everyone, Full access by default),
  * and the administrator's `allowedApprovalModes` limits which they may pick.
  */
@@ -22,7 +22,7 @@ export const DEFAULT_APPROVAL_MODE: ApprovalMode = "full";
 export type AutoReviewRules = EffectivePolicy["autoReview"];
 
 /**
- * The most review rules the crew takes in each list and in all of them
+ * The most review rules the studio takes in each list and in all of them
  * together, in characters. Claude's client takes them on its command line,
  * which Windows caps at 32,767 characters with everything else the session
  * passes, so a merged set past either cap is never cut - a cut deny rule
@@ -31,7 +31,7 @@ export type AutoReviewRules = EffectivePolicy["autoReview"];
 export const AUTO_REVIEW_RULES_MAX = 64;
 export const AUTO_REVIEW_CHARACTERS_MAX = 16_000;
 
-/** Whether the merged review rules are past what the crew can carry. */
+/** Whether the merged review rules are past what the studio can carry. */
 export function autoReviewOverLimit(rules: AutoReviewRules): boolean {
   const lists = Object.values(rules) as string[][];
   if (lists.some((list) => list.length > AUTO_REVIEW_RULES_MAX)) return true;
@@ -43,8 +43,8 @@ export function autoReviewOverLimit(rules: AutoReviewRules): boolean {
  * names `allowedApprovalModes`, otherwise only those every source lists.
  * Automatic review leaves when its rules are past their caps. When nothing
  * is left - sources that share no mode, or an unreadable source, which
- * empties the list - only `ask` is allowed (the captain's answer
- * "unreadable" on INF-10427: fail closed).
+ * empties the list - only `ask` is allowed (the person's answer
+ * "unreadable" on an earlier task: fail closed).
  */
 export function allowedApprovalModes(policy: EffectivePolicy): ApprovalMode[] {
   const listed = policy.allowedApprovalModes;
@@ -57,12 +57,12 @@ export function allowedApprovalModes(policy: EffectivePolicy): ApprovalMode[] {
 }
 
 /**
- * The mode the crew runs in: the person's pick when it is allowed,
+ * The mode the studio runs in: the person's pick when it is allowed,
  * otherwise the nearest allowed mode stricter than it, and only when none
  * is stricter the nearest less strict one, so a pick the policy forbids
- * never makes the crew less careful than it has to be.
+ * never makes the studio less careful than it has to be.
  */
-export function crewApprovalMode(
+export function studioApprovalMode(
   pick: ApprovalMode,
   allowed: readonly ApprovalMode[],
 ): ApprovalMode {
@@ -77,10 +77,10 @@ export function crewApprovalMode(
 }
 
 /**
- * What a crewmate's session runs under: its mode and the administrator's
+ * What a helper's session runs under: its mode and the administrator's
  * review rules for a reviewer, when the policy sets any.
  */
-export const crewApprovalSchema = z.object({
+export const studioApprovalSchema = z.object({
   mode: approvalModeSchema,
   autoReview: z
     .object({
@@ -91,31 +91,31 @@ export const crewApprovalSchema = z.object({
     })
     .optional(),
 });
-export type CrewApproval = z.infer<typeof crewApprovalSchema>;
+export type StudioApproval = z.infer<typeof studioApprovalSchema>;
 
 /**
- * The crew's mode and rules under a policy and the person's pick. The rules
+ * The studio's mode and rules under a policy and the person's pick. The rules
  * ride whenever the policy has any, since Claude's client runs its own auto
  * mode under a Claude Code policy that forbids bypass whatever the mode is.
  */
-export function crewApproval(policy: EffectivePolicy, pick: ApprovalMode): CrewApproval {
-  const mode = crewApprovalMode(pick, allowedApprovalModes(policy));
+export function studioApproval(policy: EffectivePolicy, pick: ApprovalMode): StudioApproval {
+  const mode = studioApprovalMode(pick, allowedApprovalModes(policy));
   const rules = policy.autoReview;
   const any = Object.values(rules).some((list) => list.length > 0);
   return any && !autoReviewOverLimit(rules) ? { mode, autoReview: rules } : { mode };
 }
 
 /** Full access, the one mode every model's runtime carries today. */
-export const FULL_ACCESS: CrewApproval = { mode: "full" };
+export const FULL_ACCESS: StudioApproval = { mode: "full" };
 
 /**
- * Settings, General's Crew actions row: the person's pick, the modes the
- * first mate's computer's policy allows, and the mode the crew runs in
+ * Settings, General's Studio actions row: the person's pick, the modes the
+ * GM's computer's policy allows, and the mode the studio runs in
  * there.
  */
-export const crewActionsViewSchema = z.strictObject({
+export const studioActionsViewSchema = z.strictObject({
   pick: approvalModeSchema,
   allowed: z.array(approvalModeSchema).min(1).max(APPROVAL_MODES.length),
   mode: approvalModeSchema,
 });
-export type CrewActionsView = z.infer<typeof crewActionsViewSchema>;
+export type StudioActionsView = z.infer<typeof studioActionsViewSchema>;

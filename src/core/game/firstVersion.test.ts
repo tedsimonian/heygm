@@ -10,7 +10,7 @@ import { smallChangeTask } from "./smallChange";
 const game = { name: "Signal Box", folder: "/games/signal-box/game" };
 
 describe("firstVersionTask", () => {
-  it("gives the crewmate the answers' folder and the raced page", () => {
+  it("gives the helper the answers' folder and the raced page", () => {
     const { title, intent, shape } = firstVersionTask(game);
     expect(title).toBe("First version of Signal Box");
     const [page] = intent.constraints ?? [];
@@ -44,7 +44,7 @@ describe("firstVersionTask", () => {
 
   it("shows a picture question the card check accepts", () => {
     const [question] =
-      FIRST_VERSION_PAGE.match(/<fieldset class="inf-picture-options".*<\/fieldset>/) ?? [];
+      FIRST_VERSION_PAGE.match(/<fieldset class="gm-picture-options".*<\/fieldset>/) ?? [];
     const card = {
       title: "Eight questions about your game",
       body: question,
@@ -58,10 +58,10 @@ describe("firstVersionTask", () => {
   });
 
   it("keeps the answers where later helpers read them", () => {
-    const crew = readFileSync("resources/runbooks/game-craft/crew.md", "utf8");
+    const studio = readFileSync("resources/runbooks/game-craft/studio.md", "utf8");
     expect(FIRST_VERSION_PAGE).toContain("Commit game/vision.md");
     expect(FIRST_VERSION_PAGE).toContain("the picture they picked");
-    expect(crew).toContain("`game/vision.md`");
+    expect(studio).toContain("`game/vision.md`");
   });
 
   it("shortens a long name so the title fits", () => {

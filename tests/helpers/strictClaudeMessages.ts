@@ -45,7 +45,7 @@ const TOP_LEVEL = new Set([
 const MID_CONVERSATION_BETA = "mid-conversation-output-config-2026-07-01";
 const BINDING_BETA = "thinking-binding-controls-2026-08-01";
 
-export const STRICT_CHECK_TEXT = "FIRSTMATE_CUSTOM_API_OK";
+export const STRICT_CHECK_TEXT = "GM_CUSTOM_API_OK";
 export const STRICT_THOUGHT = "The check asks me to call the echo tool.";
 
 export type StrictMessagesRequest = {
@@ -152,7 +152,7 @@ export async function startStrictMessages(
     }
     writeAnthropicToolUse(res, index, {
       id: `toolu_${id}`,
-      name: "firstmate_echo",
+      name: "gm_echo",
       args: { text: STRICT_CHECK_TEXT },
     });
     finishAnthropicStream(res, "tool_use", 8);

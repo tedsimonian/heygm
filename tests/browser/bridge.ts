@@ -9,7 +9,7 @@ import {
   type PushPayload,
   pushContract,
 } from "@shared/ipc";
-import type { FirstmateApi } from "@shared/windowApi";
+import type { GmApi } from "@shared/windowApi";
 import { type BridgeIpc, createApi } from "../../src/preload/api";
 
 /**
@@ -43,7 +43,7 @@ export type Answers = { [C in InvokeChannel]?: Answer<C> };
 
 export type FakeBridge = {
   /** The window API, as `window.heygm` holds it. */
-  api: FirstmateApi;
+  api: GmApi;
   /** Gives, or replaces, one channel's answer. */
   answer<C extends InvokeChannel>(channel: C, answer: Answer<C>): void;
   push<C extends PushChannel>(channel: C, payload: PushPayload<C>): void;
@@ -58,17 +58,17 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
   const listeners = new Map<string, Set<Handler>>();
   /** One file on the computer keeps the look and the language, so both reads give the same one. */
   const sameLanguage = (preferences: unknown) => {
-    const look = table.get("inf:settings:appearance:get");
+    const look = table.get("gm:settings:appearance:get");
     if (typeof look !== "object" || look === null) return;
     const said = (preferences as { appearance?: { language?: string } } | undefined)?.appearance;
     if (!said) return;
     const { language: _, ...rest } = look as { language?: string };
-    table.set("inf:settings:appearance:get", {
+    table.set("gm:settings:appearance:get", {
       ...rest,
       ...(said.language === undefined ? {} : { language: said.language }),
     });
   };
-  sameLanguage(answers["inf:shell:preferences"]);
+  sameLanguage(answers["gm:shell:preferences"]);
   const received = new Map<string, unknown[][]>();
   const unanswered: string[] = [];
   const ipc: BridgeIpc = {
@@ -83,19 +83,19 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
       received.set(channel, [...(received.get(channel) ?? []), args]);
       // Main's own fence (src/main/ipc): its token comes back as a push. This
       // fake hands each push over as it is given, so the fence is behind them all.
-      if (channel === "inf:window:fence" && !table.has(channel)) {
+      if (channel === "gm:window:fence" && !table.has(channel)) {
         for (const handler of [...(listeners.get(channel) ?? [])])
           handler(undefined, { token: args[0] });
         return { ok: true };
       }
       // Every window tells main whether it holds words not yet sent, and main
       // takes it from any window (docs/view.md, "Following the home's version").
-      if (channel === "inf:update:unsent" && !table.has(channel)) return { ok: true };
+      if (channel === "gm:update:unsent" && !table.has(channel)) return { ok: true };
       // The window draws its own buttons on every system and asks for its size as it opens.
-      if (channel === "inf:window:state" && !table.has(channel)) return { maximized: false };
+      if (channel === "gm:window:state" && !table.has(channel)) return { maximized: false };
       // Every window reads the yes its own computer's work half keeps (docs/managed-policy.md,
       // "A yes on this computer"); a computer that runs no work for another keeps none.
-      if (channel === "inf:local-yes:work-get" && !table.has(channel))
+      if (channel === "gm:local-yes:work-get" && !table.has(channel))
         return { state: null, failed: false };
       if (!table.has(channel)) {
         unanswered.push(channel);
@@ -132,7 +132,7 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
         throw new Error(
           `The test pushed ${channel} a payload the contract refuses: ${parsed.error}`,
         );
-      if (channel === "inf:shell:preferences") sameLanguage(payload);
+      if (channel === "gm:shell:preferences") sameLanguage(payload);
       for (const handler of [...(listeners.get(channel) ?? [])])
         handler(undefined, structuredClone(payload));
     },

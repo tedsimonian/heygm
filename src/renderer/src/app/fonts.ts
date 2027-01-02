@@ -10,7 +10,7 @@ import { currentLanguage, onLanguageChange } from "@shared/i18n/current";
 import { useSyncExternalStore } from "react";
 
 /**
- * The window's fonts (docs/fonts.md): the fonts the captain chose in
+ * The window's fonts (docs/fonts.md): the fonts the person chose in
  * Settings → Appearance, set as the type tokens' faces on the document, and
  * the script faces after them in the order of the app's language and the
  * computer's own languages. Every view reads the tokens, so it follows at

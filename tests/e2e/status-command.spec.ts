@@ -13,7 +13,7 @@ import { writeMockClaudeClient } from "./mockClaudeClient";
 import { MAC_ONLY_TAG } from "./tags";
 
 /**
- * INF-1228 piece 2: a person asks status before, during and after a command.
+ * A person asks status before, during and after a command.
  * Real built app, disposable HOME/data, mock Claude only, no credentials or
  * real Keychain. Completion is one JSON response and exit, plus a real run's
  * signal/update/forced end. Linux requires Xvfb for the run, not for status.
@@ -87,7 +87,7 @@ test("status observes a live command, its clean stop and its forced stop without
   const data = scratchDir("status-command-data-");
   const env = await environment(data);
   expect(await status(env, "Before starting")).toMatchObject({ running: false, lastStop: null });
-  expect(existsSync(join(data, "firstmate.db"))).toBe(false);
+  expect(existsSync(join(data, "gm.db"))).toBe(false);
   const running = command(env, ["run"]);
   await running.started;
   await waitForRunListener(data);

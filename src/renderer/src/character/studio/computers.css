@@ -1,0 +1,38 @@
+.gm-computer-studio-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.gm-computer-pages {
+  position: absolute;
+  left: 50%; /* physical: centred with translateX(-50%), which mirrors to itself */
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  white-space: nowrap;
+  color: var(--fg-3);
+  font: var(--text-xs) / var(--leading-body) var(--font-mono);
+  pointer-events: auto;
+}
+.gm-computer-pages button {
+  background: transparent;
+  border: 0;
+  padding: var(--space-1);
+  color: var(--fg-2);
+  font: var(--text-xs) / var(--leading-body) var(--font-ui);
+  cursor: pointer;
+}
+.gm-computer-pages-key {
+  margin-inline-start: var(--space-2);
+}
+.gm-computer-pages button:disabled {
+  color: var(--fg-3);
+  cursor: default;
+}
+.gm-computer-pages button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}

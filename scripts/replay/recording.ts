@@ -1,6 +1,6 @@
 /**
- * The recording a replay plays (`./engine.ts`): the Firstmate's recorded
- * turns and each crewmate's recorded session, read through the one session
+ * The recording a replay plays (`./engine.ts`): the GM's recorded
+ * turns and each helper's recorded session, read through the one session
  * reader, and the refs a recorded answer is matched to a live wake by.
  */
 
@@ -26,9 +26,9 @@ export type RecordedCall = {
   result: { text: string; isError: boolean } | undefined;
 };
 
-export type RecordedFirstmateTurn = {
+export type RecordedGmTurn = {
   at: number;
-  kind: "captain" | "op";
+  kind: "person" | "op";
   user: string;
   payloads: string[];
   normalized: string[];
@@ -41,18 +41,18 @@ export type RecordedFirstmateTurn = {
   consumed: boolean;
 };
 
-export type CrewPart =
+export type StudioPart =
   | { type: "text"; text: string }
   | { type: "toolCall"; id: string; name: string; args: JsonRecord };
 
-export type CrewSegment = {
+export type StudioSegment = {
   at: number;
   user: string;
-  messages: { parts: CrewPart[]; error: string | null }[];
+  messages: { parts: StudioPart[]; error: string | null }[];
   results: Map<string, string>;
 };
 
-export type CrewRecording = { alias: string; segments: CrewSegment[]; cancelAt: number | null };
+export type StudioRecording = { alias: string; segments: StudioSegment[]; cancelAt: number | null };
 
 /** A recorded answer may be matched to a wake at most this far ahead of it. */
 export const MATCH_LOOKAHEAD_MS = 10 * 60_000;
@@ -67,11 +67,11 @@ export function samePrefix(a: string, b: string): boolean {
 }
 
 /**
- * What a current Firstmate prompt carries: the captain's words (null for an
+ * What a current GM prompt carries: the person's words (null for an
  * operational drain) and the wakes before them. A framed input (R2) is read
  * by its segments; historical text by its delimiters.
  */
-export function firstmatePromptParts(text: string): { user: string | null; payloads: string[] } {
+export function gmPromptParts(text: string): { user: string | null; payloads: string[] } {
   // The words marks only cut the model's text blocks (`servedTextBlocks`).
   const framed = parseServedInput(withoutWordsMarks(text));
   if (framed) {
@@ -98,22 +98,22 @@ export function firstmatePromptParts(text: string): { user: string | null; paylo
 
 function splitPayloads(text: string): string[] {
   return text
-    .split(/\n\n(?=\[fm-op\] )/)
+    .split(/\n\n(?=\[gm-op\] )/)
     .map((payload) => payload.trim())
     .filter(Boolean);
 }
 
 /**
  * Wording that differs run to run and carries no meaning for matching. The
- * recordings call the user the captain, the GM the first mate and a helper a
- * crewmate; the served text no longer does, so both read as today's words.
+ * recordings call the user the person, the GM the GM and a helper a
+ * helper; the served text no longer does, so both read as today's words.
  */
 export function normalizeWording(text: string): string {
   return withoutWordsMarks(text)
-    .replace(/\bcaptain\b/gi, "user")
-    .replace(/\bfirst ?mate\b/gi, "GM")
-    .replace(/\bcrewmate(s?)\b/gi, "helper$1")
-    .replace(/\bcrew\b/gi, "helpers")
+    .replace(/\bperson\b/gi, "user")
+    .replace(/\bfirst ?gm\b/gi, "GM")
+    .replace(/\bhelper(s?)\b/gi, "helper$1")
+    .replace(/\bstudio\b/gi, "helpers")
     .replace(/helper \d+/g, "helper")
     .replace(/\b[A-Z][A-Z0-9]{1,9}-\d+\b/g, "KEY")
     .replace(/\s+/g, " ")
@@ -128,14 +128,14 @@ export function wakeRef(payload: string): string {
   const task = (pattern: RegExp) => pattern.exec(payload)?.[1] ?? "";
   // Answer receipts are structured recordings, not prose to classify. Match the
   // same task/choice even when the live renderer adds a recovery instruction.
-  if (payload.startsWith("[fm-op] {")) {
+  if (payload.startsWith("[gm-op] {")) {
     try {
-      const receipt = JSON.parse(payload.slice("[fm-op] ".length));
+      const receipt = JSON.parse(payload.slice("[gm-op] ".length));
       if (receipt.event === "answer_task_closed" && typeof receipt.task?.id === "string" && typeof receipt.choice?.id === "string")
         return `answer-closed:${receipt.task.id}:${receipt.choice.id}`;
     } catch {}
   }
-  if (/^\[fm-op\] fleet event escalated to you/.test(payload)) {
+  if (/^\[gm-op\] fleet event escalated to you/.test(payload)) {
     return `escalated:${task(/escalated to you \(task ([^)\s]+)\)/)}`;
   }
   if (/ reported on task /.test(payload)) return `reported:${task(/reported on task (\S+)/)}`;
@@ -148,10 +148,10 @@ export function wakeRef(payload: string): string {
   if (/filed a follow-up while working on task/.test(payload)) {
     return `followup:${task(/working on task (\S+)/)}`;
   }
-  if (/^\[fm-op\] task \S+ ".*" failed:/s.test(payload)) {
-    return `task-failed:${task(/^\[fm-op\] task (\S+)/)}`;
+  if (/^\[gm-op\] task \S+ ".*" failed:/s.test(payload)) {
+    return `task-failed:${task(/^\[gm-op\] task (\S+)/)}`;
   }
-  const spent = /^\[fm-op\] (.+?) has used up this plan's allowance/.exec(payload)?.[1];
+  const spent = /^\[gm-op\] (.+?) has used up this plan's allowance/.exec(payload)?.[1];
   if (spent) return `spent:${spent}`;
   if (/the user chose/.test(payload)) return `chose:${task(/card "([^"]*)"/)}`;
   if (/dismissed the card/.test(payload)) return `dismissed:${task(/card "([^"]*)"/)}`;
@@ -163,7 +163,7 @@ export function wakeRef(payload: string): string {
 
 /**
  * Every ref a wake may be matched by, widest last. The one alias S7c needs:
- * before it, a report the Firstmate heard about arrived wearing the retired
+ * before it, a report the GM heard about arrived wearing the retired
  * session's "fleet event escalated to you (task X)" wording, because that
  * session was the only thing that could hand one over. The whose-turn rule
  * hands over the report itself, so the same moment in the same recording
@@ -226,22 +226,22 @@ export const TASK_WAKE_KINDS: ReadonlySet<WakeFacts["kind"]> = new Set([
   "outage-failed",
 ]);
 
-/** One live wake a Firstmate turn was served, with the typed facts of the row it came from. */
+/** One live wake a GM turn was served, with the typed facts of the row it came from. */
 export type LiveWake = { payload: string; facts: WakeFacts | null; origin: ServedOrigin | null };
 
-function firstmateTurnFrom(turn: DispatchTurn): RecordedFirstmateTurn | null {
-  let kind: "captain" | "op";
+function gmTurnFrom(turn: DispatchTurn): RecordedGmTurn | null {
+  let kind: "person" | "op";
   let user = "";
   let payloads: string[] = [];
   if (turn.kind === "op" && turn.op) {
     kind = "op";
     payloads = splitPayloads(turn.op);
   } else if (turn.user) {
-    kind = "captain";
+    kind = "person";
     user = turn.user;
   } else if (turn.context) {
-    // A drained [fm-op] batch rides behind the context block with no [user]
-    // marker, so the extractor reads it as an empty captain turn.
+    // A drained [gm-op] batch rides behind the context block with no [user]
+    // marker, so the extractor reads it as an empty person turn.
     const split = turn.context.indexOf("\n\n");
     if (split < 0) return null;
     kind = "op";
@@ -290,19 +290,19 @@ function textOf(content: unknown): string {
 }
 
 /**
- * The Firstmate's recorded turns across its session files, in recorded
- * order: the captain's turns and the operational drains. Every file is read
+ * The GM's recorded turns across its session files, in recorded
+ * order: the person's turns and the operational drains. Every file is read
  * through the one session reader, so a Claude-served session
  * replays exactly as a Pi one holding the same turns. `folds` holds the
  * recorded times its older turns were folded into a summary.
  */
-export function readFirstmateRecording(
+export function readGmRecording(
   files: string[],
   window: ReplayWindow | null = null,
-): { captain: RecordedFirstmateTurn[]; op: RecordedFirstmateTurn[]; folds: number[] } {
-  const captain: RecordedFirstmateTurn[] = [];
+): { person: RecordedGmTurn[]; op: RecordedGmTurn[]; folds: number[] } {
+  const person: RecordedGmTurn[] = [];
   const folds: number[] = [];
-  const op: RecordedFirstmateTurn[] = [];
+  const op: RecordedGmTurn[] = [];
   for (const file of [...files].sort()) {
     const text = windowJsonlText(readSession(file).text, window);
     for (const { entry } of windowEntries(text, null)) {
@@ -312,25 +312,25 @@ export function readFirstmateRecording(
       if (!window || inWindow(at, window)) folds.push(at);
     }
     for (const turn of extractTurnsFromJsonl(text, file)) {
-      const recorded = firstmateTurnFrom(turn);
+      const recorded = gmTurnFrom(turn);
       if (!recorded) continue;
-      (recorded.kind === "captain" ? captain : op).push(recorded);
+      (recorded.kind === "person" ? person : op).push(recorded);
     }
   }
-  captain.sort((a, b) => a.at - b.at);
+  person.sort((a, b) => a.at - b.at);
   op.sort((a, b) => a.at - b.at);
-  return { captain, op, folds: folds.sort((a, b) => a - b) };
+  return { person, op, folds: folds.sort((a, b) => a - b) };
 }
 
-export function readCrewRecording(
+export function readStudioRecording(
   alias: string,
   files: string[],
   window: ReplayWindow | null = null,
-): CrewRecording {
-  const segments: CrewSegment[] = [];
+): StudioRecording {
+  const segments: StudioSegment[] = [];
   let cancelAt: number | null = null;
   for (const file of [...files].sort()) {
-    // Through the one session reader, so a Claude-served crewmate's copy
+    // Through the one session reader, so a Claude-served helper's copy
     // plays exactly as a Pi one holding the same turns.
     const read = readSession(file);
     const entries = window
@@ -367,7 +367,7 @@ export function readCrewRecording(
         continue;
       }
       if (message.role !== "assistant") continue;
-      const parts: CrewPart[] = [];
+      const parts: StudioPart[] = [];
       for (const part of Array.isArray(message.content) ? message.content : []) {
         const typed = part as JsonRecord;
         if (typed.type === "text" && typeof typed.text === "string") {

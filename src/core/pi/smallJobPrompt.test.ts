@@ -1,10 +1,10 @@
 import { RISK_DIMENSIONS, RISK_LEVELS, RISK_WORDS } from "@shared/risk";
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it } from "vitest";
-import type { CrewmateProcedureFacts } from "./piResources";
+import type { HelperProcedureFacts } from "./piResources";
 import { isPlainJob, isSmallJob, smallJobPrompt } from "./smallJobPrompt";
 
-const procedure = { delivery: "local-only", rigor: "standard" } as CrewmateProcedureFacts;
+const procedure = { delivery: "local-only", rigor: "standard" } as HelperProcedureFacts;
 const shape = { kind: "build", skipped_plan_because: "One small fix." } as unknown as WorkShape;
 
 describe("isSmallJob", () => {
@@ -20,7 +20,7 @@ describe("isSmallJob", () => {
     ["a Careful change", shape, { ...procedure, rigor: "careful" }],
     ["no shape", undefined, procedure],
   ])("leaves the whole instructions for %s", (_, given, facts) => {
-    expect(isSmallJob(given as WorkShape | undefined, facts as CrewmateProcedureFacts)).toBe(false);
+    expect(isSmallJob(given as WorkShape | undefined, facts as HelperProcedureFacts)).toBe(false);
   });
 });
 
@@ -48,19 +48,19 @@ describe("isPlainJob", () => {
 describe("smallJobPrompt", () => {
   const text = smallJobPrompt({
     opening: "You are a helper.",
-    rulesFile: "/crew/one/whole-instructions.md",
-    evidenceDir: "/crew/one/evidence",
-    tempDir: "/crew/one/temp",
-    cardBodiesDir: "/crew/one/card-bodies",
+    rulesFile: "/studio/one/whole-instructions.md",
+    evidenceDir: "/studio/one/evidence",
+    tempDir: "/studio/one/temp",
+    cardBodiesDir: "/studio/one/card-bodies",
     language: "French",
   });
 
   it("points at the whole instructions, which still hold", () => {
-    expect(text).toContain("/crew/one/whole-instructions.md. They still hold.");
+    expect(text).toContain("/studio/one/whole-instructions.md. They still hold.");
     expect(text).toContain("French");
   });
 
-  it("shows a story that is valid JSON, so a crewmate can copy it", () => {
+  it("shows a story that is valid JSON, so a helper can copy it", () => {
     const story = text.split("\n").find((line) => line.startsWith('{"title"'));
     expect(() => JSON.parse(story ?? "")).not.toThrow();
   });

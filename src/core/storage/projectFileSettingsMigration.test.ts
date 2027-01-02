@@ -1,5 +1,5 @@
 /**
- * The saved-data step for settings from a repository's own files (INF-8221's
+ * The saved-data step for settings from a repository's own files (an earlier task's
  * approved plan, the project-file-settings part;
  * docs/saved-data-compatibility.md, "Settings from a repository's own
  * files"): a repository saved before it keeps the settings the app saved,

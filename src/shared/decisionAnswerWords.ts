@@ -176,7 +176,7 @@ const USE_ANSWERS: Record<DecisionUseId, (answers: readonly Answer[]) => (string
       fails: m.settingsDecisionsAnswerNextStepUnsaid,
       unclear: m.settingsDecisionsAnswerNextStepUnsure,
     }),
-    // A last answer saved before INF-16227 replaced this reading still reads in words.
+    // A last answer saved before an earlier task replaced this reading still reads in words.
     "effect-stated": options({
       passes: m.settingsDecisionsAnswerOpeningSays,
       fails: m.settingsDecisionsAnswerOpeningUnsaid,

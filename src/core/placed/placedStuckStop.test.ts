@@ -1,12 +1,12 @@
 /**
  * A work computer stuck halfway through stopping keeps its link to the home
  * open while refusing every order with "This computer is stopping.". The
- * captain's move of its task, approved to leave its work behind, goes from
+ * person's move of its task, approved to leave its work behind, goes from
  * the commit this Mac holds instead of waiting silently, and a move asked
  * without that yes says, past its bound, that the computer answers nothing
- * (docs/helper.md, "Moving a task off a computer that is out of reach").
+ * (docs/work-mode.md, "Moving a task off a computer that is out of reach").
  *
- * Intent: INF-7443's reproduction report - an approved leave-behind move off
+ * Intent: An earlier task's reproduction report - an approved leave-behind move off
  * a connected computer that answers nothing waited for hours with no word,
  * the same contact, after a home restart, and with a turn under way there.
  *
@@ -77,13 +77,13 @@ async function stuckStopping(options: { restartHome: boolean; turnRunning?: bool
     stops.push(() => answer.open());
     model([{ text: "Now the header.", held: answer.held }]);
     const asked = api.requests.length;
-    await home.supervisor.steer.steerCrewmate("t-stuck", "Now do the header too.");
+    await home.supervisor.steer.steerHelper("t-stuck", "Now do the header too.");
     await expect.poll(() => api.requests.length).toBeGreaterThan(asked);
   }
 
   at.refuseWorkOrders("This computer is stopping.");
   await expect
-    .poll(() => home.devices.ask(at.deviceId, "inf:session:roster", []).catch((e) => String(e)))
+    .poll(() => home.devices.ask(at.deviceId, "gm:session:roster", []).catch((e) => String(e)))
     .toContain("This computer is stopping.");
 
   if (options.restartHome) {
@@ -112,7 +112,7 @@ const notices = (home: Home) =>
  * One sweep, `by` later. The time between two of the app's sweeps lets the
  * moves the last one started end, so a sweep here waits for them first: a
  * move whose pack failed says so before its cleanup ends, and a sweep before
- * that end passes over it (INF-15020).
+ * that end passes over it.
  */
 async function tick(home: Home, by: number) {
   await Promise.allSettled(home.supervisor.moves.operations());
@@ -122,7 +122,7 @@ async function tick(home: Home, by: number) {
 }
 
 const leaveBehind = (home: Home) =>
-  home.supervisor.moves.requestComputerMove("t-stuck", RUNS_ON_THIS_MAC, "captain", [], true);
+  home.supervisor.moves.requestComputerMove("t-stuck", RUNS_ON_THIS_MAC, "person", [], true);
 
 describe("a leave-behind move off a connected computer that refuses every order", () => {
   for (const [restartHome, turnRunning] of [
@@ -143,12 +143,12 @@ describe("a leave-behind move off a connected computer that refuses every order"
       await expect.poll(() => home.tasks.get("t-stuck")?.shape?.computer_move).toBeUndefined();
     });
 
-  it("says past its bound that a move asked without leaving behind cannot go on, then goes on the captain's yes", async () => {
+  it("says past its bound that a move asked without leaving behind cannot go on, then goes on the person's yes", async () => {
     const { at, home, held } = await stuckStopping({ restartHome: false, turnRunning: true });
     const asked = await home.supervisor.moves.requestComputerMove(
       "t-stuck",
       RUNS_ON_THIS_MAC,
-      "captain",
+      "person",
     );
     expect(asked.ok).toBe(true);
     expect(asked.text).toContain("it has not moved yet");
@@ -166,7 +166,7 @@ describe("a leave-behind move off a connected computer that refuses every order"
     // The footer never says it keeps working there: the move counts it as out of reach.
     expect(view?.messages).toBeUndefined();
     // Said once, as a fact each language words.
-    expect(notices(home)).toEqual(["crewmateMoveSourceSilent"]);
+    expect(notices(home)).toEqual(["helperMoveSourceSilent"]);
 
     expect((await leaveBehind(home)).ok).toBe(true);
     await tick(home, MINUTES);
@@ -176,13 +176,13 @@ describe("a leave-behind move off a connected computer that refuses every order"
   it("says at once that a move off it cannot pack its work there, once over several sweeps", async () => {
     const { at, home, held } = await stuckStopping({ restartHome: false });
     expect(
-      (await home.supervisor.moves.requestComputerMove("t-stuck", RUNS_ON_THIS_MAC, "captain")).ok,
+      (await home.supervisor.moves.requestComputerMove("t-stuck", RUNS_ON_THIS_MAC, "person")).ok,
     ).toBe(true);
     await expect.poll(() => home.tasks.get("t-stuck")?.shape?.computer_move?.problem).toBeDefined();
     for (let sweep = 0; sweep < 4; sweep += 1) await tick(home, MINUTES);
     await expect.poll(() => home.tasks.get("t-stuck")?.shape?.computer_move?.problem).toBe(NOTICE);
     await tick(home, MINUTES);
-    expect(notices(home)).toEqual(["crewmateMoveSourceSilent"]);
+    expect(notices(home)).toEqual(["helperMoveSourceSilent"]);
     expect(home.tasks.get("t-stuck")?.deviceId).toBe(at.deviceId);
     const record = home.tasks.get("t-stuck");
     if (!record) throw new Error("no task");
@@ -201,7 +201,7 @@ describe("a leave-behind move off a connected computer still catching up", () =>
     const reading = vi
       .spyOn(home.devices, "ask")
       .mockImplementation(async (device, channel, args) => {
-        if (channel === "inf:session:roster") await unanswered.held;
+        if (channel === "gm:session:roster") await unanswered.held;
         return ask(device, channel, args);
       });
     stops.push(() => {

@@ -141,10 +141,10 @@ const webp = {
 };
 
 async function root(): Promise<CardPictureRoot> {
-  const base = scratchDir("fm-card-pictures-");
+  const base = scratchDir("gm-card-pictures-");
   const worktree = join(base, "worktree");
   await mkdir(join(worktree, "shots"), { recursive: true });
-  return { worktree, dir: join(base, "crewmates", "t1", "cards"), taskId: "t1" };
+  return { worktree, dir: join(base, "helpers", "t1", "cards"), taskId: "t1" };
 }
 
 async function copies(at: CardPictureRoot): Promise<string[]> {
@@ -218,7 +218,7 @@ describe("verifyCardImages", () => {
     }
   });
 
-  it("numbers groups in body order: each fm-pictures figure is one, a lone picture its own", async () => {
+  it("numbers groups in body order: each gm-pictures figure is one, a lone picture its own", async () => {
     const at = await root();
     for (const name of ["a", "b", "c", "d", "e", "f"]) {
       await writeFile(join(at.worktree, "shots", `${name}.png`), png(4, 4));
@@ -226,9 +226,9 @@ describe("verifyCardImages", () => {
     const img = (name: string) => `<img src="shots/${name}.png" alt="${name}">`;
 
     const { pictures } = await verifyCardImages(
-      `<p>Before and after.</p><figure class="fm-pictures">${img("a")}${img("b")}<figcaption>Two</figcaption></figure>` +
+      `<p>Before and after.</p><figure class="gm-pictures">${img("a")}${img("b")}<figcaption>Two</figcaption></figure>` +
         `<p>A lone one.</p>${img("c")}` +
-        `<details><summary>More</summary><figure class="wide fm-pictures">${img("d")}${img("e")}</figure></details>` +
+        `<details><summary>More</summary><figure class="wide gm-pictures">${img("d")}${img("e")}</figure></details>` +
         `<figure aria-label="Not a group">${img("f")}</figure>`,
       at,
     );
@@ -269,7 +269,7 @@ describe("verifyCardImages", () => {
 
   it("refuses absolute paths, traversal and symlink escapes", async () => {
     const at = await root();
-    const outside = scratchDir("fm-card-outside-");
+    const outside = scratchDir("gm-card-outside-");
     const file = join(outside, "outside.png");
     await writeFile(file, png(1, 1));
     await symlink(file, join(at.worktree, "linked.png"));
@@ -287,10 +287,10 @@ describe("verifyCardImages", () => {
 
   it("shows a picture from the task's evidence folder by absolute path, and only from there", async () => {
     const at = await root();
-    const evidenceDir = join(at.worktree, "..", "crewmates", "t1", "evidence");
+    const evidenceDir = join(at.worktree, "..", "helpers", "t1", "evidence");
     await mkdir(evidenceDir, { recursive: true });
     await writeFile(join(evidenceDir, "after.png"), png(4, 3));
-    const outside = scratchDir("fm-card-outside-");
+    const outside = scratchDir("gm-card-outside-");
     await writeFile(join(outside, "other.png"), png(1, 1));
     const withEvidence = { ...at, evidenceDir };
     const named = join(evidenceDir, "after.png");
@@ -311,14 +311,14 @@ describe("verifyCardImages", () => {
     ).rejects.toThrow(/relative/);
   });
 
-  // INF-9011: a Windows crewmate names its evidence as `C:\...\evidence/shot.png`; read as the
+  // A Windows helper names its evidence as `C:\...\evidence/shot.png`; read as the
   // URL scheme `c:`, it was left as written and the frame showed a blank picture with no refusal.
   it("judges a Windows drive-letter src as a path, never as a URL left as written", async () => {
     const at = await root();
     // Off Windows the same text is a path relative to the working copy, so it reaches the path
     // rules and the copy a Windows computer gives its absolute evidence path.
-    const windows = "C:\\Users\\captain\\evidence/shot.png";
-    await mkdir(join(at.worktree, "C:\\Users\\captain\\evidence"), { recursive: true });
+    const windows = "C:\\Users\\person\\evidence/shot.png";
+    await mkdir(join(at.worktree, "C:\\Users\\person\\evidence"), { recursive: true });
     await writeFile(join(at.worktree, windows), png(5, 4));
 
     const { body, pictures } = await verifyCardImages(
@@ -331,8 +331,8 @@ describe("verifyCardImages", () => {
     );
 
     for (const missing of [
-      "C:\\Users\\captain\\evidence\\gone.png",
-      "c:/Users/captain/evidence/gone.png",
+      "C:\\Users\\person\\evidence\\gone.png",
+      "c:/Users/person/evidence/gone.png",
       "D:\\worktrees\\t1\\gone.png",
     ]) {
       await expect(verifyCardImages(`<img src="${missing}" alt="Gone">`, at)).rejects.toThrow(
@@ -342,7 +342,7 @@ describe("verifyCardImages", () => {
     await writeFile(join(at.worktree, "poster.png"), png(4, 4));
     await expect(
       verifyCardImages(
-        `<figure data-inf-demo="C:\\evidence\\gone.mp4"><img src="poster.png" alt="Poster"></figure>`,
+        `<figure data-gm-demo="C:\\evidence\\gone.mp4"><img src="poster.png" alt="Poster"></figure>`,
         at,
       ),
     ).rejects.toThrow(/file not found: C:\\evidence\\gone\.mp4/);
@@ -400,11 +400,11 @@ describe("verifyCardImages", () => {
   });
 });
 
-// INF-145's re-review: a copy named by its bytes is skipped only when it holds
+// An earlier task's re-review: a copy named by its bytes is skipped only when it holds
 // exactly them, and replaced whole, so a frame reading it never meets half of one.
 describe("keepContentFile", () => {
   it("writes a font's copy once, leaves one holding its bytes alone, and replaces any other whole", async () => {
-    const dir = scratchDir("fm-card-keep-");
+    const dir = scratchDir("gm-card-keep-");
     const file = join(dir, `t1-${"a".repeat(32)}.woff2`);
     const bytes = projectFontBytes();
 
@@ -427,8 +427,8 @@ describe("keepContentFile", () => {
 
 describe("keepPictureFile", () => {
   it("keeps one copy of a picture by its content, named so the frame serves and the viewer opens it", async () => {
-    const base = scratchDir("fm-kept-pictures-");
-    const dir = join(base, "crewmates", "release-notes", "cards");
+    const base = scratchDir("gm-kept-pictures-");
+    const dir = join(base, "helpers", "release-notes", "cards");
     const first = join(base, "a.webp");
     const same = join(base, "b.webp");
     await writeFile(first, webp.lossy(1200, 600));
@@ -444,7 +444,7 @@ describe("keepPictureFile", () => {
   });
 
   it("keeps nothing for a missing file or one that only claims to be a picture", async () => {
-    const base = scratchDir("fm-kept-pictures-");
+    const base = scratchDir("gm-kept-pictures-");
     const dir = join(base, "kept");
     await writeFile(join(base, "fake.webp"), "RIFF....WEBPnot a picture");
     expect(keepPictureFile(join(base, "fake.webp"), { dir, taskId: "release-notes" })).toBe(
@@ -472,7 +472,7 @@ async function demoRoot(probe: MediaProbe | null = decodes): Promise<CardPicture
 }
 
 const demo = (recording: string, poster = "shots/poster.png", caption = "Drag the row") =>
-  `<figure class="demo" data-inf-demo="${recording}"><img src="${poster}" alt="${caption}, before and after"><figcaption>${caption}.</figcaption></figure>`;
+  `<figure class="demo" data-gm-demo="${recording}"><img src="${poster}" alt="${caption}, before and after"><figcaption>${caption}.</figcaption></figure>`;
 
 describe("verifyCardImages: demo recordings", () => {
   it("copies the recording beside its poster, rewrites only the demo's reference and length, and records it on the poster", async () => {
@@ -506,7 +506,7 @@ describe("verifyCardImages: demo recordings", () => {
       },
     ]);
     expect(body).toBe(
-      `${lead}<figure class="demo" data-inf-demo="app-frame://media/${media?.id}.mp4" data-inf-demo-duration="3000"><img src="app-frame://images/${poster?.id}.png" alt="Drag the row, before and after" width="48" height="27"><figcaption>Drag the row.</figcaption></figure>`,
+      `${lead}<figure class="demo" data-gm-demo="app-frame://media/${media?.id}.mp4" data-gm-demo-duration="3000"><img src="app-frame://images/${poster?.id}.png" alt="Drag the row, before and after" width="48" height="27"><figcaption>Drag the row.</figcaption></figure>`,
     );
     expect(parseCardMediaFileName(`${media?.id}.mp4`)?.taskId).toBe("t1");
     expect(isPlayableDemoSource(`app-frame://media/${media?.id}.mp4`)).toBe(true);
@@ -516,13 +516,13 @@ describe("verifyCardImages: demo recordings", () => {
 
   it("plays a recording from the task's evidence folder, keeps one copy of a file named twice, and overwrites an author's own length", async () => {
     const at = await demoRoot();
-    const evidenceDir = join(at.worktree, "..", "crewmates", "t1", "evidence");
+    const evidenceDir = join(at.worktree, "..", "helpers", "t1", "evidence");
     await mkdir(evidenceDir, { recursive: true });
     await writeFile(join(evidenceDir, "after.mp4"), mp4());
     await writeFile(join(evidenceDir, "after.png"), png(64, 36));
     const recording = join(evidenceDir, "after.mp4");
     const poster = join(evidenceDir, "after.png");
-    const lied = `<figure data-inf-demo="${recording}" data-inf-demo-duration="1"><img src="${poster}" alt="Again"></figure>`;
+    const lied = `<figure data-gm-demo="${recording}" data-gm-demo-duration="1"><img src="${poster}" alt="Again"></figure>`;
 
     const { body, pictures } = await verifyCardImages(`${demo(recording, poster)}${lied}`, {
       ...at,
@@ -533,12 +533,12 @@ describe("verifyCardImages: demo recordings", () => {
       pictures[0]?.demo?.id,
     ]);
     expect(body).not.toContain(evidenceDir);
-    expect(body.match(/data-inf-demo-duration="2000"/g)).toHaveLength(2);
+    expect(body.match(/data-gm-demo-duration="2000"/g)).toHaveLength(2);
     expect(await copies(at)).toHaveLength(2);
   });
 
   it("keeps a recording's sound track and marks its figure, and a silent one's own mark says it is silent", async () => {
-    // INF-4543's ruling: a demo keeps its sound when it is about something that needs to be heard.
+    // An earlier task's ruling: a demo keeps its sound when it is about something that needs to be heard.
     const at = await demoRoot();
     const sounded = await readFile(MOVING_BOX_SOUND_MP4);
     const read = readDemoVideo(sounded);
@@ -546,35 +546,35 @@ describe("verifyCardImages: demo recordings", () => {
     await writeFile(join(at.worktree, "shots", "quiet.mp4"), movingBoxBytes());
     await writeFile(join(at.worktree, "shots", "poster.png"), png(48, 27));
     const claimed = demo("shots/quiet.mp4").replace(
-      'data-inf-demo="shots/quiet.mp4"',
-      'data-inf-demo="shots/quiet.mp4" data-inf-demo-sound="true"',
+      'data-gm-demo="shots/quiet.mp4"',
+      'data-gm-demo="shots/quiet.mp4" data-gm-demo-sound="true"',
     );
 
     const { body, pictures } = await verifyCardImages(`${demo("shots/heard.mp4")}${claimed}`, at);
 
     const [heard, quiet] = pictures.map((picture) => picture.demo?.id);
     expect(body).toContain(
-      `data-inf-demo="app-frame://media/${heard}.mp4" data-inf-demo-duration="${read.ok ? read.video.durationMs : 0}" data-inf-demo-sound="true"`,
+      `data-gm-demo="app-frame://media/${heard}.mp4" data-gm-demo-duration="${read.ok ? read.video.durationMs : 0}" data-gm-demo-sound="true"`,
     );
     expect(body).toContain(
-      `data-inf-demo="app-frame://media/${quiet}.mp4" data-inf-demo-sound="false" data-inf-demo-duration="3000"`,
+      `data-gm-demo="app-frame://media/${quiet}.mp4" data-gm-demo-sound="false" data-gm-demo-duration="3000"`,
     );
   });
 
-  it("copies a demo marked in Firstmate 3000's spelling, and leaves no path in the working copy under either name", async () => {
+  it("copies a demo marked in GM 3000's spelling, and leaves no path in the working copy under either name", async () => {
     const at = await demoRoot();
     await writeFile(join(at.worktree, "shots", "demo.mp4"), movingBoxBytes());
     await writeFile(join(at.worktree, "shots", "poster.png"), png(48, 27));
-    const theirs = demo("shots/demo.mp4").replace("data-inf-demo", "data-fm-demo");
+    const theirs = demo("shots/demo.mp4").replace("data-gm-demo", "data-gm-demo");
 
     const { body, pictures } = await verifyCardImages(theirs, at);
 
     const media = pictures[0]?.demo;
     expect(media?.kind).toBe("mp4");
     const src = `app-frame://media/${media?.id}.mp4`;
-    expect(body).toContain(`data-fm-demo="${src}"`);
-    expect(body).toContain(`data-inf-demo="${src}"`);
-    expect(body).toContain('data-fm-demo-duration="3000"');
+    expect(body).toContain(`data-gm-demo="${src}"`);
+    expect(body).toContain(`data-gm-demo="${src}"`);
+    expect(body).toContain('data-gm-demo-duration="3000"');
     expect(body).not.toContain("shots/demo.mp4");
     expect(demoSources(body)).toEqual(new Set([src]));
   });
@@ -585,23 +585,23 @@ describe("verifyCardImages: demo recordings", () => {
     await writeFile(join(at.worktree, "shots", "poster.png"), png(64, 36));
     const poster = '<img src="shots/poster.png" alt="Poster">';
     for (const [markup, refusal] of [
-      [`<div data-inf-demo="shots/demo.mp4">${poster}</div>`, /belongs on the <figure>/],
-      [`<figure data-inf-demo="shots/demo.mp4"></figure>`, /exactly one <img>/],
-      [`<figure data-inf-demo="shots/demo.mp4">${poster}${poster}</figure>`, /exactly one <img>/],
+      [`<div data-gm-demo="shots/demo.mp4">${poster}</div>`, /belongs on the <figure>/],
+      [`<figure data-gm-demo="shots/demo.mp4"></figure>`, /exactly one <img>/],
+      [`<figure data-gm-demo="shots/demo.mp4">${poster}${poster}</figure>`, /exactly one <img>/],
       [
-        `<figure data-inf-demo="shots/demo.mp4"><img src="data:image/png;base64,iVBORw0KGgo=" alt="P"></figure>`,
+        `<figure data-gm-demo="shots/demo.mp4"><img src="data:image/png;base64,iVBORw0KGgo=" alt="P"></figure>`,
         /exactly one <img>/,
       ],
       [
-        `<figure data-inf-demo="shots/demo.mp4"><figure data-inf-demo="shots/demo.mp4">${poster}</figure></figure>`,
+        `<figure data-gm-demo="shots/demo.mp4"><figure data-gm-demo="shots/demo.mp4">${poster}</figure></figure>`,
         /cannot sit inside another/,
       ],
-      [`<figure data-inf-demo="https://example.com/a.mp4">${poster}</figure>`, /never a URL/],
+      [`<figure data-gm-demo="https://example.com/a.mp4">${poster}</figure>`, /never a URL/],
       [
-        `<figure data-inf-demo="app-frame://media/t1-${"a".repeat(32)}.mp4">${poster}</figure>`,
+        `<figure data-gm-demo="app-frame://media/t1-${"a".repeat(32)}.mp4">${poster}</figure>`,
         /never a URL/,
       ],
-      [`<figure data-inf-demo="">${poster}</figure>`, /never a URL/],
+      [`<figure data-gm-demo="">${poster}</figure>`, /never a URL/],
     ] as const) {
       await expect(verifyCardImages(markup, at), markup).rejects.toThrow(refusal);
     }
@@ -611,7 +611,7 @@ describe("verifyCardImages: demo recordings", () => {
   it("refuses a recording outside its homes, missing, too large or not a demo MP4, naming why", async () => {
     const at = await demoRoot();
     await writeFile(join(at.worktree, "shots", "poster.png"), png(64, 36));
-    const outside = scratchDir("fm-card-outside-");
+    const outside = scratchDir("gm-card-outside-");
     await writeFile(join(outside, "elsewhere.mp4"), mp4());
     await symlink(join(outside, "elsewhere.mp4"), join(at.worktree, "linked.mp4"));
     await writeFile(join(at.worktree, "big.mp4"), Buffer.alloc(MAX_DEMO_BYTES + 1));
@@ -710,9 +710,9 @@ const hears: MediaProbe = async ({ bytes, contentType }) => {
 const clip = (name: string) => readFile(`tests/fixtures/sound/${name}`);
 
 const sound = (path: string, caption = "Narration: what changed") =>
-  `<figure data-inf-sound="${path}"><figcaption>${caption}</figcaption></figure>`;
+  `<figure data-gm-sound="${path}"><figcaption>${caption}</figcaption></figure>`;
 
-// INF-4543, the captain's "A: sound clips only": M4A, MP3 and WAV, held by size alone.
+// The person's "A: sound clips only": M4A, MP3 and WAV, held by size alone.
 describe("verifyCardImages: sound clips", () => {
   it("copies each kind of clip and rewrites only its figure's reference and length, which only the card's strip plays", async () => {
     for (const [name, kind] of [
@@ -737,7 +737,7 @@ describe("verifyCardImages: sound clips", () => {
       expect(await readFile(join(at.dir, kept ?? ""))).toEqual(bytes);
       const src = `app-frame://media/${kept}`;
       expect(body).toBe(
-        `<p>Listen.</p><figure data-inf-sound="${src}" data-inf-sound-duration="${read.clip.durationMs}"><figcaption>Narration: what changed</figcaption></figure>`,
+        `<p>Listen.</p><figure data-gm-sound="${src}" data-gm-sound-duration="${read.clip.durationMs}"><figcaption>Narration: what changed</figcaption></figure>`,
       );
       expect(playableSoundKind(src)).toBe(kind);
       expect([...soundSources(body)]).toEqual([src]);
@@ -754,11 +754,11 @@ describe("verifyCardImages: sound clips", () => {
     await writeFile(join(at.worktree, "shots", "huge.wav"), Buffer.alloc(MAX_SOUND_CLIP_BYTES + 1));
     const cases: [string, RegExp][] = [
       [
-        `<p data-inf-sound="shots/tone.m4a">Hear it</p>`,
+        `<p data-gm-sound="shots/tone.m4a">Hear it</p>`,
         /belongs on a <figure> of its own, not on a <p>/,
       ],
       [
-        `<figure data-inf-sound="shots/tone.m4a">${sound("shots/tone.m4a")}</figure>`,
+        `<figure data-gm-sound="shots/tone.m4a">${sound("shots/tone.m4a")}</figure>`,
         /never on or inside a demo or another sound figure/,
       ],
       [sound("https://example.com/tone.m4a"), /never a URL/],
@@ -847,7 +847,7 @@ describe("verifyCardImages: GIF demos", () => {
       sha256: createHash("sha256").update(recording).digest("hex"),
     });
     expect(body).toBe(
-      `<figure class="demo" data-inf-demo="app-frame://media/${media?.id}.gif" data-inf-demo-duration="3000"><img src="app-frame://images/${poster?.id}.png" alt="Drag the row, before and after" width="48" height="27"><figcaption>Drag the row.</figcaption></figure>`,
+      `<figure class="demo" data-gm-demo="app-frame://media/${media?.id}.gif" data-gm-demo-duration="3000"><img src="app-frame://images/${poster?.id}.png" alt="Drag the row, before and after" width="48" height="27"><figcaption>Drag the row.</figcaption></figure>`,
     );
     expect(isPlayableDemoSource(`app-frame://media/${media?.id}.gif`)).toBe(true);
     expect(await copies(at)).toEqual([`${media?.id}.gif`, `${poster?.id}.png`].sort());
@@ -896,7 +896,7 @@ describe("verifyCardImages: GIF demos", () => {
     await expect(
       verifyCardImages('<img src="shots/moves.gif" alt="It moves">', at),
     ).rejects.toThrow(
-      /shots\/moves.gif is a GIF; a GIF moves, so it is a demo: name it in <figure data-inf-demo=/,
+      /shots\/moves.gif is a GIF; a GIF moves, so it is a demo: name it in <figure data-gm-demo=/,
     );
     // A poster must be a still too.
     await expect(verifyCardImages(demo("shots/moves.gif", "shots/moves.gif"), at)).rejects.toThrow(
@@ -906,7 +906,7 @@ describe("verifyCardImages: GIF demos", () => {
   });
 });
 
-// INF-128's plan, approved by the captain ("a way for a card to use the
+// A plan, approved by the person ("a way for a card to use the
 // project's own font files"): a preview's @font-face names a font file by
 // path, and the host checks, loads, keeps and serves its own copy.
 describe("verifyCardImages: project fonts", () => {
@@ -967,7 +967,7 @@ describe("verifyCardImages: project fonts", () => {
     expect(probe.asked).toEqual([["font/woff2"]]);
   });
 
-  // INF-145's review: a fresh name for each copy made every revision of a
+  // A review: a fresh name for each copy made every revision of a
   // font preview read as "Preview updated", whatever it changed.
   it("names a font's copy by its own bytes, so a revision keeps it and a changed font gets another", async () => {
     const probe = loads();
@@ -998,7 +998,7 @@ describe("verifyCardImages: project fonts", () => {
 
   it("takes a font from the evidence folder by absolute path, and leaves one named by a URL as written", async () => {
     const at = await fontRoot();
-    const evidenceDir = join(at.worktree, "..", "crewmates", "t1", "evidence");
+    const evidenceDir = join(at.worktree, "..", "helpers", "t1", "evidence");
     await mkdir(evidenceDir, { recursive: true });
     const linked = join(evidenceDir, "NunitoSans-400.woff2");
     await writeFile(linked, projectFontBytes());
@@ -1023,7 +1023,7 @@ describe("verifyCardImages: project fonts", () => {
 
   it("refuses a font outside its homes, missing, too large, not a font, cut short or a collection, naming why", async () => {
     const at = await fontRoot();
-    const outside = scratchDir("fm-card-outside-");
+    const outside = scratchDir("gm-card-outside-");
     await writeFile(join(outside, "outside.woff2"), projectFontBytes());
     await symlink(join(outside, "outside.woff2"), join(at.worktree, "linked.woff2"));
     await mkdir(join(at.worktree, "folder.woff2"));
@@ -1115,7 +1115,7 @@ describe("verifyCardImages: project fonts", () => {
   });
 });
 
-// The captain, on the architecture map that grew too large for a card: "the
+// The person, on the architecture map that grew too large for a card: "the
 // actual data should live in a file, and the renderer loads from the file".
 // A card's data block names a JSON file as a picture is named, and the host
 // checks it, keeps its own copy and names that copy in the body.
@@ -1162,7 +1162,7 @@ describe("verifyCardImages: data files", () => {
 
   it("takes a data file from the evidence folder by absolute path, and leaves one named by a URL as written", async () => {
     const at = await root();
-    const evidenceDir = join(at.worktree, "..", "crewmates", "t1", "evidence");
+    const evidenceDir = join(at.worktree, "..", "helpers", "t1", "evidence");
     await mkdir(evidenceDir, { recursive: true });
     const kept = join(evidenceDir, "map-data.json");
     await writeFile(kept, mapJson);
@@ -1183,7 +1183,7 @@ describe("verifyCardImages: data files", () => {
   it("refuses a data file outside its homes, missing, too large, not UTF-8 or not JSON, naming why, and keeps none of the card", async () => {
     const at = await root();
     await writeFile(join(at.worktree, "shots", "good.json"), mapJson);
-    const outside = scratchDir("fm-card-outside-");
+    const outside = scratchDir("gm-card-outside-");
     await writeFile(join(outside, "outside.json"), mapJson);
     await symlink(join(outside, "outside.json"), join(at.worktree, "linked.json"));
     await mkdir(join(at.worktree, "folder.json"));
@@ -1214,7 +1214,7 @@ describe("verifyCardImages: data files", () => {
   });
 });
 
-// INF-17658's plan, section 3, approved after the captain asked for tracking "analyzed by the card
+// A plan, section 3, approved after the person asked for tracking "analyzed by the card
 // code instead of our app code": a card names its own library and binary files as a website does,
 // and the host checks each, keeps its own copy and names that copy in the body.
 describe("verifyCardImages: code and binary files", () => {
@@ -1271,7 +1271,7 @@ describe("verifyCardImages: code and binary files", () => {
 
   it("refuses a library or binary file it could not keep or run, naming why, and keeps none of the card", async () => {
     const at = await harbour();
-    const outside = scratchDir("fm-card-outside-");
+    const outside = scratchDir("gm-card-outside-");
     await writeFile(join(outside, "outside.js"), HARBOUR_LIBRARY);
     await symlink(join(outside, "outside.js"), join(at.worktree, "linked.js"));
     await mkdir(join(at.worktree, "folder.wasm"));

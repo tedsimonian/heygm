@@ -40,7 +40,7 @@ function laidOutHeight(element: Element): number {
  * The shown entry's height under the held shell, before its body grows. A
  * surface's floor (`cardFloor`, the room a maximized card has) can hold it
  * taller than the shell, overflowing the entry; the shell's natural height
- * starts from that surface, not from the shell it overflows (INF-6510).
+ * starts from that surface, not from the shell it overflows.
  * `scrollHeight` is layout, so the entry's own arrival transform leaves it
  * alone; the peeks sit above the entry, which a scroll height never counts,
  * and a card surface scrolls its own content, so nothing inside it reaches
@@ -74,7 +74,7 @@ const FOLLOWS_SHELL =
 
 /**
  * The shown entry's surfaces that keep their content's height under the held
- * shell, such as a task's Crewmate tab. Each is an intrinsic input itself:
+ * shell, such as a task's Helper tab. Each is an intrinsic input itself:
  * words streaming into the tab grow it with no element added and no card part
  * moving. Unwatched, the shell would keep the tab's height from when it opened
  * while the tab grew past it, under the stack's pager.
@@ -113,7 +113,7 @@ function shownEntry(shell: HTMLElement): HTMLElement | null {
   return shell.querySelector<HTMLElement>(SHOWN);
 }
 
-/** Inside an entry that is leaving or prepared: never the card the captain acts on. */
+/** Inside an entry that is leaving or prepared: never the card the person acts on. */
 function inRetiredEntry(shell: HTMLElement, element: Element): boolean {
   const entry = element.closest("[data-stage-entry]");
   return (
@@ -186,11 +186,11 @@ export function useCardPresentation(
     if (changed) {
       held.animation?.cancel();
       held.animation = null;
-      // Only a card the captain already sees holds its rectangle while the
+      // Only a card the person already sees holds its rectangle while the
       // next one gets ready. An entry on an empty stage is unseen until it
       // is ready, so it lays out at its natural height meanwhile: its body
       // frame, clipped by a held rectangle, would report no drawing, and the
-      // record would only appear after the hold ran out (INF-510).
+      // record would only appear after the hold ran out.
       held.waiting = !current.ready && (replacement || held.waiting);
       held.replacement = replacement || continuingReplacement;
       held.deadline = 0;
@@ -225,7 +225,7 @@ export function useCardPresentation(
     if (!scrolls) shell.dataset.cardGeometry = "natural";
     const natural = Math.min(cap, shown ? heldHeight(shown) + (scrolls ? overflow : 0) : 0);
     const card = shown?.querySelector<HTMLElement>("[data-response-card]");
-    // A lone card's one field is its own chrome, above its choices (INF-924).
+    // A lone card's one field is its own chrome, above its choices.
     const chrome = card ? chromeParts(card).reduce((sum, part) => sum + laidOutHeight(part), 2) : 0;
     shell.dataset.cardGeometry = "held";
     if (!scrolls)
@@ -270,7 +270,7 @@ export function useCardPresentation(
       // The easing's own finish ends it. Its clock can start a frame ahead
       // of the deadline read above, so the deadline may not have passed yet
       // when it finishes: kept, it would hold the card as easing with
-      // nothing left to settle it (INF-624).
+      // nothing left to settle it.
       animation.onfinish = () => {
         if (state.current.animation !== animation) return;
         state.current.animation = null;
@@ -301,7 +301,7 @@ export function useCardPresentation(
    * released, so the control under the pointer stays under it and the click
    * lands; then it settles at once. That holds while its height eases and
    * when it would jump with no easing, as a task record does when its body
-   * frame draws after the record appears (INF-204). Snapping to the target
+   * frame draws after the record appears. Snapping to the target
    * on the press would move that control away mid-click.
    */
   const pressGeometry = useCallback(() => {
@@ -340,7 +340,7 @@ export function useCardPresentation(
   // reminder's hide) makes React commit what it had pending, and the shell
   // watchers then reconcile in a microtask before the next listener runs. A
   // pending late body growth jumped the card there, after the press had hit
-  // its choice, and the release and click landed beside it (INF-9786).
+  // its choice, and the release and click landed beside it.
   // Registered once, so later window listeners that set state run after it.
   useLayoutEffect(() => {
     const press = (event: PointerEvent) => {

@@ -4,19 +4,19 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { expandDock, expectRecordBody, openGroup, pressRow, recordCard } from "./rails";
-import { WRITING_CREW_MARKER, writingCrew } from "./scenarios/writingCrew";
+import { WRITING_STUDIO_MARKER, writingStudio } from "./scenarios/writingStudio";
 import { stageAtRest } from "./stack";
 
 /**
  * Source: the reported Tasks-row wait. A working record after a shorter
  * closed record must draw before reveal, not appear through the hold expiry.
  * This needs Electron's served record frame: the browser layer cannot load it.
- * The writing crewmate supplies real task facts and progress through its tools.
+ * The writing helper supplies real task facts and progress through its tools.
  * The assertion owns ordering, not a machine-dependent millisecond budget.
  */
 test("a working record draws before it replaces a shorter record from Tasks", async () => {
@@ -31,23 +31,23 @@ test("a working record draws before it replaces a shorter record from Tasks", as
   });
   tasks.close(closed.id, { status: "done", reason: "finished", actor: "host" });
   db.close();
-  const app = await launchApp({ userDataDir, withMockProvider: true, scenarios: [writingCrew] });
+  const app = await launchApp({ userDataDir, withMockProvider: true, scenarios: [writingStudio] });
   try {
     const { page } = app;
     // The original app's default window: the facts wrap below the shorter
     // record's visible body here. A wider window hid this regression.
     await resizeWindow(app.app, page, { width: 1200, height: 800 });
-    await askFirstmate(page, `${SPAWN_PROMPT_MARKER} ${WRITING_CREW_MARKER}`, 60_000);
+    await askGm(page, `${SPAWN_PROMPT_MARKER} ${WRITING_STUDIO_MARKER}`, 60_000);
     await expect
       .poll(
         async () =>
           (await page.evaluate(() => window.heygm.tasks.board())).tasks.find((task) =>
-            task.title.includes(WRITING_CREW_MARKER),
+            task.title.includes(WRITING_STUDIO_MARKER),
           )?.status,
       )
       .toBe("active");
     const working = (await page.evaluate(() => window.heygm.tasks.board())).tasks.find((task) =>
-      task.title.includes(WRITING_CREW_MARKER),
+      task.title.includes(WRITING_STUDIO_MARKER),
     );
     if (!working) throw new Error("The writing helper is missing");
     await expect

@@ -1,4 +1,4 @@
-/* The settings a captain's reply carried, apart from his words (FI3-617;
+/* The settings a person's reply carried, apart from his words (an earlier task;
    the design skill's components/cards/CardThread.prompt.md). Collapsed by
    default to one quiet mono line; opened, a boxed panel of readable rows. */
 
@@ -96,7 +96,7 @@
   margin-top: 6px;
 }
 
-/* A collapsed thread's latest line at the card's foot (FI3-1130; the design
+/* A collapsed thread's latest line at the card's foot (the design
    skill's components/cards/CardThread.prompt.md): one quiet row, between the
    hairline and the reply field, that opens the thread beside the card. */
 [data-thread-cue] {
@@ -153,7 +153,7 @@
 
 /* The working row on a card with no thread yet (docs/card-threads.md,
    "Working before a thread"): the latest line's place and shape, with the
-   list's still ember dot, `working` and the crewmate's doing in this turn. */
+   list's still ember dot, `working` and the helper's doing in this turn. */
 [data-working-cue] {
   display: flex;
   align-items: center;
@@ -231,7 +231,7 @@
   box-shadow: var(--focus-ring-inset);
 }
 
-/* The thread's jump down (INF-3124; the design skill's
+/* The thread's jump down (the design skill's
    components/cards/CardThread.prompt.md): floats over the foot of the
    messages while the reader is above it, a plain arrow until messages
    arrive below, then the pager's "1 new" badge with a down arrow. It is
@@ -272,16 +272,16 @@
 }
 
 /* The empty field's key hint gives way before it would run into the hint's words,
-   as when Send 2 notes takes more of the thread's column (INF-3786). */
-.inf-reply-pill {
+   as when Send 2 notes takes more of the thread's column. */
+.gm-reply-pill {
   container-type: inline-size;
 }
 @container (max-width: 180px) {
-  .inf-reply-pill [data-reply-key] {
+  .gm-reply-pill [data-reply-key] {
     display: none;
   }
 }
-.inf-reply-pill textarea::placeholder {
+.gm-reply-pill textarea::placeholder {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

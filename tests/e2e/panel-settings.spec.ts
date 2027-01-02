@@ -9,8 +9,8 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { seedPersonalWorkspace } from "./personalFixtures";
 
 /**
- * A panel reads the app's settings (INF-5326's approved piece 4,
- * docs/primitives/live-reads.md "settings.current"): a panel of the captain's own
+ * A panel reads the app's settings (an earlier task,
+ * docs/primitives/live-reads.md "settings.current"): a panel of the person's own
  * that declares the read shows the music's state and the theme, and shows
  * each change the window's Settings makes as it lands; a setting with no
  * panel value is refused, and so is the read to a panel that does not declare
@@ -129,7 +129,7 @@ test("a panel shows the music and the theme as Settings changes them, and is ref
   await expect(
     music.getByText(`Music on, not paused, ${DEFAULT_AMBIENT_STYLE} at 40%, dark theme`),
   ).toBeVisible();
-  // INF-6406: a pause, as an older build's sound button still saves one, reads as off.
+  // A pause, as an older build's sound button still saves one, reads as off.
   await setLook({ ambientPaused: true });
   await expect(
     music.getByText(`Music off, not paused, ${DEFAULT_AMBIENT_STYLE} at 40%, dark theme`),

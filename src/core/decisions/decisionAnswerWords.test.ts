@@ -90,7 +90,7 @@ const ASKED: Record<DecisionUseId, Record<string, DecisionQuestion>[]> = {
       merge: mergeQuestion([
         {
           id: "d-fixture",
-          origin: "captain-turn",
+          origin: "person-turn",
           heard: { from: "turn" },
           revision: 1,
           scope: "everywhere",

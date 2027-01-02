@@ -7,7 +7,7 @@ import { cropPng } from "./pngCrop";
 
 /**
  * An element's picture on Linux is cut from one frame of Chrome's picture
- * stream (INF-9921's approved plan, approach stop-flashes: pictures never
+ * stream (an approved plan, approach stop-flashes: pictures never
  * bring Chrome's minimized window onto the screen). The frame is a real one:
  * Google Chrome 158 for Linux streamed it for a 1280x800 page of four
  * coloured quarters, #e5484d, #30a46c, #0090ff and #ffc53d, with a black to

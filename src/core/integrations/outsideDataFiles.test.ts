@@ -15,7 +15,7 @@ const SESSION = "b0cd136b-1ae0-4fc3-b4e1-3c8a17807411";
 // each (docs/claude-client.md), so every copy must be found.
 describe("the Claude client's files of a session", () => {
   function world() {
-    const home = scratchDir("fm-claude-files-");
+    const home = scratchDir("gm-claude-files-");
     const cwd = join(home, "worktrees", "task-1");
     const place = (folder: string) => {
       const dir = join(home, folder, "projects", encodeClaudeProjectDir(cwd));
@@ -41,7 +41,7 @@ describe("the Claude client's files of a session", () => {
     expect((await ClaudeFiles.list(folders)).filesOf(SESSION).sort()).toEqual(expected.sort());
   });
 
-  // INF-14728: a pass lists each login folder once rather than searching it
+  // A pass lists each login folder once rather than searching it
   // for each session, and it removes saved words on time, so the listing
   // must find every copy the search for one session finds. Every layout of
   // two sessions over two login folders' two project folders (the
@@ -49,7 +49,7 @@ describe("the Claude client's files of a session", () => {
   // login folder with no projects at all.
   it("finds every copy the search for one session finds, in every layout of two login folders", async () => {
     const sessions = [SESSION, "4f6e2a10-93c1-4d7b-a0de-5b3f0c9e1a22"];
-    const root = scratchDir("fm-claude-layouts-");
+    const root = scratchDir("gm-claude-layouts-");
     for (let layout = 0; layout < 2 ** 8; layout += 1) {
       const home = join(root, String(layout));
       const cwd = join(home, "worktrees", "task-1");
@@ -115,7 +115,7 @@ describe("replacing due words in a Claude transcript", () => {
       timestamp: new Date(read).toISOString(),
       sessionId: SESSION,
     });
-    const frozen = join(scratchDir("fm-claude-frozen-"), `${SESSION}.jsonl`);
+    const frozen = join(scratchDir("gm-claude-frozen-"), `${SESSION}.jsonl`);
     writeFileSync(frozen, `${line}\n`);
     const writtenAt = new Date(read + day);
     utimesSync(frozen, writtenAt, writtenAt);
@@ -132,9 +132,9 @@ describe("replacing due words in a Claude transcript", () => {
   });
 });
 
-// INF-17642: "a pass no longer lifts the app's memory by gigabytes". A file
+// "a pass no longer lifts the app's memory by gigabytes". A file
 // read whole is held outside the JavaScript heap until a full collection, so
-// a pass over a first mate's conversations took all of their size at once.
+// a pass over a GM's conversations took all of their size at once.
 describe("the memory a pass takes", () => {
   it("stays within a few megabytes over a conversation of 64 MB, read and written again", async () => {
     const read = Date.UTC(2026, 8, 20, 16, 5);
@@ -152,7 +152,7 @@ describe("the memory a pass takes", () => {
       at: read,
     });
     turns.splice(550, 0, result("call-mail", answer));
-    const file = join(scratchDir("fm-long-record-"), "2026-09-20T16-05-00-000Z_01a09ddd.jsonl");
+    const file = join(scratchDir("gm-long-record-"), "2026-09-20T16-05-00-000Z_01a09ddd.jsonl");
     writeFileSync(file, `${turns.join("\n")}\n`);
     expect(statSync(file).size).toBeGreaterThan(64_000_000);
 

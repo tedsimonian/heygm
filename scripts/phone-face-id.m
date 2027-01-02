@@ -1,4 +1,4 @@
-// The phone check's Face ID helper (INF-7013). scripts/phone-simulator.ts builds it for the iOS simulator, and the gate
+// The phone check's Face ID helper (HGM-7013). scripts/phone-simulator.ts builds it for the iOS simulator, and the gate
 // runs it inside a simulator with `simctl spawn` before a part when the simulator's Face ID interface is not running.
 //
 // iOS gives a Face ID request five seconds to show its prompt. A request that finds the interface's process not running

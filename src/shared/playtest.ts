@@ -131,7 +131,7 @@ export const playtestLimitsSchema = z.strictObject({
 });
 export type PlaytestLimits = z.infer<typeof playtestLimitsSchema>;
 
-// i18n-exempt: served to the crew, who write the plan
+// i18n-exempt: served to the studio, who write the plan
 export const playtestPlanSchema = z
   .strictObject({
     name: z.string().trim().min(1).max(100),
@@ -157,46 +157,46 @@ export const playtestPlanSchema = z
     const say = (message: string) => context.addIssue({ code: "custom", message });
     const started = "page" in plan.start ? "web" : "apk" in plan.start ? "android" : "program";
     if (plan.target === "web" && started !== "web")
-      // i18n-exempt: served to the crew, who write the plan
+      // i18n-exempt: served to the studio, who write the plan
       say("A web game starts from a folder and a page.");
     else if (plan.target === "android" && started !== "android")
-      // i18n-exempt: served to the crew, who write the plan
+      // i18n-exempt: served to the studio, who write the plan
       say("An Android game starts from an apk and its package name.");
     else if (plan.target !== "web" && plan.target !== "android" && started !== "program")
-      // i18n-exempt: served to the crew, who write the plan
+      // i18n-exempt: served to the studio, who write the plan
       say("This target starts a program.");
     if (plan.target === "android" && plan.quitKey !== undefined)
-      // i18n-exempt: served to the crew, who write the plan
+      // i18n-exempt: served to the studio, who write the plan
       say("An Android game has no quitKey: Android closes it.");
     const pictures = plan.steps.flatMap((step) => (step.picture ? [step.picture] : []));
-    // i18n-exempt: served to the crew, who write the plan
+    // i18n-exempt: served to the studio, who write the plan
     if (pictures.length === 0) say("At least one step must take a picture.");
-    // i18n-exempt: served to the crew, who write the plan
+    // i18n-exempt: served to the studio, who write the plan
     if (new Set(pictures).size !== pictures.length) say("Each picture needs a name of its own.");
-    // i18n-exempt: served to the crew, who write the plan
+    // i18n-exempt: served to the studio, who write the plan
     if (pictures.includes("last")) say('"last" is the runner\'s own picture name.');
     const ids = [
       ...plan.checks.map((check) => check.id),
       ...plan.steps.flatMap((step) => (step.waitFor ? [step.waitFor.id] : [])),
     ];
-    // i18n-exempt: served to the crew, who write the plan
+    // i18n-exempt: served to the studio, who write the plan
     if (new Set(ids).size !== ids.length) say("Each check needs an id of its own.");
     for (const id of ids)
       if ((OWN_CHECKS as readonly string[]).includes(id))
-        // i18n-exempt: served to the crew, who write the plan
+        // i18n-exempt: served to the studio, who write the plan
         say(`"${id}" is one of the runner's checks.`);
-    // i18n-exempt: served to the crew, who write the plan
+    // i18n-exempt: served to the studio, who write the plan
     for (const check of plan.checks)
       for (const name of [check.before, check.after])
         if (!pictures.includes(name)) say(`No step takes the picture "${name}".`);
     if (!plan.animated && plan.checks.length === 0)
-      // i18n-exempt: served to the crew, who write the plan
+      // i18n-exempt: served to the studio, who write the plan
       say("A game that stands still needs at least one check, or a frozen game would pass.");
     const total = plan.steps.reduce(
       (sum, step) => sum + step.forMs + (step.waitFor?.withinMs ?? 0),
       0,
     );
-    // i18n-exempt: served to the crew, who write the plan
+    // i18n-exempt: served to the studio, who write the plan
     if (total > PLAY_MAX_MS) say("The steps last longer than 10 minutes together.");
   });
 export type PlaytestPlan = z.infer<typeof playtestPlanSchema>;
@@ -330,7 +330,7 @@ export const playtestViewSchema = z.strictObject({
 });
 export type PlaytestView = z.infer<typeof playtestViewSchema>;
 
-/** Game tests as the window asks for them (`FirstmateApi`): each answer is the whole view. */
+/** Game tests as the window asks for them (`GmApi`): each answer is the whole view. */
 export type PlaytestApi = {
   get: () => Promise<PlaytestView>;
   /** The person's yes or no to looking for engines; yes looks again. */

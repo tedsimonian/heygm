@@ -78,7 +78,7 @@
   "mergeRuleWorkflows": "workflows obrigatórios",
   "mergeSentForReview": "{change} enviada para revisão; {place} pediu revisão a {who}.",
   "mergeSentForReviewUnnamed": "{change} enviada para revisão no {place}.",
-  "mergeSetByFirstMate": "Definido pelo seu GM para esta tarefa.",
+  "mergeSetByGm": "Definido pelo seu GM para esta tarefa.",
   "mergeSetInProject": "Definido nos ajustes deste projeto.",
   "mergeStartHoldChanged": "Sua diretriz {id} mudou ou foi retirada depois que esta tarefa começou, então esta mesclagem pergunta a você.",
   "mergeStartHoldElsewhere": "Sua diretriz {id} permite mesclar mudanças sem você apenas em um branch que não seja o principal. O app deixa com você cada mesclagem feita com base nela.",

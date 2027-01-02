@@ -95,7 +95,7 @@ const PINNED: Record<(typeof SQL_VIEWS)[number], string[]> = {
     "written",
   ],
   v_card_threads_v1: ["card_id", "key", "at", "who", "text"],
-  v_captain_messages_v1: ["message_id", "at", "task_id", "key", "text"],
+  v_person_messages_v1: ["message_id", "at", "task_id", "key", "text"],
   v_usage_v1: [
     "id",
     "at",
@@ -185,7 +185,7 @@ function migratedFixture(): AppDatabase {
     id: "t-build",
     title: "Build the export",
     repoId: "r1",
-    branch: "fm/task-build",
+    branch: "heygm/task-build",
     status: "completed",
     outcome: "Export shipped. Tests pass.",
     shape: {
@@ -214,7 +214,7 @@ function migratedFixture(): AppDatabase {
   // A decision record is capture machinery; the timeline view leaves it out.
   before
     .prepare(
-      "INSERT INTO task_events (task_id, at, actor, kind, text, data_json, ref, feed) VALUES ('t-build', ?, 'firstmate', 'decided', 'decision d1: routed', '{\"secret\":1}', 'd1', 0)",
+      "INSERT INTO task_events (task_id, at, actor, kind, text, data_json, ref, feed) VALUES ('t-build', ?, 'gm', 'decided', 'decision d1: routed', '{\"secret\":1}', 'd1', 0)",
     )
     .run(T0 + 4 * MIN);
   const usage = before.prepare(
@@ -233,7 +233,7 @@ function migratedFixture(): AppDatabase {
     T0 + 5 * MIN,
   );
   usage.run(
-    "firstmate",
+    "gm",
     "acct_unknown",
     "openai-codex",
     "gpt-6-sol",
@@ -329,7 +329,7 @@ describe("the published views", () => {
     expect(build).toMatchObject({
       key: expect.stringMatching(/-1$/),
       repo_name: "nimbus",
-      branch: "fm/task-build",
+      branch: "heygm/task-build",
       status: "active",
       activity: "idle",
       // The newest decision that chose a model, and the slot it was served at.
@@ -365,8 +365,8 @@ describe("the published views", () => {
         cost: 0.12,
       }),
       expect.objectContaining({
-        task_id: "firstmate",
-        key: "FIRSTMATE",
+        task_id: "gm",
+        key: "GM",
         title: "GM",
         status: null,
         // An account the latest reading does not name has no label - never its id.
@@ -427,10 +427,10 @@ describe("the published views", () => {
     );
   });
 
-  // Views 1.5 (docs/ui-plugins.md): the captain's cards, each answered value, each
+  // Views 1.5 (docs/ui-plugins.md): the person's cards, each answered value, each
   // thread line and each message attached to a task, with no card body and
-  // none of the first mate's own conversation.
-  it("reads the captain's cards, answers, threads and attached messages as the stores wrote them", () => {
+  // none of the GM's own conversation.
+  it("reads the person's cards, answers, threads and attached messages as the stores wrote them", () => {
     const db = openInMemoryDatabase();
     let now = T0;
     const tasks = new TaskService({ db, now: () => now, strict: true });
@@ -439,10 +439,10 @@ describe("the published views", () => {
     cards.upsert({
       id: "card-plan",
       taskId: task.id,
-      author: "crewmate",
+      author: "helper",
       priority: 30,
       title: "Approve the export plan",
-      meta: "crewmate",
+      meta: "helper",
       body: "<p>The plan body.</p>",
       actions: [
         { id: "approve", label: "Approve and build", variant: "primary" },
@@ -453,10 +453,10 @@ describe("the published views", () => {
       model: "claude-opus-5-5",
     });
     const thread = new CardThreadStore(db, { messageById: () => undefined });
-    thread.appendMessage({ cardId: "card-plan", who: "captain", text: "Why CSV?", at: T0 + MIN });
+    thread.appendMessage({ cardId: "card-plan", who: "person", text: "Why CSV?", at: T0 + MIN });
     thread.appendMessage({
       cardId: "card-plan",
-      who: "crewmate",
+      who: "helper",
       text: "Spreadsheets open it.",
       at: T0 + 2 * MIN,
     });
@@ -478,7 +478,7 @@ describe("the published views", () => {
         card_id: "card-plan",
         task_id: "t-plan",
         key: task.key,
-        author: "crewmate",
+        author: "helper",
         title: "Approve the export plan",
         status: "ready",
         created_at: T0,
@@ -523,16 +523,16 @@ describe("the published views", () => {
       },
     ]);
     expect(all(db, "SELECT * FROM v_card_threads_v1 ORDER BY at")).toEqual([
-      { card_id: "card-plan", key: task.key, at: T0 + MIN, who: "captain", text: "Why CSV?" },
+      { card_id: "card-plan", key: task.key, at: T0 + MIN, who: "person", text: "Why CSV?" },
       {
         card_id: "card-plan",
         key: task.key,
         at: T0 + 2 * MIN,
-        who: "crewmate",
+        who: "helper",
         text: "Spreadsheets open it.",
       },
     ]);
-    expect(all(db, "SELECT * FROM v_captain_messages_v1")).toEqual([
+    expect(all(db, "SELECT * FROM v_person_messages_v1")).toEqual([
       {
         message_id: "ask-attached",
         at: T0 + 5 * MIN,
@@ -545,7 +545,7 @@ describe("the published views", () => {
   });
 
   // Views 1.5: `action_label` is the label of the action a close names,
-  // whether the captain pressed it, the app chose it (`host:<id>`) or a
+  // whether the person pressed it, the app chose it (`host:<id>`) or a
   // script closed on it (`script:<id>`, docs/cards.md).
   it("labels a card's closing action in every form the record stores it", () => {
     const db = openInMemoryDatabase();
@@ -554,10 +554,10 @@ describe("the published views", () => {
     for (const [i, action] of closes.entries()) {
       cards.upsert({
         id: `card-${i}`,
-        author: "crewmate",
+        author: "helper",
         priority: 30,
         title: "Approve the export plan",
-        meta: "crewmate",
+        meta: "helper",
         body: "<p>The plan body.</p>",
         actions: [
           { id: "approve", label: "Approve and build", variant: "primary" },
@@ -580,7 +580,7 @@ describe("the published views", () => {
     db.close();
   });
 
-  // Part 3 of INF-8221's plan: a repository's own .heygm/settings.json
+  // Part 3 of a plan: a repository's own .heygm/settings.json
   // sets the rigor new tasks take, so the published view reads it first.
   it("reports in v_repos_v1 the rigor a repository's own settings file applied", () => {
     const db = migratedFixture();
@@ -620,7 +620,7 @@ describe("the published views", () => {
   });
 });
 
-// INF-1484 W3: single-field consumers use their owner, not the composed shape.
+// An earlier task W3: single-field consumers use their owner, not the composed shape.
 it.each([undefined, TASK_RECORD_RETIREMENT_VERSION - 1])(
   "preserves program feed grouping and published owner fields at schema %s",
   (version) => {

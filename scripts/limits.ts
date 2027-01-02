@@ -1,5 +1,5 @@
 /**
- * The limits ledger (INF-484 move 8; docs/agents-reach.md, "The limits
+ * The limits ledger (an earlier task move 8; docs/agents-reach.md, "The limits
  * ledger"). Every named limit in the host's code - a `const` whose name
  * carries a limit word (`MAX`, `MIN`, `CAP`, `LIMIT`, `BUDGET`, `CEILING`,
  * `FLOOR`) in `src/core`, `src/shared`, `src/main` or `src/preload` - is in
@@ -40,8 +40,8 @@ export type LimitRests = "record" | "outside fact" | "consent" | "physical limit
 export type LimitEntry = { rests: LimitRests; way: string };
 
 /** The code the ledger reads: the host's, never the window's drawing or a test, and the phone check's command
- * deadlines (INF-5387's plan, piece 1), each of which rests on recorded times, and the size check's two lines
- * on AGENTS.md, the captain's picks. */
+ * deadlines (a plan, piece 1), each of which rests on recorded times, and the size check's two lines
+ * on AGENTS.md, the person's picks. */
 export const LIMIT_ROOTS = [
   "src/core",
   "src/shared",

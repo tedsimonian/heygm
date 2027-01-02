@@ -4,8 +4,8 @@ import type { SidePanelPlacement } from "@shared/plugins/manifest";
 import type { Layout, PanelArrangement } from "@shared/preferences";
 
 /**
- * The rails' one saved layout (INF-2344), read and written through the
- * window's own layout writer, the same path the captain's Settings take.
+ * The rails' one saved layout, read and written through the
+ * window's own layout writer, the same path the person's Settings take.
  */
 
 /** The saved arrangement, once the core has written it in after launch. */

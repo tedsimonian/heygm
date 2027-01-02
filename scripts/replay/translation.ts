@@ -10,7 +10,7 @@ import {
   unmarkedSkippableQuestions,
   writeInGaps,
 } from "../../src/core/pi/cardLint.ts";
-import { groupSpawnArgs } from "../../src/core/pi/crewTools.ts";
+import { groupSpawnArgs } from "../../src/core/pi/studioTools.ts";
 import { legacyShapeFromDifficulty } from "../../src/core/routing/policy.ts";
 import type { LegacyTaskStatus } from "../../src/core/tasks/seedTask.ts";
 import { LEGACY_CLOSE_CONTROL_IDS } from "../../src/shared/cardLeave.ts";
@@ -41,7 +41,7 @@ export function syncCardId(
  * A recorded spawn in today's vocabulary: v2.8's facts, grouped as v4.12
  * serves them. `premium_ask` and
  * `override_model_id` are the two facts a pre-S2 spawn really carried:
- * `difficulty: premium` was only ever set because the captain asked in
+ * `difficulty: premium` was only ever set because the person asked in
  * words (the v2.7 routing rule), and `model_id` is the same override under
  * its old name. A judged low/medium/high carried no fact the policy reads,
  * so it drops and the work routes as `unclear` does - which is the
@@ -94,14 +94,14 @@ export function seededShape(raw: string | null): WorkShape | null {
  * A recorded decision's questions in today's authoring (contract 4.56).
  * Until then CARD_AUTHORING told the author to check or select the option
  * it proposed, so a recorded decision can ask a required question already
- * answered, which today's lint refuses (FI3-309's plan card asked nine).
+ * answered, which today's lint refuses (a plan card asked nine).
  * What it checked or selected was its proposal, and today's author marks
- * that `data-inf-recommended` instead - the frame bridge reads the mark as
+ * that `data-gm-recommended` instead - the frame bridge reads the mark as
  * the proposal - with a select opening on an empty Choose option. Until
- * FI3-1002 no author ended a question with a Something else row either, and
+ * an earlier task no author ended a question with a Something else row either, and
  * today's lint refuses a question with options and none, so the row is added
  * where today's author writes it: past the question's last row. Until
- * INF-4425 a question the captain could skip needed no marked option, and
+ * an earlier task a question the person could skip needed no marked option, and
  * today's lint refuses one with none, so that question becomes required. Like
  * `recordedActions`, this replays what the author meant through today's
  * tool. Only the start tags the lint names move and the rows it asks for
@@ -126,9 +126,9 @@ export function recordedQuestions(body: string, actions: unknown): string {
       if (tag) edits.push({ at: at + tag.length, end: at + tag.length, text: CHOOSE_OPTION });
     }
   }
-  // Until INF-4425 a skipped question sent no answer, and today's lint
-  // refuses one the captain may skip with no marked option. The recorded
-  // author asked for the captain's answer and named no option to act on,
+  // Until an earlier task a skipped question sent no answer, and today's lint
+  // refuses one the person may skip with no marked option. The recorded
+  // author asked for the person's answer and named no option to act on,
   // which today's author writes as a required question.
   for (const question of unmarkedSkippableQuestions(body)) {
     const tag = START_TAG.exec(body.slice(question.at))?.[0];
@@ -144,11 +144,11 @@ export function recordedQuestions(body: string, actions: unknown): string {
 
 const CHOOSE_OPTION = '<option value="">Choose</option>';
 
-/** The Something else row today's author ends a question with (FI3-1002). */
+/** The Something else row today's author ends a question with. */
 function somethingElseRow(gap: { name: string; control: "radio" | "checkbox" | "select" }): string {
-  if (gap.control === "select") return '<option value="other" data-inf-write-in>Something else</option>';
+  if (gap.control === "select") return '<option value="other" data-gm-write-in>Something else</option>';
   const name = gap.name.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
-  return `<label><input type="${gap.control}" name="${name}" value="other" data-inf-write-in> Something else</label>`;
+  return `<label><input type="${gap.control}" name="${name}" value="other" data-gm-write-in> Something else</label>`;
 }
 /** One start tag at the head of a string: its name, then each attribute, quoted values whole. */
 const START_TAG = /^<[a-z][^\s/>]*(?:\s+[^\s=/>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)*\s*\/?>/i;
@@ -158,13 +158,13 @@ function markRecommended(
   tag: string,
   pick: { attribute: "checked" | "selected"; written: boolean },
 ): string {
-  if (!pick.written) return tag.replace(/\s*\/?>$/, (end) => ` data-inf-recommended${end}`);
+  if (!pick.written) return tag.replace(/\s*\/?>$/, (end) => ` data-gm-recommended${end}`);
   const head = /^<[^\s/>]+/.exec(tag)?.[0] ?? "";
   const rest = tag.slice(head.length);
   return (
     head +
     rest.replace(TAG_ATTRIBUTE, (whole, name: string) =>
-      name.toLowerCase() === pick.attribute ? " data-inf-recommended" : whole,
+      name.toLowerCase() === pick.attribute ? " data-gm-recommended" : whole,
     )
   );
 }
@@ -176,10 +176,10 @@ function markRecommended(
  * meant - `migrateLegacyActions`, the same mapping migration 29 runs over
  * an upgraded database. A recorded `keeps_open` action loses only its flag,
  * retired at contract 4.65: it stays the effect-free reply it is today,
- * whose click returns to its author with the captain's answers, as the
+ * whose click returns to its author with the person's answers, as the
  * button asked. It was one of the card's 2 or 3 actions when recorded, so
  * dropping it would leave a recorded decision a lone action the count
- * refuses (FI3-411; FI3-309's plan card offered Agree and Use these
+ * refuses (a plan card offered Agree and Use these
  * answers). A recorded click on one would close the card where the old
  * button kept it open; no committed recording has one. A lookalike id
  * ("merge-pr55") stays a reply with no effect, which is exactly what the
@@ -195,17 +195,17 @@ export function recordedActions(raw: unknown): CardAction[] {
     .map(({ keeps_open: _retired, ...action }) => action as unknown as CardAction);
   // A recorded close control (`later`, `keep`, `dismiss`) duplicated the ×
   // every card had when it was recorded, so the replay keeps reading it as
-  // that close, not as a choice (INF-3108 keeps them on live cards).
+  // that close, not as a choice (an earlier task keeps them on live cards).
   return migrateLegacyActions(actions).filter(
     (action) => action.effect || !LEGACY_CLOSE_CONTROL_IDS.has(action.id),
   );
 }
 
 /**
- * A recorded first mate card's attribution in INF-2714's vocabulary. The
+ * A recorded GM card's attribution in an earlier task's vocabulary. The
  * sessions were recorded when a note named the task it was about as its own
  * (`task_id`) or asserted it was about none (`standalone`); today a note is
- * the first mate's own card and names its tasks in `related`, so a recorded
+ * the GM's own card and names its tasks in `related`, so a recorded
  * note's task becomes its related task and the retired assertion drops. A
  * decision keeps its task, which its buttons act on, and so does a review
  * relay. Edits `args` in place.

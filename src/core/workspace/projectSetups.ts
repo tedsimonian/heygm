@@ -2,10 +2,10 @@ import { createHash } from "node:crypto";
 import { homedir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import type { Card, CardAnswer } from "@shared/cards";
-import { FIRSTMATE_CARD_META } from "@shared/cards";
+import { GM_CARD_META } from "@shared/cards";
 import { COMPUTER, HERE } from "@shared/deviceNames";
 import { type DeviceView, deviceRunsWork, deviceTakesWork } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { cardWordsMark, englishOf, type Said, said, saidMark, saidPart } from "@shared/i18n/said";
 import { AUTOMATIC_COMPUTER, AUTOMATIC_WORD } from "@shared/placement";
 import {
@@ -53,16 +53,16 @@ import { type Located, type LocatedProject, locateProject } from "./projectLocat
 import type { RepoRegistry } from "./repoRegistry";
 
 /**
- * Adding a project (or a batch of 2 to 24 projects) Firstmate proposed
- * (docs/fleet.md, "Asking the first mate to add a project"; design skill
- * `components/projects/SetupCard`; captain's direction A on FI3-1531 and
- * INF-9424 part 1): `app_change project-setup`, from any wake, reaches
+ * Adding a project (or a batch of 2 to 24 projects) GM proposed
+ * (docs/fleet.md, "Asking the GM to add a project"; design skill
+ * `components/projects/SetupCard`; person's direction A on an earlier task and
+ * an earlier task): `app_change project-setup`, from any wake, reaches
  * `propose`, which checks every request without writing anything and puts up
- * one card the app writes from what it checked. Only the captain's click on
+ * one card the app writes from what it checked. Only the person's click on
  * its Start / Add project / Add projects button (a host effect, which no body script
  * or agent can run) sets up each ticked project, through the same dispatcher
- * Settings uses, as the captain: the setup, then its settings, all before the
- * Firstmate hears once. Explicit Not now declines and tells the Firstmate
+ * Settings uses, as the person: the setup, then its settings, all before the
+ * GM hears once. Explicit Not now declines and tells the GM
  * once. The minus keeps the offer pending without a setup outcome.
  */
 
@@ -73,9 +73,9 @@ export type ProjectSetupsOptions = {
   /** Every device on the list; the card offers the computers that run work. */
   devices: () => readonly DeviceView[];
   raiseCard: (card: Omit<Card, "author" | "priority" | "status" | "createdAt">) => void;
-  /** Tells the Firstmate how the captain answered, once. */
+  /** Tells the GM how the person answered, once. */
   tell: (facts: ProjectSetupFacts) => void;
-  broadcast: (event: FmEvent) => void;
+  broadcast: (event: GmEvent) => void;
   /** The folder a relative or `~` path reads from; os.homedir() unless a test names one. */
   home?: string;
   /** How long the folder check waits on a read macOS may hold for a person; `FOLDER_READ_LIMIT_MS` unless a test names one. */
@@ -166,7 +166,7 @@ export class ProjectSetups {
   private dispatch: CoreDispatch | undefined;
   /**
    * Setups that failed only because the host was not signed in (issue #613):
-   * kept by spec key with the captain's chosen settings and `work`, retried
+   * kept by spec key with the person's chosen settings and `work`, retried
    * once when that host's sign-in becomes ready, and cleared on decline or a
    * superseding setup attempt.
    */
@@ -183,7 +183,7 @@ export class ProjectSetups {
 
   /**
    * The setup a proposal asks for: an adopt on the home reads a relative or
-   * `~` path from the home folder, as the captain would say it (docs/fleet.md,
+   * `~` path from the home folder, as the person would say it (docs/fleet.md,
    * "A folder that is not there"); one naming another computer keeps its
    * path as that computer reads it and names it by device id.
    */
@@ -274,7 +274,7 @@ export class ProjectSetups {
   }
 
   /**
-   * The Firstmate's proposal (single or 2-24 batch): checked without writing
+   * The GM's proposal (single or 2-24 batch): checked without writing
    * anything, and put on one card, or refused in words. Projects already on
    * the list get no card and are named instead.
    */
@@ -324,7 +324,7 @@ export class ProjectSetups {
       if ("existing" in checked) {
         if (checked.existing.kind === "personal") {
           refusals.push(
-            // i18n-exempt: tool answer served to the first mate, not shown to a person
+            // i18n-exempt: tool answer served to the GM, not shown to a person
             `${label}: Your personal workspace is already managed and cannot be added here.`,
           );
           continue;
@@ -334,7 +334,7 @@ export class ProjectSetups {
       }
       const key = specKey(spec);
       if (seenSpecs.has(key)) {
-        // i18n-exempt: tool answer served to the first mate, not shown to a person
+        // i18n-exempt: tool answer served to the GM, not shown to a person
         refusals.push(`${label}: This project is listed more than once in the same batch.`);
         continue;
       }
@@ -343,7 +343,7 @@ export class ProjectSetups {
         const previous = seenKeys.get(checked.key);
         if (previous) {
           refusals.push(
-            // i18n-exempt: tool answer served to the first mate, not shown to a person
+            // i18n-exempt: tool answer served to the GM, not shown to a person
             `${label}: Task key ${checked.key} is already used by ${previous} in this batch.`,
           );
           continue;
@@ -375,7 +375,7 @@ export class ProjectSetups {
       .join(", ");
     if (pending.length === 0) {
       return {
-        // i18n-exempt: tool answer served to the first mate, not shown to a person
+        // i18n-exempt: tool answer served to the GM, not shown to a person
         text: `All proposed projects are already on the user's list, so no setup card went up: ${alreadyList}. To put one in another project, use project-move.`,
       };
     }
@@ -389,7 +389,7 @@ export class ProjectSetups {
       if (already.length === 0) return raised;
       return {
         cardId: raised.cardId,
-        // i18n-exempt: tool answer served to the first mate, not shown to a person
+        // i18n-exempt: tool answer served to the GM, not shown to a person
         text: `Already on the user's list (left off the card): ${alreadyList}. ${raised.text}`,
       };
     }
@@ -411,20 +411,20 @@ export class ProjectSetups {
     );
     const alreadyPrefix =
       already.length > 0
-        ? // i18n-exempt: tool answer served to the first mate, not shown to a person
+        ? // i18n-exempt: tool answer served to the GM, not shown to a person
           `Already on the user's list (left off the card): ${alreadyList}. `
         : "";
     return {
       cardId,
-      // i18n-exempt: tool answer served to the first mate, not shown to a person
+      // i18n-exempt: tool answer served to the GM, not shown to a person
       text: `${alreadyPrefix}The user's batch setup card for ${offer.items.length} projects is up (${cardId}): every row arrives ticked and opens to its settings, with your suggestions selected. Nothing is added until they click ${WORDS.addBatch()} there, and you hear once how every row ended; start work that needs them only once they have been added. Say nothing more about it now.`,
     };
   }
 
   /**
-   * A folder the captain dropped on the main message box (docs/composer.md,
+   * A folder the person dropped on the main message box (docs/composer.md,
    * "Files"): its setup card with today's defaults, or the project it already
-   * is. The first mate never asked, so it hears nothing of the answer.
+   * is. The GM never asked, so it hears nothing of the answer.
    */
   async offerFolder(path: string): Promise<FolderOffer> {
     const spec: RepoSetupSpec = { kind: "adopt", path: resolve(path) };
@@ -530,7 +530,7 @@ export class ProjectSetups {
     };
   }
 
-  /** The captain's Start / Add project / Add projects: sets up each ticked row, then the Firstmate hears once. */
+  /** The person's Start / Add project / Add projects: sets up each ticked row, then the GM hears once. */
   async add(arg: string | undefined, answers?: readonly CardAnswer[]): Promise<void> {
     const parsed = readOffer(arg);
     if (!parsed) return;
@@ -613,8 +613,8 @@ export class ProjectSetups {
 
   /**
    * Retry once every project-setup clone that failed with Not signed in to
-   * `host`, preserving the captain's chosen settings and `work`, then wake the
-   * first mate with the usual `project-setup` outcome. Returns how many
+   * `host`, preserving the person's chosen settings and `work`, then wake the
+   * GM with the usual `project-setup` outcome. Returns how many
    * waiting setups were resumed.
    */
   async resumeAfterSignIn(host: string): Promise<number> {
@@ -641,7 +641,7 @@ export class ProjectSetups {
       outcome: Exclude<ProjectSetupRowOutcome, { outcome: "not-ticked" }>;
     }[] = [];
     for (const entry of matched) {
-      // If the captain added this repository another way in the meantime (such as
+      // If the person added this repository another way in the meantime (such as
       // linking its local folder), drop the waiting clone with no retry or wake.
       const checked = await this.options.repos.check(entry.choice.spec).catch(() => undefined);
       if (checked && "existing" in checked) continue;
@@ -732,7 +732,7 @@ export class ProjectSetups {
     this.waitingForSignIn.delete(key);
     let repo: RepoView;
     try {
-      const result = await dispatch("inf:repos:setup", [choice.spec]);
+      const result = await dispatch("gm:repos:setup", [choice.spec]);
       if (!result.created) {
         return { outcome: "already", name: result.repo.name, repoId: result.repo.id };
       }
@@ -763,14 +763,14 @@ export class ProjectSetups {
     const unsaved: string[] = [];
     if (Object.keys(patch).length > 0) {
       try {
-        repo = await dispatch("inf:repos:configure", [repo.id, patch as RepoPolicyPatch]);
+        repo = await dispatch("gm:repos:configure", [repo.id, patch as RepoPolicyPatch]);
       } catch (error) {
         unsaved.push(errorText(error));
       }
     }
     if (choice.runsOn !== repo.runsOn && runsHereOnly(repo) === null) {
       try {
-        repo = await dispatch("inf:devices:runs-on", [repo.id, choice.runsOn]);
+        repo = await dispatch("gm:devices:runs-on", [repo.id, choice.runsOn]);
       } catch (error) {
         unsaved.push(errorText(error));
       }
@@ -786,7 +786,7 @@ export class ProjectSetups {
     };
   }
 
-  /** The captain's explicit Not now; putting the card aside never calls this. */
+  /** The person's explicit Not now; putting the card aside never calls this. */
   decline(arg: string | undefined): void {
     const parsed = readOffer(arg);
     if (!parsed) return;
@@ -810,14 +810,14 @@ export class ProjectSetups {
     });
   }
 
-  /** Tells the first mate how the captain answered a card it asked for; a dropped folder's it never asked. */
+  /** Tells the GM how the person answered a card it asked for; a dropped folder's it never asked. */
   private tell(offer: { dropped?: true }, facts: ProjectSetupFacts): void {
     if (!offer.dropped) this.options.tell(facts);
   }
 
   /**
    * The refusal of a folder that is not there: the folders the locator finds
-   * for its last part, and the card to ask the captain on (docs/fleet.md,
+   * for its last part, and the card to ask the person on (docs/fleet.md,
    * "A folder that is not there").
    */
   private async missingFolder(path: string, home: string): Promise<string> {
@@ -832,7 +832,7 @@ export class ProjectSetups {
 
   private broadcastAddFailure(name: string, text: string): void {
     this.options.broadcast({
-      type: "firstmate_note",
+      type: "gm_note",
       text: `Could not add ${name}: ${text}`,
     });
   }
@@ -899,18 +899,18 @@ function expandHome(path: string, home: string): string {
   return path === "~" ? home : path.startsWith("~/") ? join(home, path.slice(2)) : path;
 }
 
-// i18n-exempt: a tool answer served to the first mate, not shown to a person
+// i18n-exempt: a tool answer served to the GM, not shown to a person
 const CHOOSE_FOLDER_WORDS =
   "a Choose folder action (effect kind open, target projects, folder true), which opens the system's folder picker on the user's computer and adds the folder they pick as a project";
 
-// i18n-exempt: a tool answer served to the first mate, not shown to a person
+// i18n-exempt: a tool answer served to the GM, not shown to a person
 const elsewhereWords = (found: readonly FoundElsewhere[]): string[] => [
   "On other computers that run work, these folders have a similar name:",
   ...found.map((folder) => `- On ${folder.computer}: ${folder.path}`),
   "Propose one of those with project-setup adopt, its path and its computer by name: the home copies the folder into the projects folder, and the folder there stays as it is.",
 ];
 
-// i18n-exempt: a tool answer served to the first mate, not shown to a person
+// i18n-exempt: a tool answer served to the GM, not shown to a person
 const missingFolderWords = (
   path: string,
   { found, held }: Located,
@@ -921,7 +921,7 @@ const missingFolderWords = (
     ...(held.length > 0 ? [heldFoldersWords(held)] : []),
   ].join("\n");
 
-// i18n-exempt: a tool answer served to the first mate, not shown to a person
+// i18n-exempt: a tool answer served to the GM, not shown to a person
 const missingFolderLines = (
   path: string,
   found: readonly LocatedProject[],
@@ -968,7 +968,7 @@ function leading(words: string): string {
  * question at the start of the line, its control at the end, a hairline above.
  */
 function row(legend: string, control: string, optionsOnly = true): string {
-  return `<fieldset${optionsOnly ? " data-inf-options-only" : ""} style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; margin: 0; padding: var(--space-2) 0; border: none; border-top: 1px solid var(--line-1); border-radius: 0"><legend style="float: inline-start; padding: 0">${escapeCardText(legend)}</legend>${control}</fieldset>`;
+  return `<fieldset${optionsOnly ? " data-gm-options-only" : ""} style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; margin: 0; padding: var(--space-2) 0; border: none; border-top: 1px solid var(--line-1); border-radius: 0"><legend style="float: inline-start; padding: 0">${escapeCardText(legend)}</legend>${control}</fieldset>`;
 }
 
 function radios(
@@ -983,11 +983,11 @@ function radios(
         `<label style="margin: 0"><input type="radio" name="${name}" value="${option.value}"${option.value === checked ? " checked" : ""}> ${escapeCardText(option.label)}</label>`,
     )
     .join("");
-  return row(legend, `<div class="inf-row" style="gap: var(--space-4)">${labels}</div>`);
+  return row(legend, `<div class="gm-row" style="gap: var(--space-4)">${labels}</div>`);
 }
 
 function fact(key: string, value: string, mono = false): string {
-  return `<div class="inf-fact"><span class="inf-fact-k">${escapeCardText(key)}</span><span class="inf-fact-v${mono ? " inf-mono" : ""}">${escapeCardText(value)}</span></div>`;
+  return `<div class="gm-fact"><span class="gm-fact-k">${escapeCardText(key)}</span><span class="gm-fact-v${mono ? " gm-mono" : ""}">${escapeCardText(value)}</span></div>`;
 }
 
 const NEW_PROJECT_LABEL = "A new project";
@@ -1021,7 +1021,7 @@ function setupFacts(
       : setup.kind === "clone"
         ? [fact(FACT.from, setup.origin, true), fact(FACT.here, "Cloned into your projects folder")]
         : [fact(FACT.from, NEW_PROJECT_LABEL), fact(FACT.here, "Started in your projects folder")];
-  // The project it joins (INF-4220), or the key Firstmate asked for, as the
+  // The project it joins, or the key GM asked for, as the
   // check normalized it; neither, and the app derives a key.
   const into = checked.project;
   return into
@@ -1041,7 +1041,7 @@ function settingRows(
   const { proposed } = offer;
   // The deliveries Settings would offer this project, which are exactly the
   // suggestions `buildItemOffer` accepts, so a suggestion always arrives
-  // selected and stays pickable after the captain changes it.
+  // selected and stays pickable after the person changes it.
   const deliveries = deliveryChoices(checked.origin ? checked.host : undefined, batchesOffered);
   const landing = offer.clone
     ? radios(
@@ -1060,7 +1060,7 @@ function settingRows(
   const users = computers.filter((device) => device.onThisMac);
   const runsOn = row(
     WORDS.runsOn,
-    `<select name="${fieldName(FIELDS.runsOn)}" aria-label="${WORDS.runsOn}" data-inf-options-only><option value="${AUTOMATIC_COMPUTER}"${proposed.runsOn === AUTOMATIC_COMPUTER ? " selected" : ""}>${AUTOMATIC_WORD}</option><option value="${RUNS_ON_THIS_MAC}"${proposed.runsOn === null ? " selected" : ""}>${HERE.This}</option>${macs.length > 0 ? `<optgroup label="Your ${COMPUTER.many}">${macs.map(option).join("")}</optgroup>` : ""}${users.length > 0 ? `<optgroup label="As another user">${users.map(option).join("")}</optgroup>` : ""}</select>`,
+    `<select name="${fieldName(FIELDS.runsOn)}" aria-label="${WORDS.runsOn}" data-gm-options-only><option value="${AUTOMATIC_COMPUTER}"${proposed.runsOn === AUTOMATIC_COMPUTER ? " selected" : ""}>${AUTOMATIC_WORD}</option><option value="${RUNS_ON_THIS_MAC}"${proposed.runsOn === null ? " selected" : ""}>${HERE.This}</option>${macs.length > 0 ? `<optgroup label="Your ${COMPUTER.many}">${macs.map(option).join("")}</optgroup>` : ""}${users.length > 0 ? `<optgroup label="As another user">${users.map(option).join("")}</optgroup>` : ""}</select>`,
     false,
   );
   // The approved sketch's order: where it runs first, then its row's settings.
@@ -1133,7 +1133,7 @@ function workSuggestedSaid(proposed: ProjectSetupOffer["proposed"]): Said {
   });
 }
 
-/** Single-project setup card: leads with the work when `offer.work` is set (INF-9573 part 2). */
+/** Single-project setup card: leads with the work when `offer.work` is set. */
 export function setupCard(
   id: string,
   offer: ProjectSetupOffer,
@@ -1172,12 +1172,12 @@ export function setupCard(
     return {
       id,
       title: englishOf(titleSaid),
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       body: [
         `${cardWordsMark([titleSaid, startSaid, notNowSaid])}${saidMark(leadSaid, "p")}`,
         left ? saidMark(said("projectsSetupLeftFolder"), "p") : "",
         elsewhereLine(checked),
-        `<div class="inf-facts">${facts.join("")}</div>`,
+        `<div class="gm-facts">${facts.join("")}</div>`,
         runbooksLine,
         startsGit,
         `<details data-setup-settings style="margin-top: var(--space-3)"><summary style="cursor: pointer">${saidMark(suggestedSaid, "span")}</summary><div style="margin-top: var(--space-2); border-bottom: 1px solid var(--line-1)">${settings.join("")}</div></details>`,
@@ -1204,7 +1204,7 @@ export function setupCard(
   return {
     id,
     title: into ? WORDS.titleInto(offer.name, into.name) : WORDS.title(offer.name),
-    meta: FIRSTMATE_CARD_META,
+    meta: GM_CARD_META,
     body: [
       offer.dropped
         ? `<p>You dropped <b>${escapeCardText(offer.name)}</b> on the message box. Nothing changes until you click ${WORDS.add}.</p>`
@@ -1213,7 +1213,7 @@ export function setupCard(
           : `<p>Your GM asks to add <b>${escapeCardText(offer.name)}</b> to your projects. Nothing changes until you click ${WORDS.add}.</p>`,
       left ? saidMark(said("projectsSetupLeftFolder"), "p") : "",
       elsewhereLine(checked),
-      `<div class="inf-facts">${facts.join("")}</div>`,
+      `<div class="gm-facts">${facts.join("")}</div>`,
       runbooksLine,
       startsGit,
       `<div style="margin-top: var(--space-3); border-bottom: 1px solid var(--line-1)">${settings.join("")}</div>`,
@@ -1268,7 +1268,7 @@ function rowSource(item: ProjectSetupBatchItemOffer, checked: CheckedProjectSetu
   return NEW_PROJECT_LABEL;
 }
 
-/** Batch setup card for 2 to 24 proposed projects (INF-9424 part 1). */
+/** Batch setup card for 2 to 24 proposed projects. */
 export function batchSetupCard(
   id: string,
   offer: ProjectSetupBatchOffer,
@@ -1301,17 +1301,17 @@ export function batchSetupCard(
         `<div style="flex: 1 1 auto; min-width: 0">`,
         `<label for="setup-include-${item.token}" style="display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; margin: 0; cursor: pointer">`,
         `<b>${escapeCardText(item.name)}</b>`,
-        `<span class="inf-mono inf-muted" style="font-size: 11px; overflow-wrap: anywhere">${escapeCardText(source)}</span>`,
+        `<span class="gm-mono gm-muted" style="font-size: 11px; overflow-wrap: anywhere">${escapeCardText(source)}</span>`,
         `</label>`,
         note
-          ? `<div class="inf-muted" style="font-size: 12px; margin-top: 2px">${escapeCardText(note)}</div>`
+          ? `<div class="gm-muted" style="font-size: 12px; margin-top: 2px">${escapeCardText(note)}</div>`
           : "",
         `<details style="margin-top: var(--space-1)">`,
-        `<summary class="inf-muted" style="font-size: 12px; cursor: pointer"><span>${saidMark(said("projectsSetupBatchSuggested"), "span")}: ${escapeCardText(suggestedValues)}</span></summary>`,
+        `<summary class="gm-muted" style="font-size: 12px; cursor: pointer"><span>${saidMark(said("projectsSetupBatchSuggested"), "span")}: ${escapeCardText(suggestedValues)}</span></summary>`,
         `<div style="margin-top: var(--space-2)">`,
         checked.leftFolder ? saidMark(said("projectsSetupLeftFolder"), "p") : "",
         elsewhereLine(checked),
-        `<div class="inf-facts">${facts.join("")}</div>`,
+        `<div class="gm-facts">${facts.join("")}</div>`,
         startsGit,
         `<div style="margin-top: var(--space-2)">${settings.join("")}</div>`,
         `</div>`,
@@ -1328,11 +1328,11 @@ export function batchSetupCard(
   return {
     id,
     title: englishOf(titleSaid),
-    meta: FIRSTMATE_CARD_META,
+    meta: GM_CARD_META,
     body: [
       `${cardWordsMark([titleSaid, addSaid, notNowSaid])}${saidMark(said("projectsSetupBatchLead"), "p")}`,
       work,
-      `<fieldset data-inf-options-only style="margin: var(--space-3) 0 0; padding: 0; border: none; border-bottom: 1px solid var(--line-1)"><legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">${saidMark(said("projectsSetupBatchListLegend"), "span")}</legend>${renderedRows}</fieldset>`,
+      `<fieldset data-gm-options-only style="margin: var(--space-3) 0 0; padding: 0; border: none; border-bottom: 1px solid var(--line-1)"><legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">${saidMark(said("projectsSetupBatchListLegend"), "span")}</legend>${renderedRows}</fieldset>`,
     ]
       .filter(Boolean)
       .join("\n"),

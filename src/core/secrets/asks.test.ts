@@ -6,14 +6,14 @@ import { placedSecretAskAnswerSchema, placedSecretAskInputSchema } from "@shared
 import { describe, expect, it } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { SecretUsesThere } from "../helper/secretUses";
 import { escapeCardText } from "../orchestrator/cardText";
+import { SecretUsesThere } from "../workMode/secretUses";
 import type { SecretAskEnded } from "./asks";
 import { SECRET_ASK_WORDS } from "./commandWords";
 import { ProtectedSecrets } from "./protected";
 import { SecretsSettings } from "./settings";
 
-// Intent: INF-4239's direction A, the captain's pick: an agent asks by name,
+// Intent: The person's pick: an agent asks by name,
 // place and reason; HeyGM draws its own masked field; the value goes
 // straight into Secrets and the asker hears only the reference, name, place
 // and version. Also chosen: an ask may replace a kept secret, naming it and
@@ -133,9 +133,9 @@ describe("asking to keep a secret", () => {
     expect(answer).toEqual({ ask: "checkout", state: "waiting" });
     const card = f.cards.at(-1);
     expect(card?.taskId).toBe("task-a");
-    // INF-6265 piece 1: the card names the crewmate that asked, which answers its thread.
+    // The card names the helper that asked, which answers its thread.
     expect(card?.meta).toBe("Wire up the checkout");
-    expect(card?.answeredBy).toBe("crewmate");
+    expect(card?.answeredBy).toBe("helper");
     const keep = f.keepOf();
     expect(keep.fields.map((field) => [field.name, field.place])).toEqual([
       ["Stripe test key", "Test"],
@@ -299,7 +299,7 @@ describe("asking to keep a secret", () => {
     });
   });
 
-  // INF-7345's review, the captain's "unlock needs to be its own step that blocks
+  // A review, the person's "unlock needs to be its own step that blocks
   // anything else" and "clearly shown as an error or warning": while storage is
   // locked the card heads its body with the warning and offers Unlock in Save's place.
   it("a locked store turns the card into Unlock alone, and Save comes back once unlocked", async () => {
@@ -407,7 +407,7 @@ describe("asking to keep a secret", () => {
     expect(f.settings.cancelAsk(null, "a")).toBe(false);
   });
 
-  // Intent: INF-4239's piece 2: "a crewmate on a computer that runs work can
+  // Intent: "a helper on a computer that runs work can
   // ask for a secret, carried by one metadata-only work request to the
   // home's ask." That computer's command is the real owner, and every ask
   // and answer crosses as the work request's published shapes would.
@@ -476,7 +476,7 @@ describe("asking to keep a secret", () => {
     expect(JSON.stringify(sent)).not.toContain(VALUE);
   });
 
-  // Intent: INF-5516's plan with the captain's write-in, on a computer that
+  // Intent: A plan with the person's write-in, on a computer that
   // runs work: the asker's how-to reaches a home that lists the change, and
   // a home without it gets the ask with no how-to while the asker hears so.
   it("a how-to rides to a home that takes it, and an older home gets the ask without it", async () => {
@@ -518,7 +518,7 @@ describe("asking to keep a secret", () => {
   });
 });
 
-// Intent: issue #179, INF-7921's approved plan with the captain's answer
+// Intent: issue #179, an approved plan with the person's answer
 // "Say which store to install, then check again": on Linux a store with no
 // default keyring holds Set up keyring in Save's place, no store holds Check
 // again with what to install, Settings reads the same, and no answer for
@@ -615,10 +615,10 @@ describe("a store that lacks what a first key needs", () => {
   });
 });
 
-// Intent: the approved plan for a first mate's computer with no screen (part 4,
+// Intent: the approved plan for a GM's computer with no screen (part 4,
 // keyring-from-window): where the store's prompt has nowhere to show, an ask
 // card opens no prompt nobody sees; it says so and names that computer.
-describe("an ask on a first mate's computer with no screen", () => {
+describe("an ask on a GM's computer with no screen", () => {
   const labels = (card: Raised | undefined) => card?.actions.map((action) => action.label);
 
   it("offers no Unlock or Set up keyring and says that computer's screen is missing", async () => {
@@ -665,7 +665,7 @@ describe("an ask on a first mate's computer with no screen", () => {
     expect(f.unlocks()).toBe(1);
   });
 
-  // Review INF-10221: the screen reading waits on systemctl, so two raises of
+  // Review an earlier task: the screen reading waits on systemctl, so two raises of
   // one ask overlap; only the newest may raise its card, and an ended ask none.
   it("raises only the newest card of an ask whose screen reading was overtaken", async () => {
     const readings: ((screen: boolean) => void)[] = [];

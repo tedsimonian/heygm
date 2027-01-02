@@ -8,7 +8,7 @@ type Round = { ask: string; reply: string };
 type Input = { theme: Theme; rounds: Round[] };
 
 /**
- * A conversation of two finished turns in the look the captain chose: both
+ * A conversation of two finished turns in the look the person chose: both
  * rounds hang above the input, the older one quieter, as a finished turn
  * keeps them. Both theme files seed through it
  * (./quiet-messages-light.ts).

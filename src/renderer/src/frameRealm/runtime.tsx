@@ -27,11 +27,11 @@ import {
 } from "./panelProps";
 
 /**
- * The frame realm's runtime (one plugin vehicle, Phase A item 4; captain's
+ * The frame realm's runtime (one plugin vehicle, Phase A item 4; person's
  * A1a): what the lib's boot module runs inside a panel document. It reads
  * the config the host wrote into the document, imports the panel's module
  * (a lib file for the app's own panels, the mount's own compiled files for
- * one the captain added), builds `PanelProps` over the bridge, and renders
+ * one the person added), builds `PanelProps` over the bridge, and renders
  * the panel into the root inside the same boundary the app's window uses.
  *
  * A module that will not import, a default export that is not a component,
@@ -65,14 +65,14 @@ export async function bootPanel(
   const root = createRoot(host);
   let Panel: unknown;
   let config: PanelDocumentConfig | null = null;
-  // i18n-exempt: served to the crew (a stopped body's why)
+  // i18n-exempt: served to the studio (a stopped body's why)
   let why = "its module has no default export to draw";
   try {
     config = readPanelConfig(doc);
     Panel = ((await load(config.module)) as { default?: unknown } | null)?.default;
   } catch (error) {
     console.warn("panel module did not load:", error);
-    // i18n-exempt: served to the crew (a stopped body's why)
+    // i18n-exempt: served to the studio (a stopped body's why)
     why = `its module would not import: ${stoppedWhy(error)}`;
   }
   if (!config || typeof Panel !== "function") {

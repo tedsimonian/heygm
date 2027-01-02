@@ -22,8 +22,8 @@ import { fileSizeShown } from "./fileSize";
 /**
  * How many rows a card's files fold to: up to `FOLD_AT` files show one row
  * each; more show the first `SHOWN_FOLDED`, then one counting row for the
- * rest, so the folded strip is never taller than four rows (INF-4427's
- * plan, direction A, as the captain approved it).
+ * rest, so the folded strip is never taller than four rows (an earlier task's
+ * plan, direction A, as the person approved it).
  */
 const FOLD_AT = 4;
 const SHOWN_FOLDED = 3;
@@ -31,8 +31,8 @@ const SHOWN_FOLDED = 3;
 const OPEN_ROWS = 6;
 
 /**
- * A card's files for the captain (docs/card-authoring.md, "Files for the
- * captain"; the design skill's ResponseCard, "Files for the person"): one
+ * A card's files for the person (docs/card-authoring.md, "Files for the
+ * person"; the design skill's ResponseCard, "Files for the person"): one
  * row of host chrome per file between the body and the buttons - its name,
  * its size and Save, and on a merge card what the file is beside the
  * version it offers. The card holds only a reference: Save asks this
@@ -41,7 +41,7 @@ const OPEN_ROWS = 6;
  * click. It is never a card action: it answers nothing and runs no effect,
  * and the body's frame never sees it.
  *
- * Five or more files fold: the first three in the crewmate's order, then a
+ * Five or more files fold: the first three in the helper's order, then a
  * counting row with Show all and Save all. In a card whose body would
  * scroll with those rows whole, two or more files fold to that counting
  * row alone, which names them all (#627). Show all opens every row in a

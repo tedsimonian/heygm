@@ -1,6 +1,6 @@
 import type { Card } from "@shared/cards";
 import { ENDED_CLOSE_LABEL } from "@shared/endedCard";
-import { FIRST_CREWMATE_NOTE } from "@shared/firstCrewmateNote";
+import { FIRST_HELPER_NOTE } from "@shared/firstHelperNote";
 import { describe, expect, it, vi } from "vitest";
 import { setup } from "../../../tests/helpers/cardServiceHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
@@ -10,18 +10,18 @@ import { seedTask } from "../tasks/seedTask";
 import type { CardService } from "./cardService";
 
 /**
- * A card the captain's reply asks to see later is put off until then (#1318:
- * the captain replied under a crewmate's decision asking for it to come back
- * in a couple of hours, and the card stayed in Waiting on you; INF-13176's
- * plan, part put-off-by-reply). The fixture is INF-13116's lab: a real task
- * record, card store and message ending with one clock, a crewmate's
- * decision offering Run it and Not now, and the captain's see-it-later words
+ * A card the person's reply asks to see later is put off until then (#1318:
+ * the person replied under a helper's decision asking for it to come back
+ * in a couple of hours, and the card stayed in Waiting on you; an earlier task's
+ * plan, part put-off-by-reply). The fixture is an earlier task's lab: a real task
+ * record, card store and message ending with one clock, a helper's
+ * decision offering Run it and Not now, and the person's see-it-later words
  * typed in its thread.
  */
 
 const HOUR = 60 * 60 * 1000;
 const START = Date.parse("2026-12-20T14:30:00Z");
-const CAPTAIN_LINE = "bring this back in a couple of hours";
+const PERSON_LINE = "bring this back in a couple of hours";
 const ANSWER = "I put it off; it comes back in two hours.";
 const MERGE = {
   id: "merge",
@@ -32,7 +32,7 @@ const MERGE = {
 
 function fixture(
   options: {
-    actions?: Parameters<CardService["emitCrewmateCard"]>[1]["actions"];
+    actions?: Parameters<CardService["emitHelperCard"]>[1]["actions"];
     seen?: boolean;
     delivery?: Partial<TaskDelivery>;
     /** The host's own card carrying the task, as its sign-in card does. */
@@ -52,7 +52,7 @@ function fixture(
   });
   seedTask(f.tasks, { id: "other", title: "Another task", status: "running" });
   later();
-  const id = cards.emitCrewmateCard(
+  const id = cards.emitHelperCard(
     "check",
     {
       title: "Run the Windows check on your runner?",
@@ -69,7 +69,7 @@ function fixture(
   );
   if (options.delivery) seedDelivery(f.tasks, "check", options.delivery);
   if (options.hostCard) cards.put({ ...(cards.get(id) as Card), author: "host" }, { revise: true });
-  cards.closeOut({ kind: "crewmate", taskId: "check" }, "idle");
+  cards.closeOut({ kind: "helper", taskId: "check" }, "idle");
   later();
   const card = cards.get(id) as Card;
   const shown = cards.snapshot().find((entry) => entry.id === id);
@@ -77,7 +77,7 @@ function fixture(
     cards.seenUpdate(id, shown.lifecycleId, shown.currentUpdateId);
   }
   later();
-  const asked = cards.addMessage(id, "captain", CAPTAIN_LINE).id;
+  const asked = cards.addMessage(id, "person", PERSON_LINE).id;
   later();
   const pushed = () => {
     cards.flushBroadcast();
@@ -94,14 +94,14 @@ function fixture(
   return { ...f, cards, card, asked, drawn, clock, inTwoHours, waiting, keyOf };
 }
 
-describe("a card the captain's reply asks to see later", () => {
+describe("a card the person's reply asks to see later", () => {
   it("leaves Waiting on you, stays ended with the put-off line, keeps its task open and comes back with its own choices", () => {
     const f = fixture();
     expect(f.waiting()).toBe(true);
     const shownChoices = f.drawn()?.actions.map((action) => action.label);
     expect(shownChoices).toEqual(expect.arrayContaining(["Run it", "Not now"]));
     const until = f.inTwoHours();
-    const receipt = f.cards.replyFromCrewmate("check", {
+    const receipt = f.cards.replyFromHelper("check", {
       cardId: f.card.id,
       text: ANSWER,
       answersMessage: f.asked,
@@ -111,7 +111,7 @@ describe("a card the captain's reply asks to see later", () => {
     expect(f.drawn()).toMatchObject({
       actions: [],
       noteDone: { label: ENDED_CLOSE_LABEL },
-      ended: { by: "crewmate" },
+      ended: { by: "helper" },
     });
     // 14:30 UTC plus the fixture's three seconds and two hours, a time of
     // day each view words itself.
@@ -131,8 +131,8 @@ describe("a card the captain's reply asks to see later", () => {
       actionId: "put-off-by-reply",
     });
     expect(f.cards.thread(f.card.id).messages.map((m) => [m.who, m.text])).toEqual([
-      ["captain", CAPTAIN_LINE],
-      ["crewmate", ANSWER],
+      ["person", PERSON_LINE],
+      ["helper", ANSWER],
     ]);
 
     // Its moment: the same card comes back with the choices it was shown with.
@@ -142,9 +142,9 @@ describe("a card the captain's reply asks to see later", () => {
     expect(f.waiting()).toBe(true);
   });
 
-  it("leaves the stack with no ended card when the captain had not seen it", () => {
+  it("leaves the stack with no ended card when the person had not seen it", () => {
     const f = fixture({ seen: false });
-    f.cards.replyFromCrewmate("check", {
+    f.cards.replyFromHelper("check", {
       cardId: f.card.id,
       text: ANSWER,
       answersMessage: f.asked,
@@ -154,9 +154,9 @@ describe("a card the captain's reply asks to see later", () => {
     expect(f.cards.putOffs.kept(f.card.id)).toBeDefined();
   });
 
-  it("words what brings it back: another task's close, an event or the captain's word", () => {
+  it("words what brings it back: another task's close, an event or the person's word", () => {
     const close = fixture();
-    close.cards.replyFromCrewmate("check", {
+    close.cards.replyFromHelper("check", {
       cardId: close.card.id,
       text: ANSWER,
       answersMessage: close.asked,
@@ -170,7 +170,7 @@ describe("a card the captain's reply asks to see later", () => {
       task: "other",
     });
     const word = fixture();
-    word.cards.replyFromCrewmate("check", {
+    word.cards.replyFromHelper("check", {
       cardId: word.card.id,
       text: ANSWER,
       answersMessage: word.asked,
@@ -181,12 +181,12 @@ describe("a card the captain's reply asks to see later", () => {
     );
   });
 
-  it("refuses the mark and writes nothing where only the captain's click or another author may move the card", () => {
+  it("refuses the mark and writes nothing where only the person's click or another author may move the card", () => {
     const standing = {
       mergeAuthorization: {
         id: "approval-1",
         generation: 1,
-        issuer: "captain",
+        issuer: "person",
         at: START,
         card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
         target: {
@@ -313,7 +313,7 @@ describe("a card the captain's reply asks to see later", () => {
                 : "untold" in extra
                   ? { kind: "event" as const, integration: "github", event: "nothing-tells-this" }
                   : f.inTwoHours();
-      const receipt = f.cards.replyFromCrewmate(taskId, {
+      const receipt = f.cards.replyFromHelper(taskId, {
         cardId: f.card.id,
         text: ANSWER,
         ...("noAnswer" in extra
@@ -329,7 +329,7 @@ describe("a card the captain's reply asks to see later", () => {
       expect(
         f.cards.thread(f.card.id).messages.map((m) => m.who),
         name,
-      ).toEqual(["captain"]);
+      ).toEqual(["person"]);
       expect(
         f.drawn()?.actions.map((action) => action.id),
         name,
@@ -344,7 +344,7 @@ describe("a card the captain's reply asks to see later", () => {
   it("refuses the mark on a card of a task already closed", () => {
     const f = fixture();
     f.tasks.close("check", { status: "done", reason: "answered", actor: "host" });
-    const receipt = f.cards.replyFromCrewmate("check", {
+    const receipt = f.cards.replyFromHelper("check", {
       cardId: f.card.id,
       text: ANSWER,
       answersMessage: f.asked,
@@ -356,16 +356,16 @@ describe("a card the captain's reply asks to see later", () => {
     expect(f.cards.putOffs.kept(f.card.id)).toBeUndefined();
   });
 
-  it("still comes back at its moment after the captain closes the ended card", () => {
+  it("still comes back at its moment after the person closes the ended card", () => {
     const f = fixture();
-    f.cards.replyFromCrewmate("check", {
+    f.cards.replyFromHelper("check", {
       cardId: f.card.id,
       text: ANSWER,
       answersMessage: f.asked,
       putsOff: f.inTwoHours(),
     });
     expect(f.drawn()?.noteDone?.label).toBe(ENDED_CLOSE_LABEL);
-    // Close on an ended card (`CrewSupervisor.close`).
+    // Close on an ended card (`StudioSupervisor.close`).
     expect(f.cards.ended.close(f.card.id)).toBe(true);
     expect(f.drawn()).toBeUndefined();
     expect(f.cards.putOffs.kept(f.card.id)).toBeDefined();
@@ -375,7 +375,7 @@ describe("a card the captain's reply asks to see later", () => {
 
   it("refuses emit_card under the card's id while it is put off", () => {
     const f = fixture();
-    f.cards.replyFromCrewmate("check", {
+    f.cards.replyFromHelper("check", {
       cardId: f.card.id,
       text: ANSWER,
       answersMessage: f.asked,
@@ -383,7 +383,7 @@ describe("a card the captain's reply asks to see later", () => {
     });
     const suffix = f.card.id.slice("card-check-".length);
     expect(() =>
-      f.cards.emitCrewmateCard(
+      f.cards.emitHelperCard(
         "check",
         {
           id: suffix,
@@ -399,9 +399,9 @@ describe("a card the captain's reply asks to see later", () => {
     expect(f.cards.putOffs.kept(f.card.id)).toBeDefined();
   });
 
-  it("puts the first mate's own decision off the same way, from its emit_card reply", () => {
+  it("puts the GM's own decision off the same way, from its emit_card reply", () => {
     const f = fixture();
-    const id = f.cards.addFirstmateCard({
+    const id = f.cards.addGmCard({
       title: "Which project should the report live in?",
       body: "<p>Harbor or Lighthouse.</p>",
       actions: [
@@ -410,9 +410,9 @@ describe("a card the captain's reply asks to see later", () => {
       ],
       asking: true,
     });
-    const asked = f.cards.addMessage(id, "captain", "ask me tomorrow morning").id;
+    const asked = f.cards.addMessage(id, "person", "ask me tomorrow morning").id;
     const until = { kind: "date" as const, at: f.clock.t + 18 * HOUR };
-    const put = f.cards.threads.putOffFromFirstmate({
+    const put = f.cards.threads.putOffFromGm({
       cardId: id,
       text: "I will bring it back tomorrow morning.",
       answersMessage: asked,
@@ -421,8 +421,8 @@ describe("a card the captain's reply asks to see later", () => {
     expect(put.text).toContain("puts the card off");
     expect(f.cards.get(id)).toBeUndefined();
     expect(f.cards.putOffs.kept(id)).toMatchObject({ action: "put-off-by-reply", until });
-    // The first mate may not put off a crewmate's card it does not author.
-    const refused = f.cards.threads.putOffFromFirstmate({
+    // The GM may not put off a helper's card it does not author.
+    const refused = f.cards.threads.putOffFromGm({
       cardId: f.card.id,
       text: "Later.",
       answersMessage: f.asked,
@@ -433,7 +433,7 @@ describe("a card the captain's reply asks to see later", () => {
 
   // #656's plan quiets only the arrival of HeyGM's own notes: one the
   // person asked to see again later is their request, so its return notifies.
-  it("#656 notifies when HeyGM's own note comes back at the moment the captain asked for", () => {
+  it("#656 notifies when HeyGM's own note comes back at the moment the person asked for", () => {
     const f = fixture();
     const show = vi.fn();
     const notifier = new CardNotifier({ enabled: () => true, focused: () => false, show });
@@ -442,11 +442,11 @@ describe("a card the captain's reply asks to see later", () => {
       notifier.observe(f.pushes.at(-1) ?? []);
     };
     observe();
-    const id = f.cards.addRecordedFirstmateNote(FIRST_CREWMATE_NOTE, () => {});
+    const id = f.cards.addRecordedGmNote(FIRST_HELPER_NOTE, () => {});
     observe();
-    const asked = f.cards.addMessage(id, "captain", "show me this tomorrow").id;
+    const asked = f.cards.addMessage(id, "person", "show me this tomorrow").id;
     observe();
-    f.cards.threads.putOffFromFirstmate({
+    f.cards.threads.putOffFromGm({
       cardId: id,
       text: "I will bring it back tomorrow.",
       answersMessage: asked,

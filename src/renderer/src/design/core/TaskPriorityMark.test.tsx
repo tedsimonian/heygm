@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { TaskPriorityMark } from "./TaskPriorityMark";
 
-// The captain's approved plan for showing priority (form A, a chevron mark):
+// The person's approved plan for showing priority (form A, a chevron mark):
 // urgent, high and low draw a mark on open and active work; normal, any other
 // number and closed work draw nothing.
 const drawn = (priority: number, status: string) => {

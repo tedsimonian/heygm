@@ -31,9 +31,9 @@ export type WayBackHost = {
 
 /**
  * The entries a home keeps on its own list for itself (docs/devices.md, "An
- * old home that returns" and "Moving the first mate"): its way back should a
+ * old home that returns" and "Moving the GM"): its way back should a
  * computer that keeps a copy take over, kept in `returning.json` with its key
- * in `returning-key.json`, and the window it becomes when the first mate
+ * in `returning-key.json`, and the window it becomes when the GM
  * moves away; and the takeover that made it (`take-over.json`, "Taking
  * over"). `DevicePairing` builds it and is still the one writer of the
  * devices folder.
@@ -94,8 +94,8 @@ export class PairingWayBack {
   }
 
   /**
-   * The window this computer becomes when the first mate moves away from it
-   * (docs/devices.md, "Moving the first mate"): a Mac on the list, with a
+   * The window this computer becomes when the GM moves away from it
+   * (docs/devices.md, "Moving the GM"): a Mac on the list, with a
    * key made here, written before the record crosses so the new home holds
    * it. Answers its id and key; the grant dials the new home.
    */

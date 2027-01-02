@@ -1,30 +1,30 @@
 /**
- * A resting builder's lane through its real paths (INF-10951's approved
- * plan, part 1): once the captain's approved change waits in a line and its
+ * A resting builder's lane through its real paths (an earlier task's approved
+ * plan, part 1): once the person's approved change waits in a line and its
  * builder's conversation ended, the host's notices that ask nothing of it -
  * a closed dependency, a batch's notices - each become one timeline line and
- * open no conversation; a failed check, the first mate's words and the end of
+ * open no conversation; a failed check, the GM's words and the end of
  * a background job of the builder's own - one an app quit or crash cut off,
  * told at the next start, or one a computer that runs work sends after its
  * count fell to zero - open the saved conversation again; and once the task's
  * version moves past the approved one every notice is delivered as before. The bounded check beside this
  * file (restingBuilder.test.ts) owns which kind is quiet in which state;
  * these cases own the wiring of each path that delivers a row. Each drives a
- * real CrewSupervisor over a real project folder (tests/helpers/crewHarnessGit.ts).
+ * real StudioSupervisor over a real project folder (tests/helpers/studioHarnessGit.ts).
  */
 
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness";
-import { APPROVED, approved, REPAIRED } from "../../../tests/helpers/crewHarnessGit";
+import { fakeStudioTimersEachTest, tick } from "../../../tests/helpers/studioHarness";
+import { APPROVED, approved, REPAIRED } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { recoverAtBoot } from "../bootRecovery";
 import { JobEnds, memoryJobRows } from "../session/conversationRules";
 import { UsageStore } from "../storage/usageStore";
 import type { TaskService } from "../tasks/taskService";
-import { SUPERVISOR_STEER } from "./crewRuntime";
 import { quietLookWait } from "./quietLook";
 import { RunWatcher } from "./runWatch";
+import { SUPERVISOR_STEER } from "./studioRuntime";
 import { Ticker } from "./ticker";
 import type { WakeFacts } from "./wakes";
 
@@ -34,7 +34,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const notes = (tasks: TaskService, taskId: string, key: "restingEnded" | "restingKept") =>
   tasks
@@ -47,7 +47,7 @@ const REPAIR = "git commit -am 'fix(meter): count each press once'";
 
 const DEPENDENCY_CLOSED: WakeFacts = {
   kind: "dependency-closed",
-  dependency: { key: "INF-2763", title: "Repair main", pullRequest: 1062 },
+  dependency: { key: "HGM-2763", title: "Repair main", pullRequest: 1062 },
   closed: "done",
   wait: "blocks",
 };
@@ -70,10 +70,10 @@ async function resting(on: "host-queue" | "checks" = "host-queue", ledger = fals
     expect(notes(harness.tasks, harness.taskId, "restingEnded")).toHaveLength(1),
   );
   expect(harness.supervisor.sessions.conversationHeld(harness.taskId)).toBe(false);
-  return { ...harness, prompts: harness.crewmate.promptCalls.length };
+  return { ...harness, prompts: harness.helper.promptCalls.length };
 }
 
-describe("a resting builder's lane (INF-10951)", () => {
+describe("a resting builder's lane", () => {
   it("keeps a closed dependency to the timeline, opening no conversation", async () => {
     const h = await resting();
     await expect(
@@ -82,7 +82,7 @@ describe("a resting builder's lane (INF-10951)", () => {
     await tick();
     expect(notes(h.tasks, h.taskId, "restingKept")).toEqual(["dependency-closed"]);
     expect(h.sessions.open).toHaveBeenCalledTimes(1);
-    expect(h.crewmate.promptCalls).toHaveLength(h.prompts);
+    expect(h.helper.promptCalls).toHaveLength(h.prompts);
     expect(h.supervisor.sessions.conversationHeld(h.taskId)).toBe(false);
     // The row left the lane: nothing waits to open the builder later.
     expect(h.supervisor.facts.deliverableRows(h.taskId, Date.now())).toEqual([]);
@@ -117,10 +117,10 @@ describe("a resting builder's lane (INF-10951)", () => {
         now: () => Date.now(),
         broadcastEvent: () => {},
       });
-      await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(h.prompts + 1));
+      await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(h.prompts + 1));
       expect(h.sessions.open).toHaveBeenCalledTimes(2);
-      expect(h.crewmate.promptCalls.at(-1)).toContain(REPAIR);
-      expect(h.crewmate.promptCalls.at(-1)).toContain(words);
+      expect(h.helper.promptCalls.at(-1)).toContain(REPAIR);
+      expect(h.helper.promptCalls.at(-1)).toContain(words);
       expect(notes(h.tasks, h.taskId, "restingKept")).toEqual([]);
       // The builder's home kept the end, so the next start tells it no more.
       expect(store.rows()).toEqual([]);
@@ -140,11 +140,11 @@ describe("a resting builder's lane (INF-10951)", () => {
       }),
     );
     const idleSince = h.tasks.get(h.taskId)?.idleSince ?? Date.now();
-    h.crewmate.emit({ type: "background_work_changed", count: 1 });
-    h.crewmate.emit({ type: "background_work_changed", count: 0 });
+    h.helper.emit({ type: "background_work_changed", count: 1 });
+    h.helper.emit({ type: "background_work_changed", count: 0 });
     h.supervisor.watch.reconcileIdle(idleSince + 1);
     await vi.waitFor(() => expect(notes(h.tasks, h.taskId, "restingEnded")).toHaveLength(1));
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
 
     expect(
       h.supervisor.watch.deliverJobEnd({
@@ -156,10 +156,10 @@ describe("a resting builder's lane (INF-10951)", () => {
         tail: "[heygm/meter 1a2b3c4] fix(meter): count each press once",
       }),
     ).toBe("kept");
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(prompts + 1));
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(prompts + 1));
     expect(h.sessions.open).toHaveBeenCalledTimes(2);
-    expect(h.crewmate.promptCalls.at(-1)).toContain(REPAIR);
-    expect(h.crewmate.promptCalls.at(-1)).toContain("fix(meter): count each press once");
+    expect(h.helper.promptCalls.at(-1)).toContain(REPAIR);
+    expect(h.helper.promptCalls.at(-1)).toContain("fix(meter): count each press once");
     expect(notes(h.tasks, h.taskId, "restingKept")).toEqual([]);
     h.supervisor.disposeAll();
   });
@@ -185,7 +185,7 @@ describe("a resting builder's lane (INF-10951)", () => {
         reason: "it clashed with the open batch",
         branch: "batch/main",
         on: "batch000002",
-        members: [{ task: "INF-31", title: "Count presses" }],
+        members: [{ task: "HGM-31", title: "Count presses" }],
         approval: "The user's merge approval is kept.",
       },
     });
@@ -196,7 +196,7 @@ describe("a resting builder's lane (INF-10951)", () => {
       "batch-rebuild",
     ]);
     expect(h.sessions.open).toHaveBeenCalledTimes(1);
-    expect(h.crewmate.promptCalls).toHaveLength(h.prompts);
+    expect(h.helper.promptCalls).toHaveLength(h.prompts);
     expect(h.inbox.allFor(h.taskId).filter((row) => row.deliveredAt === null)).toEqual([]);
     h.supervisor.disposeAll();
   });
@@ -210,19 +210,19 @@ describe("a resting builder's lane (INF-10951)", () => {
       checks: [{ name: "linux-checks", state: "failure" }],
     };
     await h.supervisor.steer.steerInternal(h.taskId, { facts: failed }, SUPERVISOR_STEER);
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(h.prompts + 1));
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(h.prompts + 1));
     expect(h.sessions.open).toHaveBeenCalledTimes(2);
-    expect(h.crewmate.promptCalls.at(-1)).toContain("linux-checks");
+    expect(h.helper.promptCalls.at(-1)).toContain("linux-checks");
     expect(notes(h.tasks, h.taskId, "restingKept")).toEqual([]);
     h.supervisor.disposeAll();
   });
 
-  it("opens the saved conversation for the first mate's words", async () => {
+  it("opens the saved conversation for the GM's words", async () => {
     const h = await resting();
-    await h.supervisor.steer.steerCrewmate(h.taskId, "Add the meter's unit to the label.");
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(h.prompts + 1));
+    await h.supervisor.steer.steerHelper(h.taskId, "Add the meter's unit to the label.");
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(h.prompts + 1));
     expect(h.sessions.open).toHaveBeenCalledTimes(2);
-    expect(h.crewmate.promptCalls.at(-1)).toContain("Add the meter's unit to the label.");
+    expect(h.helper.promptCalls.at(-1)).toContain("Add the meter's unit to the label.");
     h.supervisor.disposeAll();
   });
 
@@ -237,13 +237,13 @@ describe("a resting builder's lane (INF-10951)", () => {
       { facts: DEPENDENCY_CLOSED },
       SUPERVISOR_STEER,
     );
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(h.prompts + 1));
-    expect(h.crewmate.promptCalls.at(-1)).toContain("INF-2763");
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(h.prompts + 1));
+    expect(h.helper.promptCalls.at(-1)).toContain("HGM-2763");
     expect(notes(h.tasks, h.taskId, "restingKept")).toEqual([]);
     h.supervisor.disposeAll();
   });
 
-  // INF-18094: INF-17716's crewmate pushed a repair, had not declared it, and waited for a run
+  // An earlier task's helper pushed a repair, had not declared it, and waited for a run
   // whose pass was kept to the timeline. At the approved version that pass still asks nothing.
   it.each([
     ["wakes the builder", "a pushed repair the approval does not cover", REPAIRED, 1],
@@ -278,19 +278,19 @@ describe("a resting builder's lane (INF-10951)", () => {
     }).poll(now);
     await vi.waitFor(() =>
       expect(
-        h.crewmate.promptCalls.length - h.prompts + notes(h.tasks, h.taskId, "restingKept").length,
+        h.helper.promptCalls.length - h.prompts + notes(h.tasks, h.taskId, "restingKept").length,
       ).toBe(1),
     );
-    expect(h.crewmate.promptCalls).toHaveLength(h.prompts + woken);
+    expect(h.helper.promptCalls).toHaveLength(h.prompts + woken);
     expect(notes(h.tasks, h.taskId, "restingKept")).toEqual(woken ? [] : ["run-watch"]);
     h.supervisor.disposeAll();
   });
 
-  // The captain's choice on this change's review ("App re-reads; first mate hears once if checks
-  // run past two hours"): the check watch's end at its bound opens no conversation, the first
-  // mate hears once for that version, and the kept merge reads the checks again on its own timer
+  // The person's choice on this change's review ("App re-reads; GM hears once if checks
+  // run past two hours"): the check watch's end at its bound opens no conversation, the
+  // GM hears once for that version, and the kept merge reads the checks again on its own timer
   // and merges once they pass.
-  it("reads long checks again on its own and tells the first mate once, opening no conversation", async () => {
+  it("reads long checks again on its own and tells the GM once, opening no conversation", async () => {
     const h = await resting("checks");
     const ticker = new Ticker({
       now: () => Date.now(),
@@ -316,19 +316,19 @@ describe("a resting builder's lane (INF-10951)", () => {
     const long = h.opWakes.filter(
       (wake) => wake.wake.once === `kept-checks-long:${h.taskId}:${APPROVED}`,
     );
-    // Every kept row asks under the one once-name, which the first mate's inbox hears once.
+    // Every kept row asks under the one once-name, which the GM's inbox hears once.
     expect(long.length).toBeGreaterThan(0);
     expect(new Set(long.map((wake) => wake.wake.once)).size).toBe(1);
     expect(long[0]?.line).toContain("linux-checks");
     expect(h.sessions.open).toHaveBeenCalledTimes(1);
-    expect(h.crewmate.promptCalls).toHaveLength(h.prompts);
+    expect(h.helper.promptCalls).toHaveLength(h.prompts);
     // The checks pass: the kept merge's own timed read merges with no model turn.
     expect(h.authorization()?.retryAt).toBeGreaterThan(0);
     h.forge.states = ["success"];
     vi.setSystemTime((h.authorization()?.retryAt ?? 0) + 1);
     ticker.tick();
     await vi.waitFor(() => expect(h.forge.merges).toEqual([APPROVED]));
-    expect(h.crewmate.promptCalls).toHaveLength(h.prompts);
+    expect(h.helper.promptCalls).toHaveLength(h.prompts);
     h.supervisor.disposeAll();
   });
 
@@ -353,7 +353,7 @@ describe("a resting builder's lane (INF-10951)", () => {
     const lines = h.tasks.timeline(h.taskId).length;
     h.supervisor.watch.sendQuietLooks();
     await tick();
-    expect(h.crewmate.promptCalls).toHaveLength(h.prompts);
+    expect(h.helper.promptCalls).toHaveLength(h.prompts);
     expect(h.sessions.open).toHaveBeenCalledTimes(1);
     expect(h.supervisor.sessions.conversationHeld(h.taskId)).toBe(false);
     expect(h.tasks.timeline(h.taskId)).toHaveLength(lines);

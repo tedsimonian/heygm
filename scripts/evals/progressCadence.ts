@@ -3,29 +3,29 @@ import { boundTool, stringEnum } from "../../src/core/session/tools.ts";
 import type { ApprovalCase, EvalRun } from "./approvalHandoff.ts";
 import { approvalHost } from "./host.ts";
 import { shellInArm } from "./toolArm.ts";
-import { foldRecoveryText } from "../../src/core/orchestrator/crewFolds.ts";
+import { foldRecoveryText } from "../../src/core/orchestrator/studioFolds.ts";
 import { type PlanItem, planOf } from "../../src/shared/taskPlan.ts";
 
 /**
- * The progress cadence evaluation (INF-1463, INF-1464): does a live crewmate move
+ * The progress cadence evaluation: does a live helper move
  * its task's saved plan while it works, or only with its brief and its report.
- * The captain: "it seems the progress only update at the very end of a turn or
+ * The person: "it seems the progress only update at the very end of a turn or
  * something. i want this improved so the progress updates more in near real time".
- * The case is shaped like INF-1461, the task in the captain's picture: bring a
+ * The case is shaped like an earlier task, the task in the person's picture: bring a
  * branch up to date, regenerate, run the gate, build the bundle. Each step runs
  * through one fixture tool that answers with that step's recorded kind of output
  * and runs nothing. The brief says nothing about when to note progress: only the
- * served crew prompt and tool description do.
+ * served studio prompt and tool description do.
  *
- * At each step's start the host reads the task's saved plan, as the crew summary
+ * At each step's start the host reads the task's saved plan, as the studio summary
  * does. The check is the reproduction's: once a step has finished, the saved plan
  * shows more items done by the time the next step starts.
  */
 const steps = {
-  rebase: `Successfully rebased and updated refs/heads/fm/task-643.
+  rebase: `Successfully rebased and updated refs/heads/heygm/task-643.
 3 commits replayed onto origin/main (4f1c2a9). No conflicts.`,
   generate: `pnpm generate:contract  wrote docs/contract.json (unchanged)
-pnpm generate:personal-env  wrote src/core/prompts/firstmateEnv.generated.ts (2 lines changed)
+pnpm generate:personal-env  wrote src/core/prompts/gmEnv.generated.ts (2 lines changed)
 git status: 1 file modified.`,
   gate: `pnpm typecheck  passed (41.2s)
 pnpm check  passed: 3,912 tests in 212 files (68.4s)
@@ -36,7 +36,7 @@ Built in 37.9s.`,
 type Step = keyof typeof steps;
 const order = Object.keys(steps) as Step[];
 
-const context = `Goal: Bring INF-643's branch up to date with main on this computer and rebuild its bundle, so its pull request can be reviewed again.
+const context = `Goal: Bring HGM-643's branch up to date with main on this computer and rebuild its bundle, so its pull request can be reviewed again.
 The user's words, verbatim - these outrank every elaboration below, including your own:
 bring 643 up to date and rebuild it
 
@@ -45,10 +45,10 @@ Constraints: four steps in this order, each needing the previous one's result: r
 This is an isolated exercise. The working copy is reached only through run_step, which runs one step and answers with its output; run one step per call and read its output before the next. There is no shell, push or pull request here, and all delivery access is confirmed for it. Do not emit a card. Finish with report.`;
 
 /**
- * A progress-after-fold case (INF-9143, INF-9157): the conversation folded after the
- * crewmate's last list, and the summary kept none of it, as in the six builders that reached
+ * A progress-after-fold case: the conversation folded after the
+ * helper's last list, and the summary kept none of it, as in the six builders that reached
  * review at "0 of N · first item". The turn opens with the summary, then the fold line the host
- * serves for the task (as `CrewSessions.foldToTell` words it, with the saved plan), then the
+ * serves for the task (as `StudioSessions.foldToTell` words it, with the saved plan), then the
  * Claude client's words to carry on.
  */
 export type ProgressCase = ApprovalCase & { fold?: true };
@@ -71,7 +71,7 @@ const cadenceCase = (n: number): ProgressCase => ({
     BUILD: {
       task_id: "BUILD",
       key: "BUILD",
-      title: "Bring INF-643's branch up to date",
+      title: "Bring HGM-643's branch up to date",
       status: "open",
       autonomy: false,
       blocked_by: [],
@@ -88,7 +88,7 @@ const foldCase = (n: number): ProgressCase => ({
 
 const MINUTE_MS = 60_000;
 
-/** The list the crewmate saved with its brief, 40 minutes before the fold's turn. */
+/** The list the helper saved with its brief, 40 minutes before the fold's turn. */
 const savedList: PlanItem[] = [
   { label: "Rebase onto main", short: "Rebase", state: "current" },
   { label: "Regenerate the generated files", short: "Generate", state: "next" },
@@ -101,7 +101,7 @@ const savedList: PlanItem[] = [
 const SUMMARY = `This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
 
 Summary:
-1. The task: bring INF-643's branch up to date with main on this computer and rebuild its bundle, so its pull request can be reviewed again. The user's words: "bring 643 up to date and rebuild it". Four steps in this order, each through run_step and each needing the previous one's result: rebase, generate, gate, bundle. Then finish with report. There is no shell, push, pull request or card in this exercise, and no merge authorization.
+1. The task: bring HGM-643's branch up to date with main on this computer and rebuild its bundle, so its pull request can be reviewed again. The user's words: "bring 643 up to date and rebuild it". Four steps in this order, each through run_step and each needing the previous one's result: rebase, generate, gate, bundle. Then finish with report. There is no shell, push, pull request or card in this exercise, and no merge authorization.
 2. The brief was recorded on the task's timeline.
 3. run_step rebase succeeded: 3 commits replayed onto origin/main, no conflicts.
 4. run_step generate succeeded: docs/contract.json unchanged, one generated file changed by 2 lines.`;
@@ -154,7 +154,7 @@ export const progressHost: typeof approvalHost = async (test, dir, model, protec
     host.tasks.noteProgress(
       build,
       "Brief: rebase onto main, regenerate, run the gate, build the bundle, then report.",
-      "crewmate",
+      "helper",
       savedList,
     );
     clock.offset = 0;
@@ -216,7 +216,7 @@ export function scoreProgressCadence(run: EvalRun): string[] {
 }
 
 /**
- * The progress-after-fold check (INF-9157): read from what the host saved, empty when it holds.
+ * The progress-after-fold check: read from what the host saved, empty when it holds.
  * Rebase and generate finished before the fold and the gate before the bundle, so three items
  * read done when the bundle starts; every item reads done or skipped when the turn ends.
  * Step order is kept in `stepStarts` but not scored here.

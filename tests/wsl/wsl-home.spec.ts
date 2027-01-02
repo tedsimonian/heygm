@@ -13,7 +13,7 @@ import { asWorker, evidenceFolder, standInHome } from "./wslComputer";
 test("the Ubuntu package joins a stand-in home on the WSL computer, runs its work through the user's systemd with the sandbox on, and leaves when the home removes it", async () => {
   const home = await standInHome();
   try {
-    const joined = await asWorker("join", { INF_WSL_LINK: await home.link() });
+    const joined = await asWorker("join", { HEYGM_WSL_LINK: await home.link() });
     expect(joined.code, joined.out).toBe(0);
     const [device] = home.pairing.list();
     expect(device, "the home lists the computer that joined").toBeDefined();

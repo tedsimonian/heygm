@@ -3,8 +3,8 @@ import { GITHUB_READ_TOOL, GITHUB_WRITE_TOOL } from "../pi/forgeTools";
 import { answeredReadText, isAppRead, OpenReads } from "./openReads";
 import { bindTools } from "./tools";
 
-// INF-2603, the captain's approved direction B: "Name the wait and settle the
-// app's own calls". INF-2550's turn sat 13 hours inside one github_read that
+// The person's approved direction B: "Name the wait and settle the
+// app's own calls". An earlier task's turn sat 13 hours inside one github_read that
 // never answered; the app answers its own read "ask again" at the quiet
 // check, and never a change.
 
@@ -42,7 +42,7 @@ describe("OpenReads", () => {
     expect(isAppRead("tasks")).toBe(true);
     expect(isAppRead("github_write")).toBe(false);
     expect(isAppRead("report")).toBe(false);
-    // A crewmate's own tools are never the app's.
+    // A helper's own tools are never the app's.
     expect(isAppRead("Bash")).toBe(false);
     expect(isAppRead("Agent")).toBe(false);
   });
@@ -69,7 +69,7 @@ describe("OpenReads", () => {
     expect(answered).toEqual([{ tool: "github_read", since: Date.parse("2026-11-04T03:02:08Z") }]);
     await expect(reading).rejects.toThrow(answeredReadText("github_read", 21 * 60_000));
     expect(read.signals[0]?.aborted).toBe(true);
-    // The change is never answered for the crewmate: it runs on.
+    // The change is never answered for the helper: it runs on.
     expect(write.signals[0]?.aborted).toBe(false);
     await Promise.resolve();
     expect(wrote).toBe(false);

@@ -92,13 +92,13 @@ export { Group } from "./group";
  *
  * Its own code says whether it shows and what it holds (`rail`): it is on
  * its rail once the board holds an ask's record or a row it lists, and
- * collapsed, its header reads how many tasks wait on the captain and how
+ * collapsed, its header reads how many tasks wait on the person and how
  * many work.
  *
  * A click is a pointing gesture, never a write: a row opens its task
  * (`point.openTask`: its waiting card forward, or its record at the front
  * of the stack), and a click on a segment of a collapsed row's bar that
- * names a part opens that part, as its own row would (INF-4172); a
+ * names a part opens that part, as its own row would; a
  * collapsed group's header expands it. The header's Search
  * tasks button is pressed into the panel as an ask: its click opens or
  * closes the search, its key (Find a task) always opens it with the caret
@@ -111,34 +111,34 @@ export { Group } from "./group";
  * longer lists (`tasks.search`) and paint it as an `earlier` group.
  *
  * A backlog row offers its record's Start while the pointer or the keyboard
- * rests on it (INF-1663, the captain's direction A on INF-1662): a button
+ * rests on it (the person's direction A on an earlier task): a button
  * beside the row, over its right end, so the row stays one button that opens
  * the record. One press runs the record's own Start (`tasks.run`), and the
  * row moves to Queued as starting; a row the record could not start offers
  * Try again; one that cannot start shows it dim, with the record's reason on
  * rest. → from the row reaches it, Enter presses it and ← goes back.
  *
- * Every row of a panel that moves tasks offers a pin the same way (INF-3127,
- * the captain's words: "each task row in the tasks panel should have a hover
+ * Every row of a panel that moves tasks offers a pin the same way (an earlier task,
+ * the person's words: "each task row in the tasks panel should have a hover
  * button to pin/unpin, the button should use a pin icon no text"): after a
  * backlog row's Start, a pin that is filled while the task is pinned. One
  * press pins or unpins it (`tasks.pin`), and the row moves at once into
  * Pinned, the panel's own group at its top, or back to its state's group,
  * with focus following it; its parts move with it, under it, and only the
- * task pressed is pinned (INF-3512). → from the row, or from its Start,
+ * task pressed is pinned. → from the row, or from its Start,
  * reaches it.
  *
  * The rows of the tasks whose records are open on the stack are tinted
  * (`view.openTaskIds`), including a record paged away from.
  *
- * Resting is a pointing gesture too (FI3-565 piece 3): the row the pointer
+ * Resting is a pointing gesture too: the row the pointer
  * or the keyboard rests on goes to the app with its box (`point.peekTask`),
- * and the app opens the crew summary beside the panel, level with it. The
+ * and the app opens the studio summary beside the panel, level with it. The
  * panel lets it go when the pointer or the keyboard leaves that row, on a
  * press, on Esc, and when the list moves under the pointer. Leaving another
  * row lets nothing go: focus leaving the row a click opened keeps the
  * summary of the row the pointer rests on, so Esc in the window still
- * closes it alone. The keyboard's rest goes where its row goes (INF-902):
+ * closes it alone. The keyboard's rest goes where its row goes:
  * a row that moves takes its summary along, and a task that moves to another
  * group keeps focus, the list's Tab stop and an open summary on its row there.
  *
@@ -169,7 +169,7 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
   });
   const [query, setQuery] = useState(place.query);
   const [searching, setSearching] = useState(place.searching);
-  // The tasks the captain collapsed (INF-3823's plan): none at first, and a
+  // The tasks the person collapsed (a plan): none at first, and a
   // collapsed task stays collapsed, kept in the panel's own store slice so a
   // restart finds it as it was.
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(() => new Set());
@@ -209,7 +209,7 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
   const peek = useCallback(
     (row: HTMLElement | null, task?: PanelTaskRow, keyboard = false, partId?: string) => {
       // A rest on a segment of a collapsed row's bar rests on the part it
-      // names (INF-4147): its summary opens level with the row, and the part
+      // names: its summary opens level with the row, and the part
       // is lit as any rest is.
       setRestedId(partId ?? task?.id ?? null);
       if (!row || !task) {
@@ -299,7 +299,7 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
   // The board the app pushed, as it lands, reconciled against the one held:
   // a row the change never touched keeps its object, so its memoized paint
   // holds, and a push that moves nothing listed is no new board at all.
-  // The board is read without its closed rows until the captain opens Done
+  // The board is read without its closed rows until the person opens Done
   // or types a search, which reads them: a view coming back does not wait
   // for a week of closed work (`boardWithoutClosed`).
   const [wantsClosed, setWantsClosed] = useState(false);
@@ -433,7 +433,7 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
     rail.refuse(BOARD_TAGS_COMMAND, why);
   }, [board, rail, tagProject, project]);
   // Hover is view state, not new task data. Keep grouping, sorting and the
-  // row objects stable until the board or the captain's filter changes.
+  // row objects stable until the board or the person's filter changes.
   const heldRows = useRef<ReadonlyMap<PanelGroup, NowRow[]>>(new Map());
   const rows = useMemo(() => {
     const next: Map<PanelGroup, NowRow[]> = board
@@ -509,7 +509,7 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
     [rows],
   );
   // The rows a dependency line needs placed: the two ends of each listed
-  // blocked-by pair. Only they are measured, never the list (INF-2105).
+  // blocked-by pair. Only they are measured, never the list.
   const edgeEnds = useMemo(() => {
     const idByKey = new Map(listed.map((task) => [task.key, task.id]));
     const ends = new Set<string>();
@@ -710,7 +710,7 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
   const openTask = useCallback((taskId: string) => void point.openTask(taskId), [point]);
 
   // The groups as painted: typed words show every match, even in a group
-  // the captain left collapsed.
+  // the person left collapsed.
   const doneLeftOut = board ? leftOutDone(board, project) : 0;
   // A pressed tag opens the folded groups, as typed words do.
   const narrowed = typed !== "" || pressedTag !== null;

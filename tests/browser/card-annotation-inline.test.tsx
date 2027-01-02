@@ -16,11 +16,11 @@ import { openSize, openWindow } from "./window";
 
 /**
  * Point at sits first in the card's head, and the reply field's row holds only
- * the field and Add files (the captain's ask, INF-9039: "i wonder whether the
+ * the field and Add files (the person's ask, an earlier task: "i wonder whether the
  * annotation button should move to the top bar to the left of the search
- * button (in all states)"); since INF-15064 the card's ⋯ menu, which holds
+ * button (in all states)"); since an earlier task the card's ⋯ menu, which holds
  * Find in this card, follows it, before maximize and minimize. Its key, its
- * press and the visible unsent count in the choices row stay as INF-3534 made them.
+ * press and the visible unsent count in the choices row stay as an earlier task made them.
  */
 test("Point at leads the card's head, keeps its keyboard action and its visible unsent count", async () => {
   await openSize();
@@ -46,11 +46,11 @@ test("Point at leads the card's head, keeps its keyboard action and its visible 
   const rowNames = [...row.querySelectorAll("button")].map((b) => b.textContent ?? "");
   expect(row.querySelectorAll("[data-card-point-at]")).toHaveLength(0);
   expect(rowNames.some((name) => name.startsWith(CARD_CHAT_LABEL))).toBe(false);
-  // The captain, on this change: "i'd also like to move the attachment button INTO the
+  // The person, on this change: "i'd also like to move the attachment button INTO the
   // input, placed towards the left end". Add files sits inside the pill, left of the words.
   const addFiles = page.getByRole("button", { name: m.cardThreadAddFiles(), exact: true });
   await expect.element(addFiles).toBeVisible();
-  const pill = field.closest(".inf-reply-pill");
+  const pill = field.closest(".gm-reply-pill");
   if (!pill) throw new Error("The reply field sits in no pill");
   expect(pill.contains(addFiles.element())).toBe(true);
   expect(addFiles.element().getBoundingClientRect().right).toBeLessThanOrEqual(

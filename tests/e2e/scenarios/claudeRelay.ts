@@ -1,15 +1,15 @@
-import { CLAUDE_CREW_PROMPT_MARKER } from "../crewScripts";
 import type { Scenario } from "../mockProvider";
 import { answering } from "../providerRequest";
+import { CLAUDE_STUDIO_PROMPT_MARKER } from "../studioScripts";
 
 /**
- * A Claude crewmate that relays a captain decision only the Firstmate can
- * carry out (FI3-710). A commission whose title carries this phrase beside
- * CLAUDE_CREW_PROMPT_MARKER puts up MOCK_CLAUDE_PLAN_CARD_TITLE, a decision
- * with two actions, and reports. A captain reply carrying
+ * A Claude helper that relays a person decision only the GM can
+ * carry out. A commission whose title carries this phrase beside
+ * CLAUDE_STUDIO_PROMPT_MARKER puts up MOCK_CLAUDE_PLAN_CARD_TITLE, a decision
+ * with two actions, and reports. A person reply carrying
  * CLAUDE_RELAY_APPROVAL is answered with one thread line
  * (MOCK_CLAUDE_RELAY_ANSWER), the card left as it is, and a report that
- * quotes his words and declares needs_firstmate (MOCK_CLAUDE_RELAY_ASK).
+ * quotes his words and declares needs_gm (MOCK_CLAUDE_RELAY_ASK).
  */
 export const CLAUDE_RELAY_MARKER = "with a plan to approve";
 export const MOCK_CLAUDE_PLAN_CARD_TITLE = "Raise the rivet threshold";
@@ -23,9 +23,9 @@ export const MOCK_CLAUDE_RELAY_REPORT = `The user approved the plan by reply: "$
 
 export const claudeRelay: Scenario =
   () =>
-  ({ body, isFirstmate, anthropicMessages, wantsStream, latestUserTail, hasToolResults }) => {
-    if (isFirstmate || !anthropicMessages || !wantsStream) return undefined;
-    if (!body.includes(CLAUDE_CREW_PROMPT_MARKER) || !body.includes(CLAUDE_RELAY_MARKER))
+  ({ body, isGm, anthropicMessages, wantsStream, latestUserTail, hasToolResults }) => {
+    if (isGm || !anthropicMessages || !wantsStream) return undefined;
+    if (!body.includes(CLAUDE_STUDIO_PROMPT_MARKER) || !body.includes(CLAUDE_RELAY_MARKER))
       return undefined;
     if (hasToolResults) return { text: "done" };
     const cardId = latestUserTail.includes(CLAUDE_RELAY_APPROVAL)
@@ -40,7 +40,7 @@ export const claudeRelay: Scenario =
           },
           {
             name: "report",
-            args: { text: MOCK_CLAUDE_RELAY_REPORT, needs_firstmate: MOCK_CLAUDE_RELAY_ASK },
+            args: { text: MOCK_CLAUDE_RELAY_REPORT, needs_gm: MOCK_CLAUDE_RELAY_ASK },
           },
         ],
       };

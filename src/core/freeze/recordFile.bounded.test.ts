@@ -6,7 +6,7 @@ import { expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { RECORD_FILE_SOURCE } from "./recordFile";
 
-// INF-17478's ask: the recorder appends each minute pass and trims now and then, and "what each
+// An earlier task's ask: the recorder appends each minute pass and trims now and then, and "what each
 // file holds, its limits and its readers" stay as they were, "also after a crash in the middle of
 // a write or a trim". Rules, from those words and docs/freeze-recorder.md:
 //

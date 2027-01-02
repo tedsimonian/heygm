@@ -14,20 +14,20 @@ import {
 } from "./answerFiles";
 import { bindTools } from "./tools";
 
-// INF-2589's audit found 208 answers in one day too long for a crewmate's
-// model to take whole. The captain's ruling: "set a threshold for how
+// An earlier task's audit found 208 answers in one day too long for a helper's
+// model to take whole. The person's ruling: "set a threshold for how
 // big is too big, and then any too big answer gets stored in a file and we
 // return the path to the file instead of the full answer. then we don't need
 // to reinvent a pagination system".
 
-/** A real answer past the band: the captured INF-91 record as one read serves it whole. */
+/** A real answer past the band: the captured an earlier task record as one read serves it whole. */
 const LARGE = JSON.stringify(
-  JSON.parse(readFileSync("tests/fixtures/accepted-plan/inf91.json", "utf8")),
+  JSON.parse(readFileSync("tests/fixtures/accepted-plan/hgm91.json", "utf8")),
   null,
   2,
 );
 
-/** The GitHub pair as a crewmate's conversation serves it, answering `text` to every call. */
+/** The GitHub pair as a helper's conversation serves it, answering `text` to every call. */
 function served(tempDir: string, text: string) {
   const tools = serveAnswerFiles(
     bindTools([GITHUB_READ_TOOL, GITHUB_WRITE_TOOL], {

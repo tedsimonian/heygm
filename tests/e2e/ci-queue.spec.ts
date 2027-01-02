@@ -50,8 +50,8 @@ test("a merge card whose checks wait in its CI's queue says so in its Checks sta
   new CardStore(db).upsert({
     id: "card-queue",
     taskId: "ci-queue",
-    author: "crewmate",
-    meta: "crewmate",
+    author: "helper",
+    meta: "helper",
     priority: 30,
     title: "The meter fix is ready",
     body: `<h2>Why</h2><p>The meter read the wrong unit.</p>${SETTLE_FACTS_OPEN}</div>`,

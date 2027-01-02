@@ -26,7 +26,7 @@ describe("the phone's Automation schedules in Arabic", () => {
       revision: 1,
       nextFire: null,
       lastFired: null,
-      captainRequested: true,
+      personRequested: true,
     });
   const rules = [
     rule("daily", { kind: "daily", hour: 8, minute: 0, timeZone: ZONE }),

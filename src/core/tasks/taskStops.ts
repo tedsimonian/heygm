@@ -25,7 +25,7 @@ import type { LeftBehindHere } from "./leftBehind";
 
 /**
  * A task's registered stops (docs/leftover-programs.md, "Registering a stop"): the
- * command that stops each thing its crewmate started to outlive the
+ * command that stops each thing its helper started to outlive the
  * command that started it, saved in the task's own folder on the computer
  * that runs the task, readable only by the user, so it survives a restart.
  * The close takes them all (`take`) and runs them; a carried-on task's
@@ -36,8 +36,8 @@ export const STOPS_FILE_NAME = "stops.json";
 
 /**
  * The folder beside a computer's task folders that holds the kept folders
- * of the jobs the captain asked to keep (docs/leftover-programs.md, "A job
- * the captain asked to keep"): `<userData>/kept` here, `kept` in the work
+ * of the jobs the person asked to keep (docs/leftover-programs.md, "A job
+ * the person asked to keep"): `<userData>/kept` here, `kept` in the work
  * folder of a computer that runs work. No close and no retention removes it.
  */
 export function keptRoot(tasksDir: string): string {
@@ -46,10 +46,10 @@ export function keptRoot(tasksDir: string): string {
 
 /**
  * Both kept roots of the data folder a computer's task folders sit in: its
- * first mate's (`<data>/kept`, beside `crewmates`) and its work's
- * (`<data>/work/kept`, beside `work/tasks`). After a first mate's move one
+ * GM's (`<data>/kept`, beside `helpers`) and its work's
+ * (`<data>/work/kept`, beside `work/tasks`). After a GM's move one
  * computer's jobs from both are listed under one entry, by their kept
- * folder's name (`keptJobId`; docs/leftover-programs.md, "A first mate's
+ * folder's name (`keptJobId`; docs/leftover-programs.md, "A GM's
  * move"), so a new kept folder takes a name free in both.
  */
 export function keptRootsBeside(tasksDir: string): [own: string, other: string] {
@@ -63,7 +63,7 @@ export function keptRootsBeside(tasksDir: string): [own: string, other: string] 
 export type TaskStopsAnswer = {
   stops?: TaskStop[];
   added?: TaskStop;
-  /** The task's keeps (docs/leftover-programs.md, "A job the captain asked to keep"). */
+  /** The task's keeps (docs/leftover-programs.md, "A job the person asked to keep"). */
   keeps?: TaskKeep[];
   /** The keep just recorded, with the kept folder for the job's files. */
   kept?: TaskKeep;
@@ -84,7 +84,7 @@ export type TaskStopsAnswer = {
 export type TaskStopsCommand = {
   list: () => TaskStopsAnswer;
   add: (input: { label: string; command: string; cwd?: string }) => TaskStopsAnswer;
-  /** Records a job the captain asked to keep running past the close, and answers its kept folder. */
+  /** Records a job the person asked to keep running past the close, and answers its kept folder. */
   keep: (input: { label: string; check: string; remove: string; cwd?: string }) => TaskStopsAnswer;
   /** Drops a stop, or a keep without running its remove. */
   drop: (id: string) => TaskStopsAnswer;
@@ -196,9 +196,9 @@ export function joinedStops(target: TaskStopsFile, from: TaskStopsFile): TaskSto
 }
 
 /**
- * Whether this task's crewmate may record a keep here: refused, with the
+ * Whether this task's helper may record a keep here: refused, with the
  * words why, for a task run as another user on the home's own computer,
- * whose job would run as that user (INF-4381's plan, assumption 4).
+ * whose job would run as that user (a plan, assumption 4).
  */
 export type KeepsHere = { refused: string } | undefined;
 
@@ -218,7 +218,7 @@ export function keepsThere(granted: boolean | undefined): KeepsHere {
 /**
  * The task command's view of one task's stops, in its folder, and of what
  * finished tasks left on this computer (`here`), which a cleanup look acts
- * on after the captain's pick.
+ * on after the person's pick.
  */
 export function taskStopsCommand(
   taskFolder: string,

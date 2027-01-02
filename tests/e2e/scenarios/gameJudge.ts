@@ -44,7 +44,7 @@ function startJob(body: string): ScenarioAnswer | undefined {
       return {
         calls: [
           {
-            name: "spawn_crewmate",
+            name: "spawn_helper",
             args: {
               title,
               goal: "The player feels it.",
@@ -63,7 +63,7 @@ function startJob(body: string): ScenarioAnswer | undefined {
 export const gameJudge: Scenario = () => {
   judged.answers = [];
   judged.asked = 0;
-  return ({ body, isFirstmate, wantsStream }) => {
+  return ({ body, isGm, wantsStream }) => {
     if (body.includes("You are the second reader of a game")) {
       judged.asked += 1;
       return {
@@ -76,7 +76,7 @@ export const gameJudge: Scenario = () => {
       };
     }
     if (!wantsStream) return undefined;
-    if (isFirstmate) return startJob(body);
+    if (isGm) return startJob(body);
     const quiet = body.includes(UNJUDGED_MARKER);
     if (!quiet && !body.includes(JUDGE_MARKER)) return undefined;
     const title = quiet ? UNJUDGED_TITLE : JUDGE_TITLE;

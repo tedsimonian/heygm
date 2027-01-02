@@ -39,7 +39,7 @@ import {
 } from "./windowKeys";
 
 /**
- * The task board (docs/task-board.md; FI3-979 piece 2, FI3-1065's focused
+ * The task board (docs/task-board.md; earlier tasks' focused
  * board), driven the way a person with a keyboard drives it: Open task
  * board in the Tasks header in both states and on ⌘B, one board however
  * often it is asked for, its keys kept when the window comes forward while
@@ -48,7 +48,7 @@ import {
  * record, the board keeping its chip, view and selected tile while it
  * pages, the selected tile as the turn's hint, Find and its earlier
  * matches, the dropped list by name, Esc in its order, and a fresh board
- * after Hide that keeps the window's project focus (INF-1091: the chip is the
+ * after Hide that keeps the window's project focus (the chip is the
  * top bar's focus, so Hide does not let it go). The board is the Tasks panel's card, drawn in a page of its
  * own; its helpers read inside it.
  */
@@ -68,11 +68,11 @@ function seedBoard(userDataDir: string): void {
   const now = Date.now();
   let clock = now - 60 * 60_000;
   seedProject(db, {
-    id: "repo-fm",
-    path: repo(join(userDataDir, "fm")),
-    name: "firstmate",
+    id: "repo-gm",
+    path: repo(join(userDataDir, "gm")),
+    name: "gm",
     setupKind: "clone",
-    origin: "https://github.com/o/fm.git",
+    origin: "https://github.com/o/gm.git",
     runsOn: null,
     delivery: "direct-pr",
     addedAt: now,
@@ -100,9 +100,9 @@ function seedBoard(userDataDir: string): void {
   };
   const seed = (seedValue: Parameters<typeof seedTask>[1]) => {
     clock += 60_000;
-    seedTask(tasks, { repoId: "repo-fm", ...seedValue });
+    seedTask(tasks, { repoId: "repo-gm", ...seedValue });
   };
-  // FM3K-1: its crewmate finished and declared it waits on the captain, and
+  // FM3K-1: its helper finished and declared it waits on the person, and
   // its decision card is up.
   seed({
     id: "waits",
@@ -117,10 +117,10 @@ function seedBoard(userDataDir: string): void {
   cards.upsert({
     id: "review-choice",
     taskId: "waits",
-    author: "firstmate",
+    author: "gm",
     priority: 0,
     title: "Review the planned work",
-    meta: "firstmate",
+    meta: "gm",
     body: "<p>Review the plan.</p>",
     actions: [
       { id: "accept", label: "Accept" },
@@ -145,7 +145,7 @@ function seedBoard(userDataDir: string): void {
     status: "queued",
     gate: { kind: "at-time", until: now + 30 * 24 * 60 * 60_000 },
   });
-  // FM3K-5: working, its crewmate idle with its work kept.
+  // FM3K-5: working, its helper idle with its work kept.
   seed({
     id: "setup",
     title: "Simplify project setup",
@@ -250,7 +250,7 @@ test("the task board opens from the Tasks header and ⌘B, and the keyboard driv
       await press("ArrowDown", "FM3K-2");
       await press("ArrowRight", "FM3K-4");
       await expect(rowSummary(page)).toHaveAttribute(POINT_SUMMARY, "cards");
-      // The tile lights as its own rest does, as the lit task reaches it (INF-237); no other does.
+      // The tile lights as its own rest does, as the lit task reaches it; no other does.
       await expect(boardTile(page, "FM3K-4")).toHaveAttribute("data-board-lit", "");
       await expect(boardTile(page, "FM3K-1")).not.toHaveAttribute("data-board-lit", "");
       await expectClearOf(
@@ -328,10 +328,10 @@ test("the task board opens from the Tasks header and ⌘B, and the keyboard driv
       await expect(boardViewTab(page, "earlier")).toBeVisible();
       await page.keyboard.press("ArrowDown");
       await expect.poll(() => focusedTileKey(page)).toBe("FM3K-3");
-      // This rest's own summary, not the last rest's on the same task as it fades out (INF-595).
+      // This rest's own summary, not the last rest's on the same task as it fades out.
       await expect(openRowSummary(page)).toHaveAttribute(POINT_SUMMARY, "history");
       // A list's scroll can be heard a frame after the summary read where its
-      // tile is; one that left the tile there keeps the summary (INF-595).
+      // tile is; one that left the tile there keeps the summary.
       await boardTile(page, "FM3K-3").evaluate((tile) => {
         const rows = tile.closest("[data-board-list-rows]");
         if (!rows) throw new Error("FM3K-3 is not a list's row");

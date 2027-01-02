@@ -15,9 +15,9 @@ import { isFreezeRecorderEnabled } from "./watchdog";
  * alpha builds only: each main thread stall goes to its record and to the
  * per-version tally, tagged with the minute pass's step running, and each
  * pass's step timing goes to the pass record. When the app first starts on a
- * new version each earlier version's whole tally goes to the first mate,
- * only when the captain's projects hold HeyGM's own source, where a fix
- * goes (INF-3044). Null in every other build.
+ * new version each earlier version's whole tally goes to the GM,
+ * only when the person's projects hold HeyGM's own source, where a fix
+ * goes. Null in every other build.
  */
 export function startHomeFreezeRecorder(options: {
   host: Pick<HostCapabilities, "app" | "processFootprint" | "windowState">;

@@ -6,20 +6,20 @@
    and the chip foot with its device-code aside. The layout rules inline
    styles cannot express live here. */
 
-.fm-forges-box {
+.gm-forges-box {
   background: var(--bg-1);
   border: 1px solid var(--line-1);
   border-radius: var(--radius-m);
   overflow: hidden;
 }
 
-.fm-forges-quiet {
+.gm-forges-quiet {
   padding: 12px var(--space-4);
   font-size: var(--text-sm);
   color: var(--fg-3);
 }
 
-.fm-forges-row {
+.gm-forges-row {
   box-sizing: border-box;
   display: grid;
   /* The last column is an integration row's expand arrow, after its ⋯ menu; a
@@ -33,28 +33,28 @@
   min-width: 0;
 }
 
-.fm-forges-box > :first-child > .fm-forges-row,
-.fm-forges-box > .fm-forges-row:first-child {
+.gm-forges-box > :first-child > .gm-forges-row,
+.gm-forges-box > .gm-forges-row:first-child {
   border-top: 0;
 }
 
-.fm-forges-row:hover {
+.gm-forges-row:hover {
   background: var(--bg-2);
 }
 
-.fm-forges-dot {
+.gm-forges-dot {
   display: inline-flex;
   align-items: center;
 }
 
-.fm-forges-name {
+.gm-forges-name {
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--fg-1);
   white-space: nowrap;
 }
 
-.fm-forges-who {
+.gm-forges-who {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -62,34 +62,34 @@
   min-width: 0;
 }
 
-.fm-forges-sub {
+.gm-forges-sub {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--fg-3);
   overflow-wrap: anywhere;
 }
 
-.fm-forges-state {
+.gm-forges-state {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--fg-3);
 }
 
-.fm-forges-state[data-tone="danger"] {
+.gm-forges-state[data-tone="danger"] {
   color: var(--danger);
 }
 
-.fm-forges-state[data-tone="warn"] {
+.gm-forges-state[data-tone="warn"] {
   color: var(--warn);
 }
 
-.fm-forges-action,
-.fm-forges-menu {
+.gm-forges-action,
+.gm-forges-menu {
   display: inline-flex;
   justify-content: flex-end;
 }
 
-.fm-forges-add {
+.gm-forges-add {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -97,28 +97,28 @@
   border-top: 1px solid var(--line-1);
 }
 
-.fm-forges-box > .fm-forges-add:first-child {
+.gm-forges-box > .gm-forges-add:first-child {
   border-top: 0;
 }
 
-.fm-forges-aside {
+.gm-forges-aside {
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding-top: 4px;
 }
 
-.fm-forges-row + .fm-forges-aside {
+.gm-forges-row + .gm-forges-aside {
   padding: 0 var(--space-4) 12px;
 }
 
 /* In the foot the aside sits flush under the chip that started it. */
-.fm-forges-add > .fm-forges-aside {
+.gm-forges-add > .gm-forges-aside {
   padding: 4px 0 0;
 }
 
 /* GitHub CLI's one line under a GitHub sign-in: quieter than the code above it. */
-.fm-forges-cli {
+.gm-forges-cli {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -129,18 +129,18 @@
 /* One group per computer in the box of where projects live: a hairline, the
    computer's name as a micro label and one quiet line, then its rows and its
    chip foot (ComputerGroup.tsx). */
-.fm-forges-group {
+.gm-forges-group {
   border-top: 1px solid var(--line-1);
 }
 
-.fm-forges-group-head {
+.gm-forges-group-head {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   padding: 12px var(--space-4) 10px;
 }
 
-.fm-forges-group-label {
+.gm-forges-group-label {
   font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: var(--tracking-label);
@@ -148,7 +148,7 @@
   color: var(--fg-3);
 }
 
-.fm-forges-group-line {
+.gm-forges-group-line {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--fg-3);
@@ -156,45 +156,45 @@
 
 /* Commits as under a signed-in row: the row's grid with no dot and no
    hairline, so it reads as part of the sign-in above it (CommitsAs.tsx). */
-.fm-forges-row.fm-forges-identity {
+.gm-forges-row.gm-forges-identity {
   border-top: 0;
   min-height: 0;
   padding-top: 0;
 }
 
-.fm-forges-row.fm-forges-identity:hover {
+.gm-forges-row.gm-forges-identity:hover {
   background: none;
 }
 
-.fm-forges-identity-label {
+.gm-forges-identity-label {
   font-size: var(--text-sm);
   color: var(--fg-2);
   white-space: nowrap;
 }
 
-.fm-forges-identity-fields {
+.gm-forges-identity-fields {
   display: grid;
   gap: var(--space-3);
 }
 
-.fm-forges-identity-fields label {
+.gm-forges-identity-fields label {
   display: grid;
   gap: var(--space-2);
   max-width: 420px;
 }
 
 /* The form lines up under Commits as' label: past the dot's 6px and the 14px gap. */
-.fm-forges-row + .fm-forges-aside.fm-forges-identity-fields {
+.gm-forges-row + .gm-forges-aside.gm-forges-identity-fields {
   padding-inline-start: calc(var(--space-4) + 20px);
 }
 
-.fm-forges-identity-hint {
+.gm-forges-identity-hint {
   margin: 0;
   font-size: var(--text-xs);
   color: var(--fg-3);
 }
 
-.fm-forges-identity-error {
+.gm-forges-identity-error {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--danger);
@@ -231,13 +231,13 @@
   transition: opacity var(--dur-quick) var(--ease-out);
 }
 
-.fm-forges-aside-actions {
+.gm-forges-aside-actions {
   display: flex;
   gap: var(--space-2);
   flex-wrap: wrap;
 }
 
-.fm-forges-code {
+.gm-forges-code {
   font-family: var(--font-mono);
   color: var(--fg-1);
   letter-spacing: 0.12em;
@@ -249,73 +249,73 @@
 
 /* The key sign-in for a host on the person's own server: a label over each
    field, the field as wide as the aside allows. */
-.fm-forges-field {
+.gm-forges-field {
   display: flex;
   flex-direction: column;
   gap: 4px;
   max-width: 420px;
 }
 
-.fm-forges-field > label {
+.gm-forges-field > label {
   font-size: var(--text-xs);
   color: var(--fg-2);
 }
 
 /* Browser registration arranges the existing aside, fields and buttons. */
-.fm-forges-browser-intro,
-.fm-forges-registration {
+.gm-forges-browser-intro,
+.gm-forges-registration {
   font-size: var(--text-sm);
   color: var(--fg-2);
 }
 
-.fm-forges-registration summary {
+.gm-forges-registration summary {
   cursor: pointer;
   color: var(--fg-1);
 }
 
-.fm-forges-registration summary:focus-visible {
+.gm-forges-registration summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: var(--space-1);
   border-radius: var(--radius-s);
 }
 
-.fm-forges-registration ol {
+.gm-forges-registration ol {
   padding-inline-start: var(--space-5);
   margin: var(--space-2) 0;
 }
 
-.fm-forges-registration li + li {
+.gm-forges-registration li + li {
   margin-top: var(--space-1);
 }
 
-.fm-forges-registration code {
+.gm-forges-registration code {
   font-family: var(--font-mono);
   font-size: inherit;
   overflow-wrap: anywhere;
 }
 
-.fm-forges-browser-help,
-.fm-forges-browser-problem {
+.gm-forges-browser-help,
+.gm-forges-browser-problem {
   font-size: var(--text-sm);
   color: var(--fg-3);
 }
 
-.fm-forges-browser-problem {
+.gm-forges-browser-problem {
   color: var(--danger);
 }
 
 /* One computer with nothing signed in needs no name or line of its own. */
-.fm-forges-group[data-quiet]:only-of-type,
-.fm-forges-group[data-quiet]:only-of-type > .fm-forges-add,
-.fm-private-sites-head + .fm-forges-add {
+.gm-forges-group[data-quiet]:only-of-type,
+.gm-forges-group[data-quiet]:only-of-type > .gm-forges-add,
+.gm-private-sites-head + .gm-forges-add {
   border-top: 0;
 }
-.fm-forges-group[data-quiet]:only-of-type > .fm-forges-group-head {
+.gm-forges-group[data-quiet]:only-of-type > .gm-forges-group-head {
   display: none;
 }
-.fm-forges-group[data-quiet]:only-of-type > .fm-forges-add,
-.fm-private-sites-head + .fm-forges-add,
-.fm-private-sites-head + .fm-private-sites-foot {
+.gm-forges-group[data-quiet]:only-of-type > .gm-forges-add,
+.gm-private-sites-head + .gm-forges-add,
+.gm-private-sites-head + .gm-private-sites-foot {
   padding-top: 0;
   padding-bottom: 14px;
 }

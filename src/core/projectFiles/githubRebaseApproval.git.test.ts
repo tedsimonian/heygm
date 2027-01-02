@@ -3,7 +3,7 @@
  * rebase merge from the app (`changeMergeWay`), which writes each of the pull
  * request's commits again onto the default branch. A project file change in
  * an earlier commit of that pull request takes effect at the next read, as a
- * change the app merged does (INF-15112; docs/project-files.md, "Which text
+ * change the app merged does (docs/project-files.md, "Which text
  * runs"), and one someone pushed straight to the default branch before the
  * merge still waits for Apply.
  *
@@ -37,7 +37,7 @@ import { TaskService } from "../tasks/taskService";
 import { rewrittenRange } from "../workspace/landedRange";
 import { RepoRegistry } from "../workspace/repoRegistry";
 import { seedProject } from "../workspace/seedProject";
-import { captainMergeCommits } from "./captainMerges";
+import { personMergeCommits } from "./personMerges";
 import { ProjectFileRules } from "./projectFileRules";
 import { commitsLanded } from "./readFolder";
 
@@ -93,7 +93,7 @@ function project(): string {
 
 /**
  * The registry, task record and reader over one project folder, its first
- * read's waiting settings applied, as the captain's Apply leaves them.
+ * read's waiting settings applied, as the person's Apply leaves them.
  */
 async function world(dir: string) {
   const db = freshDatabase();
@@ -119,7 +119,7 @@ async function world(dir: string) {
     repositories: () => [{ id: "harbour", name: "harbour", path: dir }],
     projectOf: (repoId) => registry.projectOf(repoId),
     head: async (folder) => git(folder, "rev-parse", "main"),
-    captainMerges: (repoId) => captainMergeCommits(changes.list(), repoId),
+    personMerges: (repoId) => personMergeCommits(changes.list(), repoId),
     notify: () => {},
     now: () => NOW,
     zone: () => "America/Los_Angeles",
@@ -316,7 +316,7 @@ describe("a GitHub rebase merge's project file changes", () => {
           tasks.close("tides", {
             status: "done",
             reason: "merged",
-            actor: "captain",
+            actor: "person",
             delivery: { landedMode: "pr", mergeResult: { head, ...answer } },
           });
           await read();

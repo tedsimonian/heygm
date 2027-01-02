@@ -8,8 +8,8 @@ import { messageFilesSchema, messagePicturesSchema } from "./pictureSets.ts";
 import { reviewModelPickSchema } from "./reviewModelPick.ts";
 
 /**
- * What a footer click carries as `inf:cards:act`'s value, and a note's own
- * button as `inf:cards:note-done`'s: the answers, the card field's words among
+ * What a footer click carries as `gm:cards:act`'s value, and a note's own
+ * button as `gm:cards:note-done`'s: the answers, the card field's words among
  * them, in one envelope. With the `choice-attachments` change it also carries
  * what else waits in the field - its queued notes, pasted files and pictures,
  * marked ones drawn at the press - so they go with the choice in one request

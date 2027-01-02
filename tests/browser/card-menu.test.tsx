@@ -16,7 +16,7 @@ import { openSize, openWindow } from "./window";
 
 /**
  * A card's head keeps Point at in view and moves Find in this card and Share into its ⋯ menu
- * (INF-15064, the captain's pick on the corner's layout: "Find and Share. Point at stays in view:
+ * (the person's pick on the corner's layout: "Find and Share. Point at stays in view:
  * four buttons, and you still see when pointing is on."). The menu's rows carry their keys, ⌘F
  * and Share's own, and Find picked from it opens the field and gives focus back to the menu.
  */
@@ -38,10 +38,10 @@ const kebab = () => page.getByRole("button", { name: CARD_MENU_LABEL, exact: tru
 
 test("a card's corner holds Point at, its ⋯ menu, Maximize and Put aside, with Find and Share in the menu", async () => {
   const bridge = fakeBridge(subscribed(await seededHome({ title: TITLE })));
-  // The first mate's computer says the card can be shared while the share service takes links.
-  bridge.answer("inf:card-links:card", { shareable: true, closed: false });
+  // The GM's computer says the card can be shared while the share service takes links.
+  bridge.answer("gm:card-links:card", { shareable: true, closed: false });
   // The window reports the card it shows as seen while its page holds the keyboard's focus.
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();

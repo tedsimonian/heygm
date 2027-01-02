@@ -1,7 +1,7 @@
 import Testing
 @testable import HeyGMKit
 
-/// INF-6295's piece B: a panel's `point.openSettings` opens the phone's Settings where the phone has the section, by the
+/// A panel's `point.openSettings` opens the phone's Settings where the phone has the section, by the
 /// desktop's section ids (src/shared/showActions.ts) and the items the Automation panel passes (src/panels/automation/panel.tsx).
 struct PhoneSettingsPlaceTests {
     @Test func aRuleOpensItsOwnPageInAutomation() {
@@ -10,7 +10,7 @@ struct PhoneSettingsPlaceTests {
     }
 
     @Test func aKeptJobOpensAutomationSinceThePhoneListsNoKeptJobs() {
-        let place = PhoneSettingsPlace(section: "automation", item: "kept:INF-12-backup")
+        let place = PhoneSettingsPlace(section: "automation", item: "kept:HGM-12-backup")
         #expect(place?.section == .automation)
         #expect(place?.detail == nil)
     }
@@ -19,7 +19,7 @@ struct PhoneSettingsPlaceTests {
         #expect(PhoneSettingsPlace(section: "subscriptions", item: nil)?.section == .intelligence)
     }
 
-    /// INF-14041's approved plan: the phone has no General or Devices page, so the desktop's General opens About and
+    /// An approved plan: the phone has no General or Devices page, so the desktop's General opens About and
     /// its Devices the computer's own page.
     @Test func theDesktopsGeneralOpensAboutAndDevicesTheComputersPage() {
         #expect(PhoneSettingsPlace(section: "general", item: nil)?.section == .about)

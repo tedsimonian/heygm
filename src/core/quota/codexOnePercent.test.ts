@@ -1,7 +1,7 @@
 /**
  * Regression: the Codex allowance reads 0% right after
  * a reset, once the vendor reports `used_percent: 1`, and the seat offers to
- * move Firstmate to Grok.
+ * move GM to Grok.
  *
  * The usage body mirrors what the running app stored at 2026-10-02 14:45 for
  * codex/Personal: a Pro plan whose primary window is the 7-day window
@@ -108,8 +108,8 @@ function flagshipOver(snapshot: QuotaSnapshotView): Flagship {
   return new Flagship({
     vault,
     settings: {
-      getFirstmateAccount: () => pinned,
-      setFirstmateAccount: (id) => {
+      getGmAccount: () => pinned,
+      setGmAccount: (id) => {
         pinned = id;
       },
     },
@@ -129,7 +129,7 @@ describe("Codex allowance right after a reset", () => {
     expect(effective.spendPriority).not.toBe(-100);
   });
 
-  it("does not pause the Firstmate seat or offer Grok at 1% used", async () => {
+  it("does not pause the GM seat or offer Grok at 1% used", async () => {
     const flagship = flagshipOver(await snapshotFor(1));
     const pause = flagship.pause("acct_codex");
     const offer = flagship.otherProviderOption("openai-codex");

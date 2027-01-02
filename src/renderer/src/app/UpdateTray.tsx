@@ -89,7 +89,7 @@ export function UpdateChip({
       <button
         ref={chip}
         type="button"
-        className="fm-update-chip"
+        className="gm-update-chip"
         data-update-chip={mood}
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -144,12 +144,12 @@ function Tray({
   return createPortal(
     // biome-ignore lint/a11y/noStaticElementInteractions: Escape and Later close it from the keyboard
     <div
-      className="fm-update-sheet"
+      className="gm-update-sheet"
       onPointerDown={(event) => {
         if (event.target === event.currentTarget) setOpen(false);
       }}
     >
-      <div ref={root} className="fm-update-tray">
+      <div ref={root} className="gm-update-tray">
         {children}
       </div>
     </div>,
@@ -177,7 +177,7 @@ export function UpdateTrayBody({
   const { title, face } = MOODS[mood];
   const blocks = percent === undefined ? undefined : updateBlocks(percent);
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby={id} className="fm-update-body" {...hooks}>
+    <div role="dialog" aria-modal="true" aria-labelledby={id} className="gm-update-body" {...hooks}>
       <GmPortrait face={face} width={112} lit={blocks ?? UPDATE_BLOCKS / 2} />
       <h2 id={id}>{title()}</h2>
       {blocks !== undefined && (
@@ -189,11 +189,11 @@ export function UpdateTrayBody({
         />
       )}
       {children}
-      <div className="fm-update-acts" data-update-buttons="">
+      <div className="gm-update-acts" data-update-buttons="">
         {buttons}
       </div>
       {details && (
-        <details className="fm-update-details">
+        <details className="gm-update-details">
           <summary>{m.settingsAutomationDetails()}</summary>
           <div>{details}</div>
         </details>

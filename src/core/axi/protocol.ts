@@ -5,7 +5,7 @@ import type {
   BrowserCloseInput,
   BrowserInspectInput,
   BrowserNavigateInput,
-} from "../browser/crewmateCommands";
+} from "../browser/helperCommands";
 import type { AppToolOp, AppToolReply, BridgeToolSpec } from "./appToolCommands";
 import type { AppToolWordsMode } from "./appToolWords";
 import type { AssetsOp, AssetsReply } from "./assetCommands";
@@ -28,12 +28,12 @@ import type { StopsOp, StopsReply } from "./stopCommands";
 /**
  * The header a request carries its key in: a task's key file is that one
  * header line, which the launcher's curl sends as it is. A request to
- * `heygm-axi` that carries it comes from a crewmate's shell and is
+ * `heygm-axi` that carries it comes from a helper's shell and is
  * refused (docs/axi-commands.md, "HeyGM from your terminal").
  */
 export const AXI_KEY_HEADER = "x-heygm-axi-key";
 
-/** The task browser's operations a command may ask for: `CrewmateBrowser`'s, nothing more. */
+/** The task browser's operations a command may ask for: `HelperBrowser`'s, nothing more. */
 export type BrowserOp = "navigate" | "inspect" | "act" | "capture" | "close" | "pages";
 
 export type BrowserOpInput = {
@@ -50,7 +50,7 @@ export type ChannelAnswer = Omit<BrowserAnswer, "image">;
 
 /**
  * The integrations' operations a command may ask for (docs/integrations.md,
- * "How a crewmate reaches them"): the roster, one integration's actions,
+ * "How a helper reaches them"): the roster, one integration's actions,
  * one call, and one ask ahead - `IntegrationsService`'s, for this task, nothing more.
  */
 export type IntegrationOp =
@@ -63,7 +63,7 @@ export type IntegrationOpInput = {
   "integrations.list": Record<string, never>;
   "integrations.show": { name: string };
   "integrations.call": { name: string; action: string; input: unknown; reason?: string };
-  /** Ask ahead (docs/integrations.md, "Asking ahead"): the rows as the crewmate gave them. */
+  /** Ask ahead (docs/integrations.md, "Asking ahead"): the rows as the helper gave them. */
   "integrations.ahead": { rows: unknown };
 };
 
@@ -80,17 +80,17 @@ export type InboxOpInput = {
 };
 
 /**
- * What `heygm-axi` may ask of the app as the captain
+ * What `heygm-axi` may ask of the app as the person
  * (docs/axi-commands.md, "HeyGM from your terminal"): one read of the
  * published contract, a channel's argument list, and the changes pushed
  * after a cursor - `CommandDoor`'s, nothing more.
  */
-export type CaptainOp = "captain.request" | "captain.channels" | "captain.watch";
+export type PersonOp = "person.request" | "person.channels" | "person.watch";
 
-export type CaptainOpInput = {
-  "captain.request": { channel: string; args: unknown[] };
-  "captain.channels": { channel?: string };
-  "captain.watch": { after?: string; waitMs: number; channels?: string[]; full?: boolean };
+export type PersonOpInput = {
+  "person.request": { channel: string; args: unknown[] };
+  "person.channels": { channel?: string };
+  "person.watch": { after?: string; waitMs: number; channels?: string[]; full?: boolean };
 };
 
 export type IntegrationChannelAnswer = {
@@ -115,7 +115,7 @@ export type ChannelReply<Answer> =
 export type BrowserReply = ChannelReply<ChannelAnswer>;
 export type IntegrationReply = ChannelReply<IntegrationChannelAnswer>;
 export type InboxReply = ChannelReply<IntegrationChannelAnswer>;
-export type CaptainReply = ChannelReply<IntegrationChannelAnswer>;
+export type PersonReply = ChannelReply<IntegrationChannelAnswer>;
 
 /** The app's first and only instruction to a command process. */
 export type AxiRunMessage = {
@@ -138,13 +138,13 @@ export type AxiRunMessage = {
 export type AxiCallMessage = {
   type: "call";
   id: number;
-  /** The command as the crewmate named it (`click`), for the words of a kept answer. */
+  /** The command as the helper named it (`click`), for the words of a kept answer. */
   command: string;
   op:
     | BrowserOp
     | IntegrationOp
     | InboxOp
-    | CaptainOp
+    | PersonOp
     | SecretsOp
     | LoadOp
     | FilesOp

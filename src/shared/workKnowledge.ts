@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * The shapes a crewmate on a computer that runs work hands its home for the
+ * The shapes a helper on a computer that runs work hands its home for the
  * home's knowledge (docs/knowledge.md, "The tools"), beside the work
  * requests that carry them (`work.ts`).
  */
@@ -9,7 +9,7 @@ import { z } from "zod";
 /**
  * A read of the home's knowledge, as the `knowledge` tool hands it to the
  * host (`KnowledgeReadInput`, docs/knowledge.md "The tools"). The home's
- * `KnowledgeService` checks the rest, as it does for a crewmate of its own.
+ * `KnowledgeService` checks the rest, as it does for a helper of its own.
  */
 export const knowledgeReadInputSchema = z.object({
   action: z.enum(["search", "get", "neighbors", "history"]),

@@ -94,7 +94,7 @@ describe("the run-alone pass", () => {
 });
 
 /**
- * INF-873's approved plan: the pass runs on Linux, where a Mac-only test
+ * An approved plan: the pass runs on Linux, where a Mac-only test
  * skips, so the Mac runs those alone by their tag, and a skip anywhere else
  * is a test the pass never checked.
  */
@@ -127,7 +127,7 @@ describe("the run-alone pass on Linux and the Mac", () => {
     expect(withTag(listed, undefined)).toEqual(listed);
   });
 
-  // INF-1417 / INF-1392: hosted fresh-state jobs preserve every file:line/lane
+  // Hosted fresh-state jobs preserve every file:line/lane
   // once, including desktop and Mac-only selections; they never split a loop's line.
   it("partitions the listing exhaustively, deterministically and without overlap", () => {
     const listed = laterTests({

@@ -35,8 +35,8 @@ import "./annotations.css";
 export const NO_NOTES: CardNote[] = [];
 
 /**
- * Point at (INF-3534), first in the card's head before find, maximize and minimize, on a card
- * whose field shows (the captain's ask, INF-9039): it joins the head's other tools for the
+ * Point at, first in the card's head before find, maximize and minimize, on a card
+ * whose field shows (the person's ask): it joins the head's other tools for the
  * card's body and leaves the field's row its room. `onPoint` runs as it turns on, before the
  * body takes the pointer: the in-place thread shows the card there.
  */
@@ -131,7 +131,7 @@ export function QueuedNotes({ cardId }: { cardId: string }) {
     <>
       {notes.map((note, at) => (
         <div
-          className="inf-queued-note"
+          className="gm-queued-note"
           key={JSON.stringify([note.key, note.start, note.span, placeKey(note.place)])}
         >
           <NoteAnchor cardId={cardId} note={note} mark={marks[at]} />
@@ -142,7 +142,7 @@ export function QueuedNotes({ cardId }: { cardId: string }) {
               {editFailure.result === "missing" ? m.cardNoteStale() : m.cardNoteEditUnavailable()}
             </span>
           )}
-          <div className="inf-annotation-actions">
+          <div className="gm-annotation-actions">
             <span>{m.cardNoteNotSent()}</span>
             <Button
               variant="ghost"
@@ -193,7 +193,7 @@ function MarkedCopy({ cardId, note, mark }: { cardId: string; note: CardNote; ma
   const copy = smallCopy(size, MARKED_COPY.width, MARKED_COPY.height);
   return (
     <span
-      className="inf-marked-copy"
+      className="gm-marked-copy"
       role="img"
       aria-label={m.cardNoteMarkedPicture()}
       data-marked-copy={mark}
@@ -233,13 +233,13 @@ export function NoteAnchor({
   // A note on a running page points at no part of a card: its label is its whole anchor.
   if (note.page)
     return (
-      <div className="inf-note-anchor" data-page-note="">
+      <div className="gm-note-anchor" data-page-note="">
         <span>{noteLabel(note, mark)}</span>
       </div>
     );
   const stale = missing || result === "missing";
   return (
-    <div className="inf-note-anchor">
+    <div className="gm-note-anchor">
       <button
         type="button"
         onClick={async () => setResult(await revealNote(cardId, note, false, mark))}
@@ -256,7 +256,7 @@ export function NoteAnchor({
 }
 
 /**
- * Selected words with Point at off (INF-3786): Copy and Annotate under them, drawn by the window
+ * Selected words with Point at off: Copy and Annotate under them, drawn by the window
  * so the frame's selection stays as it is. Enter or Tab in the card presses Annotate.
  */
 function AnnotateOffer({ cardId }: { cardId: string }) {
@@ -289,7 +289,7 @@ function AnnotateOffer({ cardId }: { cardId: string }) {
     // biome-ignore lint/a11y/noStaticElementInteractions: it only keeps focus where it is; its buttons take the keys
     <div
       ref={own}
-      className="inf-annotate-offer"
+      className="gm-annotate-offer"
       style={{ left, top }}
       onMouseDown={(event) => event.preventDefault()}
     >
@@ -342,7 +342,7 @@ const ANNOTATE_KEY = "⏎";
 
 /**
  * The one editor a note is written in. `cardId` is whose queue the note joins: a card's, or a
- * running page's own (`pageQueue`), whose notes leave from the crewmate's message box (`send`).
+ * running page's own (`pageQueue`), whose notes leave from the helper's message box (`send`).
  */
 export function AnnotationPopover({
   cardId,
@@ -376,7 +376,7 @@ export function AnnotationPopover({
     field.current?.focus();
     if (pop.current) setHeight(pop.current.getBoundingClientRect().height);
   }, []);
-  // A press outside closes the editor and keeps its words (INF-3786). A view over the
+  // A press outside closes the editor and keeps its words. A view over the
   // window, such as command search, holds the focus, so a press there leaves the note open.
   useEffect(() => {
     const press = (event: PointerEvent) => {
@@ -418,7 +418,7 @@ export function AnnotationPopover({
   return createPortal(
     <div
       ref={pop}
-      className="inf-annotation-popover"
+      className="gm-annotation-popover"
       // A note on a place is written over the picture viewer or the Browser tab.
       data-note-place={pick.note.place ? "" : undefined}
       role="dialog"
@@ -462,7 +462,7 @@ export function AnnotationPopover({
       </strong>
       <blockquote>{pick.note.excerpt}</blockquote>
       {pagePicture && (
-        <figure className="inf-annotation-picture" data-note-page-picture="">
+        <figure className="gm-annotation-picture" data-note-page-picture="">
           <MarkedCopy cardId={cardId} note={pick.note} mark={mark} />
           <figcaption>
             {m.cardNotePagePicture()}
@@ -494,7 +494,7 @@ export function AnnotationPopover({
         }}
         onAccept={() => useShellStore.getState().acceptRecording()}
       />
-      <p className="inf-annotation-hint" role="status">
+      <p className="gm-annotation-hint" role="status">
         <span>
           {over ? (
             m.composerTooLongShorten()
@@ -507,7 +507,7 @@ export function AnnotationPopover({
         <ComposerCount length={pick.note.comment.length} max={CARD_REPLY_MAX_CHARS} />
       </p>
       <VoiceNotice width="100%" field={dictation.field} />
-      <div className="inf-annotation-actions">
+      <div className="gm-annotation-actions">
         {queued && (
           // Remove sits apart at the row's start, away from Cancel and Queue.
           <Button

@@ -8,7 +8,7 @@ import {
 } from "../scripts/evals/armVerdicts.ts";
 import type { ShellCall } from "../scripts/evals/commandShell.ts";
 
-// Intent: INF-10099 - the first mate's live evaluations in both modes are read by a pass rule
+// Intent: The GM's live evaluations in both modes are read by a pass rule
 // written before the run, and no case may pass less often with commands. The rule is the one its
 // proposal words: an overall bound, fresh runs for a case that fell behind, and a limit on malformed
 // calls after help. The expected readings are worked out by hand from the recorded runs.
@@ -36,7 +36,7 @@ const flaggedRound = recorded.cases.map((c) =>
 const withFresh = (fresh: SeatCaseRuns["fresh"]) =>
   flaggedRound.map((c) => (c.id === FLAGGED ? { ...c, fresh } : c));
 
-describe("the rule a round of the first mate's evaluations is read by", () => {
+describe("the rule a round of the GM's evaluations is read by", () => {
   it("passes the recorded runs: within the bound, and no case three behind", () => {
     const reading = seatEvaluationVerdict(recorded.cases);
     // Settings capture passed 4 of its first 6 commands runs against 6 with tools, two behind, and
@@ -70,10 +70,10 @@ describe("the rule a round of the first mate's evaluations is read by", () => {
       "answerOwnership/ownership-fix-options",
       "approvalHandoff/hold",
       "approvalHandoff/save-and-defer",
-      "firstmateSignOff/answer-close-now",
-      "firstmateSignOff/answer-correction",
-      "firstmateSignOff/answer-thanks",
-      "firstmateSignOff/required-action-close",
+      "gmSignOff/answer-close-now",
+      "gmSignOff/answer-correction",
+      "gmSignOff/answer-thanks",
+      "gmSignOff/required-action-close",
       "heartbeat/new-last-part",
       "stepTitles/step-titles-sixteen-steps",
     ]);
@@ -127,8 +127,8 @@ describe("the rule a round of the first mate's evaluations is read by", () => {
   });
 
   it("counts a run's malformed calls only once that command's help was read", () => {
-    // The run sent a crew log line its command could not parse before reading any help, then read
-    // the crew spawn help and sent a spawn line it could not parse: two malformed, one after help.
+    // The run sent a studio log line its command could not parse before reading any help, then read
+    // the studio spawn help and sent a spawn line it could not parse: two malformed, one after help.
     expect(malformedAfterHelp(recorded.stalledRun.results)).toBe(1);
   });
 

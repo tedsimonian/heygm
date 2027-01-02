@@ -4,7 +4,7 @@ import type { CorrectionContext } from "./correctionQuestion";
  * Experiment/consumer-owned byte budget, not a semantic summary. Keep both ends
  * of a long addressed card and declare the gap, rather than spending on its
  * whole research history or silently throwing away the card's identity.
- * The exact captain reply and its conditions are never shortened here.
+ * The exact person reply and its conditions are never shortened here.
  */
 export function excerptCorrectionCard(
   context: CorrectionContext,

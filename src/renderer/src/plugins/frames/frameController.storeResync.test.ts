@@ -6,7 +6,7 @@ import { ReadExecutor } from "../reads/executor";
 import { FrameController, type FrameStoreDeps } from "./frameController";
 
 /**
- * INF-10410: a view that read everything again after a gap (docs/view.md,
+ * A view that read everything again after a gap (docs/view.md,
  * "A gap"; docs/ios.md, "Panels") missed the store's pushes meanwhile, so a
  * drawn panel kept its old data until its server next wrote the key.
  */
@@ -72,7 +72,7 @@ describe("a frame's store after its view reads everything again", () => {
       ["ios", { build: "0.27", readAt: 1796677200000 }],
     ]);
     const { controller, posted, requests, resyncs, change, resync, notices } = resyncHarness(rows);
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     change("pending");
     posted.length = 0;
 
@@ -91,9 +91,9 @@ describe("a frame's store after its view reads everything again", () => {
       ["live", { visitors: 41 }],
     ]);
     const { controller, posted, requests, resync, notices } = resyncHarness(rows);
-    controller.receive({ fm: 2, type: "ready" });
-    controller.receive({ fm: 2, type: "request", id: 1, verb: "store", op: "get", key: "now" });
-    controller.receive({ fm: 2, type: "request", id: 2, verb: "store", op: "list" });
+    controller.receive({ gm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "request", id: 1, verb: "store", op: "get", key: "now" });
+    controller.receive({ gm: 2, type: "request", id: 2, verb: "store", op: "list" });
     await flush();
     rows.set("now", { version: "0.8.16-alpha.139", readAt: 1796677260000 });
     rows.delete("live");
@@ -115,7 +115,7 @@ describe("a frame's store after its view reads everything again", () => {
   it("lists nothing for a frame whose document has not said it is ready", async () => {
     const rows = new Map<string, StoreValue>([["now", { build: "0.27" }]]);
     const { controller, requests, resync, notices } = resyncHarness(rows);
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     controller.expectDocument();
     resync();
     await flush();

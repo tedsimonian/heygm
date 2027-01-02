@@ -19,14 +19,14 @@ import {
   bedrockSourceProfile,
 } from "./bedrockProfile";
 import { catalogRefreshesSettled, createModelRuntime } from "./modelRuntime";
-import { fmEventsFromPiEvent, usageFromMessage } from "./piEvents";
+import { gmEventsFromPiEvent, usageFromMessage } from "./piEvents";
 
 afterEach(async () => {
   await catalogRefreshesSettled();
   vi.unstubAllEnvs();
 });
 
-it("does not give the base runtime Bedrock models or auth from the environment (INF-3451)", async () => {
+it("does not give the base runtime Bedrock models or auth from the environment", async () => {
   vi.stubEnv("AWS_BEARER_TOKEN_BEDROCK", "disposable");
   vi.stubEnv("PI_OFFLINE", "1");
   const dir = scratchDir("bedrock-isolation-");
@@ -44,7 +44,7 @@ it("does not give the base runtime Bedrock models or auth from the environment (
 });
 
 it.each(["streamSimple", "stream"] as const)(
-  "uses only the connected profile or API key in Bedrock %s (INF-3451)",
+  "uses only the connected profile or API key in Bedrock %s",
   async (stream) => {
     const dir = scratchDir("bedrock-auth-scheme-");
     const credentials = join(dir, "credentials");
@@ -108,7 +108,7 @@ it.each(["streamSimple", "stream"] as const)(
   },
 );
 
-it("checks only Claude models and matching cross-region offerings (INF-3451)", () => {
+it("checks only Claude models and matching cross-region offerings", () => {
   expect(bedrockModelInRegion("us.anthropic.claude-sonnet-5-5", "us-west-2")).toBe(true);
   expect(bedrockModelInRegion("eu.anthropic.claude-sonnet-5-5", "us-west-2")).toBe(false);
   expect(bedrockModelInRegion("us.amazon.nova-pro-v1:0", "us-west-2")).toBe(false);
@@ -121,7 +121,7 @@ it.each([
   ["AccessDeniedException", undefined],
   [undefined, undefined],
 ])(
-  "uses the typed AWS refusal %s, never a bare 403 or its prose (INF-3451)",
+  "uses the typed AWS refusal %s, never a bare 403 or its prose (HGM-3451)",
   (errorCode, expected) => {
     const message = {
       role: "assistant",
@@ -129,7 +129,7 @@ it.each([
       errorMessage: "403 Forbidden",
       diagnostics: [{ type: "bedrock_response_failure", details: { errorCode, status: 403 } }],
     };
-    const failed = fmEventsFromPiEvent(
+    const failed = gmEventsFromPiEvent(
       { type: "turn_end", message },
       "bedrock-test",
       "amazon-bedrock",
@@ -139,7 +139,7 @@ it.each([
   },
 );
 
-it("recovers from profile resolution errors without mistaking a failed refresh for expiry (INF-3451)", () => {
+it("recovers from profile resolution errors without mistaking a failed refresh for expiry", () => {
   const wrapped = (name: string, message: string, status?: number) =>
     new Error("Could not resolve profile", {
       cause: Object.assign(new Error(message), { name, $metadata: { httpStatusCode: status } }),
@@ -160,7 +160,7 @@ it("recovers from profile resolution errors without mistaking a failed refresh f
       diagnostics: [{ type: "bedrock_response_failure", details: { errorCode: failure.name } }],
     };
     expect(
-      fmEventsFromPiEvent({ type: "turn_end", message }, "bedrock-test", "amazon-bedrock")[0],
+      gmEventsFromPiEvent({ type: "turn_end", message }, "bedrock-test", "amazon-bedrock")[0],
     ).toEqual({
       type: "turn_failed",
       taskId: "bedrock-test",
@@ -169,7 +169,7 @@ it("recovers from profile resolution errors without mistaking a failed refresh f
   }
 });
 
-it("preserves named profile permission and throttling failures without offering sign-in (INF-3451)", () => {
+it("preserves named profile permission and throttling failures without offering sign-in", () => {
   for (const name of ["AccessDeniedException", "ThrottlingException"]) {
     const error = Object.assign(new Error("AWS refusal"), {
       name,
@@ -179,7 +179,7 @@ it("preserves named profile permission and throttling failures without offering 
   }
 });
 
-it("waits for the remainder of a split AWS sign-in URL (INF-4973)", () => {
+it("waits for the remainder of a split AWS sign-in URL", () => {
   const prefix = "Open https://signin.aws.amazon.com/authorize?state=par";
   expect(awsLoginUrl(prefix)).toBeUndefined();
   expect(awsLoginUrl(`${prefix}t2\n`)).toBe("https://signin.aws.amazon.com/authorize?state=part2");
@@ -190,7 +190,7 @@ it.each([
   ["CreateOAuth2Token", "AccessDeniedException", "TOKEN_EXPIRED", 403],
   ["CreateToken", "InvalidGrantException", undefined, 400],
 ])(
-  "only recognizes terminal renewal from %s and its typed AWS response (INF-4973)",
+  "only recognizes terminal renewal from %s and its typed AWS response (HGM-4973)",
   (awsRenewalOperation, name, error, httpStatusCode) => {
     const sdk = Object.assign(new Error("AWS response"), {
       name,
@@ -203,7 +203,7 @@ it.each([
   },
 );
 
-it("does not write zero-initialized Bedrock refusals as unpriced inference (INF-3451)", () => {
+it("does not write zero-initialized Bedrock refusals as unpriced inference", () => {
   const message = {
     provider: "amazon-bedrock",
     stopReason: "error",
@@ -234,7 +234,7 @@ it("does not write zero-initialized Bedrock refusals as unpriced inference (INF-
   expect(usageFromMessage({ ...message, usage: { ...message.usage, input: 25 } })?.input).toBe(25);
 });
 
-it("gates old checked models until the recovered account is checked again (INF-4973)", async () => {
+it("gates old checked models until the recovered account is checked again", async () => {
   const dir = scratchDir("bedrock-recheck-");
   const authPath = join(dir, "auth.json");
   const id = "us.anthropic.claude-sonnet-5-5";
@@ -265,7 +265,7 @@ it("gates old checked models until the recovered account is checked again (INF-4
   expect((await runtime.getAuth("amazon-bedrock"))?.env?.AWS_PROFILE).toBe("fixture");
 });
 
-it("keeps a connected account to its checked models from the moment its runtime is created (INF-3451, INF-6929)", async () => {
+it("keeps a connected account to its checked models from the moment its runtime is created", async () => {
   // Registering a provider fires refreshes that re-list every stock Bedrock
   // model until their availability pass lands.
   const dir = scratchDir("bedrock-checked-");
@@ -302,7 +302,7 @@ it("keeps a connected account to its checked models from the moment its runtime 
   expect(listed()).toEqual([id]);
 });
 
-it("groups Bedrock regions by the actual AWS sign-in cache, not the profile name (INF-4973)", () => {
+it("groups Bedrock regions by the actual AWS sign-in cache, not the profile name", () => {
   const profiles = {
     workUs: { sso_session: "team", region: "us-west-2" },
     workEu: { sso_session: "team", region: "eu-west-1" },
@@ -321,7 +321,7 @@ it("groups Bedrock regions by the actual AWS sign-in cache, not the profile name
   expect(identity("keyOnly")).not.toBe(identity("workUs"));
 });
 
-it("preserves only the AWS profile and console cache selectors for re-sign-in (INF-4973)", () => {
+it("preserves only the AWS profile and console cache selectors for re-sign-in", () => {
   expect(
     bedrockSignInEnv({
       AWS_CONFIG_FILE: "/fixture/config",

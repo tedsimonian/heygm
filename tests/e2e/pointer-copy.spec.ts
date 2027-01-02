@@ -27,11 +27,11 @@ import {
 
 /** Words already on the clipboard, which no copy in this journey writes. */
 const EARLIER_WORDS = "words copied before the journey";
-/** What the captain types in the message box before pasting into it. */
+/** What the person types in the message box before pasting into it. */
 const TYPED = "About the card: ";
 
 /**
- * Intent: INF-7969's approved plan, part pointer-copy. A right-click on selected words anywhere in
+ * Intent: An approved plan, part pointer-copy. A right-click on selected words anywhere in
  * the window opens the window's own menu with Copy, a right-click in a text field adds Cut, Paste
  * and Select all, a right-click on nothing opens none, and Copy beside a card's Annotate copies the
  * selected words whole, as the copy key does, not the note's shortened excerpt.

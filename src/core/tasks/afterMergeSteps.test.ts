@@ -12,14 +12,14 @@ import type { ProjectRecord } from "../storage/projectStore";
 import type { MergeAuthorization } from "../storage/taskRecords";
 import { seedProject } from "../workspace/seedProject";
 import { alreadyAllowed } from "./alreadyAllowed";
-import { liveFirstmateTasks } from "./firstmateTasks";
+import { liveGmTasks } from "./gmTasks";
 import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
-// INF-2796, the captain's Approve and build of direction A: a crewmate
+// The person's Approve and build of direction A: a helper
 // lists after-merge steps on its merge card and the app files them as
 // tasks that start on their own once the merge goes through - with the
-// captain's written-in rule, "we should not mandate these follow up tasks
+// person's written-in rule, "we should not mandate these follow up tasks
 // though. a merge can totally end without anything to continue".
 
 const HEAD = "4f1c0d2b9e8a7c6d5e4f3a2b1c0d9e8f7a6b5c4d";
@@ -27,7 +27,7 @@ const REPAIRED = "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b";
 
 /**
  * DOP-299's own story at its merge, with the step its report left as text:
- * "Then INF-2779's owner sets MAC_QUEUES split/release_split".
+ * "Then HGM-2779's owner sets MAC_QUEUES split/release_split".
  */
 function dop299Story(
   taskId: string,
@@ -71,18 +71,18 @@ function setup(afterMerge?: ChangePresentation["afterMerge"]) {
     path: "/fleet/dotfiles",
     key: "DOP",
   });
-  seedProject(db, { id: "heygm", name: "HeyGM", path: "/fleet/heygm", key: "INF" });
+  seedProject(db, { id: "heygm", name: "HeyGM", path: "/fleet/heygm", key: "HGM" });
   const app = tasks.projects.forRepo("heygm") as ProjectRecord;
   const origin = seedTask(tasks, {
     id: "dop29900",
     title: "Place the split Mac jobs",
     repoId: "dotfiles",
     status: "idle",
-    branch: "fm/task-dop29900",
+    branch: "heygm/task-dop29900",
   });
-  // INF-2779, still running when DOP-299 merged.
+  // Still running when DOP-299 merged.
   const split = seedTask(tasks, {
-    id: "inf27790",
+    id: "hgm27790",
     title: "Split the Mac check into three jobs",
     repoId: "heygm",
     status: "idle",
@@ -112,7 +112,7 @@ const DOP299_STEP = [
   {
     title: "Pull the split setup onto the Mac mini, set MAC_QUEUES",
     goal: "The Mac mini runs the split runner setup and MAC_QUEUES names split and release_split.",
-    why: "INF-2779 split the Mac check into three jobs; the queue variable still names only the old journeys size, so the split jobs wait for a runner that never takes them.",
+    why: "HGM-2779 split the Mac check into three jobs; the queue variable still names only the old journeys size, so the split jobs wait for a runner that never takes them.",
   },
 ];
 
@@ -120,7 +120,7 @@ const continueTasks = (tasks: TaskService) =>
   tasks.list().filter((record) => record.title.startsWith("Continue: "));
 
 describe("after-merge steps at the merge", () => {
-  // INF-3282, approved from the weekly reach audit: eleven authorized steps
+  // Approved from the weekly reach audit: eleven authorized steps
   // and eleven dependencies must survive admission, display and activation.
   // Extend DOP-299's split-runner rollout to a fleet of work computers.
   it("keeps every step and dependency beyond ten through a merged close", () => {
@@ -160,7 +160,7 @@ describe("after-merge steps at the merge", () => {
     }
   });
 
-  // INF-3282 also retains actual payload protection with an explained way on.
+  // An earlier task also retains actual payload protection with an explained way on.
   it("refuses oversized story JSON without dropping work and accepts task references instead", () => {
     const { origin } = setup();
     const longSteps = Array.from({ length: 16 }, () => ({
@@ -227,7 +227,7 @@ describe("after-merge steps at the merge", () => {
     const { tasks, origin } = setup();
     // The author's revision 2 was published on the pull request; a repair
     // pushed a later version and the host republished the same words as
-    // revision 3 (INF-2509's refresh, which copies the whole story).
+    // revision 3 (an earlier task's refresh, which copies the whole story).
     const github = {
       host: "github.com",
       projectId: 1421542804,
@@ -264,7 +264,7 @@ describe("after-merge steps at the merge", () => {
     ]);
   });
 
-  // INF-3623, the captain's answer "Keep the card's lists; new ones need a new merge card":
+  // The person's answer "Keep the card's lists; new ones need a new merge card":
   // a story revised after the click merges, but its follow-ups stay the clicked card's.
   it.each([false, true])(
     "files the clicked merge card's steps when the story was revised after the click (approval ended another way: %s)",
@@ -312,7 +312,7 @@ describe("after-merge steps at the merge", () => {
           version: 1,
           id: "approval",
           generation: 1,
-          issuer: "captain",
+          issuer: "person",
           at: 1,
           card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
           target: {
@@ -321,7 +321,7 @@ describe("after-merge steps at the merge", () => {
             owner: "example",
             name: "dotfiles-private",
             prNumber: 41,
-            branch: "fm/task-dop29900",
+            branch: "heygm/task-dop29900",
             delivery: "direct-pr",
             method: "squash",
           },
@@ -340,7 +340,7 @@ describe("after-merge steps at the merge", () => {
       }
       tasks.close(origin.id, { status: "done", reason: "merged", actor: "host" });
 
-      // An approval that ended another way (INF-3630's review) names no card the task merged by:
+      // An approval that ended another way (a review) names no card the task merged by:
       // the merged story's own steps are filed.
       expect(continueTasks(tasks).map((record) => record.title)).toEqual([
         ended
@@ -352,27 +352,27 @@ describe("after-merge steps at the merge", () => {
 
   it("files a step in the project it names, held until the work it waits for merges", () => {
     // DOP-299's step belonged to the app's project and could only run once
-    // INF-2779 merged as well (captain's "Build them in this change").
+    // an earlier task merged as well (person's "Build them in this change").
     const { tasks, origin, split, app } = setup([
-      { ...DOP299_STEP[0], project: "INF", blockedBy: ["INF-1"] } as AfterMergeStep,
+      { ...DOP299_STEP[0], project: "HGM", blockedBy: ["HGM-1"] } as AfterMergeStep,
     ]);
-    expect(split.key).toBe("INF-1");
+    expect(split.key).toBe("HGM-1");
 
     tasks.close(origin.id, { status: "done", reason: "merged", actor: "host" });
 
     const [filed] = continueTasks(tasks);
     expect(filed).toMatchObject({ projectId: app.id, repoId: "heygm", status: "open" });
-    expect(filed?.key).toMatch(/^INF-/);
+    expect(filed?.key).toMatch(/^HGM-/);
     expect(tasks.graph.listReady().map((row) => row.id)).not.toContain(filed?.id);
 
     tasks.close(split.id, { status: "done", reason: "merged", actor: "host" });
     expect(tasks.graph.listReady().map((row) => row.id)).toContain(filed?.id);
   });
 
-  // INF-4220 piece 1: a step filed in another project that holds several
+  // A step filed in another project that holds several
   // repositories names the one it works in, so nothing is guessed.
   it("files a step in the repository it names when its project holds several, and refuses one that names none", () => {
-    const step = { ...DOP299_STEP[0], project: "INF" } as AfterMergeStep;
+    const step = { ...DOP299_STEP[0], project: "HGM" } as AfterMergeStep;
     const { db, tasks, origin, app } = setup([{ ...step, repository: "heygm-infra" }]);
     seedProject(db, {
       id: "heygm-infra",
@@ -394,7 +394,7 @@ describe("after-merge steps at the merge", () => {
     tasks.close(origin.id, { status: "done", reason: "merged", actor: "host" });
     const [filed] = continueTasks(tasks);
     expect(filed).toMatchObject({ projectId: app.id, repoId: "heygm-infra" });
-    expect(filed?.key).toMatch(/^INF-/);
+    expect(filed?.key).toMatch(/^HGM-/);
   });
 
   it("starts an existing unstarted task the step names, once the work it waits for merges", () => {
@@ -442,13 +442,13 @@ describe("after-merge steps at the merge", () => {
     expect(refusal({ ...DOP299_STEP[0], project: "NOPE" } as AfterMergeStep)).toContain(
       'no project "NOPE"',
     );
-    expect(refusal({ ...DOP299_STEP[0], blockedBy: ["INF-404"] } as AfterMergeStep)).toContain(
-      'no task "INF-404"',
+    expect(refusal({ ...DOP299_STEP[0], blockedBy: ["HGM-404"] } as AfterMergeStep)).toContain(
+      'no task "HGM-404"',
     );
     expect(refusal({ title: "Set MAC_QUEUES" })).toContain("needs a title, a goal and why");
   });
 
-  // Re-review of INF-2812: a wait that would close a cycle, and a named task
+  // Re-review of an earlier task: a wait that would close a cycle, and a named task
   // that could start before the merge, are refused when the story is prepared.
   it("refuses a named task already set to start on its own, or a wait that would close a cycle", () => {
     const { tasks, origin, split } = setup();
@@ -465,7 +465,7 @@ describe("after-merge steps at the merge", () => {
     tasks.graph.insertLink(origin.id, queues.id, "blocks", "host", 1);
     expect(refusal({ task: queues.key })).toBeUndefined();
 
-    // INF-1 waits for the named task, so the named task cannot wait for INF-1.
+    // An earlier task waits for the named task, so the named task cannot wait for an earlier task.
     tasks.graph.insertLink(queues.id, split.id, "blocks", "host", 1);
     expect(refusal({ task: queues.key, blockedBy: [split.key] })).toContain(
       "nothing could ever start",
@@ -482,7 +482,7 @@ describe("after-merge steps at the merge", () => {
       startPolicy: "on-request",
     });
     declare(tasks, origin, [{ task: queues.key, blockedBy: [split.key] }]);
-    // After the card was shown, INF-1 came to wait for the named task.
+    // After the card was shown, an earlier task came to wait for the named task.
     tasks.graph.insertLink(queues.id, split.id, "blocks", "host", 1);
 
     tasks.close(origin.id, { status: "done", reason: "merged", actor: "host" });
@@ -515,7 +515,7 @@ describe("after-merge steps at the merge", () => {
       startPolicy: "on-request",
     });
     declare(tasks, origin, [{ task: queues.key }]);
-    tasks.close(queues.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close(queues.id, { status: "dropped", reason: "cancelled", actor: "person" });
 
     tasks.close(origin.id, { status: "done", reason: "merged", actor: "host" });
 
@@ -523,43 +523,43 @@ describe("after-merge steps at the merge", () => {
     expect(tasks.delivery.filedAfterMergeSteps(origin.id)).toEqual([
       { key: queues.key, title: queues.title, skipped: "closed" },
     ]);
-    // The first mate's settled wake says so instead of claiming it started.
+    // The GM's settled wake says so instead of claiming it started.
     expect(afterMergeWords(tasks.delivery.filedAfterMergeSteps(origin.id))).toBe(
       `It started nothing for ${queues.key} "${queues.title}", closed before the merge; decide whether its work still needs a task.`,
     );
   });
 
-  // INF-3060's finding 4, the captain's "an after-merge step names its
-  // doer, and app changes go to the first mate": INF-2959's merge card
-  // listed deleting an Automation rule, which started a crewmate (INF-3014)
+  // The person's "an after-merge step names its
+  // doer, and app changes go to the GM": An earlier task's merge card
+  // listed deleting an Automation rule, which started a helper
   // that could only report it had no access to Automation.
   const INF2959_RULE_STEP = {
-    doer: "firstmate",
+    doer: "gm",
     title: "Delete the Automation rule that repaired batches",
     goal: "Automation no longer has the rule that started a repair when a merge batch failed.",
     why: "The shipped queue now starts its own repair, so the old rule would start a second one.",
   } satisfies AfterMergeStep;
 
-  // INF-8221 part 1, the captain's step_reminder answer "Keep it listed for
-  // the first mate, and on Heartbeat's list", and their ruling on INF-8452
-  // that such a step is a task "assigned to first mate": the step is a task
-  // assigned to the first mate, which no crewmate starts, named in the
+  // The person's step_reminder answer "Keep it listed for
+  // the GM, and on Heartbeat's list", and their ruling on an earlier task
+  // that such a step is a task "assigned to GM": the step is a task
+  // assigned to the GM, which no helper starts, named in the
   // settled wake by its key.
-  it("files the first mate's app change as a task assigned to it and names it in the settled wake", () => {
+  it("files the GM's app change as a task assigned to it and names it in the settled wake", () => {
     const { tasks, origin } = setup([INF2959_RULE_STEP, ...DOP299_STEP]);
     expect(tasks.delivery.afterMergeRefusal(origin.id, [INF2959_RULE_STEP])).toBeUndefined();
     expect(tasks.delivery.afterMergeShown([INF2959_RULE_STEP])).toEqual([
-      { title: INF2959_RULE_STEP.title, goal: INF2959_RULE_STEP.goal, doer: "firstmate" },
+      { title: INF2959_RULE_STEP.title, goal: INF2959_RULE_STEP.goal, doer: "gm" },
     ]);
 
     tasks.close(origin.id, { status: "done", reason: "merged", actor: "host" });
 
-    // The crewmate's step is a Continue task; the first mate's is no Continue task.
+    // The helper's step is a Continue task; the GM's is no Continue task.
     const filed = continueTasks(tasks);
     expect(filed.map((record) => record.title)).toEqual([
       "Continue: Pull the split setup onto the Mac mini, set MAC_QUEUES",
     ]);
-    const [row] = liveFirstmateTasks(tasks);
+    const [row] = liveGmTasks(tasks);
     expect(row).toMatchObject({
       title: INF2959_RULE_STEP.title,
       goal: INF2959_RULE_STEP.goal,
@@ -568,10 +568,10 @@ describe("after-merge steps at the merge", () => {
       startPolicy: "on-request",
       projectId: origin.projectId,
     });
-    expect(row?.shape?.doer).toBe("firstmate");
-    // It waits for nothing, so the merge's own close handed it to the first mate.
-    expect(tasks.starts.handedToFirstmate(row?.id ?? "")).toBe(true);
-    expect(row?.delivery?.firstmateStep).toMatchObject({
+    expect(row?.shape?.doer).toBe("gm");
+    // It waits for nothing, so the merge's own close handed it to the GM.
+    expect(tasks.starts.handedToGm(row?.id ?? "")).toBe(true);
+    expect(row?.delivery?.gmStep).toMatchObject({
       origin: origin.id,
       index: 0,
       why: INF2959_RULE_STEP.why,
@@ -584,9 +584,9 @@ describe("after-merge steps at the merge", () => {
     expect(tasks.graph.linksFrom(origin.id).filter((link) => link.toId === row?.id)).toMatchObject([
       { type: "related", actor: "host" },
     ]);
-    const crew = tasks.delivery.filedAfterMergeSteps(origin.id);
-    const firstmate = tasks.delivery.firstmateAfterMergeSteps(origin.id);
-    expect(firstmate).toEqual([
+    const studio = tasks.delivery.filedAfterMergeSteps(origin.id);
+    const gm = tasks.delivery.gmAfterMergeSteps(origin.id);
+    expect(gm).toEqual([
       {
         title: INF2959_RULE_STEP.title,
         goal: INF2959_RULE_STEP.goal,
@@ -594,20 +594,20 @@ describe("after-merge steps at the merge", () => {
         key: row?.key,
       },
     ]);
-    const words = afterMergeWords(crew, firstmate);
+    const words = afterMergeWords(studio, gm);
     expect(words).toContain(`${filed[0]?.key} "${filed[0]?.title}"`);
     expect(words).toContain(`${row?.key} "${INF2959_RULE_STEP.title}": ${INF2959_RULE_STEP.goal}`);
     expect(words).toContain("settle_task done, why finished");
   });
 
-  it("refuses a first mate's step that names a task or a project, and takes its wait as a link", () => {
+  it("refuses a GM's step that names a task or a project, and takes its wait as a link", () => {
     const { tasks, origin, split } = setup();
     const refusal = (step: AfterMergeStep) => tasks.delivery.afterMergeRefusal(origin.id, [step]);
-    const firstMates = "is the GM's change in the app";
-    expect(refusal({ doer: "firstmate", task: split.key })).toContain(firstMates);
-    expect(refusal({ ...INF2959_RULE_STEP, project: "INF" })).toContain(firstMates);
+    const gms = "is the GM's change in the app";
+    expect(refusal({ doer: "gm", task: split.key })).toContain(gms);
+    expect(refusal({ ...INF2959_RULE_STEP, project: "HGM" })).toContain(gms);
     expect(refusal({ ...INF2959_RULE_STEP, blockedBy: [split.key] })).toBeUndefined();
-    expect(refusal({ doer: "firstmate", title: INF2959_RULE_STEP.title })).toContain(
+    expect(refusal({ doer: "gm", title: INF2959_RULE_STEP.title })).toContain(
       "needs a title, a goal and why",
     );
   });
@@ -619,7 +619,7 @@ describe("after-merge steps at the merge", () => {
   });
 });
 
-// INF-3846 piece 4, the captain's Approve and build of direction A ("Waits
+// The person's Approve and build of direction A ("Waits
 // follow the work"): the secrets work shipped in slices, and each slice's
 // merge told the part waiting for the storage to carry on before the storage
 // existed. A slice's after-merge step names the waiters the rest still holds,
@@ -636,31 +636,31 @@ describe("after-merge steps that hold the rest's waiters", () => {
     now?: () => number,
   ) {
     const tasks = new TaskService({ db: freshDatabase(), strict: true, ...(now ? { now } : {}) });
-    tasks.projects.ensureForRepo({ id: "heygm", name: "HeyGM" }, "INF");
+    tasks.projects.ensureForRepo({ id: "heygm", name: "HeyGM" }, "HGM");
     const slice = seedTask(tasks, {
-      id: "inf11090",
+      id: "hgm11090",
       title: "Add the secrets settings and secret manager",
       repoId: "heygm",
       status: "idle",
-      branch: "fm/task-inf11090",
+      branch: "heygm/task-hgm11090",
     });
     // Started, then told to wait for the secret manager.
     const move = seedTask(tasks, {
-      id: "inf07850",
+      id: "hgm07850",
       title: "Move integration secrets into the secret manager",
       repoId: "heygm",
       status: "idle",
     });
     // Waits for the settings alone, and should start at this merge.
     const cleanup = seedTask(tasks, {
-      id: "inf16430",
+      id: "hgm16430",
       title: "Show the secrets settings in Settings",
       repoId: "heygm",
       status: "queued",
       startPolicy: "when-ready",
     });
-    tasks.graph.insertLink(slice.id, move.id, "blocks", "firstmate", 1);
-    tasks.graph.insertLink(slice.id, cleanup.id, "blocks", "firstmate", 1);
+    tasks.graph.insertLink(slice.id, move.id, "blocks", "gm", 1);
+    tasks.graph.insertLink(slice.id, cleanup.id, "blocks", "gm", 1);
     const declared = steps({ move: move.key, cleanup: cleanup.key });
     return { tasks, slice, move, cleanup, declared };
   }
@@ -706,7 +706,7 @@ describe("after-merge steps that hold the rest's waiters", () => {
   it("keeps a held waiter waiting for an existing task the step names", () => {
     const { tasks, slice, move } = secrets(() => []);
     const storage = seedTask(tasks, {
-      id: "inf16590",
+      id: "hgm16590",
       title: "Turn protected storage on",
       repoId: "heygm",
       status: "queued",
@@ -731,7 +731,7 @@ describe("after-merge steps that hold the rest's waiters", () => {
       id: "ask",
       text: "Move the integration secrets into the secret manager.",
     });
-    tasks.capture.attachAsk("ask", slice.id, "tool:spawn_crewmate");
+    tasks.capture.attachAsk("ask", slice.id, "tool:spawn_helper");
 
     tasks.close(slice.id, { status: "done", reason: "merged", actor: "host" });
 
@@ -743,27 +743,27 @@ describe("after-merge steps that hold the rest's waiters", () => {
     expect(covered).not.toContain(move.id);
   });
 
-  // Review finding named-step-outside-coverage, the captain's "keep the
+  // Review finding named-step-outside-coverage, the person's "keep the
   // request open until an already-filed follow-on task is done too":
-  // INF-1659, turning storage on, was filed from another task's report
+  // Turning storage on, was filed from another task's report
   // before the secrets settings merged.
   it("covers an existing task a step starts, keeping the line of where its work came from", () => {
     // A frozen clock: the merge links the task in the millisecond it was
-    // filed, which a fast run on any machine can reach (INF-5647).
+    // filed, which a fast run on any machine can reach.
     const { tasks, slice, move } = secrets(
       () => [],
       () => 5_000,
     );
     const reporter = seedTask(tasks, {
-      id: "inf07830",
+      id: "hgm07830",
       title: "Plan the secret manager",
       repoId: "heygm",
       status: "idle",
     });
     tasks.capture.openAsk({ id: "plan-ask", text: "Plan where integration secrets live." });
-    tasks.capture.attachAsk("plan-ask", reporter.id, "tool:spawn_crewmate");
+    tasks.capture.attachAsk("plan-ask", reporter.id, "tool:spawn_helper");
     const storage = seedTask(tasks, {
-      id: "inf16590",
+      id: "hgm16590",
       title: "Turn protected storage on",
       repoId: "heygm",
       status: "queued",
@@ -776,7 +776,7 @@ describe("after-merge steps that hold the rest's waiters", () => {
       id: "ask",
       text: "Move the integration secrets into the secret manager.",
     });
-    tasks.capture.attachAsk("ask", slice.id, "tool:spawn_crewmate");
+    tasks.capture.attachAsk("ask", slice.id, "tool:spawn_helper");
     declare(tasks, slice, [{ task: storage.key, holds: [move.key] }]);
 
     tasks.close(slice.id, { status: "done", reason: "merged", actor: "host" });
@@ -797,14 +797,14 @@ describe("after-merge steps that hold the rest's waiters", () => {
       () => ++clock,
     );
     const storage = seedTask(tasks, {
-      id: "inf16590",
+      id: "hgm16590",
       title: "Turn protected storage on",
       repoId: "heygm",
       status: "queued",
       startPolicy: "on-request",
     });
     const keychain = seedTask(tasks, {
-      id: "inf17060",
+      id: "hgm17060",
       title: "Let the app reach the protected storage",
       repoId: "heygm",
       status: "idle",
@@ -813,7 +813,7 @@ describe("after-merge steps that hold the rest's waiters", () => {
       id: "ask",
       text: "Move the integration secrets into the secret manager.",
     });
-    tasks.capture.attachAsk("ask", slice.id, "tool:spawn_crewmate");
+    tasks.capture.attachAsk("ask", slice.id, "tool:spawn_helper");
     tasks.capture.closeAsk("ask", "closed");
     declare(tasks, slice, [{ task: storage.key, blockedBy: [keychain.key] }]);
     const ending = new AskEnding({
@@ -839,7 +839,7 @@ describe("after-merge steps that hold the rest's waiters", () => {
   it("refuses holds that name no waiter of this task, or a wait that could never clear", () => {
     const { tasks, slice, move } = secrets(() => []);
     const unrelated = seedTask(tasks, {
-      id: "inf34330",
+      id: "hgm34330",
       title: "Sign the company build",
       repoId: "heygm",
       status: "queued",
@@ -848,7 +848,7 @@ describe("after-merge steps that hold the rest's waiters", () => {
     const refusal = (...steps: AfterMergeStep[]) =>
       tasks.delivery.afterMergeRefusal(slice.id, steps);
 
-    expect(refusal({ ...STORAGE_STEP, holds: ["INF-404"] })).toContain('holds no task "INF-404"');
+    expect(refusal({ ...STORAGE_STEP, holds: ["HGM-404"] })).toContain('holds no task "HGM-404"');
     expect(refusal({ ...STORAGE_STEP, holds: [slice.key] })).toContain("this task itself");
     expect(refusal({ ...STORAGE_STEP, holds: [unrelated.key] })).toContain(
       "does not wait for this task",
@@ -859,16 +859,16 @@ describe("after-merge steps that hold the rest's waiters", () => {
     expect(refusal({ ...STORAGE_STEP, blockedBy: [move.key], holds: [move.key] })).toContain(
       "nothing could ever start",
     );
-    expect(refusal({ doer: "firstmate", ...STORAGE_STEP, holds: [move.key] })).toContain(
+    expect(refusal({ doer: "gm", ...STORAGE_STEP, holds: [move.key] })).toContain(
       "is the GM's change in the app",
     );
   });
 });
 
-// INF-4574, the captain's Approve and build of direction B with "Yes. A step
+// The person's Approve and build of direction B with "Yes. A step
 // stops asking again for what its merge card named.": a step the app files
-// at a merge is the crew's own work, told what the app knows of that merge,
-// and the captain's own merge click allows what the step said it would use.
+// at a merge is the studio's own work, told what the app knows of that merge,
+// and the person's own merge click allows what the step said it would use.
 describe("a step the app files at a merge", () => {
   // DOP-415's ask, which its merge card had listed: pull the Mac mini's
   // checkout and restart its job runner.
@@ -895,7 +895,7 @@ describe("a step the app files at a merge", () => {
         host: "github.com",
         owner: "example",
         name: "dotfiles-private",
-        branch: "fm/task-dop29900",
+        branch: "heygm/task-dop29900",
         delivery: "direct-pr",
         method: "squash",
       },
@@ -908,7 +908,7 @@ describe("a step the app files at a merge", () => {
     };
   }
 
-  it("marks the step as the crew's own and briefs it with its merge and that merge's other steps", () => {
+  it("marks the step as the studio's own and briefs it with its merge and that merge's other steps", () => {
     const { tasks, origin, split } = setup();
     declare(tasks, origin, [{ ...PULL_STEP, blockedBy: [split.key] }, CLEANUP_STEP]);
     tasks.close(split.id, { status: "done", reason: "merged", actor: "host" });
@@ -917,8 +917,8 @@ describe("a step the app files at a merge", () => {
     const filed = continueTasks(tasks);
     const pull = filed.find((task) => task.title.includes("MAC_QUEUES"));
     const cleanup = filed.find((task) => task.title.includes("guest images"));
-    // The captain did not ask for its result: the typed mark the first
-    // mate's own work carries, which serves the crew-started words.
+    // The person did not ask for its result: the typed mark the
+    // GM's own work carries, which serves the studio-started words.
     expect(pull?.shape?.internal_step).toBe(true);
     expect(cleanup?.shape?.internal_step).toBe(true);
     expect(pull?.prompt).toContain(
@@ -933,7 +933,7 @@ describe("a step the app files at a merge", () => {
   it("keeps the line of the message that asked for the merged change", () => {
     const { tasks, origin } = setup(DOP299_STEP);
     tasks.capture.openAsk({ id: "ask", text: "Place the split Mac jobs on the small Macs." });
-    tasks.capture.attachAsk("ask", origin.id, "tool:spawn_crewmate");
+    tasks.capture.attachAsk("ask", origin.id, "tool:spawn_helper");
     tasks.close(origin.id, { status: "done", reason: "merged", actor: "host" });
 
     const [filed] = continueTasks(tasks);
@@ -945,7 +945,7 @@ describe("a step the app files at a merge", () => {
     });
   });
 
-  /** The merge card the captain clicked showed the story's revision 2, the one `setup` declares. */
+  /** The merge card the person clicked showed the story's revision 2, the one `setup` declares. */
   const shownOffer = {
     cardId: "merge-dop299",
     offerId: "offer-1",
@@ -954,11 +954,11 @@ describe("a step the app files at a merge", () => {
     presentationRevision: 2,
   };
 
-  it("records the captain's own merge click as a yes for what the step said it would use", () => {
+  it("records the person's own merge click as a yes for what the step said it would use", () => {
     const { tasks, origin } = setup([PULL_STEP, CLEANUP_STEP]);
     seedDelivery(tasks, origin.id, {
       completionOffers: [shownOffer],
-      mergeAuthorization: mergedBy("captain"),
+      mergeAuthorization: mergedBy("person"),
     });
     tasks.close(origin.id, { status: "done", reason: "merged", actor: "host" });
 
@@ -983,11 +983,11 @@ describe("a step the app files at a merge", () => {
     expect(alreadyAllowed(tasks, filed as NonNullable<typeof filed>).allowances).toEqual([]);
   });
 
-  it("records nothing when the steps were not read from the card the captain clicked", () => {
+  it("records nothing when the steps were not read from the card the person clicked", () => {
     // No offer recorded for the clicked card: the steps come from the kept
-    // completion instead, words the captain may never have seen on that card.
+    // completion instead, words the person may never have seen on that card.
     const { tasks, origin } = setup([PULL_STEP]);
-    seedDelivery(tasks, origin.id, { mergeAuthorization: mergedBy("captain") });
+    seedDelivery(tasks, origin.id, { mergeAuthorization: mergedBy("person") });
     tasks.close(origin.id, { status: "done", reason: "merged", actor: "host" });
 
     const [filed] = continueTasks(tasks);
@@ -995,35 +995,35 @@ describe("a step the app files at a merge", () => {
     expect(alreadyAllowed(tasks, filed as NonNullable<typeof filed>).allowances).toEqual([]);
   });
 
-  // INF-4574's proof: a local branch or a host with no checks keeps no
-  // approval, so the merge card the captain's own click recorded says it.
-  it("records the captain's own click on a merge with no kept approval, and only theirs", () => {
+  // An earlier task's proof: a local branch or a host with no checks keeps no
+  // approval, so the merge card the person's own click recorded says it.
+  it("records the person's own click on a merge with no kept approval, and only theirs", () => {
     const click = { cardId: shownOffer.cardId, offerId: shownOffer.offerId, at: 1 };
-    const merge = (actor: "captain" | "host" | "firstmate", offer = shownOffer) => {
+    const merge = (actor: "person" | "host" | "gm", offer = shownOffer) => {
       const { tasks, origin } = setup([PULL_STEP]);
       seedDelivery(tasks, origin.id, { completionOffers: [offer], mergeClick: click });
       tasks.close(origin.id, { status: "done", reason: "landed", actor });
       const [filed] = continueTasks(tasks);
       return alreadyAllowed(tasks, filed as NonNullable<typeof filed>).allowances;
     };
-    expect(merge("captain")).toEqual([
+    expect(merge("person")).toEqual([
       expect.objectContaining({ card: "merge-dop299", covers: PULL_STEP.uses }),
     ]);
-    // The app or the first mate settled it: an earlier click of the captain's
+    // The app or the GM settled it: an earlier click of the person's
     // that did not merge allows nothing.
     expect(merge("host")).toEqual([]);
-    expect(merge("firstmate")).toEqual([]);
+    expect(merge("gm")).toEqual([]);
     // The clicked card showed an earlier story than the one whose steps merged.
-    expect(merge("captain", { ...shownOffer, presentationRevision: 1 })).toEqual([]);
+    expect(merge("person", { ...shownOffer, presentationRevision: 1 })).toEqual([]);
   });
 
-  it("draws what a step will use on its merge card, and refuses it on the first mate's step", () => {
+  it("draws what a step will use on its merge card, and refuses it on the GM's step", () => {
     const { tasks, origin } = setup();
     const [shown] = afterMergeShownListSchema.parse(tasks.delivery.afterMergeShown([PULL_STEP]));
     expect(shown?.uses).toBe(PULL_STEP.uses);
     expect(
       tasks.delivery.afterMergeRefusal(origin.id, [
-        { doer: "firstmate", ...CLEANUP_STEP, uses: PULL_STEP.uses },
+        { doer: "gm", ...CLEANUP_STEP, uses: PULL_STEP.uses },
       ]),
     ).toContain("is the GM's change in the app");
   });

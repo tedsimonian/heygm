@@ -75,9 +75,9 @@ test("an answer to a replaced card page never settles the request of the page th
   new CardStore(db).upsert({
     id: "tide-check",
     title: TITLE,
-    author: "firstmate",
+    author: "gm",
     priority: 50,
-    meta: "firstmate",
+    meta: "gm",
     // Each settled request writes one line, so the list is every answer
     // this page's requests received, in order.
     body: `<p>Choose once the harbour office has answered.</p>
@@ -93,12 +93,12 @@ test("an answer to a replaced card page never settles the request of the page th
           settled.appendChild(item);
         }
         document.getElementById('choose').onclick = function () {
-          inf.action('choose').then(
+          gm.action('choose').then(
             function () { note('choice answered'); },
             function (error) { note('choice ' + error.code); });
         };
         document.getElementById('lookup').onclick = function () {
-          inf.fetch('tides', { path: '/today' }).then(
+          gm.fetch('tides', { path: '/today' }).then(
             function () { note('lookup answered'); },
             function (error) { note('lookup ' + error.code); });
         };
@@ -125,9 +125,9 @@ test("an answer to a replaced card page never settles the request of the page th
 
     await test.step("the first page's choice waits on the app", async () => {
       await expect(frame.getByRole("button", { name: "Choose in the card" })).toBeVisible();
-      await hold(app, "inf:cards:act");
+      await hold(app, "gm:cards:act");
       await press("Choose in the card");
-      await expect.poll(() => heldCalls(app, "inf:cards:act")).toBe(1);
+      await expect.poll(() => heldCalls(app, "gm:cards:act")).toBe(1);
       await expect(page.getByRole("button", { name: "Working...", exact: true })).toBeDisabled();
     });
 
@@ -143,9 +143,9 @@ test("an answer to a replaced card page never settles the request of the page th
     });
 
     await test.step("the new page's own lookup is its first request", async () => {
-      await hold(app, "inf:plugins:fetch");
+      await hold(app, "gm:plugins:fetch");
       await press("Look up the tide");
-      await expect.poll(() => heldCalls(app, "inf:plugins:fetch")).toBe(1);
+      await expect.poll(() => heldCalls(app, "gm:plugins:fetch")).toBe(1);
       await expect(settled).toHaveCount(0);
     });
 
@@ -155,14 +155,14 @@ test("an answer to a replaced card page never settles the request of the page th
       await page.evaluate((selector) => {
         const target = document.querySelector<HTMLIFrameElement>(selector);
         target?.contentWindow?.postMessage(
-          { fm: 2, type: "response", id: 1, ok: true, document: "an-earlier-page" },
+          { gm: 2, type: "response", id: 1, ok: true, document: "an-earlier-page" },
           "*",
         );
       }, cardBodySelector(TITLE));
     });
 
     await test.step("the first page's late answer settles nothing on the new page", async () => {
-      await release(app, "inf:cards:act", true);
+      await release(app, "gm:cards:act", true);
       // The app has taken the refused choice back: its own button works again.
       await expect(choose).toBeEnabled();
       transcript.push(
@@ -172,7 +172,7 @@ test("an answer to a replaced card page never settles the request of the page th
     });
 
     await test.step("the new page's lookup is settled by its own answer", async () => {
-      await release(app, "inf:plugins:fetch", false);
+      await release(app, "gm:plugins:fetch", false);
       // The app's own answer: a card frame holds no fetch grant.
       await expect(settled).toHaveText(["lookup capability_not_granted"]);
     });

@@ -13,7 +13,6 @@ import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { placedEventRecordSchema } from "@shared/work";
 import { writePrivate } from "../devices/identity";
 import { DevicePairing } from "../devices/pairing";
-import { readInstalled, writeInstalled } from "../helper/background";
 import { STANDBY_DIR } from "../standby/keeper";
 import { STANDBYS_FILE, standbysSchema } from "../standby/named";
 import { HOME_REACH, TAKE_OVER_ANSWER, TAKE_OVER_ASK } from "../standby/takeOver";
@@ -23,6 +22,7 @@ import { TaskPlacement } from "../tasks/taskPlacement";
 import { TaskService } from "../tasks/taskService";
 import { holdsStops, joinedStops, readStops, stopsFile, stopsText } from "../tasks/taskStops";
 import { TaskWriter } from "../tasks/taskWriter";
+import { readInstalled, writeInstalled } from "../workMode/background";
 import { git } from "../workspace/git";
 import { worktreeAdmin } from "../workspace/worktreeLink";
 import { bringTaskFolders, type CopyHandOver, handOverCopy } from "./handOverCopies";
@@ -31,11 +31,11 @@ import { handOverAccounts, handOverForges, handOverWebSignIns } from "./handOver
 import { MOVED_AWAY_DIR } from "./record";
 
 /**
- * A first mate arriving on a computer whose work service already ran its
+ * A GM arriving on a computer whose work service already ran its
  * tasks takes that work over (docs/devices.md, "The work already there"),
  * so the computer is one device with one set of sign-ins and one pool of
  * tasks. It runs inside the arrive, after the record is placed and before
- * the first mate starts, and every change it makes on disk is noted first
+ * the GM starts, and every change it makes on disk is noted first
  * in the arrive's journal, so an arrive that fails takes all of it back.
  * The record's own changes are taken back with the record (`removePlaced`).
  */
@@ -43,9 +43,9 @@ import { MOVED_AWAY_DIR } from "./record";
 /** Where the hand-over keeps what it set aside, under the move's own folder of `moved-away/`. */
 export const HANDED_OVER_DIR = "handed-over";
 
-/** The work folder's entries the running service still uses until it ends, and what the first mate starts from. */
+/** The work folder's entries the running service still uses until it ends, and what the GM starts from. */
 const KEPT_IN_WORK = new Set([
-  // The app copy the first mate starts from (`startRunAgent`, `fetchedLauncher`).
+  // The app copy the GM starts from (`startRunAgent`, `fetchedLauncher`).
   "app",
   "installed.json",
   // The move's own folder, where its arrival is answered from.
@@ -53,7 +53,7 @@ const KEPT_IN_WORK = new Set([
   // Every handed-over working copy stays at its path.
   "worktrees",
   // Each kept job runs in its kept folder, which the record of kept jobs and
-  // the task's keeps name by its path (docs/leftover-programs.md, "A first mate's move").
+  // the task's keeps name by its path (docs/leftover-programs.md, "A GM's move").
   "kept",
   // The running service's own: its lock, its note, its logs, its guard's record and its Chromium folder.
   "running.lock",
@@ -66,7 +66,7 @@ const KEPT_IN_WORK = new Set([
   // On Linux, its display's key: that display reads it, and the service's
   // later children find the display by it (`XAUTHORITY`).
   "display.auth",
-  // Its grant, which keeps its background start running, goes once the first mate started (`finishHandOver`).
+  // Its grant, which keeps its background start running, goes once the GM started (`finishHandOver`).
   "home.json",
   "joined",
   // A takeover's ask, its answer the window reads, and the copy it started from.
@@ -77,7 +77,7 @@ const KEPT_IN_WORK = new Set([
 ]);
 
 export type HandedOver = {
-  /** Each account the service held, by its id there, and its id in the first mate's store. */
+  /** Each account the service held, by its id there, and its id in the GM's store. */
   accounts: Record<string, string>;
   forges: { moved: string[]; kept: string[] };
   web: { profiles: string[]; sites: string[] };
@@ -87,7 +87,7 @@ export type HandedOver = {
 export type HandOverInput = {
   /** The service's work folder. */
   workDir: string;
-  /** The first mate's data folder, where the record was just placed. */
+  /** The GM's data folder, where the record was just placed. */
   homeData: string;
   /** This computer's device id in the placed record: the service's. */
   deviceId: string;
@@ -142,7 +142,7 @@ export async function handOverWork(
   const forges = handOverForges(join(workDir, "forges"), join(homeData, "forges"), journal);
   if (forges.kept.length)
     // i18n-exempt: a line of the work log, never shown
-    log(`kept the first mate's own sign-in for ${forges.kept.length} host(s) both held`);
+    log(`kept the GM's own sign-in for ${forges.kept.length} host(s) both held`);
   const web = handOverWebSignIns(
     { profiles: join(workDir, "chromium"), sites: join(workDir, "web-sign-ins") },
     { profiles: homeData, sites: join(homeData, "web-sign-ins") },
@@ -165,10 +165,10 @@ export async function handOverWork(
       const record = writer.store.get(id);
       if (!record) continue;
       const folder = join(workDir, "tasks", id);
-      const own = join(homeData, "crewmates", id);
+      const own = join(homeData, "helpers", id);
       const account = accountOf(folder);
-      await bringTaskFolders(folder, own, join(aside, "crewmates", id), journal);
-      await bringStops(folder, own, join(aside, "crewmates", id), journal);
+      await bringTaskFolders(folder, own, join(aside, "helpers", id), journal);
+      await bringStops(folder, own, join(aside, "helpers", id), journal);
       carryOutbox(folder, join(own, "placed"), journal);
       // A conversation that keeps no git worktree works in its task folder's own `work`.
       let copy = join(workDir, "worktrees", id);
@@ -201,7 +201,7 @@ export async function handOverWork(
         ? {
             from: deviceId,
             to: RUNS_ON_THIS_MAC,
-            by: "captain",
+            by: "person",
             at: (input.now ?? Date.now)(),
             phase: "retiring",
             // Its conversation reopens here from its carried file
@@ -240,7 +240,7 @@ export async function handOverWork(
 /**
  * The task's stops and keeps the service holds, registered on this computer,
  * which its close here runs or decides now (`LeftoverPrograms`): they become
- * the first mate's for the task, after any it holds itself, and the
+ * the GM's for the task, after any it holds itself, and the
  * service's file goes aside.
  */
 async function bringStops(
@@ -263,14 +263,14 @@ async function bringStops(
 /**
  * The jobs the record names on the service's device run on this computer,
  * which the record names as none from now on, so Kept running lists them
- * here and runs them in place (docs/leftover-programs.md, "A first mate's move").
+ * here and runs them in place (docs/leftover-programs.md, "A GM's move").
  */
 export function handOverKeptJobs(
   homeData: string,
   deviceId: string,
   journal: HandOverJournal,
 ): void {
-  const file = keptJobsFile(join(homeData, "crewmates"));
+  const file = keptJobsFile(join(homeData, "helpers"));
   const jobs = readKeptJobs(file);
   const here = withComputer(jobs, deviceId, null);
   if (here !== jobs) journal.write(file, keptJobsText(here));
@@ -350,7 +350,7 @@ function forgetDevice(homeData: string, deviceId: string): void {
 
 /**
  * What else the work folder holds goes aside under `moved-away/<move>/work/`,
- * deleting nothing: what the running service and the first mate's start
+ * deleting nothing: what the running service and the GM's start
  * still need stays (`KEPT_IN_WORK`), as does each clone a working
  * copy still belongs to.
  */
@@ -399,10 +399,10 @@ export const HANDED_OVER_FILE = "handed-over.json";
 export const UNHEARD_FILE = "unheard.json";
 
 /**
- * The hand-over's last step, once the first mate started: the service's
+ * The hand-over's last step, once the GM started: the service's
  * grant goes aside, which ends its background start once its run ends
  * (`servicePlist`'s `keepAlive`), and so does the file that starts it, while
- * `installed.json` keeps the app copy the first mate starts from. Taken
+ * `installed.json` keeps the app copy the GM starts from. Taken
  * again after a restart it does only what is left.
  */
 export function finishHandOver(workDir: string, homeData: string, move: string): void {

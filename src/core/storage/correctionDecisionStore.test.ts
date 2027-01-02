@@ -5,7 +5,7 @@ import { CORRECTION_QUESTION } from "../decisions/correctionQuestion";
 import { failedAnswer, questionVersion } from "../decisions/decisionModel";
 import { type AppDatabase, openInMemoryDatabase } from "./db";
 import { type CorrectionDecisionInput, DecisionStore } from "./decisionStore";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "./inboxStore";
+import { GM_RECIPIENT, InboxStore } from "./inboxStore";
 
 /**
  * Intent: the approved correction-retention plan requires source-keyed result
@@ -36,7 +36,7 @@ function fixture() {
     at: 1_000,
     questionId: "correction",
     stateSha: createHash("sha256")
-      .update(JSON.stringify({ latest_captain_reply: "Keep the proposed scope unchanged." }))
+      .update(JSON.stringify({ latest_person_reply: "Keep the proposed scope unchanged." }))
       .digest("hex"),
     answer,
   };
@@ -89,22 +89,22 @@ describe("correction receipts in the existing decision ledger", () => {
     expect(() =>
       h.ledger.transaction(() => {
         h.ledger.recordCorrection(h.input);
-        h.inbox.enqueue(FIRSTMATE_RECIPIENT, "Review this candidate.", h.input.sourceKey);
+        h.inbox.enqueue(GM_RECIPIENT, "Review this candidate.", h.input.sourceKey);
         h.inbox.ack([inputId]);
         throw new Error("Stop before the transaction commits");
       }),
     ).toThrow("Stop before the transaction commits");
     expect(h.ledger.correction(h.input.sourceKey)).toBeUndefined();
     expect(h.inbox.get(inputId)).toBeDefined();
-    expect(h.inbox.allFor(FIRSTMATE_RECIPIENT)).toEqual([]);
+    expect(h.inbox.allFor(GM_RECIPIENT)).toEqual([]);
 
     h.ledger.transaction(() => {
       h.ledger.recordCorrection(h.input);
-      h.inbox.enqueue(FIRSTMATE_RECIPIENT, "Review this candidate.", h.input.sourceKey);
+      h.inbox.enqueue(GM_RECIPIENT, "Review this candidate.", h.input.sourceKey);
       h.inbox.ack([inputId]);
     });
     expect(h.ledger.correction(h.input.sourceKey)?.answer).toEqual(h.input.answer);
     expect(h.inbox.get(inputId)).toBeUndefined();
-    expect(h.inbox.allFor(FIRSTMATE_RECIPIENT)).toHaveLength(1);
+    expect(h.inbox.allFor(GM_RECIPIENT)).toHaveLength(1);
   });
 });

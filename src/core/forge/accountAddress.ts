@@ -1,7 +1,7 @@
 import { type CommitIdentity, commitIdentitySchema } from "@shared/forges";
 
 /**
- * The private commit address a host issues an account, the one a crew
+ * The private commit address a host issues an account, the one a studio
  * commit carries when neither Commits as nor Git's settings name anyone
  * (`docs/forge.md`, "Commit identity on a connection"). The host links a
  * commit under it to that account without making the account's own email

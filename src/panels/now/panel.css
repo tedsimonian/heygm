@@ -181,7 +181,7 @@
   text-transform: none;
   color: var(--fg-2);
 }
-/* A rest's sub-line under Working (INF-7344): quieter than a group's header,
+/* A rest's sub-line under Working: quieter than a group's header,
    lowercase, with a little air above so it parts the moving rows from the resting ones. */
 .subline {
   padding: 6px 6px 2px;
@@ -303,7 +303,7 @@
 }
 /* Rows whose records are open in the main stack: an
    accent-tinted surface and the title at full strength, and no border at
-   all - the captain's call on the pane prototype. */
+   all - the person's call on the pane prototype. */
 [data-now-row][data-now-selected] {
   background: var(--accent-dim);
 }
@@ -313,8 +313,8 @@
 [data-now-row][data-now-selected] .key {
   color: var(--fg-2);
 }
-/* A row and its controls: a backlog row's Start (INF-1663), then every
-   row's pin (INF-3127). They sit over the row's right end, beside the row
+/* A row and its controls: a backlog row's Start, then every
+   row's pin. They sit over the row's right end, beside the row
    rather than in it, so the row stays one button and nothing moves on rest.
    They show while the pointer rests on the row or a control, or the
    keyboard's focus is on either. They draw no surface of their own: the
@@ -337,7 +337,7 @@
     #000 calc(var(--now-start-w, 0px) + 18px)
   );
 }
-/* A task with parts (INF-3823's plan): its finished parts and all of them
+/* A task with parts (a plan): its finished parts and all of them
    in mono, then the panel's own chevron where rows list under it, at the
    row's end on its first line, always shown. The row keeps its words
    clear of it (`--now-fold-w`), and its Start and pin sit before it. */
@@ -379,7 +379,7 @@
 }
 /* A collapsed task's bar: one segment per part, in the row marks' colors -
    finished, working now, waiting on you, not finished - 3px under its title. */
-/* Each segment is its part's rest target (INF-4147): its own width and half
+/* Each segment is its part's rest target: its own width and half
    of each gap, from 2px above the drawn bar down to the row's bottom edge.
    The bar's box reaches 5px into the row's padding and gives it back, so
    the row keeps its height; the drawn segment is each target's ::before. */

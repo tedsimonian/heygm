@@ -4,7 +4,7 @@
  * abstain and failure rates, and agreement against a hand-labelled sample of
  * the C5 corpus").
  *
- * The corpus is the `spawn_crewmate` calls recorded in the captain's own
+ * The corpus is the `spawn_helper` calls recorded in the person's own
  * dogfood sessions - the same facts C5 extracts, read straight off the
  * replay fixtures so the measurement is reproducible from the repository
  * with no live database. The labels are the hand-labelled sample beside it
@@ -76,7 +76,7 @@ type Spawn = {
   userWords: string;
   constraints?: string;
   provenance?: { kind: "task-excerpt" | "synthetic"; source: string };
-  /** A boundary case's hand lane: quick (read from what is here) or deep (INF-1430). */
+  /** A boundary case's hand lane: quick (read from what is here) or deep. */
   lane?: "quick" | "deep";
 };
 
@@ -116,7 +116,7 @@ function keyOf(title: string, goal: string, userWords: string): string {
 }
 
 /**
- * Every `spawn_crewmate` the recorded Firstmate sessions made, in order,
+ * Every `spawn_helper` the recorded GM sessions made, in order,
  * deduplicated by its words: a retried spawn of the same work is one piece
  * of work to classify, not two.
  */
@@ -124,7 +124,7 @@ export function readSpawnCorpus(fixturesDir: string): Spawn[] {
   const spawns: Spawn[] = [];
   const seen = new Set<string>();
   // Only the `-real` fixtures: they are the hand-scrub-reviewed exports of
-  // the captain's own evenings (`tests/fixtures/replay/README.md`). The
+  // the person's own evenings (`tests/fixtures/replay/README.md`). The
   // others are reconstructions built to exercise the F1-F9 mode tests, and
   // measuring a classifier against invented work would be measuring nothing.
   const fixtures = existsSync(fixturesDir)
@@ -137,7 +137,7 @@ export function readSpawnCorpus(fixturesDir: string): Spawn[] {
     // Both seats' sessions, through the one session reader: a
     // Claude-served session's spawns arrive as the Pi dialect's tool calls.
     const files = ["sessions", "claude"].flatMap((dir) =>
-      sessionFilesIn(join(fixturesDir, fixture, "firstmate", dir)),
+      sessionFilesIn(join(fixturesDir, fixture, "gm", dir)),
     );
     for (const file of files) {
       for (const entry of readSession(file).entries) {
@@ -193,7 +193,7 @@ function spawnCallsIn(entry: unknown): Record<string, unknown>[] {
   const calls: Record<string, unknown>[] = [];
   for (const part of message.content) {
     const typed = part as { type?: string; name?: string; arguments?: unknown };
-    if (typed.type !== "toolCall" || typed.name !== "spawn_crewmate") continue;
+    if (typed.type !== "toolCall" || typed.name !== "spawn_helper") continue;
     if (typed.arguments && typeof typed.arguments === "object") {
       calls.push(typed.arguments as Record<string, unknown>);
     }
@@ -236,7 +236,7 @@ export function score(rows: Scored[]): Record<string, unknown> {
   // What the disagreement COSTS. A kind that disagrees but routes to the
   // same tier changed nothing, and the two directions are not symmetric:
   // routing a cheap piece of work high wastes quota, while routing an
-  // expensive one low is the failure the captain would actually feel.
+  // expensive one low is the failure the person would actually feel.
   const tierAgreed = labelled.filter((row) => row.tier === row.labelTier);
   const under = labelled.filter(
     (row) => LADDER.indexOf(row.tier) < LADDER.indexOf(row.labelTier ?? row.tier),
@@ -265,7 +265,7 @@ export function score(rows: Scored[]): Record<string, unknown> {
     over_routed: over.length,
     label_tiers: tally(labelled.map((row) => row.labelTier ?? "?")),
     // The fast lane's bar reads these: how many quick and deep cases went
-    // to each tier (INF-1430 piece 1).
+    // to each tier.
     ...(rows.some((row) => row.lane)
       ? {
           lanes: Object.fromEntries(

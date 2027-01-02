@@ -2,9 +2,9 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-1879: Done answers a saved answer, the question's explicit ending answers it, and hiding does neither.
-/// INF-3108: that ending is Decline, the captain's answer no to every choice, so it closes as answered.
-/// INF-2553's intent owner must preserve that distinction after the conflict update.
+/// Done answers a saved answer, the question's explicit ending answers it, and hiding does neither.
+/// That ending is Decline, the person's answer no to every choice, so it closes as answered.
+/// An earlier task's intent owner must preserve that distinction after the conflict update.
 /// These pure folds use the existing home-shaped task-facts readings; the device journey owns the writes.
 struct CardLeaveIntentTests {
     private struct Fixture: Decodable {
@@ -46,7 +46,7 @@ struct CardLeaveIntentTests {
         #expect(ledger.isEmpty)
     }
 
-    @Test func aFailureIsNotEvidenceOfTheCaptainsDismiss() throws {
+    @Test func aFailureIsNotEvidenceOfThePersonsDismiss() throws {
         let before = try reading("working before its record answers")
         let failed = try reading("dropped after failing")
         #expect(PhoneIntentLedger.evidence(.finish(task: before.id, ending: .dismissQuestion), .task(failed)) == .void)

@@ -6,7 +6,7 @@ import { TaskProtocol } from "./taskProtocol";
 import { TaskService } from "./taskService";
 import { taskWaitsOf } from "./taskWaits";
 
-// INF-2197 item 3 / INF-2215: all standing waits, no inferred deadlines or historical declarations.
+// All standing waits, no inferred deadlines or historical declarations.
 describe("approved desktop task wait projection", () => {
   it("keeps simultaneous current watches, a held dependency and an owned job with their own events", () => {
     const db = openInMemoryDatabase();
@@ -88,8 +88,8 @@ describe("approved desktop task wait projection", () => {
         facts: { job: true, timerOwned: false },
       });
       expect(job).toEqual([{ id: "job", kind: "job", label: "Background work" }]);
-      tasks.placement.setGate("work", { kind: "captain" });
-      seedDelivery(tasks, "work", { captainWait: { at: 1000000, reason: "Review the build" } });
+      tasks.placement.setGate("work", { kind: "person" });
+      seedDelivery(tasks, "work", { personWait: { at: 1000000, reason: "Review the build" } });
       const active = taskWaitsOf({
         record: mustTask(tasks, "work"),
         holding: [],
@@ -103,7 +103,7 @@ describe("approved desktop task wait projection", () => {
         holding: [],
         since: {},
         decision: false,
-        posture: { state: "idle", reason: "captain" },
+        posture: { state: "idle", reason: "person" },
       });
       expect(paused.map((wait) => wait.kind)).toEqual(["decision"]);
       tasks.close("work", { status: "done", reason: "finished", actor: "host" });
@@ -131,16 +131,16 @@ describe("approved desktop task wait projection", () => {
         ["start", { kind: "start", at: 1300000 }],
         ["backlog", undefined],
       ]);
-      // INF-2215 retains each source's recorded-since time, never a creation-time guess.
+      // An earlier task retains each source's recorded-since time, never a creation-time guess.
       expect(project().find((wait) => wait.kind === "backlog")?.since).toBeUndefined();
       now = 1_010_000;
-      expect(tasks.starts.setQueued("work", "queue-task", { actor: "captain" })).toEqual({
+      expect(tasks.starts.setQueued("work", "queue-task", { actor: "person" })).toEqual({
         ok: true,
         changed: true,
       });
       const policyAt = 1_020_000;
       now = policyAt;
-      expect(tasks.starts.setQueued("work", "unqueue-task", { actor: "captain" })).toEqual({
+      expect(tasks.starts.setQueued("work", "unqueue-task", { actor: "person" })).toEqual({
         ok: true,
         changed: true,
       });
@@ -152,7 +152,7 @@ describe("approved desktop task wait projection", () => {
         text: "The build continues.",
         declared: { checkBack: { minutes: 5, waitingFor: "Website build" } },
       });
-      tasks.starts.setQueued("parked", "unqueue-task", { actor: "captain" });
+      tasks.starts.setQueued("parked", "unqueue-task", { actor: "person" });
       const parked = taskWaitsOf({
         record: mustTask(tasks, "parked"),
         holding: [],
@@ -168,7 +168,7 @@ describe("approved desktop task wait projection", () => {
   });
 });
 
-// The captain's ask to rename the premium level to on demand: the gate keeps its saved ref,
+// The person's ask to rename the premium level to on demand: the gate keeps its saved ref,
 // bucket:premium, and the record's wait names the level on demand.
 it("names a level gate's wait by the level's word, never its saved value", () => {
   const db = openInMemoryDatabase();
@@ -199,7 +199,7 @@ it("names a level gate's wait by the level's word, never its saved value", () =>
   }
 });
 
-// INF-2186 is the approved shared-read seam: adding waits must not introduce per-row reads.
+// An earlier task is the approved shared-read seam: adding waits must not introduce per-row reads.
 it("publishes fresh dependency waits from the cached graph and retains untouched row identities", () => {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, strict: true, now: () => 1_000_000 });
@@ -225,7 +225,7 @@ it("publishes fresh dependency waits from the cached graph and retains untouched
     });
     seedTask(tasks, { id: "work", title: "Publish website", status: "completed" });
     seedTask(tasks, { id: "other", title: "Read release notes", status: "completed" });
-    tasks.graph.link("owner", "work", "blocks", "crewmate", true);
+    tasks.graph.link("owner", "work", "blocks", "helper", true);
     const first = protocol.board();
     const kept = first.tasks.find((row) => row.id === "other");
     expect(first.tasks.find((row) => row.id === "work")?.waits?.[0]?.kind).toBe("dependency");
@@ -311,9 +311,9 @@ function mustTask(tasks: TaskService, id: string) {
   return record;
 }
 
-// #357: a stop the crew declared keeps started work in the backlog, and the board's
+// #357: a stop the studio declared keeps started work in the backlog, and the board's
 // tile, which shows the backlog wait's label, names who stopped it and why.
-it("names a crew stop on the backlog wait the board's tile shows", () => {
+it("names a studio stop on the backlog wait the board's tile shows", () => {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, strict: true, now: () => 1_000_000 });
   const protocol = new TaskProtocol({
@@ -330,11 +330,11 @@ it("names a crew stop on the backlog wait the board's tile shows", () => {
     seedTask(tasks, { id: "plain", title: "Read release notes", status: "idle" });
     const why = "CONTRIBUTING.md says a release workflow change waits for a maintainer";
     tasks.starts.setQueued("work", "unqueue-task", {
-      actor: "crewmate",
+      actor: "helper",
       reason: why,
-      stop: { by: "crewmate", why, until: "a maintainer replies" },
+      stop: { by: "helper", why, until: "a maintainer replies" },
     });
-    tasks.starts.setQueued("plain", "unqueue-task", { actor: "captain" });
+    tasks.starts.setQueued("plain", "unqueue-task", { actor: "person" });
     const backlog = (id: string) =>
       protocol
         .board()

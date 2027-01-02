@@ -11,7 +11,7 @@ import { openSize, openWindow } from "./window";
 
 /**
  * Focus stays on a repository just added to a project of one in Settings ->
- * Projects (INF-4378; tests/e2e/add-project.spec.ts's add-a-second-repository
+ * Projects (tests/e2e/add-project.spec.ts's add-a-second-repository
  * journey): the project's page chooses the new repository's tab and focuses
  * it. The add asks the app for three lists: the repositories and the
  * projects when the app says a repository was set up, and the projects once
@@ -30,8 +30,8 @@ test("a repository added to a project of one keeps focus when the repository lis
   // The app's own reading of the project once the new repository joined it.
   const home = await seededHome({ project: PROJECT, added: ADDED });
   const after = {
-    repos: home["inf:repos:list"] as RepoView[],
-    projects: home["inf:projects:list"] as ProjectView[],
+    repos: home["gm:repos:list"] as RepoView[],
+    projects: home["gm:projects:list"] as ProjectView[],
   };
   const added = after.repos.find((repo) => repo.name === ADDED);
   if (!added) throw new Error(`The seeded home lists no ${ADDED}`);
@@ -50,20 +50,20 @@ test("a repository added to a project of one keeps focus when the repository lis
   let holding = false;
   const repoLists: ReturnType<typeof held<RepoView[]>>[] = [];
   const projectLists: ReturnType<typeof held<ProjectView[]>>[] = [];
-  bridge.answer("inf:repos:list", () => {
+  bridge.answer("gm:repos:list", () => {
     if (!holding) return before.repos;
     const list = held<RepoView[]>();
     repoLists.push(list);
     return list.promise;
   });
-  bridge.answer("inf:projects:list", () => {
+  bridge.answer("gm:projects:list", () => {
     if (!holding) return before.projects;
     const list = held<ProjectView[]>();
     projectLists.push(list);
     return list.promise;
   });
   const setup = held<RepoSetupResult>();
-  bridge.answer("inf:repos:setup", () => setup.promise);
+  bridge.answer("gm:repos:setup", () => setup.promise);
 
   await openSize();
   await openWindow(bridge);
@@ -84,11 +84,11 @@ test("a repository added to a project of one keeps focus when the repository lis
   );
   holding = true;
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => bridge.requests("inf:repos:setup").length).toBe(1);
+  await expect.poll(() => bridge.requests("gm:repos:setup").length).toBe(1);
 
-  bridge.push("inf:event", {
+  bridge.push("gm:event", {
     type: "repo_setup",
-    actor: "captain",
+    actor: "person",
     repoId: added.id,
     name: added.name,
     path: added.path,

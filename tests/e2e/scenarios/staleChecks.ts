@@ -2,7 +2,7 @@ import { CHECK_OBSERVATIONS_LEAD } from "../../../src/core/orchestrator/delivery
 import { completionCardBody } from "../../helpers/completionCard";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import { type Scenario, SPAWN_PROMPT_MARKER } from "../mockProvider";
-import { contextRepos, findCrewTaskId, indexTaskId, sinceLastUser } from "../providerRequest";
+import { contextRepos, findStudioTaskId, indexTaskId, sinceLastUser } from "../providerRequest";
 
 /** A completion card whose checks change on GitHub after it went up. */
 export const STALE_CHECKS_MARKER = "exercise stale check strip";
@@ -11,11 +11,11 @@ export const STALE_CHECKS_REFUSAL = "Resource not accessible by integration";
 
 function staleChecksMove(
   body: string,
-  firstmate: boolean,
+  gm: boolean,
 ): { calls: ScriptedCall[] } | { text: string } | undefined {
   const { user, results } = sinceLastUser(body);
   if (
-    !firstmate &&
+    !gm &&
     (user.includes(CHECK_OBSERVATIONS_LEAD) || user.includes(STALE_CHECKS_REFUSAL)) &&
     body.includes(STALE_CHECKS_MARKER)
   ) {
@@ -27,7 +27,7 @@ function staleChecksMove(
             name: "report",
             args: {
               text: "The current check facts were refreshed; the merge offer remains on its card.",
-              waiting_on_captain: {
+              waiting_on_person: {
                 reason: "The existing merge choice is still on its card.",
               },
             },
@@ -39,16 +39,16 @@ function staleChecksMove(
   if (!user.includes(STALE_CHECKS_MARKER)) return undefined;
   const taskId =
     indexTaskId(body, `meterlab ${STALE_CHECKS_MARKER}`) ??
-    findCrewTaskId(body, STALE_CHECKS_MARKER) ??
+    findStudioTaskId(body, STALE_CHECKS_MARKER) ??
     "missing";
-  if (firstmate) {
+  if (gm) {
     if (user.includes(SPAWN_PROMPT_MARKER))
       return results.length
         ? { text: "Opened." }
         : {
             calls: [
               {
-                name: "spawn_crewmate",
+                name: "spawn_helper",
                 args: {
                   title: `meterlab ${STALE_CHECKS_MARKER}`,
                   goal: "Ship a change whose checks later fail",
@@ -65,7 +65,7 @@ function staleChecksMove(
     if (user.includes(`${STALE_CHECKS_MARKER} read`))
       return results.length
         ? { text: "Read the checks." }
-        : { calls: [{ name: "crew_status", args: { task_id: taskId } }] };
+        : { calls: [{ name: "studio_status", args: { task_id: taskId } }] };
     return { text: "Noted." };
   }
   if (!results.length) return { calls: [{ name: "check_change", args: {} }] };
@@ -101,7 +101,7 @@ function staleChecksMove(
           name: "report",
           args: {
             text: "The change passed its checks; the completion decision is up.",
-            waiting_on_captain: { reason: "the completion decision is up" },
+            waiting_on_person: { reason: "the completion decision is up" },
           },
         },
       ],
@@ -111,5 +111,5 @@ function staleChecksMove(
 
 export const staleChecks: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) =>
-    wantsStream ? staleChecksMove(body, isFirstmate) : undefined;
+  ({ body, isGm, wantsStream }) =>
+    wantsStream ? staleChecksMove(body, isGm) : undefined;

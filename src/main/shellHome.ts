@@ -1,9 +1,9 @@
-import type { FirstMates } from "@core/devices/firstMates";
+import type { Gms } from "@core/devices/gms";
 import { JoinedHome } from "@core/devices/joinedHome";
-import { workFromWindow } from "@core/helper/fromWindow";
 import { takeStopsLeftHere } from "@core/homeMove/leavingStops";
 import type { HomeHandOver } from "@core/homeMove/outgoing";
 import { HOME_MOVING, setAsideRecord, WAY_BACK_KEY } from "@core/homeMove/record";
+import { workFromWindow } from "@core/workMode/fromWindow";
 import { HERE } from "@shared/deviceNames";
 import { replayedPointing } from "@shared/events";
 import type { PushChannel } from "@shared/ipc";
@@ -14,13 +14,13 @@ import type { SwitchablePreferences } from "./shellLooks";
 import type { BesideMode, HomeMode, ShellOptions, ViewMode } from "./shellOptions";
 import { LocalWindow } from "./view/localWindow";
 
-/** What this computer's own first mate's start, stop and move read and change of the shell (`Shell`). */
+/** What this computer's own GM's start, stop and move read and change of the shell (`Shell`). */
 export type ShellHomeHost = {
   mode: HomeMode | ViewMode | BesideMode | null;
   readonly attendance: Attendance | null;
   preferences: SwitchablePreferences;
   now: () => number;
-  firstMates: FirstMates;
+  gms: Gms;
   ownPush: (channel: PushChannel, payload: unknown) => void;
   readAgainHere: () => void;
   linkBackHere: () => void;
@@ -28,16 +28,16 @@ export type ShellHomeHost = {
 };
 
 /**
- * This computer's own first mate (docs/view.md, "The window on the first
- * mate's own computer"; docs/devices.md, "Moving the first mate"): its start,
+ * This computer's own GM (docs/view.md, "The window on the
+ * GM's own computer"; docs/devices.md, "Moving the GM"): its start,
  * with the window over its local door, its stop, beside a command too, and
  * its move to another computer. The shell keeps what this app is; this sets
- * it as the first mate here starts and stops.
+ * it as the GM here starts and stops.
  */
 export class ShellHome {
   private coreStarted = false;
   /**
-   * This computer's own first mate while it starts: a home that hears it was
+   * This computer's own GM while it starts: a home that hears it was
    * taken over as it starts steps down only once it holds its core, so its
    * record goes aside and its core stops.
    */
@@ -69,7 +69,7 @@ export class ShellHome {
       onHomeMoved: (handOver) => void this.homeMoved(handOver),
     });
     const connection = this.options.startConnection(core);
-    // This computer's window is a view of its first mate like any other
+    // This computer's window is a view of its GM like any other
     // (docs/view.md): its requests and pushes go over the connection,
     // through the local door, once the door is open.
     const door = this.options.localDoor?.(core);
@@ -90,16 +90,14 @@ export class ShellHome {
             if (!replayedPointing(channel, payload, replayed)) this.host.ownPush(channel, payload);
           },
           ...(this.options.keyReminders ? { keyReminders: this.options.keyReminders } : {}),
-          // A gap the first mate could not replay: the window reads everything again.
+          // A gap the GM could not replay: the window reads everything again.
           onReload: () => this.host.readAgainHere(),
           // A drop the link dialed through: the window asks its one-time reads again.
           onBack: () => this.host.linkBackHere(),
           // A door that no longer takes its key: the window asks directly, and reads again.
           onLost: () => {
             if (this.host.mode?.kind !== "home" || this.host.mode.window !== opened) return;
-            console.warn(
-              "[shell] the local door refused the window; it asks its first mate directly",
-            );
+            console.warn("[shell] the local door refused the window; it asks its GM directly");
             opened.close();
             this.host.mode.window = null;
             goDirect();
@@ -111,29 +109,26 @@ export class ShellHome {
         if (opened.inReach()) window = opened;
         else {
           console.warn(
-            "[shell] the window could not reach its first mate through the local door; it asks directly",
+            "[shell] the window could not reach its GM through the local door; it asks directly",
           );
           opened.close();
         }
-      } else
-        console.warn(
-          "[shell] the local door did not open; the window asks its first mate directly",
-        );
+      } else console.warn("[shell] the local door did not open; the window asks its GM directly");
     }
     if (!window) goDirect();
     const detach = () => {
       direct?.();
       direct = null;
     };
-    // The core reaches the computers that run work through it (docs/helper.md),
+    // The core reaches the computers that run work through it (docs/work-mode.md),
     // each one the connection welcomed while the window opened included.
     const unreach = core.services.workDevices.attach(connection);
     const stopSsh = followHomeNetwork(core.services);
-    // The first mate in this program hears whether someone is at this
-    // computer from its own reading, and tells it when the captain acts on a phone.
+    // The GM in this program hears whether someone is at this
+    // computer from its own reading, and tells it when the person acts on a phone.
     const stopHearingPhone = this.host.attendance
       ? core.events.subscribe((channel) => {
-          if (channel === "inf:window:captain-on-phone") this.host.attendance?.phoneActed();
+          if (channel === "gm:window:person-on-phone") this.host.attendance?.phoneActed();
         })
       : () => {};
     this.host.mode = {
@@ -154,11 +149,11 @@ export class ShellHome {
   }
 
   /**
-   * Back to this Mac's own Firstmate after controlling another: in place
+   * Back to this Mac's own GM after controlling another: in place
    * when this process never ran its core, otherwise in a new process. A
    * window opened beside a command starts a new process too: its browser
    * profile is not the data folder (`windowProfileDir`), so a core started
-   * here would be an empty first mate, and the next launch starts the
+   * here would be an empty GM, and the next launch starts the
    * command again (docs/run.md, "The window starts it").
    */
   async becomeHomeAgain(): Promise<void> {
@@ -176,13 +171,13 @@ export class ShellHome {
   }
 
   /**
-   * The first mate moved to another computer (docs/devices.md, "Moving the
-   * first mate"): it stops here, its record goes aside where nothing opens
+   * The GM moved to another computer (docs/devices.md, "Moving the
+   * GM"): it stops here, its record goes aside where nothing opens
    * it again, and this computer opens as a window of the new home with the
    * grant handed over. A move that failed after it stopped starts it again.
    */
   private async homeMoved(handOver: HomeHandOver | null): Promise<void> {
-    // Heard as the first mate here starts: it goes once this app holds it.
+    // Heard as the GM here starts: it goes once this app holds it.
     await this.homing;
     const end = (how: "moved" | "restart") => {
       this.host.mode = null;
@@ -196,7 +191,7 @@ export class ShellHome {
     }
     const userData = this.host.mode?.kind === "home" ? this.host.mode.core.paths.userData : null;
     await this.stopHome().catch((error: unknown) =>
-      console.warn(`[shell] the first mate did not stop cleanly: ${String(error)}`),
+      console.warn(`[shell] the GM did not stop cleanly: ${String(error)}`),
     );
     const work = this.options.work;
     let aside: string | null = null;
@@ -206,7 +201,7 @@ export class ShellHome {
       console.warn(`[shell] could not set the moved record aside: ${String(error)}`);
     }
     // A move leaves each task's stops here for this computer's work to run
-    // (docs/leftover-programs.md, "A first mate's move"); the copy a
+    // (docs/leftover-programs.md, "A GM's move"); the copy a
     // takeover started from carried them, so a step-down leaves them aside.
     if (aside && work && !handOver.steppedDown)
       await takeStopsLeftHere(aside, work.dataDir, (line) => console.warn(`[shell] ${line}`)).catch(
@@ -216,7 +211,7 @@ export class ShellHome {
           ),
       );
     const joinedAt = this.host.now();
-    this.host.firstMates.joinAsTop(handOver.grant, joinedAt, handOver.name);
+    this.host.gms.joinAsTop(handOver.grant, joinedAt, handOver.name);
     this.options.joined.keepHomeNumber(handOver.homeNumber);
     if (handOver.steppedDown) this.options.joined.keepSteppedDown(handOver.steppedDown);
     // It stays a computer that runs work: its work keeps the same grant and
@@ -234,7 +229,7 @@ export class ShellHome {
       });
       if (outcome === "running" || outcome === "at-login" || outcome === "none")
         new JoinedHome(work.dataDir, () => {}).keepHomeNumber(handOver.homeNumber);
-      else console.warn(`[shell] ${HERE.this}'s work for the moved first mate: ${outcome}`);
+      else console.warn(`[shell] ${HERE.this}'s work for the moved GM: ${outcome}`);
     }
     end("moved");
   }

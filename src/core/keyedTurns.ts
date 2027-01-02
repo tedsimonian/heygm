@@ -3,7 +3,7 @@
  * everything queued under its key settles, whether that settled or failed,
  * so one failure never holds the key's later work. The home and a computer
  * that runs work keep their working-copy steps and a task's files sent in
- * pieces with it (docs/helper.md, "A new feature").
+ * pieces with it (docs/work-mode.md, "A new feature").
  */
 export class KeyedTurns {
   private readonly chains = new Map<string, Promise<unknown>>();

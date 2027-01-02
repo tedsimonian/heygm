@@ -32,10 +32,10 @@ import {
 import { starterFor } from "./starters";
 import { pressKey } from "./windowKeys";
 
-// INF-1714, the captain's pick A: the full task record explains why its
-// crewmate got its model under Why this model, and the hover summary shows
-// none of it; INF-11730 draws it as kind, then difficulty, then model, the
-// sentence it replaced kept as the drawing's accessible name. The readings are INF-1680's
+// The person's pick A: the full task record explains why its
+// helper got its model under Why this model, and the hover summary shows
+// none of it; an earlier task draws it as kind, then difficulty, then model, the
+// sentence it replaced kept as the drawing's accessible name. The readings are an earlier task's
 // recorded burst: Claude at 20% and Codex at 4%, both projected to run out
 // before reset; the acceptance is that Claude wins.
 const HOUR = 3600_000;
@@ -130,8 +130,8 @@ function seedAccounts(userDataDir: string, fixtureDir: string, now: number): voi
   );
 }
 
-/** One crew start, routed by the real router over INF-1680's readings and dispatched. */
-function startCrewTask(userDataDir: string): string {
+/** One studio start, routed by the real router over an earlier task's readings and dispatched. */
+function startStudioTask(userDataDir: string): string {
   const models: CatalogModelView[] = [
     {
       provider: "codex",
@@ -175,7 +175,7 @@ function startCrewTask(userDataDir: string): string {
       },
       { placed: { work: [], samples: [], charges: {} } },
     );
-    // INF-1714's acceptance: the larger remaining allowance wins over a near-floor one.
+    // An earlier task's acceptance: the larger remaining allowance wins over a near-floor one.
     expect(routed?.choice).toEqual(CLAUDE);
     decisions.recordAccount({
       taskId: id,
@@ -192,7 +192,7 @@ function startCrewTask(userDataDir: string): string {
     tasks.starts.dispatch(id, {
       workspace: { repoDir: "", worktreeDir: "", branch: "" },
       accountId: CLAUDE_ACCOUNT,
-      assignee: "crewmate",
+      assignee: "helper",
       model: CLAUDE,
     });
     tasks.close(id, { status: "done", reason: "settled", actor: "host" });
@@ -210,7 +210,7 @@ async function openRecord(app: LaunchedApp, key: string): Promise<Locator> {
 }
 
 /**
- * Why this model as the record draws it (INF-11730, the captain's drawing A):
+ * Why this model as the record draws it (the person's drawing A):
  * open, its accessible name, the three steps in order with their values, and
  * each other model weighed. Read once the Model step has named the chosen
  * model, which loads after launch.
@@ -221,7 +221,7 @@ async function readWhy(why: Locator) {
     '[data-task-why-step="model"] [data-task-why-value] [data-task-why-name]',
   );
   await expect(model).not.toContainText(CLAUDE.id, { timeout: 20_000 });
-  // INF-2384: the chosen model must resolve to the catalog's friendly name,
+  // The chosen model must resolve to the catalog's friendly name,
   // not merely to any string that happens to omit the raw id.
   const name = CLAUDE_MODELS.find((each) => each.id === CLAUDE.id)?.name;
   expect(name).toBeDefined();
@@ -244,12 +244,12 @@ async function readWhy(why: Locator) {
   };
 }
 
-test("the task record explains why its crewmate got its model, and the hover summary does not", async () => {
+test("the task record explains why its helper got its model, and the hover summary does not", async () => {
   test.setTimeout(240_000);
   const userDataDir = scratchDir("heygm-model-why-");
   const fixtureDir = scratchDir("heygm-model-why-quota-");
   seedAccounts(userDataDir, fixtureDir, Date.now());
-  const taskId = startCrewTask(userDataDir);
+  const taskId = startStudioTask(userDataDir);
   const options = {
     withMockProvider: true,
     userDataDir,
@@ -265,7 +265,7 @@ test("the task record explains why its crewmate got its model, and the hover sum
   // Where a picture-taking run keeps its pictures; a gate run takes none.
   const evidence = process.env.HEYGM_MODEL_WHY_EVIDENCE;
   try {
-    // INF-2384: this is a connected-account journey. Prove its prerequisite
+    // This is a connected-account journey. Prove its prerequisite
     // through the app's own reads, before diagnosing a missing display name.
     const claude = await launched.page.evaluate(
       async ({ accountId, modelId }) => {
@@ -297,7 +297,7 @@ test("the task record explains why its crewmate got its model, and the hover sum
     await expandDock(launched.page, "now");
     await openGroup(launched.page, "landed");
     await restOnRow(launched.page, detail.key);
-    await expect(rowSummaryBody(launched.page)).toHaveAttribute("data-crew-summary", taskId);
+    await expect(rowSummaryBody(launched.page)).toHaveAttribute("data-studio-summary", taskId);
     await expect(taskFact(rowSummaryBody(launched.page), "model")).toBeVisible();
     await expect(taskFact(rowSummaryBody(launched.page), "why")).toHaveCount(0);
     if (evidence)

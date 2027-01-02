@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-2820 piece 2, the captain's approved plan: the phone's Filter offers the projects, counts and tail a Mac window's
+/// The person's approved plan: the phone's Filter offers the projects, counts and tail a Mac window's
 /// focus does. These replay the desktop's own reading of one board (`projectPillsOf`, `pillShown`, `heldFocus`,
 /// `waitingElsewhere`, `linesInFocus`, and piece 3's `holdsBack`), which scripts/generate-phone-scene.ts records.
 struct PhoneProjectFocusTests {
@@ -47,7 +47,7 @@ struct PhoneProjectFocusTests {
         #expect(PhoneProjectFocus.pills(mac.one).shown == mac.oneShown)
     }
 
-    /// INF-9261, the captain's "Split by color: ember counts crew working now, cyan the rest": each task reads working
+    /// The person's "Split by color: ember counts studio working now, cyan the rest": each task reads working
     /// now, idle or neither as the Mac's `workingLightOf` reads it.
     @Test func eachTaskCountsByItsRowMarkAsTheMacsDoes() throws {
         let mac = try fixture()
@@ -86,7 +86,7 @@ struct PhoneProjectFocusTests {
         }
     }
 
-    /// INF-2820 piece 3, the captain's "Held back until you pick their project or All projects, as on your Mac".
+    /// The person's "Held back until you pick their project or All projects, as on your Mac".
     @Test func theFocusHoldsBackTheMacsCards() throws {
         let mac = try fixture()
         for reading in mac.holds {
@@ -97,7 +97,7 @@ struct PhoneProjectFocusTests {
         }
     }
 
-    /// The captain's ask that a project focus scope the pending decisions (docs/project-focus.md): the Conversation's
+    /// The person's ask that a project focus scope the pending decisions (docs/project-focus.md): the Conversation's
     /// Waiting on you leaves out the cards the focus holds off Home.
     @Test func waitingOnYouLeavesOutTheCardsTheFocusHoldsBack() throws {
         let mac = try fixture()
@@ -109,7 +109,7 @@ struct PhoneProjectFocusTests {
         #expect(mac.holds.contains { !$0.held.isEmpty && $0.held.contains(where: every.contains) })
     }
 
-    /// INF-2820 piece 3: Home keeps the stack's order less the held cards; a card pointed at comes forward under the focus
+    /// Home keeps the stack's order less the held cards; a card pointed at comes forward under the focus
     /// it was pointed under, and a pick of another focus holds it again.
     @Test func homeLetsAPointedCardThroughUntilTheFocusChanges() throws {
         let mac = try fixture()
@@ -117,15 +117,15 @@ struct PhoneProjectFocusTests {
             PhoneProjectFocus.shown(mac.cards, focus: focus, board: mac.board, letThrough: through).map(\.id)
         }
         var through = PhoneProjectFocus.LetThrough()
-        #expect(shown("p-inf", through) == ["card-1", "card-fm", "card-99"])
+        #expect(shown("p-gm", through) == ["card-1", "card-gm", "card-99"])
         #expect(shown(nil, through) == mac.cards.map(\.id), "All projects shows every card")
-        through.point(at: "card-5", under: "p-inf")
-        #expect(shown("p-inf", through) == ["card-1", "card-5", "card-fm", "card-99"], "The pointed card comes back in its place")
-        #expect(shown("p-har", through) == ["card-5", "card-fm", "card-6", "card-99"], "Under another focus it lets nothing through")
+        through.point(at: "card-5", under: "p-gm")
+        #expect(shown("p-gm", through) == ["card-1", "card-5", "card-gm", "card-99"], "The pointed card comes back in its place")
+        #expect(shown("p-har", through) == ["card-5", "card-gm", "card-6", "card-99"], "Under another focus it lets nothing through")
         through.point(at: "card-1", under: "p-har")
-        through.point(at: "card-6", under: "p-inf")
-        #expect(shown("p-inf", through) == ["card-1", "card-fm", "card-6", "card-99"],
-                "Back on p-inf, card-5 pointed at before p-har is held again")
+        through.point(at: "card-6", under: "p-gm")
+        #expect(shown("p-gm", through) == ["card-1", "card-gm", "card-6", "card-99"],
+                "Back on p-gm, card-5 pointed at before p-har is held again")
         through.point(at: "card-7", under: nil)
         #expect(!through.lets("card-7", under: nil), "At All projects nothing needs letting through")
     }
@@ -134,12 +134,12 @@ struct PhoneProjectFocusTests {
         let defaults = try #require(UserDefaults(suiteName: "PhoneProjectFocusTests"))
         defaults.removePersistentDomain(forName: "PhoneProjectFocusTests")
         PhoneProjectFocus.save("p-har", computer: "pin-a", in: defaults)
-        PhoneProjectFocus.save("p-inf", computer: "pin-b", in: defaults)
+        PhoneProjectFocus.save("p-gm", computer: "pin-b", in: defaults)
         #expect(PhoneProjectFocus.saved(computer: "pin-a", in: defaults) == "p-har")
-        #expect(PhoneProjectFocus.saved(computer: "pin-b", in: defaults) == "p-inf")
+        #expect(PhoneProjectFocus.saved(computer: "pin-b", in: defaults) == "p-gm")
         PhoneProjectFocus.save(nil, computer: "pin-a", in: defaults)
         #expect(PhoneProjectFocus.saved(computer: "pin-a", in: defaults) == nil)
-        #expect(PhoneProjectFocus.saved(computer: "pin-b", in: defaults) == "p-inf")
+        #expect(PhoneProjectFocus.saved(computer: "pin-b", in: defaults) == "p-gm")
         defaults.removePersistentDomain(forName: "PhoneProjectFocusTests")
     }
 }

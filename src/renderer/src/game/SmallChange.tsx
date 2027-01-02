@@ -25,7 +25,7 @@ export function SmallChange({ answers }: { answers?: PathAnswers }) {
   };
   return (
     // biome-ignore lint/a11y/useSemanticElements: a fieldset would draw its own box in this row.
-    <div role="group" aria-label={m.gameSmallLabel()} className="fm-game-form">
+    <div role="group" aria-label={m.gameSmallLabel()} className="gm-game-form">
       <label htmlFor={field}>{m.gameSmallLabel()}</label>
       <TextBox
         id={field}
@@ -53,7 +53,7 @@ export function SmallChange({ answers }: { answers?: PathAnswers }) {
       >
         {m.gameSmallMake()}
       </Button>
-      <span id={`${field}-hint`} className="fm-game-small">
+      <span id={`${field}-hint`} className="gm-game-small">
         {m.gameSmallHint()}
       </span>
     </div>

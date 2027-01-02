@@ -11,11 +11,11 @@ import { RUN_WATCH_TICK_MS, type RunReading, RunWatcher } from "./runWatch";
 import type { TypedWake } from "./wakes";
 
 /**
- * INF-2149: a spent hourly allowance ended every run watch as unreadable and
- * woke its crewmate, though the run was still going. The watch now keeps
+ * A spent hourly allowance ended every run watch as unreadable and
+ * woke its helper, though the run was still going. The watch now keeps
  * standing and reads again at the reset GitHub named.
  */
-describe("RunWatcher on a spent allowance (INF-2149)", () => {
+describe("RunWatcher on a spent allowance", () => {
   it("keeps the watch standing, wakes no one, and reads again at GitHub's reset", async () => {
     const start = Date.parse("2026-11-01T00:36:45Z");
     const resetAt = Date.parse("2026-11-01T00:42:42Z");
@@ -60,7 +60,7 @@ describe("RunWatcher on a spent allowance (INF-2149)", () => {
         id: watch.runId,
         name: "phone",
         headSha: "c342747a2d8f3e8b1c6e4f0a9b7d5e3c1a2b4d6f",
-        branch: "fm/task-t1",
+        branch: "heygm/task-t1",
         attempt: 1,
         status: "completed",
         conclusion: "success",
@@ -76,15 +76,15 @@ describe("RunWatcher on a spent allowance (INF-2149)", () => {
 });
 
 /**
- * INF-2220: every run-watch read rewrote the task's whole delivery three
+ * Every run-watch read rewrote the task's whole delivery three
  * times - its checks, its failures and its watch, each its own write - and
  * each write saved the evidence again together with every permission
  * column, the history row and the turn's declarations, then moved the
- * board. A captain's 380 ms freeze sat in that write. An ordinary read now
+ * board. A person's 380 ms freeze sat in that write. An ordinary read now
  * commits once and saves only the evidence that moved: the read's own time
  * and when the next read is due.
  */
-describe("RunWatcher's ordinary read (INF-2220)", () => {
+describe("RunWatcher's ordinary read", () => {
   it("saves each read's time and next read once, leaving permissions, history and declarations unwritten", async () => {
     const start = Date.parse("2026-11-06T21:17:00Z");
     let now = start;
@@ -116,7 +116,7 @@ describe("RunWatcher's ordinary read (INF-2220)", () => {
         id: watch.runId,
         name: "journeys",
         headSha: "c4d0a220c089e1d83092fead988848b4fed1e80a",
-        branch: "fm/task-t1",
+        branch: "heygm/task-t1",
         attempt: 1,
         status: "in_progress",
         conclusion: null,
@@ -166,7 +166,7 @@ describe("RunWatcher's ordinary read (INF-2220)", () => {
 });
 
 /**
- * INF-4574 change 3: a crewmate watching a batch run it has no change in was
+ * An earlier task change 3: a helper watching a batch run it has no change in was
  * woken to diagnose a failure the batch's repair owns. The wake now carries
  * the batch the app knows the run checks, read only when a wake goes.
  */
@@ -198,7 +198,7 @@ describe("RunWatcher on a batch run", () => {
     const batch = {
       change: "#1766",
       head: run.headSha,
-      members: [{ task: "INF-4518", title: "Keep the feed's last line when a task closes" }],
+      members: [{ task: "HGM-4518", title: "Keep the feed's last line when a task closes" }],
       current: true,
     };
     const asked: string[] = [];
@@ -246,7 +246,7 @@ describe("RunWatcher while its run waits in its CI's queue", () => {
       id: runId,
       name: "journeys",
       headSha: "d749195a2d8f3e8b1c6e4f0a9b7d5e3c1a2b4d6f",
-      branch: "fm/task-t1",
+      branch: "heygm/task-t1",
       attempt: 1,
       status,
       conclusion,
@@ -350,7 +350,7 @@ describe("RunWatcher while its run waits in its CI's queue", () => {
 });
 
 /**
- * The captain's pick on INF-18127: a run a newer one replaced wakes nobody.
+ * The person's pick on an earlier task: a run a newer one replaced wakes nobody.
  * `runWatch.replaced.bounded.test.ts` holds which wakes go; these hold what
  * the newer run's wake says and when following ends.
  */
@@ -415,8 +415,8 @@ describe("RunWatcher once a newer run replaced its run", () => {
     };
   }
 
-  // The review of this change: a wake that a run is gone named only a run the crewmate never asked about.
-  it("names the run the crewmate asked about when the newer run cannot be read", async () => {
+  // The review of this change: a wake that a run is gone named only a run the helper never asked about.
+  it("names the run the helper asked about when the newer run cannot be read", async () => {
     const { steers, replace, remove, at } = setup();
     replace();
     await at(0);
@@ -426,7 +426,7 @@ describe("RunWatcher once a newer run replaced its run", () => {
     expect(steers[0]).toMatchObject({ facts: { outcome: "gone", runId: 2, replaced: 1 } });
   });
 
-  it("names the run the crewmate asked about, through every run between them", async () => {
+  it("names the run the helper asked about, through every run between them", async () => {
     const { steers, watches, look, replace, end, at } = setup();
     await at(0);
     replace();

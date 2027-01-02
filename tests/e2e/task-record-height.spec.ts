@@ -4,7 +4,6 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import type { PlanItem } from "../../src/shared/taskPlan";
 import { scratchDir } from "../helpers/scratchDirs";
-import { type CrewRouting, crewRoster } from "./crewRoster";
 import { cardBodySelector } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -21,14 +20,15 @@ import {
   showRecordTab,
 } from "./rails";
 import { stageAtRest } from "./stack";
+import { type StudioRouting, studioRoster } from "./studioRoster";
 import { pressKey } from "./windowKeys";
 
 /**
- * A task card opens tall enough to show what it holds (FI3-948). A crewmate
+ * A task card opens tall enough to show what it holds. A helper
  * with a Progress list and a fact strip pushes the record's lower part -
  * Goal and your words, Activity, Details - below the card's first height,
  * and the card still grows to show all of it, up to the cap every card
- * shares, without the captain scrolling it into view. Both plans fit under
+ * shares, without the person scrolling it into view. Both plans fit under
  * the cap of a 900px window, so nothing is left to scroll.
  */
 
@@ -43,14 +43,14 @@ const LONG_PLAN: PlanItem[] = [
   { label: "Check the published notes", short: "Notes", state: "next" },
   { label: "Tell the user the alpha is out", short: "Tell", state: "next" },
 ];
-const ROUTING: CrewRouting = {
-  shape: { kind: "fix", basis: "tall-crew-basis", basis_verified: true },
+const ROUTING: StudioRouting = {
+  shape: { kind: "fix", basis: "tall-studio-basis", basis_verified: true },
   rule: "R6",
   asked: "low",
   served: "low",
 };
 
-/** What of the shown record's body the captain cannot see without scrolling; empty when nothing. */
+/** What of the shown record's body the person cannot see without scrolling; empty when nothing. */
 async function unseen(page: Page): Promise<string[]> {
   const drawn = await recordFrame(page)
     .locator("body")
@@ -74,8 +74,8 @@ async function unseen(page: Page): Promise<string[]> {
 }
 
 test("a task card with a long Progress list opens to show all of it, without a scroll", async () => {
-  const fixture = await crewRoster(2, {
-    idPrefix: "tall-crew",
+  const fixture = await studioRoster(2, {
+    idPrefix: "tall-studio",
     title: (index) => (index === 0 ? "Cut the alpha in three steps" : "Cut the alpha in six steps"),
     note: () => "The alpha is running from the reviewed commit.",
     plan: (index) => (index === 0 ? PLAN : LONG_PLAN),
@@ -88,8 +88,8 @@ test("a task card with a long Progress list opens to show all of it, without a s
     await expandDock(page, "now");
     const board = await page.evaluate(() => window.heygm.tasks.board());
     for (const [id, plan] of [
-      ["tall-crew-0", PLAN],
-      ["tall-crew-1", LONG_PLAN],
+      ["tall-studio-0", PLAN],
+      ["tall-studio-1", LONG_PLAN],
     ] as const) {
       await test.step(`${plan.length} steps`, async () => {
         const key = board.tasks.find((task) => task.id === id)?.key;
@@ -119,15 +119,15 @@ test("a task card with a long Progress list opens to show all of it, without a s
 });
 
 /**
- * INF-510, the captain: "when i open a task record card, it will have layout
+ * The person: "when i open a task record card, it will have layout
  * shift in the first 1-2 seconds". A record opened on an empty stage appears
  * once, with its facts and its body drawn, and then holds its height: it is
  * not shown as an empty Loading card that grows and re-centres as the facts
  * and then the body frame arrive.
  */
 test("a task record opened on an empty stage keeps one height from its first visible frame", async () => {
-  const fixture = await crewRoster(1, {
-    idPrefix: "steady-crew",
+  const fixture = await studioRoster(1, {
+    idPrefix: "steady-studio",
     title: () => "Cut the alpha in six steps",
     note: () => "The alpha is running from the reviewed commit.",
     plan: () => LONG_PLAN,
@@ -139,13 +139,13 @@ test("a task record opened on an empty stage keeps one height from its first vis
     await resizeWindow(app.app, page, { width: 1280, height: 900 });
     await expandDock(page, "now");
     const board = await page.evaluate(() => window.heygm.tasks.board());
-    const key = board.tasks.find((task) => task.id === "steady-crew-0")?.key;
-    if (!key) throw new Error("The seeded task steady-crew-0 is missing");
+    const key = board.tasks.find((task) => task.id === "steady-studio-0")?.key;
+    if (!key) throw new Error("The seeded task steady-studio-0 is missing");
     // Every frame, the stage shell's laid-out height (the arrival's scale does
     // not touch it) and whether the shown entry is on screen. Its computed
     // opacity, not its inline style: the stage holds an unready entry at inline
-    // opacity 0, and an arrival animation would override that (INF-709: the
-    // captain saw the card "first shows ... didn't have full content drawn yet,
+    // opacity 0, and an arrival animation would override that (the
+    // person saw the card "first shows ... didn't have full content drawn yet,
     // then the card disappeard, then it shows up again fully filled").
     await page.evaluate(() => {
       const w = window as unknown as {
@@ -167,7 +167,7 @@ test("a task record opened on an empty stage keeps one height from its first vis
       requestAnimationFrame(tick);
     });
     await pressRow(page, key);
-    await expect(recordCard(page)).toHaveAttribute("data-task-record", "steady-crew-0");
+    await expect(recordCard(page)).toHaveAttribute("data-task-record", "steady-studio-0");
     await expect(
       recordFrame(page).locator('[data-record-section="details"] > summary'),
     ).toBeVisible();
@@ -189,7 +189,7 @@ test("a task record opened on an empty stage keeps one height from its first vis
 });
 
 /**
- * INF-11731, the captain's "double scroll bars bug": a task's Activity
+ * The person's "double scroll bars bug": a task's Activity
  * longer than the window showed two scroll bars side by side, the card's and
  * one inside the record's body frame. A long Activity reads to its end in
  * the card's one scroller.

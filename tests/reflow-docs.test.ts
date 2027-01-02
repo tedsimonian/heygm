@@ -76,7 +76,7 @@ describe("one sentence per line", () => {
   });
 });
 
-// INF-17330: a line a change adds or edits under docs/ that is over 200 characters "is broken at its
+// A line a change adds or edits under docs/ that is over 200 characters "is broken at its
 // punctuation into lines that render exactly as before. It never asks for lines the change did not touch, and a merge
 // batch is not checked." Tables, code, headings and links stay as written.
 describe("a changed line over 200 characters", () => {

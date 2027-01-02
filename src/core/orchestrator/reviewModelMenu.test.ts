@@ -1,6 +1,6 @@
 /**
- * The model menu on Critique (INF-17040's plan, part review-model-menu;
- * docs/delivery-rigor.md, "Choosing the model that reviews"). The captain's
+ * The model menu on Critique (a plan, part review-model-menu;
+ * docs/delivery-rigor.md, "Choosing the model that reviews"). The person's
  * words: "i want these critique, advise and review carefully button to all
  * have a dropdown that can allow the user to specify what model to use".
  * The plan: the menu lists each level's pick and models where the run would
@@ -14,27 +14,27 @@ import * as m from "@shared/i18n/messages.generated";
 import { isPlanCritique, PLAN_CRITIQUE_ACTION } from "@shared/planCritique";
 import type { ReviewModelPick } from "@shared/reviewModels";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import { initOverflowDir } from "../overflow";
 import { seedProject } from "../workspace/seedProject";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 initOverflowDir(scratchDir("review-model-menu-overflow-"));
 
 /** The planner's model, which routing also gives each level's Auto. */
-const PLANNER = { provider: "fm-mock", id: "mock-1" };
+const PLANNER = { provider: "gm-mock", id: "mock-1" };
 /** Another model placed at Hard that can take the critique. */
-const OTHER = { provider: "fm-mock", id: "other-1" };
+const OTHER = { provider: "gm-mock", id: "other-1" };
 /** A model placed at Hard whose allowance is spent. */
-const SPENT = { provider: "fm-mock", id: "spent-1" };
+const SPENT = { provider: "gm-mock", id: "spent-1" };
 
 const PLAN = {
   id: "meter-plan",
@@ -47,11 +47,11 @@ const PLAN = {
 };
 
 async function planned() {
-  const planner = fakeCrewmate();
+  const planner = fakeHelper();
   const decided: { override_model_id?: string; level_ask?: string }[] = [];
   const reviewerPick = vi.fn(async () => undefined);
   const h = setup(planner, {
-    crewmates: [fakeCrewmate()],
+    helpers: [fakeHelper()],
     routedModel: PLANNER,
     onRouteDecide: ({ shape }) => decided.push(shape),
     movePick: () => PLANNER,
@@ -105,7 +105,7 @@ describe("Critique's model menu", () => {
   it("lists each level's Auto and models, the planner's tagged and a spent one with why", async () => {
     const h = await planned();
     const read = await h.supervisor.cardActions.reviewModels.read(h.cardId(), PLAN_CRITIQUE_ACTION);
-    const auto = { key: "fm-mock/mock-1", name: "mock-1" };
+    const auto = { key: "gm-mock/mock-1", name: "mock-1" };
     expect(read).toEqual({
       ok: true,
       levels: [
@@ -114,14 +114,14 @@ describe("Critique's model menu", () => {
           level: "high",
           auto,
           models: [
-            { key: "fm-mock/other-1", name: "other-1", provider: "fm-mock" },
-            { key: "fm-mock/spent-1", name: "spent-1", provider: "fm-mock", miss: "spent" },
+            { key: "gm-mock/other-1", name: "other-1", provider: "gm-mock" },
+            { key: "gm-mock/spent-1", name: "spent-1", provider: "gm-mock", miss: "spent" },
           ],
         },
         {
           level: "medium",
           auto,
-          models: [{ key: "fm-mock/mock-1", name: "mock-1", provider: "fm-mock", tag: "planned" }],
+          models: [{ key: "gm-mock/mock-1", name: "mock-1", provider: "gm-mock", tag: "planned" }],
         },
         { level: "low", auto, models: [] },
       ],
@@ -139,10 +139,10 @@ describe("Critique's model menu", () => {
   // The stand-in router serves one model, so the pick names it: the claim is that the pick is pinned.
   it("critiques on a picked model, pinned by name, with no reviewer question", async () => {
     const h = await planned();
-    await h.press({ model: "fm-mock/mock-1" });
+    await h.press({ model: "gm-mock/mock-1" });
     expect(h.critiques()).toHaveLength(1);
-    expect(h.critiques()[0]?.shape?.override_model_id).toBe("fm-mock/mock-1");
-    expect(h.decided.at(-1)?.override_model_id).toBe("fm-mock/mock-1");
+    expect(h.critiques()[0]?.shape?.override_model_id).toBe("gm-mock/mock-1");
+    expect(h.decided.at(-1)?.override_model_id).toBe("gm-mock/mock-1");
     expect(h.reviewerPick).not.toHaveBeenCalled();
     expect(h.tasks.get(h.taskId)?.delivery?.planCritique?.run).toMatchObject({
       state: "running",
@@ -160,7 +160,7 @@ describe("Critique's model menu", () => {
 
   it("starts nothing on a picked model that cannot take the run, and the line says why", async () => {
     const h = await planned();
-    await h.press({ model: "fm-mock/spent-1" });
+    await h.press({ model: "gm-mock/spent-1" });
     expect(h.critiques()).toEqual([]);
     expect(h.tasks.get(h.taskId)?.delivery?.planCritique?.run).toMatchObject({
       state: "not-run",
@@ -187,7 +187,7 @@ describe("Critique's model menu", () => {
   // lists; the line still names it as the button did, not by its key.
   it("names a picked model the menu no longer lists by its name on the line", async () => {
     const h = await planned();
-    await h.press({ model: "fm-mock/gone-1" });
+    await h.press({ model: "gm-mock/gone-1" });
     expect(h.critiques()).toEqual([]);
     expect(h.tasks.get(h.taskId)?.delivery?.planCritique?.run).toMatchObject({
       state: "not-run",

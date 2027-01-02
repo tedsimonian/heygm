@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { keyedSearch, keyedServiceUrl } from "./keyedSearch";
 
 /**
- * INF-10079's approved plan, part 4: Brave Search and Exa with the person's
+ * An approved plan, part 4: Brave Search and Exa with the person's
  * own key, each with its request, errors and limit answers typed per
  * service. The stand-ins are local HTTP servers answering in the shapes each
  * service's API documents (Brave's Web Search API, Exa's `/search`).

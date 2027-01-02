@@ -5,7 +5,7 @@ import { conditionalGets, KEPT_ANSWER_MAX_BYTES } from "./conditionalGets";
 import { GitHubForge } from "./githubForge";
 
 /**
- * INF-2149: the fleet spent the sign-in's 5,000-call hourly allowance on
+ * The fleet spent the sign-in's 5,000-call hourly allowance on
  * the host's own timed reads, most of which found nothing changed. GitHub
  * answers a read sent with the last answer's ETag in `If-None-Match` with a
  * 304 that it does not count against the allowance. These tests run the
@@ -80,7 +80,7 @@ const SHA = "c342747a2d8f3e8b1c6e4f0a9b7d5e3c1a2b4d6f";
 const CHANGE = {
   number: 2151,
   url: "https://github.com/kunchenguid/heygm/pull/2151",
-  branch: "fm/task-7d851b8a",
+  branch: "heygm/task-7d851b8a",
   headSha: SHA,
 };
 
@@ -146,14 +146,14 @@ const DEFAULT_BRANCH_RUN = JSON.parse(
   readFileSync("tests/fixtures/forge/default-branch-workflow-run.json", "utf8"),
 ) as { id: number; run_number: number; head_sha: string };
 
-function forgeOver(fetcher: typeof fetch, token = "gho_captain") {
+function forgeOver(fetcher: typeof fetch, token = "gho_person") {
   return new GitHubForge(
     { kind: "github", host: "github.com", owner: "kunchenguid", name: "heygm", dir: "/r" },
     { token: async () => token, apiBaseUrl: "https://api.github.com", fetch: fetcher },
   );
 }
 
-describe("conditional GitHub reads (INF-2149)", () => {
+describe("conditional GitHub reads", () => {
   it("reads unchanged checks again for none of the hourly allowance, with the same result", async () => {
     const github = standInGitHub(answersFor("in_progress"));
     const reads = conditionalGets(github.fetcher as typeof fetch);
@@ -200,13 +200,13 @@ describe("conditional GitHub reads (INF-2149)", () => {
   it("never lends one sign-in's kept answer to another", async () => {
     const github = standInGitHub(answersFor("in_progress"));
     const reads = conditionalGets(github.fetcher as typeof fetch);
-    await forgeOver(reads, "gho_captain").api.call("GET", "/user");
+    await forgeOver(reads, "gho_person").api.call("GET", "/user");
     await forgeOver(reads, "gho_other").api.call("GET", "/user");
     expect(github.sent.map((request) => request.ifNoneMatch)).toEqual([null, null]);
     expect(github.state.charged).toBe(2);
   });
 
-  // INF-7539, from INF-7527's case: a check reading on a branch with a failed
+  // From an earlier task's case: a check reading on a branch with a failed
   // check also reads the default branch's checks, and once the default
   // branch's version had 77 or more workflow runs GitHub's answer listing
   // them outgrew one kept answer and the read never finished.

@@ -8,8 +8,8 @@ import type { TaskService } from "../tasks/taskService";
 /**
  * A takeover carries the review an earlier task passed, and the proof
  * accepted with it, when its committed version is the very commit that
- * review read (INF-6536 finding 3). The earlier tasks are the work it was
- * handed, the same lineage the captain's yeses carry through
+ * review read. The earlier tasks are the work it was
+ * handed, the same lineage the person's yeses carry through
  * (`sameWorkLineage`). Only the identical commit carries: a head one
  * commit past the reviewed one carries nothing, and needs its own review
  * as any new commit does. The pass keeps naming the task that earned it

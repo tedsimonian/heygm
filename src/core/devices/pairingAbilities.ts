@@ -21,7 +21,7 @@ import { namedToKeepCopy } from "../standby/named";
 import { ABILITIES_FILE, type AbilityRecord, abilitiesFileSchema } from "./pairingRecords";
 
 /**
- * What the captain allows each device on the list (docs/devices.md, "What a
+ * What the person allows each device on the list (docs/devices.md, "What a
  * computer can do"), kept in `abilities.json` beside the list: for each
  * device whose switches were ever changed, its true kind and both switches.
  * `DevicePairing` owns this and stays the one writer of the devices folder:
@@ -134,7 +134,7 @@ export class PairingAbilities {
   ): DeviceAbilities {
     const record = this.records.get(id);
     return abilitiesOf(
-      { ...device, ...(record?.ownFirstMate ? { ownFirstMate: true } : {}) },
+      { ...device, ...(record?.ownGm ? { ownGm: true } : {}) },
       this.choice(id, device.kind),
       allows,
     );
@@ -156,9 +156,9 @@ export class PairingAbilities {
 
   /**
    * Keeps a device's switches, or a mark it joined to control only beside a
-   * first mate of its own. Throws while the file cannot be read.
+   * GM of its own. Throws while the file cannot be read.
    */
-  keep(id: string, kind: DeviceKind, choice: AbilityChoice, ownFirstMate = false): void {
+  keep(id: string, kind: DeviceKind, choice: AbilityChoice, ownGm = false): void {
     if (this.unreadableFile) throw new Error("What each computer may do cannot be read.");
     const kept = this.records.get(id);
     const next = new Map(this.records);
@@ -166,7 +166,7 @@ export class PairingAbilities {
       kind,
       control: choice.control,
       work: choice.work,
-      ...(ownFirstMate || kept?.ownFirstMate ? { ownFirstMate: true } : {}),
+      ...(ownGm || kept?.ownGm ? { ownGm: true } : {}),
     });
     this.save(next);
   }

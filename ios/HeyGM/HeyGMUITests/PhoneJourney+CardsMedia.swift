@@ -3,7 +3,7 @@ import XCTest
 
 /// The cards-media part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-2125 direction C, the third cards test: pictures, a recording, a thread, a body's choice, out of reach and large type.
+    /// The third cards test: pictures, a recording, a thread, a body's choice, out of reach and large type.
     func testCardMediaAndBody() async throws {
         app.launchEnvironment["HEYGM_TEST_RETRIED_CARD_LAG"] = "3"
         // The check's simulators have no sound device, so a clip keeps its time on the app's stand-in clock.
@@ -12,11 +12,11 @@ extension PhoneJourney {
         try await verifyCardMediaAndBody()
     }
 
-    /// The captain's plan for sound in cards ("Sound clips", docs/card-authoring.md): a clip's Listen button in the body plays
+    /// The person's plan for sound in cards ("Sound clips", docs/card-authoring.md): a clip's Listen button in the body plays
     /// it in the strip under the body, only on that press; Pause and Play hold it and go on, and leaving the app pauses it.
     private func verifyCardSound() async throws {
         let strip = app.descendants(matching: .any).matching(identifier: "card-sound").firstMatch
-        XCTAssertFalse(strip.exists, "Nothing plays before the captain's press")
+        XCTAssertFalse(strip.exists, "Nothing plays before the person's press")
         let listen = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Listen,")).firstMatch
         XCTAssertTrue(listen.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(listen.label, "Listen, 20 seconds", "The button says the clip's length the home wrote")
@@ -54,7 +54,7 @@ extension PhoneJourney {
         let choice = try XCTUnwrap(fixture["choice"] as? String)
         let chart = try XCTUnwrap(fixture["conversation"] as? String)
         let note = try XCTUnwrap(fixture["note"] as? String)
-        // INF-1879: put the staged choice aside without discarding it or answering it.
+        // Put the staged choice aside without discarding it or answering it.
         showCard(choice)
         let reported = phoneFormCount(in: app, matching: #"1 to answer · 1 changed"#)
         XCTAssertTrue(reported.waitForPresence(timeout: 10), app.debugDescription)
@@ -63,7 +63,7 @@ extension PhoneJourney {
         XCTAssertFalse(app.alerts.firstMatch.exists, "Putting a card aside never asks to discard its staged settings")
 
         showCard(chart)
-        // INF-1062: with no bar under it, scrolling a long card leaves the message box where it is, in the column's width.
+        // With no bar under it, scrolling a long card leaves the message box where it is, in the column's width.
         // On an iPhone reading steps the bottom row aside, and a short drag back brings it again to that place and width
         // (docs/ios.md, "Reading a card nearly full screen"); the iPad keeps it standing.
         if phoneShownLayout(app) == .column {
@@ -82,7 +82,7 @@ extension PhoneJourney {
             XCTAssertEqual(composer.frame.minY, before.minY, accuracy: 1, "Scrolling a card does not move the message box")
             XCTAssertEqual(composer.frame.width, before.width, accuracy: 1, "Scrolling a card does not narrow the message box")
             verifyPhoneComposerBounds(app: app)
-            // INF-3460: the card arrives with its body drawn, so the swipe scrolls its head, and the minus with it, off the
+            // The card arrives with its body drawn, so the swipe scrolls its head, and the minus with it, off the
             // top; the message box is what this picture is about and stays on the screen.
             try await appearances("card-scrolled", showing: composer)
             // The steps below start from the card's top, as it stood before this swipe.
@@ -101,7 +101,7 @@ extension PhoneJourney {
         picture("picture-zoomed")
         _ = try await home("capture-stop")
         tapOnPhone(app.buttons["Done"])
-        // INF-1337: a finger held on the picture opens it too. WebKit can send a press it holds past its own press moment
+        // A finger held on the picture opens it too. WebKit can send a press it holds past its own press moment
         // no click, so before the fix a 1.5 s press could open no viewer.
         XCTAssertTrue(app.webViews["card-picture"].waitForAbsence(timeout: 10), app.debugDescription)
         reveal(pictureElement); waitForSteadyTarget(pictureElement)
@@ -112,7 +112,7 @@ extension PhoneJourney {
         waitForSteadyTarget(app.buttons["Done"])
         picture("picture-viewer-after-a-held-press")
         tapOnPhone(app.buttons["Done"])
-        // INF-3107 (the captain's Approve and build): a tapped diagram opens full screen, fitted; a double-tap shows it
+        // An earlier task (the person's Approve and build): a tapped diagram opens full screen, fitted; a double-tap shows it
         // at its own size where tapped and a second one fits it again; a swipe down while fitted closes it.
         let diagram = app.webViews.images["Harbour approach in three legs"].firstMatch
         XCTAssertTrue(diagram.waitForPresence(timeout: 10), app.debugDescription)
@@ -140,7 +140,7 @@ extension PhoneJourney {
                       "A second double-tap fits it again: \(across.label)")
         viewer.swipeDown()
         XCTAssertTrue(viewer.waitForAbsence(timeout: 10), "A swipe down while fitted closes the viewer")
-        // INF-3887 (the captain's pick: "Open the log on the phone too"): a proof log the card names by one line opens
+        // An earlier task (the person's pick: "Open the log on the phone too"): a proof log the card names by one line opens
         // in the phone's log reader, its text read from the computer, never written into the card.
         let logName = try XCTUnwrap(fixture["log"] as? String)
         let logLine = app.webViews.buttons[logName].firstMatch
@@ -181,7 +181,7 @@ extension PhoneJourney {
         let send = app.buttons["send-reply"]
         reveal(send); tapOnPhone(send)
         XCTAssertTrue(app.staticTexts["Keep the northern entrance clear."].waitForPresence(timeout: 10), app.debugDescription)
-        // The reply wakes the first mate, whose answer joins this card's thread a turn later. The count is read once that
+        // The reply wakes the GM, whose answer joins this card's thread a turn later. The count is read once that
         // answer is in, or an answer landing after the read leaves the thread one longer than the count.
         let back = app.descendants(matching: .any).matching(identifier: "card-back").firstMatch
         XCTAssertTrue(back.waitForPresence(timeout: 10), app.debugDescription)
@@ -191,9 +191,9 @@ extension PhoneJourney {
         let thread = try XCTUnwrap(replied["thread"] as? [String: Any])
         let sent = thread["messages"] as? [[String: Any]] ?? []
         XCTAssertTrue(sent.contains {
-            $0["who"] as? String == "captain" && $0["text"] as? String == "Keep the northern entrance clear."
+            $0["who"] as? String == "person" && $0["text"] as? String == "Keep the northern entrance clear."
         })
-        // INF-1919 (the captain's Approve and build): the send turns the card over to its thread, where the reply shows.
+        // An earlier task (the person's Approve and build): the send turns the card over to its thread, where the reply shows.
         XCTAssertEqual(app.staticTexts["thread-count"].label, "THREAD · \(sent.count)")
         picture("card-thread-sent")
         // Card turns it back; the face's latest line names the reply, and an answer that lands there lights it.
@@ -212,7 +212,7 @@ extension PhoneJourney {
         let answerLine = app.staticTexts.matching(NSPredicate(format: "label == %@", threadAnswer)).firstMatch
         XCTAssertTrue(answerLine.waitForPresence(timeout: 10), app.debugDescription)
         picture("card-thread")
-        // INF-7045's plan, part 2: the answer's https address is a link that a tap opens in the browser; its comma and
+        // A plan, part 2: the answer's https address is a link that a tap opens in the browser; its comma and
         // the older public http address stay words.
         let address = try XCTUnwrap(answered["threadAddress"] as? String)
         let link = back.links[address]
@@ -239,7 +239,7 @@ extension PhoneJourney {
         let atDisconnect = try await home("card-state", method: "GET")
         let bodyButton = app.webViews.buttons["Choose from the body"]
         reveal(bodyButton); tapOnPhone(bodyButton)
-        // INF-6677: the phone answers the body's choice out of reach with its refusal, so the tap reached the choice and
+        // The phone answers the body's choice out of reach with its refusal, so the tap reached the choice and
         // not the log button above it, whose open reader then took the tap made after reconnecting.
         let refused = app.staticTexts.matching(identifier: "card-notice")
             .matching(NSPredicate(format: "label == %@", "Test Mac mini is out of reach. Nothing will be sent later.")).firstMatch
@@ -248,9 +248,9 @@ extension PhoneJourney {
         _ = try await home("online")
         reach("Live", timeout: 20)
         let afterReconnect = try await home("card-state", method: "GET")
-        let writes: ([String: Any]) -> Int = { state in (state["calls"] as? [[String: Any]] ?? []).filter { $0["channel"] as? String == "inf:cards:act" }.count }
+        let writes: ([String: Any]) -> Int = { state in (state["calls"] as? [[String: Any]] ?? []).filter { $0["channel"] as? String == "gm:cards:act" }.count }
         XCTAssertEqual(writes(afterReconnect), writes(atDisconnect), "An offline body action is never replayed")
-        // INF-2553 (the captain: "the card leaves at the tap and the next card is up at once"): the body's choice
+        // An earlier task (the person: "the card leaves at the tap and the next card is up at once"): the body's choice
         // takes the card off Home while the computer still holds its request, so no second input can reach it.
         _ = try await home("hold-card-action")
         reveal(bodyButton); tapOnPhone(bodyButton)
@@ -263,22 +263,22 @@ extension PhoneJourney {
         XCTAssertEqual(writes(bodyChoice), writes(afterReconnect) + 1, "The choice sends one change")
         let bodyPast = try XCTUnwrap(bodyChoice["conversation"] as? [String: Any])
         XCTAssertEqual((bodyPast["ending"] as? [String: Any])?["actionId"] as? String, "body")
-        // The choice wakes the first mate; its turn ends before INF-1060 below reads the footer's reply button.
+        // The choice wakes the GM; its turn ends before an earlier task below reads the footer's reply button.
         _ = try await home("script-choice-heard")
         _ = try await home("show-body-past")
         XCTAssertTrue(app.staticTexts["Past"].waitForPresence(timeout: 10))
         XCTAssertEqual((bodyPast["ending"] as? [String: Any])?["by"] as? String, "frame")
         let pastWords = try XCTUnwrap(bodyChoice["conversationEnding"] as? String)
-        XCTAssertTrue(app.staticTexts["past-ending"].label.hasPrefix(pastWords), "A script's choice is not credited to the captain")
-        // INF-1879: photograph the past card's minus only once its body is drawn, not its incoming shell.
+        XCTAssertTrue(app.staticTexts["past-ending"].label.hasPrefix(pastWords), "A script's choice is not credited to the person")
+        // Photograph the past card's minus only once its body is drawn, not its incoming shell.
         showCard(chart)
         picture("past-body-choice")
         tapOnPhone(app.buttons["put-aside-card"])
         showCard(note)
-        // INF-2553 (the captain: "to its place in the stack, with a short notice where you are"): a close the
+        // An earlier task (the person: "to its place in the stack, with a short notice where you are"): a close the
         // computer refuses brings the card back where it was and says why on Home.
         let refusal = "This card changed on your computer. Look at it again."
-        _ = try await home("refuse-next-change", body: #"{"channel":"inf:cards:close","words":"\#(refusal)"}"#)
+        _ = try await home("refuse-next-change", body: #"{"channel":"gm:cards:close","words":"\#(refusal)"}"#)
         tapOnPhone(app.buttons["put-aside-card"])
         let notice = app.buttons["change-notice"]
         XCTAssertTrue(notice.waitForPresence(timeout: 10), app.debugDescription)
@@ -287,28 +287,28 @@ extension PhoneJourney {
         picture("card-close-refused")
         tapOnPhone(notice)
         XCTAssertTrue(notice.waitForAbsence(timeout: 10))
-        // INF-4241: of the four refusals this part read, it keeps the upright close above; where a refused close puts the
+        // Of the four refusals this part read, it keeps the upright close above; where a refused close puts the
         // card is PhoneIntentsTests' aRefusedCloseReturnsTheCardToItsPlace.
-        // INF-2794: the note's own Got it sits in the pinned row under the hairline and reads it; a press the
+        // The note's own Got it sits in the pinned row under the hairline and reads it; a press the
         // computer still holds has already taken the card off Home.
         let gotIt = app.buttons["note-done"]
         XCTAssertTrue(gotIt.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(gotIt.label, "Got it")
-        // INF-14163: a note's button takes no press until its body has drawn, here again after the refused close.
+        // A note's button takes no press until its body has drawn, here again after the refused close.
         waitUntilEnabled(gotIt)
         picture("note-got-it")
-        // INF-4241: a choice leaving at the tap, before the computer answers, is read once in this part, on the body's
+        // A choice leaving at the tap, before the computer answers, is read once in this part, on the body's
         // choice above, and on the merge part's note Done (testMergeCard).
         tapOnPhone(gotIt)
         XCTAssertTrue(cardHeading(note).waitForAbsence(timeout: 10), app.debugDescription)
         let closed = try await home("card-state", method: "GET")
         XCTAssertNotNil(closed["note"] as? [String: Any])
         XCTAssertEqual(closed["leaks"] as? Int, 0)
-        // INF-1060, the captain: "after cards are dismissed, it doesn't extend back". With the last card closed,
+        // The person: "after cards are dismissed, it doesn't extend back". With the last card closed,
         // the message box keeps its place and the column's width at the foot of Home.
         verifyPhoneComposerBounds(app: app)
         picture("cards-answered-and-closed")
-        // INF-1059, the captain's "why images couldn't render inline?": a picture card already in the stack when the
+        // The person's "why images couldn't render inline?": a picture card already in the stack when the
         // phone comes back is drawn from the first cards read while the board read is still out, so its picture is asked
         // before the computer is in reach. The phone asks for it once it is in reach, rather than keeping a broken box.
         // The home's offline answers once it has closed the phone's connection and refuses new ones until online, so
@@ -337,7 +337,7 @@ extension PhoneJourney {
         verifyPhoneComposerBounds(app: app)
         picture("cards-hero-dark")
         _ = try await home("appearance-light", budget: displayBudget)
-        // INF-944 item 5 with INF-945's pick: the Mac's row, pinned at the card's foot with no scrolling,
+        // An earlier task with an earlier task's pick: the Mac's row, pinned at the card's foot with no scrolling,
         // the default last at the right and every choice keeping a 44-point touch area.
         let keepChoice = app.buttons["card-action-keep"], waitChoice = app.buttons["card-action-wait"]
         XCTAssertTrue(waitForPhonePress(keepChoice), "The choices sit in view without scrolling")
@@ -352,8 +352,8 @@ extension PhoneJourney {
         // XCUI reports the 44-point area in fractions of a pixel, such as 43.99999999999994.
         XCTAssertGreaterThanOrEqual(keepChoice.frame.height.rounded(), 44)
         XCTAssertLessThan(keepChoice.frame.width, app.scrollViews["card-scroll"].frame.width / 2, "A choice keeps its own width")
-        // INF-944 item 3: a card minimized on the computer leaves the phone's stack.
-        // INF-1517, the captain's picks: Home keeps no Minimized menu; the card waits in Tasks under Waiting on you,
+        // A card minimized on the computer leaves the phone's stack.
+        // The person's picks: Home keeps no Minimized menu; the card waits in Tasks under Waiting on you,
         // in its own row since it has no task, and a tap brings it back on Home and on the computer.
         let heroTitle = try XCTUnwrap(hero["title"] as? String)
         _ = try await home("minimize-hero")
@@ -363,7 +363,7 @@ extension PhoneJourney {
         tab("Tasks")
         let restore = app.buttons.matching(identifier: "minimized-card").matching(NSPredicate(format: "label == %@", heroTitle)).firstMatch
         XCTAssertTrue(restore.waitForPresence(timeout: 10), app.debugDescription)
-        // INF-2928 piece 1: Waiting on you always shows its rows, so its header is a label, not a button, as on the Mac.
+        // Waiting on you always shows its rows, so its header is a label, not a button, as on the Mac.
         XCTAssertLessThan(app.staticTexts["group-waiting"].frame.minY, restore.frame.minY, "It is listed under Waiting on you")
         picture("tasks-minimized")
         tapOnPhone(restore)
@@ -372,7 +372,7 @@ extension PhoneJourney {
         let restored = try await home("hero-state", method: "GET")
         let restoredCard = try XCTUnwrap(restored["card"] as? [String: Any])
         XCTAssertNil(restoredCard["minimized"], "The phone brings it back on the computer too")
-        // INF-4241: the phone at the largest standard type is the join-read part's to read (testJoinAndRead).
+        // The phone at the largest standard type is the join-read part's to read (testJoinAndRead).
     }
 }
 

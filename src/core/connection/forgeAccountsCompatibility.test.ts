@@ -46,7 +46,7 @@ it("shows a view without the change each host's first account alone", async () =
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:forges:list") return view;
+      if (channel === "gm:forges:list") return view;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -61,12 +61,12 @@ it("shows a view without the change each host's first account alone", async () =
   const { key: _key, user: _user, ...firstAlone } = personal;
   const firstAccounts = { ...view, signIns: [firstAlone, gitlab] };
 
-  expect(olderView.parse(await older.invoke("inf:forges:list", []))).toEqual(firstAccounts);
-  expect(await current.invoke("inf:forges:list", [])).toEqual(view);
-  at.events.emit("inf:forges", view);
-  const pushed = await older.push((push) => push.channel === "inf:forges");
+  expect(olderView.parse(await older.invoke("gm:forges:list", []))).toEqual(firstAccounts);
+  expect(await current.invoke("gm:forges:list", [])).toEqual(view);
+  at.events.emit("gm:forges", view);
+  const pushed = await older.push((push) => push.channel === "gm:forges");
   expect(olderView.parse(pushed.payload)).toEqual(firstAccounts);
-  expect((await current.push((push) => push.channel === "inf:forges")).payload).toEqual(view);
+  expect((await current.push((push) => push.channel === "gm:forges")).payload).toEqual(view);
   await older.close();
   await current.close();
 });

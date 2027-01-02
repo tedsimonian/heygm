@@ -1,11 +1,11 @@
 /**
- * A start that loses its computer (INF-5142 part 4) and a task that branches
+ * A start that loses its computer and a task that branches
  * from work kept here starting on a computer that runs work (part 5). The
- * captain's words: "it shouldn't have required any user intervention". Each
- * case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts) with one stand-in computer that runs work,
+ * person's words: "it shouldn't have required any user intervention". Each
+ * case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts) with one stand-in computer that runs work,
  * whose connection drops where a case says, and reads the record, its
- * timeline and the first mate's wakes.
+ * timeline and the GM's wakes.
  */
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
@@ -21,23 +21,23 @@ import { describe, expect, it, vi } from "vitest";
 import { computerSelectors } from "../../../tests/helpers/accountSelectors";
 import { facts, reading } from "../../../tests/helpers/automaticPlacementWorld";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
-  setup,
-  tick,
-} from "../../../tests/helpers/crewHarness";
-import {
   orderPolicyOnlyRoute,
   preparePolicyOnlyRoute,
 } from "../../../tests/helpers/policyOnlyRouting";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import {
+  fakeHelper,
+  fakeStudioTimersEachTest,
+  setup,
+  tick,
+} from "../../../tests/helpers/studioHarness";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
 import { AutomaticPlacement } from "../placed/automaticPlacement";
 import type { ComputerResourceFeed } from "../placed/computerResourceFeed";
-import type { CrewMachines } from "../placed/crewMachines";
 import { memoryUsedBytes } from "../placed/memoryUsed";
 import { PreparationUnknown } from "../placed/placedCopies";
+import type { StudioMachines } from "../placed/studioMachines";
 import type { WorkDevices } from "../placed/workDevices";
 import { LocalYesRefusal } from "../policy/localYes";
 import type { RoutePreview, Router } from "../routing/router";
@@ -50,7 +50,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const MACHINE = "875ece86-3e09-4c54-a108-15fafad9b31b";
 const NAME = "the Mac mini";
@@ -71,10 +71,10 @@ const preparationLost = () =>
 
 /**
  * The route each computer's routing answers for the task, the model the
- * stand-in crewmate opens on.
+ * stand-in helper opens on.
  */
 const mockRoute: RoutePreview = {
-  result: { choice: { provider: "fm-mock", id: "mock-1" }, bucket: "high", rule: "R8" },
+  result: { choice: { provider: "gm-mock", id: "mock-1" }, bucket: "high", rule: "R8" },
   reasons: [],
   preferenceRank: 0,
   requiresReasoningWait: false,
@@ -156,7 +156,7 @@ function comparingPlacement(
  * With `compared`, Automatic placement itself chooses between the Mac mini
  * and the Mac Studio (`comparingPlacement`) for a project held to Apple
  * silicon. A computer in `refusing` refuses to open the task's
- * conversation, as one whose person said Not now refuses `inf:session:open`
+ * conversation, as one whose person said Not now refuses `gm:session:open`
  * (docs/managed-policy.md, "A yes on this computer"); `opens` names each
  * computer asked to open one.
  */
@@ -167,14 +167,14 @@ async function placedTask(
     automatic?: boolean;
     compared?: boolean;
     liveSource?: boolean;
-    // Another branch the live source's crewmate committed on there.
+    // Another branch the live source's helper committed on there.
     checkedOutThere?: string;
-    // The captain asked for the strongest model, and only a lower one is served now.
+    // The person asked for the strongest model, and only a lower one is served now.
     premiumAsk?: boolean;
   } = {},
 ) {
-  const crew = fakeCrewmate();
-  const work = scratchDir("inf5142-worker-");
+  const studio = fakeHelper();
+  const work = scratchDir("hgm5142-worker-");
   const away = new Set<string>();
   const refusing = new Set<string>();
   const opens: string[] = [];
@@ -182,7 +182,7 @@ async function placedTask(
     id === SOURCE_MACHINE ? SOURCE_NAME : id === STUDIO ? STUDIO_NAME : NAME;
   const prepare = vi.fn(async (_machine: string, id: string) => ({
     cwd: work,
-    branch: `fm/task-${id}`,
+    branch: `heygm/task-${id}`,
   }));
   const sourceRef = vi.fn(
     async (_machine: string, task: string, _repo: string | null, source: string) =>
@@ -229,14 +229,14 @@ async function placedTask(
               state: "refused",
               computer: nameOf(machine),
             });
-          return crew;
+          return studio;
         },
       },
     }),
     sourceFile: async (_m: string, _id: string, name: string) => join(work, name),
     sourceRef,
     install: async () => ({ outcome: "skipped" }),
-  } as unknown as CrewMachines;
+  } as unknown as StudioMachines;
   let order = 0;
   let compared: AutomaticPlacement | undefined;
   const comparing = {
@@ -257,7 +257,7 @@ async function placedTask(
           physicalComputerId: "b".repeat(64),
           orderId: `order-${++order}`,
           demand: { cpu: 0.5, memoryBytes: 2 * 1024 ** 3 },
-          model: { provider: "fm-mock", id: "mock-1" },
+          model: { provider: "gm-mock", id: "mock-1" },
           acceptedFallback: false,
           requirements: { tools: [] },
           candidateCount: 1,
@@ -266,19 +266,19 @@ async function placedTask(
       );
       return {
         computerId: MACHINE,
-        routed: { choice: { provider: "fm-mock", id: "mock-1" }, bucket: "high", rule: "R8" },
+        routed: { choice: { provider: "gm-mock", id: "mock-1" }, bucket: "high", rule: "R8" },
       };
     },
     refusedThere: vi.fn(),
   } as unknown as Pick<AutomaticPlacement, "choose" | "refusedThere">;
   const automatic = options.compared ? comparing : standIn;
-  const h = setup(crew, {
+  const h = setup(studio, {
     machines,
     ...(options.automatic ? { automatic } : {}),
     ...(options.premiumAsk
       ? {
           routeResult: {
-            choice: { provider: "fm-mock", id: "mock-1" },
+            choice: { provider: "gm-mock", id: "mock-1" },
             bucket: "premium" as const,
             servedBucket: "high" as const,
             rule: "R0" as const,
@@ -286,7 +286,7 @@ async function placedTask(
         }
       : {}),
   });
-  const path = scratchDir("inf5142-repo-");
+  const path = scratchDir("hgm5142-repo-");
   execFileSync("git", ["-C", path, "init", "--initial-branch=main"], { stdio: "ignore" });
   // An origin makes the scratch project one a computer that runs work can take; no network call follows.
   execFileSync(
@@ -309,7 +309,7 @@ async function placedTask(
         prompt: "p",
         status: "completed",
         worktreeDir: "/kept/here",
-        branch: "fm/task-source",
+        branch: "heygm/task-source",
       })
     : undefined;
   const task = seedTask(h.tasks, {
@@ -336,16 +336,16 @@ async function placedTask(
       status: "completed",
       deviceId: SOURCE_MACHINE,
       worktreeDir: "/live/there",
-      branch: "fm/task-live",
+      branch: "heygm/task-live",
       shape: { kind: "chore", deliverable: "change" },
     });
     h.tasks.close(live.id, { status: "dropped", reason: "cancelled", actor: "host" });
-    h.tasks.graph.link(live.id, task.id, "replaced-by", "firstmate");
+    h.tasks.graph.link(live.id, task.id, "replaced-by", "gm");
   } else if (!options.automatic)
-    h.tasks.updateFields(task.id, { runsOn: { ask: MACHINE, words: NAME } }, "firstmate");
+    h.tasks.updateFields(task.id, { runsOn: { ask: MACHINE, words: NAME } }, "gm");
   return {
     ...h,
-    crew,
+    studio,
     prepare,
     sourceRef,
     bringBranchHome,
@@ -363,7 +363,7 @@ const failedWakes = (ops: string[]) => ops.filter((op) => op.includes("could not
 const heardOf = (ops: string[], taskId: string) => ops.filter((op) => op.includes(taskId));
 
 describe("a start that loses its computer", () => {
-  it("goes back in line without a word to the first mate, and starts by itself on the next sweep", async () => {
+  it("goes back in line without a word to the GM, and starts by itself on the next sweep", async () => {
     const h = await placedTask();
     h.prepare.mockRejectedValueOnce(new DeviceOutOfReachError(WENT));
     await h.supervisor.starts.dispatchQueuedTask(h.taskId);
@@ -383,11 +383,11 @@ describe("a start that loses its computer", () => {
     await tick();
     expect(h.tasks.get(h.taskId)?.status).toBe("active");
     expect(h.prepare).toHaveBeenCalledTimes(2);
-    expect(h.crew.promptCalls).toHaveLength(1);
+    expect(h.studio.promptCalls).toHaveLength(1);
     expect(heardOf(h.ops, h.taskId)).toEqual([]);
   });
 
-  it("tells the first mate once, naming the step, when it is lost twice at the same step", async () => {
+  it("tells the GM once, naming the step, when it is lost twice at the same step", async () => {
     const h = await placedTask();
     h.prepare.mockRejectedValue(new DeviceOutOfReachError(WENT));
     await h.supervisor.starts.dispatchQueuedTask(h.taskId);
@@ -425,7 +425,7 @@ describe("a start that loses its computer", () => {
     const h = await placedTask({ backlog: true });
     h.prepare.mockRejectedValueOnce(new DeviceOutOfReachError(WENT));
     await h.supervisor.starts.startQueuedNow(h.taskId, {
-      audience: "captain",
+      audience: "person",
       from: "task-card",
       direct: true,
     });
@@ -437,13 +437,13 @@ describe("a start that loses its computer", () => {
   });
 
   it("keeps a Start past the reasoning wait past it when it starts again", async () => {
-    // Run here, so this Mac's routing reads the captain's ask; its brief reads the other computer.
+    // Run here, so this Mac's routing reads the person's ask; its brief reads the other computer.
     const h = await placedTask({ premiumAsk: true, backlog: true, liveSource: true });
     h.bringBranchHome.mockRejectedValueOnce(new DeviceOutOfReachError(WENT));
-    // The captain's Start on a lower model than asked, through the first mate's start_now.
+    // The person's Start on a lower model than asked, through the GM's start_now.
     await h.supervisor.starts.startBehind(h.taskId, {
       ignoreAsk: true,
-      requested: { by: "captain", from: "task-card" },
+      requested: { by: "person", from: "task-card" },
     });
     expect(h.tasks.get(h.taskId)).toMatchObject({ status: "open", gate: null });
     await h.supervisor.starts.dispatchQueuedTask(h.taskId);
@@ -457,11 +457,7 @@ describe("a start that loses its computer", () => {
     h.prepare.mockRejectedValueOnce(new DeviceOutOfReachError(WENT));
     await h.supervisor.starts.dispatchQueuedTask(h.taskId);
     h.away.add(MACHINE);
-    h.tasks.updateFields(
-      h.taskId,
-      { runsOn: { ask: SOURCE_MACHINE, words: SOURCE_NAME } },
-      "firstmate",
-    );
+    h.tasks.updateFields(h.taskId, { runsOn: { ask: SOURCE_MACHINE, words: SOURCE_NAME } }, "gm");
     h.supervisor.placement.runsOnChanged(h.taskId);
     await h.supervisor.starts.dispatchQueuedTask(h.taskId);
     await tick();
@@ -477,7 +473,7 @@ describe("a start that loses its computer", () => {
 
   it("is not a loss when the computer answered with a refusal", async () => {
     const h = await placedTask();
-    h.prepare.mockRejectedValueOnce(new Error("a branch named 'fm/task-x' already exists"));
+    h.prepare.mockRejectedValueOnce(new Error("a branch named 'heygm/task-x' already exists"));
     await h.supervisor.starts.dispatchQueuedTask(h.taskId).catch(() => {});
     expect(h.tasks.get(h.taskId)?.startPolicy).toBe("on-request");
     expect(failedWakes(h.ops)).toHaveLength(1);
@@ -495,7 +491,7 @@ describe("a task that branches from work kept here", () => {
       repoId: h.repo.id,
       shape: { kind: "chore", deliverable: "change" },
     });
-    h.tasks.close(old.id, { status: "dropped", reason: "discarded", actor: "captain" });
+    h.tasks.close(old.id, { status: "dropped", reason: "discarded", actor: "person" });
     h.tasks.placement.markWorkspaceRemoved(old.id);
     const ref = `refs/heygm/kept/${old.id}`;
     h.tasks.note(old.id, "working copy removed; its work is saved", {
@@ -504,14 +500,14 @@ describe("a task that branches from work kept here", () => {
     });
     const fresh = h.tasks.starts.startAgain(old.id, {
       id: "new-chart",
-      actor: "captain",
+      actor: "person",
       shape: { kind: "chore", deliverable: "change" },
     });
-    h.tasks.updateFields(fresh.id, { runsOn: { ask: MACHINE, words: NAME } }, "firstmate");
+    h.tasks.updateFields(fresh.id, { runsOn: { ask: MACHINE, words: NAME } }, "gm");
     await h.supervisor.starts.dispatchQueuedTask(fresh.id);
     await tick();
     expect(h.sourceRef).toHaveBeenCalledExactlyOnceWith(MACHINE, fresh.id, h.repo.id, old.id, ref);
-    const brief = h.crew.promptCalls[0];
+    const brief = h.studio.promptCalls[0];
     expect(brief).toContain(`git reset --hard refs/heygm/sources/${fresh.id}-${old.id}`);
     expect(brief).toContain("never reset: stop and report");
   });
@@ -528,10 +524,10 @@ describe("a task that branches from work kept here", () => {
       h.taskId,
       h.repo.id,
       source.id,
-      "fm/task-source",
+      "heygm/task-source",
     );
     const carried = `refs/heygm/sources/${h.taskId}-${source.id}`;
-    expect(h.crew.promptCalls[0]).toContain(`git reset --hard ${carried}`);
+    expect(h.studio.promptCalls[0]).toContain(`git reset --hard ${carried}`);
   });
 
   it("is told nothing of that work when it starts on an approved version instead", async () => {
@@ -545,7 +541,7 @@ describe("a task that branches from work kept here", () => {
       record.id === h.taskId
         ? {
             task: { ...source, deviceId: MACHINE },
-            branch: "fm/task-approved",
+            branch: "heygm/task-approved",
             head: "a".repeat(40),
             carried: new Set<string>(),
           }
@@ -555,7 +551,7 @@ describe("a task that branches from work kept here", () => {
     await tick();
     expect(h.tasks.get(h.taskId)?.status).toBe("active");
     expect(h.sourceRef).not.toHaveBeenCalled();
-    expect(h.crew.promptCalls[0]).not.toContain("git reset --hard");
+    expect(h.studio.promptCalls[0]).not.toContain("git reset --hard");
   });
 
   it("goes back in line when the computer goes while the work is carried", async () => {
@@ -573,7 +569,7 @@ describe("a task that branches from work kept here", () => {
 });
 
 describe("a start Automatic placed that loses its computer", () => {
-  it("keeps its order through two losses at the same step, tells the first mate once, and Start reconciles that order", async () => {
+  it("keeps its order through two losses at the same step, tells the GM once, and Start reconciles that order", async () => {
     const h = await placedTask({ automatic: true });
     h.prepare.mockRejectedValueOnce(preparationLost());
     await h.supervisor.starts.dispatchQueuedTask(h.taskId);
@@ -600,7 +596,7 @@ describe("a start Automatic placed that loses its computer", () => {
     );
 
     await h.supervisor.starts.startQueuedNow(h.taskId, {
-      audience: "captain",
+      audience: "person",
       from: "task-card",
       direct: true,
     });
@@ -632,11 +628,11 @@ describe("a start Automatic placed that loses its computer", () => {
   it("keeps a delegated backlog Start's go when its computer is back before the start settles", async () => {
     const h = await placedTask({ automatic: true, backlog: true });
     h.prepare.mockRejectedValueOnce(preparationLost());
-    // The first mate's start_now on the captain's Start, run behind its answer;
+    // The GM's start_now on the person's Start, run behind its answer;
     // the computer is back in reach by the time it settles.
     await h.supervisor.starts.startBehind(h.taskId, {
       ignoreAsk: true,
-      requested: { by: "captain", from: "task-card" },
+      requested: { by: "person", from: "task-card" },
     });
     expect(h.tasks.get(h.taskId)).toMatchObject({
       status: "open",
@@ -653,8 +649,8 @@ describe("a start Automatic placed that loses its computer", () => {
 });
 
 /**
- * INF-16076's approved plan, part failed-start-frees-place: INF-15839 and
- * INF-15841 were refused before anything was prepared, yet Automatic's
+ * An approved plan, part failed-start-frees-place: An earlier task and
+ * an earlier task were refused before anything was prepared, yet Automatic's
  * choice outlived the failure, so Runs on and a move were both refused and
  * the next start was bound to the computer that refused it.
  */
@@ -669,12 +665,17 @@ describe("an Automatic start refused before it prepared anything", () => {
       status: "completed",
       deviceId: SOURCE_MACHINE,
       worktreeDir: "/base/there",
-      branch: "fm/task-base",
+      branch: "heygm/task-base",
     });
     // The part starts on that base's approved version, whose working copy is on the second computer.
     vi.spyOn(h.tasks.graph, "approvedBase").mockImplementation((record) =>
       record.id === h.taskId
-        ? { task: base, branch: "fm/task-base", head: "a".repeat(40), carried: new Set<string>() }
+        ? {
+            task: base,
+            branch: "heygm/task-base",
+            head: "a".repeat(40),
+            carried: new Set<string>(),
+          }
         : undefined,
     );
     await h.supervisor.starts.dispatchQueuedTask(h.taskId).catch(() => {});
@@ -688,37 +689,29 @@ describe("an Automatic start refused before it prepared anything", () => {
     expect(failed?.startNotice).toContain("whose working copy is on another computer");
     expect(h.prepare).not.toHaveBeenCalled();
 
-    const move = await h.supervisor.moves.requestComputerMove(
-      h.taskId,
-      SOURCE_MACHINE,
-      "firstmate",
-    );
+    const move = await h.supervisor.moves.requestComputerMove(h.taskId, SOURCE_MACHINE, "gm");
     expect(move.ok).toBe(false);
     expect(move.text).not.toContain("only started work moves");
     expect(move.text).toContain("has not started");
     expect(h.supervisor.placement.runsOnRefusal(h.taskId, SOURCE_MACHINE)).toBeUndefined();
-    h.tasks.updateFields(
-      h.taskId,
-      { runsOn: { ask: SOURCE_MACHINE, words: SOURCE_NAME } },
-      "firstmate",
-    );
+    h.tasks.updateFields(h.taskId, { runsOn: { ask: SOURCE_MACHINE, words: SOURCE_NAME } }, "gm");
     h.supervisor.placement.runsOnChanged(h.taskId);
     expect(h.tasks.get(h.taskId)?.deviceId).toBe(SOURCE_MACHINE);
   });
 });
 
 describe("a start whose brief reads from another computer", () => {
-  it("hands on the other branch the source's crewmate committed on there, brought home to the source's own ref for it (INF-6378)", async () => {
-    const h = await placedTask({ liveSource: true, checkedOutThere: "fm/task-live-dev" });
+  it("hands on the other branch the source's helper committed on there, brought home to the source's own ref for it", async () => {
+    const h = await placedTask({ liveSource: true, checkedOutThere: "heygm/task-live-dev" });
     await h.supervisor.starts.dispatchQueuedTask(h.taskId);
     await tick();
     expect(h.tasks.get(h.taskId)?.status).toBe("active");
-    expect(h.bringBranchHome).toHaveBeenCalledWith("5142dddd", true, "fm/task-live-dev");
-    const brief = h.crew.promptCalls[0] ?? "";
+    expect(h.bringBranchHome).toHaveBeenCalledWith("5142dddd", true, "heygm/task-live-dev");
+    const brief = h.studio.promptCalls[0] ?? "";
     expect(brief).toContain(
       `Its starting work has been copied into this repository at ${checkedOutRefFor("5142dddd")}`,
     );
-    expect(brief).not.toContain("Its work is on branch fm/task-live");
+    expect(brief).not.toContain("Its work is on branch heygm/task-live");
   });
 
   it("waits for that computer across sweeps and starts by itself once it is back", async () => {
@@ -749,7 +742,7 @@ describe("a start whose brief reads from another computer", () => {
     await h.supervisor.starts.dispatchQueuedTask(h.taskId);
     h.away.add(SOURCE_MACHINE);
     // It no longer replaces that task, so its brief reads nothing there.
-    h.tasks.graph.unlink("5142dddd", h.taskId, "replaced-by", "firstmate");
+    h.tasks.graph.unlink("5142dddd", h.taskId, "replaced-by", "gm");
     await h.supervisor.starts.dispatchQueuedTask(h.taskId);
     await tick();
     expect(h.tasks.get(h.taskId)?.status).toBe("active");
@@ -759,12 +752,12 @@ describe("a start whose brief reads from another computer", () => {
 });
 
 /**
- * INF-10846's approved plan: a computer whose own policy asks for a yes
+ * An approved plan: a computer whose own policy asks for a yes
  * refuses its home's orders until the person there answers. While it waits,
  * the task goes back in line reading "Waiting for a yes on" that computer;
  * after Not now, Automatic placement chooses another computer for it. A task
  * named for that computer waits in the backlog after Not now until the
- * captain starts it (the captain's choice on the review of INF-10846: "Hold
+ * person starts it (the person's choice on the review of an earlier task: "Hold
  * that task after Not now until you start or move it").
  */
 describe("a start on a computer that waits for its person's yes", () => {
@@ -784,11 +777,11 @@ describe("a start on a computer that waits for its person's yes", () => {
     await h.supervisor.starts.dispatchQueuedTask(h.taskId);
     await tick();
     expect(h.tasks.get(h.taskId)?.status).toBe("active");
-    expect(h.crew.promptCalls).toHaveLength(1);
+    expect(h.studio.promptCalls).toHaveLength(1);
   });
 
   /**
-   * INF-16148: after Not now, Automatic kept its choice of that computer,
+   * After Not now, Automatic kept its choice of that computer,
    * left that computer out of the next comparison, then found the computer
    * it chose missing and waited, so the task never started anywhere.
    */
@@ -806,10 +799,10 @@ describe("a start on a computer that waits for its person's yes", () => {
     expect(h.tasks.get(h.taskId)?.placement?.snapshot.computerId).toBe(STUDIO);
     expect(h.prepare.mock.calls.map(([machine]) => machine)).toEqual([MACHINE, STUDIO]);
     expect(h.opens).toEqual([MACHINE, STUDIO]);
-    expect(h.crew.promptCalls).toHaveLength(1);
+    expect(h.studio.promptCalls).toHaveLength(1);
   });
 
-  it("after Not now, holds a task named for that computer in the backlog until the captain starts it", async () => {
+  it("after Not now, holds a task named for that computer in the backlog until the person starts it", async () => {
     const h = await placedTask();
     h.prepare.mockRejectedValueOnce(refusal("refused"));
     await h.supervisor.starts.dispatchQueuedTask(h.taskId);
@@ -827,8 +820,8 @@ describe("a start on a computer that waits for its person's yes", () => {
     expect(h.tasks.graph.listReady().map((row) => row.id)).not.toContain(h.taskId);
     expect(failedWakes(h.ops)).toEqual([]);
 
-    // The captain's Start puts it back in line, and it starts.
-    expect(h.tasks.starts.setQueued(h.taskId, "queue-task", { actor: "captain" })).toMatchObject({
+    // The person's Start puts it back in line, and it starts.
+    expect(h.tasks.starts.setQueued(h.taskId, "queue-task", { actor: "person" })).toMatchObject({
       ok: true,
       changed: true,
     });
@@ -844,8 +837,8 @@ describe("a start on a computer that waits for its person's yes", () => {
     await h.supervisor.starts.dispatchQueuedTask(h.taskId);
     expect(h.tasks.get(h.taskId)?.startPolicy).toBe("on-request");
 
-    // The captain starts it while that Not now still stands there, which refuses it unasked.
-    h.tasks.starts.setQueued(h.taskId, "queue-task", { actor: "captain" });
+    // The person starts it while that Not now still stands there, which refuses it unasked.
+    h.tasks.starts.setQueued(h.taskId, "queue-task", { actor: "person" });
     h.prepare.mockRejectedValueOnce(refusal("refused"));
     await h.supervisor.starts.dispatchQueuedTask(h.taskId);
     expect(h.tasks.get(h.taskId)).toMatchObject({ status: "open", startPolicy: "when-ready" });
@@ -866,8 +859,8 @@ describe("a start on a computer that waits for its person's yes", () => {
   /**
    * A bounded check of the same rule on the real host: every sequence of one
    * or two of the events that start or wake a task - the gate sweep that
-   * starts ready tasks, an idle pass, the inbox sweep and the first mate's
-   * steer - after Not now asks that computer nothing, until the captain's
+   * starts ready tasks, an idle pass, the inbox sweep and the GM's
+   * steer - after Not now asks that computer nothing, until the person's
    * Start puts it back in line and the gate sweep starts it.
    */
   const events: [string, (h: Awaited<ReturnType<typeof placedTask>>) => Promise<unknown>][] = [
@@ -880,7 +873,7 @@ describe("a start on a computer that waits for its person's yes", () => {
     [
       "GM's steer",
       async (h) => {
-        const steered = h.supervisor.steer.steerCrewmate(h.taskId, "First mate: check the gauge.");
+        const steered = h.supervisor.steer.steerHelper(h.taskId, "GM: check the gauge.");
         const task = h.tasks.get(h.taskId);
         if (task?.status === "open" && task.startPolicy === "on-request")
           await expect(steered).rejects.toThrow("no longer steerable");
@@ -906,7 +899,7 @@ describe("a start on a computer that waits for its person's yes", () => {
       expect(h.prepare.mock.calls).toHaveLength(asked);
       expect(h.tasks.get(h.taskId)).toMatchObject({ status: "open", startPolicy: "on-request" });
 
-      h.tasks.starts.setQueued(h.taskId, "queue-task", { actor: "captain" });
+      h.tasks.starts.setQueued(h.taskId, "queue-task", { actor: "person" });
       await h.supervisor.watch.sweepGates(Date.now());
       await tick();
       expect(h.prepare.mock.calls.length).toBeGreaterThan(asked);
@@ -916,7 +909,7 @@ describe("a start on a computer that waits for its person's yes", () => {
 
   /**
    * A bounded check of the Automatic rule on the real host and the real
-   * Automatic placement (INF-16148, docs/managed-policy.md): every sequence
+   * Automatic placement (docs/managed-policy.md): every sequence
    * of one or two of the same events after Not now, then the gate sweep,
    * asks the Mac mini nothing more and starts the task on the Mac Studio.
    */

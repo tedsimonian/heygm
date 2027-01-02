@@ -136,7 +136,7 @@ const inPage = new Function(`${FRAME_PRIVATE_FINDER} return privateDetails;`)() 
 
 /**
  * The screen hides emails, numbered network addresses and keys, and only those (docs/private-details.md): the
- * captain's words were "only information that when exposed can be used to affect the user. like email, ip address,
+ * person's words were "only information that when exposed can be used to affect the user. like email, ip address,
  * keys etc. user’s first name, local machine names, user name etc are fine".
  */
 const onScreen = (text: string) => onScreenDetails(text).map(({ kind, text }) => [kind, text]);
@@ -163,7 +163,7 @@ describe("details hidden on screen", () => {
     "The draft sits in ~/Projects/studio-site and /Users/sam/notes.md.",
     "Version 1.4.2 shipped at 09:05 and 10:30:12.",
     "Read it with std::fs.",
-    String.raw`Run [ask-every-crew-member] in C:\\notes\\risk-assessment-tools, then "\nstd::fs".`,
+    String.raw`Run [ask-every-studio-member] in C:\\notes\\risk-assessment-tools, then "\nstd::fs".`,
   ])("leaves names, computers, paths, versions and times drawn: %s", (text) => {
     expect(onScreen(text)).toEqual([]);
   });

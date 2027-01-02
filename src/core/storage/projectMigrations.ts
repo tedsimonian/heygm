@@ -25,18 +25,18 @@ export const REPO_FLEET_MODEL: Migration = `
 export const setStandardRigor: Migration = (db) =>
   db.exec("UPDATE repos SET rigor = 'standard' WHERE rigor IS NULL");
 
-// 64: where a project's tasks run (multi-machine piece 11, FI3-690;
-// docs/helper.md "Runs on"): the id of the paired computer that runs work
+// 64: where a project's tasks run (multi-machine piece 11, an earlier task;
+// docs/work-mode.md "Runs on"): the id of the paired computer that runs work
 // its next task starts on, or null for this Mac. Every project that exists
 // runs here, so nothing is backfilled. Written only by
 // `RepoRegistry.setRunsOn`. No published view reads the column. Additive
 // and reversible: dropping the column undoes it.
 export const addRepoRunsOn: Migration = (db) => addColumn(db, "repos", "runs_on", "TEXT");
 
-// INF-1117: optional project scope; existing projects start empty.
+// Optional project scope; existing projects start empty.
 export const addRepoScope: Migration = (db) => addColumn(db, "repos", "scope", "TEXT");
 
-// INF-2886: a project's queue facts (docs/forge.md, "A project's queue"):
+// A project's queue facts (docs/forge.md, "A project's queue"):
 // the workflow files that mention its queue status as last read, and when
 // anything but the app last answered that status. Null on every existing
 // project, which nothing has read yet. `RepoRegistry.recordQueue` is the
@@ -46,7 +46,7 @@ export const addRepoQueueFacts: Migration = (db) => {
   addColumn(db, "repos", "queue_answered_at", "INTEGER");
 };
 
-// INF-2885 direction B: a project's batched delivery chosen while nothing
+// A project's batched delivery chosen while nothing
 // in it answers the queue status waits, and this is when it was chosen
 // (docs/forge.md, "Choosing batched pull requests before a queue exists").
 // Null on every existing project, which chose nothing that waits.
@@ -55,9 +55,9 @@ export const addRepoQueueFacts: Migration = (db) => {
 export const addRepoQueuePending: Migration = (db) =>
   addColumn(db, "repos", "queue_pending_at", "INTEGER");
 
-// INF-2952 piece 1: the shipped queue (docs/forge.md, "The shipped
+// The shipped queue (docs/forge.md, "The shipped
 // queue"). A project's paused batch as this app last read it, and the
-// shipped queue's version the first mate was last told to offer, so each
+// shipped queue's version the GM was last told to offer, so each
 // offer is made once. Null on every existing project, which has read no
 // pause and been offered nothing. `RepoRegistry` is the only writer; no
 // published view reads them. Dropping the columns reverses it.
@@ -66,17 +66,17 @@ export const addRepoQueuePause: Migration = (db) => {
   addColumn(db, "repos", "queue_offered", "INTEGER");
 };
 
-// Contribution routing stores only project identities and the captain's destination choice.
+// Contribution routing stores only project identities and the person's destination choice.
 export const REPO_CONTRIBUTION: Migration = `ALTER TABLE repos ADD COLUMN contribution_json TEXT;`;
 
-// INF-3759 piece 1: batches of your own (docs/forge.md, "Batches of your
+// Batches of your own (docs/forge.md, "Batches of your
 // own"). A project's line of approved changes and its one open batch, as
 // this home keeps them. Null on every existing project, which has neither.
 // `RepoRegistry.recordBatch` is the only writer, for `Batches`; no
 // published view reads it. Dropping the column reverses it.
 export const REPO_BATCH: Migration = `ALTER TABLE repos ADD COLUMN batch_json TEXT;`;
 
-// INF-4220 piece 1 (docs/primitives/projects-and-working-copies.md): each
+// An earlier task (docs/primitives/projects-and-working-copies.md): each
 // repository names the one project it belongs to, so a project can hold
 // several. Filled from the project each repository was made with
 // (`projects.repo_id`), which stays as that first repository and is no
@@ -90,7 +90,7 @@ export const addRepoProject: Migration = (db) => {
     `);
 };
 
-// INF-2114 (docs/forge.md, "A project with no checks"): the record that a
+// An earlier task (docs/forge.md, "A project with no checks"): the record that a
 // project runs no pull request checks, as JSON (`noChecksRecordSchema`),
 // shown as Require pull request checks off in Settings → Projects. Null on
 // every existing project, whose checks hold its merges as before.
@@ -100,14 +100,14 @@ export const addRepoNoChecks: Migration = (db) => addColumn(db, "repos", "no_che
 
 // The batch gap (docs/forge.md, "The batch gap"): the least time in
 // minutes from one of a batched project's batches starting to the next,
-// set in Settings → Projects or by the first mate. Null on every existing
+// set in Settings → Projects or by the GM. Null on every existing
 // project, whose batches start as soon as a change is approved, as before.
 // `RepoRegistry` is the only writer; no published view reads it. Dropping
 // the column reverses it.
 export const addRepoBatchGap: Migration = (db) =>
   addColumn(db, "repos", "batch_gap_minutes", "INTEGER");
 
-// INF-5005 (docs/fleet.md, "Moving a repository to another project"): the
+// An earlier task (docs/fleet.md, "Moving a repository to another project"): the
 // project a removed project was combined into, when a move of its
 // repositories emptied it, so its reserved key's refusal names that
 // project whatever moves later. Null on every existing project, removed or
@@ -116,7 +116,7 @@ export const addRepoBatchGap: Migration = (db) =>
 export const addProjectCombinedInto: Migration = (db) =>
   addColumn(db, "projects", "combined_into", "TEXT");
 
-// The project's line saying a crewmate wrote what the crew posts to an
+// The project's line saying a helper wrote what the studio posts to an
 // outside contributor (docs/forge.md, "Disclosing AI assistance"): null
 // on every existing project, which posts the default line; an empty
 // string posts none. `RepoRegistry` is the only writer; no published view

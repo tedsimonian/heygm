@@ -10,9 +10,9 @@ import type { UpdateChecker } from "./updateChecker";
 
 /**
  * An update a paired view started, run by the program that installs this
- * computer's copy: the first mate's own, or the window opened beside a first
- * mate a command started (docs/view.md, "Updating the first mate's
- * computer"). It runs the updater's own install unchanged, so the crew's work
+ * computer's copy: the GM's own, or the window opened beside a
+ * GM a command started (docs/view.md, "Updating the GM's
+ * computer"). It runs the updater's own install unchanged, so the studio's work
  * is saved first and Update later lets it go, and keeps how it ended for the
  * next reading, since nobody waits on the install's own answer.
  */
@@ -81,7 +81,7 @@ function movedOn(status: UpdateStatus): boolean {
   );
 }
 
-/** The window opened beside a first mate a command started, which installs this Mac's copy. */
+/** The window opened beside a GM a command started, which installs this Mac's copy. */
 export type UpdatingWindow = {
   open: () => boolean;
   /** Asks the window one step of its own update; rejects when it is gone. */
@@ -90,14 +90,14 @@ export type UpdatingWindow = {
   channel: (next: UpdateChannel) => Promise<UpdateStatus>;
   /** Whether the open window answers a check and a channel change: one from before never does. */
   checks: () => boolean;
-  /** Opens the window beside the first mate, where this computer can. */
+  /** Opens the window beside the GM, where this computer can. */
   start?: () => void;
 };
 
 export type HomeUpdatesOptions = {
   updates: UpdateChecker;
   /**
-   * Present where the window installs the update (a Mac whose first mate a
+   * Present where the window installs the update (a Mac whose GM a
    * command started): every step is asked of it, and it is opened first
    * when it is closed.
    */
@@ -106,7 +106,7 @@ export type HomeUpdatesOptions = {
   stops: () => HomeUpdateStops;
   /** Every computer that follows this computer's version, the asking view's own marked. */
   followers?: (asker?: string) => HomeFollower[];
-  /** Tells this computer's own window that a view started the update (`inf:update:asked`). */
+  /** Tells this computer's own window that a view started the update (`gm:update:asked`). */
   asked?: (from: string) => void;
   /** How long a window that was opened has to say it is here. */
   windowWaitMs?: number;
@@ -120,7 +120,7 @@ const WINDOW_EVERY_MS = 500;
 
 /**
  * This computer's own update, as any paired view reads, starts and lets it
- * go (`inf:home-update:*`). It offers only what the Version row here offers:
+ * go (`gm:home-update:*`). It offers only what the Version row here offers:
  * a copy that updates through Homebrew, an unconfirmed one, or one whose
  * installer asks for a password says why and offers nothing from afar.
  */
@@ -132,7 +132,7 @@ export function createHomeUpdates(options: HomeUpdatesOptions): {
   check: (asker?: string) => Promise<HomeUpdate>;
   /** Sets this computer's update channel, as its own Update channel row does. */
   channel: (next: UpdateChannel, asker?: string) => Promise<HomeUpdate>;
-  /** This first mate's own update status, naming the view that started one under way. */
+  /** This GM's own update status, naming the view that started one under way. */
   own: () => Promise<UpdateStatus>;
 } {
   const asked = new AskedInstall(options.updates);
@@ -143,7 +143,7 @@ export function createHomeUpdates(options: HomeUpdatesOptions): {
 
   const read = async (): Promise<UpdateStatus> => {
     if (!window) return asked.status();
-    // A closed window cannot say how its update stands: this first mate reads the same
+    // A closed window cannot say how its update stands: this GM reads the same
     // installation and channel, and nothing is under way without the window.
     if (!window.open()) return options.updates.getStatus();
     try {

@@ -34,16 +34,16 @@ import "./setUpThere.css";
  * (design skill `components/devices/SetUpThere`, docs/first-launch.md,
  * "Setting it up from here"): the address as Join by its address takes it,
  * then seven steps in a list - read its SSH key, sign in, check its system,
- * send HeyGM, start the first mate there, connect from here, connect a
+ * send HeyGM, start the GM there, connect from here, connect a
  * subscription for it - each with what it found once done. The first five
- * are `inf:devices:home-at`, asked again with each answer; connecting from
- * here is Join by its address's two requests, asked again while the first
- * mate there is still opening. Joined, the window starts over as that
+ * are `gm:devices:home-at`, asked again with each answer; connecting from
+ * here is Join by its address's two requests, asked again while the
+ * GM there is still opening. Joined, the window starts over as that
  * computer's, whose own first launch is the seventh step. A stop names the
  * step, what to try, and offers Ask again, Set it up with commands and Back.
  */
 
-/** How long connecting waits for the first mate there to open, unless it waits for a login. */
+/** How long connecting waits for the GM there to open, unless it waits for a login. */
 const OPENS_WITHIN_MS = 60_000;
 const ASK_EVERY_MS = 2_000;
 
@@ -66,7 +66,7 @@ export type HomePhase =
       step: HomeStep;
       name: string;
       lines: [string, string];
-      /** The first mate there was started, and keeps running. */
+      /** The GM there was started, and keeps running. */
       running: boolean;
       /** Something there changed before it stopped: the footer does not say nothing changed. */
       changed: boolean;
@@ -132,7 +132,7 @@ export function SetUpThere({ onCommands, onConnect, requests, ...props }: SetUpT
   const set = (next: HomePhase) => {
     if (live.current) setPhase(next);
   };
-  // The first mate here says how far the setup has gone there; the list follows it.
+  // The GM here says how far the setup has gone there; the list follows it.
   const working = phase.at === "working" && !phase.started;
   useEffect(() => {
     if (!working) return;
@@ -211,7 +211,7 @@ export function SetUpThere({ onCommands, onConnect, requests, ...props }: SetUpT
       started,
     });
 
-  // 6. Connect from here as Join by its address does, once the first mate there opens.
+  // 6. Connect from here as Join by its address does, once the GM there opens.
   const connect = async (started: HomeAtStarted) => {
     const name = started.name;
     const stopped = (lines: [string, string], way?: string) =>
@@ -348,7 +348,7 @@ function fields({ onCancel: _steps, ...props }: SetUpThereViewProps) {
 export function SetUpThereView(props: SetUpThereViewProps) {
   const { phase } = props;
   return (
-    <div className="fm-connect-aside-frame fm-join-aside fm-home" data-home-at={phase.at}>
+    <div className="gm-connect-aside-frame gm-join-aside gm-home" data-home-at={phase.at}>
       {phase.at === "address" && (
         <>
           <AddressForm
@@ -358,14 +358,14 @@ export function SetUpThereView(props: SetUpThereViewProps) {
             sub={m.devicesJoinAddressSub({ mustBeOn: sshMustBeOn() })}
             warning={
               phase.refused && (
-                <p className="fm-join-warn" role="alert" data-home-warn="">
+                <p className="gm-join-warn" role="alert" data-home-warn="">
                   <StatusDot tone="warn" label={m.devicesJoinNotJoined()} nativeTitle={false} />
                   <span>{homeAtRefusalLines(phase.refused, props.address.trim())[0]}</span>
                 </p>
               )
             }
           />
-          <div className="fm-join-buttons">
+          <div className="gm-join-buttons">
             <Button variant="ghost" size="sm" data-home-commands="" onClick={props.onCommands}>
               {m.devicesHomeCommands()}
             </Button>
@@ -374,12 +374,12 @@ export function SetUpThereView(props: SetUpThereViewProps) {
       )}
       {phase.at === "key" && (
         <div data-home-key={phase.address}>
-          <p className="fm-join-head">{remoteLoginWords.confirmQuestion(phase.address)[0]}</p>
-          <p className="fm-join-sub">{remoteLoginWords.confirmQuestion(phase.address)[1]}</p>
-          <div className="fm-devices-check" data-home-key-line="">
+          <p className="gm-join-head">{remoteLoginWords.confirmQuestion(phase.address)[0]}</p>
+          <p className="gm-join-sub">{remoteLoginWords.confirmQuestion(phase.address)[1]}</p>
+          <div className="gm-devices-check" data-home-key-line="">
             {phase.line}
           </div>
-          <div className="fm-join-buttons">
+          <div className="gm-join-buttons">
             <Button variant="primary" size="sm" onClick={() => props.onKeyYes(phase.line)}>
               {m.devicesJoinKeyYes()}
             </Button>
@@ -398,9 +398,9 @@ export function SetUpThereView(props: SetUpThereViewProps) {
       )}
       {phase.at === "account" && (
         <div data-home-account="">
-          <p className="fm-join-head">{m.devicesHomeRoot({ computer: phase.name })}</p>
-          <p className="fm-join-sub">{m.devicesHomeAccountAsk()}</p>
-          <div className="fm-join-buttons">
+          <p className="gm-join-head">{m.devicesHomeRoot({ computer: phase.name })}</p>
+          <p className="gm-join-sub">{m.devicesHomeAccountAsk()}</p>
+          <div className="gm-join-buttons">
             <Button variant="primary" size="sm" autoFocus onClick={props.onAccountYes}>
               {m.devicesHomeAccountMake()}
             </Button>
@@ -412,9 +412,9 @@ export function SetUpThereView(props: SetUpThereViewProps) {
       )}
       {phase.at === "runs" && (
         <div data-home-runs="">
-          <p className="fm-join-head">{m.devicesHomeRuns({ computer: phase.name })}</p>
-          <p className="fm-join-sub">{m.devicesHomeRunsAsk()}</p>
-          <div className="fm-join-buttons">
+          <p className="gm-join-head">{m.devicesHomeRuns({ computer: phase.name })}</p>
+          <p className="gm-join-sub">{m.devicesHomeRunsAsk()}</p>
+          <div className="gm-join-buttons">
             <Button variant="primary" size="sm" autoFocus onClick={props.onConnect}>
               {m.devicesHomeRunsConnect()}
             </Button>
@@ -492,11 +492,11 @@ function Steps(
   const left = homeStepsLeft(phase.step);
   return (
     <div data-home-steps={phase.step}>
-      <p className="fm-join-head">{m.devicesHomeTitle({ computer: phase.name })}</p>
-      <p className="fm-join-sub fm-home-address" data-home-address="">
+      <p className="gm-join-head">{m.devicesHomeTitle({ computer: phase.name })}</p>
+      <p className="gm-join-sub gm-home-address" data-home-address="">
         {addressParts(started?.address ?? asked).address}
       </p>
-      <ol className="fm-home-steps">
+      <ol className="gm-home-steps">
         {HOME_STEPS.map((step, index) => {
           const state =
             index < now
@@ -513,7 +513,7 @@ function Steps(
           return (
             <li
               key={step}
-              className="fm-home-step"
+              className="gm-home-step"
               data-home-step={step}
               data-state={state}
               aria-current={state === "current" ? "step" : undefined}
@@ -531,25 +531,25 @@ function Steps(
                 label={stepLabel(step, asked)}
                 nativeTitle={false}
               />
-              <span className="fm-home-step-name">{stepLabel(step, asked)}</span>
-              {detail && <span className="fm-home-step-detail">{detail}</span>}
+              <span className="gm-home-step-name">{stepLabel(step, asked)}</span>
+              {detail && <span className="gm-home-step-detail">{detail}</span>}
             </li>
           );
         })}
       </ol>
       {phase.at === "working" && started?.waitsForLogin && (
-        <p className="fm-join-sub" role="status" data-home-waits-login="">
+        <p className="gm-join-sub" role="status" data-home-waits-login="">
           {m.devicesHomeWaitsLogin({ computer: phase.name })}
         </p>
       )}
       {started?.lingerOff && started.user && (
         <div data-home-linger="">
-          <p className="fm-join-sub">{m.devicesHomeLinger({ computer: phase.name })}</p>
+          <p className="gm-join-sub">{m.devicesHomeLinger({ computer: phase.name })}</p>
           <CopyLine name="way" text={lingerWay(started.user)} />
         </div>
       )}
       {phase.at === "working" && (
-        <div className="fm-join-buttons">
+        <div className="gm-join-buttons">
           <Button
             variant="ghost"
             size="sm"
@@ -564,13 +564,13 @@ function Steps(
       )}
       {phase.at === "stopped" && (
         <div data-home-stopped="">
-          <p className="fm-join-warn" role="alert" data-home-warn="">
+          <p className="gm-join-warn" role="alert" data-home-warn="">
             <StatusDot tone="warn" label={stepLabel(phase.step, asked)} nativeTitle={false} />
             <span>{phase.lines[0]}</span>
           </p>
-          {phase.lines[1] && <p className="fm-join-sub fm-home-way">{phase.lines[1]}</p>}
+          {phase.lines[1] && <p className="gm-join-sub gm-home-way">{phase.lines[1]}</p>}
           {phase.way && <CopyLine name="way" text={phase.way} />}
-          <div className="fm-join-buttons">
+          <div className="gm-join-buttons">
             <Button
               variant="primary"
               size="sm"
@@ -588,7 +588,7 @@ function Steps(
             </Button>
           </div>
           {left > 0 && (phase.running || !phase.changed) && (
-            <p className="fm-join-left fm-home-left" data-home-left="">
+            <p className="gm-join-left gm-home-left" data-home-left="">
               {phase.running
                 ? m.devicesHomeLeftRunning({ count: left, computer: phase.name })
                 : m.devicesHomeLeftNothing({ count: left, computer: phase.name })}

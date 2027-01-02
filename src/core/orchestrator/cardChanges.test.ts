@@ -44,8 +44,8 @@ describe("cardParts", () => {
   it("skips the host's fact strip and follow-up rows, and anything in a script or style", () => {
     const parts = cardParts(
       "<p>Ready.</p>" +
-        '<div class="inf-facts" data-facts><span class="inf-fact"><p>Checks passed</p></span></div>' +
-        '<div class="inf-followups" data-followups><p>FI3-1 planned</p></div>' +
+        '<div class="gm-facts" data-facts><span class="gm-fact"><p>Checks passed</p></span></div>' +
+        '<div class="gm-followups" data-followups><p>PI3-1 planned</p></div>' +
         "<template><p>Not shown.</p></template>",
     );
     expect(parts).toHaveLength(1);
@@ -118,12 +118,12 @@ describe("cardChanges", () => {
     expect(cardChanges(at("a".repeat(32)), other, 1)).toMatchObject({ added: 1, removed: 1 });
   });
 
-  // INF-3188: a revision swapped a figure's picture for a different file while
-  // keeping its alt text and caption, and the captain saw no change; a caption
+  // A revision swapped a figure's picture for a different file while
+  // keeping its alt text and caption, and the person saw no change; a caption
   // edit beside an unchanged picture marked the figure as if its picture were new.
   it("compares each picture by its verified bytes, never by its copy's name alone", () => {
     const figure = (hex: string, caption: string) =>
-      `<figure class="inf-pictures"><img src="app-frame://images/fae94df9-${hex}.png" alt="The keyboard-down button beside the send arrow" width="1206" height="2622"><figcaption>${caption}</figcaption></figure>`;
+      `<figure class="gm-pictures"><img src="app-frame://images/fae94df9-${hex}.png" alt="The keyboard-down button beside the send arrow" width="1206" height="2622"><figcaption>${caption}</figcaption></figure>`;
     const version = (hex: string, sha: string, caption = "B. The keyboard-down mark") => ({
       ...card(`<p>The circle is redrawn.</p>${figure(hex, caption)}`),
       pictures: [
@@ -150,7 +150,7 @@ describe("cardChanges", () => {
   it("ignores the names the host gave a demo recording's copy and its poster's", () => {
     const at = (hex: string, caption = "Drag the row") =>
       card(
-        `<p>After:</p><figure data-inf-demo="app-frame://media/1bf72c63-${hex}.mp4" data-inf-demo-duration="3000"><img src="app-frame://images/1bf72c63-${hex}.png" alt="the row" width="480" height="270"><figcaption>${caption}</figcaption></figure>`,
+        `<p>After:</p><figure data-gm-demo="app-frame://media/1bf72c63-${hex}.mp4" data-gm-demo-duration="3000"><img src="app-frame://images/1bf72c63-${hex}.png" alt="the row" width="480" height="270"><figcaption>${caption}</figcaption></figure>`,
       );
     expect(cardChanges(at("a".repeat(32)), at("b".repeat(32)), 1)).toBeUndefined();
     // A new caption is the author's change.
@@ -195,12 +195,12 @@ describe("cardChanges", () => {
     const changes = cardChanges(seen, shown, 1);
     expect(changes).toMatchObject({ added: 2, removed: 2, rewritten: false });
     expect(changes?.marks).toEqual([shown.body.indexOf("<p>New"), shown.body.indexOf("<figure")]);
-    // A change to the script alone is no part the captain reads.
+    // A change to the script alone is no part the person reads.
     const restepped = card(shown.body.replace("step()", "step(2)"));
     expect(cardChanges(shown, restepped, 2)).toBeUndefined();
   });
 
-  // INF-16969, the captain's pick on INF-16680's review: a card that brings
+  // The person's pick on a review: a card that brings
   // its own style sheet, or draws a figure on its own canvas, keeps its bars.
   it("marks a card with its own style sheet and a figure's canvas like any other", () => {
     const styled = (words: string) =>
@@ -215,7 +215,7 @@ describe("cardChanges", () => {
     const changes = cardChanges(seen, shown, 1);
     expect(changes).toMatchObject({ added: 1, removed: 1, rewritten: false });
     expect(changes?.marks).toEqual([shown.body.indexOf("<p>A missed sync retries")]);
-    // A change to the style sheet alone is no part the captain reads.
+    // A change to the style sheet alone is no part the person reads.
     const restyled = card(shown.body.replace("gap:4px 12px", "gap:8px 16px"));
     expect(cardChanges(shown, restyled, 2)).toBeUndefined();
   });

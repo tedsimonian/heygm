@@ -5,7 +5,7 @@ import { TaskService } from "../tasks/taskService";
 import { DATABASE_VERSION, openInMemoryDatabase } from "./db";
 import { migrateOngoingWork } from "./migrateOngoingWork";
 
-// Intent: INF-1177 piece 2 preserves existing subjects while replacing teach with declared facts.
+// Intent: An earlier task preserves existing subjects while replacing teach with declared facts.
 describe("ongoing work compatibility", () => {
   it("preserves a saved subject and unrelated work through the upgrade", () => {
     const db = openInMemoryDatabase(DATABASE_VERSION - 1);
@@ -34,7 +34,7 @@ describe("ongoing work compatibility", () => {
       const panel = after.get("panel");
       expect(panel?.shape).toEqual({
         kind: "implement",
-        // INF-1605: startup requeues this unstarted fixture at its recorded transition time.
+        // Startup requeues this unstarted fixture at its recorded transition time.
         start_wait_since: { policy: panel?.updatedAt },
       });
       migrateOngoingWork(db);

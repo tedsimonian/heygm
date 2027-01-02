@@ -1,7 +1,7 @@
 import HeyGMKit
 import SwiftUI
 
-/// INF-3106 direction B, the captain's picks: while the software keyboard is up for a field, a keyboard-down button sits
+/// The person's picks: while the software keyboard is up for a field, a keyboard-down button sits
 /// inside it, just before its send circle, on iPhone and iPad alike. Apple's iPhone keyboard has no hide key and no app
 /// may add one, so the way out lives in the field, next to the words, where it takes none of the room left to read.
 /// It is a neutral circle the size of send's, since send is the field's one accent, and it rides on send itself, so the

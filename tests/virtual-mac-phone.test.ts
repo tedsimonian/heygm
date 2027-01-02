@@ -15,13 +15,13 @@ import { hostEnv } from "../src/core/hostEnv";
 import { pathWithOwnPython } from "./helpers/ownPython";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-524 (the captain's approved plan INF-517): with PHONE_VIRTUAL_MAC set, both device gates
+// An earlier task (the person's approved plan an earlier task): with PHONE_VIRTUAL_MAC set, both device gates
 // run in a fresh clone of the lane's image, return the same results as the Mac mini's gates
 // and delete the clone. Exercise the real phone.sh and phone-job.sh against a stand-in tart
 // whose "virtual Mac" is a folder and whose exec runs the guest's commands here, and a
 // stand-in node and pnpm inside the image, replacing only Xcode's simulator work.
 const execute = promisify(execFile);
-// INF-1068: a fresh image must expose Node to setup-node without a download.
+// A fresh image must expose Node to setup-node without a download.
 // Exercise the archive installer with the distribution's directory layout and
 // a version-reporting executable stand-in; the live proof uses the real archive.
 it("publishes only a verified Node installation in the runner tool-cache layout", async () => {
@@ -130,7 +130,7 @@ function fixture(recording = false, placement: "absent" | "borrow" | "ci" = "abs
   writeFileSync(join(bin, "pnpm"), PNPM, { mode: 0o755 });
   writeFileSync(join(root, "tart.sh"), TART, { mode: 0o755 });
   // A committed working copy holding the lane's scripts, and an edit not yet committed.
-  const repo = join(root, "Application Support", "firstmate");
+  const repo = join(root, "Application Support", "gm");
   mkdirSync(join(repo, "scripts", "virtual-mac"), { recursive: true });
   for (const script of ["phone.sh", "phone-job.sh", "vm.sh", "borrow.sh", "run.sh", "image.sh"])
     copyFileSync(
@@ -220,7 +220,7 @@ exit "$status"
   };
 }
 
-// INF-1823 approved plan: borrow a virtual place once for the entire VM
+// An earlier task approved plan: borrow a virtual place once for the entire VM
 // lifecycle; retain immediate startup when absent and CI's existing placement.
 describe.skipIf(process.platform === "win32")("local virtual Mac borrowing", () => {
   it.each(["absent", "borrow", "ci"] as const)(
@@ -311,7 +311,7 @@ describe.skipIf(process.platform === "win32")("local virtual Mac borrowing", () 
 });
 
 describe.skipIf(process.platform === "win32")("the phone check in a virtual Mac", () => {
-  // INF-1066: opt-in simulator evidence reaches the same isolated launcher on either CI route.
+  // Opt-in simulator evidence reaches the same isolated launcher on either CI route.
   it.each([false, true])("passes recording=%s into the actual guest command", async (recording) => {
     const f = fixture(recording);
     try {
@@ -372,7 +372,7 @@ describe.skipIf(process.platform === "win32")("the phone check in a virtual Mac"
       f.close();
     }
   });
-  // INF-662 piece 1 (the captain's "Approve and build"): one gate builds once and runs both.
+  // An earlier task (the person's "Approve and build"): one gate builds once and runs both.
   it("runs both devices as one gate from one build and fails when either fails", async () => {
     const f = fixture();
     try {
@@ -384,7 +384,7 @@ describe.skipIf(process.platform === "win32")("the phone check in a virtual Mac"
       expect(both.stdout).toContain("ipad: ipad checked");
       const guest = join(f.state, "vms", CLONE, "home", "job", "Application Support", "heygm");
       const home = join(f.state, "vms", CLONE, "home");
-      // One run of the gate for both devices, not one per device, two simulators at a time (INF-662 piece 2).
+      // One run of the gate for both devices, not one per device, two simulators at a time.
       expect(f.read("gates")).toBe(
         `${guest} scripts/test-phone.ts --both --simulators 2 --evidence ${home}/phone-results/both\n`,
       );
@@ -406,7 +406,7 @@ describe.skipIf(process.platform === "win32")("the phone check in a virtual Mac"
   });
 });
 
-// INF-719 and INF-621: preserve the responsible agents, but configure both
+// Preserve the responsible agents, but configure both
 // services as Interactive and verify their disk AND loaded launchd settings.
 // The plist keys and launchctl line follow U12's real guest readings.
 describe.skipIf(process.platform === "win32")("the image's guest services", () => {
@@ -554,7 +554,7 @@ touch "$SHUTDOWN_STATE/published"
   });
 });
 
-// INF-621: the shared image must supply the iOS 26.1 fixture another project's
+// The shared image must supply the iOS 26.1 fixture another project's
 // full simulator suite explicitly requests. These runtime fields and available-runtime lines
 // follow simctl's real readings from the build Mac and the Xcode 26.4 guest.
 describe.skipIf(process.platform === "win32")("the shared image's pinned iOS runtime", () => {

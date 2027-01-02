@@ -1,5 +1,5 @@
 /**
- * Both homes of a first mate move as the app wires them, for the move's own
+ * Both homes of a GM move as the app wires them, for the move's own
  * tests: the old home's record with a started task and a project, the
  * destination that runs work, and the two joined as the connection joins them.
  */
@@ -50,7 +50,7 @@ export function sh(cwd: string, ...args: string[]): string {
 /**
  * The old home's record as the app writes it: a migrated database holding a
  * started task and a project outside the data folder, a project repository
- * with a branch and a remote, and a conversation file of a crewmate's.
+ * with a branch and a remote, and a conversation file of a helper's.
  */
 export function oldHome() {
   const root = scratchDir("heygm-home-move-old-");
@@ -64,7 +64,7 @@ export function oldHome() {
   writeFileSync(join(project, "README.md"), "website\n");
   sh(project, "add", ".");
   sh(project, "commit", "-q", "-m", "first");
-  sh(project, "branch", "fm/task-1");
+  sh(project, "branch", "heygm/task-1");
   sh(project, "remote", "add", "origin", "https://example.com/acme/website.git");
   const db = openDatabase(userData);
   db.prepare(
@@ -73,8 +73,8 @@ export function oldHome() {
   const tasks = new TaskService({ db, now: () => 5_000 });
   const task = seedTask(tasks, { id: "task-1", title: "Fix the footer", status: "idle" });
   db.close();
-  mkdirSync(join(userData, "crewmates", "task-1", "sessions"), { recursive: true });
-  writeFileSync(join(userData, "crewmates", "task-1", "sessions", "one.jsonl"), '{"a":1}\n');
+  mkdirSync(join(userData, "helpers", "task-1", "sessions"), { recursive: true });
+  writeFileSync(join(userData, "helpers", "task-1", "sessions", "one.jsonl"), '{"a":1}\n');
   mkdirSync(join(userData, "devices"), { recursive: true });
   writeFileSync(join(userData, "devices", "devices.json"), "[]\n");
   return { userData, homeDir, project, key: task.key };
@@ -86,11 +86,11 @@ export const ROOMY = 1024 ** 4;
 export const GB = 1024 ** 3;
 
 /**
- * The first mate a destination starts, as a move reads it: once started it
- * answers at its data folder's local door (`IncomingHomeMove.firstMateRunning`)
+ * The GM a destination starts, as a move reads it: once started it
+ * answers at its data folder's local door (`IncomingHomeMove.gmRunning`)
  * until it stops, as at a restart of that computer.
  */
-export function firstMateAt(homeData: string) {
+export function gmAt(homeData: string) {
   let server: Server | null = null;
   const sockets = new Set<Socket>();
   const door = join(homeData, LOCAL_DOOR_FOLDER);
@@ -114,7 +114,7 @@ export function firstMateAt(homeData: string) {
       const { port } = listening.address() as { port: number };
       mkdirSync(door, { recursive: true });
       writeFileSync(join(door, LOCAL_DOOR_FILES.address), `127.0.0.1:${port}\n`);
-      writeFileSync(join(door, LOCAL_DOOR_FILES.pin), "pin-of-the-first-mate\n");
+      writeFileSync(join(door, LOCAL_DOOR_FILES.pin), "pin-of-the-gm\n");
       writeFileSync(join(door, LOCAL_DOOR_FILES.key), "key-of-its-door\n");
     },
     stop,
@@ -136,7 +136,7 @@ export function destination(
   const homeDir = join(root, "home");
   mkdirSync(join(homeData, "work"), { recursive: true });
   const started: string[] = [];
-  const firstMate = firstMateAt(homeData);
+  const gm = gmAt(homeData);
   const startOwn = async () => {
     started.push(homeData);
     return true;
@@ -159,7 +159,7 @@ export function destination(
       free,
       startHome: async () => {
         const answers = await (start ?? startOwn)();
-        if (answers) await firstMate.start();
+        if (answers) await gm.start();
         return answers;
       },
       ...(handOver ? { handOver: handOver(homeData) } : {}),
@@ -174,7 +174,7 @@ export function destination(
     incoming: incomingAt(),
     incomingAt,
     started,
-    firstMate,
+    gm,
   } as {
     root: string;
     homeData: string;
@@ -182,13 +182,13 @@ export function destination(
     incoming: IncomingHomeMove;
     incomingAt: typeof incomingAt;
     started: string[];
-    firstMate: ReturnType<typeof firstMateAt>;
+    gm: ReturnType<typeof gmAt>;
   };
 }
 
-/** The destination's own first mate's record and its window's grant, which a move sets aside. */
+/** The destination's own GM's record and its window's grant, which a move sets aside. */
 export function ownRecord(to: ReturnType<typeof destination>) {
-  writeFileSync(join(to.homeData, "firstmate.db"), "the mini's own record");
+  writeFileSync(join(to.homeData, "gm.db"), "the mini's own record");
   mkdirSync(join(to.homeData, "joined"), { recursive: true });
   writeFileSync(join(to.homeData, "joined", "grant.json"), "the mini's own grant");
 }

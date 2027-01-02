@@ -11,7 +11,7 @@ import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { pickByArrows, pickByTyping, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
- * Keep a closed task's working files (INF-8658's approved plan, part 1;
+ * Keep a closed task's working files (an approved plan, part 1;
  * docs/task-retention.md, "Keeping working files longer"), driven by keys
  * as docs/keyboard.md's "A new feature" asks: a longer time chosen in
  * Settings → General is saved; a shorter time that ends kept files says how
@@ -147,8 +147,8 @@ test("choose, keep, shorten and remove kept working files from the keyboard", as
     await second.close();
   }
 
-  // Purge task data deletes kept files with the tasks (the captain's purge
-  // answer on INF-8658), and the row above it stops counting them.
+  // Purge task data deletes kept files with the tasks (the person's purge
+  // answer on an earlier task), and the row above it stops counting them.
   // LATE-3's files were kept after the Remove above, so they carry that
   // moment: files kept before a recorded Remove go at the next start's pass.
   seedKeptFiles(userDataDir, [

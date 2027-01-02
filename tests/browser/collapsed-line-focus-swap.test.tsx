@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { expect, test, vi } from "vitest";
 import { SaidLine } from "../../src/renderer/src/plugins/SaidLine";
 
-// INF-4638: Shift+Tab from Expand Activity lost focus to the main message
+// Shift+Tab from Expand Activity lost focus to the main message
 // box while the collapse's own line replaced the line the collapsed header
 // showed. The swap decided whether the newer line takes focus when its
 // timer ran, and React drew it a task later; a Shift+Tab that landed on the
@@ -30,7 +30,7 @@ function Header({ line }: { line: PanelSummaryLine }) {
   );
 }
 
-test("focus that lands on the collapsed line after its swap is decided, before it draws, stays on the line (INF-4638)", async () => {
+test("focus that lands on the collapsed line after its swap is decided, before it draws, stays on the line", async () => {
   const mount = document.createElement("div");
   document.body.append(mount);
   const root = createRoot(mount);

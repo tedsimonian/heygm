@@ -1,9 +1,9 @@
 import type { DecisionAnswer, DecisionQuestion, DecisionState } from "@shared/decisions";
 import type { RepoDelivery } from "@shared/repos";
 import { expect, it } from "vitest";
-import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { readingsNone } from "../../../tests/helpers/mergeReadings";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { fakeHelper, setup } from "../../../tests/helpers/studioHarness";
 import type { ComputerCopiesSide } from "../computers/copies";
 import { nativeServing } from "../decisions/decisionModel";
 import type { MergeDirection } from "../decisions/mergeQuestion";
@@ -24,7 +24,7 @@ const notMine: MergeDirection = {
   id: "d-not-mine",
   text: "Don't merge with my GitHub account.",
   revision: 1,
-  origin: "captain-turn",
+  origin: "person-turn",
   heard: { from: "turn" },
   scope: "meter",
 };
@@ -35,7 +35,7 @@ async function toldFor(
   login?: string,
   origin = "https://github.com/octo/meter.git",
 ): Promise<string> {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   const project = seedProject(h.db, {
     id: "meter",
     name: "meter",
@@ -81,7 +81,7 @@ async function toldFor(
     title: "Fix the meter export's date format",
     status: "running",
     repoId: project.id,
-    branch: "inf/export-format",
+    branch: "heygm/export-format",
   });
   h.tasks.delivery.recordChangeEvidence(task.id, { headSha: HEAD });
   const record = h.tasks.get(task.id);

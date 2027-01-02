@@ -8,10 +8,10 @@ const CARD_ID = "card-find-answer";
 type Input = { title: string; body: string };
 
 /** The card's thread, read when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 /**
- * The first mate's decision the captain answers with Find open: a body long
+ * The GM's decision the person answers with Find open: a body long
  * enough to scroll, the found words near its top and its questions near its
  * foot.
  */
@@ -20,8 +20,8 @@ export default function seed(userDataDir: string, { title, body }: Input): void 
   try {
     new CardStore(db).upsert({
       id: CARD_ID,
-      author: "firstmate",
-      meta: "first mate",
+      author: "gm",
+      meta: "GM",
       priority: 30,
       title,
       body,

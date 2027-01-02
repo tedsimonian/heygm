@@ -29,7 +29,7 @@ import type { RepoView } from "@shared/repos";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GitLabForge } from "../src/core/forge/providers/gitlab/gitlabForge";
 import { Scheduler } from "../src/core/orchestrator/scheduler";
-import { captainMergeCommits } from "../src/core/projectFiles/captainMerges";
+import { personMergeCommits } from "../src/core/projectFiles/personMerges";
 import { ProjectFileRules } from "../src/core/projectFiles/projectFileRules";
 import { ChangeStore } from "../src/core/storage/changeStore";
 import { ScheduleStore } from "../src/core/storage/scheduleStore";
@@ -93,7 +93,7 @@ function project(): string {
 
 /**
  * The registry, task record and reader over one project folder, its first
- * read's waiting settings applied, as the captain's Apply leaves them.
+ * read's waiting settings applied, as the person's Apply leaves them.
  */
 async function world(dir: string) {
   const db = freshDatabase();
@@ -119,7 +119,7 @@ async function world(dir: string) {
     repositories: () => [{ id: "harbour", name: "harbour", path: dir }],
     projectOf: (repoId) => registry.projectOf(repoId),
     head: async (folder) => git(folder, "rev-parse", "main"),
-    captainMerges: (repoId) => captainMergeCommits(changes.list(), repoId),
+    personMerges: (repoId) => personMergeCommits(changes.list(), repoId),
     notify: () => {},
     now: () => NOW,
     zone: () => "America/Los_Angeles",
@@ -270,7 +270,7 @@ describe("a GitLab fast-forward merge's project file changes", () => {
           tasks.close("tides", {
             status: "done",
             reason: "merged",
-            actor: "captain",
+            actor: "person",
             delivery: { landedMode: "pr", mergeResult: { head, ...answer } },
           });
           await read();

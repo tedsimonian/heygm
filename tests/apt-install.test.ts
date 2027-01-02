@@ -75,7 +75,7 @@ function install(
   plan: { output: string; status: number },
   machine: { microsoftRefuses?: boolean } = {},
 ) {
-  const root = scratchDir("inf-apt-install-");
+  const root = scratchDir("gm-apt-install-");
   const bin = join(root, "bin");
   const calls = join(root, "calls");
   const sources = join(root, "ubuntu.sources");

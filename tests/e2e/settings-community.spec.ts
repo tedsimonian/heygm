@@ -8,7 +8,7 @@ import { readSavedData } from "./savedData";
 import { runFromSearch } from "./windowKeys";
 
 /**
- * The links under Settings' page list (INF-17153's approved plan; docs/release-notes.md
+ * The links under Settings' page list (an approved plan; docs/release-notes.md
  * "The star ask"): the project on GitHub, opening its page in the browser,
  * and the star's two states. Discord and X stay out until their addresses
  * are set. The addresses are typed here, the one
@@ -21,12 +21,12 @@ const PAGES = [["community-github", "https://github.com/tedsimonian/heygm"]] as 
 async function recordOpened(app: ElectronApplication): Promise<() => Promise<string[]>> {
   await app.evaluate(({ shell }) => {
     const opened: string[] = [];
-    (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+    (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
     shell.openExternal = async (url: string) => {
       opened.push(url);
     };
   });
-  return () => app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+  return () => app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []);
 }
 
 const rows = (page: Page) => page.locator("[data-community] [data-setting]");
@@ -127,7 +127,7 @@ test("Community says the person starred the project, there and from a window con
     await starred(page);
     for (const [id] of PAGES) await row(page, id).click();
     await expect.poll(opened).toEqual(PAGES.map(([, url]) => url));
-    // The visit is kept where the first mate lives, though only this window opened the page.
+    // The visit is kept where the GM lives, though only this window opened the page.
     await expect.poll(() => visitedAt(userDataDir)).toEqual(expect.any(Number));
   } finally {
     await air?.close();

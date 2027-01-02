@@ -9,7 +9,7 @@ import { usageUnitSchema } from "./usage";
 import { usageWrappedSavedSchema } from "./wrappedPicture";
 
 /**
- * The captain's own presentation choices, persisted by the CORE as two
+ * The person's own presentation choices, persisted by the CORE as two
  * `settings` KV rows (`appearance`, `layout`) rather than by the renderer.
  *
  * They used to live in the window: the theme only in the shell store, so it
@@ -19,15 +19,15 @@ import { usageWrappedSavedSchema } from "./wrappedPicture";
  * of the app's settings, and only a core-held value can ever be read or
  * written by anything but the renderer.
  *
- * Step 5 added a third: whether the captain's own panels run at all
+ * Step 5 added a third: whether the person's own panels run at all
  * (`personalPanelsSchema`), the host-owned switch and the safe-mode boot's
  * one lever.
  *
  * Both are read once before the first render (`renderer/src/app/preferences`)
  * and written through on every change, so a value is never painted twice.
- * Since talk-to-personalize Step 1 the Firstmate writes them too, through
+ * Since talk-to-personalize Step 1 the GM writes them too, through
  * the action catalog (`app_change` theme, window-size and panel, among others), and every write is pushed to the window as the
- * `shell.preferences` read (`inf:shell:preferences`), which the host applies:
+ * `shell.preferences` read (`gm:shell:preferences`), which the host applies:
  * the theme on the body, the rail layout on the rails.
  */
 
@@ -39,7 +39,7 @@ export const washStrengthSchema = z.number().int().min(0).max(100);
 
 /**
  * Size's choices, smallest first: the picker, the size keys, the View menu,
- * command search and the first mate all step through this one list. A size
+ * command search and the GM all step through this one list. A size
  * below 100 is kept outside the look an older build reads strictly
  * (docs/saved-data-compatibility.md, "Sizes below 100%").
  */
@@ -83,7 +83,7 @@ export const defaultCardSizeSchema = z.enum(["usual", "wide", "full", "maximized
 export type DefaultCardSize = z.infer<typeof defaultCardSizeSchema>;
 
 /**
- * The language the captain chose for the app's words (docs/i18n.md, "The
+ * The language the person chose for the app's words (docs/i18n.md, "The
  * language choice"): a catalog language's tag, such as `zh-Hans`. A tag the
  * catalog does not have, such as one a newer build wrote, reads as following
  * the computer.
@@ -125,40 +125,40 @@ export function ambientStyleIn(
 }
 
 /**
- * How the crew animation groups the crew: by computer, the default, by
- * project, or not at all, every crewmate in reach on the first mate's ring
- * (`none`, which a computer or phone without `crew-grouping-none` reads as
+ * How the studio animation groups the studio: by computer, the default, by
+ * project, or not at all, every helper in reach on the GM's ring
+ * (`none`, which a computer or phone without `studio-grouping-none` reads as
  * by computer).
  */
-export const crewGroupingSchema = z.enum(["computer", "project", "none"]);
-export type CrewGrouping = z.infer<typeof crewGroupingSchema>;
+export const studioGroupingSchema = z.enum(["computer", "project", "none"]);
+export type StudioGrouping = z.infer<typeof studioGroupingSchema>;
 
 /**
- * What each crewmate's label in the crew animation shows (docs/crew-stage.md,
- * "Crew labels"): its model, its task's key, its task's short title, or nothing.
+ * What each helper's label in the studio animation shows (docs/studio-stage.md,
+ * "Studio labels"): its model, its task's key, its task's short title, or nothing.
  */
-export const crewLabelsSchema = z.enum(["model", "key", "short", "off"]);
-export type CrewLabels = z.infer<typeof crewLabelsSchema>;
+export const studioLabelsSchema = z.enum(["model", "key", "short", "off"]);
+export type StudioLabels = z.infer<typeof studioLabelsSchema>;
 
 /**
- * What crew labels show on a fresh install, and on a look that was on Model
+ * What studio labels show on a fresh install, and on a look that was on Model
  * before this became the default: each store moves such a look here once
- * (docs/saved-data-compatibility.md, "What crew labels show").
+ * (docs/saved-data-compatibility.md, "What studio labels show").
  */
-export const DEFAULT_CREW_LABELS = "short" satisfies CrewLabels;
+export const DEFAULT_STUDIO_LABELS = "short" satisfies StudioLabels;
 
 /**
- * The crew labels a look shows. `showCrewModelNames` false is Off whatever
+ * The studio labels a look shows. `showStudioModelNames` false is Off whatever
  * else is saved: it is the switch an older build still reads and writes, so
  * its off wins. Otherwise the saved choice, else Model: a look without a
  * choice means Model to every older build and view, so it keeps meaning that
  * here, and the stores save Short title, the default, as a choice of its own.
  */
-export function crewLabelsOf(
-  look: Pick<Appearance, "crewLabels" | "showCrewModelNames">,
-): CrewLabels {
-  if (look.showCrewModelNames === false) return "off";
-  return look.crewLabels ?? "model";
+export function studioLabelsOf(
+  look: Pick<Appearance, "studioLabels" | "showStudioModelNames">,
+): StudioLabels {
+  if (look.showStudioModelNames === false) return "off";
+  return look.studioLabels ?? "model";
 }
 
 /** How the main stage shows the cards that wait: the stack, or the list of them (docs/renderer.md, "The list view"). */
@@ -177,7 +177,7 @@ export const appearanceSchema = z.strictObject({
    */
   colorTheme: colorThemeSchema.optional(),
   /**
-   * The person's own color themes, made by the first mate from their words
+   * The person's own color themes, made by the GM from their words
    * (src/shared/ownColorThemes.ts); missing means none. `colorTheme` may name
    * one by its id. The core keeps them in a row of their own, so an older
    * build never meets them.
@@ -192,7 +192,7 @@ export const appearanceSchema = z.strictObject({
    * the `appearance` row strictly, never meets them.
    */
   keepCardsMaximized: z.boolean().optional(),
-  /** Whether the captain's last size change maximized a card; read only while Keep cards maximized is on. */
+  /** Whether the person's last size change maximized a card; read only while Keep cards maximized is on. */
   cardsMaximized: z.boolean().optional(),
   /**
    * Whole-window size; missing means 100. The core keeps a size below 100 in
@@ -202,27 +202,27 @@ export const appearanceSchema = z.strictObject({
   size: uiSizeSchema.optional(),
   washStrength: washStrengthSchema.optional(),
   /**
-   * Whether crew labels show at all; missing means on, as on a fresh install.
-   * False is the Crew labels choice Off (`crewLabelsOf`), and every other
+   * Whether studio labels show at all; missing means on, as on a fresh install.
+   * False is the Studio labels choice Off (`studioLabelsOf`), and every other
    * choice saves true, so an older build shows model names for it.
    */
-  showCrewModelNames: z.boolean().optional(),
+  showStudioModelNames: z.boolean().optional(),
   /**
-   * What crew labels show (`crewLabelsOf`). Missing means Model, as every
+   * What studio labels show (`studioLabelsOf`). Missing means Model, as every
    * older build and view reads it. The core keeps Task key and Short title in
-   * a row of its own and Off and Model as `showCrewModelNames`, so an older
+   * a row of its own and Off and Model as `showStudioModelNames`, so an older
    * build never meets it; a fresh install and a look on Model move to Short
-   * title once (`DEFAULT_CREW_LABELS`).
+   * title once (`DEFAULT_STUDIO_LABELS`).
    */
-  crewLabels: crewLabelsSchema.optional(),
+  studioLabels: studioLabelsSchema.optional(),
   /**
-   * How the crew animation groups the crew (docs/crew-stage.md, "Grouping
-   * the crew"): by the computer each runs on, by project, or not at all.
+   * How the studio animation groups the studio (docs/studio-stage.md, "Grouping
+   * the studio"): by the computer each runs on, by project, or not at all.
    * Missing means by computer, on a fresh install and an older one. The core
    * keeps it in a row of its own, so an older build never meets it, and each
    * computer and phone keeps its own.
    */
-  crewGrouping: crewGroupingSchema.optional(),
+  studioGrouping: studioGroupingSchema.optional(),
   /**
    * How the main stage shows the cards that wait (docs/renderer.md, "The
    * list view"): the stack, or a list of one row per card. Missing means
@@ -270,7 +270,7 @@ export const appearanceSchema = z.strictObject({
    */
   ambientStyle: ambientStyleSchema.optional(),
   /**
-   * The person's own styles, written by the first mate from their words
+   * The person's own styles, written by the GM from their words
    * (src/shared/ambientOwn.ts); missing means none. The core keeps them in a
    * row of their own, so an older build never meets them.
    */
@@ -300,7 +300,7 @@ export const appearanceSchema = z.strictObject({
    */
   language: languageChoiceSchema.optional(),
   /**
-   * The fonts the app, what the crew writes and code are written in
+   * The fonts the app, what the studio writes and code are written in
    * (docs/fonts.md); missing means HeyGM's own. The core keeps them in a
    * row of their own, as it does the language, so an older build never meets
    * them.
@@ -325,7 +325,7 @@ export const DEFAULT_APPEARANCE: Appearance = {
   size: 100,
   // No window reads it since every window is opaque; older records still hold it.
   washStrength: 40,
-  showCrewModelNames: true,
+  showStudioModelNames: true,
 };
 
 /** A side-panel contribution id: the key every per-panel record uses. */
@@ -347,7 +347,7 @@ export const panelProjectsSchema = z.record(
 export type PanelProjects = z.infer<typeof panelProjectsSchema>;
 
 /**
- * Where every panel sits, slot by slot (INF-2344): each rail's top and
+ * Where every panel sits, slot by slot: each rail's top and
  * bottom group, every panel the app knows listed once, in the order the
  * rail draws it from top to bottom. A hidden panel keeps its place, so
  * showing it again puts it back; a panel listed here that the app no
@@ -419,11 +419,11 @@ export const layoutSchema = z.strictObject({
 export type Layout = z.infer<typeof layoutSchema>;
 
 /**
- * What the captain's own write of the layout moved, when it moved one
+ * What the person's own write of the layout moved, when it moved one
  * panel: the panel they dragged, stepped or picked from a full rail's More
  * row. Two neighbours that trade places read the same either way, so the
- * Activity line names the one the captain moved from this, never from the
- * two arrangements (INF-2344).
+ * Activity line names the one the person moved from this, never from the
+ * two arrangements.
  */
 export const layoutMoveSchema = z.strictObject({ moved: panelIdSchema });
 export type LayoutMove = z.infer<typeof layoutMoveSchema>;
@@ -431,19 +431,19 @@ export type LayoutMove = z.infer<typeof layoutMoveSchema>;
 export const DEFAULT_LAYOUT: Layout = { collapsedPanels: {}, hiddenPanels: {}, placements: {} };
 
 /**
- * Whether the panels the captain asked for are running at all
+ * Whether the panels the person asked for are running at all
  * (talk-to-personalize Step 5, the hardening step).
  *
  * A personal panel is a React module in the renderer and, when it ships a
  * `server.ts`, a module in the core with the core's privilege - the trust
- * the app already extends to the crewmate that wrote it (plan section 5.5).
+ * the app already extends to the helper that wrote it (plan section 5.5).
  * This is the one switch that takes all of it back: off, the core seeds
  * nothing, compiles nothing, loads no server module, and pushes an empty
  * snapshot, which is what unmounts every panel.
  *
  * It is HOST-OWNED. The window's own control in Settings writes it with
- * reason `captain`; a safe-mode boot writes it with reason `safe-mode`
- * after two launches that ended before the app had settled. The Firstmate
+ * reason `person`; a safe-mode boot writes it with reason `safe-mode`
+ * after two launches that ended before the app had settled. The GM
  * never writes it - `personalize` has no action for it - and the reason is
  * what lets the app say why the panels are gone instead of losing them
  * silently.
@@ -451,7 +451,7 @@ export const DEFAULT_LAYOUT: Layout = { collapsedPanels: {}, hiddenPanels: {}, p
 export const personalPanelsSchema = z.strictObject({
   enabled: z.boolean(),
   /** Why they are off; null while they are on. */
-  offReason: z.enum(["captain", "safe-mode"]).nullable(),
+  offReason: z.enum(["person", "safe-mode"]).nullable(),
 });
 export type PersonalPanels = z.infer<typeof personalPanelsSchema>;
 
@@ -459,7 +459,7 @@ export const DEFAULT_PERSONAL_PANELS: PersonalPanels = { enabled: true, offReaso
 
 /**
  * The `shell.preferences` read: everything the host applies to the window
- * on the captain's behalf, in one value, pushed whole on every write.
+ * on the person's behalf, in one value, pushed whole on every write.
  */
 export const shellPreferencesSchema = z.strictObject({
   appearance: appearanceSchema,
@@ -498,7 +498,7 @@ export const isPanelOff = (layout: Layout, panelId: string): boolean =>
   layout.hiddenPanels[panelId] === true;
 
 /**
- * Which rail and which end a panel sits at once the captain's layout is
+ * Which rail and which end a panel sits at once the person's layout is
  * applied: its slot in the arrangement, else - for a panel the arrangement
  * does not list yet - the placement saved before the arrangement existed,
  * else the placement the panel asked for.

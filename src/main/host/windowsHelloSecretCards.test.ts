@@ -12,7 +12,7 @@ import {
   type WindowsAuthenticationApi,
 } from "./windowsFreshAuthentication";
 
-// Intent: #1591 (INF-13822's reproduction). On a Windows PC with a Windows
+// Intent: #1591 (an earlier task's reproduction). On a Windows PC with a Windows
 // Hello PIN, presses on several Secrets cards queued behind one unanswered
 // Hello prompt with no limit, a press waiting behind it spent its window
 // before its own prompt showed, two Always allow presses kept only the first
@@ -212,7 +212,7 @@ describe("Secrets card presses with Windows Hello", () => {
   });
 });
 
-// Intent: #791 and #2263 (INF-12094's reproduction, fix direction 2). On an installed Windows app
+// Intent: #791 and #2263 (an earlier task's reproduction, fix direction 2). On an installed Windows app
 // Secrets confirm in the background run, which has no window, so its prompt went out with no
 // owner and opened behind the maximized window the person pressed in.
 describe("a Windows Hello prompt the background run asks", () => {

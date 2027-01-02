@@ -6,7 +6,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { copyPinned, pinRead } from "./pinnedCopy";
 
 /**
- * The rule (INF-13021; docs/devices.md, "A full copy"): a database copied
+ * The rule (docs/devices.md, "A full copy"): a database copied
  * from a read pinned in one turn holds exactly what the database held in
  * that turn, wherever between the copy's turns the home saves.
  *
@@ -34,7 +34,7 @@ const PLACES = 6;
 let template = "";
 
 beforeAll(() => {
-  template = join(scratchDir("heygm-pinned-copy-template-"), "firstmate.db");
+  template = join(scratchDir("heygm-pinned-copy-template-"), "gm.db");
   const db = new Database(template);
   db.pragma("journal_mode = WAL");
   db.exec("CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT, status TEXT, body TEXT)");
@@ -70,7 +70,7 @@ async function copyWhileSaving(
   checkpoint: boolean,
 ): Promise<{ expected: Buffer; copied: Buffer; places: number }> {
   const dir = scratchDir("heygm-pinned-copy-");
-  const file = join(dir, "firstmate.db");
+  const file = join(dir, "gm.db");
   copyFileSync(template, file, constants.COPYFILE_FICLONE);
   const writer = new Database(file);
   writer.pragma("journal_mode = WAL");

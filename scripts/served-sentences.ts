@@ -15,7 +15,7 @@ import { BUDGET_TEST_NAME, BUDGET_TESTS } from "./prompt-budget.ts";
 
 /**
  * Lists every served sentence a change removed or altered, before and after,
- * for the first mate's and a crewmate's instructions (docs/orchestrator-contract.md,
+ * for the GM's and a helper's instructions (docs/orchestrator-contract.md,
  * "How a trim works"). It reads the text the prompt-budget measurement counts:
  * the budget tests run with `SERVED_TEXT_OUT` set, and
  * `tests/helpers/promptBudget.ts` writes each reading's prompt and tools.
@@ -276,10 +276,10 @@ const TEMPLATES_FILE = "src/core/axi/seatTemplates.generated.txt";
 
 /** A seat's template lines from the generated list's text: the lines under its sections' headings. */
 export function templateLinesBySeat(list: string): Record<string, string[]> {
-  const seats: Record<string, string[]> = { Crewmate: [], "First mate": [] };
+  const seats: Record<string, string[]> = { Helper: [], "GM": [] };
   let seat: string | undefined;
   for (const line of list.split("\n")) {
-    if (line.startsWith("## ")) seat = line.startsWith("## first mate") ? "First mate" : line.startsWith("## crewmate") ? "Crewmate" : undefined;
+    if (line.startsWith("## ")) seat = line.startsWith("## GM") ? "GM" : line.startsWith("## helper") ? "Helper" : undefined;
     else if (seat && /^\s*-\s/.test(line)) seats[seat]?.push(line.trim());
   }
   return seats;
@@ -295,7 +295,7 @@ function readServed(tree: string, scratch: string): ServedSet {
     { cwd: tree, env: { ...process.env, SERVED_TEXT_OUT: out }, encoding: "utf8" },
   );
   const set: ServedSet = {};
-  for (const seat of ["Crewmate", "First mate"]) {
+  for (const seat of ["Helper", "GM"]) {
     const file = join(out, `${seat}.json`);
     // A reading over its line fails the test after the hook wrote its text,
     // so only a missing file means the measurement did not run.

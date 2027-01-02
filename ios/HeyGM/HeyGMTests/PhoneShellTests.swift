@@ -4,7 +4,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-209: native drawing of each state, and the Mac-authored Activity key/age presentation.
+/// Native drawing of each state, and the Mac-authored Activity key/age presentation.
 /// Uses the disposable test home and simulator; no account, camera or signing operation.
 @MainActor final class PhoneShellTests: XCTestCase {
     func testCardFoldsThePanelOnlyBelowItsDockedReadingWidth() {
@@ -42,7 +42,7 @@ import XCTest
                        "Every state must draw differently in each appearance")
     }
 
-    /// INF-589 item 1: the system draws the launch screen before any Swift runs, so its color must be the void the app opens onto.
+    /// The system draws the launch screen before any Swift runs, so its color must be the void the app opens onto.
     func testLaunchScreenIsTheVoidInEachAppearance() throws {
         let launch = try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey: "UILaunchScreen") as? [String: Any])
         let name = try XCTUnwrap(launch["UIColorName"] as? String, "An empty launch screen is pure white or black")
@@ -60,11 +60,11 @@ import XCTest
         }
     }
 
-    /// INF-499 #3: only the shown card, past card or open task supplies the message hint.
+    /// An earlier task #3: only the shown card, past card or open task supplies the message hint.
     func testMessageContextFollowsTheShownEntry() {
         let context = PhoneMessageContext()
-        context.card = .current("card-fm-phone-choice")
-        XCTAssertEqual(context.fields, ["visibleCardId": "card-fm-phone-choice"])
+        context.card = .current("card-gm-phone-choice")
+        XCTAssertEqual(context.fields, ["visibleCardId": "card-gm-phone-choice"])
         context.cardsVisible = false
         XCTAssertEqual(context.fields, [:], "An Activity or Tasks tab does not point at a hidden card")
         context.taskID = "phone-work"
@@ -72,13 +72,13 @@ import XCTest
         context.taskID = nil
         XCTAssertEqual(context.fields, [:], "Closing the task record clears its hint")
         context.cardsVisible = true
-        context.card = .past("card-fm-phone-conversation")
-        XCTAssertEqual(context.fields, ["pastCardId": "card-fm-phone-conversation"])
+        context.card = .past("card-gm-phone-conversation")
+        XCTAssertEqual(context.fields, ["pastCardId": "card-gm-phone-conversation"])
         context.card = nil
         XCTAssertEqual(context.fields, [:])
     }
 
-    /// INF-1533: the strip in the top bar has the same frames from launch through a change of appearance or type size,
+    /// The strip in the top bar has the same frames from launch through a change of appearance or type size,
     /// so the join journey's strip check holds whether or not a dark switch reached the app first. While the strip took
     /// its segmented control's fitted size, it drew 42-point segments until the first such change widened them to 48.
     func testTabStripKeepsItsSizeFromLaunch() async throws {
@@ -99,7 +99,7 @@ import XCTest
             return nil
         }
         // Each reading follows an observed change and two drawn frames, so SwiftUI's update after it has been drawn,
-        // each due on the load clock (INF-1506).
+        // each due on the load clock.
         func drawn(_ witness: () -> Bool, _ change: String) async throws -> CGRect {
             var deadline = PhoneWaitDeadline(20)
             while !witness() {
@@ -139,7 +139,7 @@ import XCTest
         XCTAssertEqual(PhoneActivity.age(line.at, now: at.addingTimeInterval(172800)), "2d")
     }
 
-    /// INF-1208's direction A: the sidebar follows the window's room, measured on the iPhone Duo simulator in Xcode 27.1
+    /// The sidebar follows the window's room, measured on the iPhone Duo simulator in Xcode 27.1
     /// and on the phone check's iPad and iPhone, never the kind of device.
     func testSidebarFollowsTheWindowsRoom() {
         // An iPad Pro 11-inch on its side and upright, as before.
@@ -154,7 +154,7 @@ import XCTest
         XCTAssertFalse(PhoneLayout.wide(horizontal: .compact, vertical: .regular, size: CGSize(width: 382, height: 510)))
     }
 
-    /// INF-1208's direction A: the card crossed the Duo's fold. Home's column beside the 277-point sidebar starts 278
+    /// The card crossed the Duo's fold. Home's column beside the 277-point sidebar starts 278
     /// points into the window, and the fold's 40 points (margins included) stand at 455 in the window.
     func testHomeKeepsToTheWiderSideOfTheFold() {
         let column = 867.0 - 278, fold = CGRect(x: 455 - 278, y: 0, width: 40, height: 669)
@@ -168,7 +168,7 @@ import XCTest
         XCTAssertEqual(PhoneLayout.keepOff(folds: [], width: 589), .init())
     }
 
-    /// The captain, on the first take: "isn't the after state clearly wasting a lot of horizontal space?" On an open Duo
+    /// The person, on the first take: "isn't the after state clearly wasting a lot of horizontal space?" On an open Duo
     /// the sidebar reaches the fold, so no strip of empty stage stands between them; the iPad keeps its share.
     func testSidebarReachesTheFold() {
         // The Duo open like a book: 867 points of content, the fold's 40 points (margins included) at 455.
@@ -182,7 +182,7 @@ import XCTest
         XCTAssertEqual(PhoneLayout.sidebarWidth(width: 867, folds: [CGRect(x: 0, y: 455, width: 867, height: 40)]), 867 * 0.32)
     }
 
-    /// The captain: "is there a way for the user to not split the view, but instead see what an ipad would see?" With
+    /// The person: "is there a way for the user to not split the view, but instead see what an ipad would see?" With
     /// Split at the fold off, the open Duo's fold moves nothing: the sidebar keeps the iPad's share and Home's card
     /// stays centred across the fold. On, it splits as before; the switch shows once a fold runs down a window.
     func testSplitAtTheFoldOffLaysOutAsAnIPad() {
@@ -195,7 +195,7 @@ import XCTest
         XCTAssertFalse(PhoneLayout.foldsDown([]))
     }
 
-    /// INF-1208's direction C, the captain's pick "Pages: one panel per page, the record in its place, the one-row bar":
+    /// The person's pick "Pages: one panel per page, the record in its place, the one-row bar":
     /// the pages for each pose, with the window and fold measured on the iPhone Duo simulator in Xcode 27.1 once the
     /// one-row bar replaced the vertical one.
     func testPagesFollowTheDuosPose() {
@@ -209,13 +209,13 @@ import XCTest
         laptop.active = [fold]
         XCTAssertEqual(PhoneLayout.pages(wide: false, sidebar: 0, horizontal: .regular, vertical: .regular,
                                          window: laptop, home: .init()), .panelBelow(fold))
-        // The captain: typing on Home on its side, open or half folded, the card above the fold and the message box over
+        // The person: typing on Home on its side, open or half folded, the card above the fold and the message box over
         // the keyboard, the panel waiting under it.
         XCTAssertEqual(PhoneLayout.pages(wide: false, sidebar: 0, horizontal: .regular, vertical: .regular,
                                          window: side, home: .init(), typing: true), .typing(fold))
         XCTAssertEqual(PhoneLayout.pages(wide: false, sidebar: 0, horizontal: .regular, vertical: .regular,
                                          window: laptop, home: .init(), typing: true), .typing(fold))
-        // The captain: a panel's own field typing swaps the pages, open or half folded: the panel above the fold.
+        // The person: a panel's own field typing swaps the pages, open or half folded: the panel above the fold.
         XCTAssertEqual(PhoneLayout.pages(wide: false, sidebar: 0, horizontal: .regular, vertical: .regular,
                                          window: side, home: .init(), panelTyping: true), .panelTyping(fold))
         XCTAssertEqual(PhoneLayout.pages(wide: false, sidebar: 0, horizontal: .regular, vertical: .regular,
@@ -245,7 +245,7 @@ import XCTest
         XCTAssertFalse(PhoneLayout.recordInPlace(.column, width: 466, folds: []))
     }
 
-    /// The captain's picks on the Duo plan, "Direction 1: Maximize card, as on the Mac" and "Yes, move it under the side
+    /// The person's picks on the Duo plan, "Direction 1: Maximize card, as on the Mac" and "Yes, move it under the side
     /// panel", with the window and folds measured on the iPhone Duo simulator in Xcode 27.1 (`testPagesFollowTheDuosPose`).
     func testMaximizeAndTheMessageBoxFollowTheDuosPose() {
         let book = [CGRect(x: 455, y: 0, width: 40, height: 669)]
@@ -270,7 +270,7 @@ import XCTest
         XCTAssertFalse(PhoneLayout.maximized(.panelTyping(across), chosen: true, cardShown: true))
     }
 
-    /// INF-1208's direction A: the probe's own readings of the notices iOS posts when a Duo turns or folds, beside a real
+    /// The probe's own readings of the notices iOS posts when a Duo turns or folds, beside a real
     /// keyboard's. Only a keyboard with height, for something that takes text, brings Done into Settings' place.
     func testOnlyAKeyboardWithHeightArrives() {
         func notice(_ frame: CGRect?) -> Notification {
@@ -281,7 +281,7 @@ import XCTest
         XCTAssertFalse(phoneKeyboardArrives(notice(CGRect(x: 0, y: 951, width: 653, height: 0)), takesText: true))
         XCTAssertTrue(phoneKeyboardArrives(notice(CGRect(x: 0, y: 517, width: 466, height: 291)), takesText: true))
         XCTAssertTrue(phoneKeyboardArrives(notice(nil), takesText: true))
-        // INF-5183: the open Duo's reading once a keyboard has shown like a book and left, then the Duo turns onto its
+        // The open Duo's reading once a keyboard has shown like a book and left, then the Duo turns onto its
         // side. iOS carries the book's keyboard into the turned window, 669 points wide, while nothing takes text.
         let turned = notice(CGRect(x: 0, y: 669, width: 669, height: 264))
         XCTAssertFalse(phoneKeyboardArrives(turned, takesText: false))
@@ -289,7 +289,7 @@ import XCTest
         XCTAssertFalse(phoneKeyboardArrives(notice(nil), takesText: false))
     }
 
-    /// INF-5183: a keyboard comes for the view holding the focus only when that view takes text. The open Duo's panel
+    /// A keyboard comes for the view holding the focus only when that view takes text. The open Duo's panel
     /// keys go to a view that takes key commands and no text, which holds the focus when the Duo turns.
     func testOnlyAFocusThatTakesTextBringsAKeyboard() throws {
         final class Keys: UIView {
@@ -317,7 +317,7 @@ import XCTest
         XCTAssertFalse(window.phoneFocusTakesText)
     }
 
-    /// INF-10207: TestFlight run 48521035203's fold journey tapped the words of a card's body, which gave WebKit's own view
+    /// TestFlight run 48521035203's fold journey tapped the words of a card's body, which gave WebKit's own view
     /// the focus with no field in the page focused. The iPhone Duo's side turn then posted a will-show carrying the book's
     /// 264-point keyboard into the turned window, and Done stayed up with no keyboard. A page takes text only while a field
     /// in it holds the focus. The page has a card body's shape: the cards fixture's choice card's words and its labelled
@@ -368,7 +368,7 @@ import XCTest
         XCTAssertFalse(window.phoneFocusTakesText, "The page takes no text once its field lets the focus go")
     }
 
-    /// INF-10756: the notices iOS 27's simulator posted in phone run 48124849302 while the card-questions journey pressed
+    /// The notices iOS 27's simulator posted in phone run 48124849302 while the card-questions journey pressed
     /// Command-J in a card's focused reply. The key attached a hardware keyboard, which hid the software keyboard; iOS
     /// brought it back with a did-show and a will-show of no height, then did-shows with its height, and no will-show of
     /// its height came. Done, and the message box's keyboard flag, follow the keyboard back up.

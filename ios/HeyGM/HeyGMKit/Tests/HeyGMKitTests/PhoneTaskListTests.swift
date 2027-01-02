@@ -2,11 +2,11 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-2928 piece 1, the captain's direction A: the phone's Tasks list reads as the Mac's Tasks panel. These replay the
+/// The person's direction A: the phone's Tasks list reads as the Mac's Tasks panel. These replay the
 /// desktop panel's own reading of one board (`rowsOf`, `earlierRowsOf`, `wordOf`, `trailingOf` and the folding
 /// headers' counts), which scripts/generate-phone-scene.ts records, so the phone's groups, order, depth, words and
-/// trailing words are the Mac's for the same rows. INF-6620 piece 5: its search's tag row and a pressed tag are the
-/// Mac's too (`tagChipsOf`, `carriesTag`). INF-2820 piece 2: a project focus narrows every group and the tag row as the
+/// trailing words are the Mac's for the same rows. Its search's tag row and a pressed tag are the
+/// Mac's too (`tagChipsOf`, `carriesTag`). A project focus narrows every group and the tag row as the
 /// Mac's Filter does (`NowFilter.projectId`).
 struct PhoneTaskListTests {
     private struct Fixture: Decodable { let readings: [Reading] }
@@ -35,7 +35,7 @@ struct PhoneTaskListTests {
     private struct Row: Decodable {
         let key: String
         let depth: Int
-        /// Where the row rests at Working's end, nil for every other row (INF-7344).
+        /// Where the row rests at Working's end, nil for every other row.
         let rest: String?
         let word: String
         let trailing: Trailing
@@ -81,7 +81,7 @@ struct PhoneTaskListTests {
                                                                connecting: want.trailing.connecting, reach: want.trailing.reach),
                             "\(want.key): its trailing words")
                     #expect(part.waitLine(of: row.task) == want.wait, "\(want.key): its wait line")
-                    // A pinned row keeps what its home gives it, a backlog row's Start among them (INF-3127).
+                    // A pinned row keeps what its home gives it, a backlog row's Start among them.
                     #expect(part.home(of: row.task)?.rawValue == want.home, "\(want.key): its home")
                     let status = PhoneTaskFacts.status(row.task, now: reading.now)
                     #expect(status.mark == want.mark, "\(want.key): its mark")
@@ -92,14 +92,14 @@ struct PhoneTaskListTests {
         }
     }
 
-    /// INF-7344: each rest's sub-line sits above its first row in Working, waiting on others before put off by you, as
+    /// Each rest's sub-line sits above its first row in Working, waiting on others before put off by you, as
     /// the Mac's `restStartsOf` places it.
     @Test func eachRestsSublineSitsAboveItsFirstRow() throws {
         let reading = try #require(try readings().first { $0.name == "tasks resting at Working's end" })
         let list = PhoneTaskList(board: reading.board, cards: [])
         let working = try #require(list.parts.first { $0.section == .group(.working) })
         let starts = working.rows.compactMap { row in working.restStart(of: row).map { (row.task.key, $0) } }
-        #expect(starts.map(\.0) == ["INF-2950", "INF-2951"])
+        #expect(starts.map(\.0) == ["HGM-2950", "HGM-2951"])
         #expect(starts.map(\.1) == [.others, .you])
     }
 }

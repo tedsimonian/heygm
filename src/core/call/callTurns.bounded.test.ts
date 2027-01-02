@@ -4,7 +4,7 @@ import { type CallTurnEvent, CallTurns, QUIET_TURN_MS } from "./callTurns";
 import { SAME_TURN_MS } from "./heardTurns";
 
 /**
- * Formal verification, bounded check (part call-turns-core of INF-15922's
+ * Formal verification, bounded check (part call-turns-core of an earlier task's
  * approved plan, rules 1, 5 and 7: "words heard after a request and before
  * its answer are never dropped", "the strip draws it as one round with one
  * key for its whole life", "a closed turn takes no more words"). The rule,

@@ -11,7 +11,7 @@ import { COPILOT_PROVIDER_ID } from "@shared/providers";
  * Three providers' models at Hard and one at Normal, as a person signed in
  * to Grok, Codex and Copilot places them: the pool #657 met, where Grok's
  * weekly allowance ran out while Codex and Copilot had room at the same
- * level (INF-17071's lab).
+ * level (an earlier task's lab).
  */
 export const grok = { provider: "xai", id: "grok-4.7" };
 export const sol = { provider: "openai-codex", id: "gpt-6.1-sol" };

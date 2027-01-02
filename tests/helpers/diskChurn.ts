@@ -22,7 +22,7 @@ for (let round = 0; ; round += 1) {
 
 /**
  * Other work churning the disk beside a test, as other unit rounds do on the
- * same computer (INF-2578): one child making and removing small files as fast
+ * same computer: one child making and removing small files as fast
  * as it can, which on macOS was enough to keep a folder's watch from seeing a
  * new file within 15 s, every time. Resolves once it has churned a whole
  * folder; `stop` ends it and resolves once it has exited, so nothing writes

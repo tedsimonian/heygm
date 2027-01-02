@@ -23,7 +23,7 @@ import { MCP_READ_RESOURCE, mcpIntegration } from "./mcpIntegration";
  * Outside request #1957: "A connected MCP tool returns an image content
  * block. HeyGM replaces it with the text `[image image/png, not
  * shown]`... Expected: the picture reaches the model, or is saved as a file
- * the agent can open." A crewmate's call saves each picture, sound and blob
+ * the agent can open." A helper's call saves each picture, sound and blob
  * into its hand-over folder and reads its name, type, size and path; a
  * caller with no folder keeps the words.
  */
@@ -40,7 +40,7 @@ const PICTURE = resolve(
 );
 const SOUND = resolve(__dirname, "../../../../../tests/fixtures/sound/tone.wav");
 const TASK = "task-capture";
-const crewmate = { kind: "task", taskId: TASK } as const;
+const helper = { kind: "task", taskId: TASK } as const;
 const REASON = "Look at the page the user named.";
 
 const opened: IntegrationsService[] = [];
@@ -101,12 +101,12 @@ function savedWords(said: string, name: string, type: string, bytes: Buffer, han
 }
 
 describe.each(["legacy", "modern"] as const)("an MCP answer's media, %s server", (era) => {
-  it("saves a tool's picture, sound and embedded blob for a crewmate, byte for byte, and names each", async () => {
+  it("saves a tool's picture, sound and embedded blob for a helper, byte for byte, and names each", async () => {
     const { service, handover, saved } = await pictures(era);
     const picture = readFileSync(PICTURE);
     const sound = readFileSync(SOUND);
 
-    const answer = await service.call(crewmate, "Pictures", CAPTURE_TOOL, {}, REASON);
+    const answer = await service.call(helper, "Pictures", CAPTURE_TOOL, {}, REASON);
 
     expect(answer.refused).toBeUndefined();
     expect(answer.text).toBe(
@@ -131,12 +131,12 @@ describe.each(["legacy", "modern"] as const)("an MCP answer's media, %s server",
     }
   });
 
-  it("saves a resource read's blob for a crewmate", async () => {
+  it("saves a resource read's blob for a helper", async () => {
     const { service, handover, saved } = await pictures(era);
     const picture = readFileSync(PICTURE);
 
     const answer = await service.call(
-      crewmate,
+      helper,
       "Pictures",
       MCP_READ_RESOURCE,
       { uri: SCREEN_URI },
@@ -152,10 +152,10 @@ describe.each(["legacy", "modern"] as const)("an MCP answer's media, %s server",
 });
 
 describe("an MCP answer's media for a caller that cannot keep it", () => {
-  it("tells the first mate a crewmate's call would save it, and saves nothing", async () => {
+  it("tells the GM a helper's call would save it, and saves nothing", async () => {
     const { service, saved } = await pictures("modern");
 
-    const answer = await service.call({ kind: "firstmate" }, "Pictures", CAPTURE_TOOL, {}, REASON);
+    const answer = await service.call({ kind: "gm" }, "Pictures", CAPTURE_TOOL, {}, REASON);
 
     expect(answer.text).toContain(
       "[image image/png, not shown; a helper's call saves it into its hand-over folder]",
@@ -163,11 +163,11 @@ describe("an MCP answer's media for a caller that cannot keep it", () => {
     expect(saved()).toEqual([]);
   });
 
-  it("gives a crewmate whose folder refuses files the refusal, and saves nothing", async () => {
+  it("gives a helper whose folder refuses files the refusal, and saves nothing", async () => {
     const refusal = "this task is not running, so it has no hand-over folder to save into.";
     const { service, saved } = await pictures("modern", refusal);
 
-    const answer = await service.call(crewmate, "Pictures", CAPTURE_TOOL, {}, REASON);
+    const answer = await service.call(helper, "Pictures", CAPTURE_TOOL, {}, REASON);
 
     expect(answer.text).toContain(`[image image/png, not saved: ${refusal}]`);
     expect(saved()).toEqual([]);
@@ -185,7 +185,7 @@ describe("answerWithMedia", () => {
       },
     };
     const bytes = Buffer.alloc(ANSWER_MEDIA_BYTES + 1);
-    const caller: IntegrationCaller = crewmate;
+    const caller: IntegrationCaller = helper;
 
     const text = await answerWithMedia(
       { files },

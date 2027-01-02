@@ -7,7 +7,7 @@ import { pluginHost } from "../host";
 /**
  * The one way a place in Settings is opened by name (docs/ui-plugins.md,
  * "Opening Settings"; docs/primitives/app-actions.md, "Pointing"): a panel's
- * `point.openSettings` and the first mate's `show-settings` both open only
+ * `point.openSettings` and the GM's `show-settings` both open only
  * a section this window offers now - registered, shown on this kind of
  * window (`showsSection`), and with its own gate open, as the Settings
  * screen lists it. One it does not offer opens nothing, never another tab.
@@ -28,7 +28,7 @@ export async function offersSettingsSection(
 let latestPointing = 0;
 
 /**
- * A pointing at a place begins (the first mate's show-task or show-settings,
+ * A pointing at a place begins (the GM's show-task or show-settings,
  * a panel's point.openRecord or point.openSettings): the answer says whether
  * it is still the newest when its own checks finish, so a slow check never
  * moves the window after a later pointing has.

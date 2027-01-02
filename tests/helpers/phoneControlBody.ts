@@ -21,7 +21,7 @@ export async function controlBody(request: Readable): Promise<string> {
 }
 
 /**
- * Serves controls so that an Android journey whose connection broke can ask again (INF-17321): the emulator's network
+ * Serves controls so that an Android journey whose connection broke can ask again: the emulator's network
  * can drop under an ask, and the journey cannot tell whether its control ran. `HomeControl` in the Android kit's test
  * fixtures names each ask in `x-ask`, and a name asked again takes the first run's answer, so a control runs once.
  *

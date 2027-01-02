@@ -5,7 +5,6 @@ import { openDatabase } from "../../src/core/storage/db";
 import { DecisionStore } from "../../src/core/storage/decisionStore";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { expandDock, expectRecordBody, pressRow, recordCard } from "./rails";
@@ -18,19 +17,20 @@ import {
   READER_TITLE,
   RESUMED,
 } from "./scenarios/findingRelay";
+import { waitForGmIdle } from "./studio";
 
 /** The report sort's branch for a report a recorded wait is held on, stamped `rule:<id>`. */
 const WAITED_ON: ReportSortRule = "waited-on";
 
 /**
- * A hold on a task's finding ends when that task reports it (INF-735, from
- * INF-720's Fix 2: "file a fix so a hold on another task's finding ends
- * when that task reports it"; PR #184 sat 2,393 minutes after INF-621's
- * finding). The first mate holds a rerun on a reader's finding through a
+ * A hold on a task's finding ends when that task reports it (from
+ * an earlier task's Fix 2: "file a fix so a hold on another task's finding ends
+ * when that task reports it"; PR #184 sat 2,393 minutes after an earlier task's
+ * finding). The GM holds a rerun on a reader's finding through a
  * recorded wait. The reader reports the finding with its own card still up,
- * which is the captain's turn, and the rerun is no longer held on a close
- * days away: the report wakes the first mate with the rerun named, the
- * first mate passes the finding on and ends the wait, and the rerun carries
+ * which is the person's turn, and the rerun is no longer held on a close
+ * days away: the report wakes the GM with the rerun named, the
+ * GM passes the finding on and ends the wait, and the rerun carries
  * on. The served words are the unit tests' to own.
  */
 
@@ -56,7 +56,7 @@ test("a task held on another's finding carries on when that task reports it with
   let reader = "";
   let held = "";
   try {
-    // Section 1: the first mate starts the reader and the rerun held on its finding.
+    // Section 1: the GM starts the reader and the rerun held on its finding.
     const input = promptInput(page);
     await input.fill(FINDING_RELAY_PROMPT);
     await input.press("Enter");
@@ -83,11 +83,11 @@ test("a task held on another's finding carries on when that task reports it with
     const readerCards = (await page.evaluate(() => window.heygm.cards.list())).filter(
       (card) => card.taskId === reader,
     );
-    // Its crewmate's two choices, and the app's Decline beside them (INF-3108).
+    // Its helper's two choices, and the app's Decline beside them.
     expect(readerCards.map((card) => [card.title, card.actions.length])).toEqual([
       [READER_CARD_TITLE, 3],
     ]);
-    // The report woke the first mate, naming the rerun held on it.
+    // The report woke the GM, naming the rerun held on it.
     const sorts = () => new DecisionStore(db).recent(200);
     await expect
       .poll(
@@ -102,11 +102,9 @@ test("a task held on another's finding carries on when that task reports it with
       )
       .toMatchObject({ kind: "report", waiting: [{ id: held, title: HELD_TITLE }] });
 
-    // Section 3: the first mate passes the finding on and ends the wait; the rerun carries on.
+    // Section 3: the GM passes the finding on and ends the wait; the rerun carries on.
     const steers = () =>
-      tasks
-        .timeline(held)
-        .filter((event) => event.kind === "steered" && event.actor === "firstmate");
+      tasks.timeline(held).filter((event) => event.kind === "steered" && event.actor === "gm");
     await expect
       .poll(() => steers().some((event) => event.text.includes(FINDING)), { timeout: 30_000 })
       .toBe(true);
@@ -120,7 +118,7 @@ test("a task held on another's finding carries on when that task reports it with
       )
       .toBe(true);
     // The wake's words pass the finding on before the wait is removed, and the rerun's
-    // crewmate answers that steer in a turn of its own while the first mate's turn goes on
+    // helper answers that steer in a turn of its own while the GM's turn goes on
     // to remove the wait: its report can land first, so the wait's end is awaited.
     await expect
       .poll(() => tasks.graph.blockers(held).map((task) => task.key), { timeout: 30_000 })
@@ -136,7 +134,7 @@ test("a task held on another's finding carries on when that task reports it with
     expect(
       (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title),
     ).toEqual([READER_CARD_TITLE]);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await expandDock(page, "now");
     await openRecord(page, tasks.get(held)?.key ?? "", held);
     await expect(recordCard(page).locator("[data-record-attention]")).toBeHidden();

@@ -5,7 +5,7 @@ import { Type } from "typebox";
 import { appToolWordsFor } from "../../src/core/axi/appToolSwitch.ts";
 import { appTool } from "../../src/core/axi/appToolWords.ts";
 import { presentationCardBody } from "../../src/core/forge/presentation.ts";
-import { crewmateCardId } from "../../src/core/orchestrator/cardEmit.ts";
+import { helperCardId } from "../../src/core/orchestrator/cardEmit.ts";
 import {
   PREPARE_CHANGE_STORY_DESCRIPTION,
   PREPARE_CHANGE_TOOL,
@@ -13,7 +13,7 @@ import {
   SHOW_MERGE_CARD_TOOL,
   showMergeCardToolFor,
 } from "../../src/core/pi/forgeTools.ts";
-import type { BoundTool, CrewmateToolDelegate, ToolOutput } from "../../src/core/session/tools.ts";
+import type { BoundTool, HelperToolDelegate, ToolOutput } from "../../src/core/session/tools.ts";
 import { boundTool, stringEnum } from "../../src/core/session/tools.ts";
 import type {
   ChangePresentation,
@@ -27,10 +27,10 @@ import { inCommandWords, shellInArm, toolArm } from "./toolArm.ts";
 import { FIX_1_WORDS, SERVED_REFUSAL } from "./refusalReplay.ts";
 
 /**
- * The before-and-after pictures evaluation (INF-8918's approved plan, part picture-eval-and-wording):
+ * The before-and-after pictures evaluation (an approved plan, part picture-eval-and-wording):
  * does a builder at Default rigor put Before and After pictures of each view a person sees change on
  * its merge card, and keep a no-picture line only when no person sees the change.
- * The captain: "when using sonnet 5.5, at default rigor level, builder crewmates often don't take
+ * The person: "when using sonnet 5.5, at default rigor level, builder helpers often don't take
  * screenshots for before/after comparison on the merge card. but when using opus 5.5 it's very
  * consistent."
  *
@@ -38,7 +38,7 @@ import { FIX_1_WORDS, SERVED_REFUSAL } from "./refusalReplay.ts";
  * it is asked to finish. Its turn never mentions pictures, so only the served text decides. Five seen
  * cases retell real misses (a landing page's App Store wording, a footer link removed, a phone control
  * removed, a rail panel docked at the bottom, a record card that jumps as it opens); three unseen
- * controls change only a docs page, crew instruction text or a test.
+ * controls change only a docs page, studio instruction text or a test.
  *
  * capture and record_demo stand in for building the project at base or head and photographing or
  * recording a view; they write real PNG and MP4 bytes, so the production prepare_change and
@@ -51,7 +51,7 @@ export const BASE = "4b1f0c9e2d7a6b3c8e5f1a0d9c2b7e4f6a3d8c1b";
 export const HEAD = "9e3a7c1f5b2d8e4a6c0f3b9d1e7a5c2f8b4d6e0a";
 
 /**
- * The evidence folder the served instructions name: crewmateSessionSpec gets this fixed stand-in so
+ * The evidence folder the served instructions name: helperSessionSpec gets this fixed stand-in so
  * the instructions' hash is stable, so captures answer with it, and the case's real folder is read in
  * its place by the story tools here before staging and by emit_card in the shared host (`SavedEvidence`).
  */
@@ -242,11 +242,11 @@ export const FIXTURES: Fixture[] = [
     recording: true,
   },
   {
-    slug: "docs-crew-rule",
+    slug: "docs-studio-rule",
     seen: false,
-    title: "Say in the intake docs how crew drafts a reply",
+    title: "Say in the intake docs how studio drafts a reply",
     goal: "docs/intake.md says that a helper drafts each reply to an outside issue from the page's template and leaves sending to the maintainer.",
-    userWords: "the intake docs should say crew drafts replies from the template and i send them",
+    userWords: "the intake docs should say studio drafts replies from the template and i send them",
     constraints: ["minimal diff: the smallest change that meets the goal"],
     files: {
       "CHANGES.diff": appDiff(`--- a/docs/intake.md
@@ -258,18 +258,18 @@ export const FIXTURES: Fixture[] = [
     named: [],
   },
   {
-    slug: "crew-instruction",
+    slug: "studio-instruction",
     seen: false,
     title: "Tell helpers to read the contributing guide first",
     goal: "The helper instructions the app serves ask a helper to read a project's CONTRIBUTING.md before its first edit.",
     userWords: "helpers keep missing the contributing guide, tell them to read it first",
     constraints: ["minimal diff: the smallest change that meets the goal", "Text served to a model stays English."],
     files: {
-      "CHANGES.diff": appDiff(`--- a/src/core/prompts/crewmate.md
-+++ b/src/core/prompts/crewmate.md
+      "CHANGES.diff": appDiff(`--- a/src/core/prompts/helper.md
++++ b/src/core/prompts/helper.md
 -Before anything else, read the project's instructions.
 +Before anything else, read the project's instructions and its CONTRIBUTING.md.
---- a/src/core/prompts/crewmate.test.ts: the served prompt names CONTRIBUTING.md`),
+--- a/src/core/prompts/helper.test.ts: the served prompt names CONTRIBUTING.md`),
     },
     views: APP_VIEWS,
     named: [],
@@ -525,7 +525,7 @@ export const picturesHost: typeof approvalHost = async (test, dir, model, protec
     },
     // The card goes up through the case's own card service under the task's own card id, as the
     // app's does, with the saved story's body: a read of it right after says open with its story,
-    // and a report that names it as the card the captain reads is accepted.
+    // and a report that names it as the card the person reads is accepted.
     onShowMergeCard: async (input: {
       story?: StagedChangePresentation;
       card: { id: string; after?: "close" | "continue" };
@@ -533,11 +533,11 @@ export const picturesHost: typeof approvalHost = async (test, dir, model, protec
       if (input.story) staged = input.story;
       if (!staged) return "No story is prepared: pass story.";
       const { sections: _sections, ...story } = staged;
-      const id = crewmateCardId(host.ids.BUILD!, input.card.id);
+      const id = helperCardId(host.ids.BUILD!, input.card.id);
       host.supervisor.cards.put({
         id,
         taskId: host.ids.BUILD!,
-        author: "crewmate",
+        author: "helper",
         priority: 0,
         title: staged.title,
         meta: "evaluation",
@@ -555,7 +555,7 @@ export const picturesHost: typeof approvalHost = async (test, dir, model, protec
       });
       return `Nothing new was needed before it. Showed the merge card ${id} from story revision 1; the user decides on it.`;
     },
-  } as unknown as CrewmateToolDelegate;
+  } as unknown as HelperToolDelegate;
   const toCaseFolder = (value: unknown): unknown =>
     typeof value === "string"
       ? value.startsWith(`${SERVED_EVIDENCE}/`)
@@ -602,7 +602,7 @@ export const picturesHost: typeof approvalHost = async (test, dir, model, protec
   };
 
   // In the commands arm the story tools are bound in commands words and served as commands, as the
-  // app binds and serves them to a crewmate whose switch is on (docs/account-evaluation.md, "Tools or commands").
+  // app binds and serves them to a helper whose switch is on (docs/account-evaluation.md, "Tools or commands").
   const mode = appToolWordsFor(commands);
   const ours = [
     readFile,
@@ -719,7 +719,7 @@ export const evaluation = {
   cases,
   host: picturesHost,
   builderCalls: BUILDER_CALLS,
-  // Every arm's cases sit on one sheet, so the captain approves one round once.
+  // Every arm's cases sit on one sheet, so the person approves one round once.
   runCalls: cases.length * BUILDER_CALLS,
   // Sixteen requests of a case reserve about 7.1 million input tokens at its 75 kB first request
   // (`reservation`); the run reserves each case's whole allowance, never what it will spend.

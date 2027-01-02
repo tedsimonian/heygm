@@ -104,7 +104,7 @@ export const WORKFLOW_JOB_PAGES = 10;
 export const WORKFLOW_JOBS_PER_PAGE = 100;
 
 /**
- * What the crewmate's job-log and artifact tools need beyond the JSON gateway:
+ * What the helper's job-log and artifact tools need beyond the JSON gateway:
  * GitHub answers both with a redirect to signed storage, and GitLab its
  * archive, which `github_read` never follows; neither is JSON. Listing
  * runs and artifacts is `github_read`'s job. A named run's jobs are `jobs`.

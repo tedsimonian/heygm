@@ -13,7 +13,7 @@ import { createDarwinSecretCustody, loadDarwinCustodyApi } from "./darwinSecretC
  *
  *   HEYGM_SCRATCH_KEYCHAIN_PROBE=1 pnpm vitest run src/main/host/darwinSecretCustody.scratch.test.ts
  *
- * Intent: INF-1105 - prove native custody on macOS before production Secrets
+ * Intent: Prove native custody on macOS before production Secrets
  * access (docs/secrets.md, "Native custody"). It creates a throwaway keychain
  * file in a scratch folder, aims every custody call at that one file, locks
  * it, and deletes it. Every `security` call runs with HOME at a scratch

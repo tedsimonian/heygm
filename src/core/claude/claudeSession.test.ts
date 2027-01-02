@@ -14,7 +14,7 @@ import {
   opens,
   result,
   says,
-} from "../../../tests/helpers/claudeCrewmateScript";
+} from "../../../tests/helpers/claudeHelperScript";
 import { codingSpec } from "../../../tests/helpers/codingSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
@@ -23,10 +23,10 @@ import {
   scriptedClaudeQuery as scriptedQuery,
   scriptedRecordsFlushed,
 } from "../../../tests/helpers/scriptedClaudeQuery";
-import { CREW_SHELL_PROGRAM } from "../axi/names";
-import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
+import { STUDIO_SHELL_PROGRAM } from "../axi/names";
+import { HELPER_TOOLS } from "../pi/helperTaskTools";
 import type { SessionEvent } from "../session/session";
-import { bindTools, type CrewmateToolDelegate } from "../session/tools";
+import { bindTools, type HelperToolDelegate } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
 import { CLAUDE_MODELS } from "./claudeModels";
 import { CLAUDE_MODEL_PROVIDER } from "./claudeQueryCore";
@@ -39,7 +39,7 @@ import { hasActiveSession, resetStoreLeasesForTest } from "./claudeStoreLease";
 import { encodeClaudeProjectDir } from "./claudeTranscript";
 
 /**
- * The crewmate's coding session on Claude runs against a scripted client
+ * The helper's coding session on Claude runs against a scripted client
  * that speaks the message shapes the real client speaks to a rolling
  * session - captured from live runs, including the behaviours that are easy
  * to get wrong: cost arrives CUMULATIVE across turns, a turn is bracketed by
@@ -47,7 +47,7 @@ import { encodeClaudeProjectDir } from "./claudeTranscript";
  * acknowledged by its uuid as a turn takes it in, and the client runs turns
  * of its own once a background command it started finishes. Each session
  * is opened by Claude's session factory, the way the supervisor opens a
- * crewmate. The same rules on the real client:
+ * helper. The same rules on the real client:
  * `claudeSession.integration.test.ts`.
  */
 
@@ -57,7 +57,7 @@ beforeEach(() => {
 
 afterEach(scriptedRecordsFlushed);
 
-describe("the Claude crewmate's coding session", () => {
+describe("the Claude helper's coding session", () => {
   it("runs each account's session in that account's own folder, not the Terminal's", async () => {
     const { factory, harness } = scriptedQuery({
       onInput: answering(() => [result({ cost: 0.01, input: 10, output: 2 })]),
@@ -90,13 +90,13 @@ describe("the Claude crewmate's coding session", () => {
     // No proxy anywhere in the path: nothing redirects the client's traffic.
     expect(options.env?.ANTHROPIC_BASE_URL).toBeUndefined();
     expect(options.cwd).toBe("/tmp/worktree");
-    // The user's own machine-wide configuration is not this crewmate's,
+    // The user's own machine-wide configuration is not this helper's,
     // and neither are the notes their client keeps on the project.
     expect(options.settingSources).toEqual([]);
     expect(options.env).toMatchObject(CLAUDE_SESSION_ENV);
     // Nor are the person's own tool servers: only the app's tools mount.
     expect(options.strictMcpConfig).toBe(true);
-    // The client's own coding set and prompt, with the crewmate's appended.
+    // The client's own coding set and prompt, with the helper's appended.
     expect(options.systemPrompt).toEqual({
       type: "preset",
       preset: "claude_code",
@@ -112,7 +112,7 @@ describe("the Claude crewmate's coding session", () => {
     expect(options.env?.CLAUDE_CODE_DISABLE_ATTACHMENTS).toBeUndefined();
     expect(options.env?.MAX_MCP_OUTPUT_TOKENS).toBeUndefined();
     // Issue #2123: only the action reviewer's question writes its cache for
-    // five minutes; a crewmate's conversation keeps the client's lifetime.
+    // five minutes; a helper's conversation keeps the client's lifetime.
     expect(options.env).not.toHaveProperty("CLAUDE_CODE_PROMPT_CACHE_TTL");
     expect(options.env).not.toHaveProperty("FORCE_PROMPT_CACHING_5M");
     expect(options.extraArgs).toEqual({ "replay-user-messages": null });
@@ -124,8 +124,8 @@ describe("the Claude crewmate's coding session", () => {
     session.dispose();
   });
 
-  // INF-14720: the first mate's seat hands its own summary instructions to each
-  // fold; a crewmate's session keeps the client's default summary.
+  // The GM's seat hands its own summary instructions to each
+  // fold; a helper's session keeps the client's default summary.
   it("hands a fold the session's own summary instructions, and none when it has none", async () => {
     const instructions = "Write the summary with exactly these five headings.";
     const optionsFor = async (summaryInstructions?: string) => {
@@ -138,7 +138,7 @@ describe("the Claude crewmate's coding session", () => {
       }).open({
         ...codingSpec({
           binding: { backend: "claude", accountId: "acct_claude" },
-          cwd: scratchDir("fm-claude-fold-"),
+          cwd: scratchDir("gm-claude-fold-"),
         }),
         ...(summaryInstructions ? { summaryInstructions } : {}),
       });
@@ -160,11 +160,11 @@ describe("the Claude crewmate's coding session", () => {
     expect(answer).toEqual({ systemMessage: instructions });
   });
 
-  // INF-6358's piece 4: an unsafe data reader's client keeps only its reads, and
+  // An unsafe data reader's client keeps only its reads, and
   // the app's gate refuses any of them that leaves the working copy.
   it("hands a fenced session only the client's reads, each gated to its working copy", async () => {
-    const cwd = scratchDir("fm-claude-fenced-");
-    const outside = scratchDir("fm-claude-outside-");
+    const cwd = scratchDir("gm-claude-fenced-");
+    const outside = scratchDir("gm-claude-outside-");
     writeFileSync(join(cwd, "notes.md"), "inside");
     const { factory, harness } = scriptedQuery({
       onInput: answering(() => [result({ cost: 0.01, input: 10, output: 2 })]),
@@ -224,9 +224,9 @@ describe("the Claude crewmate's coding session", () => {
     session.dispose();
   });
 
-  it("runs each of the client's commands through the crew shell program, unless the person set their own", async () => {
-    // The captain's choice that a Claude crewmate's backgrounded commands are
-    // refused too (docs/axi-commands.md, "Never the crew's"): the app's own
+  it("runs each of the client's commands through the studio shell program, unless the person set their own", async () => {
+    // The person's choice that a Claude helper's backgrounded commands are
+    // refused too (docs/axi-commands.md, "Never the studio's"): the app's own
     // command folder holds the program the client runs each command through.
     const binDir = resolve(__dirname, "../../../resources/axi-bin");
     const shell = { env: { HEYGM_AXI_KEY: "/channel/task-1.key" }, path: [binDir] };
@@ -250,10 +250,10 @@ describe("the Claude crewmate's coding session", () => {
       return harness().options.env;
     };
 
-    const crew = await opened({ PATH: "/usr/bin", HOME: baseSpec.configDir });
-    expect(crew?.CLAUDE_CODE_SHELL_PREFIX).toBe(join(binDir, CREW_SHELL_PROGRAM));
+    const studio = await opened({ PATH: "/usr/bin", HOME: baseSpec.configDir });
+    expect(studio?.CLAUDE_CODE_SHELL_PREFIX).toBe(join(binDir, STUDIO_SHELL_PROGRAM));
     // The shell the program runs the command in is the one the client picks first.
-    expect(crew?.CLAUDE_CODE_SHELL).toMatch(/\/(bash|zsh)$/);
+    expect(studio?.CLAUDE_CODE_SHELL).toMatch(/\/(bash|zsh)$/);
 
     const own = "/opt/audit/log-command";
     const person = await opened({
@@ -329,7 +329,7 @@ describe("the Claude crewmate's coding session", () => {
       onInput: answering(() => [result({ cost: 0.01, input: 10, output: 2 })]),
     });
     // The client sweeps its transcripts after 30 days: a dead id would fail
-    // every attach, so the crewmate starts a new conversation instead.
+    // every attach, so the helper starts a new conversation instead.
     const session = await createClaudeSession(
       { ...baseSpec, resumeToken: lost, log: (line) => logs.push(line) },
       factory,
@@ -343,14 +343,14 @@ describe("the Claude crewmate's coding session", () => {
     session.dispose();
   });
 
-  describe("the model that answers (FI3-967)", () => {
+  describe("the model that answers", () => {
     const init = (model: string) => ({
       type: "system",
       subtype: "init",
       model,
       session_id: "session-under-test",
     });
-    /** The notice as Claude Code 2.1.289 sent it to the app on FI3-957's session. */
+    /** The notice as Claude Code 2.1.289 sent it to the app on an earlier task's session. */
     const fellBack = (scope?: "session" | "local") => ({
       type: "system",
       subtype: "model_refusal_fallback",
@@ -522,7 +522,7 @@ describe("the Claude crewmate's coding session", () => {
     });
   });
 
-  it("labels its model by the catalog's name: the one answering, else the one it asks for (INF-2625's guardrail)", async () => {
+  it("labels its model by the catalog's name: the one answering, else the one it asks for (HGM-2625's guardrail)", async () => {
     // Two of the shipped catalog's pairs (claudeModelCatalog.test.ts owns its names).
     const catalogModel = (family: string) => {
       const model = CLAUDE_MODELS.find((entry) => entry.id.includes(family));
@@ -699,7 +699,7 @@ describe("the Claude crewmate's coding session", () => {
     session.dispose();
   });
 
-  // INF-17878: "for each shell command in flight, never a subagent".
+  // "for each shell command in flight, never a subagent".
   it("asks the client to move its own waiting shell commands to the background, and nothing else", async () => {
     const { factory, harness } = scriptedQuery({
       onInput: (message, emit) => {
@@ -1076,7 +1076,7 @@ describe("the Claude crewmate's coding session", () => {
 
   it("leases the machine's one store per client, whichever account it serves", async () => {
     // The vault account is bookkeeping: whichever Claude account binds a
-    // crewmate, the client runs on the machine's default login, never an
+    // helper, the client runs on the machine's default login, never an
     // account dir of the app's.
     const store = scratchDir("heygm-claude-default-");
     const factory = scriptedClaudeFactory({
@@ -1105,7 +1105,7 @@ describe("the Claude crewmate's coding session", () => {
     expect(hasActiveSession(store)).toBe(false);
   });
 
-  it("ends the client when the crewmate is dismissed, and takes no prompt after", async () => {
+  it("ends the client when the helper is dismissed, and takes no prompt after", async () => {
     const { factory, harness } = scriptedQuery({
       onInput: answering(() => [result({ cost: 0.01, input: 10, output: 2 })]),
     });
@@ -1117,15 +1117,15 @@ describe("the Claude crewmate's coding session", () => {
     await expect(session.prompt("anyone there")).rejects.toThrow(/has ended/);
   });
 
-  it("serves every firstmate tool always-loaded, so ToolSearch never defers emit_card (v2.0)", async () => {
-    // The Sep 15 Claude crewmates spent 22 ToolSearch calls finding the
+  it("serves every gm tool always-loaded, so ToolSearch never defers emit_card (v2.0)", async () => {
+    // The Sep 15 Claude helpers spent 22 ToolSearch calls finding the
     // deferred emit_card. The MCP client is the real consumer of the
     // server the session hands the SDK: what it lists is what the model
     // is shown.
     const { factory, harness } = scriptedQuery({
       onInput: answering(() => [result({ cost: 0.01, input: 10, output: 2 })]),
     });
-    const callbacks: CrewmateToolDelegate = {
+    const callbacks: HelperToolDelegate = {
       onCard: () => undefined,
       onCloseCard: () => "closed",
       onFollowup: () => "filed",
@@ -1145,7 +1145,7 @@ describe("the Claude crewmate's coding session", () => {
       }),
     };
     // What these callbacks bind is what the server must list, every field kept.
-    const bound = bindTools(CREWMATE_TOOLS, callbacks);
+    const bound = bindTools(HELPER_TOOLS, callbacks);
     const session = await createClaudeSession({ ...baseSpec, ...callbacks }, factory);
     await session.prompt("go");
     const server = harness().options.mcpServers?.[CLAUDE_SEAT_TOOL_SERVER];
@@ -1182,7 +1182,7 @@ describe("the Claude crewmate's coding session", () => {
     }
   });
 
-  it("registers the card tool only when a crewmate has somewhere to send cards", async () => {
+  it("registers the card tool only when a helper has somewhere to send cards", async () => {
     const answer = answering(() => [result({ cost: 0.01, input: 10, output: 2 })]);
     const withCards = scriptedQuery({ onInput: answer });
     const a = await createClaudeSession(
@@ -1205,7 +1205,7 @@ describe("the Claude crewmate's coding session", () => {
 
 describe("the client's own continuations", () => {
   /**
-   * A crewmate whose first prompt is answered, and whose client then runs a
+   * A helper whose first prompt is answered, and whose client then runs a
    * turn of its own - what a background command it started finishing does.
    */
   async function continuing() {
@@ -1234,7 +1234,7 @@ describe("the client's own continuations", () => {
     return { session, harness, starts, ends, steers };
   }
 
-  it("INF-1117: reports the client's compact boundary as an owner-only context fact", async () => {
+  it("reports the client's compact boundary as an owner-only context fact", async () => {
     const { session, harness } = await continuing();
     const events: SessionEvent[] = [];
     const unsubscribe = session.subscribe((event) => events.push(event));
@@ -1250,12 +1250,12 @@ describe("the client's own continuations", () => {
   });
 
   /**
-   * INF-3011, captain's pick: the character shows the whole shortening on
+   * Person's pick: the character shows the whole shortening on
    * Claude, read from the client's status message; one heard only by its
    * boundary still shows, as a start and an end together. The messages are
    * the real client's, in the order it sent them during a shortening.
    */
-  it("INF-3011: reports the client's own shortening as its progress, start and end", async () => {
+  it("reports the client's own shortening as its progress, start and end", async () => {
     const { session, harness } = await continuing();
     const events: SessionEvent[] = [];
     const unsubscribe = session.subscribe((event) => events.push(event));
@@ -1403,7 +1403,7 @@ describe("the client's own continuations", () => {
     );
   });
 
-  it("ends a continuation its client crashed under with the client's error (INF-2625's guardrail)", async () => {
+  it("ends a continuation its client crashed under with the client's error (HGM-2625's guardrail)", async () => {
     const { harness, ends } = await continuing();
     harness().emit(says.running);
     harness().fail(new Error("the client crashed"));

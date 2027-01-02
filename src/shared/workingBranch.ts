@@ -32,7 +32,7 @@ export async function resolvedWorkBranch(
   return hostDefault();
 }
 
-/** A task as the resolver reads it: only the branch the first mate wrote for it. */
+/** A task as the resolver reads it: only the branch the GM wrote for it. */
 export type IntoTask = { shape?: { into?: string } | null } | null | undefined;
 /** A project as the resolver reads it: its working branch, the team's file already over the person's setting. */
 export type WorkingBranchProject = { workingBranch?: string | null } | null | undefined;
@@ -63,7 +63,7 @@ export function taskWorkBranch(
 /**
  * Whether a task's change goes into a branch other than its project's
  * working branch: it then opens its own pull request and merges alone at
- * the captain's click, on a batched project too. The tool call keeps no
+ * the person's click, on a batched project too. The tool call keeps no
  * `into` equal to the project's branch, so a set `into` differs from the
  * host's default branch when the project names none.
  */

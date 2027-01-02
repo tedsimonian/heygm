@@ -17,9 +17,9 @@ import { createLocalYes, type LocalYes, localYesRefusalOf } from "./localYes";
 import { gateHomeOrder } from "./localYesOrders";
 
 /**
- * The rule (INF-10846's approved plan; docs/managed-policy.md, "A yes on
+ * The rule (an approved plan; docs/managed-policy.md, "A yes on
  * this computer"): on a computer whose own policy sets
- * `requireLocalApproval`, no order from its home that opens a crew
+ * `requireLocalApproval`, no order from its home that opens a studio
  * conversation or gives one words, reaches a file, or replaces HeyGM
  * there runs until the person at that computer said yes to that home; an
  * update runs only on a yes to that very update, naming its two versions,
@@ -37,22 +37,17 @@ import { gateHomeOrder } from "./localYesOrders";
  */
 
 /** The orders the rule names, typed from its words. */
-const SESSION = ["inf:session:open", "inf:session:prompt", "inf:session:steer"];
+const SESSION = ["gm:session:open", "gm:session:prompt", "gm:session:steer"];
 const FILES = [
-  "inf:files:list",
-  "inf:files:snapshot",
-  "inf:files:read",
+  "gm:files:list",
+  "gm:files:snapshot",
+  "gm:files:read",
   // A folder's facts, its bundle and a search for it by name each read that computer's files too.
-  "inf:files:folder",
-  "inf:files:bundle",
-  "inf:files:find",
+  "gm:files:folder",
+  "gm:files:bundle",
+  "gm:files:find",
 ];
-const UPDATES = [
-  "fm:firstmate:update",
-  "fm:firstmate:update-download",
-  "inf:source:build",
-  "inf:package:install",
-];
+const UPDATES = ["gm:gm:update", "gm:gm:update-download", "gm:source:build", "gm:package:install"];
 
 /** Every order a home sends a computer that runs work. */
 const EVERY_ORDER = [
@@ -67,7 +62,7 @@ const EVERY_ORDER = [
     WORK_PACKAGE_ORDER,
     LOAD_ORDER,
     LEFT_BEHIND_ORDER,
-    "inf:app:healthcheck",
+    "gm:app:healthcheck",
   ]),
 ];
 
@@ -206,6 +201,6 @@ describe("no order that drives a computer runs there without its person's yes", 
 
   it("knows every file order a home can send", () => {
     // A new file order is a new kind of reach into this computer: the rule above names it, or says why it runs.
-    expect([...FILE_ORDER_CHANNELS].sort()).toEqual([...FILES, "inf:files:release"].sort());
+    expect([...FILE_ORDER_CHANNELS].sort()).toEqual([...FILES, "gm:files:release"].sort());
   });
 });

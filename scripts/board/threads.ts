@@ -3,8 +3,8 @@ import { expect } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
-import { crewComposer, crewmateView } from "../../tests/e2e/crewmateTab";
-import { waitForFirstmateIdle } from "../../tests/e2e/crew";
+import { studioComposer, helperView } from "../../tests/e2e/helperTab";
+import { waitForGmIdle } from "../../tests/e2e/studio";
 import { type LaunchedApp, launchApp } from "../../tests/e2e/launch";
 import { type Scenario, type ScenarioAnswer, startMockProvider } from "../../tests/e2e/mockProvider";
 import type { ScriptedCall } from "../../tests/helpers/scriptedCalls";
@@ -12,7 +12,7 @@ import { promptInput } from "../../tests/e2e/prompt";
 import { pressRow, recordCard, taskKeys } from "../../tests/e2e/rails";
 import { SHOWN_ENTRY } from "../../tests/e2e/stack";
 import { showTabByKeys, taskTabs } from "../../tests/e2e/taskBrowser";
-import { seedCrewTranscript } from "../../tests/e2e/transcriptFixtures";
+import { seedStudioTranscript } from "../../tests/e2e/transcriptFixtures";
 import { focusOn, pressKey } from "../../tests/e2e/windowKeys";
 import { type ProcessRow, processTable } from "../../tests/helpers/processTable";
 import { roleOf, snapshot, treeOf } from "./processes";
@@ -20,9 +20,9 @@ import { seedRepoProject } from "./project";
 
 /**
  * The scoreboard's thread readings (docs/testing.md, "The local
- * scoreboard"): a task is a thread, and its conversation is its Crewmate
+ * scoreboard"): a task is a thread, and its conversation is its Helper
  * tab. How long a long one takes to open at its newest line, how long a
- * typed letter takes to show in its message box while five crewmates
+ * typed letter takes to show in its message box while five helpers
  * stream, and what each more idle task costs in memory.
  */
 
@@ -30,7 +30,7 @@ import { seedRepoProject } from "./project";
 export const LONG_ITEMS = 2_000;
 /** Opens of the long task; the printed number is their median. */
 const OPENS = 5;
-/** Crewmates streaming while the letters are typed. */
+/** Helpers streaming while the letters are typed. */
 const STREAMS = 5;
 /** Letters typed, one every TYPE_EVERY_MS, as a person types. */
 const LETTERS = 60;
@@ -59,8 +59,8 @@ export const LONG_SESSION = "5b0d4a7e-1c2f-4e8a-9a51-7f3c2d8e6a10";
 /** The words of the long transcript's newest line, which an open must show. */
 export const LONG_LAST_WORDS = `Line ${LONG_ITEMS} of ${LONG_ITEMS}: the sampling holds at one reading a minute.`;
 
-const STREAM_ASK = "Start the five watch crewmates on tidewatch.";
-const IDLE_ASK = "Start the fifteen check crewmates on tidewatch.";
+const STREAM_ASK = "Start the five watch helpers on tidewatch.";
+const IDLE_ASK = "Start the fifteen check helpers on tidewatch.";
 const streamTitle = (n: number) => `Watch the gauge, shift ${n}`;
 const idleTitle = (n: number) => `Check the gauge, round ${n}`;
 const streamMark = (n: number) => `[watch-shift-${n}]`;
@@ -77,9 +77,9 @@ const percentile = (values: readonly number[], p: number) => {
 };
 
 /**
- * A long crewmate session as the Claude client keeps one, which the tab
+ * A long helper session as the Claude client keeps one, which the tab
  * reads as exactly `LONG_ITEMS` lines: the brief, then rounds of the
- * crewmate's words, a read, a command and an edit, ending in its words.
+ * helper's words, a read, a command and an edit, ending in its words.
  */
 function longSession(): object[] {
   const base = Date.now() - 6 * 60 * 60_000;
@@ -171,12 +171,12 @@ export function seedLongTask(userDataDir: string): string {
   } finally {
     db.close();
   }
-  return seedCrewTranscript(userDataDir, LONG_TASK, `${LONG_SESSION}.jsonl`, longSession());
+  return seedStudioTranscript(userDataDir, LONG_TASK, `${LONG_SESSION}.jsonl`, longSession());
 }
 
 /**
- * The stand-in's answers: the first mate starts the five streaming
- * crewmates or the fifteen short ones when asked; a streaming crewmate's
+ * The stand-in's answers: the GM starts the five streaming
+ * helpers or the fifteen short ones when asked; a streaming helper's
  * first step writes words a piece at a time for longer than the typing
  * takes, and a short one reports at once. Each then reports and ends.
  */
@@ -184,7 +184,7 @@ function threadScenario() {
   const pieces = new Map<number, number>();
   const ended = new Set<string>();
   const spawn = (title: string, mark: string): ScriptedCall => ({
-    name: "spawn_crewmate",
+    name: "spawn_helper",
     args: {
       title,
       goal: `${mark} Watch tidewatch's gauge and say what it reads, changing nothing.`,
@@ -198,9 +198,9 @@ function threadScenario() {
   );
   const scenario: Scenario =
     () =>
-    ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }): ScenarioAnswer | undefined => {
+    ({ body, isGm, wantsStream, latestUserTail, hasToolResults }): ScenarioAnswer | undefined => {
       if (!wantsStream) return undefined;
-      if (isFirstmate) {
+      if (isGm) {
         if (hasToolResults) return undefined;
         if (latestUserTail.includes(STREAM_ASK))
           return {
@@ -238,15 +238,15 @@ function threadScenario() {
     };
   return {
     scenario,
-    /** Pieces each streaming crewmate has written so far. */
+    /** Pieces each streaming helper has written so far. */
     pieces: () => Array.from({ length: STREAMS }, (_, i) => pieces.get(i + 1) ?? 0),
-    /** How many short crewmates have reported and ended. */
+    /** How many short helpers have reported and ended. */
     idleEnded: () =>
       Array.from({ length: MORE_IDLE }, (_, i) => idleMark(i + 1)).filter((m) => ended.has(m)).length,
   };
 }
 
-/** Sends one typed message to the first mate. */
+/** Sends one typed message to the GM. */
 async function say(page: Page, words: string): Promise<void> {
   const input = promptInput(page);
   await focusOn(input);
@@ -263,23 +263,23 @@ export async function closeCards(page: Page): Promise<void> {
 }
 
 /**
- * Opens a task's Crewmate tab from its row, the way a person reaches it by
+ * Opens a task's Helper tab from its row, the way a person reaches it by
  * keys: its record opens on the row's press, and the tab's key is timed,
  * from its key going down to the first frame that shows the line holding
  * `lastWords` inside the transcript's visible box.
  */
-async function timedCrewmateOpen(
+async function timedHelperOpen(
   page: Page,
   task: { id: string; key: string },
   lastWords: string,
 ): Promise<number | null> {
   await closeCards(page);
   await pressRow(page, task.key);
-  await expect(recordCard(page).or(crewmateView(page, task.id))).toBeVisible({ timeout: 30_000 });
-  if ((await crewmateView(page, task.id).count()) > 0) {
-    // The record came back on its Crewmate tab: go to Info first, so the tab opens anew.
+  await expect(recordCard(page).or(helperView(page, task.id))).toBeVisible({ timeout: 30_000 });
+  if ((await helperView(page, task.id).count()) > 0) {
+    // The record came back on its Helper tab: go to Info first, so the tab opens anew.
     await showTabByKeys(page, "info");
-    await expect(crewmateView(page, task.id)).toHaveCount(0);
+    await expect(helperView(page, task.id)).toHaveCount(0);
   }
   await expect(taskTabs(page).strip).toBeVisible();
   await page.evaluate(
@@ -296,11 +296,11 @@ async function timedCrewmateOpen(
       document.addEventListener("keydown", opened, { capture: true });
       const look = (now: number) => {
         if (state.at !== undefined) return;
-        const view = document.querySelector(`[data-task-crewmate="${CSS.escape(taskId)}"]`);
-        const log = view?.querySelector<HTMLElement>("[data-crew-log]");
+        const view = document.querySelector(`[data-task-helper="${CSS.escape(taskId)}"]`);
+        const log = view?.querySelector<HTMLElement>("[data-studio-log]");
         if (log && state.from !== undefined) {
           const box = log.getBoundingClientRect();
-          const lines = log.querySelectorAll<HTMLElement>('[data-crew-line="said"]');
+          const lines = log.querySelectorAll<HTMLElement>('[data-studio-line="said"]');
           for (let i = lines.length - 1; i >= Math.max(0, lines.length - 8); i -= 1) {
             const line = lines[i];
             if (!line?.textContent?.includes(words)) continue;
@@ -318,7 +318,7 @@ async function timedCrewmateOpen(
     },
     { taskId: task.id, words: lastWords },
   );
-  await showTabByKeys(page, "crewmate");
+  await showTabByKeys(page, "helper");
   const deadline = performance.now() + 30_000;
   while (performance.now() < deadline) {
     const done = await page.evaluate(() => {
@@ -334,22 +334,22 @@ async function timedCrewmateOpen(
 /** What the long task's tab holds once open: its lines, those drawn, and whether earlier ones were left out. */
 function tabReading(page: Page, taskId: string) {
   return page.evaluate((id) => {
-    const view = document.querySelector(`[data-task-crewmate="${CSS.escape(id)}"]`);
+    const view = document.querySelector(`[data-task-helper="${CSS.escape(id)}"]`);
     return {
-      drawnLines: view?.querySelectorAll("[data-crew-log] [data-crew-line]").length ?? 0,
-      earlierLeftOut: (view?.querySelector(".fm-crew-earlier") ?? null) !== null,
+      drawnLines: view?.querySelectorAll("[data-studio-log] [data-studio-line]").length ?? 0,
+      earlierLeftOut: (view?.querySelector(".gm-studio-earlier") ?? null) !== null,
     };
   }, taskId);
 }
 
 /**
- * Types `LETTERS` letters into the open Crewmate tab's message box as keys
+ * Types `LETTERS` letters into the open Helper tab's message box as keys
  * from the keyboard, through the main process, one every TYPE_EVERY_MS;
  * each letter's time runs from its key leaving the main process to the
  * first frame after the box holds it.
  */
 async function typingLags(app: ElectronApplication, page: Page, taskId: string) {
-  const box = crewComposer(crewmateView(page, taskId));
+  const box = studioComposer(helperView(page, taskId));
   await focusOn(box);
   await box.fill("");
   await page.evaluate(() => {
@@ -360,7 +360,7 @@ async function typingLags(app: ElectronApplication, page: Page, taskId: string) 
       "input",
       (event) => {
         const field = event.target as HTMLTextAreaElement;
-        if (!field.matches?.("[data-crew-composer] textarea")) return;
+        if (!field.matches?.("[data-studio-composer] textarea")) return;
         const length = field.value.length;
         requestAnimationFrame(() => {
           keys[length] ??= performance.timeOrigin + performance.now();
@@ -458,25 +458,25 @@ export async function threads(runPidOf: (launched: LaunchedApp) => number) {
   try {
     const first = await launchApp({ reuseMockProvider: provider });
     const { userDataDir, homeDir } = first;
-    await waitForFirstmateIdle(first.page, 60_000);
+    await waitForGmIdle(first.page, 60_000);
     await first.close();
     seedRepoProject(userDataDir, PROJECT);
     seedLongTask(userDataDir);
     const launched = await launchApp({ reuseMockProvider: provider, userDataDir, homeDir });
     const { app, page } = launched;
     try {
-      await waitForFirstmateIdle(page, 60_000);
+      await waitForGmIdle(page, 60_000);
       const roots = [app.process().pid ?? 0, runPidOf(launched)];
 
       // A long thread: the tab opens at its newest line.
       const [long] = await tasksTitled(page, [LONG_TITLE]);
       if (!long) throw new Error("The long task is not on the board.");
       const opens: (number | null)[] = [];
-      for (let n = 0; n < OPENS; n += 1) opens.push(await timedCrewmateOpen(page, long, LONG_LAST_WORDS));
+      for (let n = 0; n < OPENS; n += 1) opens.push(await timedHelperOpen(page, long, LONG_LAST_WORDS));
       const longTab = await tabReading(page, long.id);
       await closeCards(page);
 
-      // Typing while five crewmates stream.
+      // Typing while five helpers stream.
       await say(page, STREAM_ASK);
       const streams = await tasksTitled(
         page,
@@ -489,9 +489,9 @@ export async function threads(runPidOf: (launched: LaunchedApp) => number) {
       if (!typed) throw new Error("No streaming task to type into.");
       await closeCards(page);
       await pressRow(page, typed.key);
-      await expect(recordCard(page).or(crewmateView(page, typed.id))).toBeVisible();
-      if ((await crewmateView(page, typed.id).count()) === 0) await showTabByKeys(page, "crewmate");
-      await expect(crewmateView(page, typed.id)).toBeVisible();
+      await expect(recordCard(page).or(helperView(page, typed.id))).toBeVisible();
+      if ((await helperView(page, typed.id).count()) === 0) await showTabByKeys(page, "helper");
+      await expect(helperView(page, typed.id)).toBeVisible();
       const piecesBefore = scripted.pieces();
       const lags = await typingLags(app, page, typed.id);
       const piecesAfter = scripted.pieces();
@@ -503,7 +503,7 @@ export async function threads(runPidOf: (launched: LaunchedApp) => number) {
 
       // Each more idle task's memory: read at rest, add fifteen that run and go idle,
       // open each one's tab once, and read at rest again.
-      await waitForFirstmateIdle(page, 120_000);
+      await waitForGmIdle(page, 120_000);
       await wait(SETTLE_MS);
       const before = await settledReading(page, roots);
       await say(page, IDLE_ASK);
@@ -515,12 +515,12 @@ export async function threads(runPidOf: (launched: LaunchedApp) => number) {
       for (const task of idle) {
         await closeCards(page);
         await pressRow(page, task.key);
-        await expect(recordCard(page).or(crewmateView(page, task.id))).toBeVisible();
-        if ((await crewmateView(page, task.id).count()) === 0) await showTabByKeys(page, "crewmate");
-        await expect(crewmateView(page, task.id).locator("[data-crew-line]").first()).toBeVisible();
+        await expect(recordCard(page).or(helperView(page, task.id))).toBeVisible();
+        if ((await helperView(page, task.id).count()) === 0) await showTabByKeys(page, "helper");
+        await expect(helperView(page, task.id).locator("[data-studio-line]").first()).toBeVisible();
       }
       await closeCards(page);
-      await waitForFirstmateIdle(page, 120_000);
+      await waitForGmIdle(page, 120_000);
       await wait(SETTLE_MS);
       const after = await settledReading(page, roots);
 

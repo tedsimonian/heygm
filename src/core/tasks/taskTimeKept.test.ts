@@ -52,7 +52,7 @@ function keptOf(db: AppDatabase, taskId: string): Map<TaskTimeLane, Row> {
 const minutesOf = (kept: Map<TaskTimeLane, Row>) =>
   Object.fromEntries([...kept].map(([lane, row]) => [lane, row.minutes]));
 
-/** Part 1's own read over the task's own timeline, with one crewmate turn from 5 to 30 minutes. */
+/** Part 1's own read over the task's own timeline, with one helper turn from 5 to 30 minutes. */
 const readWithTurn =
   (tasks: TaskService) =>
   (record: TaskRecord): TaskTime =>
@@ -85,7 +85,7 @@ describe("a finished task's time, kept", () => {
     });
     expect(keptOf(db, task.id).size).toBe(0);
     setClock(95);
-    tasks.close(task.id, { status: "done", reason: "finished", actor: "captain" });
+    tasks.close(task.id, { status: "done", reason: "finished", actor: "person" });
 
     const kept = keptOf(db, task.id);
     expect([...kept.keys()].sort()).toEqual([...TASK_TIME_LANES].sort());
@@ -142,7 +142,7 @@ describe("a finished task's time, kept", () => {
     });
     expect(tasks.get(stream.id)?.status).toBe("open");
     setClock(80);
-    tasks.close("part", { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close("part", { status: "dropped", reason: "cancelled", actor: "person" });
     tasks.close(stream.id, { status: "done", reason: "finished", actor: "host" });
 
     const kept = keptOf(db, stream.id);
@@ -215,7 +215,7 @@ describe("v_task_time_v1 gives back what each close kept", () => {
       records = Array.from({ length: pick(9) }, () => {
         const from = at(start) + pick(1_200 * MIN);
         return {
-          record: TASK_TIME_RECORDS[pick(TASK_TIME_RECORDS.length)] ?? "crew-turn",
+          record: TASK_TIME_RECORDS[pick(TASK_TIME_RECORDS.length)] ?? "studio-turn",
           from,
           to: random() < 0.2 ? null : from + pick(400 * MIN),
         };

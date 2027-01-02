@@ -15,9 +15,9 @@ export const DEVICE_ABILITIES_CHANGE = contractChange(DEVICE_ABILITIES);
 
 /**
  * Whether a connection is a window of a computer that may not control this
- * first mate now (docs/devices.md, "What a computer can do"): a paired
- * device's view whose Can control your first mate is off. The local door's
- * window is the captain's own and is never refused; a work connection keeps
+ * GM now (docs/devices.md, "What a computer can do"): a paired
+ * device's view whose Can control your GM is off. The local door's
+ * window is the person's own and is never refused; a work connection keeps
  * running its tasks.
  */
 export function mayNoLongerControl(
@@ -55,8 +55,8 @@ export function waitsForLocalYes(
 /**
  * Closes such a window: as `controlOff`, after its `control-off` frame once
  * welcomed, for a window whose hello listed `device-abilities`, which stops
- * dialing as a window; as `protocol` for an older one, which reads the first
- * mate out of reach and dials again. Never `unpaired`, which makes a
+ * dialing as a window; as `protocol` for an older one, which reads the
+ * GM out of reach and dials again. Never `unpaired`, which makes a
  * computer forget its key. `changes` is the hello's list for a window not yet
  * welcomed.
  */
@@ -83,8 +83,8 @@ export function noticeFor(code: number, readsRemoval: boolean): "unpaired" | "co
 
 /**
  * After the list changed: cuts each connection of a computer no longer on it
- * as `unpaired`, and refuses each window whose Can control your first mate
- * went off. The local door is the captain's own and is never cut.
+ * as `unpaired`, and refuses each window whose Can control your GM
+ * went off. The local door is the person's own and is never cut.
  */
 export function cutWhatTheListRefuses<C extends Client>(
   clients: Iterable<C>,

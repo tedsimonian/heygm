@@ -49,7 +49,7 @@ import { SettingError } from "./settingRows";
 /**
  * What one computer does with its own accounts, for its group: this
  * computer's through its own requests, a computer's that runs work through
- * the home, which carries each to it (docs/helper.md, "Its own sign-ins").
+ * the home, which carries each to it (docs/work-mode.md, "Its own sign-ins").
  * An edit or a start resolves once that computer saved or began it, and
  * rejects with its words when it refused, which its group says under the
  * row.
@@ -78,7 +78,7 @@ export type AccountActions = {
   saveReader: (account: AccountView, command: string | null) => Promise<unknown>;
   /**
    * Saves or, with null, removes a pay-per-use account's spending budget
-   * (docs/quota.md, "A spending budget"): the first mate's computer's own
+   * (docs/quota.md, "A spending budget"): the GM's computer's own
    * accounts only, so absent on a computer that runs work.
    */
   saveBudget?: (account: AccountView, budget: AccountBudget | null) => Promise<unknown>;
@@ -103,7 +103,7 @@ export const LIST_BOX_STYLE = {
 } as const;
 
 /**
- * What only the first mate's own computer's rows offer - its models, its own
+ * What only the GM's own computer's rows offer - its models, its own
  * account and Retry - and Check for new models, which every computer's rows
  * offer.
  */
@@ -121,7 +121,7 @@ export type RowExtras = {
 };
 
 /**
- * One computer's accounts in Settings -> Intelligence (INF-8661's plan,
+ * One computer's accounts in Settings -> Intelligence (a plan,
  * part 5): this computer's own and each computer's that runs work drawn by
  * the same rows, in the same order (`orderedAccounts`), each sign-in's step
  * under the row or the Add account foot that started it, an edit's refusal
@@ -159,7 +159,7 @@ export function AccountGroup({
   /** The account whose sign-in is starting, before its step has anything to show. */
   busyAccountId?: string | null;
   actions: AccountActions;
-  /** A computer that runs work, by its words; absent for the first mate's own computer. */
+  /** A computer that runs work, by its words; absent for the GM's own computer. */
   place?: Pick<SignInPlace, "where" | "who"> & { onThisMac?: boolean };
   /** Where its computer stands now; a landed sign-in waits for in reach. */
   reach?: ArrivalReach;
@@ -275,7 +275,7 @@ export function AccountGroup({
   const openList = () => {
     setAdding(true);
     requestAnimationFrame(() =>
-      listRef.current?.querySelector<HTMLElement>(".fm-ai-row:not(:disabled)")?.focus(),
+      listRef.current?.querySelector<HTMLElement>(".gm-ai-row:not(:disabled)")?.focus(),
     );
   };
   const installs = useClientSetups({
@@ -346,7 +346,7 @@ export function AccountGroup({
   );
   const refusalUnder = (id: string) =>
     refusal?.accountId === id ? (
-      <div className="fm-connect-aside" data-account-error={id}>
+      <div className="gm-connect-aside" data-account-error={id}>
         <SettingError error={refusal.error} />
       </div>
     ) : null;
@@ -370,7 +370,7 @@ export function AccountGroup({
           <div
             key={account.id}
             ref={arrived ? landing.ref : undefined}
-            className="fm-subs-account"
+            className="gm-subs-account"
             data-account-block={account.id}
           >
             <AccountRow
@@ -458,7 +458,7 @@ export function AccountGroup({
             {refusal?.accountId === account.id ||
             flows.some((flow) => flow.accountId === account.id) ? (
               <div
-                className="fm-subs-panel"
+                className="gm-subs-panel"
                 data-one-active-line={railUnder(seats.get(account.id))}
               >
                 {refusalUnder(account.id)}
@@ -491,7 +491,7 @@ export function AccountGroup({
                   // Focus goes to the row's stop, else its menu where it has no stop.
                   requestAnimationFrame(() => {
                     if (!focusIn(to, "button[data-one-active-stop]"))
-                      focusIn(to, ".fm-subs-menu button");
+                      focusIn(to, ".gm-subs-menu button");
                   });
                 }}
               />
@@ -516,23 +516,23 @@ export function AccountGroup({
       <div ref={landing.at === FOOT ? landing.ref : undefined}>
         {foot && (
           <div
-            className="fm-subs-add"
+            className="gm-subs-add"
             data-arrived={landing.at === FOOT && landing.marked ? "" : undefined}
           >
             {listOpen ? (
               // biome-ignore lint/a11y/noStaticElementInteractions: Escape bubbles from the list's buttons.
               <div
                 ref={listRef}
-                className="fm-subs-add-list"
+                className="gm-subs-add-list"
                 onKeyDown={(event) => {
                   // Escape closes the open list, never Settings with it.
                   if (event.key === "Escape" && stepBack(event.currentTarget))
                     event.stopPropagation();
                 }}
               >
-                <span className="fm-subs-add-title">{m.accountsListTitle()}</span>
+                <span className="gm-subs-add-title">{m.accountsListTitle()}</span>
                 {installs.wsl && !installs.installing && (
-                  <p className="fm-connect-wsl" data-connect-wsl="">
+                  <p className="gm-connect-wsl" data-connect-wsl="">
                     {m.accountsClaudeInWsl()}
                   </p>
                 )}
@@ -678,7 +678,7 @@ function useLanding({
     // The foot holds every new account's open sign-in, so a landing there
     // takes only its own provider's step: another step left open would
     // otherwise take the keys meant for this one. A row holds only its own.
-    const step = provider ? `[data-sign-in-step="${CSS.escape(provider)}"]` : ".fm-sign-in-step";
+    const step = provider ? `[data-sign-in-step="${CSS.escape(provider)}"]` : ".gm-sign-in-step";
     let held: Element | null = null;
     const place = (force = false) => {
       const now = document.activeElement;
@@ -692,9 +692,9 @@ function useLanding({
         `${step} :is(button, input, textarea, select):not([disabled])`,
         "[data-arrival-wait] button",
         ...(provider ? [`[data-connect-provider="${CSS.escape(provider)}"]`] : []),
-        ".fm-subs-flow button:not([disabled])",
-        ".fm-subs-add button:not([disabled])",
-        ".fm-subs-menu button",
+        ".gm-subs-flow button:not([disabled])",
+        ".gm-subs-add button:not([disabled])",
+        ".gm-subs-menu button",
       ]
         .map((selector) => element.querySelector<HTMLElement>(selector))
         .find(Boolean);
@@ -779,8 +779,8 @@ export function ArrivalWait({
         ? m.accountsArrivalAway({ computer: who })
         : m.accountsArrivalReconnecting({ computer: who });
   return (
-    <div ref={ref} className="fm-connect-aside fm-arrival-wait" data-arrival-wait={reach}>
-      <span className="fm-sign-in-step-line">{words}</span>
+    <div ref={ref} className="gm-connect-aside gm-arrival-wait" data-arrival-wait={reach}>
+      <span className="gm-sign-in-step-line">{words}</span>
       <Button variant="ghost" size="sm" onClick={onCancel}>
         {m.settingsDevicesCancel()}
       </Button>

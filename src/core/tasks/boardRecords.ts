@@ -7,7 +7,7 @@ import { reportHeadline } from "./recordActivity";
  * saved words no board read draws: the brief, the spawn intent, the final
  * report and the delivery's change stories, live validation, check repair
  * record and closing policies. On a record shaped like a long-used home
- * (`tests/e2e/captainSizedRecord.ts`) the week's closed rows held about
+ * (`tests/e2e/personSizedRecord.ts`) the week's closed rows held about
  * 40 MB of the background's heap at rest, most of it those words.
  *
  * A live row stays whole: the kept copy holds every live record already

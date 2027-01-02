@@ -61,7 +61,7 @@
       ]
     },
     {
-      "reason": "Tracked shared behavior (INF-14143): card actions, pending sends and pager navigation.",
+      "reason": "Tracked shared behavior (HGM-14143): card actions, pending sends and pager navigation.",
       "phrases": [
         "phoneCardWebChoiceInProgress",
         "phoneCardWebMacOnly",
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "reason": "Tracked shared behavior (INF-14143): joining, identity recovery, reaching and removing a computer.",
+      "reason": "Tracked shared behavior (HGM-14143): joining, identity recovery, reaching and removing a computer.",
       "phrases": [
         "phoneComputerForgetButton",
         "phoneComputerLeaveButton",
@@ -94,7 +94,7 @@
       ]
     },
     {
-      "reason": "Tracked shared wording (INF-14143): notices and navigation, their affordances and labels.",
+      "reason": "Tracked shared wording (HGM-14143): notices and navigation, their affordances and labels.",
       "phrases": [
         "nowPanelTags",
         "phoneComposerConversationHint",
@@ -142,7 +142,7 @@
       ]
     },
     {
-      "reason": "Tracked shared behavior (INF-14143): reply and decline wording, and errors when opening a card file, using the camera or reading a log.",
+      "reason": "Tracked shared behavior (HGM-14143): reply and decline wording, and errors when opening a card file, using the camera or reading a log.",
       "phrases": [
         "cardDecline",
         "cardFileOpenFailed",
@@ -156,14 +156,14 @@
       "phrases": ["phoneSettingsStylusTop", "phoneSettingsStylusTopScope"]
     },
     {
-      "reason": "Tracked shared wording (INF-14143): Android’s hardware-keyboard command list uses desktop command labels where iOS uses other labels or presents no command list row.",
+      "reason": "Tracked shared wording (HGM-14143): Android’s hardware-keyboard command list uses desktop command labels where iOS uses other labels or presents no command list row.",
       "phrases": [
         "commandCardsMinimize",
         "commandCardsNextQuestion",
         "commandCardsPreviousQuestion",
         "commandCardsThread",
-        "commandCrewBrowse",
-        "crewmateStop"
+        "commandStudioBrowse",
+        "helperStop"
       ]
     }
   ]

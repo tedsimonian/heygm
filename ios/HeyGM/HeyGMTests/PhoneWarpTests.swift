@@ -3,9 +3,9 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-1755: the warp fidgets play on the phone as on the Mac (captain, INF-1750: "add all 3 actually"). Only the
-/// crew circling the first mate ride along, crew on another computer stay in their own group (the captain's answer:
-/// "Only the crew circling the first mate"), and every rider comes home to its own seat on its own orbit.
+/// The warp fidgets play on the phone as on the Mac (person, an earlier task: "add all 3 actually"). Only the
+/// studio circling the GM ride along, studio on another computer stay in their own group (the person's answer:
+/// "Only the studio circling the GM"), and every rider comes home to its own seat on its own orbit.
 @MainActor final class PhoneWarpTests: XCTestCase {
     private func roster(home: Int, remote: Int) throws -> PhoneSceneRoster {
         func task(_ id: String, device: String?) -> [String: Any] {
@@ -21,7 +21,7 @@ import XCTest
         return PhoneSceneRoster.Cache().read(board: board, presence: presence, homeName: "Mac", inReach: true, generation: 1, revision: 1)
     }
 
-    func testEveryWarpTakesOnlyTheHomeCrewAndBringsEachHomeToItsSeat() throws {
+    func testEveryWarpTakesOnlyTheHomeStudioAndBringsEachHomeToItsSeat() throws {
         let roster = try roster(home: 8, remote: 3)
         let home = try XCTUnwrap(roster.computers.first { $0.id == "home" })
         for variant in [CharacterMachine.Fidget.tunnel, .sphere, .corkscrew] {
@@ -38,17 +38,17 @@ import XCTest
                 for glyph in a.glyphs {
                     let other = try XCTUnwrap(alone[glyph.task.id])
                     if glyph.task.id.hasPrefix("studio") {
-                        // Crew on another computer keep their own group and pace.
+                        // Studio on another computer keep their own group and pace.
                         XCTAssertEqual(glyph.point.x, other.point.x, accuracy: 0.000001, "\(variant) \(glyph.task.id) at \(now)")
                         XCTAssertEqual(glyph.point.y, other.point.y, accuracy: 0.000001, "\(variant) \(glyph.task.id) at \(now)")
                     } else { moved = max(moved, hypot(glyph.point.x - other.point.x, glyph.point.y - other.point.y)) }
                 }
                 last = a
             }
-            XCTAssertGreaterThan(moved, 20, "\(variant): the home crew ride the warp")
+            XCTAssertGreaterThan(moved, 20, "\(variant): the home studio ride the warp")
             XCTAssertEqual(riding.warp == nil, true, "\(variant): the warp has ended")
             for glyph in try XCTUnwrap(last).glyphs where glyph.task.id.hasPrefix("home") {
-                let seat = try XCTUnwrap(home.book.crew[glyph.task.id]), orbit = try XCTUnwrap(glyph.orbit)
+                let seat = try XCTUnwrap(home.book.studio[glyph.task.id]), orbit = try XCTUnwrap(glyph.orbit)
                 XCTAssertEqual(Int(orbit.plane.rounded()), seat.plane, "\(variant) \(glyph.task.id)'s orbit")
                 let drawn = PhoneSceneRoster.projected(orbit)
                 XCTAssertEqual(glyph.point.x, glyph.center.x + drawn.point.x, accuracy: 0.5, "\(variant) \(glyph.task.id)")
@@ -59,19 +59,19 @@ import XCTest
         }
     }
 
-    /// INF-2039: the native scene check taps an orbiting crewmate where XCTest read it a moment before the touch lands.
-    /// A warp speeds the home crew up until a trailing crewmate takes that point, so the check holds the tap until
-    /// PhoneOrbitPace reads every home crewmate riding its orbit at its own pace. Read from the scene's own motion every
-    /// tenth of a second, as the check polls: a tap aimed whenever the crew pass still lands on its crewmate, and
+    /// The native scene check taps an orbiting helper where XCTest read it a moment before the touch lands.
+    /// A warp speeds the home studio up until a trailing helper takes that point, so the check holds the tap until
+    /// PhoneOrbitPace reads every home helper riding its orbit at its own pace. Read from the scene's own motion every
+    /// tenth of a second, as the check polls: a tap aimed whenever the studio pass still lands on its helper, and
     /// without the watch some tap in each warp would open a neighbour. No reading shows a warp that has not yet moved
-    /// anyone, so an aim read before the warp moved any crewmate by a point is the one kind the watch cannot hold.
+    /// anyone, so an aim read before the warp moved any helper by a point is the one kind the watch cannot hold.
     func testAnOrbitingTapWaitsOutEveryWarp() throws {
         let roster = try roster(home: 32, remote: 1)
         let pace = PhoneOrbitPace(planes: CharacterCatalog.shared.planes.map {
             .init(speedDegPerSec: $0.speedDegPerSec, inclination: $0.inclination, node: $0.node)
         })
         let center = CGPoint(x: roster.homeX, y: roster.height / 2)
-        // The failing run's tap: XCTest read crew-20's frame 0.12 s before it synthesized the touch.
+        // The failing run's tap: XCTest read studio-20's frame 0.12 s before it synthesized the touch.
         let delay = 0.12, fps = 60.0
         for variant in [CharacterMachine.Fidget.tunnel, .sphere, .corkscrew] {
             let motion = PhoneSceneMotion(), plain = PhoneSceneMotion()
@@ -92,19 +92,19 @@ import XCTest
                 let later = frames[step + Int(delay * fps)].glyphs
                 let target = try XCTUnwrap(later.first { $0.task.id == id }).point
                 let reach = hypot(aim.x - target.x, aim.y - target.y)
-                // PhoneTouchCell: the 44-point square about the crewmate, less whatever lies nearer another crewmate.
+                // PhoneTouchCell: the 44-point square about the helper, less whatever lies nearer another helper.
                 return abs(aim.x - target.x) <= 22 && abs(aim.y - target.y) <= 22
                     && later.allSatisfy { $0.task.id == id || hypot(aim.x - $0.point.x, aim.y - $0.point.y) >= reach }
             }
-            var crew = PhoneOrbitPace.Crew(pace: pace)
+            var studio = PhoneOrbitPace.Studio(pace: pace)
             var passed = 0, held = 0, missed = 0, unseen = 0
             for step in stride(from: 0, to: frames.count - Int(delay * fps), by: Int(fps / 10)) {
                 let home = frames[step].glyphs.filter { $0.task.executionDeviceId == nil }
                 let time = Double(step) / fps
-                let atPace = crew.read(Dictionary(uniqueKeysWithValues: home.map { ($0.task.id, $0.point) }), center: center,
+                let atPace = studio.read(Dictionary(uniqueKeysWithValues: home.map { ($0.task.id, $0.point) }), center: center,
                                        time: time, target: try XCTUnwrap(home.first).task.id)
                 if time >= PhoneOrbitPace.window && time < idle {
-                    XCTAssertTrue(atPace, "\(variant): at \(time) s the crew orbit at their own pace, \(crew.unsteady)")
+                    XCTAssertTrue(atPace, "\(variant): at \(time) s the studio orbit at their own pace, \(studio.unsteady)")
                 }
                 for glyph in home {
                     let landed = try lands(aimedAt: step, on: glyph.task.id)
@@ -112,11 +112,11 @@ import XCTest
                     guard atPace else { held += 1; continue }
                     passed += 1
                     if !landed && unmoved[step] { unseen += 1; continue }
-                    XCTAssertTrue(landed, "\(variant): the crew passed the watch at \(time) s, but a tap aimed at \(glyph.task.id) opens another crewmate")
+                    XCTAssertTrue(landed, "\(variant): the studio passed the watch at \(time) s, but a tap aimed at \(glyph.task.id) opens another helper")
                 }
             }
             XCTAssertGreaterThan(missed, 0, "\(variant): without the watch, a tap in the warp opens a neighbour")
-            print("INF-2039 \(variant): \(passed) aims at pace, \(held) held, \(missed) that would open another crewmate, \(unseen) aimed before the warp moved anyone")
+            print("HGM-2039 \(variant): \(passed) aims at pace, \(held) held, \(missed) that would open another helper, \(unseen) aimed before the warp moved anyone")
         }
     }
 }

@@ -1,5 +1,5 @@
 /**
- * INF-16076's approved plan, part failed-start-frees-place: a start that
+ * An approved plan, part failed-start-frees-place: a start that
  * prepared nothing and returns its task to the backlog lets Automatic's
  * choice go, so the task reads as never started; a start whose preparation
  * began keeps its order. A bounded check: every way a start returns, from a
@@ -36,7 +36,7 @@ const outcomes: Record<string, StartReturn> = {
   held: {
     kind: "held",
     gate: {
-      kind: "captain",
+      kind: "person",
       ref: "forge-sign-in:github.com",
       reason: "waiting for GitHub sign-in",
     },
@@ -83,7 +83,7 @@ function placed(tasks: TaskService, c: Case): string {
       physicalComputerId: "d".repeat(64),
       orderId: `order-${id}`,
       demand: { cpu: 0.5, memoryBytes: 2 * 1024 ** 3 },
-      model: { provider: "fm-mock", id: "mock-1" },
+      model: { provider: "gm-mock", id: "mock-1" },
       acceptedFallback: false,
       requirements: { tools: [] },
       candidateCount: 1,

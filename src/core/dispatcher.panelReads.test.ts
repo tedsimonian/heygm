@@ -13,7 +13,7 @@ import { seedTask } from "./tasks/seedTask";
 import { TaskService } from "./tasks/taskService";
 
 /**
- * The ask (INF-11605): a panel or a card your first mate builds that reads
+ * The ask: a panel or a card your GM builds that reads
  * `feed.recent` or `tasks.detail` never receives a Claude account's sign-in
  * email, while its line still says which account it means, as `v_feed_v1`
  * does; the app's own Activity and task record keep the email. The vault
@@ -86,7 +86,7 @@ describe("the feed and a task's record as a panel reads them", () => {
       intent: { goal: "The checklist is tidy.", userWords: "tidy the release checklist" },
       status: "completed",
     });
-    const moved = saidLine(said("crewmateClaudeRanOutMoved", { from: HOME, account: WORK }));
+    const moved = saidLine(said("helperClaudeRanOutMoved", { from: HOME, account: WORK }));
     tasks.placement.recordMove("panel-reads-task", {
       model: { provider: "anthropic-claude", id: "claude-sonnet-4-5" },
       accountId: "acct-claude-work",
@@ -98,16 +98,16 @@ describe("the feed and a task's record as a panel reads them", () => {
     activity.record({ kind: "info", text: `Your GM is answering again on ${WORK}.` });
     activity.record({
       kind: "you",
-      ...saidLine(said("feedCaptainSaid", { preview: "Send the summary to alex@example.net" })),
+      ...saidLine(said("feedPersonSaid", { preview: "Send the summary to alex@example.net" })),
     });
     db.close();
 
     core = await startCore(fakeHost(userDataDir).host);
-    await core.dispatch("inf:quota:refresh", []);
+    await core.dispatch("gm:quota:refresh", []);
     const addresses = (value: unknown) => [...new Set(JSON.stringify(value).match(ADDRESS))];
 
-    const ownFeed = await core.dispatch("inf:feed:recent", []);
-    const panelFeed = await core.dispatch("inf:feed:recent", [{ panel: true }]);
+    const ownFeed = await core.dispatch("gm:feed:recent", []);
+    const panelFeed = await core.dispatch("gm:feed:recent", [{ panel: true }]);
     expect(addresses(ownFeed).sort()).toEqual(["alex@example.net", HOME, WORK].sort());
     expect(addresses(panelFeed)).toEqual(["alex@example.net"]);
     expect(panelFeed.map((line) => line.text)).toEqual(
@@ -119,8 +119,8 @@ describe("the feed and a task's record as a panel reads them", () => {
       ]),
     );
 
-    const ownRecord = await core.dispatch("inf:tasks:detail", ["panel-reads-task"]);
-    const panelRecord = await core.dispatch("inf:tasks:detail", [
+    const ownRecord = await core.dispatch("gm:tasks:detail", ["panel-reads-task"]);
+    const panelRecord = await core.dispatch("gm:tasks:detail", [
       "panel-reads-task",
       { panel: true },
     ]);

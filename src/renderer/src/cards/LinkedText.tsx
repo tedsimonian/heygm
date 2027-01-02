@@ -4,9 +4,9 @@ import { KeyedText } from "./TaskKey";
 /**
  * A card thread's words with each address the safe opener takes a link, and
  * every recorded task's key in the rest linked as `KeyedText` links it
- * (INF-7045's plan, part 2). Addresses come first, so a key inside an
+ * (a plan, part 2). Addresses come first, so a key inside an
  * address never cuts it short. A click, middle click or Enter - only the
- * captain's own - opens the address in the default browser through the
+ * person's own - opens the address in the default browser through the
  * app's opener, never by the window following the link.
  */
 export function LinkedText({ text }: { text: string }) {

@@ -1,8 +1,8 @@
 # A models check names the program it asked as and the board's new models
 
-INF-16348's approved plan, part 2: every account's check says what it found in one shape, on the row and in the first mate's `models-check` answer.
+An approved plan, part 2: every account's check says what it found in one shape, on the row and in the GM's `models-check` answer.
 
-What the first mate is now told, in the `models-check` line `app_state` serves under `intelligence`:
+What the GM is now told, in the `models-check` line `app_state` serves under `intelligence`:
 
 - A checked answer may carry `newModels`: each model of the account's provider the Models board marks new, with the levels it takes (none means not in use until given a level), empty when none is new.
 - `client` and `clientVersion` name the program whose version the list was asked as: `codex` (Codex leaves out models a newer client needs) or `claude-code` (Claude Code lists only the models its installed version knows).

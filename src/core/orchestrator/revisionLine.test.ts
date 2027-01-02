@@ -4,12 +4,12 @@ import { afterEach, describe, expect, it } from "vitest";
 import { revisionLine } from "./revisionLine";
 
 /**
- * The line a revision writes in a card's thread (INF-11335, the captain's
+ * The line a revision writes in a card's thread (the person's
  * "why this card keeps getting advised? bug?": every revision of a review
  * card read "revised: <title>", whatever it changed).
  */
 
-const question = `<fieldset><legend>What should happen with the finding?</legend><label><input type="radio" name="finding" value="fix" data-inf-recommended> Fix it before merging</label><label><input type="radio" name="finding" value="later"> File it for later</label><label><input type="radio" name="finding" value="other" data-inf-write-in> Something else</label></fieldset>`;
+const question = `<fieldset><legend>What should happen with the finding?</legend><label><input type="radio" name="finding" value="fix" data-gm-recommended> Fix it before merging</label><label><input type="radio" name="finding" value="later"> File it for later</label><label><input type="radio" name="finding" value="other" data-gm-write-in> Something else</label></fieldset>`;
 const review = (findings: string, checked: string, asked = question) =>
   `<p>One finding is left before this change can merge.</p><h2>Findings</h2><p>${findings}</p><h2>Checked</h2><p>${checked}</p>${asked}`;
 const actions = [
@@ -111,12 +111,12 @@ describe("revisionLine", () => {
     );
   });
 
-  // INF-16969, the captain's pick on INF-16680's review: a card with its own
+  // The person's pick on a review: a card with its own
   // style sheet, or a figure drawn on its own canvas, is compared as prose.
   it("names the section a styled card's recheck changed and compares its question", () => {
     const styled = (checked: string, asked = question) =>
-      "<style>.inf-review h2{letter-spacing:.02em}</style>" +
-      `<div class="inf-review">${review("The export skips empty rows.", checked, asked)}</div>` +
+      "<style>.gm-review h2{letter-spacing:.02em}</style>" +
+      `<div class="gm-review">${review("The export skips empty rows.", checked, asked)}</div>` +
       '<figure aria-label="Rows exported"><canvas width="510" height="40"></canvas><script>draw()</script></figure>';
     expect(
       savedEnglish(
@@ -174,8 +174,8 @@ describe("revisionLine", () => {
 });
 
 /**
- * A thread written before a language change follows it (INF-16972, filed
- * from INF-10468: the line was saved only as words in the app's language, and
+ * A thread written before a language change follows it (filed
+ * from an earlier task: the line was saved only as words in the app's language, and
  * docs/i18n.md, "Saved facts", asks for a fact the window words).
  */
 describe("a revision line shown after a language change", () => {

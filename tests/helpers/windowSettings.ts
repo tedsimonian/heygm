@@ -27,12 +27,12 @@ export function playSettingsWindow(core: Core, deviceId: string, own: WindowSett
         change === "window-asks" ||
         (own.followsCardView && change === "card-view-follows") ||
         (own.dictation && change === "window-dictation");
-      if (to !== deviceId || channel !== "inf:view:ask" || !supported || !one) return false;
+      if (to !== deviceId || channel !== "gm:view:ask" || !supported || !one) return false;
       void answerWindowAsk(
         payload,
         deviceId,
         async (asked, args) => {
-          if (asked === "inf:settings:dictation:get" && own.dictation) {
+          if (asked === "gm:settings:dictation:get" && own.dictation) {
             const read = own.dictation;
             if (own.editDictationAfterRead) {
               own.dictation = own.editDictationAfterRead;
@@ -40,23 +40,23 @@ export function playSettingsWindow(core: Core, deviceId: string, own: WindowSett
             }
             return read;
           }
-          if (asked === "inf:settings:dictation:set") {
+          if (asked === "gm:settings:dictation:set") {
             own.dictation = args[0] as DictationSettings;
             return own.dictation;
           }
-          if (asked === "inf:voice:status") return { modelReady: false, firstUse: true };
-          if (asked === "inf:voice:ensure-model") return { ok: true };
-          if (asked === "inf:settings:appearance:get") return own.appearance;
-          if (asked === "inf:settings:appearance:set") {
+          if (asked === "gm:voice:status") return { modelReady: false, firstUse: true };
+          if (asked === "gm:voice:ensure-model") return { ok: true };
+          if (asked === "gm:settings:appearance:get") return own.appearance;
+          if (asked === "gm:settings:appearance:set") {
             own.appearance = args[0] as Appearance;
             return own.appearance;
           }
-          if (asked === "inf:settings:layout:get" && own.layout) return own.layout;
-          if (asked === "inf:settings:layout:set") {
+          if (asked === "gm:settings:layout:get" && own.layout) return own.layout;
+          if (asked === "gm:settings:layout:set") {
             own.layout = args[0] as Layout;
             return own.layout;
           }
-          if ((asked === "inf:update:check" || asked === "inf:update:status") && own.update)
+          if ((asked === "gm:update:check" || asked === "gm:update:status") && own.update)
             return own.update;
           return answerKeyReminders(
             {
@@ -76,9 +76,9 @@ export function playSettingsWindow(core: Core, deviceId: string, own: WindowSett
           );
         },
         (id, answer) =>
-          core.dispatch("inf:view:answer", [id, answer], { kind: "captain", view: deviceId }),
+          core.dispatch("gm:view:answer", [id, answer], { kind: "person", view: deviceId }),
       ).then(() => {
-        // A local edit must land after the first read but before the first mate's write.
+        // A local edit must land after the first read but before the GM's write.
         if (own.editsAfterRead) {
           own.appearance = own.editsAfterRead(own.appearance);
           own.editsAfterRead = undefined;

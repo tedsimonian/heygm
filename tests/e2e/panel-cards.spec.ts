@@ -29,7 +29,7 @@ import {
 
 /**
  * A panel's cards on the main card stack (docs/ui-plugins.md, "A panel's
- * cards"; FI3-1014 piece 1): the one way a card appears, whoever made the
+ * cards"): the one way a card appears, whoever made the
  * panel. The fixture under tests/fixtures/panel-cards/ declares a named
  * card, two header buttons and two commands, and its code puts cards up
  * from its rows and from a card. The journey drives it by the header, by
@@ -39,7 +39,7 @@ import {
 const PANEL = "reading-list";
 const FIXTURE = join(process.cwd(), "tests", "fixtures", "panel-cards", PANEL);
 
-test.describe("a panel of the captain's own puts cards on the stack", () => {
+test.describe("a panel of the person's own puts cards on the stack", () => {
   let launched: LaunchedApp;
   let workspace: string;
 
@@ -60,7 +60,7 @@ test.describe("a panel of the captain's own puts cards on the stack", () => {
   test("by its header button and its key, revised in place, hidden by Hide and Esc, gone with the panel", async () => {
     const { app, page } = launched;
     const panel = page.locator(`[data-side-panel="${PANEL}"]`);
-    // Its body and its cards draw in frames of their own (INF-2205 piece C).
+    // Its body and its cards draw in frames of their own.
     const body = panelBody(page, PANEL);
     const open = panelHeaderButton(page, PANEL, "open");
     const reader = shownPanelCard(page, PANEL, "reader");
@@ -79,7 +79,7 @@ test.describe("a panel of the captain's own puts cards on the stack", () => {
       );
       const chrome = panelCardChrome(page);
       await expect(chrome.title).toHaveText("Reading");
-      // The captain, on the panel status mark: remove the "yours" label; their own panel names no maker.
+      // The person, on the panel status mark: remove the "yours" label; their own panel names no maker.
       await expect(chrome.attribution).toHaveCount(0);
       await expect(panel).toHaveAttribute("data-side-panel-collapsed", "");
       // A second press brings the same card forward, never a copy.
@@ -175,7 +175,7 @@ test.describe("a panel of the captain's own puts cards on the stack", () => {
       await expect(body.getByRole("button", { name: "Notes" })).toHaveCount(1);
     });
 
-    await test.step("Keyboard settings lists them for a key of the captain's own", async () => {
+    await test.step("Keyboard settings lists them for a key of the person's own", async () => {
       await page.getByRole("button", { name: "Settings", exact: true }).click();
       await openSettingsPlace(page, "keys");
       const keys = keyboardSettings(page);
@@ -209,11 +209,11 @@ test.describe("a panel from elsewhere draws its cards walled off", () => {
     await launched.close();
   });
 
-  test("in a frame of its own, at the front from the captain's click, behind and marked new otherwise", async () => {
+  test("in a frame of its own, at the front from the person's click, behind and marked new otherwise", async () => {
     const { app, page } = launched;
     const panel = page.locator(`[data-side-panel="${PANEL}"]`);
 
-    await test.step("the captain adds it, and its header draws its buttons", async () => {
+    await test.step("the person adds it, and its header draws its buttons", async () => {
       const input = promptInput(page);
       await input.click();
       await input.fill(`${ADD_PANEL_PROMPT_MARKER}${source}`);
@@ -237,7 +237,7 @@ test.describe("a panel from elsewhere draws its cards walled off", () => {
       });
     });
 
-    await test.step("a card it puts up from the captain's click inside it comes to the front", async () => {
+    await test.step("a card it puts up from the person's click inside it comes to the front", async () => {
       await clickInBody(shownPanelCardFrame(page).locator("[data-fixture-reader-notes]"));
       await expect(shownPanelCard(page, PANEL, "notes-the-calm-interface")).toBeVisible();
       await expect(
@@ -246,7 +246,7 @@ test.describe("a panel from elsewhere draws its cards walled off", () => {
       await expect(pager(page, 2)).toBeVisible();
     });
 
-    await test.step("one it raises on its own, while the captain types elsewhere, waits behind, marked new", async () => {
+    await test.step("one it raises on its own, while the person types elsewhere, waits behind, marked new", async () => {
       await pressWindowKey(app, "l", ["meta"]);
       await expect(promptInput(page)).toBeFocused();
       await page.evaluate(

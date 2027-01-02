@@ -11,7 +11,7 @@ import type { RecoveryFiles } from "./recoveryArchive";
  * recovery archive, which holds no enrolled device and which a backup and a
  * copy's takeover also open, and sealed under a key derived from the
  * archive's own key, bound to that exact archive and to the one lock the
- * captain confirmed at Move now. Only a first mate that opens the archive
+ * person confirmed at Move now. Only a GM that opens the archive
  * with that same lock starts with these devices.
  */
 const MAGIC = Buffer.from("heygm-move-approvers/1\n");
@@ -25,18 +25,18 @@ const TAG_BYTES = 16;
  * approving devices and the public half of the lock that opened the archive.
  */
 export type StandbyFiles = RecoveryFiles & { carried?: { approvers: string; lock: string } };
-/** A move's seal: the archive under a fresh key, this home, the lock the captain confirmed and the approving devices held now. */
+/** A move's seal: the archive under a fresh key, this home, the lock the person confirmed and the approving devices held now. */
 export type MoveSeal<T> = (
   files: RecoveryFiles,
   home: string,
-  /** The destination's lock the captain confirmed, with its ML-KEM half when it gave one. */
+  /** The destination's lock the person confirmed, with its ML-KEM half when it gave one. */
   lock: { device: string; key: string; pq?: string },
   devices: ApprovalDevice[],
 ) => T;
 
 const carriedSchema = z.strictObject({
   format: z.literal(1),
-  /** The move's lock, X25519 SPKI DER as base64: the only lock whose first mate takes these devices. */
+  /** The move's lock, X25519 SPKI DER as base64: the only lock whose GM takes these devices. */
   lock: z.string().min(1).max(200),
   devices: z
     .array(
@@ -94,7 +94,7 @@ export function sealApprovers(
 }
 
 /**
- * The devices a move carried, for the first mate that opened `files` with
+ * The devices a move carried, for the GM that opened `files` with
  * the lock whose public half is `lock`: undefined when they were sealed for
  * another archive or another lock, or do not authenticate.
  */

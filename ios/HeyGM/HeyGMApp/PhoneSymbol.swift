@@ -5,11 +5,11 @@ import UIKit
 /// System bars supply their own tint, size and accessibility treatment.
 enum PhoneSymbol: CaseIterable {
     case cards, activity, tasks, computer, scan, settings
-    /// INF-1312: the welcome screen's ways in, a row's chevron and the key box's copy mark.
+    /// The welcome screen's ways in, a row's chevron and the key box's copy mark.
     case link, at, chevron, copy
-    /// INF-3746: Point at's outline pointer, the Mac's own (`AnnotationControls.tsx`).
+    /// Point at's outline pointer, the Mac's own (`AnnotationControls.tsx`).
     case pointer
-    /// INF-5265: Your computer's Add another computer, Lucide's plus.
+    /// Your computer's Add another computer, Lucide's plus.
     case plus
 
     @MainActor var image: Image { Image(uiImage: Self.images[self]!) }

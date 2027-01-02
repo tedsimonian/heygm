@@ -15,12 +15,12 @@ export function reviewOpen(tasks: Pick<MovingTasks, "graph">, taskId: string): b
  * The tasks whose move off this computer takes their heavy runs out of its
  * line (docs/heavy-runs.md, "A task that moves"). A move that waits for the
  * task's own independent review leaves them in: the review may need the
- * crewmate's next runs, so refusing them would leave the move and the
+ * helper's next runs, so refusing them would leave the move and the
  * review each waiting on the other.
  *
  * Kept until a task write: when a line's places move, every held claim asks
  * again in one turn, three times each, and reading 20 waiting moves' reviews
- * for each ask held the main thread for 44 ms with 111 claims held (INF-17248).
+ * for each ask held the main thread for 44 ms with 111 claims held.
  */
 export function movingOffLine(tasks: MovingTasks, computerId: string): readonly string[] {
   return tasks.keptUntilWrite(`moving-off-line:${computerId}`, () =>
@@ -30,7 +30,7 @@ export function movingOffLine(tasks: MovingTasks, computerId: string): readonly 
 
 /**
  * Whose runs leave the home's own line, and why, read at the line-claim door
- * (docs/helper/stay-holder.md): `moving` for a move that waits or holds
+ * (docs/work-mode/stay-holder.md): `moving` for a move that waits or holds
  * the stay, whose runs keep their place, and `closing` for a stay a close
  * holds or ended, whose runs keep none.
  *

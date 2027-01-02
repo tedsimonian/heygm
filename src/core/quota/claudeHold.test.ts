@@ -4,16 +4,16 @@ import { claudeQuotaWorld } from "../../../tests/helpers/claudeQuotaWorld";
 import { CLAUDE_ASK_INTERVAL_MS, claudeRateLimitWaitMs } from "./fetchQuota";
 import { mergeStaleProviders } from "./quotaService";
 
-// INF-8652 part 1, approved by the captain: after a Claude quota 401 that
+// Approved by the person: after a Claude quota 401 that
 // renewal did not fix, the account sends nothing with that same sign-in until
 // the saved sign-in changes, a turn is served on it, its login changes or a
 // person rechecks; a 429 saves a per-account deadline on the account's row.
-// Recheck asks once per press, also inside Claude's wait (the captain's
+// Recheck asks once per press, also inside Claude's wait (the person's
 // answer to the plan's question 1).
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
-/** Clock times on the morning INF-8632 recorded, in its Pacific time (UTC-8). */
+/** Clock times on the morning an earlier task recorded, in its Pacific time (UTC-8). */
 const pacific = (time: string) => Date.parse(`2026-12-03T${time}-08:00`);
 
 const rowOf = (snapshot: QuotaSnapshotView, id: string): QuotaProviderView => {
@@ -22,9 +22,9 @@ const rowOf = (snapshot: QuotaSnapshotView, id: string): QuotaProviderView => {
   return row;
 };
 
-describe("a replay of INF-8632's recorded morning", () => {
+describe("a replay of HGM-8632's recorded morning", () => {
   it("sends the expired sign-in twice instead of the fourteen requests Claude refused", async () => {
-    // INF-8632's record: the saved sign-in stopped working at about 5:24 AM;
+    // An earlier task's record: the saved sign-in stopped working at about 5:24 AM;
     // the sensor ticked every five minutes; the app was updated at 8:43
     // (stopped 8:43:39, started 8:43:55); a turn served on the account at
     // 8:47:33 renewed the sign-in. Before this change the sensor sent it 14
@@ -89,8 +89,8 @@ describe("a replay of INF-8632's recorded morning", () => {
       pacific("08:43:58"),
     ]);
     expect(world.sent("acct", 429)).toEqual([]);
-    // The renewal after each rejection, and while held, again every 30 minutes
-    // (INF-8807 part 1), none of which sends the rejected sign-in.
+    // The renewal after each rejection, and while held, again every 30 minutes,
+    // none of which sends the rejected sign-in.
     expect(world.renewals.map((renewal) => renewal.at)).toEqual([
       pacific("05:28:38"),
       pacific("05:58:38"),
@@ -106,13 +106,13 @@ describe("a replay of INF-8632's recorded morning", () => {
   });
 });
 
-describe("a replay of INF-8795's recorded evening", () => {
-  // INF-8807 part 1, approved by the captain at a 30-minute interval: while a
+describe("a replay of HGM-8795's recorded evening", () => {
+  // Approved by the person at a 30-minute interval: while a
   // Claude account is held after renewal_unchanged or renewal_failed, the
   // renewal is tried again every 30 minutes from the last try, never the
   // request with the rejected sign-in, and a try that renews asks once.
   it("tries the renewal every 30 minutes and asks once when a try renews", async () => {
-    // INF-8795's record: the account read 20% of its weekly allowance left at
+    // An earlier task's record: the account read 20% of its weekly allowance left at
     // 4:42 PM; at 4:47 PM Claude rejected its sign-in and the renewal left the
     // saved sign-in unchanged; no turn was served on it that evening. Here the
     // client's third timed try rewrites the saved sign-in.
@@ -185,7 +185,7 @@ describe("a replay of INF-8795's recorded evening", () => {
           },
     );
     // An unreadable saved sign-in, such as a locked keychain, gets the same
-    // timer: the captain's answer to the review's question.
+    // timer: the person's answer to the review's question.
     const outcomes = ["unchanged", "failed", "unreadable", "unchanged"] as const;
     world.account("acct").renew = () => outcomes[world.renewals.length - 1] ?? "unchanged";
     world.account("sibling").renew = () => "unchanged";

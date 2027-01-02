@@ -81,7 +81,7 @@ describe("needsReauthTargets", () => {
   });
 });
 
-// INF-8661's plan, part 4: a sign-in that lapsed on a computer that runs work
+// A plan, part 4: a sign-in that lapsed on a computer that runs work
 // asks to sign in again as the home's own does, by the same proof-gated rule.
 describe("syncSignInAgainCards", () => {
   const MINI = "6f1c2a1e-5b7d-4c55-9a43-1f0e2d3c4b5a";

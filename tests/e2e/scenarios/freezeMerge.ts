@@ -4,11 +4,11 @@ import { calledTool, providerMessages } from "../providerRequest";
 import { MOCK_GITHUB_STORY, preparedRevision, prepareMockStory } from "./changeStory";
 
 /**
- * The freeze journey's merged close with a required action (INF-4224): a
- * local-only crewmate commits a change and offers its merge with a story
- * that declares one action the captain takes afterwards, so the captain's
+ * The freeze journey's merged close with a required action: a
+ * local-only helper commits a change and offers its merge with a story
+ * that declares one action the person takes afterwards, so the person's
  * merge click runs the close step that files that action's task. On the
- * captain's record that step read every task and held the main thread
+ * person's record that step read every task and held the main thread
  * 491 ms.
  */
 export const FREEZE_MERGE_MARKER = "offer the gauge fix with an install after";
@@ -29,8 +29,8 @@ export const FREEZE_MERGE_ACTION = {
 
 export function freezeMerge(): Scenario {
   return () =>
-    ({ body, isFirstmate, wantsStream }) => {
-      if (isFirstmate || !wantsStream || !body.includes(FREEZE_MERGE_MARKER)) return undefined;
+    ({ body, isGm, wantsStream }) => {
+      if (isGm || !wantsStream || !body.includes(FREEZE_MERGE_MARKER)) return undefined;
       const messages = providerMessages(body);
       if (calledTool(body, "emit_card")) return { text: "Waiting for the merge." };
       if (!calledTool(body, "bash"))

@@ -46,9 +46,9 @@ import { changeName } from "./settleWords";
 import { originalStackBase } from "./stackApproval";
 
 /**
- * The captain's click on a merge card's offer, as the click handler read it
+ * The person's click on a merge card's offer, as the click handler read it
  * off the shown card: the card, its occurrence and version, the action and
- * the gesture's own id (FI3-304).
+ * the gesture's own id.
  */
 export type MergeApproval = {
   cardId: string;
@@ -91,27 +91,27 @@ function waitOf(result: SettleOutcome, undecided: boolean): MergeWait {
   }
 }
 
-/** Why an approval ends when its pull request is no longer one of the task's (INF-2746). */
+/** Why an approval ends when its pull request is no longer one of the task's. */
 const PULL_NOT_THE_TASKS_SAID = saidPart("recordNoteMergeWhyPullNotTasks");
 export const PULL_NOT_THE_TASKS = englishOf(PULL_NOT_THE_TASKS_SAID);
 
 /**
- * Which of a task's other approvals an ended one ends with it (INF-2746):
- * every one when the end holds the task's merge for the captain; only
+ * Which of a task's other approvals an ended one ends with it:
+ * every one when the end holds the task's merge for the person; only
  * those the app took under autonomy when the app's own approval is revoked
- * because the task no longer merges on its own, so the captain's clicks
+ * because the task no longer merges on its own, so the person's clicks
  * still go ahead; none otherwise.
  */
 function endsWith(ended: MergeAuthorization): ((item: MergeAuthorization) => boolean) | undefined {
   if (ended.holds) return () => true;
-  if (ended.status === "revoked") return (item) => item.issuer !== "captain";
+  if (ended.status === "revoked") return (item) => item.issuer !== "person";
   return undefined;
 }
 
 const inEnglish = (why: string | SaidPart): string =>
   typeof why === "string" ? why : englishOf(why);
 
-/** A generation past every approval the task holds, in front or not (INF-2746). */
+/** A generation past every approval the task holds, in front or not. */
 function nextGeneration(top: MergeAuthorization | undefined): number {
   return Math.max(0, ...[top, ...(top?.queued ?? [])].map((item) => item?.generation ?? 0)) + 1;
 }
@@ -146,7 +146,7 @@ function sameRemoval(a: QueueApprovalRemoval, b: QueueApprovalRemoval): boolean 
 }
 
 /**
- * The captain's kept merge approval (FI3-304, `./mergeAuthorization.ts`):
+ * The person's kept merge approval (`./mergeAuthorization.ts`):
  * minting it at the click, the guard each attempt runs under, what an
  * attempt's outcome does to it, how it ends, and the pending-merge note that
  * keeps the click in view. It owns the approval's state on the task record;
@@ -179,8 +179,8 @@ export class KeptApproval {
 
   /**
    * Restore eligibility removals implied by a durable ended approval from an older app. A
-   * standing approval held by the captain's words keeps its place: only the batch's last
-   * look waits on them (docs/forge.md, "Words to a change's crewmate").
+   * standing approval held by the person's words keeps its place: only the batch's last
+   * look waits on them (docs/forge.md, "Words to a change's helper").
    */
   restoreQueueMarks(taskId: string, approval: MergeAuthorization): void {
     if (approval.status === "standing" || approval.status === "consumed") return;
@@ -191,9 +191,9 @@ export class KeptApproval {
   }
 
   /**
-   * Its crewmate declared that the captain's words change the approved work, which ended the
+   * Its helper declared that the person's words change the approved work, which ended the
    * approval (`declareMergeGuidance`): its change leaves the line and the batch at once, with
-   * every approval waiting behind it, since that end holds the task's merge for the captain.
+   * every approval waiting behind it, since that end holds the task's merge for the person.
    */
   guidanceChangedWork(taskId: string): void {
     const ended = this.host.tasks.get(taskId)?.delivery?.mergeAuthorization;
@@ -259,25 +259,25 @@ export class KeptApproval {
   ) {}
 
   /**
-   * Mint the captain's merge approval for the offer he clicked (FI3-304),
+   * Mint the person's merge approval for the offer he clicked,
    * inside the card resolution's transaction and before any work starts,
    * or, on a project that merges in batches, for the open merge card's
    * offer when his words recorded as passing asking first approve it at the
-   * task's current version (`SettleService.mergeOnCaptainWords`), outside
+   * task's current version (`SettleService.mergeOnPersonWords`), outside
    * any card resolution.
    * It is minted only on a pull request task (direct-pr or queue-pr) on
    * GitHub or GitLab, for an offer the host published after its checks
    * passed at a known head, on the pull request the task still names;
-   * anything else - a seeded or Firstmate card, an offer with no baseline,
+   * anything else - a seeded or GM card, an offer with no baseline,
    * a plain Git host - approves no head and the click is one attempt, as
    * before. A standing approval the click
    * replaces is superseded either way.
    *
    * On a task whose autonomy is on, the app mints the same approval from
-   * the merge card itself as it goes up (INF-2744, `issuer: "autonomy"`),
+   * the merge card itself as it goes up (`issuer: "autonomy"`),
    * once the merge gate lets the app through.
    *
-   * A task may ask for many merges (INF-2746): an approval of another pull
+   * A task may ask for many merges: an approval of another pull
    * request than the one whose approval stands joins it, and each goes
    * ahead on its own (`KeptMerge.runMergeAuthorization`). Returns whether
    * the approval is the one in front now, joined the others (`queued`), or
@@ -317,7 +317,7 @@ export class KeptApproval {
       );
       if (offer) recordCarefulApproval(this.host.tasks, record, offer, now);
     }
-    // Who approved the merge, and with `beside` the approval it goes ahead beside (INF-2746).
+    // Who approved the merge, and with `beside` the approval it goes ahead beside.
     const approvedBy = (authorization: MergeAuthorization, beside?: MergeAuthorization) => {
       const head = authorization.approvedHead;
       const change = changePart(record, authorization.target.prNumber);
@@ -335,15 +335,15 @@ export class KeptApproval {
           ? said("recordNoteMergeApprovedAppBeside", { change, head, other })
           : said("recordNoteMergeApprovedApp", { change, head });
       return other !== undefined
-        ? said("recordNoteMergeApprovedCaptainBeside", { change, head, other })
-        : said("recordNoteMergeApprovedCaptain", { change, head });
+        ? said("recordNoteMergeApprovedPersonBeside", { change, head, other })
+        : said("recordNoteMergeApprovedPerson", { change, head });
     };
     if (minted && standing && !samePull(standing, minted)) {
       for (const item of standing.queued ?? [])
         if (samePull(item, minted)) this.removeQueueMark(taskId, item);
-      // A task may ask for many merges (INF-2746): an approval of another
+      // A task may ask for many merges: an approval of another
       // pull request joins the standing one, never in its place, and goes
-      // ahead on its own once its crewmate is idle.
+      // ahead on its own once its helper is idle.
       this.host.tasks.delivery.recordPermissionRecords(taskId, {
         mergeAuthorization: {
           ...standing,
@@ -354,7 +354,7 @@ export class KeptApproval {
       });
       this.host.tasks.note(taskId, approvedBy(minted, standing), {
         news: true,
-        feed: minted.issuer === "captain",
+        feed: minted.issuer === "person",
         data: { mergeAuthorization: minted.id, queued: true },
       });
       this.locks.retryWhenFree(taskId);
@@ -373,7 +373,7 @@ export class KeptApproval {
           ? { guidance: { latest: from, declared: from, at: now, scope: minted.id, from } }
           : {}),
       };
-      // The approved pull request is the task's current change from the click on (INF-2490).
+      // The approved pull request is the task's current change from the click on.
       if (standing) this.removeQueueMark(taskId, standing);
       for (const item of previous?.queued ?? [])
         if (samePull(item, minted)) this.removeQueueMark(taskId, item);
@@ -404,13 +404,13 @@ export class KeptApproval {
 
   /**
    * Write an approval as the one that stands. A click (`select`) makes the
-   * pull request it approves the task's current change (INF-2490); one the
+   * pull request it approves the task's current change; one the
    * app promotes from the queue leaves the current change alone, and its
-   * run selects its pull request only when it merges (INF-2746).
+   * run selects its pull request only when it merges.
    */
   private recordStanding(taskId: string, authorization: MergeAuthorization, select = true): void {
     // The approval it replaces may carry merges sent whose outcome was never
-    // read back; they stay with the record, by pull request (INF-5193).
+    // read back; they stay with the record, by pull request.
     const previous = this.host.tasks.get(taskId)?.delivery?.mergeAuthorization;
     this.host.tasks.delivery.recordPermissionRecords(taskId, {
       mergeAuthorization: {
@@ -426,8 +426,8 @@ export class KeptApproval {
   }
 
   /**
-   * Make the pull request an approval covers the task's current change
-   * (INF-2490): its review, else the task's own change. A merge of the
+   * Make the pull request an approval covers the task's current change:
+   * its review, else the task's own change. A merge of the
    * task's own change reads the current change, so the run of an approval
    * without a review selects its pull request right before it merges; a
    * review's merge reads its pull request by number and needs nothing.
@@ -460,8 +460,8 @@ export class KeptApproval {
   }
 
   /**
-   * The approval in front ended and the task has others (INF-2746): the
-   * next one comes to the front, keeping the captain's guidance marks. An
+   * The approval in front ended and the task has others: the
+   * next one comes to the front, keeping the person's guidance marks. An
    * end that ends others too (`endsWith`) drops them first. Returns whether
    * one stands in front now.
    */
@@ -499,7 +499,7 @@ export class KeptApproval {
   }
 
   /**
-   * The one in front waits (INF-2746): it steps back behind the task's
+   * The one in front waits: it steps back behind the task's
    * other approvals, so the next goes ahead without waiting for it to end.
    * Nothing steps back while a merge request is out. Returns whether
    * another is in front now.
@@ -514,8 +514,8 @@ export class KeptApproval {
   }
 
   /**
-   * The task's other approvals end with the one that ended (INF-2746): the
-   * timeline and the feed say so, and its crewmate hears once which merges
+   * The task's other approvals end with the one that ended: the
+   * timeline and the feed say so, and its helper hears once which merges
    * will not run, so it puts their merge cards up again - a card the app
    * took from shows the merging line and no buttons until then.
    */
@@ -555,9 +555,9 @@ export class KeptApproval {
   }
 
   /**
-   * Its crewmate put up a new merge card for a pull request (INF-2744,
-   * INF-2746): any approval of that pull request, standing or waiting,
-   * ends, since the crewmate is asking again; approvals of the task's other
+   * Its helper put up a new merge card for a pull request (an earlier task,
+   * an earlier task): any approval of that pull request, standing or waiting,
+   * ends, since the helper is asking again; approvals of the task's other
    * pull requests stand beside the new card. `review` undefined is the
    * task's own change.
    */
@@ -598,7 +598,7 @@ export class KeptApproval {
     const review = reviewId
       ? record.delivery?.mergeReviews?.find((item) => item.id === reviewId)
       : undefined;
-    // The review's own project: another managed one when the task opened it there (INF-2510).
+    // The review's own project: another managed one when the task opened it there.
     const reviewRepo = review?.repoId ? this.host.repos.get(review.repoId) : repo;
     const location = reviewRepo ? forgeLocationOf(publicationRepo(record, reviewRepo)) : undefined;
     // A request review is a typed, head-bound offer. Rule-skipping clicks remain one-shot.
@@ -614,7 +614,7 @@ export class KeptApproval {
     )
       return undefined;
     // A click approves the pull request its card was shown for, whichever
-    // of the task's is current now (INF-2746).
+    // of the task's is current now.
     const changes = this.host.tasks.changesFor(record.id);
     const shown = record.delivery?.completionOffers?.find(
       (item) => item.cardId === approval.cardId && item.offerId === approval.offerId,
@@ -671,7 +671,7 @@ export class KeptApproval {
       version: 1,
       id: randomUUID(),
       generation,
-      issuer: declared.issuer ?? "captain",
+      issuer: declared.issuer ?? "person",
       ...(declared.questionHead ? { questionHead: declared.questionHead } : {}),
       ...(declared.direction ? { direction: declared.direction } : {}),
       ...(declared.fromWords ? { fromWords: true } : {}),
@@ -743,15 +743,15 @@ export class KeptApproval {
   }
 
   /**
-   * End the standing approval (FI3-304 section 6): `revoked` by an
-   * interruption or the captain's withdrawal, both holding the task's merge
-   * for the captain, or by the app when its own approval no longer passes
-   * the merge gate because the task no longer merges on its own (INF-2744),
+   * End the standing approval (an earlier task section 6): `revoked` by an
+   * interruption or the person's withdrawal, both holding the task's merge
+   * for the person, or by the app when its own approval no longer passes
+   * the merge gate because the task no longer merges on its own,
    * which holds nothing; `invalidated` when the approved work or pull
    * request is no longer the one he approved; `superseded` by a new merge
    * card or click. The generation advances, so a run already under way
    * stops before it sends anything. Only `options.holds` holds the task's
-   * merge for the captain. `options.newerVersion` keeps that a version the
+   * merge for the person. `options.newerVersion` keeps that a version the
    * direction has not answered ended it (`MergeAuthorization.newerVersion`).
    */
   endAuthorization(
@@ -776,7 +776,7 @@ export class KeptApproval {
     this.host.tasks.delivery.recordPermissionRecords(taskId, { mergeAuthorization: ended });
     this.removeQueueMark(taskId, authorization);
     // An approval of another pull request waiting behind it stands next,
-    // unless this end ends it too (INF-2746, `endsWith`).
+    // unless this end ends it too (`endsWith`).
     const drop = endsWith(ended);
     if (drop) this.dropQueued(taskId, ended, why, drop);
     if (this.host.tasks.get(taskId)?.delivery?.mergeAuthorization?.queued?.length)
@@ -790,22 +790,22 @@ export class KeptApproval {
     return true;
   }
 
-  /** The captain's or the Firstmate's interruption withdraws the approval (interrupt = revoke). */
+  /** The person's or the GM's interruption withdraws the approval (interrupt = revoke). */
   revokeMergeAuthorization(taskId: string, why: string | SaidPart): boolean {
     return this.endAuthorization(taskId, "revoked", why, { holds: true, feed: true });
   }
 
   /**
-   * The captain's guidance reached the task while his approval stands
-   * (FI3-662): it takes the next mark, which rides the message to the
-   * crewmate, and the merge holds until the crewmate declares that mark's
+   * The person's guidance reached the task while his approval stands:
+   * it takes the next mark, which rides the message to the
+   * helper, and the merge holds until the helper declares that mark's
    * impact. Called in the transaction that records the steer's row, so
    * guidance nothing could deliver holds nothing. Answers the mark, numbered
    * under `guidance.scope`; undefined when no approval stands. A waiting
    * message re-marked behind rows put back names its earlier mark,
    * `vacates`, which no declaration names after (`guidance.vacated`).
    * Its change keeps its place in line and in an open batch, whose last look
-   * waits for the declaration (docs/forge.md, "Words to a change's crewmate").
+   * waits for the declaration (docs/forge.md, "Words to a change's helper").
    */
   holdForGuidance(taskId: string, vacates?: { mark: number; scope?: string }): number | undefined {
     const record = this.host.tasks.get(taskId);
@@ -843,7 +843,7 @@ export class KeptApproval {
     });
     if (began) {
       this.host.broadcastEvent({
-        type: "firstmate_note",
+        type: "gm_note",
         ...saidLine(said("feedGuidanceKeepsPlace", { task: record.title })),
         taskId,
       });
@@ -852,7 +852,7 @@ export class KeptApproval {
   }
 
   /**
-   * What of the captain's guidance holds `authorization`, the task's kept merge, naming whether a
+   * What of the person's guidance holds `authorization`, the task's kept merge, naming whether a
    * row set aside would still not fit its task's link as things stand now, and why
    * (`guidanceUnfit`).
    */
@@ -861,7 +861,7 @@ export class KeptApproval {
   }
 
   /**
-   * The lane set aside rows carrying the captain's marked guidance unread:
+   * The lane set aside rows carrying the person's marked guidance unread:
    * the approval stands, and each such row holds its merge, whatever later
    * mark is declared, until `resendStranded` puts it back on the lane. Only
    * a mark numbered under this approval's scope (a row from before the
@@ -904,13 +904,13 @@ export class KeptApproval {
   }
 
   /**
-   * The first mate sends the task a message while rows the lane set aside
+   * The GM sends the task a message while rows the lane set aside
    * hold its kept merge: each goes back on the lane, ahead of that message,
    * through `putBack` under the next mark, which holds the merge as any new
-   * guidance does until the crewmate reads and declares it. A row no longer
+   * guidance does until the helper reads and declares it. A row no longer
    * set aside (taken back, or gone with its lane) holds nothing more; one
    * `putBack` keeps set aside still holds. Called in the transaction that
-   * records the first mate's message.
+   * records the GM's message.
    */
   resendStranded(
     taskId: string,
@@ -956,9 +956,9 @@ export class KeptApproval {
   /**
    * The guard a merge under the approval runs with: its candidate head and
    * pinned pull request, and the last look right before the request goes
-   * out - the same approval, the same generation and head, the crewmate
+   * out - the same approval, the same generation and head, the helper
    * idle, no new merge card - which persists the attempt token the
-   * restart reconcile reads (FI3-304 section 5). The same look before a
+   * restart reconcile reads (an earlier task section 5). The same look before a
    * queue mark (`mark`) records nothing: no merge request goes out.
    */
   guardOf(taskId: string, authorization: MergeAuthorization, unattended: boolean) {
@@ -979,8 +979,8 @@ export class KeptApproval {
           ? // i18n-exempt: served in the merge answer, stays English
             "a merge of this pull request sent earlier is still being read back, so nothing is sent again until it is"
           : undefined,
-      // The captain's guidance since his click holds the merge without
-      // spending the approval, read right before the last look (FI3-662).
+      // The person's guidance since his click holds the merge without
+      // spending the approval, read right before the last look.
       held: () => {
         const now = standingAuthorization(this.host.tasks.get(taskId)?.delivery);
         const hold = now?.id === authorization.id ? this.guidanceHoldOf(taskId, now) : {};
@@ -993,7 +993,7 @@ export class KeptApproval {
       },
       // The host's own merge queue took this version under this approval:
       // its place there is read before anything is sent again, and a
-      // removal is sent again only on its crewmate's answer to it.
+      // removal is sent again only on its helper's answer to it.
       handed: () => {
         const delivery = this.host.tasks.get(taskId)?.delivery;
         const now = standingAuthorization(delivery);
@@ -1207,9 +1207,9 @@ export class KeptApproval {
 
   /**
    * The checks a host-run merge makes before it asks anything of GitHub
-   * (FI3-304 section 4): the task and pull request are still the approved
+   * (an earlier task section 4): the task and pull request are still the approved
    * ones, no new merge card replaced the approval, and a declared repair
-   * is not still undecided; no review is read (INF-1876). A failed
+   * is not still undecided; no review is read. A failed
    * identity check ends the approval; the others are waits.
    */
   private authorizationIdentity(
@@ -1219,7 +1219,7 @@ export class KeptApproval {
     const target = authorization.target;
     const repo = record.repoId ? this.host.repos.get(record.repoId) : undefined;
     // The approval is kept to its own pull request, never to whichever of
-    // the task's is current (INF-2746).
+    // the task's is current.
     const pull = authorization.review
       ? { branch: authorization.review.branch, review: authorization.review }
       : taskPull(record, this.host.tasks.changesFor(record.id), target.prNumber, {
@@ -1237,7 +1237,7 @@ export class KeptApproval {
             location.owner !== target.owner ||
             location.name !== target.name
           ? saidPart("recordNoteMergeWhyPlaceChanged")
-          : // The approved pull request must still be one of the task's (INF-2746).
+          : // The approved pull request must still be one of the task's.
             pull?.branch !== target.branch
             ? PULL_NOT_THE_TASKS_SAID
             : undefined;
@@ -1245,7 +1245,7 @@ export class KeptApproval {
 
   /**
    * The project a pull request of the task is in: another managed one when
-   * open_change opened it there (INF-2510), else the task's own. `review`
+   * open_change opened it there, else the task's own. `review`
    * names it; undefined is the task's own change.
    */
   private changeRepoOf(
@@ -1262,7 +1262,7 @@ export class KeptApproval {
   /**
    * Whether an open merge card asks again for the change this approval
    * covers: a new card for the same change supersedes it, while a card for
-   * another of the task's pull requests stands beside it (INF-2744).
+   * another of the task's pull requests stands beside it.
    */
   private supersedingCard(taskId: string, authorization: MergeAuthorization): boolean {
     const open = this.host.cards.openMergeAction(taskId, { review: authorization.review?.id });
@@ -1284,8 +1284,8 @@ export class KeptApproval {
     }
     if (outstandingGuidance(authorization) !== undefined) return { wait: "guidance" };
     if (authorization.undecided) {
-      // Its crewmate could not judge the repair: one independent assessment
-      // decides it. An end it brings tells the crewmate itself, so the wait
+      // Its helper could not judge the repair: one independent assessment
+      // decides it. An end it brings tells the helper itself, so the wait
       // below then records nothing.
       this.host.assessRepair?.(record.id);
       return { wait: "evidence" };
@@ -1294,7 +1294,7 @@ export class KeptApproval {
   }
 
   /**
-   * Store the approved head's change reading on the approval (INF-416 G)
+   * Store the approved head's change reading on the approval (an earlier task G)
    * when a review was recorded on the task. The click is the moment that
    * version enters the record. A later kept merge compares this stored
    * fact and does not read the branch again. An unreadable commit stores
@@ -1372,8 +1372,8 @@ export class KeptApproval {
   }
 
   /**
-   * What the first mate is told beside a checks wait whose failure is the
-   * batch's check at the version the change is at (INF-3208, docs/forge.md,
+   * What the GM is told beside a checks wait whose failure is the
+   * batch's check at the version the change is at (docs/forge.md,
    * "Batches of your own"); undefined on any other wait.
    */
   batchWarning(taskId: string, wait: MergeWait): string | undefined {

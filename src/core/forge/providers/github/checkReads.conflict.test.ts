@@ -21,7 +21,7 @@ import {
   CheckWatcher,
   checkWatchDelay,
 } from "../../../orchestrator/checkWatch";
-import { type CardChecksDeps, pendingCiGate } from "../../../orchestrator/crewmateCardChecks";
+import { type CardChecksDeps, pendingCiGate } from "../../../orchestrator/helperCardChecks";
 import type { TypedWake } from "../../../orchestrator/wakes";
 import { openInMemoryDatabase } from "../../../storage/db";
 import { InboxStore } from "../../../storage/inboxStore";
@@ -143,7 +143,7 @@ async function github(scenario: Scenario) {
     server.closeAllConnections();
     return new Promise<void>((resolve) => server.close(() => resolve()));
   });
-  const dir = scratchDir("fm-check-conflict-");
+  const dir = scratchDir("gm-check-conflict-");
   const forge = new GitHubForge(
     {
       kind: "github",
@@ -224,12 +224,12 @@ describe("a pull request GitHub reads as conflicting with its base (#544, #1757)
       mergeableState: "dirty",
       runs: TARGETS,
     });
-    const crew = await delivery.checkTool.checkForCrew("t1");
-    expect(crew).toContain(
+    const studio = await delivery.checkTool.checkForStudio("t1");
+    expect(studio).toContain(
       "Conflict: GitHub reads this pull request as conflicting with main, so it cannot merge and its checks do not read passed.",
     );
-    expect(crew).toContain("GitHub starts no pull_request workflow on it while it conflicts");
-    expect(crew).toContain(
+    expect(studio).toContain("GitHub starts no pull_request workflow on it while it conflicts");
+    expect(studio).toContain(
       "What passes is a pushed version GitHub reads as mergeable, with its checks passed.",
     );
     expect(cell(tasks)).toMatchObject({
@@ -245,7 +245,7 @@ describe("a pull request GitHub reads as conflicting with its base (#544, #1757)
       "what passes is a pushed version GitHub reads as mergeable, with its checks passed",
     );
     expect(refusal).not.toContain("not passed; a merge decision must wait");
-    // The first mate's reading of the same task names the conflict too.
+    // The GM's reading of the same task names the conflict too.
     expect((await delivery.checks.run("t1")).text).toContain(
       "Conflict: GitHub reads this pull request as conflicting with main",
     );
@@ -261,13 +261,13 @@ describe("a pull request GitHub reads as conflicting with its base (#544, #1757)
     expect(cell(tasks)).toMatchObject({ overall: "green", words: "3 passed" });
   });
 
-  it("#1757: with no check started, the check watch wakes the crewmate for the conflict instead of waiting", async () => {
+  it("#1757: with no check started, the check watch wakes the helper for the conflict instead of waiting", async () => {
     const { db, tasks, delivery, clock, advance } = await github({
       mergeable: false,
       mergeableState: "dirty",
       runs: [],
     });
-    // The crewmate pushed and the app armed the watch for the new head.
+    // The helper pushed and the app armed the watch for the new head.
     seedDelivery(tasks, "t1", { headSha: HEAD, ciWatch: armWatch(undefined, HEAD, clock()) });
     const inbox = new InboxStore(db, { now: clock });
     const steers: TypedWake[] = [];

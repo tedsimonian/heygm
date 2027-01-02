@@ -1,5 +1,5 @@
 /**
- * A past time window a crewmate reviews (docs/axi-commands.md, "Reading a
+ * A past time window a helper reviews (docs/axi-commands.md, "Reading a
  * review window"): `tasks --since/--until` and `conversation` read the
  * home's record between two moments, both inclusive.
  */
@@ -32,7 +32,7 @@ export function reviewWindowBound(text: string, now: number): { at: number } | {
   const at = Date.parse(typed);
   if (typed && Number.isFinite(at)) return { at };
   return {
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     refused: `"${text}" is neither a number of days nor a time, such as 7, 2026-12-15 or 2026-12-15T09:00:00Z.`,
   };
 }
@@ -43,13 +43,13 @@ export function reviewWindowOf(
   now: number,
 ): ReviewWindow | { refused: string } {
   const since = reviewWindowBound(input.since, now);
-  // i18n-exempt: served to the crew in English
+  // i18n-exempt: served to the studio in English
   if ("refused" in since) return { refused: `since: ${since.refused}` };
   const until = input.until === undefined ? { at: now } : reviewWindowBound(input.until, now);
-  // i18n-exempt: served to the crew in English
+  // i18n-exempt: served to the studio in English
   if ("refused" in until) return { refused: `until: ${until.refused}` };
   if (since.at > until.at)
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     return { refused: "since is later than until: give the earlier moment as since." };
   return { since: since.at, until: until.at };
 }
@@ -62,7 +62,7 @@ export function reviewWindowWords(window: ReviewWindow): { since: string; until:
   };
 }
 
-/** What a crewmate's `conversation` read asks of the home: a window and where its last page ended. */
+/** What a helper's `conversation` read asks of the home: a window and where its last page ended. */
 export type ConversationWindowInput = {
   since: number;
   until: number;
@@ -72,8 +72,8 @@ export type ConversationWindowInput = {
 };
 
 /**
- * One of the person's own rounds as a crewmate reads it: a message to the
- * first mate, a press of a card's button or a line typed under a card.
+ * One of the person's own rounds as a helper reads it: a message to the
+ * GM, a press of a card's button or a line typed under a card.
  */
 export type ConversationWindowRound = {
   id: string;
@@ -87,7 +87,7 @@ export type ConversationWindowRound = {
   replaces?: string;
   taken_back?: true;
   spoken?: true;
-  /** A message the captain's own command sent, run by them, a script or an agent of theirs (`Through`). */
+  /** A message the person's own command sent, run by them, a script or an agent of theirs (`Through`). */
   through?: Through;
 };
 

@@ -129,7 +129,7 @@ stdenv.mkDerivation {
     # there looks for drivers only under /etc/xdg and /usr, never NixOS's
     # /run/opengl-driver, and finds none; nixpkgs' loader looks there.
     ln -sf ${lib.getLib vulkan-loader}/lib/libvulkan.so.1 "$out/lib/heygm/libvulkan.so.1"
-    # git: Linux ships no git of its own; the app's crew works through this one.
+    # git: Linux ships no git of its own; the app's studio works through this one.
     # Xvfb: running work for another computer, the app draws its hidden
     # windows on a display of its own.
     makeWrapper "$out/lib/heygm/heygm" "$out/bin/heygm" \
@@ -150,9 +150,9 @@ stdenv.mkDerivation {
           vulkan-loader
         ]
       }
-    # Firstmate 3000's command, which this package takes the place of
+    # GM 3000's command, which this package takes the place of
     # (docs/linux-packages.md, "Arch, Omarchy and NixOS").
-    ln -s "$out/bin/heygm" "$out/bin/firstmate-3000"
+    ln -s "$out/bin/heygm" "$out/bin/gm-3000"
     # Your own command by its short name, and its old name for one release
     # (docs/linux-packages.md, "Your own command").
     ln -s "$out/lib/heygm/resources/axi-bin/heygm-axi" "$out/bin/heygm-axi"

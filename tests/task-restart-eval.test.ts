@@ -12,7 +12,7 @@ import { NO_MEDIA_REFUSAL } from "../src/shared/storyRefusal.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 import { restartCase, restartStory } from "./helpers/taskRestartCase.ts";
 
-// INF-9218's approved plan, part upfront-picture-words: a whole builder task runs again from its real
+// An approved plan, part upfront-picture-words: a whole builder task runs again from its real
 // brief in a disposable copy of its real repository at its real base, with no remote, a scratch home
 // and no sign-in, under nested arms of candidate wording, until its first accepted story or its own
 // limits. These prove each arm serves its words through the production builder and the scorer tells

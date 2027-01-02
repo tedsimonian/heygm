@@ -11,11 +11,11 @@ import org.junit.runner.RunWith
 
 /**
  * The `tasks-rest` part (scripts/android-test-plan.ts), what the iPhone's `testTasksRestAtWorkingsEnd` checks: started work
- * only someone outside can move lists last in Working under Waiting on others, and the captain's own put-off under Put
- * off by you, as on the Mac (INF-7344, the captain: "waits on a clock should count. my own put off should not").
+ * only someone outside can move lists last in Working under Waiting on others, and the person's own put-off under Put
+ * off by you, as on the Mac (the person: "waits on a clock should count. my own put off should not").
  *
- * Data: three started tasks (tests/helpers/phoneTasksRest.ts), one the crew still moves, one waiting on a caterer its
- * crewmate declared outside, one the captain put off until their word; the moving task is high, the caterer's low and the
+ * Data: three started tasks (tests/helpers/phoneTasksRest.ts), one the studio still moves, one waiting on a caterer its
+ * helper declared outside, one the person put off until their word; the moving task is high, the caterer's low and the
  * put-off one urgent, so each row's spoken label ends naming its priority.
  * Completion: Tasks lists the moving task, then the Waiting on others sub-line over the caterer's task, then the Put off
  * by you sub-line over the put-off task, each row naming its priority.

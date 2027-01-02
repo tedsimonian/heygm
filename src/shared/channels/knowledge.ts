@@ -27,45 +27,45 @@ export const knowledgeChannels = {
   // Knowledge (docs/knowledge.md, "The browser"): whether this build keeps
   // it and whether there is any to show (`held`: an entry, or a collection
   // that cannot be read), which the window asks before it registers the
-  // Knowledge panel, and the browser's reads, scoped as Firstmate's are.
+  // Knowledge panel, and the browser's reads, scoped as GM's are.
   // Every build answers them, to this computer's window and to a view
   // (`DEVICES_FROM_A_VIEW`).
-  "inf:knowledge:enabled": {
+  "gm:knowledge:enabled": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.object({ enabled: z.boolean(), held: z.boolean() }),
   },
-  "inf:knowledge:collections": {
+  "gm:knowledge:collections": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: knowledgeCollectionsSchema,
   },
-  "inf:knowledge:graph": {
+  "gm:knowledge:graph": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([knowledgeGraphArgsSchema]),
     response: knowledgeGraphSchema,
   },
-  "inf:knowledge:concepts": {
+  "gm:knowledge:concepts": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([knowledgeConceptsArgsSchema]),
     response: knowledgeConceptsSchema,
   },
-  "inf:knowledge:findings": {
+  "gm:knowledge:findings": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([knowledgeFindingsArgsSchema]),
     response: knowledgeFindingsSchema,
   },
-  "inf:knowledge:entry": {
+  "gm:knowledge:entry": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -74,14 +74,14 @@ export const knowledgeChannels = {
   },
   // With no arguments, every scope's first page: the catalog's `direction`
   // line reads its current value so.
-  "inf:knowledge:directions": {
+  "gm:knowledge:directions": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([knowledgeDirectionsArgsSchema.optional()]),
     response: knowledgeDirectionsSchema,
   },
-  "inf:knowledge:direction": {
+  "gm:knowledge:direction": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -89,10 +89,10 @@ export const knowledgeChannels = {
     response: knowledgeDirectionReadSchema,
   },
   // One change to a standing direction, the app action catalog's
-  // `direction` line (src/shared/actions.ts): the captain's window and the
-  // first mate's app_change ask it alike (docs/knowledge.md, "Directions are
-  // the first mate's to keep").
-  "inf:knowledge:direction:set": {
+  // `direction` line (src/shared/actions.ts): the person's window and the
+  // GM's app_change ask it alike (docs/knowledge.md, "Directions are
+  // the GM's to keep").
+  "gm:knowledge:direction:set": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -104,14 +104,14 @@ export const knowledgeChannels = {
   // work declared it used, for its record (docs/knowledge.md, "References in
   // an answer" and "Knowledge used on a task"): scoped and refused as the
   // browser's reads are.
-  "inf:knowledge:refs": {
+  "gm:knowledge:refs": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([knowledgeRefsArgsSchema]),
     response: knowledgeRefsSchema,
   },
-  "inf:knowledge:uses": {
+  "gm:knowledge:uses": {
     effect: "read",
     surface: "core",
     reach: "views",

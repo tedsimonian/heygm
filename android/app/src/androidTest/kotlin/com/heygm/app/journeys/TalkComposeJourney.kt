@@ -23,7 +23,7 @@ import java.util.regex.Pattern
  * waiting and answered, each tile opening its card; and a long press on the newest message edits it, and the revert icon
  * takes it back, as the strip and the Conversation both read.
  *
- * Data: the disposable test home's harbour ask and hero card, its saved rounds and its first mate and crewmate cards.
+ * Data: the disposable test home's harbour ask and hero card, its saved rounds and its GM and helper cards.
  * Completion: the home's record of writes holds the ask with its photos and card, and each take-back the phone sent.
  */
 @RunWith(AndroidJUnit4::class)
@@ -54,9 +54,9 @@ class TalkComposeJourney : TalkJourney() {
         requireSoon("Send never lit") { device.findObject(By.res("send-button"))?.isEnabled == true }
         tap(By.res("send-button"))
         val sent = home("talk-sent")
-        val message = writes(sent).firstOrNull { it.optString("channel") == "inf:converse" }
+        val message = writes(sent).firstOrNull { it.optString("channel") == "gm:converse" }
         requireThat(message != null, "No message reached the Mac: $sent")
-        fact("The message goes as the captain") { requireThat(message!!.optJSONObject("actor")?.optString("kind") == "captain", "Actor ${message.opt("actor")}") }
+        fact("The message goes as the person") { requireThat(message!!.optJSONObject("actor")?.optString("kind") == "person", "Actor ${message.opt("actor")}") }
         val payload = message!!.getJSONArray("args").getJSONObject(0)
         fact("The message carries the typed words") { requireThat(payload.optString("text") == words, "It said ${payload.optString("text")}") }
         fact("The message names the card in view") {
@@ -126,7 +126,7 @@ class TalkComposeJourney : TalkJourney() {
         requireSoon("The photo's chip stayed after a tap on its cross") { count(By.res("photo-chip")) == 0 }
         fact("Removing the photo keeps the unsent words") { requireWords(By.res("message-input"), words, "The box's words after removing the photo") }
         // Photos beside a card needs the box's focus, which raises the keyboard; Back takes it down before the picker, as
-        // a trip to the picker with the keyboard up leaves a later Back to a keyboard that is gone (INF-16557).
+        // a trip to the picker with the keyboard up leaves a later Back to a keyboard that is gone.
         focusMessageBox()
         keyboardDownIfUp()
         choosePhoto(By.res("photos-button"), "photo-chip")
@@ -385,8 +385,8 @@ class TalkComposeJourney : TalkJourney() {
     }
 
     /**
-     * Two card acts in a row keep both on the strip, newest first; a line typed under a crewmate's card is a card round with
-     * no reply line, marked working while the first mate works; one typed under the first mate's own card is also a
+     * Two card acts in a row keep both on the strip, newest first; a line typed under a helper's card is a card round with
+     * no reply line, marked working while the GM works; one typed under the GM's own card is also a
      * message and keeps its reply line.
      */
     private fun cardActsOnTheStrip(chart: String, charted: String, waiting: JSONObject) {
@@ -405,11 +405,11 @@ class TalkComposeJourney : TalkJourney() {
             appearances("strip-two-card-rounds", By.res("last-turn-older-card"), "the older card round")
         }
         for ((command, words, message) in listOf(
-            Triple("conversation-crew-card", "Chart the south channel next.", false),
-            Triple("conversation-mate-card", "Move it to Monday.", true),
+            Triple("conversation-studio-card", "Chart the south channel next.", false),
+            Triple("conversation-gm-card", "Move it to Monday.", true),
         )) {
             if (!message) {
-                // A real first mate turn the home's model holds open, so the line below lands while the first mate works.
+                // A real GM turn the home's model holds open, so the line below lands while the GM works.
                 home("empty-cards")
                 sendMessage(home("character-fixture").getString("text"))
             }
@@ -427,11 +427,11 @@ class TalkComposeJourney : TalkJourney() {
                 requireWords(By.res("last-turn-you"), words, "The round's typed words")
             }
             if (message) {
-                fact("A line under the first mate's own card keeps its reply line") { requireVisible(By.res("last-turn-reply"), "the reply line") }
+                fact("A line under the GM's own card keeps its reply line") { requireVisible(By.res("last-turn-reply"), "the reply line") }
                 fact("The typed round keeps its place through a change of appearance") { appearances("strip-typed-under-card", By.res("last-turn-card"), "the newest card round", focused = true) }
             } else {
-                fact("A line under a crewmate's card is no message and has no reply line") { requireAbsent(By.res("last-turn-reply"), "a reply line") }
-                fact("While the first mate works, the card round starts with its mark, in the logo column") {
+                fact("A line under a helper's card is no message and has no reply line") { requireAbsent(By.res("last-turn-reply"), "a reply line") }
+                fact("While the GM works, the card round starts with its mark, in the logo column") {
                     val mark = requireVisible(By.res("last-turn-card-working"), "the working mark", 20_000).visibleBounds
                     picture("strip-card-working")
                     val row = cardRowPlaces()
@@ -448,7 +448,7 @@ class TalkComposeJourney : TalkJourney() {
 
     /**
      * A card round draws the card's name beside the answer at the row's end, as the Mac does, so the row's first 24 dp
-     * stay the first mate's logo column; the answer keeps up to 55% of the row. The row spans the message box's column,
+     * stay the GM's logo column; the answer keeps up to 55% of the row. The row spans the message box's column,
      * the box's frame, which stands `PhoneTheme.space2` outside the content message-box tags. The answer is its bubble,
      * whose words last-turn-you tags `PhoneTheme.space3` inside each side.
      */
@@ -471,7 +471,7 @@ class TalkComposeJourney : TalkJourney() {
     /**
      * A long press on the newest message offers Edit, whose send replaces that message; the revert icon beside the
      * replacement takes it back; the strip and the Conversation read both marks. The words come from the test home:
-     * its mock first mate answers them with nothing the captain sees, even on its retry, so this message's notice card
+     * its mock GM answers them with nothing the person sees, even on its retry, so this message's notice card
      * comes up, which the long press waits for.
      */
     private fun takeBack(words: String) {
@@ -508,7 +508,7 @@ class TalkComposeJourney : TalkJourney() {
             val state = ask(latest, takenBack = false)
             val second = state.getJSONObject("lastTurn")
             requireThat(second.optJSONObject("previous")?.optBoolean("takenBack") == true, "The replacement takes the first message back: $second")
-            val converse = writes(state).last { it.optString("channel") == "inf:converse" }
+            val converse = writes(state).last { it.optString("channel") == "gm:converse" }
             requireThat(converse.getJSONArray("args").getJSONObject(0).optString("replaces") == firstAsk, "The send names the message it replaces: $converse")
         }
         fact("The revert icon takes the newest message back, once") {
@@ -519,7 +519,7 @@ class TalkComposeJourney : TalkJourney() {
             requireThat(waitForGone(By.res("last-turn-revert")), "Once taken back the icon leaves")
             val reverted = ask(latest, takenBack = true)
             requireThat(reverted.getJSONObject("lastTurn").optBoolean("takenBack"), "The Mac did not take it back: ${reverted.opt("lastTurn")}")
-            val takes = writes(reverted).count { it.optString("channel") == "inf:conversation:take-back" }
+            val takes = writes(reverted).count { it.optString("channel") == "gm:conversation:take-back" }
             requireThat(takes == 1, "The icon sent $takes take backs")
             picture("last-turn-reverted")
         }

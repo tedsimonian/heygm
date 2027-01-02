@@ -465,7 +465,7 @@ export class GamePaths {
 
   /**
    * Keeps the `game/` folder in the history of a project the app made, so a
-   * crewmate's working copy has it. In a folder the person brought, their
+   * helper's working copy has it. In a folder the person brought, their
    * own history is theirs, and the files are only written; one that came
    * without a history gets the whole game kept (`gameHistory.ts`). A project
    * in the middle of a merge keeps it at the next step.

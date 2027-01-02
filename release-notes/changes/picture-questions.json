@@ -5,7 +5,7 @@
       "kind": "improvement",
       "title": "Pick your game's answers from pictures",
       "body": "The eight questions before your first version now fit your kind of game, and most show small pictures of your own game to choose from. Press the one you like, add a few words if you want, or skip a question to take the suggestion.",
-      "area": "crewmates",
+      "area": "helpers",
       "noPicture": "A helper draws the pictures fresh for each game, so no fixed picture shows them.",
       "noDocsSite": "The docs site here is the original app's and is not published.",
       "provenance": {

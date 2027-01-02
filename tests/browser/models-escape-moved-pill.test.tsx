@@ -48,8 +48,8 @@ test("Escape in a model's levels goes back to its pill, in its new lane once a l
   };
   const routing: RoutingSettings = { dynamicRouting: true, pins: [] };
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:models:slots", () => slots);
-  bridge.answer("inf:models:slots:set", (key, slot, on) => {
+  bridge.answer("gm:models:slots", () => slots);
+  bridge.answer("gm:models:slots:set", (key, slot, on) => {
     slots = {
       ...slots,
       models: slots.models.map((model) =>
@@ -60,7 +60,7 @@ test("Escape in a model's levels goes back to its pill, in its new lane once a l
     };
     return slots;
   });
-  bridge.answer("inf:settings:routing:get", routing);
+  bridge.answer("gm:settings:routing:get", routing);
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));

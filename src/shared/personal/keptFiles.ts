@@ -1,5 +1,5 @@
 /**
- * The files the captain's own panels keep for their pages to show in the
+ * The files the person's own panels keep for their pages to show in the
  * app's viewer (docs/personal-panels.md, "Files a panel shows").
  */
 

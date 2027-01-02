@@ -56,7 +56,7 @@ export async function gameFolder(cwd: string, workingCopy: string): Promise<stri
   const top = await realpath(workingCopy);
   const from = await realpath(cwd || workingCopy).catch(() => top);
   const rel = relative(top, from);
-  // i18n-exempt: every sentence below is read by a crewmate, in English
+  // i18n-exempt: every sentence below is read by a helper, in English
   if (rel === ".." || rel.startsWith("../") || rel.startsWith("..\\") || isAbsolute(rel))
     throw new AssetRefusal("Run this from inside the task's working copy.");
   for (let folder = from; ; folder = dirname(folder)) {
@@ -102,7 +102,7 @@ export async function initAssets(root: string): Promise<string[]> {
 }
 
 export type AddAsset = {
-  /** The file to take, as the crewmate named it from its shell's folder. */
+  /** The file to take, as the helper named it from its shell's folder. */
   from: string;
   cwd: string;
   /** Folders a source may be in beside the game's: the working copy and the task's own. */

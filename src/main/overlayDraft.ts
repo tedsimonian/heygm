@@ -6,7 +6,7 @@ import { holdsWords, type LentDraft, type MainDraft } from "@shared/overlayDraft
  * overlay goes, the message comes back to the window that lent it. Words no
  * window lent for - none was open, or it answered too late - are kept here
  * for the next overlay opening or for a window whose box is empty (the
- * captain's choice on INF-7228's review), and so are words a window gives
+ * person's choice on a review), and so are words a window gives
  * back because words were typed in its box as they came. Memory only, as in
  * the window.
  * Electron stays behind `DraftRelayDeps`, so the rules run without a window

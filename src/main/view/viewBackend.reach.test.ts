@@ -32,7 +32,7 @@ const unusedUpdates: UpdateChecker = {
 };
 
 /**
- * This Mac's window joined to a first mate whose link only records what the
+ * This Mac's window joined to a GM whose link only records what the
  * window sends it, and delivers what the home pushes through `hear`.
  */
 function windowOnThisMac(extra: Partial<ConstructorParameters<typeof ViewBackend>[0]> = {}) {
@@ -85,7 +85,7 @@ function windowOnThisMac(extra: Partial<ConstructorParameters<typeof ViewBackend
   });
   views.push(view);
   const ask = (args: unknown[]) =>
-    hear?.(WINDOW_ASK_LIVE, { id: "ask-1", deviceId: "view", channel: "inf:devices:reach", args });
+    hear?.(WINDOW_ASK_LIVE, { id: "ask-1", deviceId: "view", channel: "gm:devices:reach", args });
   return { invoked, ask };
 }
 
@@ -101,10 +101,10 @@ async function miniListeningAt(address: string) {
   return { mini, listener };
 }
 
-// Your devices check the computer a first mate moves to (outside request #386,
+// Your devices check the computer a GM moves to (outside request #386,
 // the Mac's window empty after a move): this Mac's window answers the home's
 // ask itself, dialing from here with a real pinned TLS dial, and never hands it
-// to the first mate there as a request.
+// to the GM there as a request.
 it("answers the home's reach ask from this Mac, pinned to the key it names, and asks the home nothing", async () => {
   const [listening, closed] = await Promise.all([claimedPort(), claimedPort()]);
   const { mini, listener } = await miniListeningAt(`127.0.0.1:${listening}`);
@@ -114,7 +114,7 @@ it("answers the home's reach ask from this Mac, pinned to the key it names, and 
     await expect.poll(() => invoked.length, { timeout: 4_000 }).toBe(1);
     expect(invoked).toEqual([
       {
-        channel: "inf:view:answer",
+        channel: "gm:view:answer",
         args: [
           "ask-1",
           {
@@ -135,7 +135,7 @@ it("answers the home's reach ask from this Mac, pinned to the key it names, and 
 });
 
 // A laptop away from home reaches the new computer only over its own built-in
-// Tailscale, as it reaches the first mate there after the move: its window
+// Tailscale, as it reaches the GM there after the move: its window
 // tries a Tailscale address that way too, so the Ready list does not warn of it.
 it("answers a Tailscale address reached only through this Mac's own built-in Tailscale", async () => {
   const listening = await claimedPort();
@@ -160,7 +160,7 @@ it("answers a Tailscale address reached only through this Mac's own built-in Tai
     expect(dialed).toEqual([tailscaleAt]);
     expect(invoked).toEqual([
       {
-        channel: "inf:view:answer",
+        channel: "gm:view:answer",
         args: ["ask-1", { ok: true, result: { addresses: [{ address: tailscaleAt }] } }],
       },
     ]);

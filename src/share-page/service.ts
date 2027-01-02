@@ -85,7 +85,7 @@ const noteId = z.string().min(1).max(64);
 const guest = z.number().int().nonnegative().max(1_000_000);
 
 /**
- * One question's votes as this browser may see them (the captain's answer "after" to question 3): how many until it
+ * One question's votes as this browser may see them (the person's answer "after" to question 3): how many until it
  * voted on the question, then how they split and its own option.
  */
 const tallySchema = z.union([

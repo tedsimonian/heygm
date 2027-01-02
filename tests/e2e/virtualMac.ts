@@ -15,7 +15,7 @@ export function inVirtualMac(): boolean {
 
 /**
  * The Chromium switches every app a journey starts takes in a virtual Mac:
- * it draws in software (INF-747). The virtual Mac's paravirtualized Metal can
+ * it draws in software. The virtual Mac's paravirtualized Metal can
  * leave a frame's completion signal unset, and Chromium's GPU process waits
  * for that signal with no limit, so the app draws nothing until the GPU
  * watchdog ends the process 25 to 50 s later, past a screenshot's 30 s

@@ -16,8 +16,8 @@ export const forgottenAreaCalls: { repoId: string; areas: (string | undefined)[]
 
 export const forgottenArea: Scenario = () => {
   forgottenAreaCalls.areas = [];
-  return ({ body, isFirstmate, wantsStream }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  return ({ body, isGm, wantsStream }) => {
+    if (!isGm || !wantsStream) return undefined;
     const { user, results } = sinceLastUser(body);
     if (!user.includes(COIN_WORDS)) return undefined;
     const area = results.at(-1)?.includes("names no area") ? "art" : undefined;
@@ -26,7 +26,7 @@ export const forgottenArea: Scenario = () => {
     return {
       calls: [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title: COIN_TITLE,
             goal: "Draw one small gold coin picture.",

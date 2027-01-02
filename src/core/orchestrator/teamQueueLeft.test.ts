@@ -9,7 +9,7 @@ import { seedProject } from "../workspace/seedProject";
 import { QUEUE_SETUP_WITHDRAWN, queueSetupCardId, TeamQueueLeft } from "./teamQueueLeft";
 
 // Intent: the approved plan for batches of your own, piece 4: "Each other project still
-// carrying the queue's files gets one offer through the first mate to remove them with a
+// carrying the queue's files gets one offer through the GM to remove them with a
 // pull request, naming any branch rule that still requires the queue's status."
 //
 // The look runs over a fresh project list; the stand-in is the host's answer for what the
@@ -58,7 +58,7 @@ function home() {
 }
 
 describe("a project that still carries the team queue's files", () => {
-  it("is told to the first mate once, with the rule that still requires the queue's status", async () => {
+  it("is told to the GM once, with the rule that still requires the queue's status", async () => {
     const at = home();
     at.hosts.set(METER, { files: FILES, rule: 'rule set "main checks"' });
     await at.start().lookAll();

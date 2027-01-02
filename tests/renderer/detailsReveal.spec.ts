@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { launchApp } from "../e2e/launch";
 
-// INF-815: the agent's-reach journey pressed Show earlier right after Enter
+// The agent's-reach journey pressed Show earlier right after Enter
 // opened the record's Activity, and missed it: the shared reveal transitioned
 // content-visibility, so an opening body stayed hidden until its fade drew a
 // first frame. State and controls never wait for animation (docs/renderer.md,
@@ -25,8 +25,8 @@ test("an opened section's controls take focus before its fade draws a frame", as
     );
     await page.addStyleTag({ content: styles });
     // The record painter shows the Info tab's More row and, once the work
-    // declared any, Knowledge used inside it. Activity is its own tab now
-    // (INF-2261), so More is the record's section that opens in place.
+    // declared any, Knowledge used inside it. Activity is its own tab now,
+    // so More is the record's section that opens in place.
     await page
       .locator(
         '[data-record-content], [data-record-section="details"], [data-record-section="knowledge"]',

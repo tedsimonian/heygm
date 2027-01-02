@@ -9,7 +9,7 @@ import { answerStack, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
 /**
- * The card overlay shows only the stack (the captain on the quiet view
+ * The card overlay shows only the stack (the person on the quiet view
  * switch in the floating window: "don't even render this in the floating
  * overlay. over there it should be always the card stack view, with no
  * alternatives"): its pager has no view switch beside it, and neither the
@@ -38,10 +38,10 @@ async function expectStackAlone(bridge: FakeBridge, title: string, at: string) {
 
 test("the overlay shows its cards one at a time, with no view switch, while the window keeps the list, on a panel of any width", async () => {
   const seeded = await seededHome({ titles: TITLES });
-  const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = seeded["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const home = {
     ...seeded,
-    "inf:shell:preferences": {
+    "gm:shell:preferences": {
       ...prefs,
       appearance: { ...prefs.appearance, cardView: "list" as const, sideBySideViews: true },
     },
@@ -49,19 +49,19 @@ test("the overlay shows its cards one at a time, with no view switch, while the 
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
   // The core takes an answered card off its list and tells every view.
-  let cards = home["inf:cards:list"] as Card[];
-  bridge.answer("inf:cards:act", (id) => {
+  let cards = home["gm:cards:list"] as Card[];
+  bridge.answer("gm:cards:act", (id) => {
     cards = cards.filter((card) => card.id !== id);
     const held = cards;
-    bridge.answer("inf:cards:list", held);
-    setTimeout(() => bridge.push("inf:cards", held));
+    bridge.answer("gm:cards:list", held);
+    setTimeout(() => bridge.push("gm:cards", held));
     return {};
   });
-  bridge.answer("inf:overlay:start", { cardId: null });
-  bridge.answer("inf:overlay:ready", { ok: true });
-  bridge.answer("inf:overlay:pointer", { ok: true });
-  bridge.answer("inf:overlay:wide", { ok: true });
-  bridge.answer("inf:overlay:hide", { ok: true });
+  bridge.answer("gm:overlay:start", { cardId: null });
+  bridge.answer("gm:overlay:ready", { ok: true });
+  bridge.answer("gm:overlay:pointer", { ok: true });
+  bridge.answer("gm:overlay:wide", { ok: true });
+  bridge.answer("gm:overlay:hide", { ok: true });
   document.documentElement.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
   await page.viewport(PANEL_WIDTH, HEIGHT);
   await openWindow(bridge);

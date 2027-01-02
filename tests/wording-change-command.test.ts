@@ -13,9 +13,9 @@ import { TITLE } from "../scripts/wording-change.mjs";
 // AGENTS.md's line before and after this repository's "docs(principles): a
 // new feature works in every setup unless a named reason keeps one out".
 const newFeatureBefore =
-  '- **A rule about what every computer keeps is written once, for every computer** (`docs/helper.md`, "A new feature").';
+  '- **A rule about what every computer keeps is written once, for every computer** (`docs/work-mode.md`, "A new feature").';
 const newFeatureAfter =
-  '- **A new feature works in every setup, and what every computer keeps is written once**; a setup stays out only for a named reason (`docs/principles.md`, `docs/helper.md`, "A new feature").';
+  '- **A new feature works in every setup, and what every computer keeps is written once**; a setup stays out only for a named reason (`docs/principles.md`, `docs/work-mode.md`, "A new feature").';
 
 describe("the command", () => {
   const script = resolve(__dirname, "../scripts/wording-change.mjs");

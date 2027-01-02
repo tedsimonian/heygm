@@ -8,14 +8,14 @@ import { openSize, openWindow } from "./window";
 
 /**
  * With `disableRemoteAccess` set, the first launch offers no Use another
- * computer and shows the organization's line in place of it (INF-17124, found with the admin
+ * computer and shows the organization's line in place of it (found with the admin
  * guide's sample profile installed): the shell refuses every join under that
  * policy, so those choices were dead ends (docs/view.md, docs/first-launch.md).
  */
 
 test("a computer with remote access turned off offers only This computer at its first launch", async () => {
   const home = await seededHome();
-  const read = home["inf:policy:get"];
+  const read = home["gm:policy:get"];
   if (!read || typeof read === "function") throw new Error("The home answers no policy");
   expect(read.effective.disableRemoteAccess).toBe(true);
   const bridge = fakeBridge(home);

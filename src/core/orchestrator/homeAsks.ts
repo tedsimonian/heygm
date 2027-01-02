@@ -1,5 +1,5 @@
 import { type DeviceView, deviceRunsWork } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { starterBuild } from "../devices/sourceArchive";
 import type { WorkDevices } from "../placed/workDevices";
@@ -34,7 +34,7 @@ export function startHomeAsks(options: {
   devices: { list(): readonly DeviceView[] };
   work: Pick<WorkDevices, "version">;
   ticker: Pick<Ticker, "register" | "now">;
-  broadcast: (event: FmEvent) => void;
+  broadcast: (event: GmEvent) => void;
 }): { board: AskBoard; facts: ReleaseFacts; stop: () => void } {
   const { sourceLocation, starter, supervisor } = options;
   const homeBuild = () => {

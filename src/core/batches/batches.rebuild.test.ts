@@ -14,15 +14,15 @@ import { type Combined, LEFT_OUT_WORDS } from "./combine";
 import { combined, enqueue } from "./line";
 import { BatchRebuilds } from "./rebuild";
 
-// Intent: INF-6147's accepted plan, piece 1, from the captain's ask that batches stop paying
+// Intent: An accepted plan, piece 1, from the person's ask that batches stop paying
 // again and again to bring a large change up to date that never gets in: a change that
-// clashes with the open batch has its crewmate told at once, with the batch's version, and
+// clashes with the open batch has its helper told at once, with the batch's version, and
 // the version rebuilt on it waits behind that batch and the changes already in line, and goes in the next one.
 // The project and its host are `batchesHarness.ts`.
 
 const PARSER: BatchChange = {
   taskId: "t-parser",
-  branch: "fm/task-parser",
+  branch: "heygm/task-parser",
   head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
   title: "fix(parser): read dates with a time zone",
   body: "- Dates with a time zone are read as written.",
@@ -30,7 +30,7 @@ const PARSER: BatchChange = {
 };
 const EXPORT: BatchChange = {
   taskId: "t-export",
-  branch: "fm/task-export",
+  branch: "heygm/task-export",
   head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
   title: "feat(export): add a CSV export",
   body: "- A report exports as CSV.",
@@ -38,7 +38,7 @@ const EXPORT: BatchChange = {
 };
 const LEGEND: BatchChange = {
   taskId: "t-legend",
-  branch: "fm/task-legend",
+  branch: "heygm/task-legend",
   head: "0f9e8d7c6b5a49382716f5e4d3c2b1a009182736",
   title: "fix(chart): keep the legend inside the chart",
   body: "- The legend no longer overlaps the bars.",
@@ -48,7 +48,7 @@ const LEGEND: BatchChange = {
 /** A repair's own change, built on the held batch's version. */
 const FIX: BatchChange = {
   taskId: "t-fix",
-  branch: "fm/task-fix",
+  branch: "heygm/task-fix",
   head: "3c2b1a0918f7e6d5c4b3a2918070f6e5d4c3b2a1",
   title: "fix(export): read dates through the parser's new form",
   body: "- The export reads dates as the parser now writes them.",
@@ -56,7 +56,7 @@ const FIX: BatchChange = {
 };
 const AXIS: BatchChange = {
   taskId: "t-axis",
-  branch: "fm/task-axis",
+  branch: "heygm/task-axis",
   head: "7e6d5c4b3a2918070f6e5d4c3b2a190817263544",
   title: "fix(chart): label the time axis in local time",
   body: "- The time axis reads in the viewer's own time.",
@@ -103,7 +103,7 @@ describe("a change that clashes with the open batch", () => {
     expect(home.place(rebuilt)).toEqual({ state: "waiting", place: "line" });
     expect(home.record().line.map((entry) => entry.taskId)).toEqual(["t-legend", "t-export"]);
 
-    // The batch merges: the next batch carries both, and the rebuilt version's crewmate hears no
+    // The batch merges: the next batch carries both, and the rebuilt version's helper hears no
     // clash note on top of what it was told.
     home.host.report([passed("build")]);
     home.host.ready("clean");
@@ -114,7 +114,7 @@ describe("a change that clashes with the open batch", () => {
     expect(home.heard.rebuilds).toHaveLength(1);
   });
 
-  // INF-7706's approved plan, piece A (INF-6854), replaying INF-7360's 1:25 PM rebuild: a part
+  // An approved plan, piece A, replaying an earlier task's 1:25 PM rebuild: a part
   // built on another part's version, left out for a clash and rebuilt on the open batch, which
   // carries that other part, is marked as built on that batch and keeps its place in line.
   it("marks a part built on another part as rebuilt on the open batch that carries that part, and keeps it in line", async () => {
@@ -225,9 +225,9 @@ describe("a change that clashes with the open batch", () => {
     ]);
   });
 
-  // Intent: INF-10199's fix 1, which the captain picked: a rebuilt change whose own difference
+  // Intent: Which the person picked: a rebuilt change whose own difference
   // still combines with the open batch after a change it was built on left stays in line, and
-  // its crewmate hears nothing.
+  // its helper hears nothing.
   it("tells a rebuilt version nothing when a change its batch version carried leaves the batch and its own difference still combines", async () => {
     const home = setup(EVERY_WAY, { rebuilding: true });
     home.approve(PARSER);
@@ -263,12 +263,12 @@ describe("a change that clashes with the open batch", () => {
     expect(home.place(EXPORT)).toMatchObject({ state: "left-out" });
     expect(home.place(EXPORT)).not.toHaveProperty("rebuild");
   });
-  // INF-7706's approved plan, piece A (INF-6854), which replaces the captain's earlier answer
+  // An approved plan, piece A, which replaces the person's earlier answer
   // that a standing rebuild asks for nothing more: once the batch merges while the change still
-  // sits at the version it was told to rebuild, its crewmate is told to bring it up to date with
+  // sits at the version it was told to rebuild, its helper is told to bring it up to date with
   // the default branch, the ask stops standing so that version goes in line again, and a
   // version rebuilt on the merged batch still goes in the next batch.
-  // Intent: INF-10875's fix B, which the captain started: a rebuild instruction stays in place
+  // Intent: Which the person started: a rebuild instruction stays in place
   // until the rebuilt version comes back, even once the batch it named merged; only a version no
   // approval covers any more is told to bring it up to date with the default branch.
   it("keeps the instruction of an approved change still at its version when the batch it was told to rebuild on merges, and carries the version rebuilt on that batch behind the change already waiting", async () => {
@@ -335,7 +335,7 @@ describe("a change that clashes with the open batch", () => {
     home.host.ready("clean");
     await home.pass();
     expect(home.host.merges.map((merge) => merge.number)).toEqual([31]);
-    // While the captain's approval covers it, its one instruction stays (INF-10875's fix B).
+    // While the person's approval covers it, its one instruction stays.
     expect(home.heard.rebuilds).toHaveLength(1);
     expect(home.place(EXPORT)).toMatchObject({ state: "left-out", rebuild: { head: open.head } });
     home.approvals.delete("t-export");
@@ -360,7 +360,7 @@ describe("a change that clashes with the open batch", () => {
     // one that merges without it, its version unchanged, is no batch it was told to rebuild on.
     home.conflicting.add("t-export");
     home.clashingOpen.add(EXPORT.head);
-    // Its crewmate's wake runs its merge again, which puts the same version back in line.
+    // Its helper's wake runs its merge again, which puts the same version back in line.
     home.approve(EXPORT);
     home.approve(LEGEND);
     await home.pass();
@@ -376,7 +376,7 @@ describe("a change that clashes with the open batch", () => {
     expect(home.heard.rebuilds).toHaveLength(2);
     expect(home.place(EXPORT)).not.toHaveProperty("rebuild");
   });
-  // Intent: INF-17680. A declared conflict repair moves the kept approval to the rebuilt version
+  // Intent: A declared conflict repair moves the kept approval to the rebuilt version
   // before the line holds it; the line's told version is then no unapproved change to wake.
   it("tells nothing to a told left-out change whose approval an accepted repair carried to its rebuilt version, then carries that version", async () => {
     const home = setup(EVERY_WAY, { rebuilding: true });
@@ -491,11 +491,11 @@ describe("a change that clashes with the open batch", () => {
 });
 
 describe("a change rebuilt while it waits", () => {
-  // Intent: INF-7484's approved plan, from the captain's ask to use the time approved changes
-  // wait for a batch to resolve their clashes: a version rebuilt on any version its crewmate
+  // Intent: An approved plan, from the person's ask to use the time approved changes
+  // wait for a batch to resolve their clashes: a version rebuilt on any version its helper
   // was told goes right behind that version's changes, and one rebuilt on a practice version
   // stands while the changes it carries stand in the open batch or still wait ahead in line.
-  it("reads a version rebuilt on an earlier version its crewmate was told, after a newer tell, as built on that earlier version", async () => {
+  it("reads a version rebuilt on an earlier version its helper was told, after a newer tell, as built on that earlier version", async () => {
     const home = setup(EVERY_WAY, { rebuilding: true });
     home.approve(PARSER);
     home.approve(EXPORT);
@@ -511,7 +511,7 @@ describe("a change rebuilt while it waits", () => {
     const now = home.open();
     expect(home.heard.rebuilds.map((told) => told.on)).toEqual([first.head, now.head]);
 
-    // The crewmate rebuilt on the first version before the newer tell reached it.
+    // The helper rebuilt on the first version before the newer tell reached it.
     const rebuilt = {
       ...LEGEND,
       head: "e6f708192a3b4c5d6e7f8091a2b3c4d5e6f70819",
@@ -668,7 +668,7 @@ describe("a change rebuilt while it waits", () => {
     expect(home.open().head).toBe(settled);
   });
 
-  // Intent: INF-10344: while practice runs, a version rebuilt on a practice version that carries a
+  // Intent: While practice runs, a version rebuilt on a practice version that carries a
   // change still waiting in line is practice's to judge behind that change, even once another
   // change it carries left the open batch; the open batch's recheck alone would name a version
   // without the change ahead, which the next practice rejects at once.
@@ -696,13 +696,13 @@ describe("a change rebuilt while it waits", () => {
     expect(noneWaits.told).toEqual([{ taskId: LEGEND.taskId, reason }]);
   });
 
-  // Intent: INF-10875's approved fix A: a stacked pull request whose base merged is practiced as
+  // Intent: A stacked pull request whose base merged is practiced as
   // an ordinary change, so once told and rebuilt behind a change still waiting in line it is
-  // practice's to judge, as INF-10344 leaves an ordinary rebuilt change.
+  // practice's to judge, as an earlier task leaves an ordinary rebuilt change.
   it("leaves a told stacked change rebuilt on a practice version to practice while a change it carries still waits in line", async () => {
     const stacked = {
       ...rebuiltOnPractice,
-      base: "fm/task-base",
+      base: "heygm/task-base",
       onBatch: {
         head: PRACTICE,
         members: [...rebuiltOnPractice.onBatch.members, { taskId: AXIS.taskId, head: AXIS.head }],
@@ -723,7 +723,7 @@ describe("a change rebuilt while it waits", () => {
     expect(practiced.told).toEqual([]);
   });
 
-  // Intent: INF-10199's fix 1, which the captain picked: a rebuilt change is woken to rebuild
+  // Intent: Which the person picked: a rebuilt change is woken to rebuild
   // again only when its own difference clashes with the open batch's new version.
   it("tells a version rebuilt on a practice version nothing once the change it carries is gone while its own difference still combines with the open batch", async () => {
     const gone = rebuildsOver([rebuiltOnPractice]);
@@ -735,7 +735,7 @@ describe("a change rebuilt while it waits", () => {
     expect(gone.told).toEqual([]);
   });
 
-  // Intent: INF-10669's approved plan, from the captain's pick "a clash only in files a project
+  // Intent: An approved plan, from the person's pick "a clash only in files a project
   // marks generated no longer leaves a change out": a version rebuilt on a batch is tried
   // against the open batch as the combine reads it, settling a generated-only clash once the
   // project's batches regenerate (combine.generated.test.ts owns what that settles).

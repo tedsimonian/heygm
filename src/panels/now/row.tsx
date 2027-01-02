@@ -26,7 +26,7 @@ import { isPinned, type NowGroup, type PanelGroup, rowTrailing, rowWaitLine, wor
 import { foldLabel, partsCountWords, ROW_COLLAPSED_WORDS } from "./words";
 
 /**
- * The rows the paint in progress built (INF-2105): reset as the panel
+ * The rows the paint in progress built: reset as the panel
  * renders, counted by each row that renders, and carried on the paint's
  * `now:render` measure as `detail.rows`, so a journey reads the work a
  * change caused rather than its duration alone.
@@ -148,7 +148,7 @@ export const Row = memo(function Row({
       tabIndex={isStop ? 0 : -1}
       style={{ "--depth": String(depth) } as CSSProperties}
       aria-label={label}
-      // A press opens what a rest there rests on (INF-4172): a segment that
+      // A press opens what a rest there rests on: a segment that
       // names a part opens that part, as its own row does; the rest of the
       // row, a segment that names none, and Enter open the task.
       onClick={(event) => onOpen(barRest.partAt(event.target)?.id ?? task.id)}
@@ -217,7 +217,7 @@ export const Row = memo(function Row({
 });
 
 /**
- * A task's parts at its row's end (INF-3823's plan): the finished parts and
+ * A task's parts at its row's end (a plan): the finished parts and
  * all of them in mono, `3/7`, and, where rows list under it, the panel's
  * own chevron, as on a folding group's header; a press collapses or expands
  * it. The keyboard collapses and expands from the row (← and →), so it is
@@ -319,9 +319,9 @@ function RowControls({ children }: { children: ReactNode }) {
 }
 
 /**
- * A row's pin (INF-3127): a pin icon and no text, filled while the task is
- * pinned, its rest label saying what a press does - Pin INF-402, or Unpin
- * INF-402. It is no stop of its own: → from the row (or its Start) reaches
+ * A row's pin: a pin icon and no text, filled while the task is
+ * pinned, its rest label saying what a press does - Pin an earlier task, or Unpin
+ * an earlier task. It is no stop of its own: → from the row (or its Start) reaches
  * it, Enter or Space presses it, ← goes back.
  */
 function RowPin({
@@ -367,7 +367,7 @@ function RowPin({
 }
 
 /**
- * A backlog row's Start (INF-1663): beside the row, drawn over its right end
+ * A backlog row's Start: beside the row, drawn over its right end
  * while the pointer or the keyboard rests on the row, before its pin. It is
  * no stop of its own: → from the row reaches it, Enter presses it, ← goes back. A Start
  * that cannot start stays reachable, dim, with its reason on rest.

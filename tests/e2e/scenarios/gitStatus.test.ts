@@ -10,7 +10,7 @@ import type { ScenarioAnswer } from "../mockProvider";
 import { GIT_STATUS_PROMPT_MARKER, gitStatus, MOCK_GIT_REPORT_PREFIX } from "./gitStatus";
 
 /**
- * INF-1436: on a loaded Mac lane, app-git's crewmate reported "The working
+ * On a loaded Mac lane, app-git's helper reported "The working
  * copy's git answers not found.": its git took 8 seconds against the shell's
  * 3-second limit, the stand-in read the job's receipt as git's answer and
  * found "not found" in the request's tools section, then ignored the job's
@@ -21,8 +21,8 @@ import { GIT_STATUS_PROMPT_MARKER, gitStatus, MOCK_GIT_REPORT_PREFIX } from "./g
 
 const COMMAND = "git --version && git status --short --branch";
 /** What git printed in the failed run's working copy. */
-const PRINTED = "git version 2.53.0\n## fm/task-19c96eec";
-const REPORT = `${MOCK_GIT_REPORT_PREFIX} git version 2.53.0 on ## fm/task-19c96eec.`;
+const PRINTED = "git version 2.53.0\n## heygm/task-19c96eec";
+const REPORT = `${MOCK_GIT_REPORT_PREFIX} git version 2.53.0 on ## heygm/task-19c96eec.`;
 
 async function bashAnswer(outcome: BashOutcome) {
   const tool = createEventBashTool(async () => outcome);
@@ -38,12 +38,12 @@ function wakeMessage(body: string) {
 }
 
 for (const slow of [false, true]) {
-  test(`the git-status crewmate reports git's own answer${slow ? " after its job outlasts the shell and the host asks" : ""}`, async () => {
+  test(`the git-status helper reports git's own answer${slow ? " after its job outlasts the shell and the host asks" : ""}`, async () => {
     const answerer = gitStatus();
     const messages: { role: string; content: unknown }[] = [
       { role: "user", content: `commission a helper: ${GIT_STATUS_PROMPT_MARKER} in ledger` },
     ];
-    // The request carries the crewmate's tools, whose words hold "not found".
+    // The request carries the helper's tools, whose words hold "not found".
     const tools = [
       {
         name: OPEN_CHANGE_TOOL.name,
@@ -57,7 +57,7 @@ for (const slow of [false, true]) {
       const lastUser = body.lastIndexOf('"role":"user"');
       return answerer({
         body,
-        isFirstmate: false,
+        isGm: false,
         wantsStream: true,
         latestUserTail: body.slice(lastUser),
         hasToolResults: messages.length > 1,
@@ -98,13 +98,13 @@ for (const slow of [false, true]) {
             jobExitWake(
               {
                 jobId,
-                ownerId: "crewmate",
+                ownerId: "helper",
                 command: COMMAND,
                 exitCode: 0,
                 durationMs: 8000,
                 tail: PRINTED,
               },
-              "crewmate",
+              "helper",
             ),
           ),
         ),

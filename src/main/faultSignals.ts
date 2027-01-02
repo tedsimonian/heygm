@@ -5,7 +5,7 @@
  * instruction again. Node installs a handler for every signal JavaScript
  * listens for, and that handler only queues the listener for the event loop,
  * which never runs again: one listener turns the crash Chromium meant into a
- * frozen app at full processor use (INF-5226). A worker thread out of memory
+ * frozen app at full processor use. A worker thread out of memory
  * aborts (SIGABRT, on Linux also named SIGIOT), and a system call the
  * sandbox refuses raises SIGSYS. signal-exit, which proper-lockfile loads
  * for Pi's sign-in store, listens for all four.

@@ -47,33 +47,33 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
   const none = (
     <button
       type="button"
-      className="fm-game-option"
+      className="gm-game-option"
       data-game-engine-way="none"
       aria-pressed={chosen?.kind === "none"}
       disabled={busy}
       onClick={() => void chooseEngine({ kind: "none" })}
     >
       <span>{m.gameEngineNone()}</span>
-      {noEngine && <span className="fm-game-pick">{m.gameMyPick()}</span>}
-      <span className="fm-game-small">{m.gameEngineNoneSub()}</span>
+      {noEngine && <span className="gm-game-pick">{m.gameMyPick()}</span>}
+      <span className="gm-game-small">{m.gameEngineNoneSub()}</span>
     </button>
   );
   return (
     <>
       <QuestionHead title={m.gameEngineTitle()} why={m.gameEngineWhy()} heading={heading} />
       <Facts answers={answers} />
-      {close && !noEngine && <p className="fm-game-small">{m.gameEngineClose()}</p>}
-      {startsSmall(answers) && <p className="fm-game-note">{m.gameEngineStartSmall()}</p>}
-      {cards.length === 0 && <p className="fm-game-note">{m.gameEngineNoFit()}</p>}
+      {close && !noEngine && <p className="gm-game-small">{m.gameEngineClose()}</p>}
+      {startsSmall(answers) && <p className="gm-game-note">{m.gameEngineStartSmall()}</p>}
+      {cards.length === 0 && <p className="gm-game-note">{m.gameEngineNoFit()}</p>}
       {noEngine && (
         <>
-          <p className="fm-game-note">{m.gameEngineNoneFits()}</p>
-          <div className="fm-game-options" data-columns="2">
+          <p className="gm-game-note">{m.gameEngineNoneFits()}</p>
+          <div className="gm-game-options" data-columns="2">
             {none}
           </div>
         </>
       )}
-      <div className="fm-game-options" data-columns="2">
+      <div className="gm-game-options" data-columns="2">
         {cards.map((id) => (
           <EngineCard
             key={id}
@@ -87,8 +87,8 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
         ))}
       </div>
       {also.length > 0 && (
-        <div className="fm-game-row">
-          <span className="fm-game-small">{m.gameEngineAlso()}</span>
+        <div className="gm-game-row">
+          <span className="gm-game-small">{m.gameEngineAlso()}</span>
           {also.map((id) => (
             <Button key={id} variant="secondary" size="sm" disabled={busy} onClick={() => use(id)}>
               {engineNameOf(id)}
@@ -96,51 +96,51 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
           ))}
         </div>
       )}
-      <h2 className="fm-game-subtitle">{m.gameEngineOwnWay()}</h2>
-      <div className="fm-game-options" data-columns="3">
+      <h2 className="gm-game-subtitle">{m.gameEngineOwnWay()}</h2>
+      <div className="gm-game-options" data-columns="3">
         <button
           type="button"
-          className="fm-game-option"
+          className="gm-game-option"
           data-game-engine-way="list"
           aria-expanded={own === "list"}
           onClick={() => setOwn(own === "list" ? null : "list")}
         >
           <span>{m.gameEnginePick()}</span>
-          <span className="fm-game-small">
+          <span className="gm-game-small">
             {m.gameEnginePickSub({ count: formatNumber(ENGINE_IDS.length) })}
           </span>
         </button>
         <button
           type="button"
-          className="fm-game-option"
+          className="gm-game-option"
           data-game-engine-way="other"
           aria-expanded={own === "other"}
           aria-pressed={chosen?.kind === "other"}
           onClick={() => setOwn(own === "other" ? null : "other")}
         >
           <span>{chosen?.kind === "other" ? chosen.name : m.gameEngineOther()}</span>
-          <span className="fm-game-small">
+          <span className="gm-game-small">
             {chosen?.kind === "other" ? m.gameEngineChosen() : m.gameEngineOtherSub()}
           </span>
         </button>
         {!noEngine && none}
       </div>
       {own === "list" && (
-        <div ref={opened} className="fm-game-options" data-columns="4" data-game-engine-list="">
+        <div ref={opened} className="gm-game-options" data-columns="4" data-game-engine-list="">
           {ENGINE_IDS.map((id) => {
             const [worst] = engineNotes(id, question);
             return (
               <button
                 key={id}
                 type="button"
-                className="fm-game-option"
+                className="gm-game-option"
                 data-game-engine={id}
                 aria-pressed={chosen?.kind === "listed" && chosen.id === id}
                 disabled={busy}
                 onClick={() => use(id)}
               >
                 <span>{engineNameOf(id)}</span>
-                {worst && <span className="fm-game-small">{noteWords(worst)}</span>}
+                {worst && <span className="gm-game-small">{noteWords(worst)}</span>}
               </button>
             );
           })}
@@ -151,7 +151,7 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
           <OtherEngine busy={busy} />
         </div>
       )}
-      <div className="fm-game-foot">
+      <div className="gm-game-foot">
         <Button variant="secondary" size="lg" onClick={() => stepBy(-1)}>
           {m.gameBack()}
         </Button>
@@ -162,7 +162,7 @@ export function EngineQuestion({ game, heading }: { game: GameView; heading: Hea
         >
           {m.gameAskHelp()}
         </Button>
-        <span className="fm-game-grow" />
+        <span className="gm-game-grow" />
         <Button variant="secondary" size="lg" data-game-skip="" onClick={() => stepBy(1)}>
           {chosen ? m.gameContinue() : m.gameSkip()}
         </Button>
@@ -181,7 +181,7 @@ function Facts({ answers }: { answers: PathAnswers }) {
   ].filter((fact) => typeof fact === "string");
   if (facts.length === 0) return null;
   return (
-    <ul className="fm-game-facts">
+    <ul className="gm-game-facts">
       {facts.map((fact) => (
         <li key={fact}>{fact}</li>
       ))}
@@ -216,14 +216,14 @@ function EngineCard({
   ].filter((reason) => typeof reason === "string");
   return (
     <article
-      className="fm-game-engine"
+      className="gm-game-engine"
       data-first={first ? "" : undefined}
       data-game-suggested={id}
     >
       <header>
         <h2>{engineNameOf(id)}</h2>
         {(chosen || first) && (
-          <span className="fm-game-pick">{chosen ? m.gameEngineChosen() : m.gameMyPick()}</span>
+          <span className="gm-game-pick">{chosen ? m.gameEngineChosen() : m.gameMyPick()}</span>
         )}
       </header>
       <ul>
@@ -235,7 +235,7 @@ function EngineCard({
         ))}
         {[...(good.slowToLearn ? [m.gameReasonSlow()] : []), ...notes].map((note) => (
           <li key={note} data-note="">
-            <span className="fm-game-dash" aria-hidden="true" />
+            <span className="gm-game-dash" aria-hidden="true" />
             {note}
           </li>
         ))}
@@ -254,7 +254,7 @@ function OtherEngine({ busy }: { busy: boolean }) {
   const ready = name.trim() !== "" && fits(name, 80) && !talking;
   return (
     <form
-      className="fm-game-form"
+      className="gm-game-form"
       onSubmit={(event) => {
         event.preventDefault();
         if (ready) void chooseEngine(engineNamed(name));

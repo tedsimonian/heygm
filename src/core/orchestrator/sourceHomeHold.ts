@@ -1,7 +1,7 @@
 import { said } from "@shared/i18n/said";
 import { type PlacementWait, placementSourceHomeWait } from "@shared/placement";
 import type { TaskRecord } from "../storage/taskRecords";
-import type { CrewCore } from "./crewCore";
+import type { StudioCore } from "./studioCore";
 import { mergeFromSources, restartWork, sourceComingHome } from "./workShape";
 
 /**
@@ -11,7 +11,7 @@ import { mergeFromSources, restartWork, sourceComingHome } from "./workShape";
  * (`merge_from`) takes it for the first listed part in that state. A review's version or an approved
  * base wins over the source, as at the start, so those never wait for it.
  */
-export function sourceHomeWait(core: CrewCore, record: TaskRecord): PlacementWait | undefined {
+export function sourceHomeWait(core: StudioCore, record: TaskRecord): PlacementWait | undefined {
   const restart = restartWork(core.options.tasks, record);
   if (restart?.ref) return undefined;
   const ref = restart?.task.id ?? record.shape?.branch_from;
@@ -40,7 +40,7 @@ export class SourceNotHome extends Error {
 }
 
 /** Throws `SourceNotHome` when the task's source has closed and its work is not home yet. */
-export function stopForSourceHome(core: CrewCore, record: TaskRecord): void {
+export function stopForSourceHome(core: StudioCore, record: TaskRecord): void {
   const wait = sourceHomeWait(core, record);
   if (wait) throw new SourceNotHome(wait);
 }
@@ -56,7 +56,7 @@ export function stopForSourceHome(core: CrewCore, record: TaskRecord): void {
  * decided on.
  */
 export function heldForSourceHome(
-  core: CrewCore,
+  core: StudioCore,
   taskId: string,
   before: TaskRecord,
   ignoreAsk: boolean,
@@ -74,7 +74,7 @@ export function heldForSourceHome(
   core.options.tasks.placement.setPlacementWait(taskId, wait);
   if (before.shape?.placement_wait?.words !== wait.words) {
     core.options.broadcastEvent({
-      type: "firstmate_note",
+      type: "gm_note",
       taskId,
       text: `"${before.title}": ${wait.words}`,
       ...(wait.said
@@ -82,6 +82,6 @@ export function heldForSourceHome(
         : {}),
     });
   }
-  core.facts.broadcastCrewCounts();
+  core.facts.broadcastStudioCounts();
   return true;
 }

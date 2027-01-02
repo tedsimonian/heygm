@@ -18,7 +18,7 @@ import { ChangePresentations } from "./changePresentations";
 import { homeStoryFileRetake } from "./homeChangeDelivery";
 
 /**
- * INF-7850's merge-card-files part, as the captain approved it with "Also
+ * An earlier task's merge-card-files part, as the person approved it with "Also
  * files made from it, such as a render": a merge card carries the change's
  * own files as Save rows from its saved story - files in the change taken
  * from the version on offer, taken again at each push, files made from it
@@ -26,10 +26,10 @@ import { homeStoryFileRetake } from "./homeChangeDelivery";
  */
 
 const TASK = "ab12cd34";
-/** The computer the task runs on, where its crewmate staged the story; the home retakes files itself. */
+/** The computer the task runs on, where its helper staged the story; the home retakes files itself. */
 const WORK_COMPUTER = "work-mac";
 /** The task's own branch; its pull request is on another one, the branch its completion selected. */
-const OWN_BRANCH = `fm/task-${TASK}`;
+const OWN_BRANCH = `heygm/task-${TASK}`;
 const BRANCH = "docs/meter-guide";
 const risk = Object.fromEntries(
   RISK_DIMENSIONS.map((dimension) => [
@@ -50,7 +50,7 @@ type ShownFiles = { files?: CardFile[] };
 const rows = (card: ShownFiles) =>
   card.files?.map(({ name, origin, sha256, computer }) => ({ name, origin, sha256, computer }));
 
-/** The captain's Save of one row, through the home's reader, as the window asks for it. */
+/** The person's Save of one row, through the home's reader, as the window asks for it. */
 async function saved(card: ShownFiles, name: string, home: string): Promise<string> {
   const files = card.files ?? [];
   const file = files.find((one) => one.name === name);
@@ -420,7 +420,7 @@ describe("a merge card's files from its saved story", () => {
     expect(await saved(card, "meter-chart.csv", at.home)).toBe(CHART);
   });
 
-  it("prints the full commit ids when base or head is given as a short commit the branch holds (INF-9094)", async () => {
+  it("prints the full commit ids when base or head is given as a short commit the branch holds", async () => {
     const at = await arrange();
     const baseShort = at.base.slice(0, 7);
     const headShort = at.head.slice(0, 7);

@@ -24,7 +24,7 @@
 #                   <folder>
 #   remove          unregisters the computer and deletes its folder on the PC
 #
-# <destination> is anything ssh takes; INF_WSL_SSH_CONFIG names an SSH config
+# <destination> is anything ssh takes; HEYGM_WSL_SSH_CONFIG names an SSH config
 # file to read instead of your own, such as one naming the PC's user and key.
 #
 # Each step on the PC is one plain command line, read the same way by cmd and
@@ -53,7 +53,7 @@ FOLDER=heygm-wsl
 SCRIPT=/usr/local/lib/heygm-wsl/wsl-computer.sh
 
 SSH_OPTIONS=(-o BatchMode=yes)
-[[ -n "${INF_WSL_SSH_CONFIG:-}" ]] && SSH_OPTIONS+=(-F "$INF_WSL_SSH_CONFIG")
+[[ -n "${HEYGM_WSL_SSH_CONFIG:-}" ]] && SSH_OPTIONS+=(-F "$HEYGM_WSL_SSH_CONFIG")
 
 # The Ubuntu image wsl.yml pins, read from it so both make the same computer.
 pin() {
@@ -126,7 +126,7 @@ case "$COMMAND" in
       { echo "$folder must hold one .deb and SHA256SUMS." >&2; exit 1; }
     inside bash "$SCRIPT" boot
     to_pc "${debs[0]}" "$folder/SHA256SUMS"
-    inside env "INF_WSL_PACKAGES=$FOLDER" bash "$SCRIPT" install
+    inside env "HEYGM_WSL_PACKAGES=$FOLDER" bash "$SCRIPT" install
     on_pc cmd /c del /q "$FOLDER\\*.deb" "$FOLDER\\SHA256SUMS"
     ;;
 
@@ -139,7 +139,7 @@ case "$COMMAND" in
     [[ -s "$link" ]] || { echo "No link on standard input." >&2; exit 1; }
     scp -q "${SSH_OPTIONS[@]}" "$link" "$DESTINATION:$FOLDER/link"
     code=0
-    as_worker env "INF_WSL_LINK_FILE=$FOLDER/link" bash "$SCRIPT" join || code=$?
+    as_worker env "HEYGM_WSL_LINK_FILE=$FOLDER/link" bash "$SCRIPT" join || code=$?
     on_pc cmd /c del /q "$FOLDER\\link"
     exit "$code"
     ;;
@@ -157,7 +157,7 @@ case "$COMMAND" in
     folder="${ARGUMENT:?fetch needs the folder the evidence goes into}"
     as_worker bash "$SCRIPT" record-user > /dev/null || true
     inside bash "$SCRIPT" record-root > /dev/null || true
-    inside env "INF_WSL_KEPT=$FOLDER/evidence" bash "$SCRIPT" keep
+    inside env "HEYGM_WSL_KEPT=$FOLDER/evidence" bash "$SCRIPT" keep
     stage="$(mktemp -d)"
     trap 'rm -rf "$stage"' EXIT
     scp -q -r "${SSH_OPTIONS[@]}" "$DESTINATION:$FOLDER/evidence" "$stage/"

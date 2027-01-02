@@ -112,10 +112,10 @@ async function fixture(canConfirm = true, linux = false) {
     home: () => "Office computer",
     invoke: (channel, args) =>
       fromAir(async () => {
-        if (channel === "inf:secrets:approvals")
+        if (channel === "gm:secrets:approvals")
           return settings.approvals((args[0] as { device: string }).device);
-        if (channel === "inf:secrets:enroll") return settings.enroll(args[0] as never);
-        if (channel === "inf:secrets:enroll-confirm")
+        if (channel === "gm:secrets:enroll") return settings.enroll(args[0] as never);
+        if (channel === "gm:secrets:enroll-confirm")
           return settings.confirmEnrollment(args[0] as SecretEnrollConfirmInput);
         throw new Error(`Unexpected request ${channel}`);
       }),

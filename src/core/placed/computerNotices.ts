@@ -1,5 +1,5 @@
 import type { DiskObservation } from "@shared/diskResources";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { said, saidLine } from "@shared/i18n/said";
 import type { LoadStopCause } from "@shared/load";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
@@ -17,7 +17,6 @@ import type { LeftBehindHere } from "../tasks/leftBehind";
 import type { TaskService } from "../tasks/taskService";
 import { CaptureStopNotices } from "./captureStopNotices";
 import type { ComputerResources } from "./computerResources";
-import { type CrewMemoryFacts, CrewMemoryNotices } from "./crewMemoryNotices";
 import { type DiskComputerSample, DiskWarning } from "./diskWarning";
 import { finishedTask, LineBlocked, leftBehindReader } from "./leftBehindNotices";
 import { LineStoppedNotice } from "./lineStoppedNotice";
@@ -26,6 +25,7 @@ import { type OverAskFacts, OverAskNotice } from "./overAskNotice";
 import { recordedPressureLeftovers, resolveClearedLeftovers } from "./pressureLeftovers";
 import { QuietRun } from "./quietRun";
 import { ResourcePressure } from "./resourcePressure";
+import { type StudioMemoryFacts, StudioMemoryNotices } from "./studioMemoryNotices";
 import type { WaitingMovesFeed } from "./waitingMoves";
 import type { WorkDevices } from "./workDevices";
 import { hoursOpen } from "./workHours";
@@ -52,23 +52,23 @@ export function attachComputerNotices(
       TaskService,
       "get" | "resolve" | "leftoverNotes" | "resolveLeftoverNote" | "note" | "together"
     >;
-    /** The move card's id in its series, past the ones the captain already answered. */
+    /** The move card's id in its series, past the ones the person already answered. */
     cards?: Pick<CardService, "offerCardId">;
     here: Pick<LeftBehindHere, "list">;
     moves: Pick<TaskMoves, "readMoveOptions"> & {
       eligibility: Pick<ComputerMoveEligibility, "moveWouldWaitFor">;
     };
     work: Pick<WorkDevices, "ask" | "inReach" | "takesCurrentWork">;
-    /** Queues a first mate wake; answers null when nothing new was queued. */
+    /** Queues a GM wake; answers null when nothing new was queued. */
     notify: (wake: TypedWake) => unknown;
-    /** Sends a task's crewmate a wake through the task's own lane. */
+    /** Sends a task's helper a wake through the task's own lane. */
     steer: (taskId: string, wake: TypedWake) => unknown;
-    /** Tells a task's crewmate its program was held or stopped (`CrewMemoryNotices`, `CaptureStopNotices`). */
+    /** Tells a task's helper its program was held or stopped (`StudioMemoryNotices`, `CaptureStopNotices`). */
     steerProgram?: (taskId: string, wake: TypedWake) => unknown;
-    /** Tells a task's crewmate its run is past its ask, reaching one that waits on the run (`OverAskNotice`). */
+    /** Tells a task's helper its run is past its ask, reaching one that waits on the run (`OverAskNotice`). */
     steerOverAsk: (taskId: string, wake: TypedWake & { facts: OverAskFacts }) => unknown;
     inbox: Pick<InboxStore, "wokenNames" | "recordOnce" | "woken">;
-    broadcast: (event: FmEvent) => void;
+    broadcast: (event: GmEvent) => void;
     observeDaemon?: (view: ComputerResourcesView) => void;
     /** A task's work posture, so a memory warning reads a background job as working. */
     workPosture?: (record: TaskRecord) => WorkPosture;
@@ -101,7 +101,7 @@ export function attachComputerNotices(
     heard,
     activity: (fact) =>
       options.broadcast({
-        type: "firstmate_note",
+        type: "gm_note",
         text: fact.text,
         ...(fact.pressure === "normal" ? {} : { tone: "warn" as const }),
       }),
@@ -117,7 +117,7 @@ export function attachComputerNotices(
     },
     activity: ({ label, filling }) =>
       options.broadcast({
-        type: "firstmate_note",
+        type: "gm_note",
         ...saidLine(said(filling ? "feedDiskFilling" : "feedDiskLow", { computer: label })),
         tone: "warn",
       }),
@@ -126,7 +126,7 @@ export function attachComputerNotices(
     remember: (name) => inbox.recordOnce("", name),
     activity: ({ label, cause }) =>
       options.broadcast({
-        type: "firstmate_note",
+        type: "gm_note",
         ...saidLine(said(LINE_STOPPED_WORDS[cause], { computer: label })),
         tone: "warn",
       }),
@@ -212,11 +212,11 @@ export function attachComputerNotices(
   const quietRun = new QuietRun({ open, woken, steer: options.steer });
   const overAsk = new OverAskNotice({ open, woken, steer: options.steerOverAsk });
   const steerProgram = options.steerProgram;
-  const crewMemory = steerProgram
-    ? new CrewMemoryNotices({
+  const studioMemory = steerProgram
+    ? new StudioMemoryNotices({
         open,
         recordOnce: (taskId, once) => inbox.recordOnce(taskId, once),
-        activity: (taskId, facts) => crewMemoryActivity(tasks, taskId, facts),
+        activity: (taskId, facts) => studioMemoryActivity(tasks, taskId, facts),
         steer: steerProgram,
       })
     : undefined;
@@ -225,7 +225,7 @@ export function attachComputerNotices(
     recordOnce: (taskId, once) => inbox.recordOnce(taskId, once),
     activity: (taskId, line) =>
       tasks.note(taskId, line.text, { news: true, feed: true, data: { ...line, feedLine: true } }),
-    general: (line) => options.broadcast({ type: "firstmate_note", ...line, tone: "warn" }),
+    general: (line) => options.broadcast({ type: "gm_note", ...line, tone: "warn" }),
     steer: steerProgram,
   });
   const observe = (view: ComputerResourcesView): void => {
@@ -269,7 +269,7 @@ export function attachComputerNotices(
     });
     quietRun.observe(view);
     overAsk.observe(view);
-    crewMemory?.observe(view);
+    studioMemory?.observe(view);
     captureStops.observe(view);
     diskWarning.observe(view);
     lineStopped.observe(view);
@@ -294,28 +294,28 @@ const LINE_STOPPED_WORDS = {
   other: "feedLoadLineStoppedOther",
 } as const satisfies Record<LoadStopCause, string>;
 
-/** Writes a crew memory event's one Activity line on its task. */
-export function crewMemoryActivity(
+/** Writes a studio memory event's one Activity line on its task. */
+export function studioMemoryActivity(
   tasks: Pick<TaskService, "note">,
   taskId: string,
-  facts: CrewMemoryFacts,
+  facts: StudioMemoryFacts,
 ): void {
-  const line = saidLine(crewMemoryLine(facts));
+  const line = saidLine(studioMemoryLine(facts));
   tasks.note(taskId, line.text, { news: true, feed: true, data: { ...line, feedLine: true } });
 }
 
-/** A crew memory event's Activity line, naming the program where the computer could. */
-function crewMemoryLine(facts: CrewMemoryFacts) {
+/** A studio memory event's Activity line, naming the program where the computer could. */
+function studioMemoryLine(facts: StudioMemoryFacts) {
   const { program } = facts;
   if (facts.refused)
     return program === undefined
-      ? said("feedCrewMemoryRefusedAny")
-      : said("feedCrewMemoryRefused", { program });
+      ? said("feedStudioMemoryRefusedAny")
+      : said("feedStudioMemoryRefused", { program });
   if (facts.event === "held")
     return program === undefined
-      ? said("feedCrewMemoryHeldAny")
-      : said("feedCrewMemoryHeld", { program });
+      ? said("feedStudioMemoryHeldAny")
+      : said("feedStudioMemoryHeld", { program });
   return program === undefined
-    ? said("feedCrewMemoryStoppedAny")
-    : said("feedCrewMemoryStopped", { program });
+    ? said("feedStudioMemoryStoppedAny")
+    : said("feedStudioMemoryStopped", { program });
 }

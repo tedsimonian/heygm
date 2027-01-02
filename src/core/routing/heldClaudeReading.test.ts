@@ -16,10 +16,10 @@ import { type AccountPool, AccountSelector } from "./accountRouter";
 import { computerPool } from "./computerPool";
 import { PlacedWorkScores } from "./placedWork";
 
-// INF-8807 part 2, the captain's approved plan: routing reads a held Claude row (stale after a
+// The person's approved plan: routing reads a held Claude row (stale after a
 // renewal that did not renew) through each window of its last reading whose known reset is still
 // ahead, as if measured; after its weekly reset it is quota unknown again; every other stale row
-// stays unknown. The shapes are INF-8795's: one account held with 20% weekly left as of its last
+// stays unknown. The shapes are an earlier task's: one account held with 20% weekly left as of its last
 // reading, four other accounts fresh at 3-6% weekly left.
 
 const MINUTE = 60_000;
@@ -188,7 +188,7 @@ describe("a held Claude account's last reading in routing", () => {
     }
   });
 
-  it("ranks the model on its account for crew routing, naming when the held reading was measured", () => {
+  it("ranks the model on its account for studio routing, naming when the held reading was measured", () => {
     const db = openInMemoryDatabase();
     const scores = new PlacedWorkScores(db, new SettingsStore(db));
     const latest = snapshot("renewal_unchanged");
@@ -208,7 +208,7 @@ describe("a held Claude account's last reading in routing", () => {
     });
   });
 
-  it("tells the first mate its percent is a held reading, with its age", () => {
+  it("tells the GM its percent is a held reading, with its age", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(NOW);
     try {
@@ -220,7 +220,7 @@ describe("a held Claude account's last reading in routing", () => {
     }
   });
 
-  it("seats the first mate on it by headroom, and the seat's record names the held reading", async () => {
+  it("seats the GM on it by headroom, and the seat's record names the held reading", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(NOW);
     try {
@@ -249,8 +249,8 @@ describe("a held Claude account's last reading in routing", () => {
           binding: () => ({ via: "own-folder" }),
         },
         settings: {
-          getFirstmateAccount: () => pinned,
-          setFirstmateAccount: (accountId) => {
+          getGmAccount: () => pinned,
+          setGmAccount: (accountId) => {
             pinned = accountId;
           },
         },
@@ -260,9 +260,7 @@ describe("a held Claude account's last reading in routing", () => {
       });
       expect(flagship.resolveAccountId("anthropic-claude")).toBe(HELD);
       const row = db
-        .prepare(
-          "SELECT reasons_json FROM decisions WHERE kind = 'account' AND task_id = 'firstmate'",
-        )
+        .prepare("SELECT reasons_json FROM decisions WHERE kind = 'account' AND task_id = 'gm'")
         .get() as { reasons_json: string };
       expect(JSON.parse(row.reasons_json)).toContain(`${HELD}: held reading, measured 35m ago`);
     } finally {
@@ -291,7 +289,7 @@ describe("a held Claude account's last reading in routing", () => {
     const held = latest.providers.find((row) => row.accountId === HELD);
     expect(effectiveFromProvider(held, AFTER_WEEKLY_RESET)).toEqual({});
     // That computer's report then reads the other accounts again, as the home reads its own: a
-    // reading older than 30 minutes is unknown on every computer alike (INF-11370, report age).
+    // reading older than 30 minutes is unknown on every computer alike (report age).
     const reported = snapshot(
       "renewal_unchanged",
       undefined,

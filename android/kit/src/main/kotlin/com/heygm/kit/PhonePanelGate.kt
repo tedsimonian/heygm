@@ -4,14 +4,14 @@ import kotlinx.serialization.json.JsonElement
 
 /**
  * What a panel's parent page may ask the computer for (docs/android.md, "Panels"), the iPhone's `PanelWebHost.pageAsks`
- * and `owns`: what the panel reads and does, never its files, the panel list, the status mark's buttons or the captain's
+ * and `owns`: what the panel reads and does, never its files, the panel list, the status mark's buttons or the person's
  * press, which native code asks for itself; and an ask that names a panel names this one.
  */
 object PhonePanelGate {
     /** The channels the parent page may ask on. */
     val pageAsks: Set<PhonePanelRequest> = PhonePanelRequest.entries.toSet() - setOf(
         PhonePanelRequest.`pluginsFiles`, PhonePanelRequest.`pluginsLibrary`, PhonePanelRequest.`pluginsRetry`,
-        PhonePanelRequest.`pluginsUpdate`, PhonePanelRequest.`pluginsAllow`, PhonePanelRequest.`pluginsAskAgain`, PhonePanelRequest.`pluginsAskFirstmate`,
+        PhonePanelRequest.`pluginsUpdate`, PhonePanelRequest.`pluginsAllow`, PhonePanelRequest.`pluginsAskAgain`, PhonePanelRequest.`pluginsAskGm`,
         PhonePanelRequest.`pluginsPersonalList`, PhonePanelRequest.`shellPreferences`, PhonePanelRequest.`pluginsAppPanels`,
         PhonePanelRequest.`pluginsAppPanelFiles`, PhonePanelRequest.`pluginsKeptFile`, PhonePanelRequest.`pluginsPressed`,
     )

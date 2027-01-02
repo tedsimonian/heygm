@@ -6,7 +6,7 @@ import { createOwnBatches } from "../../src/core/orchestrator/ownBatches";
 import type { SettleServiceHost } from "../../src/core/orchestrator/settleHost";
 import { SettleLocks } from "../../src/core/orchestrator/settleLocks";
 import type { TypedWake } from "../../src/core/orchestrator/wakes";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../../src/core/storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../../src/core/storage/inboxStore";
 import type { MergeAuthorization } from "../../src/core/storage/taskRecordTypes";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry";
@@ -41,7 +41,7 @@ export const LEGEND = {
   head: "7e6d5c4b3a2918070f6e5d4c3b2a190817263544",
 };
 export type Change = typeof PARSER;
-export const branchOf = (change: Change) => `fm/task-${change.id}`;
+export const branchOf = (change: Change) => `heygm/task-${change.id}`;
 
 /** The user's click on a change's merge card: no pull request of its own, at this version. */
 export function approvalOf(
@@ -155,10 +155,9 @@ export function home(
           approvals,
         },
       }),
-      firstmate: () => ({
+      gm: () => ({
         notifyOp: (wake, origin, ref) => {
-          if (wake.once && store.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref) === null)
-            return null;
+          if (wake.once && store.enqueueWake(GM_RECIPIENT, wake, origin, ref) === null) return null;
           heard.told.push({ wake, origin });
           return heard.told.length;
         },
@@ -175,7 +174,7 @@ export function home(
         : {}),
     });
   let batches = start();
-  /** A change whose merge card the captain approved, put in line as the merge does. */
+  /** A change whose merge card the person approved, put in line as the merge does. */
   const approve = (change: Change, approval: MergeAuthorization = approvalOf(change)) => {
     insertTask(tasks, { id: change.id, repoId: REPO, branch: branchOf(change) });
     seedDelivery(tasks, change.id, { mergeAuthorization: approval });

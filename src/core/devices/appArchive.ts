@@ -5,7 +5,7 @@ import { hostEnv } from "../hostEnv";
 import { atUtilityQos } from "../utilityQos";
 
 /**
- * This app as another Mac gets it (docs/devices.md, "Getting Firstmate from
+ * This app as another Mac gets it (docs/devices.md, "Getting GM from
  * this Mac"): one gzipped tar of its bundle, made as it is sent by the Mac's
  * own tar at utility QoS, on the started process's stdout. A command fetches
  * it over the connection; adding a Mac by its address sends it over SSH.

@@ -4,11 +4,11 @@ import { setup } from "../../../tests/helpers/cardServiceHarness";
 import type { CardService } from "./cardService";
 
 /**
- * The rule behind quiet revisions (INF-11335), checked on the real card
- * service over every order of up to `STEPS` events - the first mate's
- * revisions, lines and unchanged writes, the captain's questions, sightings
+ * The rule behind quiet revisions, checked on the real card
+ * service over every order of up to `STEPS` events - the GM's
+ * revisions, lines and unchanged writes, the person's questions, sightings
  * and putting the card aside - after each event: a decision's update reads as
- * seen only when the captain saw it, or when every update after one they saw
+ * seen only when the person saw it, or when every update after one they saw
  * left the decision's title, question, choices and subject as they were with
  * nobody but the app writing in the thread between; and a card put aside
  * stays aside only through such revisions, while its author writing it again
@@ -38,7 +38,7 @@ const merge = { id: "merge-anyway", label: "Merge with the finding" };
 /**
  * What the rule says the card reads as after each event, worked out from the
  * rule alone; `lines`, whether someone other than the app wrote in the thread
- * since the current update. The captain sees no card they put aside, and the
+ * since the current update. The person sees no card they put aside, and the
  * close-out after the author's line releases that line as an update of its
  * own (docs/card-evidence.md), which the line before it keeps from being
  * quiet. A write that changes nothing makes no update.
@@ -92,7 +92,7 @@ function check(cards: CardService, events: readonly Event[]): void {
   const body = () =>
     `<h2>Findings</h2><p>The export skips empty rows.</p><h2>Checked</h2><p>Reviewed at version ${version}.</p>${question(legend)}`;
   const again = (more: { reply?: string; answersMessage?: number } = {}) =>
-    cards.addFirstmateCard({
+    cards.addGmCard({
       id: "review",
       title,
       body: body(),
@@ -124,17 +124,17 @@ function check(cards: CardService, events: readonly Event[]): void {
     } else if (event === "question") {
       legend = legend.endsWith("?") ? "What should happen with it" : `${legend}?`;
       write();
-    } else if (event === "line") cards.addMessage(id, "firstmate", `Rechecking round ${round}.`);
+    } else if (event === "line") cards.addMessage(id, "gm", `Rechecking round ${round}.`);
     else if (event === "ask") {
-      const asked = cards.addMessage(id, "captain", "Is the header row fixed too?");
+      const asked = cards.addMessage(id, "person", "Is the header row fixed too?");
       write({ reply: "The header row is fixed.", answersMessage: asked.id });
-      cards.closeOut({ kind: "firstmate" }, "turn-end");
+      cards.closeOut({ kind: "gm" }, "turn-end");
     } else if (event === "see") {
       const shown = head();
       cards.seenUpdate(id, shown.lifecycleId, shown.currentUpdateId);
     } else if (event === "aside") cards.setMinimized(id, true);
     else if (event === "raise") again();
-    else cards.closeOut({ kind: "firstmate" }, "turn-end");
+    else cards.closeOut({ kind: "gm" }, "turn-end");
     state = expected(state, event);
     const card = head();
     const at = `${events.slice(0, step + 1).join(", ")}`;

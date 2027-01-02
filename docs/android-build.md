@@ -71,7 +71,7 @@ Every message reaches Android as a string resource, compiled and checked by Andr
   An Arabic message whose own first letter is not Arabic, such as one that opens with HeyGM's name, is led by a right-to-left mark (U+200F), so it reads right to left among written words too.
   Words that leave the phone, such as a quoted note, carry no such marks.
 - Words that a person,
-  the first mate or the crew wrote,
+  the GM or the studio wrote,
   and the names they gave things,
   take their direction from their own first letter,
   and from left to right when they hold none,
@@ -130,11 +130,11 @@ It also starts with the app uninstalled (`adb uninstall com.heygm.app`): an app 
   -Pandroid.testInstrumentationRunnerArguments.control=http://127.0.0.1:<port>
 ```
 
-- `idleCrewScene` seeds 24 crewmates through the test home's `scene-drift-card` control, answers the card and measures the scene at rest.
-  The scene draws on its own render thread, outside Compose's frames, which `FrameTimingMetric` never sees, so the renderer marks each frame with a `CrewScene#frame` trace section and the journey reads their average, longest and count with `TraceSectionMetric`.
+- `idleStudioScene` seeds 24 helpers through the test home's `scene-drift-card` control, answers the card and measures the scene at rest.
+  The scene draws on its own render thread, outside Compose's frames, which `FrameTimingMetric` never sees, so the renderer marks each frame with a `StudioScene#frame` trace section and the journey reads their average, longest and count with `TraceSectionMetric`.
   It starts the app cold each pass: an app process already running when the trace starts records those sections only some of the time.
 - `cardSwipe` raises three cards through `revised-scroll-card` and flings the card row, tagged `card-row`, with `FrameTimingMetric`.
-- `tasksScroll` seeds 24 crewmates through `scene-drift-card`, answers its card, opens Tasks and flings its list, tagged `tasks-list`, with `FrameTimingMetric`.
+- `tasksScroll` seeds 24 helpers through `scene-drift-card`, answers its card, opens Tasks and flings its list, tagged `tasks-list`, with `FrameTimingMetric`.
 - `cardArrives` fills Home with 46 open cards,
   0.93 MB,
   through the test home's `full-list` control (`tests/helpers/phoneFullList.ts`) and has a new card arrive while Home is still,
@@ -145,5 +145,5 @@ Macrobenchmark refuses emulators unless told otherwise, so the module passes `an
 
 `./gradlew :app:generateBaselineProfile` with the same two arguments runs `BaselineProfileGenerator` on the connected emulator and writes `android/app/src/main/generated/baselineProfiles/baseline-prof.txt`, which the release build compiles in through `profileinstaller`.
 The app merges the profile into `src/main`, since the repository ignores every `release/` folder.
-Commit the regenerated file after a change to the paths it walks: the app's start, joining, Home's cards, the crew scene and scrolling Tasks.
+Commit the regenerated file after a change to the paths it walks: the app's start, joining, Home's cards, the studio scene and scrolling Tasks.
 An emulator's timings catch regressions between two runs on the same emulator, never a real phone's frame budget (`docs/android.md`, "Quality without a phone of our own").

@@ -49,7 +49,7 @@ export function shownTheTasks(held: Held, owners: GroupOwners | undefined): bool
   return held.launch !== undefined && !isWindowsBirth(held.launch.started);
 }
 
-// i18n-exempt: refusals the crewmate's command reads, served to a model in English
+// i18n-exempt: refusals the helper's command reads, served to a model in English
 export const CANCELLED_GONE = {
   waiting:
     "This task cancelled the run while it waited in line, so it left the line; its program never started.",
@@ -178,7 +178,7 @@ export class LoadRunCalls {
     this.host.check();
     const find = () => this.host.held().find((held) => held.id === hold && held.taskId === taskId);
     const held = find();
-    // i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+    // i18n-exempt: a refusal the helper's command reads, served to a model in English
     if (!held)
       throw new Error(
         `This task has no run ${hold} in this computer's line; nothing was stopped. Run heygm-load-axi to list this task's runs.`,
@@ -186,7 +186,7 @@ export class LoadRunCalls {
     const rows = await this.host.processes();
     this.host.check();
     if (rows === null)
-      // i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+      // i18n-exempt: a refusal the helper's command reads, served to a model in English
       throw new Error(
         "This computer's process list could not be read, so the run's group could not be checked; nothing was stopped. Try again.",
       );
@@ -235,7 +235,7 @@ export class LoadRunCalls {
           ) {
             signal = "KILL";
             if (!(await this.ended(held, CANCEL_KILL_MS)))
-              // i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+              // i18n-exempt: a refusal the helper's command reads, served to a model in English
               throw new Error(
                 `The run ${hold} took a kill signal and its group has not ended yet; run heygm-load-axi again to see whether it left the line.`,
               );
@@ -296,7 +296,7 @@ export class LoadRunCalls {
           (held ? run.id === held.id : asked(run.caller)),
       );
     if (!run)
-      // i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+      // i18n-exempt: a refusal the helper's command reads, served to a model in English
       throw new Error("This task has no run started by that process in this computer's line.");
     return {
       id: run.id,

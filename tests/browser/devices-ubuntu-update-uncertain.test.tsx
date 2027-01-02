@@ -19,7 +19,7 @@ import {
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
-type UpdateAnswer = InvokeResponse<"inf:devices:update">;
+type UpdateAnswer = InvokeResponse<"gm:devices:update">;
 
 test("an Ubuntu update that may already have installed after its typed address, host and password keeps its warning with nothing to try again", async () => {
   const bridge = fakeBridge(freshHome());
@@ -33,16 +33,16 @@ test("an Ubuntu update that may already have installed after its typed address, 
     otherVersion: { app: "0.8.1", than: "older", takesWork: true, updateBy: "connection" },
   };
   let answer = held<UpdateAnswer>();
-  bridge.answer("inf:devices:list", [worker]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:update", () => answer.promise);
+  bridge.answer("gm:devices:list", [worker]);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:update", () => answer.promise);
   await openSize();
   await openWindow(bridge);
   await openDevices();
-  const updates = () => bridge.requests("inf:devices:update");
+  const updates = () => bridge.requests("gm:devices:update");
 
-  // No address is known, so the worker's form opens empty and the captain types one.
+  // No address is known, so the worker's form opens empty and the person types one.
   await selectDevice(worker.id);
   await userEvent.click(
     button(

@@ -3,7 +3,7 @@ import { openDatabase } from "../../../src/core/storage/db";
 import type { HomeRead } from "../browserFreshHome";
 
 const ID = "card-cursor-moves";
-export const asked: HomeRead[] = [["inf:cards:thread", [ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [ID]]];
 
 export const CURSOR_MOVES_TITLE = "Cursor movement and goal column";
 
@@ -13,8 +13,8 @@ export default async function seed(userDataDir: string): Promise<void> {
   try {
     new CardStore(db).upsert({
       id: ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       title: CURSOR_MOVES_TITLE,
       body:
         `<p>Alpha bravo charlie delta echo foxtrot.</p>` +

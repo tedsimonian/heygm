@@ -3,7 +3,7 @@ import { timelineEventIdentity } from "../storage/taskEventStore";
 import type { TaskService } from "../tasks/taskService";
 import type { PressureLeftover } from "./resourcePressure";
 
-/** INF-3497 finding 5: name only recorded close outcomes on their recorded computer. */
+/** Name only recorded close outcomes on their recorded computer. */
 export function recordedPressureLeftovers(
   tasks: Pick<TaskService, "leftoverNotes" | "get">,
   computerId: string | null,

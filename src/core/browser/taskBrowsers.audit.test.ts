@@ -6,26 +6,26 @@ import type { HostLoadOutcome } from "../host";
 
 /**
  * Formal verification, bounded check. The rule, from the brief's "nothing
- * while the captain holds the browser" (docs/audit-stream.md): an event
- * goes to the audit stream exactly when the crewmate, not the captain, holds
+ * while the person holds the browser" (docs/audit-stream.md): an event
+ * goes to the audit stream exactly when the helper, not the person, holds
  * the task's browser as it happens; a download is the holder's at its start.
  * Every hold phase is crossed with every way an event starts, on the real
  * TaskBrowsers over the stand-in host, each case's count typed from the rule.
  */
 
-type Phase = "crewmate" | "taking" | "captain" | "returned";
+type Phase = "helper" | "taking" | "person" | "returned";
 type Source = "page opened" | "page refused" | "download" | "frame";
 
-const PHASES: readonly Phase[] = ["crewmate", "taking", "captain", "returned"];
+const PHASES: readonly Phase[] = ["helper", "taking", "person", "returned"];
 const SOURCES: readonly Source[] = ["page opened", "page refused", "download", "frame"];
 const HOLDER: Record<Phase, string> = {
-  crewmate: "the helper holds it",
+  helper: "the helper holds it",
   taking: "the user waits for the helper's command",
-  captain: "the user holds it",
+  person: "the user holds it",
   returned: "the helper holds it again",
 };
 
-/** What the rule says each source sends from a holder that is not the captain. */
+/** What the rule says each source sends from a holder that is not the person. */
 const SENDS: Record<Source, number> = {
   "page opened": 1,
   "page refused": 1,
@@ -46,7 +46,7 @@ async function held(phase: Phase) {
   const handle = { session: h.browsers.session, generation: 1 };
   let finish = async () => {};
   if (phase === "taking") {
-    // The crewmate's command still runs: the captain waits for it.
+    // The helper's command still runs: the person waits for it.
     const load = deferred<HostLoadOutcome>();
     page.pendingLoad = load.promise;
     const running = browser.navigate({ url: "http://localhost:5173/slow" });
@@ -60,7 +60,7 @@ async function held(phase: Phase) {
       await take;
     };
   }
-  if (phase === "captain" || phase === "returned")
+  if (phase === "person" || phase === "returned")
     expect(await h.browsers.takeControl("t1", handle)).toEqual({ ok: true });
   if (phase === "returned")
     expect(await h.browsers.returnControl("t1", handle)).toEqual({ ok: true });
@@ -91,14 +91,14 @@ function start(page: FakePage, source: Source): void {
   }
 }
 
-describe("the audit stream and the captain's hold (bounded check)", () => {
+describe("the audit stream and the person's hold (bounded check)", () => {
   for (const phase of PHASES)
     for (const source of SOURCES)
       it(`${source} while ${HOLDER[phase]}`, async () => {
         const { heard, page, finish } = await held(phase);
         start(page, source);
         await finish();
-        const expected = phase === "captain" ? 0 : SENDS[source];
+        const expected = phase === "person" ? 0 : SENDS[source];
         expect(heard).toHaveLength(expected);
       });
 
@@ -112,7 +112,7 @@ describe("the audit stream and the captain's hold (bounded check)", () => {
     expect(heard).toEqual([]);
   });
 
-  it("keeps a download the captain started off the stream after the return", async () => {
+  it("keeps a download the person started off the stream after the return", async () => {
     const heard: AuditBody[] = [];
     const h = harness({ audit: (_task, body) => heard.push(body) });
     await h.browsers.forTask("t1").navigate({ url: "http://localhost:5173/" });

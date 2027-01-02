@@ -10,15 +10,15 @@ import {
 } from "./outsideYeses";
 
 /**
- * Bounded check of the crew's mode inside the one consent check (part 6 of
- * the approved plan for one consent model, INF-8232; the captain's pick:
+ * Bounded check of the studio's mode inside the one consent check (part 6 of
+ * the approved plan for one consent model, an earlier task; the person's pick:
  * "the mode works inside the one check; one card per write").
  *
  * R9: under Ask first, no outside change or send goes without the
- *     captain's click on it, except a shipping task's write to its own
+ *     person's click on it, except a shipping task's write to its own
  *     project; the card it asks on offers Only this time alone.
  * Step 3: reads run in every mode; under Automatic review the reviewer
- *     reads a crewmate's change or send before any yes is read, at most
+ *     reads a helper's change or send before any yes is read, at most
  *     once, its block asks and its hard-deny refuses; Full access answers
  *     as it did before the mode.
  *
@@ -31,9 +31,9 @@ const EFFECTS = ["reads", "changes", "sends"] as const;
 const BOOLS = [false, true] as const;
 const TYPED = ["always", "group", "place-asks", "place", "task"] as const;
 
-/** Every caller of an action call: the first mate, a panel, and a crewmate, one that only answers or a reader's crewmate in each mode. */
+/** Every caller of an action call: the GM, a panel, and a helper, one that only answers or a reader's helper in each mode. */
 const CALLERS: OutsideCaller[] = [
-  { kind: "firstmate" },
+  { kind: "gm" },
   { kind: "panel" },
   ...APPROVAL_MODES.flatMap((mode) =>
     [{ reader: false }, { reader: false, answers: true }, { reader: true }].map(
@@ -83,7 +83,7 @@ function actionWrite(
   };
 }
 
-describe("the crew's mode for an action call", () => {
+describe("the studio's mode for an action call", () => {
   it("R9 and step 3: Ask first asks once with no yes read, the reviewer reads first, and reads and Full access are unchanged", async () => {
     let cases = 0;
     for (const caller of CALLERS)
@@ -110,12 +110,12 @@ describe("the crew's mode for an action call", () => {
                 verdict,
                 held,
               });
-              const crewmate = caller.kind === "task" && !caller.reader;
+              const helper = caller.kind === "task" && !caller.reader;
               const mode = caller.kind === "task" ? caller.mode : "full";
               const write = effect !== "reads";
 
-              if (!crewmate || !write || mode === "full") {
-                // Reads, the first mate, a panel, a reader and Full access answer as before.
+              if (!helper || !write || mode === "full") {
+                // Reads, the GM, a panel, a reader and Full access answer as before.
                 expect(answer, label).toEqual(full);
                 expect(asked, label).toEqual([]);
                 continue;
@@ -243,7 +243,7 @@ function apiWrite(
   };
 }
 
-describe("the crew's mode for an API write", () => {
+describe("the studio's mode for an API write", () => {
   it("R9 and step 3: under Ask first only its own project's write goes, and the reviewer reads a yes in words first", async () => {
     let cases = 0;
     for (const mode of APPROVAL_MODES)
@@ -305,7 +305,7 @@ describe("the crew's mode for an API write", () => {
                           expect(asked, label).toEqual([]);
                           continue;
                         }
-                        // The write would ask the captain through this connection's write action.
+                        // The write would ask the person through this connection's write action.
                         const through = connection ? { through: connection } : {};
                         if (mode === "ask") {
                           // R9: no yes in words is read or passes; it asks once, on Only this time.

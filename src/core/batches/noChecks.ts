@@ -10,7 +10,7 @@ import type { ForgeChecks } from "../forge";
  */
 export const BATCH_EMPTY_READING_MIN_MS = 60_000;
 
-/** How long a batch version waits with no check started before the first mate hears it once. */
+/** How long a batch version waits with no check started before the GM hears it once. */
 export const BATCH_NO_CHECKS_WAKE_MS = 2 * 60 * 60_000;
 
 export type BatchNoChecksFacts = {

@@ -5,22 +5,21 @@ import { latestServedTurn, providerMessages, sinceLastUser } from "../providerRe
 /** Approved direction C: the model reads the actual page without asking to sign in again. */
 export const SAVED_SITE_VISIT = "read the saved club at ";
 
-/** The model's short task title; the full address belongs in its goal and captain's words. */
+/** The model's short task title; the full address belongs in its goal and person's words. */
 export function savedSiteTitle(address: string): string {
   return `Read the club: ${new URL(address).searchParams.get("visit")}`;
 }
 export const savedSiteVisit: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
+  ({ body, isGm, wantsStream }) => {
     if (!wantsStream || !body.includes(SAVED_SITE_VISIT)) return undefined;
-    if (isFirstmate) {
+    if (isGm) {
       const { results } = sinceLastUser(body);
       const turn = latestServedTurn(body);
       const words =
-        turn?.segments.find((part) => part.kind === "user" && part.origin === "captain")?.body ??
-        "";
+        turn?.segments.find((part) => part.kind === "user" && part.origin === "person")?.body ?? "";
       if (!words.includes(SPAWN_PROMPT_MARKER)) return undefined;
-      // Read only the captain's framed words, never an earlier task quoted by context.
+      // Read only the person's framed words, never an earlier task quoted by context.
       const visits = [
         ...words.matchAll(
           /read the saved club at (http:\/\/127\.0\.0\.1:\d+\/(?:\?visit=[a-z-]+)?)/g,
@@ -33,7 +32,7 @@ export const savedSiteVisit: Scenario =
       return {
         calls: [
           {
-            name: "spawn_crewmate",
+            name: "spawn_helper",
             args: {
               title,
               goal: `Read the club page at ${visit} and report its actual text.`,

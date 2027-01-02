@@ -7,7 +7,7 @@ import { TaskGraph } from "../tasks/taskGraph";
 import { blockerCleared } from "../tasks/taskHolds";
 import { TaskService } from "../tasks/taskService";
 import { TagReader } from "../workspace/tagReader";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 
 export const TAG_LOOK_MS = TAG_LOOK_MINUTES * 60 * 1000;
 
@@ -22,7 +22,7 @@ export type TagWaitsHost = {
 };
 
 /**
- * The host's tag waits (docs/task-record.md, "A tag wait"; INF-7716's plan,
+ * The host's tag waits (docs/task-record.md, "A tag wait"; a plan,
  * Part 1): a `tasks/task_tagged` rule or a tag-moment side-effect task waits
  * until one tag, optionally only one whose name matches a regular
  * expression, holds the merge commit of every merged part of the work it
@@ -38,7 +38,7 @@ export class TagWaits {
   readonly reader: TagReader;
 
   constructor(
-    private readonly options: Pick<CrewSupervisorOptions, "tasks" | "repos" | "workspace">,
+    private readonly options: Pick<StudioSupervisorOptions, "tasks" | "repos" | "workspace">,
     private readonly host: TagWaitsHost,
   ) {
     this.reader = new TagReader(options.workspace);
@@ -104,7 +104,7 @@ export class TagWaits {
           const inputs = TaskGraph.tagInputs(expression, merged);
           const holding = await this.holdingMerged(merged, expression).catch((caught) => {
             console.warn(
-              `[crew] the tags for ${record.key || record.id} could not be read:`,
+              `[studio] the tags for ${record.key || record.id} could not be read:`,
               caught,
             );
             return undefined;

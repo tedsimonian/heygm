@@ -43,7 +43,7 @@ import kotlinx.serialization.json.Json
  */
 internal val HARBOUR_TASK: PhoneTask = PhoneTask.read(Json.parseToJsonElement(
     """
-    {"id":"task-harbour","key":"INF-42","projectId":"p","kind":"work","title":"Fix the heating in flat 4","status":"idle",
+    {"id":"task-harbour","key":"HGM-42","projectId":"p","kind":"work","title":"Fix the heating in flat 4","status":"idle",
      "createdAt":1764600000000,"startedAt":1764600100000,"blockedBy":[],
      "activityLog":[{"id":1,"at":1764600200000,"kind":"note","text":"Asked the landlord about the boiler."}],
      "cards":[
@@ -90,7 +90,7 @@ private fun pictureSession(): PhoneSession {
 fun CardFilesPicture() = PhoneLook {
     val session = pictureSession()
     val files = listOf(
-        "harbour-launch-window.pdf" to 48_211, "tide-table.csv" to 1_300_000, "crew-rota.txt" to 1_184,
+        "harbour-launch-window.pdf" to 48_211, "tide-table.csv" to 1_300_000, "studio-rota.txt" to 1_184,
         "survey-2026.mov" to 24_800_000, "mooring-plan.png" to 412_000,
     ).mapIndexed { index, (name, bytes) -> PhoneCardFile("task-$index", name, bytes, "$index".repeat(64)) }
     Column(Modifier.fillMaxSize().background(LocalPalette.current.raised).padding(vertical = PhoneTheme.space4)) {
@@ -118,7 +118,7 @@ fun TaskFilesPicture() = PhoneLook {
     }
 }
 
-/** A captain's thread line that sent two text files, one of them pasted, as the card thread draws it. */
+/** A person's thread line that sent two text files, one of them pasted, as the card thread draws it. */
 @Composable
 fun SentFilesPicture() = PhoneLook {
     val session = pictureSession()

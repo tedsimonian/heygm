@@ -4,10 +4,10 @@ import { notesFailedText, notesWindow, RAW_MOUNT_WORDS } from "./notesPanel";
 import { openSize, openWindow } from "./window";
 
 /**
- * A panel the window cannot open says why in plain words (INF-7112's
- * reproduction; INF-7113's approved plan, Part 1). A window on another
- * version from its first mate showed "Error invoking remote method
- * 'inf:frames:mount': PanelMountError: ..." in the panel's place. The host
+ * A panel the window cannot open says why in plain words (an earlier task's
+ * reproduction; an approved plan, Part 1). A window on another
+ * version from its GM showed "Error invoking remote method
+ * 'gm:frames:mount': PanelMountError: ..." in the panel's place. The host
  * now answers a typed reason, which the window words from its catalog.
  */
 

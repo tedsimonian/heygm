@@ -22,20 +22,20 @@ import { DELIVERY_WORDS } from "./deliveryWakes";
 import { writeAnsweredFacts } from "./integrationAsks";
 import { holdsReaderData } from "./readerData";
 
-// Intent: INF-6426's approved plan, piece A. An outside reader's
+// Intent: An approved plan, piece A. An outside reader's
 // file_followup naming an open issue becomes a Build row on its round's
-// approval card; the captain's Only this time files it as picked on the row
+// approval card; the person's Only this time files it as picked on the row
 // (Start now, Keep for later, Don't file) and Not now files nothing. The
 // filed brief is the goal and why as shown plus one provenance line, with no
 // issue number or link; a bug files as a read-only reproduce step with a
 // typed result.
-// INF-6776's approved plan, part 2: the reproduce step's result gains next,
-// the captain's choice after a step that did not reproduce.
-// INF-6845's approved plan, piece 2: a filed row's notice to the first mate
+// An approved plan, part 2: the reproduce step's result gains next,
+// the person's choice after a step that did not reproduce.
+// An approved plan, piece 2: a filed row's notice to the GM
 // names the issue's address the app read open, and nothing else is saved.
-// INF-7712's approved plan, part 3: an offer to start work gets the rule's
+// An approved plan, part 3: an offer to start work gets the rule's
 // typed standing answer per kind, filed with no card, up to a card's worth.
-// INF-8889's approved plan, part 2 (runbook-offers): the row's offer, its
+// An approved plan, part 2 (runbook-offers): the row's offer, its
 // choices and the filed brief come from a runbook's declared offer, a choice
 // that files nothing files nothing, and standing answers key by offer id.
 
@@ -72,7 +72,7 @@ function fixture(
 ) {
   const db = freshDatabase();
   cleanup.push(() => db.close());
-  const dir = scratchDir("fm-build-rows-");
+  const dir = scratchDir("gm-build-rows-");
   seedProject(db, {
     id: "repo-1",
     name: "meter",
@@ -132,7 +132,7 @@ function fixture(
 }
 
 describe("a reader's offer rows", () => {
-  it("keeps a row on an open issue for the captain's card with its runbook offer, and files nothing yet", async () => {
+  it("keeps a row on an open issue for the person's card with its runbook offer, and files nothing yet", async () => {
     const f = fixture();
     const answer = await f.keep();
     expect(answer).toContain("Not filed: kept as row");
@@ -244,7 +244,7 @@ describe("a reader's offer rows", () => {
     );
   });
 
-  // The captain's words: "i'm going to choose don't file and use annotation to
+  // The person's words: "i'm going to choose don't file and use annotation to
   // say which ones become pr-welcome". Welcome a pull request is the plan
   // offer's own choice, which files nothing.
   it("files nothing on an idea's Welcome a pull request, and the reader hears that choice", async () => {
@@ -304,8 +304,8 @@ describe("a reader's offer rows", () => {
       deliverable: "answer",
       internal_step: true,
     });
-    // INF-6845's approved plan, piece 3: "buildRowShape saves no link"; the
-    // issue's address reaches the first mate in the notice above instead.
+    // An approved plan, piece 3: "buildRowShape saves no link"; the
+    // issue's address reaches the GM in the notice above instead.
     expect(task?.shape).not.toHaveProperty("issue");
     expect(task?.shape?.result_schema).toMatchObject({
       required: ["reproduced", "version"],
@@ -323,7 +323,7 @@ describe("a reader's offer rows", () => {
     expect(holdsReaderData(task?.goal ?? "")).toBe(true);
   });
 
-  // INF-8353's fix, part 1: the filing's wake names the rule whose run
+  // A fix, part 1: the filing's wake names the rule whose run
   // started the reader, since that rule's prompt says how its tasks are filed.
   it("names the rule whose run started the reader on the filing's wake", async () => {
     const rule = { id: "5f1c2b7e-intake", name: "Outside intake" };
@@ -347,7 +347,7 @@ describe("a reader's offer rows", () => {
     const sent = await f.rows.answer("reader", f.kept()[0] as BuildRowAsk, "once", []);
     const [task] = f.filed();
     expect(f.startNow).toHaveBeenCalledWith(task?.key);
-    // The address reaches the first mate before the captain's Start does.
+    // The address reaches the GM before the person's Start does.
     expect(f.notifyOp.mock.calls[0]?.[0].facts).toMatchObject({ url: ISSUE_URL, start: true });
     expect(f.notifyOp.mock.invocationCallOrder[0]).toBeLessThan(
       f.startNow.mock.invocationCallOrder[0] ?? 0,
@@ -448,7 +448,7 @@ describe("a reader's offer rows on its automation's standing answer", () => {
     expect(f.filed()).toEqual([]);
   });
 
-  it("keeps a row for the captain's card for a kind with no standing answer", async () => {
+  it("keeps a row for the person's card for a kind with no standing answer", async () => {
     const f = fixture((_taskId, offer) => (offer === "plan" ? "start" : undefined));
     const answer = await f.keep();
     expect(answer).toContain("Not filed: kept as row");
@@ -483,7 +483,7 @@ describe("a reader's offer rows on its automation's standing answer", () => {
     expect(f.kept("reader-2")).toHaveLength(1);
   });
 
-  it("does not count the captain's own filings toward the round's card's worth", async () => {
+  it("does not count the person's own filings toward the round's card's worth", async () => {
     let standing: "later" | undefined;
     const f = fixture(() => standing);
     // A reader's words may repeat the standing brief's line; the click still files them.
@@ -506,12 +506,12 @@ describe("a reader's offer rows on its automation's standing answer", () => {
   });
 });
 
-// INF-7712's approved plan, part 3, as the captain reworked it on the merge
+// An approved plan, part 3, as the person reworked it on the merge
 // card: "yes i want to reduce the rigidness here". A row's ticked From now on
-// keeps the captain's pick as the rule's answer for the row's offer, once the
+// keeps the person's pick as the rule's answer for the row's offer, once the
 // row is filed.
 describe("an offer row's From now on", () => {
-  it("keeps a filed row's pick as its rule's answer for the row's offer, and the first mate hears it", async () => {
+  it("keeps a filed row's pick as its rule's answer for the row's offer, and the GM hears it", async () => {
     const keepStanding = vi.fn(() => "Outside intake");
     const f = fixture(undefined, undefined, keepStanding);
     await f.keep({ offer: "plan" });
@@ -568,7 +568,7 @@ describe("an offer row's From now on", () => {
     expect(f.notifyOp.mock.calls[0]?.[0].facts).not.toHaveProperty("kept");
   });
 
-  it("tells the first mate nothing was kept when no turned-on rule took the answer", async () => {
+  it("tells the GM nothing was kept when no turned-on rule took the answer", async () => {
     const f = fixture(undefined, undefined, () => undefined);
     await f.keep();
     const row = f.kept()[0] as BuildRowAsk;
@@ -578,7 +578,7 @@ describe("an offer row's From now on", () => {
 });
 
 describe("a reproduce step's typed result", () => {
-  it("takes next, the captain's choice after it did not reproduce, and its brief says when to report it", async () => {
+  it("takes next, the person's choice after it did not reproduce, and its brief says when to report it", async () => {
     const f = fixture();
     await f.keep();
     const row = f.kept()[0] as BuildRowAsk;
@@ -596,8 +596,8 @@ describe("a reproduce step's typed result", () => {
   });
 });
 
-// Formal verification, bounded check (INF-8889 part 2, "a choice has one
-// effect"): a captain's answer on an offer row files a task exactly when it
+// Formal verification, bounded check ("a choice has one
+// effect"): a person's answer on an offer row files a task exactly when it
 // is a yes and the picked choice's declared effect files, asks for its start
 // exactly when that effect is file-and-start, and keeps a standing answer
 // exactly when From now on is ticked on a filed choice the offer lets stand;

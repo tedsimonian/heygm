@@ -17,8 +17,8 @@ export function publicationRepo<T extends ForgeRepo>(record: TaskRecord, repo: T
 }
 
 /**
- * The managed repository a kept approval pinned its pull request in
- * (INF-5193): the task's own project first, as it publishes, then any other
+ * The managed repository a kept approval pinned its pull request in:
+ * the task's own project first, as it publishes, then any other
  * managed one. Its origin must name the pinned repository and its forge the
  * pinned host, so a project repointed to another host since, whose task
  * still publishes under the old origin, never answers for it.

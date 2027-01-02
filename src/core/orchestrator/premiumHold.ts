@@ -1,11 +1,11 @@
 import { type PlacementWait, placementPremiumModelWait } from "@shared/placement";
-import { namedPremiumUnasked, programCaptainModel } from "../program/programScript";
+import { namedPremiumUnasked, programPersonModel } from "../program/programScript";
 import type { PiModelRef } from "../routing/routingEngine";
 import type { TaskRecord } from "../storage/taskRecords";
-import type { CrewCore } from "./crewCore";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import type { StudioCore } from "./studioCore";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 
-type PremiumReach = Pick<CrewSupervisorOptions, "tasks" | "router">;
+type PremiumReach = Pick<StudioSupervisorOptions, "tasks" | "router">;
 
 /**
  * The model a part's script named that now sits at premium without its
@@ -24,15 +24,15 @@ export function premiumUnasked(
     options.router,
     { model: shape?.program_part?.model, override_model_id: shape?.override_model_id?.trim() },
     program,
-    programCaptainModel(options.tasks, program),
+    programPersonModel(options.tasks, program),
     opens,
   );
 }
 
 /**
  * The wait a new conversation on `model` takes instead of opening, when
- * it is a part's named model now at premium without its program's ask
- * (INF-7694). Read at the factory's open, by a start and a fresh reopen.
+ * it is a part's named model now at premium without its program's ask.
+ * Read at the factory's open, by a start and a fresh reopen.
  * Without a model in the spec its backend picks one, so the name decides.
  */
 export function premiumWaitAt(
@@ -66,7 +66,7 @@ export class PremiumUnasked extends Error {
 
 /** Throws `PremiumUnasked` when the model about to open is a part's named model now at premium without its program's ask. */
 export function stopUnaskedPremium(
-  core: CrewCore,
+  core: StudioCore,
   taskId: string,
   model: PiModelRef | undefined,
 ): void {
@@ -75,16 +75,16 @@ export function stopUnaskedPremium(
 }
 
 /**
- * A part whose script named a model the captain has since placed at
- * premium waits for its program's premium ask, never starting without it
- * (INF-7694); filing refused it already when it sat there. `before` is the
+ * A part whose script named a model the person has since placed at
+ * premium waits for its program's premium ask, never starting without it;
+ * filing refused it already when it sat there. `before` is the
  * record as it stood before this attempt cleared its wait, which says
  * whether this wait was already said. `stopped` is the wait a session open
  * already decided on the offering it was about to open, which the name
  * alone may not decide.
  */
 export function heldForPremium(
-  core: CrewCore,
+  core: StudioCore,
   taskId: string,
   before: TaskRecord,
   ignoreAsk: boolean,
@@ -104,6 +104,6 @@ export function heldForPremium(
   if (before.shape?.placement_wait?.words === wait.words)
     core.options.tasks.placement.setPlacementWait(taskId, wait);
   else core.placement.sayAutomaticWait(before, wait);
-  core.facts.broadcastCrewCounts();
+  core.facts.broadcastStudioCounts();
   return true;
 }

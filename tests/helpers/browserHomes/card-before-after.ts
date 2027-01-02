@@ -11,7 +11,7 @@ const CARD_ID = "card-before-after";
 const TASK_ID = "before-after";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 /** One changed view's picture under Before or After, with its caption. */
 type View = { picture: SeedPicture; caption: string; fresh?: boolean };
@@ -19,12 +19,12 @@ type View = { picture: SeedPicture; caption: string; fresh?: boolean };
 /** What the card-before-after test's story reads back. */
 type Words = { title: string; merge: string; before: View[]; after: View[] };
 
-/** A view as a crewmate writes it: a figure, marked new on the figure when the view is new. */
+/** A view as a helper writes it: a figure, marked new on the figure when the view is new. */
 const figure = ({ picture, caption, fresh }: View) =>
-  `<figure${fresh ? " data-inf-new" : ""}><img src="${picture.path}" alt="${picture.alt}"><figcaption>${caption}</figcaption></figure>`;
+  `<figure${fresh ? " data-gm-new" : ""}><img src="${picture.path}" alt="${picture.alt}"><figcaption>${caption}</figcaption></figure>`;
 
 /**
- * A crewmate's completion decision with two Before pictures and three After
+ * A helper's completion decision with two Before pictures and three After
  * pictures, one of a new view, each a file it wrote into its working copy,
  * on a finished task whose checks passed, so the host draws the settle facts
  * beside its merge button.
@@ -44,8 +44,8 @@ export default async function seed(
       {
         id: CARD_ID,
         taskId: TASK_ID,
-        author: "crewmate",
-        meta: "crewmate",
+        author: "helper",
+        meta: "helper",
         priority: 30,
         title,
         body: `${completionCardBody(

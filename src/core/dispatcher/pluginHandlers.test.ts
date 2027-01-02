@@ -32,22 +32,20 @@ function handlersFor(lib: { dir: string; pins: Record<string, string> }) {
 describe("plugin library handler", () => {
   it("answers the pinned files for this build's version only", async () => {
     const handlers = handlersFor(libraryWith("export default 1;"));
-    const answer = await handlers["inf:plugins:library"]({ version: "1.2.3" });
+    const answer = await handlers["gm:plugins:library"]({ version: "1.2.3" });
     expect(answer?.files.map((file) => file.path)).toEqual(["react.mjs"]);
     expect(Buffer.from(answer?.files[0]?.data ?? "", "base64").toString()).toBe(
       "export default 1;",
     );
-    expect(await handlers["inf:plugins:library"]({ version: "9.9.9" })).toBeNull();
+    expect(await handlers["gm:plugins:library"]({ version: "9.9.9" })).toBeNull();
   });
 
   it("reads the library again after a read that failed", async () => {
     const lib = libraryWith("export default 1;", "export default 2;");
     const handlers = handlersFor(lib);
-    await expect(handlers["inf:plugins:library"]({ version: "1.2.3" })).rejects.toThrow(
-      "react.mjs",
-    );
+    await expect(handlers["gm:plugins:library"]({ version: "1.2.3" })).rejects.toThrow("react.mjs");
     writeFileSync(join(lib.dir, "react.mjs"), "export default 2;");
-    const answer = await handlers["inf:plugins:library"]({ version: "1.2.3" });
+    const answer = await handlers["gm:plugins:library"]({ version: "1.2.3" });
     expect(answer?.files).toHaveLength(1);
   });
 });

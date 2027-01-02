@@ -51,7 +51,7 @@ sealed interface CardLogState {
 }
 
 /**
- * A merge card's proof log in a sheet of its own (the iPhone's `CardLogView`, INF-3887): the card names each log by one
+ * A merge card's proof log in a sheet of its own (the iPhone's `CardLogView`): the card names each log by one
  * line, its name and size, and a press reads its text from the computer by its kept name, never from the card itself.
  */
 @OptIn(ExperimentalMaterial3Api::class)

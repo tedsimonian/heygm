@@ -33,7 +33,7 @@ export { dialAddressSchema, splitDialAddress, typedDialAddress } from "./dialAdd
 /**
  * What a device is, set at the home and never by the device
  * (docs/devices.md, "The shape"): `mac` is another Mac, which can control
- * this Firstmate while Firstmate is open there and can run work; `work`
+ * this GM while GM is open there and can run work; `work`
  * runs work only - another macOS user on this Mac, or another Mac added
  * before a Mac could do both; `view` only controls - a Mac that joined with
  * a link before then, or a second app on this Mac. A device keeps its kind
@@ -42,7 +42,7 @@ export { dialAddressSchema, splitDialAddress, typedDialAddress } from "./dialAdd
 export const deviceKindSchema = z.enum(["mac", "work", "view"]);
 export type DeviceKind = z.infer<typeof deviceKindSchema>;
 
-/** Whether a device of this kind may control this Firstmate. */
+/** Whether a device of this kind may control this GM. */
 export function deviceControls(kind: DeviceKind): boolean {
   return kindHasControl(kind);
 }
@@ -50,14 +50,14 @@ export function deviceControls(kind: DeviceKind): boolean {
 /**
  * Whether a device of this kind has the background part that runs work:
  * what updating, restarting, sign-ins, kept files and keeping a copy read.
- * Whether the first mate may give it a task is `deviceTakesWork`.
+ * Whether the GM may give it a task is `deviceTakesWork`.
  */
 export function deviceRunsWork(kind: DeviceKind): boolean {
   return kindHasWork(kind);
 }
 
 /**
- * Whether the first mate may place a new task on a device (docs/devices.md,
+ * Whether the GM may place a new task on a device (docs/devices.md,
  * "What a computer can do"): it has the background part and its Can take
  * work is on. A row with no switches, from a home before them, reads on.
  */
@@ -79,7 +79,7 @@ export function buildsSourceThere(system: DeviceSystem | undefined): boolean {
 
 /**
  * What one connection of a device does (docs/connection.md, "Hello"): a
- * `view` is Firstmate open on it, controlling this one; `work` is its work,
+ * `view` is GM open on it, controlling this one; `work` is its work,
  * which runs with no window. A Mac that does both holds one of each.
  */
 export const deviceRoleSchema = z.enum(["view", "work"]);
@@ -108,7 +108,7 @@ export function isPhone(device: { system?: DeviceSystem | undefined }): boolean 
 }
 
 /**
- * Whether a paired device is a computer that controls the first mate: never a
+ * Whether a paired device is a computer that controls the GM: never a
  * phone or a computer that only runs work. Reset and setting up an approving
  * device from another computer both ask this (docs/reset.md, docs/secrets.md).
  */
@@ -152,7 +152,7 @@ export function installItThereWords(label: string): string {
  * Whether a device may approve Secrets uses with a key of its own
  * (docs/secrets.md, "Remote decisions"): a phone or a controlling Mac or
  * Windows PC. A desktop signs with Touch ID, a password or Windows Hello;
- * it cannot sign here when Can control your first mate is off. Linux Secret
+ * it cannot sign here when Can control your GM is off. Linux Secret
  * Service does not bind the key to a confirmation of the person.
  */
 export function approvesSecretUses(device: {
@@ -176,8 +176,8 @@ export const PAIRING_LINK_TTL_MS = 10 * 60 * 1000;
 
 /**
  * How long the link inside a command for another Mac stays good when that
- * command downloads this computer's version there first (INF-369 N1, the
- * captain's choice: such links last longer from the start). Both the
+ * command downloads this computer's version there first (an earlier task N1, the
+ * person's choice: such links last longer from the start). Both the
  * download and the copy from here it falls back to must fit on a slow
  * network, at the 1 MB a second its reserve assumes (`joinCommand`): for
  * today's 401 MB app that is about 6.7 minutes each, and a minute to join,
@@ -194,10 +194,10 @@ export const PAIRING_LINK_PREFIX = "heygm://join?";
 
 /**
  * Every scheme a pasted link may carry: HeyGM's, which this build
- * writes, and Firstmate 3000's, which a computer from before the HeyGM
+ * writes, and GM 3000's, which a computer from before the HeyGM
  * rename wrote and still shows. Both read the same link.
  */
-export const PAIRING_LINK_PREFIXES = [PAIRING_LINK_PREFIX, "firstmate3000://join?"] as const;
+export const PAIRING_LINK_PREFIXES = [PAIRING_LINK_PREFIX, "gm3000://join?"] as const;
 
 /**
  * 32 bytes as base64url, unpadded: a link's random code, and a pin (SHA-256
@@ -355,7 +355,7 @@ export function parsePairingLink(text: string): PairingLink {
 }
 
 /**
- * The user a computer joins as, such as `builder` (docs/helper.md): a
+ * The user a computer joins as, such as `builder` (docs/work-mode.md): a
  * macOS or Linux short name, or a Windows user name, which may hold a space,
  * such as `Kun Chen`. The device's words, bounded to the characters those
  * names carry, never starting or ending with a space.
@@ -388,7 +388,7 @@ export const deviceFoldSchema = z.strictObject({
 });
 export type DeviceFold = z.infer<typeof deviceFoldSchema>;
 
-/** The feed's one line once a Mac's two entries are one (`inf:devices:fold`). */
+/** The feed's one line once a Mac's two entries are one (`gm:devices:fold`). */
 export function deviceFoldedLine(device: {
   name: string;
   user?: string;
@@ -411,7 +411,7 @@ export const deviceRemoveWhenSchema = z.enum(["when-back", "now"]);
 export type DeviceRemoveWhen = z.infer<typeof deviceRemoveWhenSchema>;
 
 /**
- * What a computer that runs work has when it joins (docs/helper.md,
+ * What a computer that runs work has when it joins (docs/work-mode.md,
  * "Joining"): git and Claude Code, as it looked for them. The home's feed
  * line names them; it is the device's own word, and decides nothing.
  */
@@ -423,7 +423,7 @@ export type FoundTools = z.infer<typeof foundToolsSchema>;
 
 /**
  * How this Mac brings a computer that runs work to its own version of
- * Firstmate (docs/devices.md, "Updating"): over Remote Login for one added
+ * GM (docs/devices.md, "Updating"): over Remote Login for one added
  * by its address, over the connection for one that takes the update order
  * (`takesUpdate`, src/shared/contractFeatures.ts), or by a new command run there for one
  * too old to take it.
@@ -432,7 +432,7 @@ export const deviceUpdateBySchema = z.enum(["remote-login", "connection", "comma
 export type DeviceUpdateBy = z.infer<typeof deviceUpdateBySchema>;
 
 /**
- * A computer that runs work, connected now, on another version of Firstmate
+ * A computer that runs work, connected now, on another version of GM
  * than this Mac's (docs/devices.md, "Another version"): the version it said
  * it runs, when it said one; whether that is older or newer than this Mac's,
  * when both read as versions; whether it still takes new work; and how this
@@ -505,17 +505,17 @@ export function appUpdateOffered(
 
 /**
  * Why this Mac stopped trying its SSH connection to a computer until the
- * captain's Try again: something only a person can mend.
+ * person's Try again: something only a person can mend.
  *
  * - `host-unknown`: this Mac has not checked that address, and the check could not be asked.
  * - `host-changed`: it answers unlike the Mac this Mac reached before.
- * - `key-refused`: it did not accept the captain's SSH key.
+ * - `key-refused`: it did not accept the person's SSH key.
  * - `key-locked`: it accepted the key, but it is locked with a passphrase, or its app did not answer.
  * - `agent-declined`: it accepted the key, but the app that holds it did not approve signing in.
  * - `agent-not-running`: the app that holds the key is not open, so nothing answered for it.
  * - `forwarding-refused`: its Remote Login does not let the connection through.
- * - `not-set-up`: Firstmate is not set up there any more.
- * - `other-home`: the address reaches a Mac whose Firstmate runs work for
+ * - `not-set-up`: GM is not set up there any more.
+ * - `other-home`: the address reaches a Mac whose GM runs work for
  *   another home, or as another computer: it no longer runs work as this
  *   one, so it is removed here. Nothing there is touched.
  */
@@ -687,8 +687,8 @@ export const deviceViewSchema = z.strictObject({
   /** When it joined, in milliseconds since the epoch. */
   pairedAt: z.number().int().nonnegative(),
   /**
-   * What the captain allows it (docs/devices.md, "What a computer can do"):
-   * Can control your first mate and Can take work. A view that does not
+   * What the person allows it (docs/devices.md, "What a computer can do"):
+   * Can control your GM and Can take work. A view that does not
    * list `device-abilities` is sent the row without it, with the narrower
    * kind the saved list keeps.
    */
@@ -714,20 +714,20 @@ export const deviceViewSchema = z.strictObject({
   /**
    * Retired: an older home's mark on its own computer's work service, which
    * a home that lists `work-joins-home` takes over at its start instead
-   * (docs/devices.md, "Work a move left beside the first mate") and never sends.
+   * (docs/devices.md, "Work a move left beside the GM") and never sends.
    */
   homeWork: z.literal(true).optional(),
   /**
-   * This computer's own work service, whose work could not join the first
-   * mate at its start and was put back: it runs as before, and the first
-   * mate tries again after its next update. A view that does not list
+   * This computer's own work service, whose work could not join the
+   * GM at its start and was put back: it runs as before, and the
+   * GM tries again after its next update. A view that does not list
    * `work-joins-home` is sent the list without it.
    */
   joinFailed: z.literal(true).optional(),
   /**
    * The address its person added it at over Remote Login, such as
    * `sam@mini.local` (docs/devices.md, "Adding a computer by its address"): the
-   * home updates Firstmate there, and removes what it set up there, the same
+   * home updates GM there, and removes what it set up there, the same
    * way. Absent on a device added by a link or a command.
    */
   remoteLogin: z.string().min(1).max(255).optional(),
@@ -742,10 +742,10 @@ export const deviceViewSchema = z.strictObject({
   chip: deviceChipSchema.optional(),
   // What the home reads of each device right now, for Settings -> Devices
   // (docs/devices.md, "Your devices"); never saved in the list.
-  /** It is in reach: a computer that runs work takes work, a Mac that controls this Firstmate is connected. */
+  /** It is in reach: a computer that runs work takes work, a Mac that controls this GM is connected. */
   inReach: z.boolean().optional(),
   /**
-   * Connected now on another version of Firstmate than this Mac's, whether
+   * Connected now on another version of GM than this Mac's, whether
    * or not it takes work; absent while it runs this Mac's version, and while
    * it is out of reach, when the home cannot tell.
    */
@@ -769,12 +769,12 @@ export const deviceViewSchema = z.strictObject({
    * line goes when this is newer than the line (protocol 8.17).
    */
   connectedAt: z.number().int().nonnegative().optional(),
-  /** Firstmate is open on it, controlling this Firstmate now. */
+  /** GM is open on it, controlling this GM now. */
   controlling: z.boolean().optional(),
   /** Another user on this Mac, out of reach since this Mac restarted: nobody has logged in as it since. */
   restartedSince: z.boolean().optional(),
   /**
-   * What its crew's work is doing around its update (docs/devices.md,
+   * What its studio's work is doing around its update (docs/devices.md,
    * "Saving work before an update"): `saving` before anything there stops,
    * naming the tasks it waits for, while Update later can let the update
    * go; `resuming` after it, until each turn it stopped has started again.
@@ -784,7 +784,7 @@ export const deviceViewSchema = z.strictObject({
   updateLetGo: updateLetGoSchema.optional(),
   /**
    * The home follows its update now (docs/devices.md, "Updating"): from its
-   * crew's pause until the update ends, while it was heard from in the last
+   * studio's pause until the update ends, while it was heard from in the last
    * `UPDATE_RETURN_MS`. Every place that names it says updating rather than
    * out of reach. A view that does not list `computer-updating` is sent the
    * list without it.
@@ -793,7 +793,7 @@ export const deviceViewSchema = z.strictObject({
   /**
    * The update the home follows (`updating`) is a restart (docs/devices.md,
    * "Restarting"): every place that names it says restarting, except the
-   * center crew animation, which says updating. A view that does not list
+   * center studio animation, which says updating. A view that does not list
    * `computer-restarting` is sent the list without it, and reads this
    * computer updating.
    */
@@ -880,19 +880,19 @@ export const deviceViewSchema = z.strictObject({
   /**
    * Where its removal stands: waiting until it is back, bringing its
    * unmerged work here, then taking it off the list so it removes what
-   * Firstmate set up there.
+   * GM set up there.
    */
   removal: deviceRemovalStageSchema.optional(),
   /**
    * A computer that runs work, joined again under a new key (docs/devices.md,
    * "Joined again"): the ids of earlier entries that run work, are out of
    * reach, have its name and user, joined before it, and still hold tasks
-   * or projects. A fact the home states; only the captain's click acts on it.
+   * or projects. A fact the home states; only the person's click acts on it.
    */
   earlier: z.array(z.string().min(1).max(64)).max(16).optional(),
   /**
    * Out of reach with started tasks that can move: how many the home can
-   * carry on to another computer (`inf:devices:carry-on`). An independent
+   * carry on to another computer (`gm:devices:carry-on`). An independent
    * review follows its builder, so it is not counted; Remove now stops it.
    * Absent from a home without that change.
    */
@@ -956,7 +956,7 @@ export function computerPresenceOf(devices: readonly DeviceView[]): ComputerPres
 
 /**
  * Who a command is for (docs/devices.md, "Joining by a command"): another
- * Mac, which gets Firstmate from this one and joins as a Mac, or another
+ * Mac, which gets GM from this one and joins as a Mac, or another
  * macOS user on this Mac, which runs this Mac's own app and only runs work.
  */
 export const deviceCommandForSchema = z.enum(["another-mac", "another-user"]);
@@ -1036,7 +1036,7 @@ export {
  * folder): where it dials, the home's pin, who it is on the home's list, and
  * its own key and certificate, which prove it in TLS. The key never leaves
  * the device. Its mode is `via`: a grant that reaches its home only through
- * the home's SSH connection never dials `at` (docs/helper.md, "Through the
+ * the home's SSH connection never dials `at` (docs/work-mode.md, "Through the
  * home's SSH").
  */
 export const deviceGrantSchema = z.strictObject({
@@ -1063,7 +1063,7 @@ export const deviceGrantSchema = z.strictObject({
   /**
    * For a computer that runs work: whether it runs on its home's own Mac, as
    * the home found where it joined from (`onThisMac` on the home's list) and
-   * says in each welcome (docs/helper.md, "In the background"). Absent until
+   * says in each welcome (docs/work-mode.md, "In the background"). Absent until
    * the home has said it.
    */
   onHomeMac: z.boolean().optional(),
@@ -1170,7 +1170,7 @@ export function wordedDeviceLabel(device: LabelledDevice): string {
 }
 
 /**
- * The first mate's own computer by its own name, as its system gives it, and
+ * The GM's own computer by its own name, as its system gives it, and
  * the name the person chose for it, absent while none is (docs/devices.md,
  * "A name the person chooses"). Its row in Settings -> Devices reads it for
  * Rename, since the device list holds only the other devices.
@@ -1178,9 +1178,9 @@ export function wordedDeviceLabel(device: LabelledDevice): string {
 export const ownComputerNamesSchema = z.strictObject({
   name: z.string().min(1).max(256),
   chosen: deviceNameSchema.optional(),
-  /** Whether this computer stays awake while its crew works (`computer-awake.md`). */
+  /** Whether this computer stays awake while its studio works (`computer-awake.md`). */
   awake: awakeLineSchema.optional(),
-  /** Whether the first mate's computer's System resource scheduler is on (`load-scheduler.md`). */
+  /** Whether the GM's computer's System resource scheduler is on (`load-scheduler.md`). */
   scheduler: z.boolean().optional(),
   /** The hours this computer takes work the app places on its own (`computer-work-hours.md`); absent is any time. */
   workHours: workHoursSchema.optional(),
@@ -1188,7 +1188,7 @@ export const ownComputerNamesSchema = z.strictObject({
 export type OwnComputerNames = z.infer<typeof ownComputerNamesSchema>;
 
 /**
- * The crew's and the files command's word besides its chosen name for a
+ * The studio's and the files command's word besides its chosen name for a
  * renamed computer, as its place named it before (`signInPlace`): its own
  * name or, for another user on this Mac, that user, never this Mac's name,
  * which selects the home there. Runs on takes the own name (`ownName`).
@@ -1270,7 +1270,7 @@ export const deviceWords = {
 
   /**
    * What Settings -> Devices says of a computer on another version of
-   * Firstmate (design skill `components/devices/DevicesTab`, "Another
+   * GM (design skill `components/devices/DevicesTab`, "Another
    * version"): which version it has, whether it still takes work, and for
    * one that may run its system package, the routes Match's update order takes:
    * over the connection with its account's password when it takes the
@@ -1318,7 +1318,7 @@ export const deviceWords = {
 
   /**
    * What a computer that runs work stops when it is removed, before its work
-   * comes to the first mate: said in the first mate's voice on its Remove
+   * comes to the GM: said in the GM's voice on its Remove
    * card, which every computer that controls it shows too.
    */
   removeStops(device: DeviceView): string {

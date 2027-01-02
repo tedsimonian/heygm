@@ -3,7 +3,7 @@ import { deepestWriters } from "./diskWriters";
 import type { ProcessReading } from "./processResources";
 
 /**
- * INF-9163's writer choice, as one rule: for a file several programs hold open
+ * An earlier task's writer choice, as one rule: for a file several programs hold open
  * to write, the disk pause takes exactly its running writers that started no
  * other running writer of it, directly or through programs they started.
  *

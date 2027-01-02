@@ -18,8 +18,8 @@ import {
 import { describe, expect, it, vi } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { SecretBringsThere } from "../helper/secretBrings";
 import { hostEnv } from "../hostEnv";
+import { SecretBringsThere } from "../workMode/secretBrings";
 import {
   type SecretBringEnded,
   type SecretBringFrom,
@@ -30,13 +30,13 @@ import { SECRET_BRING_WORDS } from "./commandWords";
 import { ProtectedSecrets } from "./protected";
 import { SecretRequests } from "./requests";
 
-// Intent: INF-4718's plan, piece 4, approved by the captain: "a way for users
+// Intent: A plan, piece 4, approved by the person: "a way for users
 // who have secrets stored in automic vault to easily migrate secrets into
 // heygm... we need to handle secrets safely not leaking it in plain text
 // into unintended places". The tool is on a computer that runs work: the
 // bring runs there, and the values cross once to the home over the
 // authenticated work route. The home's bring owner and that computer's
-// command are the real owners, joined only by the `inf:work:secret-bring`
+// command are the real owners, joined only by the `gm:work:secret-bring`
 // shapes the work route carries, each request and answer parsed as it would
 // be and kept here to search. Custody is the disposable stand-in; the tools
 // are real /bin/sh programs printing invented markers.
@@ -208,7 +208,7 @@ const deliveries = (route: { input: PlacedSecretBringInput }[]) =>
 
 describe("bringing secrets from a tool on a computer that runs work", () => {
   it(
-    "runs the tool there on the captain's press and sends only the ticked value, once",
+    "runs the tool there on the person's press and sends only the ticked value, once",
     BUDGET,
     async () => {
       const f = await fixture();
@@ -399,7 +399,7 @@ describe("bringing secrets from a tool on a computer that runs work", () => {
   });
 });
 
-// Intent: INF-11366's plan, part 7, approved by the captain: "a secret bring
+// Intent: A plan, part 7, approved by the person: "a secret bring
 // with uses works on a work computer", as at home, "approved where Bring into
 // Secrets is pressed", tested "with stand-in secrets only". The unlock key is
 // an invented marker kept in the disposable custody; the tool is a real

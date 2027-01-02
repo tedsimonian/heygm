@@ -7,7 +7,7 @@ export type TurnEndWait = { ended: true } | { ended: false; cancelled: string };
 
 /**
  * Who holds a task's settle right now (docs/task-record.md): one settle at
- * a time across cards, the shell and the Firstmate's tools. Each is one
+ * a time across cards, the shell and the GM's tools. Each is one
  * `SettleLease`, claimed with no await after reading that nothing holds it,
  * and released in its `finally`; every way the settle stands is a phase of
  * that lease, so its one release ends them all.
@@ -31,7 +31,7 @@ export class SettleLocks {
       if (this.leases.get(taskId) !== lease) return;
       this.leases.delete(taskId);
       // A settle's end redraws its task's cards: a story note held for its
-      // merge shows after the settle's last write (INF-2678).
+      // merge shows after the settle's last write.
       this.host.cards.releaseMerged([taskId]);
       if (lease.retryKept) this.runAfterRelease(taskId);
     });
@@ -40,8 +40,8 @@ export class SettleLocks {
   }
 
   /**
-   * Run the task's kept merge approval once the settle holding it ends
-   * (INF-2746): at once when nothing holds it, never at the next minute's look.
+   * Run the task's kept merge approval once the settle holding it ends:
+   * at once when nothing holds it, never at the next minute's look.
    */
   retryWhenFree(taskId: string): void {
     const lease = this.leases.get(taskId);
@@ -59,13 +59,13 @@ export class SettleLocks {
     return this.leases.get(taskId)?.phase === "sent";
   }
 
-  /** Whether the task's crewmate is mid-turn. */
+  /** Whether the task's helper is mid-turn. */
   working(taskId: string): boolean {
     return working(this.host, taskId);
   }
 
   /**
-   * The crewmate's turn ended, or its session did: a settle waiting for
+   * The helper's turn ended, or its session did: a settle waiting for
    * that goes on. Says whether one waited, since it then owns this idle boundary.
    */
   turnEnded(taskId: string): boolean {
@@ -74,7 +74,7 @@ export class SettleLocks {
 
   /**
    * End a settle's wait for the turn's end without running it; `why` is in
-   * plain words, since the captain's Activity line reads it.
+   * plain words, since the person's Activity line reads it.
    */
   cancelWait(taskId: string, why: string): void {
     this.leases.get(taskId)?.wake({ ended: false, cancelled: why });
@@ -97,7 +97,7 @@ export class SettleLease {
 
   /**
    * Capture a merge or land intent durably and wait until the current turn
-   * is safely idle; a crewmate already idle answers at once.
+   * is safely idle; a helper already idle answers at once.
    */
   waitForTurnEnd(intent: PendingSettleIntent): Promise<TurnEndWait> {
     if (!working(this.host, this.taskId)) return Promise.resolve({ ended: true });

@@ -12,7 +12,7 @@ import type { RepoRegistry } from "./workspace/repoRegistry";
 /**
  * Home wiring for the card notifiers: Notification Center while the window is
  * not front (P2), and each paired phone that asked through HeyGM's relay
- * once nobody is at a computer showing this first mate (docs/phone-push.md).
+ * once nobody is at a computer showing this GM (docs/phone-push.md).
  * The card/feed split is the noise filter, so feed lines never notify, and
  * e2e windows stay hidden and unfocused.
  */
@@ -52,7 +52,7 @@ export function startHomeNotifier({
     ...(remoteAccessSignal ? { remoteAccessSignal } : {}),
     board,
     homeName,
-    // The words' typed facts (INF-5030's plan): the task's project, its title
+    // The words' typed facts (a plan): the task's project, its title
     // when the card shows its saved change story, and an author's answer.
     facts: (card, kind) => {
       const task = card.taskId ? tasks.get(card.taskId) : undefined;

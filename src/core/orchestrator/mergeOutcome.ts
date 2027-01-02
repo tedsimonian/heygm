@@ -6,7 +6,7 @@ import type { SignInFact } from "./changeContext";
 import type { MergeIssuer } from "./mergeIssuerWords";
 
 /**
- * A merge or close outcome. `text` is the tool text the Firstmate reads;
+ * A merge or close outcome. `text` is the tool text the GM reads;
  * `problem`, when set, is the raw failure it quotes (the host's or the
  * network's words), so a feed line can say what it means through
  * `plainProblem` while the raw words stay on the record; `plain`, when set,
@@ -33,8 +33,8 @@ export type PrOutcome = {
   /** The merge was refused because current readiness was not established (no sign-in or forge failure). */
   notGreen?: boolean;
   /**
-   * Why a guarded merge stopped, as a typed fact (FI3-304): the settle path
-   * keeps or ends the captain's approval on it, never on the words.
+   * Why a guarded merge stopped, as a typed fact: the settle path
+   * keeps or ends the person's approval on it, never on the words.
    */
   stop?: MergeStop;
   refusal?: SettleRefusal;
@@ -49,7 +49,7 @@ export type PrOutcome = {
   receipt?: MergeResult;
   /**
    * A merge's line in Activity: the result without its address or closing
-   * period ("Merged #709 on GitHub", INF-1845).
+   * period ("Merged #709 on GitHub").
    */
   line?: string;
   /** The merge's line as a fact, worded where it is shown; `line` is its English (docs/i18n.md, "Saved facts"). */
@@ -61,7 +61,7 @@ export type PrOutcome = {
    */
   signIn?: SignInFact;
   /**
-   * On a stop for GitHub's branch rules (INF-4360): whether this sign-in may
+   * On a stop for GitHub's branch rules: whether this sign-in may
    * skip every rule set holding the merge, with squash allowed, read once
    * with the reading a merge past the rules makes - the rules it would skip,
    * or the host's words on why it may not. Absent when that reading could
@@ -83,7 +83,7 @@ export type PrOutcome = {
 };
 
 /**
- * Why a merge under the captain's kept approval stopped (FI3-304):
+ * Why a merge under the person's kept approval stopped:
  * `conflict` / `behind` need the change brought up to date; `moved` is a
  * head the approval does not cover; `checks` the checks on the head;
  * `protected` GitHub's branch rules; `computing` GitHub not knowing yet;
@@ -91,8 +91,8 @@ export type PrOutcome = {
  * different pull request for the branch; `withdrawn` the approval ended
  * before the request went out; `sign-in` the app's sign-in; `transient` a
  * hiccup before anything was sent; `outcome` a request whose answer never
- * came and whose result could not be read back; `guidance` the captain's
- * newer words still wait for the crewmate's declaration (FI3-662);
+ * came and whose result could not be read back; `guidance` the person's
+ * newer words still wait for the helper's declaration;
  * `refused` a cause that needs fixing before merging can proceed.
  */
 export type MergeStop =
@@ -120,12 +120,12 @@ export type MergeStop =
   | "host-queue"
   /** The host removed the change from its own merge queue without merging it. */
   | "host-removed"
-  /** The review's questions wait on the captain's answers (INF-5396's audit, finding 2). */
+  /** The review's questions wait on the person's answers (an earlier task's audit, finding 2). */
   | "questions"
   | "refused";
 
 /**
- * What a merge under the captain's kept approval holds to (FI3-304): the one
+ * What a merge under the person's kept approval holds to: the one
  * head and pull request it covers, whether the host runs it unattended
  * (GitHub must say the change may merge before anything is sent), and the
  * last look right before the request goes out - a refusal there stops it.
@@ -143,7 +143,7 @@ export type MergeGuard = {
   issuer?: MergeIssuer;
   head: string;
   /**
-   * The captain's kept approval this merge runs under, by its id: the crew's
+   * The person's kept approval this merge runs under, by its id: the studio's
    * review draft is marked ready at most once under it (docs/forge.md, "A
    * project whose merges need a review").
    */
@@ -159,8 +159,8 @@ export type MergeGuard = {
    * This version already went to the host's own merge queue under this
    * approval: its place there is read before anything is sent. `removed`
    * says a read found the host took it out of the queue; `answered` is its
-   * crewmate's answer to that removal, which sends that version once more;
-   * without one only the captain's own click does.
+   * helper's answer to that removal, which sends that version once more;
+   * without one only the person's own click does.
    */
   handed?: () => { answered: boolean; removed: boolean } | undefined;
   /**
@@ -186,11 +186,11 @@ export function reasonOf(plainSaid: SaidPart): { plain: string; plainSaid: SaidP
   return { plain: englishOf(plainSaid), plainSaid };
 }
 
-/** A merge the captain's newer words hold (`MergeGuard.held`), which its crewmate has not answered yet. */
+/** A merge the person's newer words hold (`MergeGuard.held`), which its helper has not answered yet. */
 export function guidanceOutcome(held: string): PrOutcome {
   return {
     ok: false,
-    // i18n-exempt: served to the crewmate in the merge answer, stays English
+    // i18n-exempt: served to the helper in the merge answer, stays English
     text: `Cannot merge yet: ${held}.`,
     plainSaid: saidPart("settleHoldGuidance"),
     stop: "guidance",
@@ -202,7 +202,7 @@ export function withdrawnOutcome(why: string | SettleRefusal): PrOutcome {
   return {
     ok: false,
     stop: "withdrawn",
-    // i18n-exempt: served to the first mate in the merge answer, stays English
+    // i18n-exempt: served to the GM in the merge answer, stays English
     text: `Cannot merge: ${message}${message.endsWith(".") ? "" : "."}`,
     ...(typeof why === "string" ? {} : { refusal: why }),
   };

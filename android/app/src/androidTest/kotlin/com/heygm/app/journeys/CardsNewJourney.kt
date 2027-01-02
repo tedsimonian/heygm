@@ -7,10 +7,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The `cards-new` part (scripts/android-test-plan.ts), what the iPhone's `testNewCardsWalk` checks. INF-7399, from a
+ * The `cards-new` part (scripts/android-test-plan.ts), what the iPhone's `testNewCardsWalk` checks. From a
  * report of a phone whose "N new" went round its new cards without end, skipping some, with its count never falling.
  *
- * Data: four new first mate cards on an emptied stack (`new-cards-fixture`), put up three times. Completion: with the
+ * Data: four new GM cards on an emptied stack (`new-cards-fixture`), put up three times. Completion: with the
  * computer taking each sighting, three presses show the other three cards in order as the count falls to none; with the
  * computer refusing every sighting (`refuse-seen`), three presses show each of the other three once, and then "N new"
  * goes away rather than going round; once the computer takes sightings again and the phone is back in its reach, the
@@ -50,7 +50,7 @@ class CardsNewJourney : CardLayoutJourney() {
         waitForSeen(refused.toSet(), "Back in reach, the phone sent each refused sighting again")
         picture("cards-new-sent-again")
 
-        // The captain's pick on the review: a card passed before its body drew was never read, so once N new has shown
+        // The person's pick on the review: a card passed before its body drew was never read, so once N new has shown
         // every new card it comes back to that one, then goes away.
         val passed = newCards(round = 3, slowFirst = true)
         pressNew(passed, listOf("3 new", "2 new", "1 new"))

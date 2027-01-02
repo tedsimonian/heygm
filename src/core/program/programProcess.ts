@@ -2,7 +2,7 @@ import { createContext, Script } from "node:vm";
 import type { ProgramChildMessage, ProgramOp, ProgramParentMessage } from "./programProtocol";
 
 /**
- * The program process's entry (INF-799 piece 2, docs/programs.md "The
+ * The program process's entry (docs/programs.md "The
  * runner"): one process for one running program. The script is plain
  * JavaScript, evaluated by Node's own engine in a fresh realm whose only
  * names beyond the language are the host functions - task(), ask(), log(),

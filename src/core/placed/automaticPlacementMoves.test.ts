@@ -5,8 +5,8 @@ import { seedTask } from "../tasks/seedTask";
 import { computerChooser } from "./computerChoice";
 
 /**
- * INF-16603's plan, part 3: waiting work moves only "to a computer that may
- * take it". The standing directions say which computer may, and the captain's
+ * A plan, part 3: waiting work moves only "to a computer that may
+ * take it". The standing directions say which computer may, and the person's
  * words on that plan are that "either Jev or chat models can make decisions",
  * so a move asks the question a start asks, of whichever model answers, and
  * an unsure or failed answer moves nothing while a direction applies.

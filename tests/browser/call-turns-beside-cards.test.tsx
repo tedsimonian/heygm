@@ -20,17 +20,17 @@ const WIDE = { width: 2400, height: 1000 };
 
 test("in three columns a call's words stand in the conversation, and above the message box beside its Cards view", async () => {
   const seeded = await seededHome({ titles: ["Merge the login fix"] });
-  const prefs = seeded["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = seeded["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const home = subscribed({
     ...seeded,
-    "inf:shell:preferences": {
+    "gm:shell:preferences": {
       ...prefs,
       appearance: { ...prefs.appearance, sideBySideViews: true },
     },
   });
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  bridge.answer("inf:conversation:thread", { rounds: [], more: false });
+  bridge.answer("gm:conversation:thread", { rounds: [], more: false });
   await page.viewport(WIDE.width, WIDE.height);
   await follow(bridge);
   const view = (name: string) => page.getByRole("radio", { name, exact: true });
@@ -38,7 +38,7 @@ test("in three columns a call's words stand in the conversation, and above the m
   await stageAtRest();
 
   const said = "How is the board?";
-  bridge.push("inf:call:shared", shared(turnOf({ words: [words(said)] })));
+  bridge.push("gm:call:shared", shared(turnOf({ words: [words(said)] })));
   await expect.poll(() => find("[data-conversation-you]")?.textContent).toBe(said);
   expect(find("[data-last-turn]"), "never drawn twice").toBeNull();
 

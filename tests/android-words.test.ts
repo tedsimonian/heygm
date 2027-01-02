@@ -7,8 +7,8 @@ import {
   androidWordsReach,
 } from "../scripts/android-words.ts";
 
-// Fix 4 of the Dec 22 phone check waste review (the captain's "Android gets the words reach iPhone has"): a regenerated
-// Android words file reaches only what each file calling a changed message reaches, as INF-6223's answer has the iPhone
+// Fix 4 of the Dec 22 phone check waste review (the person's "Android gets the words reach iPhone has"): a regenerated
+// Android words file reaches only what each file calling a changed message reaches, as an answer has the iPhone
 // chooser read its own. Each case is a real change to main, its two generated files kept only on their changed lines
 // (the messages file with its header and closing line), and its sources a real Kotlin file of that version.
 
@@ -78,7 +78,7 @@ describe("a regenerated Android words file", () => {
   });
 
   it("follows a function reference to a message, and still reaches no part for one the file never names", () => {
-    // INF-17295: PhoneTaskFacts.kt hands each checks count over as PhoneMessages::name, which gave every words change
+    // PhoneTaskFacts.kt hands each checks count over as PhoneMessages::name, which gave every words change
     // every part. It never names the sample photo card's title.
     const facts = "android/kit/src/main/kotlin/com/heygm/kit/PhoneTaskFacts.kt";
     const sources = new Map([[facts, readFileSync(facts, "utf8")]]);
@@ -118,7 +118,7 @@ describe("a regenerated Android words file", () => {
 // iPhone chooser's recorded host changes, read at the Android copy's path.
 describe("a regenerated Android card host", () => {
   const ios = JSON.parse(
-    readFileSync("tests/fixtures/phone-changes/inf-6223-words.json", "utf8"),
+    readFileSync("tests/fixtures/phone-changes/hgm-6223-words.json", "utf8"),
   ) as {
     texts: Record<string, string>;
     cases: Record<string, Recorded>;

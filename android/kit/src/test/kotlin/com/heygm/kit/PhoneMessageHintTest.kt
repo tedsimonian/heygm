@@ -5,20 +5,20 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * INF-11896: a message sent while a card is on Home names that card as `visibleCardId`; INF-13064: one sent while a
+ * A message sent while a card is on Home names that card as `visibleCardId`; an earlier task: one sent while a
  * task's record shows beside Home names that task as `taskId` instead. Both as the iPhone's
  * `testMessageContextFollowsTheShownEntry` reads its `PhoneMessageContext.fields`.
  */
 class PhoneMessageHintTest {
     private fun card(id: String, title: String, ending: Map<String, String>? = null) = PhoneCard.read(json(mapOf(
-        "id" to id, "title" to title, "author" to "firstmate", "meta" to "firstmate", "body" to "<p>$title?</p>",
+        "id" to id, "title" to title, "author" to "gm", "meta" to "gm", "body" to "<p>$title?</p>",
         "actions" to listOf(mapOf("id" to "yes", "label" to "Move them", "default" to true)), "ending" to ending,
     )))
 
-    private val hero = card("card-fm-phone-hero", "Move harbour-tides into harbour-charts")
+    private val hero = card("card-gm-phone-hero", "Move harbour-tides into harbour-charts")
 
     @Test fun theComputersCardOnHomeIsNamed() {
-        assertEquals(mapOf("visibleCardId" to "card-fm-phone-hero"), PhoneMessageHint.fields(hero, record = null))
+        assertEquals(mapOf("visibleCardId" to "card-gm-phone-hero"), PhoneMessageHint.fields(hero, record = null))
     }
 
     @Test fun noCardOnHomeNamesNone() {
@@ -38,7 +38,7 @@ class PhoneMessageHintTest {
     }
 
     @Test fun aPastCardIsNotTheCardInView() {
-        val answered = card("card-fm-phone-hero", "Move harbour-tides into harbour-charts", mapOf("how" to "chose", "actionId" to "yes"))
+        val answered = card("card-gm-phone-hero", "Move harbour-tides into harbour-charts", mapOf("how" to "chose", "actionId" to "yes"))
         assertEquals(emptyMap<String, String>(), PhoneMessageHint.fields(answered, record = null))
     }
 }

@@ -38,8 +38,8 @@ import { expectNoCard, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-5192, the captain's "adding bitbucket as another forge integration
- * just like github and gitlab": the captain signs in to Bitbucket Cloud
+ * The person's "adding bitbucket as another forge integration
+ * just like github and gitlab": the person signs in to Bitbucket Cloud
  * with an API token through real Settings and HTTP, sees a refused token
  * kept nowhere, lists the projects of its workspaces and clones one with
  * real git, adds a project the listing could not reach by its link, then
@@ -47,9 +47,9 @@ import { pressKey } from "./windowKeys";
  * throwaway state against a local stand-in.
  */
 test("signs in to Bitbucket with an API token, refuses a bad one, clones a listed project and an unlisted one by its link, and signs in again once the token is revoked", async () => {
-  const home = scratchDir("fm-bitbucket-home-");
-  const userDataDir = scratchDir("fm-bitbucket-data-");
-  const sources = scratchDir("fm-bitbucket-source-");
+  const home = scratchDir("gm-bitbucket-home-");
+  const userDataDir = scratchDir("gm-bitbucket-data-");
+  const sources = scratchDir("gm-bitbucket-source-");
   const gitProject = (name: string) => {
     const path = join(sources, name);
     execFileSync("git", ["init", "-q", "-b", "main", path]);
@@ -111,7 +111,7 @@ test("signs in to Bitbucket with an API token, refuses a bad one, clones a liste
     // Opening the token page is a recorded browser open, not a real sign-in.
     await launched.app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
@@ -128,7 +128,7 @@ test("signs in to Bitbucket with an API token, refuses a bad one, clones a liste
     );
     await expect
       .poll(() =>
-        launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []),
+        launched.app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []),
       )
       .toEqual([forgeKeyPage("bitbucket", "bitbucket.org")]);
     if (evidence) await regionShot(form, join(evidence, "key-form-after.png"));

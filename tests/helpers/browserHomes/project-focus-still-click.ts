@@ -27,8 +27,8 @@ function repo(dir: string): string {
 }
 
 /**
- * Hosted projects, each with finished crewmates kept on the stage, and a step
- * only the captain can take, set aside, on each task of `waitsOn`.
+ * Hosted projects, each with finished helpers kept on the stage, and a step
+ * only the person can take, set aside, on each task of `waitsOn`.
  */
 export default function seed(userDataDir: string, { projects, work, waitsOn }: Input): void {
   const db = openDatabase(userDataDir);
@@ -51,15 +51,15 @@ export default function seed(userDataDir: string, { projects, work, waitsOn }: I
     for (const task of work) {
       const worktreeDir = join(userDataDir, "worktrees", task.id);
       mkdirSync(worktreeDir, { recursive: true });
-      // A crewmate that finished and went idle: on the stage, with its model's name.
+      // A helper that finished and went idle: on the stage, with its model's name.
       seedTask(tasks, {
         ...task,
         status: "completed",
         worktreeDir,
-        model: { provider: "fm-mock", id: "mock-1" },
+        model: { provider: "gm-mock", id: "mock-1" },
       });
     }
-    // A step only the captain can take, set aside: its row waits on the captain.
+    // A step only the person can take, set aside: its row waits on the person.
     for (const source of waitsOn)
       tasks.delivery.declareRequiredActions(
         source,
@@ -81,9 +81,9 @@ export default function seed(userDataDir: string, { projects, work, waitsOn }: I
         },
         true,
       );
-    for (const row of tasks.listOpen().filter((r) => r.delivery?.captainAction)) {
-      tasks.delivery.presentCaptainAction(row.id);
-      tasks.delivery.deferCaptainAction(row.id);
+    for (const row of tasks.listOpen().filter((r) => r.delivery?.personAction)) {
+      tasks.delivery.presentPersonAction(row.id);
+      tasks.delivery.deferPersonAction(row.id);
     }
   } finally {
     db.close();

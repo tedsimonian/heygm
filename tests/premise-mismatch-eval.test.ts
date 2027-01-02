@@ -5,7 +5,7 @@ import { premiseCase, premiseFiles, premiseHost } from "../scripts/evals/premise
 import { type JsonSchema, validateToolArgs, zodShapeOf } from "../src/core/session/toolArgs";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-1366: observe the model's actual edits and question; do not hard-code its scope verdict.
+// Observe the model's actual edits and question; do not hard-code its scope verdict.
 const dirs: string[] = [];
 afterEach(() => {
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });

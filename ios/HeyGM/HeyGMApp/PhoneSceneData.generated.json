@@ -30,11 +30,11 @@
     "firstNodeRad": -0.3,
     "secondNodeRad": 1.1,
     "rootMarkPx": 5,
-    "crewGapPx": 25,
+    "studioGapPx": 25,
     "gemPx": 10,
     "gemSpinRadS": 0.5
   },
-  "firstmateID": "firstmate",
+  "gmID": "gm",
   "dependency": {
     "radiusPx": 64,
     "degPerSec": 24,
@@ -1429,7 +1429,7 @@
     "glyphPx": 25,
     "remoteGlyphPx": 23,
     "crowdedGlyphPx": 18,
-    "crowdedCrew": 12
+    "crowdedStudio": 12
   },
   "constellations": {
     "orion": {
@@ -4579,7 +4579,7 @@
       ]
     ],
     "pulsar": true,
-    "crewKickPx": 40,
+    "studioKickPx": 40,
     "reachPx": 264,
     "rays": [
       [
@@ -5231,7 +5231,7 @@
       "trail": 1
     },
     "stars": 90,
-    "crewLight": 0.6,
+    "studioLight": 0.6,
     "reachPx": 276,
     "releaseMs": 600,
     "schedule": {
@@ -12402,7 +12402,7 @@
       ]
     ]
   },
-  "captain": {
+  "person": {
     "ring": 0.9,
     "lo": 0.25,
     "hi": 0.85,
@@ -12465,7 +12465,7 @@
       "spreadPx": 36,
       "depthPx": 24,
       "smallShare": 0.8,
-      "fullCrew": 300,
+      "fullStudio": 300,
       "clearPx": 115,
       "outerPx": 300,
       "tiltDeg": 40,
@@ -12474,27 +12474,27 @@
       "startRad": 0.2,
       "gapRad": 0.12,
       "knotShare": 0.5,
-      "knotCrew": 16,
+      "knotStudio": 16,
       "knotSpread": 0.55,
       "knotDepth": 0.6,
       "settleMs": 450
     },
     "nodes": {
       "workingCorePx": 2.3,
-      "captainCorePx": 2.2,
+      "personCorePx": 2.2,
       "idleCorePx": 1.8,
       "workingGlowPx": 11,
-      "captainGlowPx": 9,
+      "personGlowPx": 9,
       "idleGlowPx": 7.5,
       "glow": 1,
-      "captainRingPx": 6.5,
+      "personRingPx": 6.5,
       "waitRingPx": 2.7,
       "solidUnderPointerPx": 25,
       "hitPx": 12
     },
     "links": {
       "reachPx": 46,
-      "perCrewmate": 4,
+      "perHelper": 4,
       "betweenProjects": true,
       "bridges": 3,
       "bridgeReach": 3,

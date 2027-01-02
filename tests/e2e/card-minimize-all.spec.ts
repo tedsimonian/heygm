@@ -14,11 +14,11 @@ import { boardCard, boardsOnStage } from "./taskBoard";
 import { focusOn, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
- * INF-4002, the captain's ask "do we have a keybind to minimize all cards?"
+ * The person's ask "do we have a keybind to minimize all cards?"
  * and their answers to its plan: one key both ways (⌥⇧⌘M puts every card
  * aside, and on an empty stage brings them all back), and a ⌥-click on a
  * card's minus that does the same, its label saying so while ⌥ is held.
- * Data: a first mate decision with a picked answer and a first mate note in
+ * Data: a GM decision with a picked answer and a GM note in
  * a private home, with the task board open in front of them. Signal: the
  * stage's entries, the saved cards' put-aside state, the main message's
  * focus and words, and the picked answer. Hidden Electron with the mock
@@ -45,8 +45,8 @@ test("⌥⇧⌘M puts every card aside in one press and brings them back on an e
     const store = new CardStore(db);
     store.upsert({
       id: "launch-choice",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       title: DECISION,
       priority: 20,
       status: "ready",
@@ -56,8 +56,8 @@ test("⌥⇧⌘M puts every card aside in one press and brings them back on an e
     });
     store.upsert({
       id: "launch-note",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       title: NOTE,
       priority: 20,
       status: "ready",

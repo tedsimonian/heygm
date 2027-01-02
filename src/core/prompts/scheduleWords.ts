@@ -1,7 +1,7 @@
 /**
- * Where to send a rule that should hear sooner than a clock allows. The first
- * mate reads it in its schedules guide before a schedule_prompt call
- * (`firstmateGuides.ts`), and the refusal of an interval under the floor
+ * Where to send a rule that should hear sooner than a clock allows. The
+ * GM reads it in its schedules guide before a schedule_prompt call
+ * (`gmGuides.ts`), and the refusal of an interval under the floor
  * carries it to a call made without that read (`scheduleTools.ts`). One copy
  * serves both, so they never drift.
  */

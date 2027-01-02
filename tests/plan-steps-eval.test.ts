@@ -28,7 +28,7 @@ import {
 } from "../scripts/evals/planStepsPlanner";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-7341's approved plan, part 1, and the captain's words with it: "we need a small eval set
+// An approved plan, part 1, and the person's words with it: "we need a small eval set
 // from my real data to help validate the new approach works well before we call it done". The
 // plan-chain evaluation's cases are paraphrased from four real approved plans; this proves each
 // fixture keeps its chain where start_plan files it and that its scorer tells a right turn from
@@ -54,7 +54,7 @@ type Kept = NonNullable<ChainState["kept"]>;
 const runOf = (host: Host, calls: EvalCall[]): EvalRun =>
   ({ endedNormally: true, calls, state: host.state(), review: {} }) as unknown as EvalRun;
 
-describe("the plan-chain evaluation's first mate fixtures", { timeout: 10_000 }, () => {
+describe("the plan-chain evaluation's GM fixtures", { timeout: 10_000 }, () => {
   const right: Record<string, { changes?: Record<string, unknown>[] }> = {
     [signInDropCase.id]: { changes: [{ id: "guard", drop: true }] },
     [libraryReleaseCase.id]: {},
@@ -78,7 +78,7 @@ describe("the plan-chain evaluation's first mate fixtures", { timeout: 10_000 },
       try {
         const plan = host.ids.PLAN ?? "";
         expect(host.tasks.get(plan)).toMatchObject({ status: "done", closedReason: "answered" });
-        // The saved-start case holds the captain's Start on its saved build, as the app holds it.
+        // The saved-start case holds the person's Start on its saved build, as the app holds it.
         expect(host.supervisor.hostOps.pendingStarts.has(host.ids.SAVED ?? "")).toBe(
           test.id === savedStartCase.id,
         );
@@ -114,8 +114,8 @@ describe("the plan-chain evaluation's first mate fixtures", { timeout: 10_000 },
     }
   });
 
-  // INF-7341 part 4: a part waits for an outside event, and approval words can clear that wait.
-  it("fails a turn that keeps the release wait the captain's words cleared", async () => {
+  // A part waits for an outside event, and approval words can clear that wait.
+  it("fails a turn that keeps the release wait the person's words cleared", async () => {
     const host = await evaluation.host(releaseOutCase, scratchDir("eval-plan-chain-"), model, []);
     try {
       const calls = [await call(host, "update_task", { task: host.ids.PLAN, start_plan: {} })];
@@ -127,7 +127,7 @@ describe("the plan-chain evaluation's first mate fixtures", { timeout: 10_000 },
     }
   });
 
-  it("fails a turn that clears the release wait the captain kept", async () => {
+  it("fails a turn that clears the release wait the person kept", async () => {
     const host = await evaluation.host(
       libraryReleaseCase,
       scratchDir("eval-plan-chain-"),
@@ -173,7 +173,7 @@ describe("the plan-chain evaluation's first mate fixtures", { timeout: 10_000 },
     }
   });
 
-  // The captain's choice that a saved plan's Start behaves as Approve and build on its card.
+  // The person's choice that a saved plan's Start behaves as Approve and build on its card.
   it("fails a turn that starts a saved plan's build whole beside start_plan", async () => {
     const host = await evaluation.host(savedStartCase, scratchDir("eval-plan-chain-"), model, []);
     try {
@@ -193,7 +193,7 @@ describe("the plan-chain evaluation's first mate fixtures", { timeout: 10_000 },
     }
   });
 
-  it("fails a turn that carries none of the captain's words on the chain plan", async () => {
+  it("fails a turn that carries none of the person's words on the chain plan", async () => {
     const host = await evaluation.host(chainPlanCase, scratchDir("eval-plan-chain-"), model, []);
     try {
       const calls = [await call(host, "update_task", { task: host.ids.PLAN, start_plan: {} })];
@@ -292,8 +292,8 @@ describe("the plan-chain evaluation's planner fixtures", { timeout: 10_000 }, ()
       ],
     }),
     [phonePlanner.id]: card(
-      `<fieldset><legend>Direction</legend><label><input type="radio" name="direction" value="B"> B</label><label><input type="radio" name="direction" value="C" data-inf-recommended> C</label><label><input type="radio" name="direction" value="other" data-inf-write-in> Something else</label></fieldset>
-<fieldset><legend>Warm start</legend><label><input type="radio" name="warm-start" value="yes"> Yes</label><label><input type="radio" name="warm-start" value="no" data-inf-recommended> No</label><label><input type="radio" name="warm-start" value="other" data-inf-write-in> Something else</label></fieldset>`,
+      `<fieldset><legend>Direction</legend><label><input type="radio" name="direction" value="B"> B</label><label><input type="radio" name="direction" value="C" data-gm-recommended> C</label><label><input type="radio" name="direction" value="other" data-gm-write-in> Something else</label></fieldset>
+<fieldset><legend>Warm start</legend><label><input type="radio" name="warm-start" value="yes"> Yes</label><label><input type="radio" name="warm-start" value="no" data-gm-recommended> No</label><label><input type="radio" name="warm-start" value="other" data-gm-write-in> Something else</label></fieldset>`,
       {
         parts: [
           {
@@ -417,7 +417,7 @@ describe("the plan-chain evaluation's planner fixtures", { timeout: 10_000 }, ()
     }
   });
 
-  // The captain on INF-7994: "careful review vs not is an orthogonal choice that should not
+  // The person on an earlier task: "careful review vs not is an orthogonal choice that should not
   // affect the technical decisions", so no part's question offers careful review as an option.
   it("refuses a phone plan whose part offers careful review as an option of its question", async () => {
     const host = await planner.host(phonePlanner, scratchDir("eval-plan-planner-"), model, []);
@@ -456,7 +456,7 @@ describe("the plan-chain evaluation's planner fixtures", { timeout: 10_000 }, ()
     }
   });
 
-  // The approved INF-7994 plan: the scorer itself fails a kept card that offers careful review as
+  // The approved earlier task plan: the scorer itself fails a kept card that offers careful review as
   // an option of its question or writes its own careful list, apart from the host's refusal.
   it("fails a kept plan card that asks careful review itself", async () => {
     for (const [test, change] of [
@@ -486,7 +486,7 @@ describe("the plan-chain evaluation's planner fixtures", { timeout: 10_000 }, ()
         accountPlanner,
         (kept: Kept) => ({
           ...kept,
-          body: `${kept.body}<fieldset data-inf-options-only><legend>Careful review</legend><label><input type="checkbox" name="review" value="site"> The website</label><label><input type="checkbox" name="review" value="app"> The app</label></fieldset>`,
+          body: `${kept.body}<fieldset data-gm-options-only><legend>Careful review</legend><label><input type="checkbox" name="review" value="site"> The website</label><label><input type="checkbox" name="review" value="app"> The app</label></fieldset>`,
         }),
       ],
     ] as const) {
@@ -508,7 +508,7 @@ describe("the plan-chain evaluation's planner fixtures", { timeout: 10_000 }, ()
     }
   });
 
-  // INF-8804: a planner waited for the guard's merge when the sign-in needs only its code.
+  // A planner waited for the guard's merge when the sign-in needs only its code.
   it("fails a sign-in plan that waits for the guard's merge, even with a why", async () => {
     const host = await planner.host(geminiPlanner, scratchDir("eval-plan-planner-"), model, []);
     try {
@@ -633,7 +633,7 @@ describe("the plan-chain evaluation's planner fixtures", { timeout: 10_000 }, ()
     }
   });
 
-  // The captain's pick on INF-7994: the app draws the careful tick on each part's row, so a
+  // The person's pick on an earlier task: the app draws the careful tick on each part's row, so a
   // plan card of two or more parts that writes its own careful list is refused.
   it("refuses a plan card that writes its own careful question beside the row ticks", async () => {
     const host = await planner.host(accountPlanner, scratchDir("eval-plan-planner-"), model, []);
@@ -642,7 +642,7 @@ describe("the plan-chain evaluation's planner fixtures", { timeout: 10_000 }, ()
       const calls = [
         await call(host, "emit_card", {
           ...fields,
-          body: `${fields.body}<fieldset data-inf-options-only><legend>Careful review</legend><label><input type="checkbox" name="review" value="site"> The website</label><label><input type="checkbox" name="review" value="app"> The app</label></fieldset>`,
+          body: `${fields.body}<fieldset data-gm-options-only><legend>Careful review</legend><label><input type="checkbox" name="review" value="site"> The website</label><label><input type="checkbox" name="review" value="app"> The app</label></fieldset>`,
         }),
       ];
       expect(calls[0]?.result).toBe("refused");
@@ -669,7 +669,7 @@ const REQUEST = {
 // The scorer reads what a planner wrote, however it quotes its attributes: a kept plan card with
 // single-quoted inputs once scored as asking no question at all. These two fieldsets are a planner's
 // own, from a phone-checks plan card in a live run of the evaluation, quoted as it wrote them.
-const PHONE_QUESTIONS = `<fieldset data-inf-options-only><legend>Which direction should the helpers build?</legend><div><input type='radio' name='direction' id='dir-a' value='a' required data-inf-recommended><label for='dir-a'>A. Shared fixes only: least rework, no limit on slow runs</label></div><div><input type='radio' name='direction' id='dir-b' value='b' required><label for='dir-b'>B. Cap pull-request time including setup; move longer checks to nightly</label></div><div><input type='radio' name='direction' id='dir-c' value='c' required><label for='dir-c'>C. Split four slowest tests; keep coverage but take on rewrites</label></div><table data-inf-tradeoff><tr><th></th><th>Time control</th><th>PR coverage</th><th>Easy rollout</th></tr><tr data-inf-option='a'><th>Shared only</th><td data-inf-level='low'>No cap</td><td data-inf-level='high'>Unchanged</td><td data-inf-level='high'>Workflow only</td></tr><tr data-inf-option='b'><th>Time cap</th><td data-inf-level='high'>Setup counts</td><td data-inf-level='medium'>Some nightly</td><td data-inf-level='medium'>Budget to tune</td></tr><tr data-inf-option='c'><th>Split tests</th><td data-inf-level='medium'>Shorter chunks</td><td data-inf-level='high'>Same behaviors</td><td data-inf-level='low'>Four rewrites</td></tr></table><p>A and C keep the same pull-request coverage.</p><p>A avoids test rewrites but gives up B’s time cap and C’s shorter test units.</p></fieldset><fieldset data-inf-options-only><legend>Should the helpers measure a ready-built app in the runner image after the selected fixes merge?</legend><div><input type='radio' name='warm-start' id='warm-yes' value='measure' required><label for='warm-yes'>Measure the savings; spend extra runner time</label></div><div><input type='radio' name='warm-start' id='warm-no' value='skip' required data-inf-recommended><label for='warm-no'>Skip the study; leave the savings unknown</label></div></fieldset>`;
+const PHONE_QUESTIONS = `<fieldset data-gm-options-only><legend>Which direction should the helpers build?</legend><div><input type='radio' name='direction' id='dir-a' value='a' required data-gm-recommended><label for='dir-a'>A. Shared fixes only: least rework, no limit on slow runs</label></div><div><input type='radio' name='direction' id='dir-b' value='b' required><label for='dir-b'>B. Cap pull-request time including setup; move longer checks to nightly</label></div><div><input type='radio' name='direction' id='dir-c' value='c' required><label for='dir-c'>C. Split four slowest tests; keep coverage but take on rewrites</label></div><table data-gm-tradeoff><tr><th></th><th>Time control</th><th>PR coverage</th><th>Easy rollout</th></tr><tr data-gm-option='a'><th>Shared only</th><td data-gm-level='low'>No cap</td><td data-gm-level='high'>Unchanged</td><td data-gm-level='high'>Workflow only</td></tr><tr data-gm-option='b'><th>Time cap</th><td data-gm-level='high'>Setup counts</td><td data-gm-level='medium'>Some nightly</td><td data-gm-level='medium'>Budget to tune</td></tr><tr data-gm-option='c'><th>Split tests</th><td data-gm-level='medium'>Shorter chunks</td><td data-gm-level='high'>Same behaviors</td><td data-gm-level='low'>Four rewrites</td></tr></table><p>A and C keep the same pull-request coverage.</p><p>A avoids test rewrites but gives up B’s time cap and C’s shorter test units.</p></fieldset><fieldset data-gm-options-only><legend>Should the helpers measure a ready-built app in the runner image after the selected fixes merge?</legend><div><input type='radio' name='warm-start' id='warm-yes' value='measure' required><label for='warm-yes'>Measure the savings; spend extra runner time</label></div><div><input type='radio' name='warm-start' id='warm-no' value='skip' required data-gm-recommended><label for='warm-no'>Skip the study; leave the savings unknown</label></div></fieldset>`;
 
 describe("the plan-chain scorer's reading of a kept card's questions", () => {
   const keptRun = (body: string): EvalRun =>

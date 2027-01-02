@@ -1,4 +1,4 @@
-/** INF-1888: a failed card wait can be a simulator WebContent launch delay.
+/** A failed card wait can be a simulator WebContent launch delay.
  * Keep Apple's own launch readings, not a guessed cause or another readiness
  * gate. A missing completion is unknown: the live stream can drop readings.
  * The part supplies only its owned simulator's live and kept logs.

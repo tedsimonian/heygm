@@ -26,7 +26,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * INF-11841: a Tasks list resting at its top stays there when rows arrive above what it shows, as the iPhone's list does,
+ * A Tasks list resting at its top stays there when rows arrive above what it shows, as the iPhone's list does,
  * so new work lands in view. An emulator run saw the list jump to its end instead once 20 Working tasks and a family
  * arrived above folded Backlog and Done. A list the person scrolled away from its top keeps the rows it showed. The
  * window is the emulator journeys' phone.
@@ -47,14 +47,14 @@ class TasksListTopTest : PhoneScreenFixture() {
     private fun arrived(count: Int, from: Int = 0): List<JsonElement> {
         val running = board["tasks"].list.first { it["activity"].text == "running" && it["parentId"].text == null && it["waitingCardId"].text == null }
         return (from until from + count).map { n ->
-            JsonObject(running.jsonObject + mapOf("id" to JsonPrimitive("t-arrived-$n"), "key" to JsonPrimitive("INF-9${"%03d".format(n)}"),
+            JsonObject(running.jsonObject + mapOf("id" to JsonPrimitive("t-arrived-$n"), "key" to JsonPrimitive("HGM-9${"%03d".format(n)}"),
                 "title" to JsonPrimitive("Arrived task $n"), "children" to JsonObject(mapOf("total" to JsonPrimitive(0), "closed" to JsonPrimitive(0)))))
         }
     }
 
     private fun push(computer: StandInComputer, next: JsonElement) {
         seq += 1
-        computer.frame("t" to "push", "seq" to seq, "channel" to "inf:tasks", "payload" to next)
+        computer.frame("t" to "push", "seq" to seq, "channel" to "gm:tasks", "payload" to next)
     }
 
     /** The test tag of the first item the list draws, which sits at its top. */

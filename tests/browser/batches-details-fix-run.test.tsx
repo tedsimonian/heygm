@@ -8,7 +8,7 @@ vi.mock("../../resources/runbooks/batches/panel/panel.css", () => ({ default: ""
 
 /**
  * The Batches panel's details card keeps naming a held batch's early run with its fix once that
- * run has a failure, and says how it stands (the captain's ask after INF-10855: "Keep the
+ * run has a failure, and says how it stands (the person's ask after an earlier task: "Keep the
  * checking-fix state visible even if the early run has a failure"). Before, the card dropped the
  * line at the run's first failed check, as `checkingFix` does.
  *
@@ -20,9 +20,9 @@ const NOW = Date.now();
 const ago = (minutes: number) => NOW - minutes * 60_000;
 const HELD = "f".repeat(40);
 const RUN = "9".repeat(40);
-const fix = { taskId: "t-rep", key: "INF-10806", title: "Repair" };
+const fix = { taskId: "t-rep", key: "HGM-10806", title: "Repair" };
 
-/** Batch #895 held, its early run with INF-10806's fix standing as `outcome` with these counts. */
+/** Batch #895 held, its early run with a fix standing as `outcome` with these counts. */
 function held(
   outcome: "running" | "failed" | "passed",
   checks: { passed: number; failed: number; running: number },
@@ -45,7 +45,7 @@ function held(
       hold: { reason: "checks", at: ago(97), checks: ["Browser tests (Linux)"], detail: null },
       queued: false,
       stale: false,
-      fixKeys: ["INF-10806"],
+      fixKeys: ["HGM-10806"],
       checks: { head: RUN, at: NOW, ...checks, failedNames: [] },
       repair: { ...fix, own: false, fixing: true },
       awaitsFix: false,
@@ -108,15 +108,15 @@ function mount() {
 test("the details card names the early run with a fix while it runs, after a failure and once it ends", () => {
   const draw = mount();
   expect(draw(held("running", { passed: 61, failed: 0, running: 22 }))).toBe(
-    "checks run with fix INF-10806 before its approval",
+    "checks run with fix HGM-10806 before its approval",
   );
   expect(draw(held("failed", { passed: 72, failed: 2, running: 9 }))).toBe(
-    "checks running with fix INF-10806 before its approval, some already failed",
+    "checks running with fix HGM-10806 before its approval, some already failed",
   );
   expect(draw(held("failed", { passed: 81, failed: 2, running: 0 }))).toBe(
-    "checks with fix INF-10806 failed before its approval",
+    "checks with fix HGM-10806 failed before its approval",
   );
   expect(draw(held("passed", { passed: 83, failed: 0, running: 0 }))).toBe(
-    "checks with fix INF-10806 passed before its approval",
+    "checks with fix HGM-10806 passed before its approval",
   );
 });

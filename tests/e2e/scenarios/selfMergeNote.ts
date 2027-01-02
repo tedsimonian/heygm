@@ -3,20 +3,19 @@ import { type ChatRequest, calledTool, messageText, toolResults } from "../provi
 import { preparedRevision, prepareMockStory } from "./changeStory";
 
 /**
- * INF-1219 direction A: a crewmate on a task that merges on its own. Its
+ * A helper on a task that merges on its own. Its
  * brief carries this marker; it commits, sends its branch up, prepares and
  * opens a saved story, reads its checks, and on green shows that story on
- * its merge card, as any task does (INF-2744), and reports. The app merges
- * from that card; nothing asks the first mate to.
+ * its merge card, as any task does, and reports. The app merges
+ * from that card; nothing asks the GM to.
  */
 export const SELF_MERGE_NOTE_PROMPT_MARKER = "open the meter fix to merge on its own";
 export const MOCK_SELF_MERGE_CHANGE_TITLE = "fix: the meter reads on time on its own";
 
 export const selfMergeNote: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(SELF_MERGE_NOTE_PROMPT_MARKER))
-      return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(SELF_MERGE_NOTE_PROMPT_MARKER)) return undefined;
     const messages = (JSON.parse(body) as ChatRequest).messages ?? [];
     const results = messages.flatMap(toolResults);
     const gitReading = [

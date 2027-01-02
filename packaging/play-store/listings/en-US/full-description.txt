@@ -1,9 +1,9 @@
-HeyGM for Android keeps you in touch with HeyGM on your computer, where a first mate and a crew of AI agents work on your projects with your own model subscriptions.
+HeyGM for Android keeps you in touch with HeyGM on your computer, where a GM and a studio of AI agents work on your projects with your own model subscriptions.
 
 From your phone you can:
-- Answer the cards your first mate puts in front of you: a choice, a plan to approve, a change to merge.
-- Send messages and photos to your first mate, and start, continue, steer or stop tasks.
-- See every task and what each crewmate is doing, and follow your computer's activity as it happens.
+- Answer the cards your GM puts in front of you: a choice, a plan to approve, a change to merge.
+- Send messages and photos to your GM, and start, continue, steer or stop tasks.
+- See every task and what each helper is doing, and follow your computer's activity as it happens.
 - Keep several computers, such as one at home and one at work, and switch between them.
 
 See what’s waiting on your home screen with the widget. Press and hold the app icon to send a message, check what’s waiting, or open a card. On tablets and foldables, keep your tasks and Home side by side when there’s room. On supported foldables, the layout can split at the fold.

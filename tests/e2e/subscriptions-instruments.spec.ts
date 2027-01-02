@@ -17,7 +17,7 @@ import { openSettingsPlace, settingsPanel } from "./settingsPlaces";
 import { pickByTyping, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
- * The Subscriptions tab in the Instruments direction (captain's pick from
+ * The Subscriptions tab in the Instruments direction (person's pick from
  * the prototype review, 2026-09-05), run against the review's own dataset:
  * ten accounts across the catalog, in every state the quota sensor can
  * produce - a combined-bound reading with a projected-exhaustion verdict,
@@ -367,7 +367,7 @@ test.beforeAll(async () => {
     },
   });
   await launched.page.evaluate(
-    (accountId) => window.heygm.settings.setFirstmateAccount(accountId),
+    (accountId) => window.heygm.settings.setGmAccount(accountId),
     ID.codexPersonal,
   );
   await launched.page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -518,38 +518,38 @@ test("the inline Sign in signs an existing account into its own store", async ()
   await expect(page.locator("[data-account-row]")).toHaveCount(ACCOUNTS.length);
 });
 
-test("the captain picks the account Firstmate answers on, apart from crew work's preferred one", async () => {
+test("the person picks the account GM answers on, apart from studio work's preferred one", async () => {
   const { page } = launched;
-  // Firstmate answers with a Codex model on Personal, the account crew work
+  // GM answers with a Codex model on Personal, the account studio work
   // also prefers (the seeded pin).
-  const modelBefore = await page.evaluate(() => window.heygm.settings.getFirstmateModel());
+  const modelBefore = await page.evaluate(() => window.heygm.settings.getGmModel());
   const codex = (await page.evaluate(() => window.heygm.models.available())).find(
     (model) => model.provider === "openai-codex",
   );
   if (!codex) throw new Error("No Codex model is listed");
-  await page.evaluate((model) => window.heygm.settings.setFirstmateModel(model), codex);
+  await page.evaluate((model) => window.heygm.settings.setGmModel(model), codex);
   await page.evaluate(
-    (accountId) => window.heygm.settings.setFirstmateAccount(accountId),
+    (accountId) => window.heygm.settings.setGmAccount(accountId),
     ID.codexPersonal,
   );
   await openSettingsPlace(page, "ai");
   const picker = page
-    .locator('[data-setting="firstmate-model"]')
+    .locator('[data-setting="gm-model"]')
     .getByRole("combobox", { name: "GM account" });
   await expect(picker).toHaveValue(ID.codexPersonal, { timeout: 15_000 });
   // A paused account is listed and cannot be picked.
   await expect(picker.locator(`option[value="${ID.codexOld}"]`)).toBeDisabled();
 
-  // By keys: Tab from Firstmate model reaches the picker, which shows where
+  // By keys: Tab from GM model reaches the picker, which shows where
   // focus is, and typing an account's first letter then Enter picks it.
-  await pressKey(page.getByRole("combobox", { name: m.settingsGeneralFirstMateModel() }), "Tab");
+  await pressKey(page.getByRole("combobox", { name: m.settingsGeneralGmModel() }), "Tab");
   await expect(picker).toBeFocused();
   expect(await picker.evaluate((select) => select.matches(":focus-visible"))).toBe(true);
   await pickByTyping(picker, "w");
   await expect
-    .poll(() => page.evaluate(() => window.heygm.settings.getFirstmateAccount()))
+    .poll(() => page.evaluate(() => window.heygm.settings.getGmAccount()))
     .toBe(ID.codexWork);
-  // Crew work keeps its own preferred account.
+  // Studio work keeps its own preferred account.
   const preferred = async () =>
     (await page.evaluate(() => window.heygm.accounts.list()))
       .filter((account) => account.pinned)
@@ -578,38 +578,33 @@ test("the captain picks the account Firstmate answers on, apart from crew work's
   await openSettingsPlace(page, "ai");
   await expect(picker).toHaveValue(ID.codexWork);
 
-  await page.evaluate((model) => window.heygm.settings.setFirstmateModel(model), modelBefore);
+  await page.evaluate((model) => window.heygm.settings.setGmModel(model), modelBefore);
   await page.evaluate(
-    (accountId) => window.heygm.settings.setFirstmateAccount(accountId),
+    (accountId) => window.heygm.settings.setGmAccount(accountId),
     ID.codexPersonal,
   );
 });
 
-test("a Claude account can carry the firstmate tag", async () => {
+test("a Claude account can carry the gm tag", async () => {
   const { page } = launched;
   await openSettingsPlace(page, "accounts");
-  // Claude seats the Firstmate too since W1: pinned, its row says so, and
+  // Claude seats the GM too since W1: pinned, its row says so, and
   // exactly one row does.
-  await page.evaluate(
-    (accountId) => window.heygm.settings.setFirstmateAccount(accountId),
-    ID.claudeMax,
-  );
+  await page.evaluate((accountId) => window.heygm.settings.setGmAccount(accountId), ID.claudeMax);
   await page.evaluate(() => window.heygm.quota.refresh());
   await expect(
-    row(page, ID.claudeMax).getByText(SUBSCRIPTIONS_WORDS.firstmateAccountTag, { exact: true }),
+    row(page, ID.claudeMax).getByText(SUBSCRIPTIONS_WORDS.gmAccountTag, { exact: true }),
   ).toBeVisible({
     timeout: 15_000,
   });
   await expect(
-    row(page, ID.codexPersonal).getByText(SUBSCRIPTIONS_WORDS.firstmateAccountTag, { exact: true }),
+    row(page, ID.codexPersonal).getByText(SUBSCRIPTIONS_WORDS.gmAccountTag, { exact: true }),
   ).toHaveCount(0);
   await expect(
-    page
-      .locator("[data-account-row]")
-      .getByText(SUBSCRIPTIONS_WORDS.firstmateAccountTag, { exact: true }),
+    page.locator("[data-account-row]").getByText(SUBSCRIPTIONS_WORDS.gmAccountTag, { exact: true }),
   ).toHaveCount(1);
   await page.evaluate(
-    (accountId) => window.heygm.settings.setFirstmateAccount(accountId),
+    (accountId) => window.heygm.settings.setGmAccount(accountId),
     ID.codexPersonal,
   );
 });

@@ -37,7 +37,7 @@ const reader = createDarwinKeychain(api, async () => { block("unlock"); return 0
 `);
 });
 
-// INF-2321: a stalled Security.framework call must not freeze the host.
+// A stalled Security.framework call must not freeze the host.
 // Fixture: real fork/IPC and the real native-reader orchestration; only the
 // OS calls are stand-ins. Completion is ordered, never a wall-clock assertion.
 it.each(["status", "presence", "permission", "value", "unlock"])(
@@ -122,7 +122,7 @@ it.each(["status", "presence", "permission", "value", "unlock"])(
   },
 );
 
-// INF-2321: killing a reader must not leave Apple's command waiting behind it.
+// Killing a reader must not leave Apple's command waiting behind it.
 it("terminating a reader also stops and reaps its unfinished external tool", async () => {
   const dir = scratchDir("heygm-keychain-tool-");
   const pidFile = join(dir, "pid");
@@ -135,7 +135,7 @@ it("terminating a reader also stops and reaps its unfinished external tool", asy
   });
   // The tool appends its process number to a mark made here, watched as a file,
   // never through the folder: on macOS a folder's watch is FSEvents, which held
-  // or dropped a new file's event past the whole budget (INF-2578).
+  // or dropped a new file's event past the whole budget.
   void reachMark(pidFile).then(() => notify(Number(readFileSync(pidFile, "utf8"))));
   const reader = createProcessKeychain({
     helperPath,

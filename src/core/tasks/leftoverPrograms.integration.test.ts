@@ -13,12 +13,12 @@ import { promisify } from "node:util";
 import { englishOf, type Said } from "@shared/i18n/said";
 import { LEFTOVERS_DATA_KEY, leftoversOf } from "@shared/leftoverPrograms";
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewmate, intentOf, setup } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { PlacedTasks } from "../helper/placedTasks";
+import { fakeHelper, intentOf, setup } from "../../../tests/helpers/studioHarness";
 import { readProcesses } from "../placed/processResources";
 import { processRoots } from "../placed/processRoots";
 import type { TaskRecord } from "../storage/taskRecords";
+import { PlacedTasks } from "../workMode/placedTasks";
 import { KeptRunning, runKeptJobHere } from "./keptRunning";
 import { KEPT_INDEX_DIR, KEPT_LEFTOVERS_FILE, keepLeftovers } from "./leftBehind";
 import { LeftoverPrograms, leftBehindHere, placedLeftovers } from "./leftoverPrograms";
@@ -62,7 +62,7 @@ async function running(pid: number): Promise<boolean> {
 /**
  * Starts a program the system adopts, as `qemu -daemonize` or a backgrounded
  * `tart run` is: the shell that starts it exits at once, so ending the
- * crewmate's session and its shell commands never reaches it. `ownGroup`
+ * helper's session and its shell commands never reaches it. `ownGroup`
  * gives it a process group of its own, as a heavy run's is.
  */
 async function detached(
@@ -102,32 +102,32 @@ function killAll(pids: readonly number[]): void {
 
 describe("a closed task's leftover programs", () => {
   /**
-   * INF-3447's approved plan, piece 1, done criterion 8: a discarded task's
+   * An approved plan, piece 1, done criterion 8: a discarded task's
    * close ends a real program it left holding a file in its temporary
    * folder, runs its registered stop, which ends a second real program, and
    * names both on the task's timeline.
    */
   it("runs its stop, ends the program holding its temporary folder, and names both", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     let sweeps: LeftoverPrograms | undefined;
-    const harness = setup(crewmate, {
+    const harness = setup(helper, {
       leftovers: {
         begin: (taskId, after) => sweeps?.begin(taskId, after) ?? Promise.resolve(),
         settled: (taskId) => sweeps?.settled(taskId) ?? Promise.resolve(),
       },
     });
     const { supervisor, tasks, paths } = harness;
-    sweeps = new LeftoverPrograms({ crewmatesDir: paths.crewmatesDir, tasks, graceMs: 2000 });
+    sweeps = new LeftoverPrograms({ helpersDir: paths.helpersDir, tasks, graceMs: 2000 });
     const { taskId } = await supervisor.intake.commission({
       title: "check the installer on a scratch machine",
       intent: intentOf("check the installer on a scratch machine"),
     });
     await vi.waitFor(() => expect(tasks.get(taskId)?.startedAt).not.toBeNull(), WAIT);
-    await vi.waitFor(() => expect(crewmate.prompts.length).toBeGreaterThan(0), WAIT);
-    crewmate.finishPrompt();
+    await vi.waitFor(() => expect(helper.prompts.length).toBeGreaterThan(0), WAIT);
+    helper.finishPrompt();
     await vi.waitFor(() => expect(legacyStateOf(tasks.get(taskId))).toBe("idle"), WAIT);
 
-    const taskFolder = join(paths.crewmatesDir, taskId);
+    const taskFolder = join(paths.helpersDir, taskId);
     const temp = join(taskFolder, TEMP_DIR_NAME);
     mkdirSync(temp, { recursive: true });
     const elsewhere = scratchDir("heygm-leftover-elsewhere-");
@@ -181,8 +181,8 @@ describe("a closed task's leftover programs", () => {
    */
   it("leaves a program another open task owns and one that predates the task", async () => {
     const root = scratchDir("heygm-leftover-guards-");
-    const crewmatesDir = join(root, "crewmates");
-    const temp = join(crewmatesDir, "task-closed", TEMP_DIR_NAME);
+    const helpersDir = join(root, "helpers");
+    const temp = join(helpersDir, "task-closed", TEMP_DIR_NAME);
     mkdirSync(temp, { recursive: true });
     const world = new GuardWorld(temp, root);
     try {
@@ -192,7 +192,7 @@ describe("a closed task's leftover programs", () => {
           "task-closed",
           {
             id: "task-closed",
-            key: "INF-1",
+            key: "HGM-1",
             status: "dropped",
             closedReason: "discarded",
             startedAt,
@@ -201,11 +201,11 @@ describe("a closed task's leftover programs", () => {
             deviceId: null,
           } as unknown as TaskRecord,
         ],
-        ["task-open", { id: "task-open", key: "INF-2", status: "open" } as unknown as TaskRecord],
+        ["task-open", { id: "task-open", key: "HGM-2", status: "open" } as unknown as TaskRecord],
       ]);
       const notes: { text: string; data?: Record<string, unknown> }[] = [];
       const sweeps = new LeftoverPrograms({
-        crewmatesDir,
+        helpersDir,
         graceMs: 2000,
         tasks: {
           get: (id) => records.get(id),
@@ -259,7 +259,7 @@ describe("a closed task's leftover programs", () => {
   });
 
   /**
-   * The captain's answer on the review of piece 1: a task carried on by
+   * The person's answer on the review of piece 1: a task carried on by
    * another still loses its folders, so what holds them ends, while its
    * registered stops go to the task that carries the work on, here and on
    * a computer that runs work.
@@ -267,13 +267,13 @@ describe("a closed task's leftover programs", () => {
   it("ends what holds a carried-on task's folders and hands its stops on", async () => {
     const root = scratchDir("heygm-leftover-carried-");
     const pids: number[] = [];
-    const STOP = { label: "scratch machine", command: "tart stop inf-scratch" };
+    const STOP = { label: "scratch machine", command: "tart stop gm-scratch" };
     try {
       // At the home: the successor is open.
-      const crewmatesDir = join(root, "crewmates");
-      const temp = join(crewmatesDir, "task-first", TEMP_DIR_NAME);
+      const helpersDir = join(root, "helpers");
+      const temp = join(helpersDir, "task-first", TEMP_DIR_NAME);
       mkdirSync(temp, { recursive: true });
-      taskStopsCommand(join(crewmatesDir, "task-first"), Date.now).add(STOP);
+      taskStopsCommand(join(helpersDir, "task-first"), Date.now).add(STOP);
       const holder = await detached("exec sleep 305", temp, join(root, "home.pid"));
       pids.push(holder);
       const records = new Map<string, TaskRecord>([
@@ -281,7 +281,7 @@ describe("a closed task's leftover programs", () => {
           "task-first",
           {
             id: "task-first",
-            key: "INF-1",
+            key: "HGM-1",
             status: "done",
             closedReason: "superseded",
             startedAt: Date.now() - 60_000,
@@ -290,11 +290,11 @@ describe("a closed task's leftover programs", () => {
             deviceId: null,
           } as unknown as TaskRecord,
         ],
-        ["task-next", { id: "task-next", key: "INF-2", status: "open" } as unknown as TaskRecord],
+        ["task-next", { id: "task-next", key: "HGM-2", status: "open" } as unknown as TaskRecord],
       ]);
       const notes: { text: string; data?: Record<string, unknown> }[] = [];
       const sweeps = new LeftoverPrograms({
-        crewmatesDir,
+        helpersDir,
         graceMs: 2000,
         tasks: {
           get: (id) => records.get(id),
@@ -312,12 +312,12 @@ describe("a closed task's leftover programs", () => {
         programs: [{ pid: holder, name: "sleep", outcome: "ended", started: expect.any(String) }],
         holders: "checked",
         handed: 1,
-        handedTo: "INF-2",
+        handedTo: "HGM-2",
       });
       expect(notes[0]?.text).toBe(
-        `Leftovers at close: its stop went to INF-2; sleep (${holder}) ended.`,
+        `Leftovers at close: its stop went to HGM-2; sleep (${holder}) ended.`,
       );
-      expect(readStops(join(crewmatesDir, "task-next")).stops.map((stop) => stop.label)).toEqual([
+      expect(readStops(join(helpersDir, "task-next")).stops.map((stop) => stop.label)).toEqual([
         STOP.label,
       ]);
       await vi.waitFor(async () => expect(await running(holder)).toBe(false), WAIT);
@@ -331,7 +331,7 @@ describe("a closed task's leftover programs", () => {
       const there = await detached("exec sleep 306", first.temp, join(root, "there.pid"));
       pids.push(there);
       const report = await placedLeftovers(tasks, { graceMs: 2000 })("task-first", {
-        carriedTo: { task: "task-next", key: "INF-2" },
+        carriedTo: { task: "task-next", key: "HGM-2" },
         startedAt: Date.now() - 60_000,
       });
       expect(report).toEqual({
@@ -339,7 +339,7 @@ describe("a closed task's leftover programs", () => {
         programs: [{ pid: there, name: "sleep", outcome: "ended", started: expect.any(String) }],
         holders: "checked",
         handed: 1,
-        handedTo: "INF-2",
+        handedTo: "HGM-2",
       });
       expect(readStops(next.root).stops.map((stop) => stop.label)).toEqual([STOP.label]);
       await vi.waitFor(async () => expect(await running(there)).toBe(false), WAIT);
@@ -356,14 +356,14 @@ describe("a closed task's leftover programs", () => {
    */
   it("runs stops handed to a successor that then ran on another computer", async () => {
     const root = scratchDir("heygm-leftover-moved-");
-    const crewmatesDir = join(root, "crewmates");
+    const helpersDir = join(root, "helpers");
     const marker = join(root, "machine-stopped");
     const records = new Map<string, TaskRecord>([
       [
         "task-first",
         {
           id: "task-first",
-          key: "INF-1",
+          key: "HGM-1",
           status: "dropped",
           closedReason: "superseded",
           startedAt: Date.now() - 60_000,
@@ -374,12 +374,12 @@ describe("a closed task's leftover programs", () => {
       ],
       [
         "task-next",
-        { id: "task-next", key: "INF-2", status: "open", deviceId: null } as unknown as TaskRecord,
+        { id: "task-next", key: "HGM-2", status: "open", deviceId: null } as unknown as TaskRecord,
       ],
     ]);
     const notes: { id: string; text: string; data?: Record<string, unknown> }[] = [];
     const sweeps = new LeftoverPrograms({
-      crewmatesDir,
+      helpersDir,
       graceMs: 2000,
       tasks: {
         get: (id) => records.get(id),
@@ -391,19 +391,19 @@ describe("a closed task's leftover programs", () => {
         },
       },
     });
-    taskStopsCommand(join(crewmatesDir, "task-first"), Date.now).add({
+    taskStopsCommand(join(helpersDir, "task-first"), Date.now).add({
       label: "scratch machine",
       command: `touch '${marker}'`,
     });
     await sweeps.begin("task-first");
-    expect(readStops(join(crewmatesDir, "task-next")).stops.map((stop) => stop.label)).toEqual([
+    expect(readStops(join(helpersDir, "task-next")).stops.map((stop) => stop.label)).toEqual([
       "scratch machine",
     ]);
 
     // The successor starts on a computer that runs work, then closes.
     records.set("task-next", {
       id: "task-next",
-      key: "INF-2",
+      key: "HGM-2",
       status: "done",
       closedReason: "finished",
       startedAt: Date.now() - 30_000,
@@ -420,7 +420,7 @@ describe("a closed task's leftover programs", () => {
       holders: "checked",
     });
     expect(readFileSync(marker, "utf8")).toBe("");
-    expect(readStops(join(crewmatesDir, "task-next")).stops).toEqual([]);
+    expect(readStops(join(helpersDir, "task-next")).stops).toEqual([]);
   });
 });
 
@@ -464,7 +464,7 @@ class GuardWorld {
 
 describe("what a close leaves, and a look clearing it", () => {
   /**
-   * INF-2574's approved plan under direction C, piece 2, done criterion 7:
+   * An approved plan under direction C, piece 2, done criterion 7:
    * a scratch task's close on a computer that runs work leaves a stop that
    * failed and a program that survived, with a finished task's run in the
    * line; the computer lists all three, and the app's rerun and end clear
@@ -547,7 +547,7 @@ describe("what a close leaves, and a look clearing it", () => {
         kept: ["task-closed"],
       });
 
-      // The captain picked all three: the machine is ready now, so its stop runs.
+      // The person picked all three: the machine is ready now, so its stop runs.
       writeFileSync(join(elsewhere, "ready"), "");
       expect(await here.rerun("task-closed", "s1")).toEqual({
         label: "scratch machine",
@@ -585,17 +585,17 @@ describe("what a close leaves, and a look clearing it", () => {
   });
 });
 
-describe("a job the captain asked to keep", () => {
+describe("a job the person asked to keep", () => {
   /**
-   * INF-4381's approved plan, piece 1, done criteria 3 and 9: a merged
+   * An approved plan, piece 1, done criteria 3 and 9: a merged
    * close leaves the job a keep recorded running, with the program working
    * in its kept folder, while the program holding the task's temporary
    * folder ends; the home records the job and the line names it.
    */
   it("keeps the program in its kept folder past a merged close, and ends the other", async () => {
     const root = scratchDir("heygm-kept-merged-");
-    const crewmatesDir = join(root, "crewmates");
-    const taskFolder = join(crewmatesDir, "task-merged");
+    const helpersDir = join(root, "helpers");
+    const taskFolder = join(helpersDir, "task-merged");
     const temp = join(taskFolder, TEMP_DIR_NAME);
     mkdirSync(temp, { recursive: true });
     const pids: number[] = [];
@@ -626,7 +626,7 @@ describe("a job the captain asked to keep", () => {
           "task-merged",
           {
             id: "task-merged",
-            key: "INF-11",
+            key: "HGM-11",
             status: "done",
             closedReason: "merged",
             startedAt: Date.now() - 60_000,
@@ -638,7 +638,7 @@ describe("a job the captain asked to keep", () => {
       ]);
       const notes: { text: string; data?: Record<string, unknown> }[] = [];
       const sweeps = new LeftoverPrograms({
-        crewmatesDir,
+        helpersDir,
         graceMs: 2000,
         tasks: {
           get: (id) => records.get(id),
@@ -669,7 +669,7 @@ describe("a job the captain asked to keep", () => {
           label: "nightly photo backup",
           folder,
           task: "task-merged",
-          key: "INF-11",
+          key: "HGM-11",
         }),
       ]);
       expect(readStops(taskFolder).keeps).toBeUndefined();
@@ -679,18 +679,18 @@ describe("a job the captain asked to keep", () => {
   });
 
   /**
-   * The plan's criteria 4 and 6, by the captain's answer that a discarded
+   * The plan's criteria 4 and 6, by the person's answer that a discarded
    * task's job is removed: each keep's remove runs once, after the stops,
    * as a stop does; a failed remove is kept as a stop is; and on a computer
    * that runs work a close order with no word on keeps removes them too,
    * while one that says keep answers the job in its report. A folder the
    * job left read-only in its kept folder is still removed, never stopping
-   * the close (the review of INF-4387).
+   * the close (the review of an earlier task).
    */
   it("removes a kept job at a discard, after the stops, and keeps a failed remove", async () => {
     const root = scratchDir("heygm-kept-discarded-");
-    const crewmatesDir = join(root, "crewmates");
-    const taskFolder = join(crewmatesDir, "task-discarded");
+    const helpersDir = join(root, "helpers");
+    const taskFolder = join(helpersDir, "task-discarded");
     mkdirSync(join(taskFolder, TEMP_DIR_NAME), { recursive: true });
     const order = join(root, "order.log");
     const pids: number[] = [];
@@ -715,7 +715,7 @@ describe("a job the captain asked to keep", () => {
           "task-discarded",
           {
             id: "task-discarded",
-            key: "INF-12",
+            key: "HGM-12",
             status: "dropped",
             closedReason: "discarded",
             startedAt: Date.now() - 60_000,
@@ -727,7 +727,7 @@ describe("a job the captain asked to keep", () => {
       ]);
       const notes: { text: string; data?: Record<string, unknown> }[] = [];
       const sweeps = new LeftoverPrograms({
-        crewmatesDir,
+        helpersDir,
         graceMs: 2000,
         tasks: {
           get: (id) => records.get(id),
@@ -784,11 +784,11 @@ describe("a job the captain asked to keep", () => {
   });
 
   /**
-   * INF-15306, found by INF-15290: a discard runs a keep's remove in the
+   * Found by an earlier task: a discard runs a keep's remove in the
    * job's kept folder, as Kept running's Remove runs a kept job's, here and
    * on a computer that runs work. So a remove written with a relative path
    * does the same either way, and never reaches the working copy the
-   * crewmate's shell recorded the keep from.
+   * helper's shell recorded the keep from.
    */
   it("runs a relative remove in the kept folder at a discard, as Kept running's Remove does", async () => {
     const root = realpathSync(scratchDir("heygm-kept-folder-"));
@@ -809,13 +809,13 @@ describe("a job the captain asked to keep", () => {
     };
 
     // Here: one task discarded, one merged and its job then removed under Kept running.
-    const crewmatesDir = join(root, "crewmates");
+    const helpersDir = join(root, "helpers");
     const records = new Map<string, TaskRecord>();
     for (const [id, status, closedReason] of [
       ["task-discarded", "dropped", "discarded"],
       ["task-merged", "done", "merged"],
     ] as const) {
-      keepFrom(join(crewmatesDir, id), join(root, "worktrees", id), id);
+      keepFrom(join(helpersDir, id), join(root, "worktrees", id), id);
       records.set(id, {
         id,
         key: id,
@@ -829,7 +829,7 @@ describe("a job the captain asked to keep", () => {
     }
     const notes: string[] = [];
     const sweeps = new LeftoverPrograms({
-      crewmatesDir,
+      helpersDir,
       tasks: {
         get: (id) => records.get(id),
         note: (_id, text) => notes.push(words(text)),
@@ -880,21 +880,21 @@ describe("a job the captain asked to keep", () => {
   });
 
   /**
-   * docs/leftover-programs.md, "A first mate's move": the move's stop waits
+   * docs/leftover-programs.md, "A GM's move": the move's stop waits
    * for the closes' sweeps already begun, so the job a merged close keeps is
    * recorded before the stop names this computer's jobs under its new entry.
    */
   it("answers every begun sweep settled only once the job it kept is recorded", async () => {
     const root = scratchDir("heygm-kept-settled-");
-    const crewmatesDir = join(root, "crewmates");
-    taskStopsCommand(join(crewmatesDir, "task-merged"), Date.now).keep({
+    const helpersDir = join(root, "helpers");
+    taskStopsCommand(join(helpersDir, "task-merged"), Date.now).keep({
       label: "nightly photo backup",
       check: "true",
       remove: "false",
     });
     const record = {
       id: "task-merged",
-      key: "INF-11",
+      key: "HGM-11",
       status: "done",
       closedReason: "merged",
       startedAt: Date.now() - 60_000,
@@ -903,7 +903,7 @@ describe("a job the captain asked to keep", () => {
       deviceId: null,
     } as unknown as TaskRecord;
     const sweeps = new LeftoverPrograms({
-      crewmatesDir,
+      helpersDir,
       graceMs: 2000,
       tasks: {
         get: (id) => (id === record.id ? record : undefined),
@@ -911,11 +911,11 @@ describe("a job the captain asked to keep", () => {
         graph: { carrierOf: () => undefined, escalatedTo: () => [] },
       },
     });
-    let crewmateStopped = () => {};
+    let helperStopped = () => {};
     void sweeps.begin(
       "task-merged",
       new Promise<void>((resolve) => {
-        crewmateStopped = resolve;
+        helperStopped = resolve;
       }),
     );
     let settled = false;
@@ -924,7 +924,7 @@ describe("a job the captain asked to keep", () => {
     });
     await new Promise((resolve) => setTimeout(resolve, 100));
     expect(settled).toBe(false);
-    crewmateStopped();
+    helperStopped();
     await all;
     expect(sweeps.keptJobs.list()).toEqual([
       expect.objectContaining({

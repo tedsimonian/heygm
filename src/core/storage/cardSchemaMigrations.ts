@@ -48,9 +48,9 @@ export const CARD_REVISIONS_TABLE: Migration = `
   );
   `;
 
-// 25: the confirmed duplicate label (interaction P1, WI-14). The captain
-// says a card repeats an earlier one; the Firstmate's flag_duplicate
-// stamps it, write-once, on a captain turn only. Nullable and additive,
+// 25: the confirmed duplicate label (interaction P1, WI-14). The person
+// says a card repeats an earlier one; the GM's flag_duplicate
+// stamps it, write-once, on a person turn only. Nullable and additive,
 // exactly like migration 16: an unflagged card is "no label", never "not
 // a duplicate". Reversible: drop the three columns.
 export const CARD_DUPLICATE_LABEL: Migration = `
@@ -69,9 +69,9 @@ export const RETIRE_LIVE_PROTOTYPE_KIND: Migration = `
   UPDATE card_revisions SET kind = 'decision' WHERE kind = 'live-prototype';
   `;
 
-// 38: the card thread (cards-as-threads phase 1, captain-approved
+// 38: the card thread (cards-as-threads phase 1, person-approved
 // 2026-09-20). Every card is the head of a conversation between the
-// captain and the card's author: one row per message, with who wrote it
+// person and the card's author: one row per message, with who wrote it
 // and when. The thread is durable and dies with its card, exactly as the
 // card's revisions do, so the D-13 purge and a task's own close need no
 // new rule. Additive and reversible: dropping the table undoes it.
@@ -86,18 +86,18 @@ export const CARD_MESSAGES_TABLE: Migration = `
   CREATE INDEX IF NOT EXISTS idx_card_messages_card ON card_messages (card_id, id);
   `;
 
-// 41: the pictures a card shows (card pictures, phase 2; captain's Q9 of
+// 41: the pictures a card shows (card pictures, phase 2; person's Q9 of
 // 2026-09-24): the host verifies every picture a body names, copies it
 // under the task, and records id, alt, size and group here as JSON - never
-// the bytes, which live in `crewmates/<taskId>/cards/`. Null on a card
+// the bytes, which live in `helpers/<taskId>/cards/`. Null on a card
 // that shows none, and on every card written before it. Additive and
 // reversible: dropping the column undoes it.
 export const addCardPictures: Migration = (db) => addColumn(db, "cards", "pictures_json", "TEXT");
 
-// 52: a card reaches the stage at its author's close-out (the captain's
+// 52: a card reaches the stage at its author's close-out (the person's
 // "ship it" of 2026-09-27; docs/card-threads.md "When a card reaches the
 // stage"). `awaiting` is what a card off the stage waits on - `answer`
-// while the captain's reply is the newest line on its thread,
+// while the person's reply is the newest line on its thread,
 // `close-out` while its author has written on it and not yet reported or
 // gone idle - so a hidden card stays hidden across a restart and the
 // boot knows which cards the restart itself closes out. Null on a card
@@ -106,7 +106,7 @@ export const addCardPictures: Migration = (db) => addColumn(db, "cards", "pictur
 // undoes it.
 export const addCardAwaiting: Migration = (db) => addColumn(db, "cards", "awaiting", "TEXT");
 
-// 54: the captain's answers to the questions a card body asks with its
+// 54: the person's answers to the questions a card body asks with its
 // own form (inline decisions, contract 4.22; docs/card-authoring.md
 // "Questions in the body"): the serialised form the footer click carried,
 // JSON, written when the click resolves the card. Null on every card
@@ -116,16 +116,16 @@ export const addCardAwaiting: Migration = (db) => addColumn(db, "cards", "awaiti
 // undoes it.
 export const addCardAnswers: Migration = (db) => addColumn(db, "cards", "answers_json", "TEXT");
 
-// 55: how wide a card is (the captain's Q5 to Q7 A of 2026-09-28;
+// 55: how wide a card is (the person's Q5 to Q7 A of 2026-09-28;
 // docs/card-authoring.md "Card width"). `width` is `wide` or `full`, which
 // the host decides at emit from the body's facts and the author's hint;
 // null on a regular card and on every card written before it. The
-// captain's drag is the shell's and never lands here. No published view
+// person's drag is the shell's and never lands here. No published view
 // reads the table. Additive and reversible: dropping the column undoes it.
 export const addCardWidth: Migration = (db) => addColumn(db, "cards", "width", "TEXT");
 
 // 56: the model a card's author ran on, as the chip its chrome paints
-// beside the meta line (the captain's 1C, 2026-09-28). A crewmate's card
+// beside the meta line (the person's 1C, 2026-09-28). A helper's card
 // used to carry it inside `meta`; null on every card written before it,
 // which keeps its meta as it was. `v_cards_v1` reads it (views 1.5).
 // Additive and reversible: dropping the column undoes it.
@@ -182,9 +182,9 @@ export const addCardEvidence: Migration = (db) => {
 };
 
 // 59: a reply sends its card to the back of the stack instead of off it
-// (the captain's "send the card to the back of the stack" of 2026-10-01;
+// (the person's "send the card to the back of the stack" of 2026-10-01;
 // docs/card-threads.md "When a card reaches the stage"). `sent_back_at`
-// is when the captain last replied under the card; the stack sorts a
+// is when the person last replied under the card; the stack sorts a
 // stamped card after every unstamped one, oldest stamp first, and the
 // stamp outlives the author's answer so the card stays at the back across
 // a restart. Null on every card never replied under. No published view
@@ -192,7 +192,7 @@ export const addCardEvidence: Migration = (db) => {
 export const addCardSentBack: Migration = (db) => addColumn(db, "cards", "sent_back_at", "INTEGER");
 
 // 65: the one live thing a card points at (docs/task-browser.md, "From a
-// card"): a crewmate's labeled door to its task's browser, as the JSON of
+// card"): a helper's labeled door to its task's browser, as the JSON of
 // `LiveAttachment` - the label, the task, the run of task browsers and
 // which of the task's browsers it named. The host writes it at emit; null
 // on every other card and on every card written before it. No published
@@ -201,7 +201,7 @@ export const addCardSentBack: Migration = (db) => addColumn(db, "cards", "sent_b
 export const addCardAttachment: Migration = (db) =>
   addColumn(db, "cards", "attachment_json", "TEXT");
 
-// 67: where a crewmate card's task runs (FI3-1019; docs/helper.md "A card
+// 67: where a helper card's task runs (docs/work-mode.md "A card
 // from there"), as the words its chrome paints right after the meta line
 // ("on Mac mini"), so a long task title gives way and the place never
 // does. A card from a placed task used to carry it inside `meta`; null on
@@ -210,29 +210,29 @@ export const addCardAttachment: Migration = (db) =>
 // reversible: dropping the column undoes it.
 export const addCardPlace: Migration = (db) => addColumn(db, "cards", "place", "TEXT");
 
-// 69: a merge card's risk assessment (FI3-1128; docs/card-authoring.md
+// 69: a merge card's risk assessment (docs/card-authoring.md
 // "The risk chart"), as the JSON of `RiskAssessment` - the levels and
-// lines its crewmate declared, which the card's chrome draws as a radar. The host writes it at
+// lines its helper declared, which the card's chrome draws as a radar. The host writes it at
 // emit; null on every other card and on every card written before it. No
 // published view reads the column. Additive and reversible: dropping the
 // column undoes it.
 export const addCardRisk: Migration = (db) => addColumn(db, "cards", "risk_json", "TEXT");
 
-// 70: a card that takes no reply (FI3-1164; docs/card-threads.md "Who
+// 70: a card that takes no reply (docs/card-threads.md "Who
 // answers a card"), as 0: its chrome draws no reply row and the core
 // refuses one, whoever its author is. The host writes it on the welcome
-// and on the first mate's cards for a seat that is down; null on every
+// and on the GM's cards for a seat that is down; null on every
 // other card and on every card written before it, which take replies as
 // their author allows. No published view reads the
 // column. Additive and reversible: dropping the column undoes it.
 export const addCardReplies: Migration = (db) => addColumn(db, "cards", "replies", "INTEGER");
 
-// 72: each revision thread row's typed links and close-out state (FI3-1245).
+// 72: each revision thread row's typed links and close-out state.
 // Additive; legacy rows stay null. No published view reads it.
 export const addCardMessageRevision: Migration = (db) =>
   addColumn(db, "card_messages", "revision_json", "TEXT");
 
-// 77: the author's generic reply/arrival continuity declaration (FI3-1466).
+// 77: the author's generic reply/arrival continuity declaration.
 // Null keeps existing cards unchanged; dropping the column reverses it.
 // No published view reads it.
 export const addCardHoldsPlace: Migration = (db) =>
@@ -243,28 +243,28 @@ export const addCardHoldsPlace: Migration = (db) =>
 export const addCardRequiredActions: Migration = (db) =>
   addColumn(db, "cards", "required_actions_json", "TEXT");
 
-// 87: INF-63's validated review attribution. Null leaves existing cards unchanged.
+// 87: An earlier task's validated review attribution. Null leaves existing cards unchanged.
 // CardStore is the only writer; no published view reads it. Drop the column to reverse.
 export const addCardReviewTask: Migration = (db) =>
   addColumn(db, "cards", "review_task_id", "TEXT");
 
-// INF-476: presentation only; never changes card resolution or task gates.
+// Presentation only; never changes card resolution or task gates.
 export const addCardMinimized: Migration = (db) => addColumn(db, "cards", "minimized", "INTEGER");
 
-// INF-1226: a crewmate's declaration that the captain's choice on its card
+// A helper's declaration that the person's choice on its card
 // is not its answer (`Card.continues`). Null keeps existing cards as they
 // were; CardStore is the only writer and no published view reads it.
 // Dropping the column reverses it.
 export const addCardContinues: Migration = (db) => addColumn(db, "cards", "continues", "INTEGER");
 
-// INF-1610: an author's declaration that its card answers the captain's
+// An author's declaration that its card answers the person's
 // message (`Card.answering`). Null keeps existing cards as they were;
 // CardStore is the only writer and no published view reads it. Dropping
 // the column reverses it.
 export const addCardAnswering: Migration = (db) => addColumn(db, "cards", "answering", "INTEGER");
 
-// INF-3071: a card its author ended while the captain had seen it stays
-// on the stack, marked ended, until the captain closes it. The ending as
+// A card its author ended while the person had seen it stays
+// on the stack, marked ended, until the person closes it. The ending as
 // the stack draws it (`CardEnded`), on the card's resolved row; null on
 // every existing card, which no stack keeps. A partial index finds them
 // at boot without walking the cards. `CardStore` is the only writer and
@@ -279,7 +279,7 @@ export const addCardEnded: Migration = (db) => {
 export const addCardMessageNotes: Migration = (db) =>
   addColumn(db, "card_messages", "notes_json", "TEXT");
 
-// INF-5446 (docs/card-authoring.md, "Unsent picks follow you"): each open
+// An earlier task (docs/card-authoring.md, "Unsent picks follow you"): each open
 // card's unsent draft, one row per part - a body question's answer
 // (`answer:<name>`), the words in the card's own field (`words`) or its
 // queued notes (`notes`) - with the draft revision that last changed it.

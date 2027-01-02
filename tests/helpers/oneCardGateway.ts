@@ -1,5 +1,5 @@
 /**
- * The GitHub gateway with the home's hand-off of kept writes (INF-8232's
+ * The GitHub gateway with the home's hand-off of kept writes (an earlier task's
  * plan, part 3): a real integrations service whose GitHub connection serves
  * the github.com sign-in, wired to the gateway as the home wires it, over
  * the gateway harness's stand-in of GitHub's API. Its approval cards are
@@ -22,7 +22,7 @@ import { scratchDir } from "./scratchDirs";
 /**
  * `takesReason` false stands for a task on a computer whose build gives no
  * reason; `directions` are the project directions a named yes is read from.
- * Every task works under the crew's mode `setMode` last set, Full access
+ * Every task works under the studio's mode `setMode` last set, Full access
  * at first, and the action gate's reviewer answers with `setVerdict`'s
  * verdict, counting each reading in `reviews`.
  */
@@ -34,7 +34,7 @@ export async function oneCard(
   const { service, tasks } = built;
   const presented: IntegrationAsk[] = [];
   const audits: IntegrationCallAudit[] = [];
-  const crew = { mode: "full" as ApprovalMode, verdict: "allow" as ReviewVerdict };
+  const studio = { mode: "full" as ApprovalMode, verdict: "allow" as ReviewVerdict };
   const reviews: { taskId: string; tool: string }[] = [];
   const integrations = new IntegrationsService({
     bindings: [
@@ -55,12 +55,12 @@ export async function oneCard(
       }),
     ],
     onlyAnswers: (taskId) => tasks.get(taskId)?.shape?.deliverable === "answer",
-    store: new IntegrationSettingsStore(join(scratchDir("fm-one-card-"), "integrations")),
-    crew: {
-      mode: () => crew.mode,
+    store: new IntegrationSettingsStore(join(scratchDir("gm-one-card-"), "integrations")),
+    studio: {
+      mode: () => studio.mode,
       review: async (taskId, call) => {
         reviews.push({ taskId, tool: call.tool });
-        return crew.verdict;
+        return studio.verdict;
       },
     },
     audit: (_caller, call) => {
@@ -85,10 +85,10 @@ export async function oneCard(
       (ask): ask is IntegrationAsk => ask.kind === "integration",
     );
   const setMode = (mode: ApprovalMode) => {
-    crew.mode = mode;
+    studio.mode = mode;
   };
   const setVerdict = (verdict: ReviewVerdict) => {
-    crew.verdict = verdict;
+    studio.verdict = verdict;
   };
   return { ...built, integrations, presented, asksOf, audits, reviews, setMode, setVerdict };
 }

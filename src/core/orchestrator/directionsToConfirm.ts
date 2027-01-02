@@ -6,11 +6,11 @@ import type { TypedWake } from "./wakes";
 export const DIRECTIONS_TO_CONFIRM_ONCE = "directions-to-confirm";
 
 /**
- * The captain's pick on how to treat the directions saved before heard
+ * The person's pick on how to treat the directions saved before heard
  * marks were kept: "Confirm today's directions once, on one card"
- * (docs/knowledge.md, "Heard from the captain"). Until confirmed they are
- * instructions and no yes. At the first start that finds any, the first
- * mate is asked once, ever, to raise that card; a start that finds none
+ * (docs/knowledge.md, "Heard from the person"). Until confirmed they are
+ * instructions and no yes. At the first start that finds any, the
+ * GM is asked once, ever, to raise that card; a start that finds none
  * records the ask as made, since every later direction carries its own
  * mark. Knowledge that cannot be read asks nothing and records nothing, so
  * a later start asks.

@@ -9,7 +9,7 @@ import {
 import { envelope, open, option, share } from "./helpers";
 
 /**
- * INF-18443: a press on a shared card's option picked nothing when another person's note arrived between the press and
+ * A press on a shared card's option picked nothing when another person's note arrived between the press and
  * its release. The rule comes from that task's ask that a person's vote is never lost this way: a press let go where
  * it went down acts exactly once, whatever other people send meanwhile. Each kind of thing on the page that votes is
  * pressed while each kind of thing that draws it again or moves it arrives. Acting twice would show as a second
@@ -36,13 +36,13 @@ type Pressed = {
 
 /** The second person's picks in the question holding an option. */
 const picks = (frame: FrameLocator, name: string) =>
-  frame.locator(`fieldset:has(input[name="${name}"]) [data-inf-vote-mine]`);
+  frame.locator(`fieldset:has(input[name="${name}"]) [data-gm-vote-mine]`);
 
 /** Votes for Fiction in the question that takes several answers, so its counts and its line's buttons show. */
 async function votedOnce({ frame, sent }: Second): Promise<void> {
   await (await option(frame, "kinds", "fiction")).click();
   await expect(
-    frame.locator('[data-inf-vote-act="unvote"][data-inf-vote-name="kinds"]'),
+    frame.locator('[data-gm-vote-act="unvote"][data-gm-vote-name="kinds"]'),
   ).toBeVisible();
   expect(sent.splice(0)).toEqual(["vote"]);
 }
@@ -62,14 +62,14 @@ const PRESSED: Record<string, Pressed> = {
   },
   "a select's option": {
     sends: "vote",
-    at: async ({ frame }) => frame.locator('[data-inf-vote-option="board"]'),
-    picked: ({ frame }) => [frame.locator('[data-inf-vote-option="board"][data-inf-vote-mine]'), 1],
+    at: async ({ frame }) => frame.locator('[data-gm-vote-option="board"]'),
+    picked: ({ frame }) => [frame.locator('[data-gm-vote-option="board"][data-gm-vote-mine]'), 1],
   },
   "a count beside an option": {
     sends: "vote",
     at: async (second) => {
       await votedOnce(second);
-      return (await option(second.frame, "kinds", "work")).locator("[data-inf-vote-count]");
+      return (await option(second.frame, "kinds", "work")).locator("[data-gm-vote-count]");
     },
     picked: ({ frame }) => [picks(frame, "kinds"), 2],
   },
@@ -77,7 +77,7 @@ const PRESSED: Record<string, Pressed> = {
     sends: "unvote",
     at: async (second) => {
       await votedOnce(second);
-      return second.frame.locator('[data-inf-vote-act="unvote"][data-inf-vote-name="kinds"]');
+      return second.frame.locator('[data-gm-vote-act="unvote"][data-gm-vote-name="kinds"]');
     },
     picked: ({ frame }) => [picks(frame, "kinds"), 0],
   },
@@ -105,11 +105,11 @@ const ARRIVALS = {
   "a vote": {
     send: async (_page, frame) => {
       await (await option(frame, "pace", "monthly")).click();
-      await expect(frame.locator("[data-inf-vote-under]").first()).toContainText("counts.");
+      await expect(frame.locator("[data-gm-vote-under]").first()).toContainText("counts.");
     },
     // The second person's own vote on this question, once sent, says so in place of the count alone.
     drawn: ({ frame }) =>
-      expect(frame.locator("[data-inf-vote-under]").first()).toHaveText(
+      expect(frame.locator("[data-gm-vote-under]").first()).toHaveText(
         /^(1 vote so far|Your vote counts)\./,
       ),
   },
@@ -150,7 +150,7 @@ async function two(browser: Browser, width: "regular" | "full", hasTouch = false
     }),
   );
   const [other, frame] = await Promise.all([open(first, shared.url), open(page, shared.url)]);
-  await expect(frame.locator("[data-inf-vote-under]").first()).toBeVisible();
+  await expect(frame.locator("[data-gm-vote-under]").first()).toBeVisible();
   return {
     first: { page: first, frame: other },
     second: { page, frame, sent },

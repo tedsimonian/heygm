@@ -28,14 +28,14 @@ function toolset() {
 }
 
 /**
- * INF-762, found running the agent's-reach story (INF-495): "Every refusal
+ * Found running the agent's-reach story: "Every refusal
  * ends with its hold's sentence" (docs/delivery-rigor.md, "The holds"). An
  * override naming a hold it cannot pass reaches the tool on both runtimes
  * and is refused in that hold's own words, with nothing recorded, rather
  * than stopped by the schema with no hold named.
  */
 describe("update_task override", () => {
-  /** The first mate's call through each runtime's own check of its arguments, then the tool. */
+  /** The GM's call through each runtime's own check of its arguments, then the tool. */
   async function onBothRuntimes(override: { holds: string[]; until: string }) {
     const call = { id: "call-1", name: "update_task", arguments: { task: "SCR-3", override } };
     const pi = toolset();
@@ -62,8 +62,8 @@ describe("update_task override", () => {
   }
 
   it("refuses a fixed limit in its own sentence and records nothing", async () => {
-    // The first mate's call when GitHub's own rule holds the merge and the
-    // captain said to merge anyway.
+    // The GM's call when GitHub's own rule holds the merge and the
+    // person said to merge anyway.
     for (const { runtime, text, delegate } of await onBothRuntimes({
       holds: ["checks", "host-rules"],
       until: "version",
@@ -79,7 +79,7 @@ describe("update_task override", () => {
       holds: ["escalation"],
       until: "task",
     })) {
-      expect(text?.endsWith(softHoldWords("escalation", "firstmate")), runtime).toBe(true);
+      expect(text?.endsWith(softHoldWords("escalation", "gm")), runtime).toBe(true);
       expect(delegate.override, runtime).not.toHaveBeenCalled();
     }
   });

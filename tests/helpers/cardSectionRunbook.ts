@@ -19,7 +19,7 @@ export const SCREEN_READER_MANIFEST = {
   description: "Read each changed page aloud with a screen reader before the merge.",
   author: "You",
   version: "1.0.0",
-  crew: [{ file: "crew.md", asks: ["screen-reader"] }],
+  studio: [{ file: "studio.md", asks: ["screen-reader"] }],
   cardSections: [
     {
       id: "screen-reader",
@@ -36,7 +36,7 @@ export const SCREEN_READER_MANIFEST = {
 
 export const SCREEN_READER_FILES: Record<string, string> = {
   "runbook.json": JSON.stringify(SCREEN_READER_MANIFEST, null, 2),
-  "crew.md":
+  "studio.md":
     "Read each changed page aloud with the system screen reader and give the section screen-reader.\n",
   "sections/pages.schema.json": JSON.stringify({
     type: "object",
@@ -157,7 +157,7 @@ export function writeShortValidationRunbook(replace: Record<string, string> = {}
  * A personal runbook that redraws the checked facts as a two-column table,
  * by declaring the story field's own section id (docs/forge.md, "A
  * section"): a person who wants each check and its result side by side.
- * The crewmate still gives the facts as the story's `checked`.
+ * The helper still gives the facts as the story's `checked`.
  */
 export const CHECKS_TABLE_SECTION = {
   id: "checked",

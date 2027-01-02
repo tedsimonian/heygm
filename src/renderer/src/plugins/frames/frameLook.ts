@@ -23,7 +23,7 @@ export type FrameWord = {
 
 export function lookMessage({ colors, ...look }: FrameLook): HostMessage {
   return {
-    fm: FRAME_BRIDGE_VERSION,
+    gm: FRAME_BRIDGE_VERSION,
     type: "theme",
     ...look,
     ...(colors === undefined ? {} : { colors }),

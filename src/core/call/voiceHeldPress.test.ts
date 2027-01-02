@@ -18,11 +18,11 @@ import type { VoiceEvents } from "./voiceSession";
 import { VoiceStandIn } from "./voiceStandIn";
 
 /**
- * INF-15546, part voice-held-presses of INF-15533's approved plan, with the
- * captain's held-only answer on it: a call's voice presses a button held for
- * the captain's click in two steps. Its first press only arms the button,
+ * Part voice-held-presses of an approved plan, with the
+ * person's held-only answer on it: a call's voice presses a button held for
+ * the person's click in two steps. Its first press only arms the button,
  * which the window holding the call lights; the press runs only when the
- * voice confirms it after reading it back and hearing the captain's next
+ * voice confirms it after reading it back and hearing the person's next
  * words, on the same card, version and button. Each test runs the real call
  * service, quiet-call wrapper and Grok Voice adapter against a stand-in for xAI's realtime
  * address; the card's own choice is a recording host, since what the core
@@ -56,7 +56,7 @@ const footerAt = (offerId: string): Card =>
     taskId: "task-footer",
     title: "Merge the footer fix?",
     body: "<p>The footer no longer overlaps the last card on small windows.</p>",
-    author: "crewmate",
+    author: "helper",
     meta: "Fix the footer overlap",
     priority: 1,
     status: "ready",
@@ -70,7 +70,7 @@ const RELEASE = cardSchema.parse({
   id: "card-release",
   title: "Pick the release day",
   body: "<p>The release is ready.</p>",
-  author: "firstmate",
+  author: "gm",
   meta: "Release",
   priority: 1,
   status: "ready",
@@ -170,7 +170,7 @@ beforeEach(async () => {
       testCallMs: 2_000,
       speech: async () => QUIET_DETECTOR,
     }),
-    firstMate: { converse: async () => {}, spokenOnCall: () => {} },
+    gm: { converse: async () => {}, spokenOnCall: () => {} },
     card: (id) => cards.get(id),
     cardActs: host,
     onEvent: () => () => {},
@@ -231,24 +231,23 @@ const readBackSaid = (label: string) =>
       heard.some(
         (live) =>
           live.kind === "words" &&
-          live.who === "first-mate" &&
+          live.who === "gm" &&
           live.text.includes(`"${label}" on "Merge the footer fix?" needs the user's yes`),
       ),
     "the read-back",
   );
 
-/** The voice reads the button back, then the captain answers in a turn the provider takes. */
+/** The voice reads the button back, then the person answers in a turn the provider takes. */
 async function readBackAndYes(turn: string): Promise<void> {
   standIn.say("Put the footer fix off until Monday, are you sure?");
   standIn.takesTurn(turn);
-  const yeses = () =>
-    heard.filter((live) => live.kind === "words" && live.who === "captain").length;
+  const yeses = () => heard.filter((live) => live.kind === "words" && live.who === "person").length;
   const before = yeses();
   standIn.hears("Yes, do it.", turn);
   await until(() => yeses() > before, "the user's yes");
 }
 
-describe("a call's voice pressing a button held for the captain's click", () => {
+describe("a call's voice pressing a button held for the person's click", () => {
   it("only arms it on the first press, lit in the window, with the read-back asked for", async () => {
     await startOn("card-footer");
     expect(standIn.instructions()).toContain(
@@ -261,7 +260,7 @@ describe("a call's voice pressing a button held for the captain's click", () => 
     ]);
   });
 
-  it("presses it on a confirm after the read-back and the captain's next words, as the voice's, and puts the light out", async () => {
+  it("presses it on a confirm after the read-back and the person's next words, as the voice's, and puts the light out", async () => {
     await startOn("card-footer");
     await pressOf("monday");
     await readBackAndYes("turn-yes");
@@ -280,7 +279,7 @@ describe("a call's voice pressing a button held for the captain's click", () => 
     expect(pressed.map((one) => one.actionId)).toEqual(["monday"]);
   });
 
-  it("refuses a confirm with nothing armed, before the read-back, or before the captain spoke after it, and each drops the arm", async () => {
+  it("refuses a confirm with nothing armed, before the read-back, or before the person spoke after it, and each drops the arm", async () => {
     await startOn("card-footer");
     expect(await confirmOf("monday")).toBe(cardActRefusedResult(CARD_ACT_REFUSALS.notArmed));
 
@@ -299,7 +298,7 @@ describe("a call's voice pressing a button held for the captain's click", () => 
     expect(lights().at(-1)).toMatchObject({ cardId: null });
   });
 
-  it("never counts a captain's turn the provider took before the read-back, written out late", async () => {
+  it("never counts a person's turn the provider took before the read-back, written out late", async () => {
     await startOn("card-footer");
     standIn.takesTurn("turn-before");
     await pressOf("monday");
@@ -309,8 +308,8 @@ describe("a call's voice pressing a button held for the captain's click", () => 
     expect(pressed).toEqual([]);
   });
 
-  it("never counts words the provider is still writing out as the captain's answer", async () => {
-    // Part call-interim-words of INF-15922's approved plan: interim words
+  it("never counts words the provider is still writing out as the person's answer", async () => {
+    // Part call-interim-words of an approved plan: interim words
     // reach the call's turns alone; only completed words answer a read-back.
     await startOn("card-footer");
     await pressOf("monday");
@@ -403,7 +402,7 @@ describe("a call's voice pressing a button held for the captain's click", () => 
     expect(lights()).toEqual([]);
   });
 
-  // INF-15533's plan, part voice-phone-calls: on a phone's call the voice does
+  // A plan, part voice-phone-calls: on a phone's call the voice does
   // what the phone's own tap could, which leaves Settings and a task's browser
   // to the computer (docs/live-voice.md, "From a phone").
   it("on a phone's call, leaves to the computer what the phone's tap leaves there and still arms a held button", async () => {
@@ -438,14 +437,14 @@ describe("a call's voice pressing a button held for the captain's click", () => 
 });
 
 /**
- * The captain's answer on the review of INF-15546: a voice whose provider
- * names no turns (Gemini Live, Nova Sonic) cannot tell the captain's yes from
+ * The person's answer on the review of an earlier task: a voice whose provider
+ * names no turns (Gemini Live, Nova Sonic) cannot tell the person's yes from
  * late words of an earlier turn, so a held button stays the click there. Its
  * session is a recording one, since those adapters' own messages are in
  * voiceSession.test.ts and novaVoice.test.ts.
  */
 describe("a call on a voice that names no turns", () => {
-  it("marks a held button as the captain's click in the card note and refuses its press", async () => {
+  it("marks a held button as the person's click in the card note and refuses its press", async () => {
     const notes: (string | undefined)[] = [];
     const results = new Map<string, string>();
     let events: VoiceEvents | undefined;
@@ -465,7 +464,7 @@ describe("a call on a voice that names no turns", () => {
           };
         },
       },
-      firstMate: { converse: async () => {}, spokenOnCall: () => {} },
+      gm: { converse: async () => {}, spokenOnCall: () => {} },
       card: (id) => cards.get(id),
       cardActs: {
         card: (id) => cards.get(id),

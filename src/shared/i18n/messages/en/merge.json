@@ -78,7 +78,7 @@
   "mergeRuleWorkflows": "required workflows",
   "mergeSentForReview": "Sent {change} for review; {place} asked {who}.",
   "mergeSentForReviewUnnamed": "Sent {change} for review on {place}.",
-  "mergeSetByFirstMate": "Set by your GM for this task.",
+  "mergeSetByGm": "Set by your GM for this task.",
   "mergeSetInProject": "Set in this project's settings.",
   "mergeStartHoldChanged": "Your direction {id} changed or was retired after this task started, so this merge asks you.",
   "mergeStartHoldElsewhere": "Your direction {id} lets changes merge without you only into a branch other than the main branch. The app leaves every merge under it to you.",

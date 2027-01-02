@@ -19,7 +19,7 @@ import type React from "react";
 import { Fragment, useId, useState } from "react";
 import { Button, Input } from "../design";
 import { useRestLabel } from "../design/core/restLabel";
-import { useFirstMatePlace } from "../devices/useFirstMatePlace";
+import { useGmPlace } from "../devices/useGmPlace";
 import { CustomApiDialog, CustomApiForm } from "./CustomApiForm";
 import { type ClientSetups, installerFor } from "./useClientSetups";
 import "./connectChips.css";
@@ -29,7 +29,7 @@ import "./connectChips.css";
  * first-launch gate on the stage and Settings' Add an AI (design skill
  * `components/core/ConnectChips`). One row each: the four most people have,
  * then the rest behind Show more, where one whose accounts can only run
- * crew says so on its row, derived from the catalog's roles. A row signs
+ * studio says so on its row, derived from the catalog's roles. A row signs
  * in, or first installs the program its AI needs. Sign-in is the provider's
  * own flow (a browser bounce, a device code, a pasted key), rendered by the
  * same aside wherever the list sits; nothing here names the machinery.
@@ -56,7 +56,7 @@ function ConnectedAccount({
   const rest = useRestLabel(why, { fact: true });
   return (
     <span
-      className="fm-connect-account"
+      className="gm-connect-account"
       data-connect-account={providerId}
       data-unavailable={unavailable ? "true" : undefined}
       // biome-ignore lint/a11y/noNoninteractiveTabindex: a fact shown on rest is a stop of its own, so the keyboard reads it as the pointer does
@@ -103,7 +103,7 @@ function ProviderChip({
   return (
     <button
       type="button"
-      className="fm-ai-row"
+      className="gm-ai-row"
       data-connect-provider={providerId}
       data-install-client={installs}
       aria-label={name}
@@ -128,13 +128,13 @@ function ProviderChip({
  */
 const ONE_LOGIN_PROVIDERS = new Set([CLAUDE_PROVIDER_ID, ANTIGRAVITY_PROVIDER_ID]);
 
-export type ProviderGroups = { firstmate: ProviderView[]; crew: ProviderView[] };
+export type ProviderGroups = { gm: ProviderView[]; studio: ProviderView[] };
 
 export function groupProviders(providers: readonly ProviderView[]): ProviderGroups {
-  const groups: ProviderGroups = { firstmate: [], crew: [] };
+  const groups: ProviderGroups = { gm: [], studio: [] };
   for (const provider of providers) {
-    const serves = catalogServesRole(provider.id, "firstmate");
-    (serves ? groups.firstmate : groups.crew).push(provider);
+    const serves = catalogServesRole(provider.id, "gm");
+    (serves ? groups.gm : groups.studio).push(provider);
   }
   return groups;
 }
@@ -158,7 +158,7 @@ export type ProviderChipsProps = {
   variant: "foot" | "stage";
   /**
    * Where the accounts sign in: this Mac, or a computer that runs work,
-   * which says Claude's words about that computer (docs/helper.md, "Its own
+   * which says Claude's words about that computer (docs/work-mode.md, "Its own
    * sign-ins"). A computer's Custom API chip is `custom`, drawn by its group.
    */
   place?: "here" | "there";
@@ -171,7 +171,7 @@ export type ProviderChipsProps = {
   children?: React.ReactNode;
   /**
    * A computer's Custom API chip. `onOpen` absent keeps it disabled, with
-   * `note` (an older Firstmate there).
+   * `note` (an older GM there).
    */
   custom?: { onOpen?: () => void; note?: string };
 };
@@ -205,7 +205,7 @@ export function ProviderChips({
   const [more, setMore] = useState(false);
   const missing = setups?.missing ?? [];
   const installing = setups?.installing;
-  const home = useFirstMatePlace();
+  const home = useGmPlace();
   const groups = groupProviders(providers);
   const connected = new Map<string, AccountView>();
   for (const account of accounts) {
@@ -215,7 +215,7 @@ export function ProviderChips({
   const installRow = (client: SetupClient) => (
     <button
       type="button"
-      className="fm-ai-row"
+      className="gm-ai-row"
       data-install-client={client}
       disabled={!!installing}
       onClick={() => setups?.install(client)}
@@ -250,10 +250,10 @@ export function ProviderChips({
           why={why ?? m.accountsConnectConnected({ provider: provider.name })}
           unavailable={Boolean(note)}
         >
-          <span className="fm-connect-account-dot" aria-hidden="true" />
+          <span className="gm-connect-account-dot" aria-hidden="true" />
           <b>{provider.name}</b>
           <span>{account.label}</span>
-          {note && <span className="fm-connect-chip-note">{note}</span>}
+          {note && <span className="gm-connect-chip-note">{note}</span>}
         </ConnectedAccount>
       );
       return setupClient === "claude" ? (
@@ -345,9 +345,9 @@ export function ProviderChips({
             ? reason
               ? undefined
               : m.accountsListAnother()
-            : catalogServesRole(provider.id, "firstmate")
+            : catalogServesRole(provider.id, "gm")
               ? undefined
-              : m.accountsConnectCrewOnly()));
+              : m.accountsConnectStudioOnly()));
     const row = (
       <ProviderChip
         key={provider.id}
@@ -360,7 +360,7 @@ export function ProviderChips({
         onConnect={() => (installs ? setups?.install(installs) : onConnect(provider))}
       >
         <b>{provider.name}</b>
-        {small && <span className="fm-connect-chip-note">{small}</span>}
+        {small && <span className="gm-connect-chip-note">{small}</span>}
       </ProviderChip>
     );
     const install = installs ? undefined : unavailable?.link;
@@ -368,11 +368,11 @@ export function ProviderChips({
     // Where to install what is missing sits under the row, never inside
     // it: the row is a button, and a link inside a button is never reached.
     return (
-      <div key={provider.id} className="fm-ai-with-link">
+      <div key={provider.id} className="gm-ai-with-link">
         {row}
         <a
           href={install.url}
-          className="fm-connect-chip-link"
+          className="gm-connect-chip-link"
           data-connect-install={provider.id}
           onClick={(event) => {
             event.preventDefault();
@@ -402,20 +402,20 @@ export function ProviderChips({
   const wide = whole || more || !hidden;
   const shownOf = (group: readonly ProviderView[]) =>
     [...group].sort((a, b) => rank(a) - rank(b)).filter((entry) => wide || forward(entry));
-  const crew = shownOf(groups.crew);
+  const studio = shownOf(groups.studio);
   return (
-    <div className="fm-ai-list" data-connect-chips={variant} data-wide={wide || undefined}>
-      <div className="fm-ai-rows">
-        {shownOf(groups.firstmate).map(chip)}
-        {crew.length > 0 && (
-          <div className="fm-ai-crew" data-connect-group="crew">
-            {crew.map(chip)}
+    <div className="gm-ai-list" data-connect-chips={variant} data-wide={wide || undefined}>
+      <div className="gm-ai-rows">
+        {shownOf(groups.gm).map(chip)}
+        {studio.length > 0 && (
+          <div className="gm-ai-studio" data-connect-group="studio">
+            {studio.map(chip)}
           </div>
         )}
         {wide && customRow && (
           <button
             type="button"
-            className="fm-ai-row"
+            className="gm-ai-row"
             data-connect-custom-api
             disabled={place === "there" && !custom?.onOpen}
             title={place === "there" ? custom?.note : undefined}
@@ -423,13 +423,13 @@ export function ProviderChips({
           >
             <b>{m.accountsConnectCustomApi()}</b>
             {place === "there" && custom?.note && (
-              <span className="fm-connect-chip-note">{custom.note}</span>
+              <span className="gm-connect-chip-note">{custom.note}</span>
             )}
           </button>
         )}
       </div>
       {(children || hidden || codexClient) && (
-        <div className="fm-ai-foot">
+        <div className="gm-ai-foot">
           {children}
           {wide && codexClient && (
             <Button
@@ -468,7 +468,7 @@ export const CONNECT_CHIP_NOTES = {
   get installClaudeThere() {
     return m.accountsConnectInstallClaudeThere();
   },
-  /** A Custom API chip on a computer that runs an older Firstmate. */
+  /** A Custom API chip on a computer that runs an older GM. */
   get updateThere() {
     return m.accountsConnectUpdateThere();
   },
@@ -476,8 +476,8 @@ export const CONNECT_CHIP_NOTES = {
 
 /**
  * The sign-in a provider offers; two means the person picks first. A
- * provider that signs in with a code (Copilot, Kimi Code) starts it at once
- * (INF-838), and one Pi offers only a key for (OpenCode Go) asks for it.
+ * provider that signs in with a code (Copilot, Kimi Code) starts it at once,
+ * and one Pi offers only a key for (OpenCode Go) asks for it.
  */
 export function connectMethods(
   provider: Pick<ProviderView, "id" | "authTypes">,
@@ -489,7 +489,7 @@ export function connectMethods(
 /**
  * Whether pressing a provider's chip opens a step before its sign-in: a
  * choice between two ways in, or the words a provider's terms need said
- * first (Antigravity, INF-3776). Otherwise its one way in starts at once.
+ * first (Antigravity). Otherwise its one way in starts at once.
  */
 export function asksFirst(provider: Pick<ProviderView, "id" | "authTypes">): boolean {
   return (
@@ -531,7 +531,7 @@ export function AuthMethodChoice({
     />
   ) : (
     <div
-      className="fm-connect-aside"
+      className="gm-connect-aside"
       data-connect-method={provider.id}
       style={{ display: "flex", flexDirection: "column", gap: 10, paddingTop: 4 }}
     >
@@ -552,7 +552,7 @@ export function AuthMethodChoice({
     </div>
   );
   return framed ? (
-    <div className="fm-connect-aside-frame" data-connect-aside="">
+    <div className="gm-connect-aside-frame" data-connect-aside="">
       {body}
     </div>
   ) : (
@@ -580,25 +580,25 @@ function SignInWarningStep({
   const titleId = useId();
   return (
     <section
-      className="fm-connect-aside fm-sign-in-warning"
+      className="gm-connect-aside gm-sign-in-warning"
       data-connect-method={providerId}
       data-sign-in-warning={providerId}
       aria-labelledby={titleId}
     >
-      <div id={titleId} className="fm-sign-in-warning-title">
+      <div id={titleId} className="gm-sign-in-warning-title">
         {warning.title}
       </div>
       {warning.sentences.map((sentence) => (
-        <p key={sentence} className="fm-sign-in-warning-line">
+        <p key={sentence} className="gm-sign-in-warning-line">
           {sentence}
         </p>
       ))}
-      <div className="fm-sign-in-warning-links">
+      <div className="gm-sign-in-warning-links">
         {warning.links.map((link) => (
           <a
             key={link.url}
             href={link.url}
-            className="fm-sign-in-warning-link"
+            className="gm-sign-in-warning-link"
             onClick={(event) => {
               event.preventDefault();
               void window.heygm.app.openExternal(link.url).catch(() => {});
@@ -622,7 +622,7 @@ function SignInWarningStep({
 
 /**
  * The app's own words for a sign-in's ways in, by the ids Pi sends (Codex
- * asks this way), so no provider's inner words show (INF-17677). A question
+ * asks this way), so no provider's inner words show. A question
  * holding any other option keeps the provider's words whole.
  */
 function signInWays(prompt: AuthPromptView): Readonly<Record<string, string>> | undefined {
@@ -663,7 +663,7 @@ export function AuthPromptPanel({
   const empty = prompt.kind !== "text" && promptValue.trim() === "";
   return (
     <div
-      className="fm-connect-aside"
+      className="gm-connect-aside"
       style={{ display: "flex", flexDirection: "column", gap: 10, paddingTop: 4 }}
     >
       <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-1)" }}>

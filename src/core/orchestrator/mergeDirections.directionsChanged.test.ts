@@ -1,7 +1,7 @@
 import type { DecisionAnswer, DecisionState } from "@shared/decisions";
 import { expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
-import { fakeClockEachTest, setup, tick } from "../../../tests/helpers/firstmateHarness";
+import { fakeClockEachTest, setup, tick } from "../../../tests/helpers/gmHarness";
 import { readingsNone, wordsRead } from "../../../tests/helpers/mergeReadings";
 import type { MergeDirection } from "../decisions/mergeQuestion";
 import { READING_VOTES } from "../decisions/mergeReadings";
@@ -11,9 +11,9 @@ import { SettingsStore } from "../storage/settingsStore";
 
 fakeClockEachTest();
 
-// The captain chose "Read each direction once, when its words are added or
-// change, and keep the reading" (INF-14691): adding or rewording a direction
-// reads it then, through the crew's own directions hook, before any merge offer.
+// The person chose "Read each direction once, when its words are added or
+// change, and keep the reading": adding or rewording a direction
+// reads it then, through the studio's own directions hook, before any merge offer.
 it("reads what a direction says about merging and its risk rule when it is added and again when its words change", async () => {
   const db = freshDatabase();
   const read: string[] = [];
@@ -21,7 +21,7 @@ it("reads what a direction says about merging and its risk rule when it is added
   const h = setup({
     db,
     silent: true,
-    crewKnowledge: true,
+    studioKnowledge: true,
     mergeDecision: {
       models: {
         allowsUse: () => true,
@@ -41,8 +41,7 @@ it("reads what a direction says about merging and its risk rule when it is added
       words: () => "",
       directions: () => [],
       everyDirection: () =>
-        knowledge?.directions.standing({ kind: "firstmate", origin: "agent", canCreate: false }) ??
-        [],
+        knowledge?.directions.standing({ kind: "gm", origin: "agent", canCreate: false }) ?? [],
     },
   });
   knowledge = h.knowledge as KnowledgeService;
@@ -91,7 +90,7 @@ it("reads what each direction says about merging once the merge use is turned on
     id: "d-meter-ban",
     text: "In meter, never merge anything yourself.",
     revision: 1,
-    origin: "captain-turn",
+    origin: "person-turn",
     heard: { from: "turn" },
     scope: "meter",
   };

@@ -8,9 +8,9 @@ import type { TypedWake } from "../orchestrator/wakes";
 import { CardAdds } from "./cardAdds";
 
 /**
- * How an add the first mate's card began ends, as the first mate hears it
- * (INF-6043's change 4: a user pressed the card's Add it, the add was refused
- * at the key read, and the first mate never heard). The home is
+ * How an add the GM's card began ends, as the GM hears it
+ * (an earlier task's change 4: a user pressed the card's Add it, the add was refused
+ * at the key read, and the GM never heard). The home is
  * `tests/helpers/remoteLoginHome.ts`: the real add over this computer's own
  * ssh against a real SSH server, and a stand-in HeyGM it sends.
  */
@@ -23,7 +23,7 @@ afterEach(closeEach);
 /** The card's click as the card's action answers it: Settings -> Devices adds this address on arrival. */
 const cardClick = (add: string) => ({ effect: { kind: "open", target: "devices", add } });
 
-describe.runIf(SSH_SERVER_AVAILABLE)("the first mate hears how an add its card began ended", () => {
+describe.runIf(SSH_SERVER_AVAILABLE)("the GM hears how an add its card began ended", () => {
   it("tells it once the computer is on the list, after the check line, and never for an add typed in Settings", async () => {
     const sshd = await server();
     sshd.knownHosts("unknown");
@@ -38,7 +38,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("the first mate hears how an add its card b
     const add = (options = {}) =>
       adds.watch(sshd.address, () => at.remote.addOrAsk(sshd.address, options));
 
-    // An add typed in Settings with no card is the captain's own.
+    // An add typed in Settings with no card is the person's own.
     const own = await add();
     expect(own).toMatchObject({ asks: "confirm" });
     expect(told).toEqual([]);
@@ -67,7 +67,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("the first mate hears how an add its card b
       },
     ]);
 
-    // Told once: a later add at that address is the captain's own again.
+    // Told once: a later add at that address is the person's own again.
     await add().catch(() => undefined);
     expect(told).toHaveLength(1);
   });

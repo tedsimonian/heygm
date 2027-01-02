@@ -106,7 +106,7 @@ export type DiscordResult = { ok: true; data: unknown } | { ok: false; answer: I
  */
 export type DiscordNeeds = { permissions: readonly string[]; refused?: string };
 
-// i18n-exempt: words served to the crew, which stay English
+// i18n-exempt: words served to the studio, which stay English
 export const DISCORD_SIGNED_OUT =
   "Discord refused this bot's token, so nothing is sent to Discord with it. In Discord's Developer Portal, press Reset Token on the bot's page, then paste the new token on the Discord row in Settings → Games and tools.";
 
@@ -122,11 +122,11 @@ export async function discordRequest(
   call: DiscordCall,
   needs?: DiscordNeeds,
 ): Promise<DiscordResult> {
-  // i18n-exempt: words served to the crew, which stay English
+  // i18n-exempt: words served to the studio, which stay English
   if (reach.signedOut(connection)) return refusal(DISCORD_SIGNED_OUT);
   const route = discordRoute(call);
   const held = reach.holds.heldUntil(connection, route);
-  // i18n-exempt: words served to the crew, which stay English
+  // i18n-exempt: words served to the studio, which stay English
   if (held !== undefined)
     return refusal(
       `Discord asked this bot to wait: ${route} runs again after ${new Date(held).toISOString()}. Nothing ran; call it again after then.`,
@@ -137,7 +137,7 @@ export async function discordRequest(
     response = await reach.send(connection, call);
   } catch (error) {
     const said = error instanceof Error ? error.message : String(error);
-    // i18n-exempt: words served to the crew, which stay English
+    // i18n-exempt: words served to the studio, which stay English
     if (changes && !(error instanceof DiscordNotSent))
       throw new IntegrationOutcomeUnknown(`Discord could not be reached: ${said}`);
     throw new Error(`Discord could not be reached: ${said}`);
@@ -166,7 +166,7 @@ export async function discordRequest(
       Number.isFinite(seconds) && seconds >= 0 ? Math.ceil(seconds * 1000) : DISCORD_WAIT_UNSAID_MS,
       global,
     );
-    // i18n-exempt: words served to the crew, which stay English
+    // i18n-exempt: words served to the studio, which stay English
     return refusal(
       `Discord asked this bot to wait${global ? "" : ` on ${route}`}: it runs again after ${new Date(until).toISOString()}. Nothing ran; call it again after then.`,
     );
@@ -179,13 +179,13 @@ export async function discordRequest(
     const permissions = needs?.refused
       ? ` ${needs.refused}`
       : needs?.permissions.length
-        ? // i18n-exempt: words served to the crew, which stay English
+        ? // i18n-exempt: words served to the studio, which stay English
           ` This needs the bot's ${listed(needs.permissions)} permission${needs.permissions.length > 1 ? "s" : ""} there; someone who manages the server can give them to the bot's role or in the channel's settings.`
         : "";
-    // i18n-exempt: words served to the crew, which stay English
+    // i18n-exempt: words served to the studio, which stay English
     return refusal(`Discord refused it (403${said}).${permissions}`);
   }
-  // i18n-exempt: words served to the crew, which stay English
+  // i18n-exempt: words served to the studio, which stay English
   const words = `Discord answered ${response.status}${said}.`;
   if (response.status >= 500 && changes) throw new IntegrationOutcomeUnknown(words);
   if (response.status >= 500) throw new Error(words);
@@ -207,6 +207,6 @@ function discordSaid(error: DiscordError): string {
 function listed(names: readonly string[]): string {
   return names.length <= 1
     ? (names[0] ?? "")
-    : // i18n-exempt: joins Discord's permission names in refusals served to the crew
+    : // i18n-exempt: joins Discord's permission names in refusals served to the studio
       `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }

@@ -6,7 +6,7 @@ import {
 } from "@shared/forges";
 import { useState } from "react";
 import { Button } from "../design";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 
 /**
  * The one line under a GitHub sign-in (`docs/forge.md`, "GitHub CLI's
@@ -46,11 +46,11 @@ export function GitHubCliLine({
     }
   };
   return (
-    <div className="fm-forges-cli" data-forge-cli={address}>
+    <div className="gm-forges-cli" data-forge-cli={address}>
       <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
         {here(where ? forgeCliOffer(where) : FORGE_CLI_WORDS.offer)}
       </div>
-      <div className="fm-forges-aside-actions">
+      <div className="gm-forges-aside-actions">
         <Button
           variant="secondary"
           size="sm"

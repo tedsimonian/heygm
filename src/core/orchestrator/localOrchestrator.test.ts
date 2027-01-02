@@ -20,7 +20,7 @@ import {
  * Roadmap 1.7: the dev-only local seat. The build is the gate - a packaged
  * app answers nothing whatever the environment says - and an unpackaged
  * checkout gets a runtime of its own that Pi really serves the named model
- * from, which is what the Firstmate binds to.
+ * from, which is what the GM binds to.
  */
 
 const ENV = {
@@ -65,7 +65,7 @@ describe("resolveLocalOrchestrator", () => {
     ).toBe("sk-dev");
   });
 
-  it("reads the settings under Firstmate 3000's older names too; HeyGM's win", () => {
+  it("reads the settings under GM 3000's older names too; HeyGM's win", () => {
     const older = {
       FM3000_LOCAL_ORCHESTRATOR_URL: ENV.HEYGM_LOCAL_ORCHESTRATOR_URL,
       FM3000_LOCAL_ORCHESTRATOR_MODEL: "qwen3:8b",

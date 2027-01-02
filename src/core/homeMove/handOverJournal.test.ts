@@ -26,7 +26,7 @@ vi.mock("node:fs", async (importOriginal) => {
 });
 
 /**
- * INF-13042 (INF-13035's approved plan, part 1): the hand-over's undo puts
+ * An earlier task (an approved plan, part 1): the hand-over's undo puts
  * back what it moved and writes over nothing, even when something made a
  * moved path again meanwhile, such as a work service started again.
  */
@@ -95,7 +95,7 @@ describe("the hand-over's undo", () => {
     expect(readFileSync(join(root, "a", "one.txt"), "utf8")).toBe("first\n");
   });
 
-  // INF-13332: an undo run again deletes nothing, though it numbers the steps left anew.
+  // An undo run again deletes nothing, though it numbers the steps left anew.
   it("keeps aside whatever an earlier undo kept, when the next undo of a step it held names what it keeps the same", () => {
     const root = scratchDir("heygm-hand-over-journal-");
     const aside = join(root, "made-since");

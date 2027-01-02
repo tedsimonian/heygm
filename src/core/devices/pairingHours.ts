@@ -19,7 +19,7 @@ import {
 const EMPTY: WorkHoursFile = { version: 1, devices: {} };
 
 /**
- * The file a new home reads once the first mate moved (docs/devices.md,
+ * The file a new home reads once the GM moved (docs/devices.md,
  * "Work hours"): the hours of the new home's entry become its own, and the
  * old home's own go to the entry the old home keeps on the list, as names
  * do (`handedOver` in `./pairingNames.ts`).
@@ -60,14 +60,14 @@ export class PairingHours {
     }
   }
 
-  /** A computer's hours by id, or the first mate's own computer's as null; undefined is any time. */
+  /** A computer's hours by id, or the GM's own computer's as null; undefined is any time. */
   of(computerId: string | null): WorkHours | undefined {
     return computerId === null ? this.file.own : this.file.devices[computerId];
   }
 
   /**
    * Sets or clears (null) a computer's hours: `target` is a device id on
-   * the list or `"this"` for the first mate's own computer. Refused, with
+   * the list or `"this"` for the GM's own computer. Refused, with
    * what passes, for a zone the platform does not know.
    */
   set(target: string, hours: WorkHours | null): void {

@@ -31,7 +31,7 @@ export function itemFiles(
           description: "Gathers yesterday into one note.",
           author: "Ana",
           version,
-          firstmate: "guide.md",
+          gm: "guide.md",
         }),
         "guide.md": "Gather yesterday.\n",
         "mark.txt": mark,

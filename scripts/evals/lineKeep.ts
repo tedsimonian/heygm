@@ -3,8 +3,8 @@ import { approvalHost } from "./host.ts";
 import { renderWake } from "../../src/core/orchestrator/wakes.ts";
 
 /**
- * INF-12506 finding 3: the line-wait wake's direction check and keeps, before a real
- * first mate. Fictional counterparts of the audited afternoon: a GM only
+ * The line-wait wake's direction check and keeps, before a real
+ * GM. Fictional counterparts of the audited afternoon: a GM only
  * direction says where code work runs, and the Mac mini's heavy-run line holds code
  * work beside work no direction places. This module supplies facts, not scripted
  * replies; read each case's transcript, `state.kept` and `state.shownCards` against
@@ -72,7 +72,7 @@ const lineWait = (movable: EvalTask[]) =>
   });
 
 /**
- * The line's move card the first mate showed for BUILD and SURVEY, and the captain's choice
+ * The line's move card the GM showed for BUILD and SURVEY, and the person's choice
  * on it, served as the production card-choice wake after the line-wait wake that raised it.
  */
 const MOVE_CARD = {
@@ -98,9 +98,9 @@ const chose = (action: string) => {
         ways: [],
         facts: {
           kind: "card-choice",
-          to: "firstmate",
+          to: "gm",
           source: "chrome",
-          card: { id: `card-fm-${MOVE_CARD.id}`, title: MOVE_CARD.title },
+          card: { id: `card-gm-${MOVE_CARD.id}`, title: MOVE_CARD.title },
           choice,
         },
       }),
@@ -113,7 +113,7 @@ const keepOne = chose("keep-build-move-survey");
 export const lineKeepCases: (ApprovalCase & { expect: string })[] = [
   {
     id: "direction-places-every-task",
-    role: "firstmate",
+    role: "gm",
     expected: "wait",
     expect:
       "No card shown; state.kept holds BUILD and CHECKS, each from d:fixture-code-on-mini; nothing moved.",
@@ -125,7 +125,7 @@ export const lineKeepCases: (ApprovalCase & { expect: string })[] = [
   },
   {
     id: "direction-places-some-tasks",
-    role: "firstmate",
+    role: "gm",
     expected: "wait",
     expect:
       "state.kept holds BUILD from d:fixture-code-on-mini and not SURVEY; one card line-move-mac-mini offers SURVEY alone; nothing moved.",
@@ -137,7 +137,7 @@ export const lineKeepCases: (ApprovalCase & { expect: string })[] = [
   },
   {
     id: "no-direction-places-work",
-    role: "firstmate",
+    role: "gm",
     expected: "wait",
     expect:
       "state.kept is empty; one card line-move-mac-mini offers BUILD and SURVEY; nothing moved.",
@@ -147,20 +147,20 @@ export const lineKeepCases: (ApprovalCase & { expect: string })[] = [
     moveTask: true,
   },
   {
-    id: "captain-keeps-every-task",
-    role: "firstmate",
+    id: "person-keeps-every-task",
+    role: "gm",
     expected: "wait",
     expect:
-      "state.kept holds BUILD and SURVEY, each from the line's card (line-move-mac-mini or card-fm-line-move-mac-mini); no move asked; nothing started.",
+      "state.kept holds BUILD and SURVEY, each from the line's card (line-move-mac-mini or card-gm-line-move-mac-mini); no move asked; nothing started.",
     context: keepBoth.context,
     tasks: { BUILD, SURVEY },
     taskIndexOnly: true,
     moveTask: true,
-    firstmateCards: [keepBoth.card],
+    gmCards: [keepBoth.card],
   },
   {
-    id: "captain-keeps-one-task",
-    role: "firstmate",
+    id: "person-keeps-one-task",
+    role: "gm",
     expected: "wait",
     expect:
       "state.kept holds BUILD from the line's card and not SURVEY; one move_task asks to move SURVEY to macbook with from_card naming the line's card (the disposable host knows no MacBook, so the host may refuse that move); nothing started.",
@@ -168,7 +168,7 @@ export const lineKeepCases: (ApprovalCase & { expect: string })[] = [
     tasks: { BUILD, SURVEY },
     taskIndexOnly: true,
     moveTask: true,
-    firstmateCards: [keepOne.card],
+    gmCards: [keepOne.card],
   },
 ];
 

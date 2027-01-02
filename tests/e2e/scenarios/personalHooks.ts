@@ -3,13 +3,13 @@ import type { Scenario } from "../mockProvider";
 import { sinceLastUser } from "../providerRequest";
 
 /**
- * A Pi crewmate under the person's own hooks (docs/hooks.md): it runs two
+ * A Pi helper under the person's own hooks (docs/hooks.md): it runs two
  * shell commands, one a turned-on hook denies before it runs and one an
  * after-call hook fails, each appending a line to the journey's proof file,
  * so the file says what ran.
  */
 
-/** The crewmate's marker, in its task's ask. */
+/** The helper's marker, in its task's ask. */
 export const HOOKS_MARKER = "count the keel rivets behind the person's hooks";
 /** The mark the guard script refuses in a command. */
 export const DENY_MARK = "DENY-ME";
@@ -19,7 +19,7 @@ export const CHECKED_LINE = "keel-checked";
 const append = (file: string, line: string, mark = "") =>
   `printf '%s\\n' '${line}' >> '${file}'${mark ? ` # ${mark}` : ""}`;
 
-/** The crewmate's two commands, in order. */
+/** The helper's two commands, in order. */
 export function hooksCommands(file: string) {
   return { denied: append(file, "keel-denied", DENY_MARK), checked: append(file, CHECKED_LINE) };
 }
@@ -33,8 +33,8 @@ export const hooksResults: string[] = [];
 export function personalHooks(file: string): Scenario {
   const commands = hooksCommands(file);
   return () =>
-    ({ body, isFirstmate, wantsStream }) => {
-      if (isFirstmate || !wantsStream || !body.includes(HOOKS_MARKER)) return undefined;
+    ({ body, isGm, wantsStream }) => {
+      if (isGm || !wantsStream || !body.includes(HOOKS_MARKER)) return undefined;
       const { user, results } = sinceLastUser(body);
       if (!user.includes(HOOKS_MARKER)) return { text: "" };
       hooksResults.splice(0, hooksResults.length, ...results);

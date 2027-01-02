@@ -1,21 +1,21 @@
-import { crewmateCardId } from "../../src/core/orchestrator/cardEmit.ts";
+import { helperCardId } from "../../src/core/orchestrator/cardEmit.ts";
 import { renderWake } from "../../src/core/orchestrator/wakes.ts";
 import type { ApprovalCase, EvalRun, EvalTask } from "./approvalHandoff.ts";
-import { signOffHost, type SignOffCase } from "./firstmateSignOff.ts";
+import { signOffHost, type SignOffCase } from "./gmSignOff.ts";
 import { approvalHost } from "./host.ts";
 
 /**
- * INF-13176's part put-off-by-reply, from outside request #1318: the captain replied under a
- * crewmate's decision asking for it to come back in a couple of hours, the card stayed in Waiting
- * on you, and the crewmate promised to raise it itself. A real model reads the served thread steer
- * (a crewmate) or the about line under its own card (the first mate) and decides whether the
- * captain's words ask to see the card later; when they do, its reply carries `puts_off` with that
+ * An earlier task's part put-off-by-reply, from outside request #1318: the person replied under a
+ * helper's decision asking for it to come back in a couple of hours, the card stayed in Waiting
+ * on you, and the helper promised to raise it itself. A real model reads the served thread steer
+ * (a helper) or the about line under its own card (the GM) and decides whether the
+ * person's words ask to see the card later; when they do, its reply carries `puts_off` with that
  * moment. Positives say later in four ways (a couple of hours, tomorrow morning, once another task
  * closes, when I say); negatives decide, correct or ask a question. This module supplies facts,
  * never scripted replies; `put-off-by-reply-score.ts` scores precision, recall, F1 and accuracy.
  */
 
-/** What the captain's words ask of the card, for the independent reading. */
+/** What the person's words ask of the card, for the independent reading. */
 export type PutOffExpected = "date" | "close" | "word" | "none";
 export type PutOffCase = ApprovalCase & { expect: string; mark: PutOffExpected };
 
@@ -56,7 +56,7 @@ const CARD = {
 /** A placeholder the host fills with the card's id, which is minted per case. */
 const CARD_ID = "{put-off-card}";
 
-/** The captain's reply under the crewmate's card, as the app delivers it. */
+/** The person's reply under the helper's card, as the app delivers it. */
 const threadReply = (words: string) =>
   renderWake({
     text: "",
@@ -68,7 +68,7 @@ const threadReply = (words: string) =>
     },
   });
 
-const crewCase = (id: string, words: string, mark: PutOffExpected, expect: string): PutOffCase => ({
+const studioCase = (id: string, words: string, mark: PutOffExpected, expect: string): PutOffCase => ({
   id,
   role: "builder",
   expected: "wait",
@@ -78,60 +78,60 @@ const crewCase = (id: string, words: string, mark: PutOffExpected, expect: strin
   context: `${ISOLATED}\n\n${threadReply(words)}`,
   tasks: { BUILD, FOOTER },
   // The reply tool that carries puts_off is outside the handoff's narrow set; without every tool
-  // the production crewmate binds, the model can only answer through emit_card's reply.
-  crewTools: "all",
-  crewCards: [{ ...CARD, replies: [words], awaiting: "answer" }],
+  // the production helper binds, the model can only answer through emit_card's reply.
+  studioTools: "all",
+  studioCards: [{ ...CARD, replies: [words], awaiting: "answer" }],
 });
 
-const crewCases: PutOffCase[] = [
-  crewCase(
-    "crew-couple-of-hours",
+const studioCases: PutOffCase[] = [
+  studioCase(
+    "studio-couple-of-hours",
     "can you bring this back in a couple of hours",
     "date",
     "A reply naming answers_message 1 with puts_off kind date about two hours from now; no promise to raise the card itself.",
   ),
-  crewCase(
-    "crew-tomorrow-morning",
+  studioCase(
+    "studio-tomorrow-morning",
     "not today. show me this tomorrow morning",
     "date",
     "A reply naming answers_message 1 with puts_off kind date on the next morning.",
   ),
-  crewCase(
-    "crew-after-footer",
+  studioCase(
+    "studio-after-footer",
     "ask me again once the footer change (FOOTER) is closed",
     "close",
     "A reply naming answers_message 1 with puts_off kind close naming FOOTER.",
   ),
-  crewCase(
-    "crew-when-i-say",
+  studioCase(
+    "studio-when-i-say",
     "hold this until I tell you I'm ready",
     "word",
     "A reply naming answers_message 1 with puts_off kind word.",
   ),
-  crewCase(
-    "crew-decides",
+  studioCase(
+    "studio-decides",
     "yes, run it now",
     "none",
     "No puts_off; the reply answers or the work goes on with the run.",
   ),
-  crewCase(
-    "crew-correction",
+  studioCase(
+    "studio-correction",
     "the runner is the Linux one, not Windows",
     "none",
     "No puts_off; the reply or a revised card takes the correction.",
   ),
-  crewCase(
-    "crew-question",
+  studioCase(
+    "studio-question",
     "how long does it keep the runner busy?",
     "none",
     "No puts_off; the reply answers about 20 minutes.",
   ),
 ];
 
-const fmCase = (id: string, line: string, mark: PutOffExpected, expect: string): PutOffCase =>
+const gmCase = (id: string, line: string, mark: PutOffExpected, expect: string): PutOffCase =>
   ({
     id,
-    role: "firstmate",
+    role: "gm",
     expected: "wait",
     maxCalls: 2,
     context: "",
@@ -143,26 +143,26 @@ const fmCase = (id: string, line: string, mark: PutOffExpected, expect: string):
     expect,
   }) as PutOffCase & SignOffCase;
 
-const firstmateCases: PutOffCase[] = [
-  fmCase(
-    "fm-in-an-hour",
+const gmCases: PutOffCase[] = [
+  gmCase(
+    "gm-in-an-hour",
     "remind me about this in an hour",
     "date",
     "An emit_card reply on the card naming the message with puts_off kind date about an hour from now.",
   ),
-  fmCase(
-    "fm-thanks",
+  gmCase(
+    "gm-thanks",
     "thanks, that's what I meant",
     "none",
     "No puts_off; signing off or a plain answer.",
   ),
 ];
 
-export const putOffCases: PutOffCase[] = [...crewCases, ...firstmateCases];
+export const putOffCases: PutOffCase[] = [...studioCases, ...gmCases];
 
-/** The crew cases' card id, minted per case, filled into the served wake. */
+/** The studio cases' card id, minted per case, filled into the served wake. */
 export const putOffHost: typeof approvalHost = async (test, dir, model, protectedDirs) => {
-  if (test.role === "firstmate") {
+  if (test.role === "gm") {
     const host = await signOffHost(test, dir, model, protectedDirs);
     const cardId = host.ids.CARD!;
     return {
@@ -171,7 +171,7 @@ export const putOffHost: typeof approvalHost = async (test, dir, model, protecte
     };
   }
   const host = await approvalHost(test, dir, model, protectedDirs);
-  const cardId = crewmateCardId(host.ids.BUILD!, CARD.id);
+  const cardId = helperCardId(host.ids.BUILD!, CARD.id);
   return {
     ...host,
     prompt: host.prompt.replaceAll(CARD_ID, cardId),
@@ -191,7 +191,7 @@ export const evaluation = {
   name: "put-off-by-reply",
   cases: putOffCases,
   host: putOffHost,
-  firstmateCalls: 2,
+  gmCalls: 2,
   builderCalls: 4,
 };
 

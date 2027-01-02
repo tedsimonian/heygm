@@ -14,8 +14,8 @@ import { MOVED_AWAY_DIR } from "../../src/core/homeMove/record";
 import { scratchDir } from "./scratchDirs";
 
 /**
- * A computer a first mate left, for the tests of the sign-ins its work half
- * takes (src/core/homeMove/leavingSignIns.ts): the first mate's record set
+ * A computer a GM left, for the tests of the sign-ins its work half
+ * takes (src/core/homeMove/leavingSignIns.ts): the GM's record set
  * aside under `moved-away/<move>/` as a move or step-down leaves it, with
  * its home's certificate, and its sign-in stores still in the main folder,
  * which a move never carries.
@@ -44,7 +44,7 @@ export function accountRow(id: string, providerId: string, login?: string) {
 }
 
 /**
- * The main data folder and its work folder, with the first mate's record set
+ * The main data folder and its work folder, with the GM's record set
  * aside under `MOVE`, its home's certificate `cert` or one made anew.
  */
 export function leftComputer(cert: string = createKeyIdentity("Home").cert): {
@@ -56,7 +56,7 @@ export function leftComputer(cert: string = createKeyIdentity("Home").cert): {
   const workDir = join(homeData, "work");
   const aside = join(homeData, MOVED_AWAY_DIR, MOVE);
   mkdirSync(join(aside, "devices"), { recursive: true });
-  writeFileSync(join(aside, "firstmate.db"), "SQLite format 3\0");
+  writeFileSync(join(aside, "gm.db"), "SQLite format 3\0");
   writeFileSync(join(aside, "devices", "home-cert.pem"), cert);
   mkdirSync(workDir, { recursive: true });
   const homeKey = ownHomePin(aside);

@@ -1,9 +1,6 @@
 import { chmodSync, existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { RUN_FORCE_DIR } from "../../src/core/helper/runForce";
-import { OWN_DISPLAY_SWITCH } from "../../src/core/helper/serviceLifecycle";
-import { RUN_STOP_FILE, RUN_STOP_FOR_FILE } from "../../src/core/helper/windowsTask";
 import { describeCapture } from "../../src/core/hostEnv";
 import { writeLoginShellStub } from "../../src/core/loginShellStub";
 import { openDatabase } from "../../src/core/storage/db";
@@ -11,6 +8,9 @@ import {
   SAVED_DATA_REFUSAL_MESSAGE,
   SAVED_DATA_REFUSAL_TITLE,
 } from "../../src/core/storage/savedDataCompatibility";
+import { RUN_FORCE_DIR } from "../../src/core/workMode/runForce";
+import { OWN_DISPLAY_SWITCH } from "../../src/core/workMode/serviceLifecycle";
+import { RUN_STOP_FILE, RUN_STOP_FOR_FILE } from "../../src/core/workMode/windowsTask";
 import {
   RUN_LAST_STOP,
   RUN_MARKER,
@@ -31,7 +31,7 @@ import { serviceManagerStandIn } from "./serviceManagerStandIn";
 import { MAC_ONLY_TAG } from "./tags";
 
 /**
- * HeyGM started by a command (docs/run.md; INF-1228's approved plan,
+ * HeyGM started by a command (docs/run.md; an approved plan,
  * piece 1, "heygm run"): the built app started as `<app> run`, as a
  * boot entry, a login or a terminal would start it, runs the whole app with
  * no window until a stop signal stops it, and ends with its reason when it
@@ -80,7 +80,7 @@ test("a command starts the whole app with no window, and a stop signal stops it 
 });
 
 /**
- * INF-17278: on Dec 23 macOS paused the whole server for 40 minutes when memory and swap ran out,
+ * On Dec 23 macOS paused the whole server for 40 minutes when memory and swap ran out,
  * since an Electron app starts with a mark that allows it. The approved plan: "the started server
  * reads no mark, and the check fails when the call is removed." The mark is the kernel's own, read
  * from outside the run.
@@ -112,7 +112,7 @@ test("a second command while one runs says HeyGM is already open and exits 1", a
 });
 
 /**
- * INF-15895: a run whose start throws before the app is ready ends with its reason and a non-zero
+ * A run whose start throws before the app is ready ends with its reason and a non-zero
  * exit, so the service manager that started it starts it again, rather than running on with
  * nothing said. Data: a run started as the Linux user service starts one inside a desktop session,
  * with the desktop's DISPLAY still set and `--ozone-platform=x11` (run-desktop-display.spec.ts),
@@ -147,7 +147,7 @@ test("on Linux, a run started in a desktop session on a data folder it may not w
 });
 
 /**
- * INF-1228's plan: "Both accounts run the one app in Applications. After you
+ * A plan: "Both accounts run the one app in Applications. After you
  * update it, the command must exit so its starter runs the new version".
  * The installed program is a stand-in file the test replaces, as an update
  * replaces the app's.
@@ -170,7 +170,7 @@ test("once the installed app is replaced, the run stops and ends for its starter
 });
 
 /**
- * INF-1228's approved plan, piece 4: "`--settings <file>` names a file of
+ * An approved plan, piece 4: "`--settings <file>` names a file of
  * settings. With it, the app finds programs where the file says and asks no
  * login shell." The person's shell is a stand-in that notes every ask, and
  * the starter's path is the system folders, as a boot entry's is.
@@ -225,7 +225,7 @@ test("a settings file a run cannot use ends it with 78 and why, kept as its last
   expect(existsSync(join(userDataDir, RUN_MARKER))).toBe(false);
 });
 
-// INF-13276: a settings file to fix ends a run a Mac's own agent started with 0, which launchd does
+// A settings file to fix ends a run a Mac's own agent started with 0, which launchd does
 // not start again ten seconds later as it would 78; the Linux unit spares 78 itself.
 test("a settings file a run its own agent started cannot use ends it with why, and with 0 on a Mac", {
   tag: MAC_ONLY_TAG,
@@ -252,11 +252,11 @@ test("a settings file a run its own agent started cannot use ends it with why, a
   expect(manager.asks()).toEqual([]);
 });
 
-// The review of INF-5409: a run its own agent started reads a stop or force stop asked of it only
+// The review of an earlier task: a run its own agent started reads a stop or force stop asked of it only
 // once its folder and saved data are accepted. On saved data from a newer version it ends with
 // the refusal, leaving the stops left in the folder unread - the one for any run Windows reads and
 // the one naming a run every system reads - making no folder of force stops, and asking this
-// account's service manager nothing, so the agent's job stays as it was. INF-13276: on a Mac it
+// account's service manager nothing, so the agent's job stays as it was. On a Mac it
 // ends with 0, which launchd does not start again ten seconds later as it would 65.
 test("a run on saved data from a newer version ends with its refusal and recovers nothing on the folder", {
   tag: MAC_ONLY_TAG,
@@ -293,9 +293,9 @@ test("a run on saved data from a newer version ends with its refusal and recover
   expect(manager.asks()).toEqual([]);
 });
 
-// The review of INF-5409: a stop asked while a run's first mate starts is the run's end. The run
+// The review of an earlier task: a stop asked while a run's GM starts is the run's end. The run
 // stops once that start is done with, as a quit stops it, keeps the stop as its reason, and ends
-// with 0; it starts no first mate after the stop. Held by a development file at the core's start,
+// with 0; it starts no GM after the stop. Held by a development file at the core's start,
 // before its saved data is accepted, and once that start returned to the startup, after it. Once
 // the run took the stop, it stays up while the start is held; after it, the core's own disposal
 // marks the launch a clean quit (`LaunchWatch`) only once the hold is let go, and the run exits
@@ -311,7 +311,7 @@ for (const [when, setting] of [
   ["before its saved data is accepted", "HEYGM_RUN_START_HOLD"],
   ["after its saved data is accepted", "HEYGM_RUN_STARTED_HOLD"],
 ] as const) {
-  test(`a stop signal while the first mate starts ends the run cleanly, with the stop as its reason, ${when}`, async () => {
+  test(`a stop signal while the GM starts ends the run cleanly, with the stop as its reason, ${when}`, async () => {
     const userDataDir = scratchDir("heygm-run-command-");
     const hold = join(scratchDir("heygm-run-command-hold-"), "hold");
     // e2e-fixture: input -- holds the run's start back until the stop is asked
@@ -340,7 +340,7 @@ for (const [when, setting] of [
     expect(existsSync(join(userDataDir, RUN_MARKER))).toBe(false);
     if (accepted) {
       // The core opened the app's own record and closed it cleanly, its log folded back in.
-      expect(existsSync(join(userDataDir, "firstmate.db-wal"))).toBe(false);
+      expect(existsSync(join(userDataDir, "gm.db-wal"))).toBe(false);
       expect(
         readSavedData(userDataDir, (db) => db.prepare("SELECT COUNT(*) AS n FROM tasks").get()),
       ).toEqual({ n: 0 });

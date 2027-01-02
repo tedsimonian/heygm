@@ -12,10 +12,10 @@ import { seedProject } from "../../../workspace/seedProject";
 import { GitHubWorkflows } from "./workflows";
 
 /**
- * INF-594 (the captain: "we should try to display checks timing for adhoc
+ * An earlier task (the person: "we should try to display checks timing for adhoc
  * started workflow too"): a task that waits on a run it started by hand,
  * with no pull request, shows how long the run has gone in its Checks cell.
- * The run is GitHub's own answer for INF-508's release run 39361345555,
+ * The run is GitHub's own answer for an earlier task's release run 39361345555,
  * read at 11:25 PM Pacific on Oct 19 (actor and repository dropped).
  */
 const RUN = {
@@ -128,7 +128,7 @@ function setup(run: () => typeof RUN) {
     repoId: "r1",
     status: "running",
     worktreeDir: "/fleet/wt/alpha",
-    branch: "fm/task-alpha",
+    branch: "heygm/task-alpha",
   });
   // No pull request yet: the last checks reading found none.
   seedDelivery(tasks, "alpha", { mode: "direct-pr", ci: "no-pr", ciAt: now });
@@ -140,7 +140,7 @@ function setup(run: () => typeof RUN) {
   return { tasks, evidence, watcher, checksWords, advance: (ms: number) => (now += ms), clock };
 }
 
-describe("checks timing for a hand-started run (INF-594)", () => {
+describe("checks timing for a hand-started run", () => {
   it("counts a watched run from the host's start, while it runs and after it passes", async () => {
     let run = { ...RUN };
     const { tasks, evidence, watcher, checksWords, advance, clock } = setup(() => run);
@@ -168,7 +168,7 @@ describe("checks timing for a hand-started run (INF-594)", () => {
       updated_at: "2026-10-20T03:10:24Z",
     };
     const { tasks, evidence, checksWords } = setup(() => run);
-    // Arm the watch as a dispatch does, then the crewmate reads the outcome.
+    // Arm the watch as a dispatch does, then the helper reads the outcome.
     evidence.watchStarted("alpha", RUN.id);
     await evidence.read("alpha", { runId: RUN.id });
     expect(checksWords()).toBe("failed after 17m");

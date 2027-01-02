@@ -7,7 +7,7 @@ import { STARTER_SLOTS } from "../../src/shared/modelSlots";
 import { catalogEntry, OPENCODE_GO_PROVIDER_ID } from "../../src/shared/providers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
-import { chooseWhereFirstMateLives } from "./firstLaunch";
+import { chooseWhereGmLives } from "./firstLaunch";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { levelLane, modelPill, openModelsBoard } from "./modelsBoard";
@@ -16,7 +16,7 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey, typeInto } from "./windowKeys";
 
 /**
- * OpenCode Go as a built-in subscription (INF-6873 part 1): its chip asks
+ * OpenCode Go as a built-in subscription: its chip asks
  * for the key at once, with a line saying where the key is; an
  * OPENCODE_API_KEY on the computer signs nothing in; the account's models
  * start in the levels the plan names; and its allowance is read from
@@ -134,7 +134,7 @@ test.describe("OpenCode Go", () => {
     await resizeWindow(app.app, page, { width: 1180, height: 760 });
     const gate = page.locator("[data-first-run-gate]");
     await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
-    await chooseWhereFirstMateLives(page, "here");
+    await chooseWhereGmLives(page, "here");
 
     const chip = gate.locator(`[data-connect-provider="${OPENCODE_GO_PROVIDER_ID}"]`);
     await expect(chip).toHaveText(catalogEntry(OPENCODE_GO_PROVIDER_ID)?.name as string);
@@ -148,7 +148,7 @@ test.describe("OpenCode Go", () => {
       m.accountsConnectKeyWhere({ site: "OpenCode Console", provider: "OpenCode Go" }),
     );
     await regionShot(
-      keyField.locator("xpath=ancestor::div[contains(@class,'fm-connect-aside')][1]"),
+      keyField.locator("xpath=ancestor::div[contains(@class,'gm-connect-aside')][1]"),
       test.info().outputPath("opencode-go-key-step.png"),
     );
     await typeInto(keyField, LIVE_KEY);

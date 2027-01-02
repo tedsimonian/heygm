@@ -300,7 +300,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Take over (become your GM's computer) | Przejmij rolę | The button; "przejąć pracę" in a sentence. |
 | task | zadanie | Neuter: "1 zadanie", "2 zadania", "5 zadań". |
 | task board | tablica zadań | "Tablica" alone for the board itself. |
-| task key (a project's task numbering, "INF") | prefiks zadań | Kept apart from "klucz", which unlocks something. |
+| task key (a project's task numbering, "HGM") | prefiks zadań | Kept apart from "klucz", which unlocks something. |
 | task key (a task's own, such as MOTH-12, on a helper's label) | numer zadania | The project's numbering stays "prefiks zadań". |
 | Text size; Text Size, Control Center (iOS's own names) | Rozmiar tekstu; Wielkość tekstu, Centrum sterowania | iOS's own Polish names for the control. |
 | the branch work goes into | gałąź, do której trafia praca |  |

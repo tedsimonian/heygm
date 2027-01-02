@@ -27,7 +27,7 @@ const choice = (name: string, legend: string, options: string[]) =>
   `<fieldset><legend>${legend}</legend>${options
     .map(
       (option, index) =>
-        `<label><input type="radio" name="${name}" value="${option}"${index === 0 ? " data-inf-recommended" : ""}> ${option}</label>`,
+        `<label><input type="radio" name="${name}" value="${option}"${index === 0 ? " data-gm-recommended" : ""}> ${option}</label>`,
     )
     .join("")}</fieldset>`;
 const GLOWS = "The ball glows";
@@ -53,9 +53,9 @@ function seed(userDataDir: string) {
       { label: "Draw the boat", short: "Boat", state: "done" as const },
       { label: "Light the rocks", short: "Lamp", state: lamp },
     ];
-    tasks.noteProgress("hearts", "Drew the boat", "crewmate", plan("next"));
-    tasks.noteProgress("hearts", "Three rocks are lit", "crewmate", plan("current"));
-    const card = { meta: "", status: "ready" as const, author: "crewmate" as const };
+    tasks.noteProgress("hearts", "Drew the boat", "helper", plan("next"));
+    tasks.noteProgress("hearts", "Three rocks are lit", "helper", plan("current"));
+    const card = { meta: "", status: "ready" as const, author: "helper" as const };
     cards.upsert({
       ...card,
       id: "risky",
@@ -63,7 +63,7 @@ function seed(userDataDir: string) {
       priority: 90,
       createdAt: Date.now() - 1000,
       title: "This changes saved games",
-      body: `<p>Hearts now stay when you close the game.</p><h3>What changed</h3><p>${LONG.repeat(4)}</p><div class="inf-row"><b>Old saves</b><span>An old save starts with three hearts, and nothing else in it changes at all.</span></div>`,
+      body: `<p>Hearts now stay when you close the game.</p><h3>What changed</h3><p>${LONG.repeat(4)}</p><div class="gm-row"><b>Old saves</b><span>An old save starts with three hearts, and nothing else in it changes at all.</span></div>`,
       risk: RISK,
       actions: [
         {
@@ -107,14 +107,14 @@ async function seedPair(userDataDir: string) {
     );
   const cell = (name: string) => `<td><img src="shots/${name}.png" alt="${name}"></td>`;
   const verified = await verifyCardImages(
-    `<p>The ball glows now.</p><table data-inf-compare><tbody><tr>${cell("before")}${cell("after")}</tr></tbody></table>`,
-    { worktree, dir: join(userDataDir, "crewmates", "glow", "cards"), taskId: "glow" },
+    `<p>The ball glows now.</p><table data-gm-compare><tbody><tr>${cell("before")}${cell("after")}</tr></tbody></table>`,
+    { worktree, dir: join(userDataDir, "helpers", "glow", "cards"), taskId: "glow" },
   );
   const db = openDatabase(userDataDir);
   try {
     const tasks = new TaskService({ db, strict: true });
     seedTask(tasks, { id: "glow", title: "Make the ball glow", status: "idle" });
-    tasks.noteProgress("glow", `${GLOWS.replace("ball", "**ball**")} at last`, "crewmate");
+    tasks.noteProgress("glow", `${GLOWS.replace("ball", "**ball**")} at last`, "helper");
     tasks.close("glow", { status: "done", reason: "merged", actor: "host" });
     new CardStore(db).upsert({
       ...verified,
@@ -122,7 +122,7 @@ async function seedPair(userDataDir: string) {
       taskId: "glow",
       meta: "",
       status: "ready",
-      author: "firstmate",
+      author: "gm",
       priority: 10,
       createdAt: Date.now(),
       title: GLOWS,

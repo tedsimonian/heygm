@@ -15,11 +15,11 @@ import {
 } from "./helpers/statementPlans";
 import { WALKS } from "./helpers/statementWalks";
 
-// INF-2061, direction B's statement check (the captain: "figure out a good
+// Direction B's statement check (the person: "figure out a good
 // way to guard against any kind of main thread freeze in the future"): a
 // statement the app prepares fails the run when it walks or sorts a growing
 // table that the ledger does not explain. Its done line: it fails with
-// INF-2060's task_events_ref index removed and passes on the record as
+// an earlier task's task_events_ref index removed and passes on the record as
 // migrated today.
 
 function preparedBy(db: Database.Database, read: () => unknown): string[] {
@@ -100,7 +100,7 @@ describe("the statement check", () => {
   });
 });
 
-// INF-3596: the census read each prepare's caller from a stack the module
+// The census read each prepare's caller from a stack the module
 // runner mapped to its source, every time. A migrated record prepares about
 // four thousand statements, and the tests that open one per case took most
 // of the pull request check's 30 minutes on its two-processor machines.

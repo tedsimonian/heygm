@@ -4,7 +4,7 @@ import { exactName, LISTING_CUT_SHORT, type RemoteHost, remoteProjectsText } fro
 
 /**
  * locate_project's remote half (git integration PR 1.2): the projects the
- * captain has where they live, from the app's own sign-in, and the
+ * person has where they live, from the app's own sign-in, and the
  * sign-in's way when there is none - only when nothing was found on this
  * Mac, because a project found here never needs a host.
  */

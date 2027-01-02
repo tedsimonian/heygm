@@ -24,7 +24,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 const ANTHROPIC_KEY = ["sk-ant-api03", "LIVEKEY"].join("-");
 
 /**
- * The live corpus is on whichever machine the captain dogfoods on, so the
+ * The live corpus is on whichever machine the person dogfoods on, so the
  * export is proven here against a fixture userData built with the app's OWN
  * migrations and stores: the schema under test is the real one, only the
  * rows are ours. The gate is proven both ways, because a packaged build that
@@ -32,10 +32,10 @@ const ANTHROPIC_KEY = ["sk-ant-api03", "LIVEKEY"].join("-");
  */
 
 const CONTEXT = [
-  "[fm-op] context (not the user)",
+  "[gm-op] context (not the user)",
   "repos:",
   "- nimbus-api (repo_id: repo-nimbus) /fleet/nimbus-api [clone, direct-pr, autonomy on]",
-  "crew:",
+  "studio:",
   '- task t-flaky idle "Stabilize flaky tests" repo nimbus-api',
   "quota: anthropic 42% used",
 ].join("\n");
@@ -107,12 +107,12 @@ function toolResultEntry(callId: string, toolName: string, text: string): string
 
 function fixtureJsonl(): string {
   return `${[
-    JSON.stringify({ type: "session", version: 3, id: "sess-fm", timestamp: nextStamp() }),
+    JSON.stringify({ type: "session", version: 3, id: "sess-gm", timestamp: nextStamp() }),
     userEntry(`${CONTEXT}\n\n[user]\nFix the flaky tests in nimbus-api.`),
     assistantEntry("", [
       {
         id: "c1",
-        name: "spawn_crewmate",
+        name: "spawn_helper",
         args: {
           title: "Stabilize flaky tests",
           goal: "Stabilize the flaky tests.",
@@ -121,7 +121,7 @@ function fixtureJsonl(): string {
         },
       },
     ]),
-    toolResultEntry("c1", "spawn_crewmate", "Commissioned helper 1 on task t-flaky."),
+    toolResultEntry("c1", "spawn_helper", "Commissioned helper 1 on task t-flaky."),
     assistantEntry("done", [], "stop"),
     userEntry(`${CONTEXT}\n\n[user]\nAnything with the key ${ANTHROPIC_KEY}?`),
     assistantEntry("", [
@@ -151,7 +151,7 @@ function buildFixtureUserData(dir: string): void {
     repoId: "repo-nimbus",
     repoDir: "/fleet/nimbus-api",
     worktreeDir: "/worktrees/t-flaky",
-    branch: "fm/flaky",
+    branch: "heygm/flaky",
     sessionFile: null,
     accountId: null,
     status: "idle",
@@ -165,7 +165,7 @@ function buildFixtureUserData(dir: string): void {
     } as unknown as WorkShape,
     createdAt: 10,
   });
-  // The captain rejected that attempt and bought one rung (S4), so the
+  // The person rejected that attempt and bought one rung (S4), so the
   // lineage carries an escalation the S5 rollup counts.
   seedTask(tasks, {
     id: "t-flaky-2",
@@ -174,7 +174,7 @@ function buildFixtureUserData(dir: string): void {
     repoId: "repo-nimbus",
     repoDir: "/fleet/nimbus-api",
     worktreeDir: "/worktrees/t-flaky-2",
-    branch: "fm/flaky-2",
+    branch: "heygm/flaky-2",
     sessionFile: null,
     accountId: null,
     status: "running",
@@ -191,7 +191,7 @@ function buildFixtureUserData(dir: string): void {
   const cards = new CardStore(db);
   cards.upsert({
     id: "card-answered",
-    author: "firstmate",
+    author: "gm",
     priority: 2,
     title: "Land the flaky-test fix?",
     meta: "",
@@ -206,7 +206,7 @@ function buildFixtureUserData(dir: string): void {
   cards.resolve("card-answered", "land");
   cards.upsert({
     id: "card-dismissed",
-    author: "firstmate",
+    author: "gm",
     priority: 2,
     title: "Rebase the branch?",
     meta: "",
@@ -219,7 +219,7 @@ function buildFixtureUserData(dir: string): void {
   db.prepare(
     "UPDATE cards SET kind = 'decision' WHERE id IN ('card-answered', 'card-dismissed')",
   ).run();
-  // WI-14: the captain confirmed the rebase card repeated the landing one.
+  // WI-14: the person confirmed the rebase card repeated the landing one.
   cards.flagDuplicate({
     cardId: "card-dismissed",
     duplicateOf: "card-answered",
@@ -228,11 +228,11 @@ function buildFixtureUserData(dir: string): void {
   });
 
   const supervision = new DecisionStore(db);
-  // 1 - an escalation the captain acted on: corroborated precision.
+  // 1 - an escalation the person acted on: corroborated precision.
   supervision.recordSort({
     taskId: "t-flaky",
     wake: "helper reported: CI green, PR open",
-    verdict: "captain",
+    verdict: "person",
     summary: "Landing needs a call.",
     cardId: "card-answered",
     model: "ollama/gemma4:12b",
@@ -241,11 +241,11 @@ function buildFixtureUserData(dir: string): void {
     steered: false,
     wakeKind: "task_finished",
   });
-  // 2 - an escalation the captain dismissed: contradicted.
+  // 2 - an escalation the person dismissed: contradicted.
   supervision.recordSort({
     taskId: "t-flaky",
     wake: "helper reported: branch is behind main",
-    verdict: "captain",
+    verdict: "person",
     summary: "Rebase needs a call.",
     cardId: "card-dismissed",
     model: "ollama/gemma4:12b",
@@ -254,7 +254,7 @@ function buildFixtureUserData(dir: string): void {
     steered: false,
     wakeKind: "task_report",
   });
-  // 3 - a routine verdict the captain later confirmed was a miss (C3).
+  // 3 - a routine verdict the person later confirmed was a miss (C3).
   supervision.recordSort({
     taskId: "t-flaky",
     wake: "helper reported: rewrote the fixture clock",
@@ -299,14 +299,11 @@ function buildFixtureUserData(dir: string): void {
     "INSERT INTO decisions (kind, task_id, provider, model, bucket, rule, served, reasons_json, at) VALUES ('routing', ?, ?, ?, ?, ?, ?, ?, ?)",
   ).run("t-flaky-2", "anthropic", "claude-fable-5-1", "premium", "R1b", "premium", "[]", 13);
 
-  const sessionsDir = join(dir, "firstmate", "sessions");
+  const sessionsDir = join(dir, "gm", "sessions");
   mkdirSync(sessionsDir, { recursive: true });
-  const sessionFile = join(sessionsDir, "sess-fm.jsonl");
+  const sessionFile = join(sessionsDir, "sess-gm.jsonl");
   writeFileSync(sessionFile, fixtureJsonl());
-  db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run(
-    "firstmate-session-file",
-    sessionFile,
-  );
+  db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run("gm-session-file", sessionFile);
   db.close();
 }
 
@@ -330,8 +327,8 @@ describe("corpus export - the hard gate", () => {
   });
 
   const options = () => ({
-    dbPath: join(dir, "firstmate.db"),
-    sessionsDir: join(dir, "firstmate", "sessions"),
+    dbPath: join(dir, "gm.db"),
+    sessionsDir: join(dir, "gm", "sessions"),
     outDir: out,
   });
 
@@ -368,7 +365,7 @@ describe("corpus export - the hard gate", () => {
     expect(detectPackaged({ moduleUrl: "file:///repo/scripts/export-corpus.ts" })).toBe(false);
     expect(
       detectPackaged({
-        moduleUrl: "/Applications/Firstmate 3000.app/Contents/Resources/self-source/scripts/x.ts",
+        moduleUrl: "/Applications/Gm 3000.app/Contents/Resources/self-source/scripts/x.ts",
       }),
     ).toBe(true);
     expect(
@@ -414,8 +411,8 @@ describe("corpus export - over a fixture userData", () => {
     result = exported(
       exportCorpus({
         gate: { isPackaged: false },
-        dbPath: join(dir, "firstmate.db"),
-        sessionsDir: join(dir, "firstmate", "sessions"),
+        dbPath: join(dir, "gm.db"),
+        sessionsDir: join(dir, "gm", "sessions"),
         outDir: join(dir, "corpus"),
         now: Date.parse("2026-09-01T12:00:00.000Z"),
       }),
@@ -469,16 +466,16 @@ describe("corpus export - over a fixture userData", () => {
     expect(result.manifest.supervision.with_provenance).toBe(4);
   });
 
-  it("labels precision from the card join the captain answered", () => {
+  it("labels precision from the card join the person answered", () => {
     const acted = byId(1);
     expect(acted.card).toMatchObject({ card_id: "card-answered", resolution: "acted" });
-    expect(acted.label).toMatchObject({ gold_verdict: "captain", confidence: "corroborated" });
+    expect(acted.label).toMatchObject({ gold_verdict: "person", confidence: "corroborated" });
     const dismissed = byId(2);
     expect(dismissed.card).toMatchObject({ resolution: "dismissed" });
     expect(dismissed.label.confidence).toBe("contradicted");
   });
 
-  it("carries the captain-confirmed duplicate label on the card join (WI-14)", () => {
+  it("carries the person-confirmed duplicate label on the card join (WI-14)", () => {
     expect(byId(2).card).toMatchObject({
       card_id: "card-dismissed",
       duplicate_of: "card-answered",
@@ -497,7 +494,7 @@ describe("corpus export - over a fixture userData", () => {
     const missed = byId(3);
     expect(missed.observed_verdict).toBe("routine");
     expect(missed.label).toMatchObject({
-      gold_verdict: "captain",
+      gold_verdict: "person",
       weak: false,
       confidence: "confirmed",
       missed_escalation: true,
@@ -520,7 +517,7 @@ describe("corpus export - over a fixture userData", () => {
       found: true,
       title: "Stabilize flaky tests",
       // The tasks table's own status vocabulary (task-system P0): an idle
-      // crewmate is an active record whose activity is idle.
+      // helper is an active record whose activity is idle.
       status: "active",
       kind: "work",
       repo_id: "repo-nimbus",
@@ -587,7 +584,7 @@ describe("corpus export - over a fixture userData", () => {
     expect(manifest.sources.transcripts).toHaveLength(1);
     expect(manifest.supervision).toMatchObject({
       records: 5,
-      by_verdict: { captain: 2, routine: 3 },
+      by_verdict: { person: 2, routine: 3 },
       by_confidence: { corroborated: 1, contradicted: 1, confirmed: 1, observed: 2 },
       card_joined: 2,
     });
@@ -595,15 +592,15 @@ describe("corpus export - over a fixture userData", () => {
   });
 
   it("returns the same redacted manifest it writes", () => {
-    const secretSession = join(dir, "firstmate", "sessions", "password=OPAQUEMANIFEST.jsonl");
+    const secretSession = join(dir, "gm", "sessions", "password=OPAQUEMANIFEST.jsonl");
     writeFileSync(
       secretSession,
-      readFileSync(join(dir, "firstmate", "sessions", "sess-fm.jsonl"), "utf8"),
+      readFileSync(join(dir, "gm", "sessions", "sess-gm.jsonl"), "utf8"),
     );
     const secretResult = exported(
       exportCorpus({
         gate: { isPackaged: false },
-        dbPath: join(dir, "firstmate.db"),
+        dbPath: join(dir, "gm.db"),
         sessionFiles: [secretSession],
         outDir: join(dir, "corpus-secret"),
         now: Date.parse("2026-09-01T12:00:00.000Z"),
@@ -619,7 +616,7 @@ describe("corpus export - over a fixture userData", () => {
       exportCorpus({
         gate: { isPackaged: false },
         dbPath: join(dir, "does-not-exist.db"),
-        sessionsDir: join(dir, "firstmate", "sessions"),
+        sessionsDir: join(dir, "gm", "sessions"),
         outDir: join(dir, "corpus-nodb"),
       }),
     );
@@ -629,13 +626,13 @@ describe("corpus export - over a fixture userData", () => {
     expect(readFileSync(join(noDb.outDir, "supervision.jsonl"), "utf8")).toBe("");
   });
 
-  it("packages a Claude-served Firstmate session beside the Pi one (W1 S11)", () => {
-    const claudeDir = join(__dirname, "fixtures", "replay", "sep26-claude", "firstmate", "claude");
+  it("packages a Claude-served GM session beside the Pi one (W1 S11)", () => {
+    const claudeDir = join(__dirname, "fixtures", "replay", "sep26-claude", "gm", "claude");
     const both = exported(
       exportCorpus({
         gate: { isPackaged: false },
         dbPath: join(dir, "does-not-exist.db"),
-        sessionsDir: join(dir, "firstmate", "sessions"),
+        sessionsDir: join(dir, "gm", "sessions"),
         claudeSessionsDir: claudeDir,
         outDir: join(dir, "corpus-both-seats"),
       }),
@@ -655,7 +652,7 @@ describe("corpus export - over a fixture userData", () => {
     const bare = scratchDir("heygm-c4-bare-");
     try {
       openDatabase(bare, 12).close();
-      expect(readSupervisionOutcomes(join(bare, "firstmate.db"))).toEqual([]);
+      expect(readSupervisionOutcomes(join(bare, "gm.db"))).toEqual([]);
     } finally {
       rmSync(bare, { recursive: true, force: true });
     }
@@ -665,9 +662,9 @@ describe("corpus export - over a fixture userData", () => {
 describe("corpus export - CLI arguments", () => {
   it("derives every path from --user-data and requires an output directory", () => {
     const args = parseArgs(["--user-data", "/exported/userData", "--out", "/tmp/corpus"]);
-    expect(args.dbPath).toBe("/exported/userData/firstmate.db");
-    expect(args.sessionsDir).toBe("/exported/userData/firstmate/sessions");
-    expect(args.claudeSessionsDir).toBe("/exported/userData/firstmate/claude");
+    expect(args.dbPath).toBe("/exported/userData/gm.db");
+    expect(args.sessionsDir).toBe("/exported/userData/gm/sessions");
+    expect(args.claudeSessionsDir).toBe("/exported/userData/gm/claude");
     expect(args.outDir).toBe("/tmp/corpus");
     expect(args.includeOps).toBe(true);
     expect(() => parseArgs(["--user-data", "/exported/userData"])).toThrow("--out");
@@ -677,7 +674,7 @@ describe("corpus export - CLI arguments", () => {
   it("takes explicit inputs so an exported copy runs identically", () => {
     const args = parseArgs([
       "--db",
-      "/copy/firstmate.db",
+      "/copy/gm.db",
       "--session-file",
       "/copy/a.jsonl",
       "--session-file",
@@ -686,21 +683,21 @@ describe("corpus export - CLI arguments", () => {
       "/tmp/corpus",
       "--user-turns-only",
     ]);
-    expect(args.dbPath).toBe("/copy/firstmate.db");
+    expect(args.dbPath).toBe("/copy/gm.db");
     expect(args.sessionFiles).toEqual(["/copy/a.jsonl", "/copy/b.jsonl"]);
     expect(args.includeOps).toBe(false);
   });
 });
 
 it("does not count policy-edited queued or dropped work as dispatches, and retains the actual dispatch care", () => {
-  const dir = scratchDir("fm-policy-corpus-");
+  const dir = scratchDir("gm-policy-corpus-");
   const db = openDatabase(dir);
   const tasks = new TaskService({ db });
   const task = seedTask(tasks, { id: "policy-queued", title: "Queued work", status: "queued" });
-  tasks.updateFields(task.id, { policies: { rigor: "reviewed" } }, "firstmate");
-  const readings = () => routingDispatches(readFleetTables(join(dir, "firstmate.db")));
+  tasks.updateFields(task.id, { policies: { rigor: "reviewed" } }, "gm");
+  const readings = () => routingDispatches(readFleetTables(join(dir, "gm.db")));
   expect(readings()).toEqual([]);
-  tasks.close(task.id, { status: "dropped", reason: "discarded", actor: "captain" });
+  tasks.close(task.id, { status: "dropped", reason: "discarded", actor: "person" });
   expect(readings()).toEqual([]);
   const started = seedTask(tasks, {
     id: "policy-started",
@@ -708,8 +705,8 @@ it("does not count policy-edited queued or dropped work as dispatches, and retai
     status: "idle",
     shape: { kind: "fix", rigor: "quick" },
   });
-  tasks.updateFields(started.id, { policies: { rigor: "standard" } }, "firstmate");
-  tasks.close(started.id, { status: "done", reason: "landed", actor: "captain" });
+  tasks.updateFields(started.id, { policies: { rigor: "standard" } }, "gm");
+  tasks.close(started.id, { status: "done", reason: "landed", actor: "person" });
   expect(readings()).toMatchObject([{ taskId: started.id, rigor: "quick" }]);
   db.close();
 });

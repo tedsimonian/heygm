@@ -3,7 +3,7 @@ import ts from "typescript";
 export const CLAUDE_STORE_RULE = "e2e-claude-store-owner";
 export type ClaudeStoreDiagnostic = { file: string; line: number; column: number; message: string };
 
-/** INF-2394 measure 1: journeys use the signed-in-home owner, not its component seeds. */
+/** An earlier task measure 1: journeys use the signed-in-home owner, not its component seeds. */
 export function lintClaudeStore(files: string[]): ClaudeStoreDiagnostic[] {
   const diagnostics: ClaudeStoreDiagnostic[] = [];
   for (const file of files) {
@@ -71,7 +71,7 @@ export function lintClaudeStore(files: string[]): ClaudeStoreDiagnostic[] {
               line: line + 1,
               column: character + 1,
               message:
-                "Use signedInClaudeHome / launchSignedInClaude, not component seeds or a Claude-store writer. A journey proving a store mutation keeps an adjacent e2e-claude-store: mutation -- <reason> (INF-2394).",
+                "Use signedInClaudeHome / launchSignedInClaude, not component seeds or a Claude-store writer. A journey proving a store mutation keeps an adjacent e2e-claude-store: mutation -- <reason> (HGM-2394).",
             });
         }
       }

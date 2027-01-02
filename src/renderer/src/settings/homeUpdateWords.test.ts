@@ -12,10 +12,10 @@ import {
 } from "./homeUpdateWords";
 
 /**
- * INF-4012 direction 1, the captain's "1 and 2 together": on a Mac that
- * controls another, Settings → General says where the first mate's
+ * The person's "1 and 2 together": on a Mac that
+ * controls another, Settings → General says where the GM's
  * computer's update stands and what Update would stop there, from the
- * home's own answer (docs/view.md, "Updating the first mate's computer").
+ * home's own answer (docs/view.md, "Updating the GM's computer").
  */
 
 const OFFERED: HomeUpdate = {
@@ -28,7 +28,7 @@ const OFFERED: HomeUpdate = {
   problem: null,
 };
 
-describe("the first mate's computer's update row", () => {
+describe("the GM's computer's update row", () => {
   it("offers Update only for a version the home installs from afar", () => {
     expect(homeUpdateLine(OFFERED, "Mac mini")).toBe("Version 0.7.2-alpha.590 is available.");
     expect(homeUpdateOffersUpdate(OFFERED)).toBe(true);
@@ -47,7 +47,7 @@ describe("the first mate's computer's update row", () => {
     );
   });
 
-  // The captain's "this gigantic text blob is bad UX": the open lines carry counts, however
+  // The person's "this gigantic text blob is bad UX": the open lines carry counts, however
   // many tasks run, and the names wait in a list shown on demand.
   it("confirms with counts, keeps what can be lost in the open and the names in the list", () => {
     const many = Array.from({ length: 25 }, (_, index) => `Task number ${index + 1}`);
@@ -119,7 +119,7 @@ describe("the first mate's computer's update row", () => {
     expect([homeUpdateUnderWay(later), homeUpdateOffersUpdate(later)]).toEqual([false, false]);
   });
 
-  // INF-12196, the captain's pick: wait 2 minutes, then cut what still runs.
+  // The person's pick: wait 2 minutes, then cut what still runs.
   // A home from before sends `letGo` with an offer; it reads as that offer.
   it("names when the save's limit stops what still runs, and reads an older home's let-go as its offer", () => {
     const until = new Date(2026, 11, 1, 15, 40).getTime();
@@ -133,11 +133,11 @@ describe("the first mate's computer's update row", () => {
   });
 });
 
-// INF-14651's plan, the captain's "we should make that the primary front and
-// center ... doesn't even allow manual checking for update": the first mate's
+// A plan, the person's "we should make that the primary front and
+// center ... doesn't even allow manual checking for update": the GM's
 // computer's row says where its update stands, with Check for updates beside
 // a filled Update, and a row for every computer that follows it.
-describe("the first mate's computer's row, leading the update area", () => {
+describe("the GM's computer's row, leading the update area", () => {
   const NOW = new Date(2026, 11, 16, 10, 0).getTime();
   const FACTS = {
     name: "Mac mini",
@@ -179,7 +179,7 @@ describe("the first mate's computer's row, leading the update area", () => {
     );
   });
 
-  it("offers nothing out of reach, and keeps Update without Check on a first mate too old to check", () => {
+  it("offers nothing out of reach, and keeps Update without Check on a GM too old to check", () => {
     expect(homeUpdateView(CHECKED, { ...FACTS, inReach: false })).toEqual({
       line: "Mac mini is out of reach, so its update cannot be read.",
       tone: "muted",

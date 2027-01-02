@@ -12,7 +12,7 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { declareCheckAction, observeCheckRepair } from "./checkRepair";
 
-// Accepted INF-1177 piece 0: the crew owns readiness and repair settlement.
+// Accepted in an earlier task: the studio owns readiness and repair settlement.
 // Exercise the actual declaration and persisted delivery interface, not source text.
 describe("evidence-backed check declarations", () => {
   function fixture() {
@@ -23,7 +23,7 @@ describe("evidence-backed check declarations", () => {
   const headSha = "93355db9d04e964513879db74d068a7789cb4c16";
   const evidence = "The phone run's log and the checks reading identify this exact version.";
 
-  it("keeps the captain's words when only retired count holds were named", () => {
+  it("keeps the person's words when only retired count holds were named", () => {
     const override = JSON.parse(
       '{"words":"Keep fixing it and use the agreed test resources.","holds":["repairs"],"until":"task","at":100}',
     ) as HoldOverride;
@@ -34,7 +34,7 @@ describe("evidence-backed check declarations", () => {
     expect(standingOverrideWords(standing!, "github_write")).toContain("count holds are retired");
   });
 
-  // Captain INF-1555 F12: an offer expresses readiness; old inputs cannot record a second verdict.
+  // Person an earlier task F12: an offer expresses readiness; old inputs cannot record a second verdict.
   it("rejects old ready/red requests while preserving their existing history and consent boundary", () => {
     const tasks = fixture();
     const history = [{ headSha, verdict: "ready" as const, evidence, at: 1 }];
@@ -51,7 +51,7 @@ describe("evidence-backed check declarations", () => {
     }
     const delivery = tasks.get("checks")?.delivery;
     expect(delivery?.ciRepair?.declarations).toEqual(history);
-    expect(delivery).not.toHaveProperty("crewVerdict");
+    expect(delivery).not.toHaveProperty("studioVerdict");
     expect(delivery?.mergeAuthorization).toBeUndefined();
     expect(delivery?.ciCapAt).toBeUndefined();
   });
@@ -101,7 +101,7 @@ describe("evidence-backed check declarations", () => {
     });
   });
 
-  // INF-12362: a repair recorded at the literal head "HEAD_PLACEHOLDER" could never be settled,
+  // A repair recorded at the literal head "HEAD_PLACEHOLDER" could never be settled,
   // and its open entry was taken for what held an approved change out of its batch.
   it("refuses a repair whose head is not a full commit id, and records nothing", () => {
     const tasks = fixture();
@@ -181,7 +181,7 @@ describe("evidence-backed check declarations", () => {
     );
     expect(reopened?.ciRepair?.declarations).toHaveLength(3);
     console.log(
-      "Crew diagnosis projection",
+      "Studio diagnosis projection",
       JSON.stringify({
         before,
         after: standingBaselineChecks(delivery),
@@ -190,10 +190,10 @@ describe("evidence-backed check declarations", () => {
     );
   });
 
-  // INF-1915 fix 1: the recorded fact that main's newest run of a failed
+  // The recorded fact that main's newest run of a failed
   // check failed too names that check for the main watch on its own, so the
-  // captain's "wait for main's fix" is watched with no diagnosis, while
-  // the merge card stands at that version; before it, the crewmate driving
+  // person's "wait for main's fix" is watched with no diagnosis, while
+  // the merge card stands at that version; before it, the helper driving
   // its checks hears no wake about main.
   it("names a check main's newest run fails too for the main watch, from the recorded fact alone, while the offer stands", () => {
     const tasks = fixture();
@@ -235,7 +235,7 @@ describe("evidence-backed check declarations", () => {
     expect(standingBaselineChecks(tasks.get("checks")?.delivery)).toEqual([]);
   });
 
-  // FI3-671 still applies: retiring count policy must not remove dependency-state feedback.
+  // An earlier task still applies: retiring count policy must not remove dependency-state feedback.
   it.each([
     {
       state: "planned on request",
@@ -245,7 +245,7 @@ describe("evidence-backed check declarations", () => {
     },
     {
       state: "held behind a gate",
-      seed: { status: "queued", gate: { kind: "captain" } },
+      seed: { status: "queued", gate: { kind: "person" } },
       says: "Nobody has started",
       next: "wakes the GM",
     },
@@ -255,15 +255,15 @@ describe("evidence-backed check declarations", () => {
       says: "is queued and starts by itself",
       next: "report the wait once and end your turn",
     },
-    // INF-8452, the captain's message 7874: starting a task assigned to the
-    // first mate asks the first mate to work on it, so once handed it is
+    // The person's message 7874: starting a task assigned to the
+    // GM asks the GM to work on it, so once handed it is
     // nobody's start to make.
     {
       state: "handed to the GM",
       seed: {
         status: "queued",
         startPolicy: "on-request",
-        shape: { kind: "unclear", doer: "firstmate" },
+        shape: { kind: "unclear", doer: "gm" },
       },
       handed: true,
       says: "is with the GM",
@@ -293,7 +293,7 @@ describe("evidence-backed check declarations", () => {
     const tasks = fixture();
     const owner = seedTask(tasks, { id: "baseline-owner", title: "Fix baseline", ...entry.seed });
     if ("done" in entry) tasks.close(owner.id, { status: "done", reason: "merged", actor: "host" });
-    if ("handed" in entry) expect(tasks.starts.handToFirstmate(owner.id, "firstmate")).toBe(true);
+    if ("handed" in entry) expect(tasks.starts.handToGm(owner.id, "gm")).toBe(true);
     if ("dropped" in entry)
       tasks.close(owner.id, {
         status: "dropped",

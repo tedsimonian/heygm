@@ -6,15 +6,15 @@ import { remoteLoginWords } from "@shared/remoteLogin";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { bundle, HOME_APP, stops, world } from "../../../tests/helpers/computerUpdateWorld";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import * as platform from "../platform";
 import {
   type BackgroundContext,
   launchctlAt,
   readInstalled,
   startInBackground,
-} from "../helper/background";
-import { fetchedLauncher } from "../helper/join";
-import { setAsidePath } from "../helper/updateTrial";
-import * as platform from "../platform";
+} from "../workMode/background";
+import { fetchedLauncher } from "../workMode/join";
+import { setAsidePath } from "../workMode/updateTrial";
 import { DeviceUpdateNudge } from "./deviceUpdateNudge";
 import { JoinedHome } from "./joinedHome";
 
@@ -30,7 +30,7 @@ afterEach(async () => {
 });
 
 /**
- * The HeyGM rename (FI3-1780 step 2): a home that moved to HeyGM
+ * The HeyGM rename: a home that moved to HeyGM
  * writes its channel names in HeyGM's spelling, keeps the update order's
  * one name, and sends its own app, `HeyGM.app`. This computer keeps that
  * app beside its own and moves its background to it in one step, under that
@@ -54,14 +54,14 @@ describe("a computer whose home moved to HeyGM", () => {
   }
 
   /**
-   * The agent the join set up there, starting the copy it kept: Firstmate
+   * The agent the join set up there, starting the copy it kept: GM
    * 3000's, under its own label, as a computer that joined before the
    * rename has it.
    */
   async function joinedInBackground(context: BackgroundContext, kept: string) {
     const launcher = fetchedLauncher(kept);
     if (!launcher) throw new Error("no launcher");
-    await startInBackground({ ...context, spelling: "fm" }, { launcher, env: {}, app: kept });
+    await startInBackground({ ...context, spelling: "gm" }, { launcher, env: {}, app: kept });
     const service = readInstalled(context.dataDir).service;
     if (!service) throw new Error("no agent");
     return service;
@@ -70,13 +70,13 @@ describe("a computer whose home moved to HeyGM", () => {
   it("keeps HeyGM's app, starts its background from it first, and takes its own copy and agent away last", async () => {
     const at = await world({
       kept: true,
-      speaks: "inf",
+      speaks: "gm",
       app: bundle("HeyGM's own copy", "HeyGM"),
     });
-    const kept = join(at.dataDir, "app", "Firstmate 3000.app");
+    const kept = join(at.dataDir, "app", "GM 3000.app");
     const { context, asked } = inBackground(at.dataDir);
     const before = await joinedInBackground(context, kept);
-    expect(before.label).toBe(workLabelOf("fm", "release"));
+    expect(before.label).toBe(workLabelOf("gm", "release"));
 
     const running = at.start({ appVersion: "0.1.20" }, context);
     await expect.poll(() => at.view()?.otherVersion?.updateBy).toBe("connection");
@@ -86,7 +86,7 @@ describe("a computer whose home moved to HeyGM", () => {
     expect(await running.ended).toBe("updated");
 
     const moved = join(at.dataDir, "app", "HeyGM.app");
-    const label = workLabelOf("inf", "release");
+    const label = workLabelOf("gm", "release");
     const file = join(context.homeDir, "Library", "LaunchAgents", `${label}.plist`);
     expect(readInstalled(at.dataDir)).toEqual({ service: { label, file }, app: moved });
     expect(readFileSync(join(moved, "Contents", "Resources", "marker"), "utf8").trim()).toBe(
@@ -115,11 +115,11 @@ describe("a computer whose home moved to HeyGM", () => {
   it("changes nothing when its background will not move to the new app, and runs on", async () => {
     const at = await world({
       kept: true,
-      speaks: "inf",
+      speaks: "gm",
       app: bundle("HeyGM's own copy", "HeyGM"),
     });
-    const kept = join(at.dataDir, "app", "Firstmate 3000.app");
-    const label = workLabelOf("inf", "release");
+    const kept = join(at.dataDir, "app", "GM 3000.app");
+    const label = workLabelOf("gm", "release");
     const { context } = inBackground(
       at.dataDir,
       (args) => args[0] === "bootstrap" && String(args[2]).includes(label),
@@ -139,15 +139,15 @@ describe("a computer whose home moved to HeyGM", () => {
     );
   });
 
-  it("keeping its work in Firstmate 3000's data folder, moves that folder into HeyGM's before its background moves to the copy there", async () => {
+  it("keeping its work in GM 3000's data folder, moves that folder into HeyGM's before its background moves to the copy there", async () => {
     const at = await world({
       kept: true,
-      speaks: "inf",
+      speaks: "gm",
       app: bundle("HeyGM's own copy", "HeyGM"),
       inDataFolder: true,
     });
     writeFileSync(join(at.dataDir, "work.log"), "a note\n");
-    const kept = join(at.dataDir, "app", "Firstmate 3000.app");
+    const kept = join(at.dataDir, "app", "GM 3000.app");
     const { context, asked } = inBackground(at.dataDir);
     const before = await joinedInBackground(context, kept);
 
@@ -157,14 +157,14 @@ describe("a computer whose home moved to HeyGM", () => {
     const updating = at.computers.update(at.deviceId);
     expect(await running.ended).toBe("updated");
 
-    // The whole folder is in HeyGM's now; Firstmate 3000's is its recovery copy.
-    const older = join(at.appData, "firstmate-3000");
+    // The whole folder is in HeyGM's now; GM 3000's is its recovery copy.
+    const older = join(at.appData, "gm-3000");
     const work = join(at.appData, "heygm", "work");
     expect(existsSync(join(older, "retired-profile.json"))).toBe(true);
     expect(new JoinedHome(work).read()?.grant.deviceId).toBe(at.deviceId);
     expect(existsSync(join(work, "work.log"))).toBe(false);
     const moved = join(work, "app", "HeyGM.app");
-    const label = workLabelOf("inf", "release");
+    const label = workLabelOf("gm", "release");
     const file = join(context.homeDir, "Library", "LaunchAgents", `${label}.plist`);
     expect(readInstalled(work)).toEqual({ service: { label, file }, app: moved });
     expect(readFileSync(join(moved, "Contents", "Resources", "marker"), "utf8").trim()).toBe(
@@ -182,10 +182,10 @@ describe("a computer whose home moved to HeyGM", () => {
       ["bootout", `gui/502/${before.label}`],
     ]);
     expect(existsSync(before.file)).toBe(false);
-    expect(existsSync(join(work, "app", "Firstmate 3000.app"))).toBe(false);
+    expect(existsSync(join(work, "app", "GM 3000.app"))).toBe(false);
 
     // Its background starts it again from the new folder, on this Mac's version.
-    at.start({ appVersion: HOME_APP }, { ...context, dataDir: work, spelling: "inf" }, work);
+    at.start({ appVersion: HOME_APP }, { ...context, dataDir: work, spelling: "gm" }, work);
     const updated = await updating;
     if ("asks" in updated) throw new Error("Update asked for a password.");
     expect(updated.otherVersion).toBeUndefined();
@@ -194,15 +194,15 @@ describe("a computer whose home moved to HeyGM", () => {
   it("changes nothing when its folder cannot move, and its own run starts again as it was", async () => {
     const at = await world({
       kept: true,
-      speaks: "inf",
+      speaks: "gm",
       app: bundle("HeyGM's own copy", "HeyGM"),
       inDataFolder: true,
       waitMs: 300,
     });
-    // Firstmate 3000's window has the folder open there.
-    const older = join(at.appData, "firstmate-3000");
+    // GM 3000's window has the folder open there.
+    const older = join(at.appData, "gm-3000");
     symlinkSync(`builder-mac-${process.pid}`, join(older, "SingletonLock"));
-    const kept = join(at.dataDir, "app", "Firstmate 3000.app");
+    const kept = join(at.dataDir, "app", "GM 3000.app");
     const { context, asked } = inBackground(at.dataDir);
     const before = await joinedInBackground(context, kept);
 
@@ -221,7 +221,7 @@ describe("a computer whose home moved to HeyGM", () => {
 });
 
 /**
- * A copy that does not start (INF-4207's plan, piece 3; docs/helper.md, "A
+ * A copy that does not start (a plan, piece 3; docs/work-mode.md, "A
  * copy that does not start"): an update over the connection keeps the copy
  * it replaces until the new one has reached this Mac once, and goes back to
  * it by itself otherwise; this Mac then names the version that did not start
@@ -264,7 +264,7 @@ describe("a computer whose update brought a copy that does not start", () => {
     const service = readInstalled(at.dataDir).service;
     if (!service) throw new Error("no agent");
     const appDir = join(at.dataDir, "app");
-    const kept = join(appDir, "Firstmate 3000.app");
+    const kept = join(appDir, "GM 3000.app");
 
     const before = at.start({ appVersion: "0.1.20", trialSeconds: 2 }, context);
     await expect.poll(() => at.view()?.otherVersion?.updateBy).toBe("connection");
@@ -276,7 +276,7 @@ describe("a computer whose update brought a copy that does not start", () => {
     ).toBe("the copy it kept");
 
     // As launchd would, the new copy starts, and exits at once: it never reaches this Mac.
-    const program = join(kept, "Contents", "MacOS", "Firstmate 3000");
+    const program = join(kept, "Contents", "MacOS", "GM 3000");
     expect(spawnSync(program, ["work", "run"]).status).toBe(1);
     const updated = await updating;
     if ("asks" in updated) throw new Error("Update asked for a password.");
@@ -284,7 +284,7 @@ describe("a computer whose update brought a copy that does not start", () => {
     // The watcher put the previous copy back and had launchd start the agent again.
     await expect.poll(() => at.kept(), { timeout: 8_000 }).toBe("the copy it kept");
     await expect.poll(asked, { timeout: 8_000 }).toEqual([`kickstart -k gui/502/${service.label}`]);
-    expect(readdirSync(appDir).sort()).toEqual(["Firstmate 3000.app", "went-back.json"]);
+    expect(readdirSync(appDir).sort()).toEqual(["GM 3000.app", "went-back.json"]);
 
     // That copy's run tells this Mac, which says once which version did not
     // start there: its own, the one it sent. Once heard, it is not said again.
@@ -294,7 +294,7 @@ describe("a computer whose update brought a copy that does not start", () => {
       .poll(() => at.feed().slice(-2))
       .toEqual(remoteLoginWords.wentBack(builder, HOME_APP));
     expect(at.computers.failedHere(at.deviceId)).toBe(true);
-    await expect.poll(() => readdirSync(appDir)).toEqual(["Firstmate 3000.app"]);
+    await expect.poll(() => readdirSync(appDir)).toEqual(["GM 3000.app"]);
 
     // Nothing sends that version there by itself and no update card asks
     // for it, where any other gap is updated by itself.
@@ -345,14 +345,14 @@ describe("a computer whose update brought a copy that does not start", () => {
     await expect.poll(() => at.view()?.otherVersion?.updateBy).toBe("connection");
     const updating = at.computers.update(at.deviceId);
     expect(await before.ended).toBe("updated");
-    expect(readdirSync(appDir)).toContain("Firstmate 3000.app.previous");
+    expect(readdirSync(appDir)).toContain("GM 3000.app.previous");
 
     // The new copy's run reaches this Mac: the trial ends, and the previous copy goes.
     at.start({ appVersion: HOME_APP }, context);
     const updated = await updating;
     if ("asks" in updated) throw new Error("Update asked for a password.");
     expect(updated.otherVersion).toBeUndefined();
-    await expect.poll(() => readdirSync(appDir)).toEqual(["Firstmate 3000.app"]);
+    await expect.poll(() => readdirSync(appDir)).toEqual(["GM 3000.app"]);
     expect(at.kept()).toBe("the home's own copy");
     expect(at.computers.failedHere(at.deviceId)).toBe(false);
     // The watcher found the trial ended, so it went back on nothing.
@@ -360,7 +360,7 @@ describe("a computer whose update brought a copy that does not start", () => {
   });
 
   // A Mac's first update and an update across the rename keep the trial too
-  // (INF-5468's plan, piece 2): what they rewrote is put back, not only the copy.
+  // (a plan, piece 2): what they rewrote is put back, not only the copy.
   it("on a Mac's first update, takes the copy away and has the agent start the Mac's own app again", async () => {
     const runnerPlatform = vi.spyOn(platform, "hostPlatform").mockReturnValue("linux");
     stops.push(() => {
@@ -372,7 +372,7 @@ describe("a computer whose update brought a copy that does not start", () => {
     const ownLauncher = fetchedLauncher(installedApp);
     if (!ownLauncher) throw new Error("no launcher");
     await startInBackground(
-      { ...context, spelling: "fm" },
+      { ...context, spelling: "gm" },
       { launcher: ownLauncher, env: {}, app: null },
     );
     const service = readInstalled(at.dataDir).service;
@@ -385,14 +385,12 @@ describe("a computer whose update brought a copy that does not start", () => {
     await expect.poll(() => at.view()?.otherVersion?.updateBy).toBe("connection");
     const updating = at.computers.update(at.deviceId);
     expect(await before.ended).toBe("updated");
-    const kept = join(at.dataDir, "app", "Firstmate 3000.app");
+    const kept = join(at.dataDir, "app", "GM 3000.app");
     expect(readInstalled(at.dataDir)).toEqual({ service, app: kept });
     expect(readFileSync(service.file, "utf8")).not.toBe(agentBefore);
 
     // The kept copy exits at start: it never reaches this Mac.
-    expect(
-      spawnSync(join(kept, "Contents", "MacOS", "Firstmate 3000"), ["work", "run"]).status,
-    ).toBe(1);
+    expect(spawnSync(join(kept, "Contents", "MacOS", "GM 3000"), ["work", "run"]).status).toBe(1);
     const updated = await updating;
     if ("asks" in updated) throw new Error("Update asked for a password.");
 
@@ -422,11 +420,11 @@ describe("a computer whose update brought a copy that does not start", () => {
       fromAnotherMac: true,
     });
     const { context, asked } = standInBackground(at.dataDir);
-    const kept = join(at.dataDir, "app", "Firstmate 3000.app");
+    const kept = join(at.dataDir, "app", "GM 3000.app");
     // Its agent starts a build of the home's source, as a source match leaves it.
     const build = scratchDir("heygm-update-source-build-");
     await startInBackground(
-      { ...context, spelling: "fm" },
+      { ...context, spelling: "gm" },
       { launcher: { executable: "/bin/sh", args: [build] }, env: {}, app: kept },
     );
     const service = readInstalled(at.dataDir).service;
@@ -455,15 +453,13 @@ describe("a computer whose update brought a copy that does not start", () => {
     expect(readFileSync(service.file, "utf8")).not.toContain(build);
     expect(
       readFileSync(
-        join(setAsidePath(at.dataDir), "2-Firstmate 3000.app", "Contents", "Resources", "marker"),
+        join(setAsidePath(at.dataDir), "2-Gm 3000.app", "Contents", "Resources", "marker"),
         "utf8",
       ).trim(),
     ).toBe("the copy it kept");
 
     // The release exits at start: it never reaches this Mac.
-    expect(
-      spawnSync(join(kept, "Contents", "MacOS", "Firstmate 3000"), ["work", "run"]).status,
-    ).toBe(1);
+    expect(spawnSync(join(kept, "Contents", "MacOS", "GM 3000"), ["work", "run"]).status).toBe(1);
     const updated = await updating;
     if ("asks" in updated) throw new Error("Update asked for a password.");
 
@@ -482,15 +478,15 @@ describe("a computer whose update brought a copy that does not start", () => {
   it("across the rename, keeps the new copy with no trial when its agent starts only at the next login", async () => {
     const at = await world({
       kept: true,
-      speaks: "inf",
+      speaks: "gm",
       app: bundle("HeyGM's own copy", "HeyGM"),
       waitMs: 200,
     });
     const { context, loggedOut } = standInBackground(at.dataDir);
-    const kept = join(at.dataDir, "app", "Firstmate 3000.app");
+    const kept = join(at.dataDir, "app", "GM 3000.app");
     const launcher = fetchedLauncher(kept);
     if (!launcher) throw new Error("no launcher");
-    await startInBackground({ ...context, spelling: "fm" }, { launcher, env: {}, app: kept });
+    await startInBackground({ ...context, spelling: "gm" }, { launcher, env: {}, app: kept });
 
     const running = at.start({ appVersion: "0.1.20", trialSeconds: 1 }, context);
     await expect.poll(() => at.view()?.otherVersion?.updateBy).toBe("connection");
@@ -499,7 +495,7 @@ describe("a computer whose update brought a copy that does not start", () => {
     expect(await running.ended).toBe("updated");
     await updating.catch(() => undefined);
     const moved = join(at.dataDir, "app", "HeyGM.app");
-    const label = workLabelOf("inf", "release");
+    const label = workLabelOf("gm", "release");
     const file = join(context.homeDir, "Library", "LaunchAgents", `${label}.plist`);
     expect(readInstalled(at.dataDir)).toEqual({ service: { label, file }, app: moved });
     await expect.poll(() => readdirSync(join(at.dataDir, "app"))).toEqual(["HeyGM.app"]);
@@ -508,15 +504,15 @@ describe("a computer whose update brought a copy that does not start", () => {
   it("across the rename, takes the new copy and its agent away and starts the old agent and copy again", async () => {
     const at = await world({
       kept: true,
-      speaks: "inf",
+      speaks: "gm",
       app: bundle("HeyGM's own copy", "HeyGM"),
       waitMs: 200,
     });
     const { context, asked } = standInBackground(at.dataDir);
-    const kept = join(at.dataDir, "app", "Firstmate 3000.app");
+    const kept = join(at.dataDir, "app", "GM 3000.app");
     const launcher = fetchedLauncher(kept);
     if (!launcher) throw new Error("no launcher");
-    await startInBackground({ ...context, spelling: "fm" }, { launcher, env: {}, app: kept });
+    await startInBackground({ ...context, spelling: "gm" }, { launcher, env: {}, app: kept });
     const old = readInstalled(at.dataDir).service;
     if (!old) throw new Error("no agent");
     const agentBefore = readFileSync(old.file, "utf8");
@@ -526,7 +522,7 @@ describe("a computer whose update brought a copy that does not start", () => {
     const updating = at.computers.update(at.deviceId);
     expect(await running.ended).toBe("updated");
     const moved = join(at.dataDir, "app", "HeyGM.app");
-    const label = workLabelOf("inf", "release");
+    const label = workLabelOf("gm", "release");
     const file = join(context.homeDir, "Library", "LaunchAgents", `${label}.plist`);
     expect(readInstalled(at.dataDir)).toEqual({ service: { label, file }, app: moved });
 
@@ -548,9 +544,6 @@ describe("a computer whose update brought a copy that does not start", () => {
     expect(readFileSync(old.file, "utf8")).toBe(agentBefore);
     expect(readInstalled(at.dataDir)).toEqual({ service: old, app: kept });
     expect(at.kept()).toBe("the copy it kept");
-    expect(readdirSync(join(at.dataDir, "app")).sort()).toEqual([
-      "Firstmate 3000.app",
-      "went-back.json",
-    ]);
+    expect(readdirSync(join(at.dataDir, "app")).sort()).toEqual(["GM 3000.app", "went-back.json"]);
   });
 });

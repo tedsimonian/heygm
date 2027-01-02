@@ -3,16 +3,15 @@ import { mkdirSync, realpathSync, writeFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { dirname, join } from "node:path";
 import { type ElectronApplication, expect } from "@playwright/test";
-import { joinHome } from "../../src/core/helper/join";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
+import { joinHome } from "../../src/core/workMode/join";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { computerTaskChannel } from "./computerTaskChannel";
-import { waitForFirstmateIdle } from "./crew";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import type { LaunchedApp } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import type { Scenario } from "./mockProvider";
@@ -21,6 +20,7 @@ import { served } from "./providerRequest";
 import { seedQuotaFixture } from "./quotaFixtures";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { starterFor } from "./starters";
+import { waitForGmIdle } from "./studio";
 import { pressWindowKey, typeInto } from "./windowKeys";
 
 /**
@@ -28,14 +28,14 @@ import { pressWindowKey, typeInto } from "./windowKeys";
  * journeys of Secrets uses there: the built app over `launchSecrets`'
  * disposable custody and confirmation stand-in, and the helper as the work
  * mode composes it, in the test's own process, joined as another macOS user
- * of this Mac. Each crewmate answers through the stand-in provider's Grok.
+ * of this Mac. Each helper answers through the stand-in provider's Grok.
  */
 
 export const MINI = "Mac mini";
 const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
 const GROK = starterFor("xai", "medium");
 
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 const apps: LaunchedApp[] = [];
 
 /**
@@ -68,16 +68,16 @@ export function projectWithOrigin(files: Record<string, string> = {}): string {
   return website;
 }
 
-/** A Grok key, the crew's one account, in an app's data folder: its model answers at the stand-in. */
+/** A Grok key, the studio's one account, in an app's data folder: its model answers at the stand-in. */
 function seedGrokKey(dir: string): void {
-  seedAccountStore(dir, "xai", "acct_crew");
-  seedAccountAuth(dir, "xai", "acct_crew", { xai: { type: "api_key", key: "disposable-key" } });
+  seedAccountStore(dir, "xai", "acct_studio");
+  seedAccountAuth(dir, "xai", "acct_studio", { xai: { type: "api_key", key: "disposable-key" } });
   seedAccountRegistry(dir, [
     {
-      id: "acct_crew",
+      id: "acct_studio",
       providerId: "xai",
       kind: "api_key",
-      label: "Crew",
+      label: "Studio",
       enabled: true,
       createdAt: 1,
     },
@@ -135,7 +135,7 @@ export async function homeAndComputer(scenarios: Scenario[]) {
     timeoutMs: 5_000,
   });
   if (!joined.ok) throw new Error(joined.reason);
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -156,12 +156,12 @@ export const secretsView = (app: ElectronApplication) =>
     (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.view(),
   );
 
-/** The captain's words, answered by a Firstmate turn that makes `calls`. */
+/** The person's words, answered by a GM turn that makes `calls`. */
 export async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<void> {
   if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
-  await waitForFirstmateIdle(app.page);
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(app.page);
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(app.page);

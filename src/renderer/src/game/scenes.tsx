@@ -6,7 +6,7 @@ export function Scene({ blocks }: { blocks: readonly SceneBlock[] }) {
   return (
     <svg
       viewBox="0 0 48 28"
-      className="fm-game-swatch"
+      className="gm-game-swatch"
       shapeRendering="crispEdges"
       aria-hidden="true"
     >

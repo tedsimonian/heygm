@@ -9,7 +9,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "re
 import { RISK_CHART_GAP, type RiskRadarGeometry, radarPoint, riskRadarGeometry } from "./riskRadar";
 
 /**
- * A merge card's risk chart (FI3-1127's plan, round 8; design skill
+ * A merge card's risk chart (a plan, round 8; design skill
  * ResponseCard "The risk chart"): the radar the card's chrome draws at its
  * top right, level with the headline. Three faint rings and the axes in the
  * line tokens, the shape of the seven levels in the accent, and one dot per
@@ -17,7 +17,7 @@ import { RISK_CHART_GAP, type RiskRadarGeometry, radarPoint, riskRadarGeometry }
  * lava. No word sums it up. Each dot is a target of its own: resting on it,
  * or the keyboard's focus, lights its label on the outer ring and opens its
  * note beside the chart - the dimension and its level in words, the
- * crewmate's line - and leaving, Esc or a scroll
+ * helper's line - and leaving, Esc or a scroll
  * of the body lets it go. The chart scrolls away with the body it sits
  * over, clipped at the headline's top; a dot the keyboard reaches brings it
  * back.

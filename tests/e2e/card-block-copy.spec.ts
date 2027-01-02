@@ -22,9 +22,9 @@ import {
 } from "./windowMenu";
 
 /**
- * Intent: outside request #501 and INF-11793's approved plan, part block-copy. A card held a
+ * Intent: outside request #501 and an approved plan, part block-copy. A card held a
  * ready-to-send email, and its author expected one click to copy the exact block: each block a
- * card marks `data-inf-copy` shows Copy in its top-right corner, and a press puts the block's
+ * card marks `data-gm-copy` shows Copy in its top-right corner, and a press puts the block's
  * shown text on the clipboard as plain text, every line, blank line and indent, then reads Copied
  * and Copy again. A block not marked shows no Copy. Each Copy is a Tab stop from Go to the card's
  * body, and Enter or Space on it copies (docs/keyboard.md, "A new feature").
@@ -39,11 +39,11 @@ test("a card's block of text to take out copies whole with one press on its Copy
     await pressKey(prompt, "Enter");
     await expect(shownCard(a.page, BLOCK_COPY_TITLE)).toBeVisible();
     const body = cardBody(a.page, BLOCK_COPY_TITLE);
-    const email = body.locator("#email > [data-inf-copy-button]");
-    const command = body.locator("#command > [data-inf-copy-button]");
+    const email = body.locator("#email > [data-gm-copy-button]");
+    const command = body.locator("#command > [data-gm-copy-button]");
 
     // One Copy per marked block, named in the window's language, in the block's top-right corner.
-    await expect(body.locator("[data-inf-copy-button]")).toHaveCount(2);
+    await expect(body.locator("[data-gm-copy-button]")).toHaveCount(2);
     await expect(email).toHaveAccessibleName(m.cardNoteCopy());
     for (const [block, button] of [
       [body.locator("#email"), email],
@@ -57,13 +57,13 @@ test("a card's block of text to take out copies whole with one press on its Copy
       expect(corner.x).toBeGreaterThan(outer.x + outer.width / 2);
       expect(corner.y + corner.height).toBeLessThan(outer.y + outer.height / 2);
     }
-    await expect(body.locator("#explained [data-inf-copy-button]")).toHaveCount(0);
+    await expect(body.locator("#explained [data-gm-copy-button]")).toHaveCount(0);
 
     // By keys: Go to the card's body, then Tab reaches each Copy in turn.
     const focusedCopy = () =>
       body
         .locator("body")
-        .evaluate(() => document.activeElement?.closest("[data-inf-copy]")?.id ?? null)
+        .evaluate(() => document.activeElement?.closest("[data-gm-copy]")?.id ?? null)
         .catch(() => null);
     await runFromSearch(a.app, a.page, "focus.card-body");
     await expect(shownEntry(a.page).locator("[data-card-body]")).toBeFocused();

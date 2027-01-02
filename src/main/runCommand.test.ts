@@ -1,8 +1,8 @@
 import { existsSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { hostname } from "node:os";
 import { join } from "node:path";
-import { RUN_AGENT_ENV } from "@core/helper/background";
-import { RUN_STOP_FOR_FILE } from "@core/helper/windowsTask";
+import { RUN_AGENT_ENV } from "@core/workMode/background";
+import { RUN_STOP_FOR_FILE } from "@core/workMode/windowsTask";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir, socketScratchDir } from "../../tests/helpers/scratchDirs";
 import { runEnd } from "./besideRun";
@@ -42,9 +42,9 @@ import { startedByAgent, takeRunAgentMark } from "./runEnvironment";
 import { readRunStatus } from "./runStatus";
 
 /**
- * HeyGM started by a command (docs/run.md; INF-1228's approved plan,
+ * HeyGM started by a command (docs/run.md; an approved plan,
  * piece 1), and the window opened beside it, which joins it as a view
- * (INF-1352's plan, piece 6, the captain's answer window_joins=join).
+ * (a plan, piece 6, the person's answer window_joins=join).
  */
 
 afterEach(() => {
@@ -68,11 +68,11 @@ describe("starting the app by a command", () => {
 });
 
 describe("the words after run", () => {
-  // INF-1228's approved plan, piece 4: "`--settings <file>` names a file of settings".
+  // An approved plan, piece 4: "`--settings <file>` names a file of settings".
   it("takes nothing, or --settings and one file; any other words get the usage", () => {
     expect(runOptions([])).toEqual({});
-    expect(runOptions(["--settings", "/Users/fm/heygm.json"])).toEqual({
-      settings: "/Users/fm/heygm.json",
+    expect(runOptions(["--settings", "/Users/heygm/heygm.json"])).toEqual({
+      settings: "/Users/heygm/heygm.json",
     });
     expect(runOptions(["--settings"])).toBeNull();
     expect(runOptions(["--settings", ""])).toBeNull();
@@ -81,7 +81,7 @@ describe("the words after run", () => {
     expect(runOptions(["now"])).toBeNull();
   });
 
-  // The review of INF-5409: Windows' Task Scheduler sets no variable, so this app's own task names
+  // The review of an earlier task: Windows' Task Scheduler sets no variable, so this app's own task names
   // its agent with a word, which a run reads as the mark the variable carries elsewhere.
   it("takes --agent and its label, which this app's own task writes after its settings", () => {
     expect(runOptions(["--agent", "com.heygm.app.run"])).toEqual({
@@ -95,13 +95,13 @@ describe("the words after run", () => {
     expect(runOptions(["--agent", "a", "--agent", "b"])).toBeNull();
   });
 
-  // INF-4680's start cuts: a run asks the person's login shell while the
+  // An earlier task's start cuts: a run asks the person's login shell while the
   // app's code loads, never one a settings file replaces or a refused run.
   it("asks the login shell early only for a run that will ask it", () => {
     const ask = vi.fn();
     expect(askLoginShellEarly([], ask)).toBe(true);
     expect(ask).toHaveBeenCalledTimes(1);
-    expect(askLoginShellEarly(["--settings", "/Users/fm/heygm.json"], ask)).toBe(false);
+    expect(askLoginShellEarly(["--settings", "/Users/heygm/heygm.json"], ask)).toBe(false);
     expect(askLoginShellEarly(["now"], ask)).toBe(false);
     expect(ask).toHaveBeenCalledTimes(1);
   });
@@ -117,7 +117,7 @@ describe("a window opened beside a run", () => {
     expect(runningByCommand(dataDir, () => true)).toBe(false);
   });
 
-  // INF-1352's plan, piece 7: "Quit closes only the window, and Settings → General offers
+  // A plan, piece 7: "Quit closes only the window, and Settings → General offers
   // Stop", which signals the command as a terminal's stop does.
   it("stops the command that runs the folder, and signals nothing when none does", () => {
     const dataDir = scratchDir("heygm-run-marker-");
@@ -138,7 +138,7 @@ describe("a window opened beside a run", () => {
     expect(signalled).toEqual([4242]);
   });
 
-  // The review of INF-4930: a window reopened while a grant waits in the work folder keeps its
+  // The review of an earlier task: a window reopened while a grant waits in the work folder keeps its
   // starter, and follows along stopping the command, only beside the command its own agent started.
   it("keeps its starter beside a grant only while the command running is its own agent's", () => {
     const label = "com.heygm.app.run";
@@ -157,8 +157,8 @@ describe("a window opened beside a run", () => {
     expect([byAgent, byHand]).toEqual([true, false]);
     expect(startedByAgent({ mark: undefined, word: label, label })).toBe(true);
     expect(startedByAgent({ mark: "com.heygm.app.dev.run", label })).toBe(false);
-    // The review of INF-5409: the run takes the mark as it starts, so a run started from inside
-    // it - a crewmate's shell, with the environment every program it starts inherits - is not its
+    // The review of an earlier task: the run takes the mark as it starts, so a run started from inside
+    // it - a helper's shell, with the environment every program it starts inherits - is not its
     // agent's.
     expect(env).toEqual({ PATH: "/usr/bin" });
     expect(startedByAgent({ mark: takeRunAgentMark({ ...env }), label })).toBe(false);
@@ -168,8 +168,8 @@ describe("a window opened beside a run", () => {
     // With no grant waiting, the window keeps its starter as it always has.
     expect(keepsStarterBesideGrant(holding(runs(byHand)), false)).toBe(true);
     // With no command running, a grant waiting leaves no starter: the window opens as that home's
-    // view, as it always has (the captain's choice on INF-4930). A grant the window kept its own
-    // first mate beside is no grant here (`grantFollowed`), so that window keeps its starter.
+    // view, as it always has (the person's choice on an earlier task). A grant the window kept its own
+    // GM beside is no grant here (`grantFollowed`), so that window keeps its starter.
     expect(
       keepsStarterBesideGrant(
         holding(runs(byHand), () => false),
@@ -177,7 +177,7 @@ describe("a window opened beside a run", () => {
       ),
     ).toBe(false);
     expect(keepsStarterBesideGrant(holding(scratchDir("heygm-run-none-")), true)).toBe(false);
-    // The review of INF-5409: the window opens beside a command and keeps its starter from one
+    // The review of an earlier task: the window opens beside a command and keeps its starter from one
     // reading, so a note that changes after it, either way, never splits the two.
     const owned = runs(byAgent);
     const before = holding(owned);
@@ -188,7 +188,7 @@ describe("a window opened beside a run", () => {
     markRunning(empty, 4242, new Date("2026-10-25T17:00:00Z"), undefined, false);
     symlinkSync(`${hostname()}-4242`, join(empty, "SingletonLock"));
     expect([none.running, keepsStarterBesideGrant(none, true)]).toEqual([false, false]);
-    // The review of INF-5409: on Windows, whose lock names no holder, an agent's run that ended
+    // The review of an earlier task: on Windows, whose lock names no holder, an agent's run that ended
     // without taking its note away, its number taken since by another program while a window holds
     // the folder, is told by the birth its note keeps (stood in by a reading that says which birth
     // holds the number now): no command holds the folder, and none is the agent's. A note from an
@@ -209,7 +209,7 @@ describe("a window opened beside a run", () => {
     expect(commandHolding(earlier, reused).running).toBe(true);
   });
 
-  // The review of INF-5409: the open window reads the run by the same identity its startup does.
+  // The review of an earlier task: the open window reads the run by the same identity its startup does.
   // On Windows a lock names no holder (stood in here by a lock link that cannot be read): an
   // agent's run that ended without taking its note away, its number taken since by another
   // program, is not that run, and a folder another process holds is unknown, so the window neither
@@ -239,7 +239,7 @@ describe("a window opened beside a run", () => {
     markRunning(earlier, 4242, new Date("2026-10-25T17:00:00Z"), undefined, true);
     writeFileSync(join(earlier, "SingletonLock"), "held, naming no holder");
     expect(ownedRunOf(readRunStatus(earlier, reused))).toEqual(owned);
-    // The review of INF-5409: a birth Windows cannot read is not a match. Beside the held lock the
+    // The review of an earlier task: a birth Windows cannot read is not a match. Beside the held lock the
     // status is unknown, the command holds the folder as nobody's own, and a stop for that run
     // alone asks nothing; the person's own Stop still reaches whoever holds it.
     const unread = (pid: number, birth?: string) => (pid !== 4242 ? false : birth ? null : true);
@@ -256,7 +256,7 @@ describe("a window opened beside a run", () => {
     expect(ownedRunOf(readRunStatus(earlier, unread))).toEqual(owned);
   });
 
-  // The review of INF-5409: a launch beside a held lock whose note's run cannot be told by its
+  // The review of an earlier task: a launch beside a held lock whose note's run cannot be told by its
   // Windows birth (stood in by a lock link that cannot be read, naming no holder) does not take the
   // holder for that run: it may be a window beside a stale note. The launch keeps its starter with a
   // grant waiting, and waits for who holds the lock to show itself: a window's answer, or the note's
@@ -308,13 +308,13 @@ describe("a window opened beside a run", () => {
     expect(keepsStarterBesideGrant(owned, true)).toBe(true);
   });
 
-  // The review of INF-5409: Start it here refused the lock reads who holds it from what the holder
+  // The review of an earlier task: Start it here refused the lock reads who holds it from what the holder
   // shows of itself, never from silence: a run notes that it holds the folder, a window answers
   // the launch's ask, a holder that ends lets the lock go. One that shows none of these, as a run
   // stopped before it noted itself, is waited for however long that lasts, and the lock is asked
   // for again only once the holder its link names changes, so a window is not shown at every look;
   // a holder no link names, as Windows' own lock, is asked again after a while, with the same word.
-  // The review of INF-5409: a window answers a Start it here launch's ask only once one of its
+  // The review of an earlier task: a window answers a Start it here launch's ask only once one of its
   // windows is there to take over. A Mac app kept working after its last window closed opens it
   // again and answers once it is made; an ask it already took brings nothing forward again, and an
   // answer that could not be written is written again later, with no window brought forward.
@@ -500,7 +500,7 @@ describe("a window opened beside a run", () => {
     ).toBe("window");
   });
 
-  // The review of INF-5409: the person's word to leave a holder that showed nothing ends the watch
+  // The review of an earlier task: the person's word to leave a holder that showed nothing ends the watch
   // while a read of that holder is outstanding: once it comes back nothing more is asked or told,
   // so the folder is never taken and the holder never asked again. A watch ended before it starts
   // reads nothing at all.
@@ -591,7 +591,7 @@ describe("a window opened beside a run", () => {
     expect(asks).toEqual(["read"]);
   });
 
-  // The review of INF-5409: a window from before windows answered a launch's ask (as one still open
+  // The review of an earlier task: a window from before windows answered a launch's ask (as one still open
   // across an update) brings itself forward at the ask and never answers. Silence is no evidence of
   // a window: the holder is taken for one only by the words it runs with, which never hold `run`,
   // while a command's always do, whatever its version. A command's words, or words that cannot be
@@ -686,7 +686,7 @@ describe("a window opened beside a run", () => {
     );
     expect(await taken.kind).toBe("window");
     expect(taken.order).toEqual(["ask", "read"]);
-    // The review of INF-5409: a command read, then another holder seen in its place that lets the
+    // The review of an earlier task: a command read, then another holder seen in its place that lets the
     // lock go before its ask: that holder was never read, as an older window the person quit, so
     // the launch is told before it acts on the folder free. The command itself letting the lock
     // go is no question.
@@ -747,7 +747,7 @@ describe("a window opened beside a run", () => {
     expect(await holderIsWindow(undefined, { words: async () => split([exe]) })).toBeNull();
   });
 
-  // The review of INF-5409: on Linux a holder's words are read exactly, but read as this launch's
+  // The review of an earlier task: on Linux a holder's words are read exactly, but read as this launch's
   // own; a program started another way, as a source Electron beside the packaged app, reads them
   // another way, so its words tell nothing and it is left not known.
   it.runIf(process.platform === "linux")(
@@ -760,7 +760,7 @@ describe("a window opened beside a run", () => {
     },
   );
 
-  // The review of INF-5409: on a Windows PC, whose lock names no holder, a command holds a pipe of
+  // The review of an earlier task: on a Windows PC, whose lock names no holder, a command holds a pipe of
   // its own from once it holds the lock until it ends, so a window launch refused the lock
   // waits on a command that has not noted itself. A holder with no such pipe is not known, since a
   // command from before that pipe holds none either: it is waited for, never taken for a window,
@@ -769,7 +769,7 @@ describe("a window opened beside a run", () => {
   // unseen, asked once. Read through a real local socket, each case on a pipe of its own, so each
   // stays within a unit test's time on a busy machine.
   describe("telling a command on an unnamed lock by the pipe it holds", () => {
-    const newPipe = () => join(socketScratchDir("inf-pipe-"), "run.sock");
+    const newPipe = () => join(socketScratchDir("gm-pipe-"), "run.sock");
     const look = (
       pipe: string,
       shows: {
@@ -940,7 +940,7 @@ describe("a window opened beside a run", () => {
     });
   });
 
-  // The review of INF-5409: the whole handoff to a window, through the window's own handling of a
+  // The review of an earlier task: the whole handoff to a window, through the window's own handling of a
   // second launch (`answerLaunch`, `bringWindowForward`) and the answer it writes in the folder: the
   // window the person uses comes forward, a minimized refusal restored, a closed last window on a
   // Mac opened again, and the refused launch ends once that window answered. A window that takes
@@ -1109,7 +1109,7 @@ describe("a window opened beside a run", () => {
     expect(third.asks()).toBe(2);
   });
 
-  // The review of INF-5409: a launch that told the window from what it runs as quits without
+  // The review of an earlier task: a launch that told the window from what it runs as quits without
   // reading the answer the window writes a moment later, so the window takes away an answer whose
   // launch is gone as it quits; one whose launch is still there stays for that launch to read,
   // even where the window quits just after it answered.
@@ -1138,7 +1138,7 @@ describe("a window opened beside a run", () => {
     expect(windowAnswerAsker(null)).toBeNull();
   });
 
-  // The review of INF-5409: Restart it is offered over a run only while a force stop can end it.
+  // The review of an earlier task: Restart it is offered over a run only while a force stop can end it.
   // The run notes that it holds the folder at once, with its agent's mark, that it can be ended by
   // force only once its own reading and helper work, and no longer once either stopped; a run that
   // ended first never says so.
@@ -1171,7 +1171,7 @@ describe("a window opened beside a run", () => {
     expect(() => note(ended)).toThrow();
   });
 
-  // The review of INF-5409: joining and following along stop only the run this window's starter
+  // The review of an earlier task: joining and following along stop only the run this window's starter
   // owns, the one its own agent started as that run's note says, by its process and start; never
   // a run started by hand, whatever process number it has.
   it("owns only the run its agent started, and stops only that run", () => {
@@ -1186,7 +1186,7 @@ describe("a window opened beside a run", () => {
     holds(4242);
     const owned = ownedRun(dataDir, alive);
     expect(owned).toEqual({ pid: 4242, startedAt: "2026-10-25T17:00:00.000Z" });
-    // The window reads the same from one reading of the records (the review of INF-5409).
+    // The window reads the same from one reading of the records (the review of an earlier task).
     expect(ownedRunOf(readRunStatus(dataDir, alive))).toEqual(owned);
     // It ended, and the person started one by hand on the same folder.
     running.clear();
@@ -1224,7 +1224,7 @@ describe("a window opened beside a run", () => {
     expect(targets).toEqual([owned]);
   });
 
-  // The review of INF-5409: a stop for one run alone is asked through the folder by that run's
+  // The review of an earlier task: a stop for one run alone is asked through the folder by that run's
   // process and start, on every computer, and no signal goes to its process number, which another
   // program may have taken by the time it arrives; only that run reads the ask as its own.
   it("asks a stop for one run through its folder, by its process and start, sending no signal", () => {
@@ -1259,7 +1259,7 @@ describe("a window opened beside a run", () => {
   });
 });
 
-// INF-4243's plan, piece 5: the window starts the run on Windows as on Mac and Linux, so it reads
+// A plan, piece 5: the window starts the run on Windows as on Mac and Linux, so it reads
 // Chromium's lock there, a file held open for writing rather than a link naming its process.
 describe("Chromium's lock on Windows", () => {
   it("reads the folder free with no lock file or one no program holds, and held when it cannot be written", () => {

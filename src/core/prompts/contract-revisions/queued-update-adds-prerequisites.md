@@ -1,6 +1,6 @@
 # A queued update adds its prerequisites
 
-INF-416 piece I, from the captain's choice on the audit plan.
+From the person's choice on the audit plan.
 `update_task` adds each declared prerequisite that is not linked yet, in the same step as its other edits, and never compares that list with the current links or removes one.
 A queued update that omits `blocked_by` is still refused, so an undeclared automatic start cannot slip through.
 `[]` declares none in one place: `create_task`'s `blocked_by` parameter.

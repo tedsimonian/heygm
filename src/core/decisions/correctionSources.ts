@@ -1,7 +1,7 @@
 import type { DomNode } from "@shared/cardHeadings";
 import { cardWords } from "@shared/cardWords";
 import { parseDocument } from "htmlparser2";
-import type { CaptainCardInput, CardStore } from "../storage/cardStore";
+import type { CardStore, PersonCardInput } from "../storage/cardStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { CorrectionConsumer } from "./correctionConsumer";
 import { excerptCorrectionCard } from "./correctionContext";
@@ -10,7 +10,7 @@ import type { CorrectionSource } from "./correctionTypes";
 
 /**
  * How much one reply check sends: the whole question, conversation included,
- * and the card text inside it. The captain chose these sizes (INF-4527): at
+ * and the card text inside it. The person chose these sizes: at
  * most about 1,800 words, up to 600 of them from the card. The only physical
  * bound, the answering model's context window, is far larger, so the sizes
  * keep a default-on check's cost; an oversized exact reply is not sent.
@@ -58,7 +58,7 @@ export class CorrectionSources {
     if (state) this.options.consumer.enqueue(source, state);
   }
 
-  card(input: CaptainCardInput): void {
+  card(input: PersonCardInput): void {
     if (!this.options.allowed() || this.options.offerCard?.(input.cardId)) return;
     const context: CorrectionContext = {
       latestReply: input.text,
@@ -77,8 +77,8 @@ export class CorrectionSources {
       }
       const entry = {
         who:
-          row.who === "captain"
-            ? ("captain" as const)
+          row.who === "person"
+            ? ("person" as const)
             : row.who === "host"
               ? ("host" as const)
               : ("author" as const),
@@ -125,7 +125,7 @@ export class CorrectionSources {
     let used = 0;
     for (const turn of before) {
       const entries: CorrectionContext["preceding"] = [];
-      if (turn.text !== undefined) entries.push({ who: "captain", text: turn.text });
+      if (turn.text !== undefined) entries.push({ who: "person", text: turn.text });
       if (turn.reply) entries.push({ who: "author", text: turn.reply });
       else context.unavailableContext = true;
       used += Buffer.byteLength(JSON.stringify(entries), "utf8");
@@ -142,7 +142,7 @@ export class CorrectionSources {
     this.submit(source, context);
   }
 
-  crewmate(source: CorrectionSource, text: string): void {
+  helper(source: CorrectionSource, text: string): void {
     if (!this.options.allowed()) return;
     // Read only the existing task's nearest original input and plain report, never a transcript.
     const exchange = source.taskId ? this.options.taskExchange?.(source.taskId) : undefined;

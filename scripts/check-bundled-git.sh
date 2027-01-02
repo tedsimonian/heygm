@@ -1,12 +1,12 @@
 #!/bin/bash
 # check-bundled-git.sh - the app's own git in a built bundle (git integration
 # phase 2, docs/forge.md "The app's own git"): both architectures' trees, and
-# the one-file directory that puts that git first on a crewmate's search
+# the one-file directory that puts that git first on a helper's search
 # path, whose launcher must be a compiled program for both chips, never a
-# script (INF-2173: macOS 26 keeps a kernel buffer for each script a
+# script (macOS 26 keeps a kernel buffer for each script a
 # script-started tool runs). The tree for the machine running the check must answer
 # `git --version` through that directory with an empty environment - no
-# search path at all - the way a crewmate's shell runs it; the other is
+# search path at all - the way a helper's shell runs it; the other is
 # checked for its architecture. Prints the version on success.
 #
 # Run by scripts/verify-app.sh (every release gate) and by the package smoke

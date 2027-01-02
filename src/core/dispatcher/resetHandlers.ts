@@ -9,12 +9,12 @@ import { real, undoProjectSettings, within } from "../reset/projectGit";
 type ResetHandlers = {
   [C in Extract<
     CoreInvokeChannel,
-    "inf:app:reset-scope" | "inf:app:reset-prepare" | "inf:home-reset:start"
+    "gm:app:reset-scope" | "gm:app:reset-prepare" | "gm:home-reset:start"
   >]: (...args: InvokeRequest<C>) => Promise<InvokeResponse<C>> | InvokeResponse<C>;
 };
 
 /**
- * Reset HeyGM's first-mate side (docs/reset.md): the counts its
+ * Reset HeyGM's gm side (docs/reset.md): the counts its
  * question shows, the undoing the window's own program asks once the person
  * confirmed, and a reset a computer that controls this one asks once the
  * person confirmed it there. No agent reaches the last two: neither the
@@ -28,9 +28,9 @@ export function resetHandlers(
   /** The computer whose request started this reset, left on the list since it resets itself. */
   let asker: string | undefined;
   return {
-    "inf:app:reset-scope": () => resetScope(deps),
-    "inf:app:reset-prepare": () => prepareReset(deps, asker ? { keep: asker } : {}),
-    "inf:home-reset:start": async () => {
+    "gm:app:reset-scope": () => resetScope(deps),
+    "gm:app:reset-prepare": () => prepareReset(deps, asker ? { keep: asker } : {}),
+    "gm:home-reset:start": async () => {
       const from = controllingComputer(services);
       if (!from) throw new Error("Only a computer that controls this GM can reset it.");
       if (!host.resetForController)
@@ -44,7 +44,7 @@ export function resetHandlers(
 }
 
 /**
- * The paired computer asking, when it is one that controls this first mate:
+ * The paired computer asking, when it is one that controls this GM:
  * never a phone, a computer that only runs work, or this computer's own
  * window, which asks no view.
  */
@@ -101,7 +101,7 @@ export function resetDeps(services: CoreServices): ResetPrepareDeps {
       services.supervisor.settling.closing.closeTask(id, {
         status: "dropped",
         reason: "discarded",
-        actor: "captain",
+        actor: "person",
       }),
     leftoversSettled: (id) => services.leftovers.settled(id),
     worktreesSettled: () => services.workspace.poolSettled(),

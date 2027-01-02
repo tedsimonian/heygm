@@ -3,7 +3,7 @@
     {
       "id": "windows-commands-and-files",
       "kind": "fix",
-      "area": "crewmates",
+      "area": "helpers",
       "title": "Several Windows problems that stopped tasks are fixed",
       "body": "On Windows, tasks can read a project on GitHub by its full path, heavy commands that go through the command prompt run instead of opening an empty one, your personal instructions update on your other computers, no stray folder of hook scripts appears in a project that uses large file storage, and a failed save of an event no longer damages the next one.",
       "noPicture": "No screen changes.",

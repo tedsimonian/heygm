@@ -7,7 +7,7 @@ import { TaskService } from "./taskService";
 
 /**
  * The bug this fixes: erasing a task (a spawn that never ran, a withdrawn
- * operation) left the captain's messages naming it as their first task, so
+ * operation) left the person's messages naming it as their first task, so
  * the record's export then refused to import. Two rules, over every sequence
  * of up to four steps on three tasks and two messages, where a step attaches
  * a message to a task still in the record or erases one:
@@ -24,7 +24,7 @@ const TASKS = 3;
 const ASKS = 2;
 const STEPS = 4;
 /** One tool per task, so a message's first attachment names which one it came from. */
-const VIA: AskAttachedVia[] = ["tool:spawn_crewmate", "tool:create_task", "tool:steer_crewmate"];
+const VIA: AskAttachedVia[] = ["tool:spawn_helper", "tool:create_task", "tool:steer_helper"];
 /** The last task is an operation, erased the way a settled run that came back is. */
 const OPERATION = TASKS - 1;
 

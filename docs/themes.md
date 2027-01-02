@@ -1,9 +1,9 @@
 # Color themes
 
-A color theme recolors the computer's window: its surfaces, words and marks, every open card and panel, the first mate, the crew ring and the voice waveform.
+A color theme recolors the computer's window: its surfaces, words and marks, every open card and panel, the GM, the studio ring and the voice waveform.
 Settings → Appearance → Theme offers Dark, Light and the built-in themes as one group of tiles, each a small window in its own colors; the arrow keys move the pick, and a pick applies at once.
 Theme is the tab's first row and shows one row of seven tiles, the worn theme always among them; Show all themes opens the rest in place (`src/renderer/src/settings/ThemeTiles.tsx`).
-The first mate's `theme` line takes the same choices (`src/shared/themeActions.ts`).
+The GM's `theme` line takes the same choices (`src/shared/themeActions.ts`).
 
 ## A theme is six colors
 
@@ -13,20 +13,20 @@ Each built-in theme is six colors in `BUILT_IN_THEMES` (`src/shared/colorThemes.
 | --- | --- |
 | `background` | The window's own color; every surface steps from it in its hue. |
 | `text` | Words. |
-| `accent` | Calm: done, links, the first mate's light. |
+| `accent` | Calm: done, links, the GM's light. |
 | `hot` | Working and attention. |
 | `danger` | Errors. |
-| `captain` | The person's own activity. |
+| `person` | The person's own activity. |
 
-A theme keeps its maker's name in every language, since the captain chose makers' names for all.
+A theme keeps its maker's name in every language, since the person chose makers' names for all.
 NOTICE credits each source theme with its MIT copyright and permission notice.
 
 The built-in themes are Rosé Pine, Rosé Pine Moon, Rosé Pine Dawn, Catppuccin Latte, Catppuccin Frappé, Catppuccin Macchiato, Catppuccin Mocha, One Dark, One Light, Dracula, Night Owl, Night Owl Light and Tokyo Night, in that order.
 
 ## Your own themes
 
-A person makes a theme of their own by asking the first mate in plain words, such as "an old green terminal".
-The first mate's `own-theme` line (`src/shared/themeActions.ts`) saves it under its name with `save` and takes it away with `remove`; the format and its check are `src/shared/ownColorThemes.ts`.
+A person makes a theme of their own by asking the GM in plain words, such as "an old green terminal".
+The GM's `own-theme` line (`src/shared/themeActions.ts`) saves it under its name with `save` and takes it away with `remove`; the format and its check are `src/shared/ownColorThemes.ts`.
 
 - **The format.**
   A save is a `name`, an optional `like`, a built-in theme's id to start from, and `colors`: any of the six as `#rrggbb`.
@@ -41,9 +41,9 @@ The first mate's `own-theme` line (`src/shared/themeActions.ts`) saves it under 
 - **Removing.**
   `remove` takes a name or id; every computer wearing the removed theme wears its base.
 - **Saving wears nothing.**
-  `own-theme` is the first mate's own setting and saves only; the `theme` line, a window setting, wears a saved theme on the computer named.
+  `own-theme` is the GM's own setting and saves only; the `theme` line, a window setting, wears a saved theme on the computer named.
 
-The saved themes are one list with the person's own styles, kept by the first mate's computer in its `own-color-themes` row and shown by every window (`docs/view.md`, "Your own styles and themes").
+The saved themes are one list with the person's own styles, kept by the GM's computer in its `own-color-themes` row and shown by every window (`docs/view.md`, "Your own styles and themes").
 Each computer wears its own pick of them.
 Settings → Appearance → Theme shows the saved themes under Yours, after the built-in ones, in the same group of tiles, with a line saying they are on every computer and that removing one takes it off all of them.
 Remove under them takes away the theme worn, on every computer, and Describe your own puts the start of an ask in the message box.
@@ -59,10 +59,10 @@ Remove under them takes away the theme worn, on every computer, and Describe you
 - **Surfaces.**
   `--bg-1` to `--bg-3` step from the background as Dark and Light step, in the background's hue, and a near-black window still gets cards a person can tell from it.
 - **Floors.**
-  Each color is moved in lightness only, never hue, until it reaches its floor (`FLOORS`): text 7:1, quiet text 4.5:1 and faint text 3:1 on the surface they read worst on, and `--accent`, `--hot`, `--danger` and `--captain` 3:1 on a card's `--bg-2`.
+  Each color is moved in lightness only, never hue, until it reaches its floor (`FLOORS`): text 7:1, quiet text 4.5:1 and faint text 3:1 on the surface they read worst on, and `--accent`, `--hot`, `--danger` and `--person` 3:1 on a card's `--bg-2`.
   What moved is listed in `moved`.
 - **Distances.**
-  `--accent` and `--hot`, and `--accent` and `--danger`, stay at least 0.12 apart in OKLab, and `--hot` and `--danger` at least 0.06 (`APART`), so a working crewmate never looks idle and an error never looks like a link.
+  `--accent` and `--hot`, and `--accent` and `--danger`, stay at least 0.12 apart in OKLab, and `--hot` and `--danger` at least 0.06 (`APART`), so a working helper never looks idle and an error never looks like a link.
   A theme that misses one lists it in `faults`, and a built-in theme has none.
 - **Words on the accent.**
   `--on-accent` is the color of words on an accent-filled control, such as a primary button or an on switch: a dark theme's own background when it reads best, else white or Dark's void, at least 4.5:1.
@@ -88,7 +88,7 @@ A view keeps its own look, color theme included.
 
 ## Drawing it
 
-The window lays the theme with one rule in a sheet of its own, `<style id="inf-color-theme">`, kept last in the head, and marks the body `data-color-theme` (`src/renderer/src/app/colorTheme.ts`).
+The window lays the theme with one rule in a sheet of its own, `<style id="gm-color-theme">`, kept last in the head, and marks the body `data-color-theme` (`src/renderer/src/app/colorTheme.ts`).
 Dark and Light lay nothing: they are the color sheets themselves.
 The sheet's `data-base` names the base its rule is for, so a picture of a placed panel copies the window's own rule when its base matches, an own theme included, and otherwise works out the theme's rule for the picture's base (`src/main/host/panelCaptureDocument.ts`).
 
@@ -98,7 +98,7 @@ A frame gets the same rule two ways:
 - On every later change, the bridge's `theme` message carries the rule as `colors`, so an open card or panel follows without being built again.
 
 A frame drawn in the other base, such as a hero picture of a Light window while the window wears a dark theme, takes that base's own tokens.
-Canvas drawings that read colors once, the first mate and the crew ring, read them again whenever the base or the theme changes (`useThemeColorsDrawn`), and picture marks follow `data-color-theme` as they follow `data-theme`.
+Canvas drawings that read colors once, the GM and the studio ring, read them again whenever the base or the theme changes (`useThemeColorsDrawn`), and picture marks follow `data-color-theme` as they follow `data-theme`.
 
 ## On the phone
 
@@ -109,11 +109,11 @@ The window carries the pick twice, as its interface style (the base) and as a tr
 Words on an accent-filled control use the theme's `onAccent`, at least 4.5:1.
 Cards and panels are still told dark or light, the theme's base, and get `frameThemeRule` at birth and on every change, as on the computer (`cardHost.ts`, `panelHost.ts`).
 The trusted page around each frame takes the same base as its color scheme (`pageScheme.ts`): an engine backs a frame whose color scheme differs from its page's with an opaque color of its own, which on Android laid a gray block over the card in every dark theme.
-The crew's palette cache, the media viewer's page background and the scene's colors follow the pick.
+The studio's palette cache, the media viewer's page background and the scene's colors follow the pick.
 Device, Dark, Light and the launch screen keep their colors.
 
-The person's own themes reach the phone worked out: `inf:settings:own-themes:get` answers each saved theme's id, name, base and every token `workOutTheme` gives, `--on-accent` included (`workedOwnThemes`, contract change `own-themes-worked`), so the phone holds none of the math.
-The phone reads it when the computer comes in reach and on each `inf:shell:preferences` push, keeps the last list in its own defaults by the computer's pin (`PhoneOwnThemes`, written only by `PhoneAppearance`), and lists every kept computer's lists together under Yours, after the built-in themes, in the same group of tiles.
+The person's own themes reach the phone worked out: `gm:settings:own-themes:get` answers each saved theme's id, name, base and every token `workOutTheme` gives, `--on-accent` included (`workedOwnThemes`, contract change `own-themes-worked`), so the phone holds none of the math.
+The phone reads it when the computer comes in reach and on each `gm:shell:preferences` push, keeps the last list in its own defaults by the computer's pin (`PhoneOwnThemes`, written only by `PhoneAppearance`), and lists every kept computer's lists together under Yours, after the built-in themes, in the same group of tiles.
 A home that lists no `own-themes-worked` is never asked, and the phone keeps the list it last had from it; a forgotten computer's list goes with it.
 An own theme's palette is built once from its tokens (`PhoneOwnPalettes`), and the window's color theme trait carries the theme's id with a fingerprint of its tokens, so a theme saved again under its name is a new trait value and every view resolves its colors again.
 Cards and panels get the tokens themselves in place of an id, and `phoneThemeRule` (`CardRuntime/themeRule.ts`) writes them with `themeRule`.

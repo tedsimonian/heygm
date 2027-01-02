@@ -15,9 +15,9 @@ import { LEFT_HERE_DIR, SIGN_INS_LEFT_FILE, takeSignInsLeftHere } from "./leavin
 import { MOVED_AWAY_DIR } from "./record";
 
 /**
- * INF-13044 (INF-13035's approved plan, part 3, the captain's "they should
+ * An earlier task (an approved plan, part 3, the person's "they should
  * share the same subscriptions and same github sign-ins"): a computer the
- * first mate leaves keeps its sign-ins, which become its work half's,
+ * GM leaves keeps its sign-ins, which become its work half's,
  * keeping account ids, at the work run's start, for a move made now or one
  * an earlier version made alike.
  */
@@ -27,7 +27,7 @@ const CODEX = "openai-codex";
 const PARTITION = join("Partitions", "task-browser-kept");
 
 /**
- * The first mate's stores as it left them: a Claude login the work half
+ * The GM's stores as it left them: a Claude login the work half
  * holds too under its own id, a Codex account only it holds, GitHub (which
  * the work half signed in to again) and GitLab, its kept profile and one
  * signed-in site. The work half holds Claude and GitHub.
@@ -45,9 +45,9 @@ function leftWithSignIns() {
   });
   writeJson(join(homeData, "accounts", CLAUDE, "acct-home-claude", "claude-folder.json"), {});
   writeJson(join(homeData, "accounts", CODEX, "acct-home-codex", "auth.json"), {});
-  writeJson(join(homeData, "forges", "github.com", "sign-in.json"), { from: "first mate" });
-  writeJson(join(homeData, "forges", "gitlab.com", "sign-in.json"), { from: "first mate" });
-  writeJson(join(homeData, PARTITION, "Cookies.json"), { from: "first mate" });
+  writeJson(join(homeData, "forges", "github.com", "sign-in.json"), { from: "GM" });
+  writeJson(join(homeData, "forges", "gitlab.com", "sign-in.json"), { from: "GM" });
+  writeJson(join(homeData, PARTITION, "Cookies.json"), { from: "GM" });
   writeJson(join(homeData, "web-sign-ins", "docs.example.com.json"), {});
   writeJson(join(workDir, "accounts", "registry.json"), {
     version: 1,
@@ -61,7 +61,7 @@ function leftWithSignIns() {
 
 const quiet = () => {};
 
-describe("the sign-ins a first mate left on its computer", () => {
+describe("the sign-ins a GM left on its computer", () => {
   it("become the work half's, keeping ids, with one kept where both held one", () => {
     const { homeData, workDir, homeKey } = leftWithSignIns();
 
@@ -93,7 +93,7 @@ describe("the sign-ins a first mate left on its computer", () => {
     const aside = join(homeData, MOVED_AWAY_DIR, MOVE, LEFT_HERE_DIR);
     expect(existsSync(join(aside, "accounts", CLAUDE, "acct-home-claude"))).toBe(true);
     expect(readFileSync(join(aside, "forges", "github.com", "sign-in.json"), "utf8")).toContain(
-      '"first mate"',
+      '"GM"',
     );
     expect(existsSync(join(workDir, SIGN_INS_LEFT_FILE))).toBe(false);
   });
@@ -116,9 +116,9 @@ describe("the sign-ins a first mate left on its computer", () => {
     expect(listing(homeData)).toEqual(before);
   });
 
-  it("stay where they are while a first mate lives here or is arriving", () => {
+  it("stay where they are while a GM lives here or is arriving", () => {
     for (const lay of [
-      (homeData: string) => writeFileSync(join(homeData, "firstmate.db"), ""),
+      (homeData: string) => writeFileSync(join(homeData, "gm.db"), ""),
       (_: string, workDir: string) =>
         writeJson(join(workDir, HOME_ARRIVING_DIR, "move-2", ARRIVING_FILE), { steps: [] }),
     ]) {

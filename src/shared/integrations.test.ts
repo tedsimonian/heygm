@@ -11,7 +11,7 @@ import {
 import { signInPlace } from "./signIns";
 import { buildRowAlwaysFieldOf, buildRowFieldOf } from "./writeAsk";
 
-// INF-1007 direction A: host cards from before the move reach the new home,
+// Host cards from before the move reach the new home,
 // and a new server handoff retains its explicitly selected kind and address.
 describe("forge sign-in arrivals in Integrations", () => {
   it.each([
@@ -40,7 +40,7 @@ describe("forge sign-in arrivals in Integrations", () => {
     expect(integrationHostArrival("gitlab:../code.example.com")).toBeUndefined();
     expect(openedSection({ target: "projects" })).toBe("projects");
   });
-  // The captain: another computer's own GitHub sign-in "should be only in
+  // The person: another computer's own GitHub sign-in "should be only in
   // integrations tab", so the card that asks for it lands there too; the
   // host's "Sign in to GitHub on Mac mini" card names the same effect
   // (cardService.hostCards.test.ts).
@@ -95,7 +95,7 @@ describe("the host whose sign-in an integration's row is", () => {
   );
 });
 
-// INF-7814: a click's answer for an approval card's row is read only as a
+// A click's answer for an approval card's row is read only as a
 // choice the row offers; any other reading names no row, so no write runs
 // on it.
 describe("the rows of an approval card a click's answers read", () => {

@@ -27,7 +27,7 @@ describe("PROVIDER_CATALOG", () => {
       "openrouter",
       BEDROCK_PROVIDER_ID,
     ]);
-    // INF-560: the chip's name is "Kimi Code", after Claude.
+    // The chip's name is "Kimi Code", after Claude.
     expect(PROVIDER_CATALOG.map((entry) => entry.name)).toEqual([
       "Codex",
       "Grok",
@@ -51,13 +51,13 @@ describe("PROVIDER_CATALOG", () => {
     expect(isOfferedProvider("openrouter")).toBe(true);
   });
 
-  it("serves every subscription through Pi, Claude and Antigravity the exceptions (captain, 2026-09-24, 2026-11-11)", () => {
+  it("serves every subscription through Pi, Claude and Antigravity the exceptions (person, 2026-09-24, 2026-11-11)", () => {
     expect(PROVIDER_CATALOG.filter((entry) => entry.backend !== "pi").map((e) => e.id)).toEqual([
       CLAUDE_PROVIDER_ID,
       ANTIGRAVITY_PROVIDER_ID,
     ]);
     // Cursor left: not offered, and a stored account for it is
-    // retired rather than read as a Pi provider. Kimi Code and Copilot came back (INF-560).
+    // retired rather than read as a Pi provider. Kimi Code and Copilot came back.
     expect(isRetiredProvider("kimi-coding")).toBe(false);
     expect(isPiProvider("kimi-coding")).toBe(true);
     expect(isRetiredProvider("github-copilot")).toBe(false);
@@ -65,7 +65,7 @@ describe("PROVIDER_CATALOG", () => {
     expect(isOfferedProvider("cursor")).toBe(false);
     expect(isRetiredProvider("cursor")).toBe(true);
     expect(isPiProvider("cursor")).toBe(false);
-    // Antigravity came back after Google's new terms (INF-7957's approved
+    // Antigravity came back after Google's new terms (an earlier task's approved
     // plan), so an account saved before its removal loads again.
     expect(isRetiredProvider(ANTIGRAVITY_PROVIDER_ID)).toBe(false);
     expect(isOfferedProvider(ANTIGRAVITY_PROVIDER_ID)).toBe(true);
@@ -82,7 +82,7 @@ describe("PROVIDER_CATALOG", () => {
     expect(isPiProvider("mystery")).toBe(false);
   });
 
-  it("puts no note on a subscription's chip, Copilot's included, the captain's answer (INF-838)", () => {
+  it("puts no note on a subscription's chip, Copilot's included, the person's answer", () => {
     expect(isPiProvider("github-copilot")).toBe(true);
     expect(isRetiredProvider("github-copilot")).toBe(false);
     expect(providerSignInNote({ tier: "subscription" })).toBeUndefined();
@@ -90,7 +90,7 @@ describe("PROVIDER_CATALOG", () => {
     expect(providerSignInNote({ tier: "key" })).toBe("API key");
   });
 
-  it("reads a typed GitHub Enterprise host as the sign-in uses it, and refuses what is not one (INF-838)", () => {
+  it("reads a typed GitHub Enterprise host as the sign-in uses it, and refuses what is not one", () => {
     expect(githubEnterpriseHost("company.ghe.com")).toBe("company.ghe.com");
     expect(githubEnterpriseHost(" https://github.example.org/login ")).toBe("github.example.org");
     // Blank and github.com itself are github.com, never an Enterprise host.
@@ -101,20 +101,20 @@ describe("PROVIDER_CATALOG", () => {
     expect(githubEnterpriseHost("company")).toBeNull();
   });
 
-  // Intent: INF-11256's approved plan - Antigravity runs crewmates only.
-  it("lets every offered provider run the crew, and every one but Antigravity the Firstmate, Claude (W1) included", () => {
+  // Intent: An approved plan - Antigravity runs helpers only.
+  it("lets every offered provider run the studio, and every one but Antigravity the GM, Claude (W1) included", () => {
     for (const entry of PROVIDER_CATALOG) {
-      expect(providerServesRole(entry.id, "firstmate")).toBe(entry.id !== ANTIGRAVITY_PROVIDER_ID);
-      expect(providerServesRole(entry.id, "crewmate")).toBe(true);
+      expect(providerServesRole(entry.id, "gm")).toBe(entry.id !== ANTIGRAVITY_PROVIDER_ID);
+      expect(providerServesRole(entry.id, "helper")).toBe(true);
     }
-    expect(providerServesRole(CLAUDE_PROVIDER_ID, "firstmate")).toBe(true);
-    expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "firstmate")).toBe(false);
-    expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "crewmate")).toBe(true);
+    expect(providerServesRole(CLAUDE_PROVIDER_ID, "gm")).toBe(true);
+    expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "gm")).toBe(false);
+    expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "helper")).toBe(true);
     // A custom provider from models.json is outside the catalog but rides
     // the base Pi runtime, so it serves both roles; a retired one serves none.
-    expect(providerServesRole("fm-mock", "firstmate")).toBe(true);
-    expect(providerServesRole("fm-mock", "crewmate")).toBe(true);
-    expect(providerServesRole("cursor", "firstmate")).toBe(false);
+    expect(providerServesRole("gm-mock", "gm")).toBe(true);
+    expect(providerServesRole("gm-mock", "helper")).toBe(true);
+    expect(providerServesRole("cursor", "gm")).toBe(false);
   });
 });
 

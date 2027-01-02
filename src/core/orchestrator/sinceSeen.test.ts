@@ -1,16 +1,16 @@
 /**
- * What changed since the captain last saw a merge card (INF-3715, the
- * captain's direction A on its plan: "the crewmate writes, the app hands
+ * What changed since the person last saw a merge card (the
+ * person's direction A on its plan: "the helper writes, the app hands
  * over the facts"; docs/card-authoring.md "Since the card you saw"). A real
- * CrewSupervisor through the crew harness replays INF-3566's case: a merge
- * card the captain saw at +1,366 lines, then the same change's merge card
- * again at +4,562. Each case drives the crewmate's own card door and the
+ * StudioSupervisor through the studio harness replays an earlier task's case: a merge
+ * card the person saw at +1,366 lines, then the same change's merge card
+ * again at +4,562. Each case drives the helper's own card door and the
  * window's sighting, and reads the answer, the card and the saved story.
  *
- * INF-5035: the sighting is today's report (`seenUpdate`), which every
+ * The sighting is today's report (`seenUpdate`), which every
  * window and phone has sent since protocol 16, and the older report keeps
- * the same record; the captain's own click keeps it too, and the label
- * names that click. INF-4801's case replays an approval whose change came
+ * the same record; the person's own click keeps it too, and the label
+ * names that click. An earlier task's case replays an approval whose change came
  * back at a new version.
  */
 
@@ -21,33 +21,33 @@ import { englishOf, said } from "@shared/i18n/said";
 import { changeLinesWords } from "@shared/vocabulary";
 import { describe, expect, it, vi } from "vitest";
 import { BatchHostForge, standInGit } from "../../../tests/helpers/batchHost";
+import { standingApproval } from "../../../tests/helpers/settleHarness";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   METER_RISK,
   SETTLE_MERGE,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { standingApproval } from "../../../tests/helpers/settleHarness";
+} from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { presentationCardBody, presentationMarkdown } from "../forge";
 import { seedProject } from "../workspace/seedProject";
 import { createOwnBatches } from "./ownBatches";
 import { seenAtWords, sinceSeenSaid } from "./sinceSeen";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const BASE = "5ca2d466ee21f9733827383f23df81f3874e0d10";
 const SEEN_HEAD = "c40687d8d4f738056e62db6ab98b90f7f7d17497";
 const NEXT_HEAD = "9f1e3b2a7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f";
-// INF-3566: seen on Nov 10 at 12:33 PM Pacific, shown again 11 hours later.
+// Seen on Nov 10 at 12:33 PM Pacific, shown again 11 hours later.
 const SEEN_AT = Date.UTC(2026, 10, 10, 20, 33);
 const NEXT_AT = Date.UTC(2026, 11 - 1, 11, 8, 5);
 
-// INF-4801's crewmate's own words on the card that came back.
-const INF_4801_SUMMARY =
+// An earlier task's helper's own words on the card that came back.
+const FIX_SUMMARY =
   "The batch returned this fix because the published contract was missing a field. I added it and nothing else changed.";
 
 const SUMMARY =
@@ -55,7 +55,7 @@ const SUMMARY =
 
 /** The app's label over a returning card's summary, as its English; undefined when the card draws none. */
 function labelOf(body: string): string | undefined {
-  const label = /^<section class="inf-since-seen" data-since-seen><h6 [^>]*>([^<]*)<\/h6>/.exec(
+  const label = /^<section class="gm-since-seen" data-since-seen><h6 [^>]*>([^<]*)<\/h6>/.exec(
     body,
   )?.[1];
   return label
@@ -68,7 +68,7 @@ function labelOf(body: string): string | undefined {
 /** A task on a pull request whose saved story the host has published at `head`. */
 async function storyTask() {
   let clock = SEEN_AT - 60_000;
-  const crewmate = fakeCrewmate();
+  const helper = fakeHelper();
   let story: ChangePresentation;
   const completionPresentation = vi.fn(async () => ({
     title: story.title,
@@ -77,7 +77,7 @@ async function storyTask() {
     requiredActions: story.requiredActions,
     pictures: story.pictures,
   }));
-  const h = setup(crewmate, {
+  const h = setup(helper, {
     checkCi: async () => "green",
     completionPresentation,
     now: () => clock,
@@ -90,7 +90,7 @@ async function storyTask() {
   await tick();
   vi.spyOn(h.supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
   vi.spyOn(h.supervisor.facts, "taskAutonomy").mockReturnValue(false);
-  /** The crewmate's change is at `head`, its story published there, its lines read there. */
+  /** The helper's change is at `head`, its story published there, its lines read there. */
   const at = (head: string, added: number, deleted: number) => {
     story = {
       version: 1,
@@ -153,15 +153,15 @@ async function storyTask() {
       actions: [{ id: "merge", effect: { ...SETTLE_MERGE, after: "continue" } }],
       ...(sinceSeen !== undefined ? { sinceSeen } : {}),
     }) as Promise<string>;
-  /** The card as its author last wrote it: a crewmate's write reaches the stage at its turn's end. */
+  /** The card as its author last wrote it: a helper's write reaches the stage at its turn's end. */
   const card = () => h.supervisor.cards.newestForTask(taskId) as Card;
   /**
-   * The crewmate's turn ends, and the window has the card in front of the
-   * captain: through today's report of the drawn update, or the older
+   * The helper's turn ends, and the window has the card in front of the
+   * person: through today's report of the drawn update, or the older
    * report of the offer that a window before protocol 16 sends.
    */
   const seen = async (report: "update" | "offer" = "update") => {
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     clock = SEEN_AT;
     if (report === "offer") {
@@ -172,9 +172,9 @@ async function storyTask() {
     if (!shown?.lifecycleId || !shown.currentUpdateId) throw new Error("No drawn update to see.");
     h.supervisor.cards.seenUpdate(shown.id, shown.lifecycleId, shown.currentUpdateId);
   };
-  /** The captain's own click on the card's button, at `when`; the crewmate shows its next card under a new id. */
+  /** The person's own click on the card's button, at `when`; the helper shows its next card under a new id. */
   const click = async (actionId: string, when: number) => {
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     clock = when;
     h.supervisor.cardActions.act(card().id, actionId);
@@ -200,7 +200,7 @@ async function sendBack(h: Awaited<ReturnType<typeof storyTask>>, head: string, 
   });
   const record = h.tasks.get(h.taskId);
   if (!record?.branch) throw new Error("The task has no branch.");
-  // The merge click keeps the captain's approval at the version the card offered.
+  // The merge click keeps the person's approval at the version the card offered.
   seedDelivery(h.tasks, h.taskId, {
     mergeAuthorization: standingApproval({
       target: {
@@ -233,7 +233,7 @@ async function sendBack(h: Awaited<ReturnType<typeof storyTask>>, head: string, 
         approvals: h.supervisor.settling.approvals,
       },
     }),
-    firstmate: () => undefined,
+    gm: () => undefined,
     note: () => {},
     git: standInGit(forge),
   });
@@ -256,8 +256,8 @@ async function sendBack(h: Awaited<ReturnType<typeof storyTask>>, head: string, 
   if (refused) throw new Error(`The send-back was refused: ${refused}`);
 }
 
-describe("a merge card shown again after the captain saw one", () => {
-  it("hands the crewmate when the captain saw the earlier card and its lines then and now, then draws its summary first (INF-3566)", async () => {
+describe("a merge card shown again after the person saw one", () => {
+  it("hands the helper when the person saw the earlier card and its lines then and now, then draws its summary first", async () => {
     const h = await storyTask();
     h.at(SEEN_HEAD, 1366, 80);
     const first = await h.emit();
@@ -290,18 +290,18 @@ describe("a merge card shown again after the captain saw one", () => {
     const drawn = await h.emit(SUMMARY);
     expect(drawn).toContain("Your since_seen summary is drawn first on this card.");
     const body = h.card().body;
-    expect(body.startsWith('<section class="inf-since-seen" data-since-seen>')).toBe(true);
+    expect(body.startsWith('<section class="gm-since-seen" data-since-seen>')).toBe(true);
     expect(labelOf(body)).toBe(englishOf(said("cardSinceSeenSaw", { when: seenAtWords(SEEN_AT) })));
     expect(body).toContain(
       "<p>Review repairs grew this from 1,366 to 4,562 added lines.</p><p>Most of the growth is tests and fixtures.</p>",
     );
-    // The summary is the captain's alone: the saved story and what it publishes never hold it.
+    // The summary is the person's alone: the saved story and what it publishes never hold it.
     const kept = h.tasks.get(h.taskId)?.delivery?.presentation;
     expect(JSON.stringify(kept)).not.toContain("Review repairs grew");
     expect(h.card().title).toBe("feat(queue): merge passed batches without an open app");
   });
 
-  it("leaves out a summary on a change whose merge card the captain never saw, and says so", async () => {
+  it("leaves out a summary on a change whose merge card the person never saw, and says so", async () => {
     const h = await storyTask();
     h.at(SEEN_HEAD, 1366, 80);
     const answer = await h.emit(SUMMARY);
@@ -311,7 +311,7 @@ describe("a merge card shown again after the captain saw one", () => {
     expect(h.card().body).not.toContain("Review repairs grew");
   });
 
-  it("gives no notice for a card at the version and story the captain already saw", async () => {
+  it("gives no notice for a card at the version and story the person already saw", async () => {
     const h = await storyTask();
     h.at(SEEN_HEAD, 1366, 80);
     await h.emit();
@@ -333,13 +333,13 @@ describe("a merge card shown again after the captain saw one", () => {
     });
   });
 
-  it("names the captain's approval when the change they approved comes back from its batch at a new version (INF-4801)", async () => {
+  it("names the person's approval when the change they approved comes back from its batch at a new version", async () => {
     const h = await storyTask();
     vi.spyOn(h.supervisor.facts, "taskDelivery").mockReturnValue("queue-pr");
     h.at(SEEN_HEAD, 1366, 80);
     await h.emit();
     await h.seen();
-    // INF-4801: approved at 4:50 PM, which keeps the approval at that version and puts it in line.
+    // Approved at 4:50 PM, which keeps the approval at that version and puts it in line.
     const approvedAt = SEEN_AT + 17 * 60_000;
     await h.click("merge", approvedAt);
     expect(h.tasks.get(h.taskId)?.delivery?.seenMerge).toMatchObject({
@@ -348,11 +348,11 @@ describe("a merge card shown again after the captain saw one", () => {
       headSha: SEEN_HEAD,
     });
     await sendBack(h, SEEN_HEAD, "the published contract was missing a field");
-    // A send-back keeps the captain's approval (INF-5097, the captain's answer Keep).
+    // A send-back keeps the person's approval (the person's answer Keep).
     expect(h.tasks.get(h.taskId)?.delivery?.mergeAuthorization?.status).toBe("standing");
     h.setClock(NEXT_AT);
     h.at(NEXT_HEAD, 1370, 80);
-    const answer = await h.emit(INF_4801_SUMMARY);
+    const answer = await h.emit(FIX_SUMMARY);
     expect(answer).toContain(
       `The user approved a merge card for this change on ${seenAtWords(approvedAt)}`,
     );
@@ -360,12 +360,12 @@ describe("a merge card shown again after the captain saw one", () => {
     expect(labelOf(body)).toBe(
       englishOf(said("cardSinceSeenApproved", { when: seenAtWords(approvedAt) })),
     );
-    expect(body).toContain(`<p>${INF_4801_SUMMARY}</p>`);
+    expect(body).toContain(`<p>${FIX_SUMMARY}</p>`);
     // The summary comes first, above the story's Why.
-    expect(body.indexOf(INF_4801_SUMMARY)).toBeLessThan(body.indexOf("A passed batch waited"));
+    expect(body.indexOf(FIX_SUMMARY)).toBeLessThan(body.indexOf("A passed batch waited"));
   });
 
-  it("keeps the captain's other button with no sighting before it, and names it", async () => {
+  it("keeps the person's other button with no sighting before it, and names it", async () => {
     const h = await storyTask();
     h.at(SEEN_HEAD, 1366, 80);
     await h.emit();

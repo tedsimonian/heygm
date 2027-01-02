@@ -108,7 +108,7 @@ export class PiAccountBackend implements AccountBackend {
   /**
    * The GitHub username each Copilot account signed in as, read once when
    * its sign-in lands, and reported as the account's identity so the vault
-   * names a new account by it (INF-838).
+   * names a new account by it.
    */
   private readonly signedInAs = new Map<string, string>();
 
@@ -166,7 +166,7 @@ export class PiAccountBackend implements AccountBackend {
     request.bridge.signal?.addEventListener("abort", stopped, { once: true });
     // Pi's Copilot sign-in first asks for a GitHub Enterprise host in a text
     // prompt. The app answers it from the person's typed choice, or the host
-    // the account signed in to before; blank is github.com (INF-838).
+    // the account signed in to before; blank is github.com.
     let enterpriseAsked = false;
     const enterpriseHost =
       request.providerId === COPILOT_PROVIDER_ID

@@ -4,7 +4,7 @@ import { TERMINAL_STEP_OP, terminalStepPressSchema } from "@shared/terminalStep"
 import { contractChange } from "./contractChanges";
 import { type JournalEntry, pushFrameIn } from "./journal";
 
-/** A step that runs in the captain's terminal (`terminal-step.md`). */
+/** A step that runs in the person's terminal (`terminal-step.md`). */
 export const TERMINAL_STEP = contractChange("terminal-step");
 
 /**
@@ -15,7 +15,7 @@ export const TERMINAL_STEP = contractChange("terminal-step");
  */
 export type TerminalStepReads = { reads: boolean; here: readonly string[] };
 
-// A step's `terminal` and a captain action's `ran` and `opened` are objects, and JSON.stringify writes no spaces.
+// A step's `terminal` and a person action's `ran` and `opened` are objects, and JSON.stringify writes no spaces.
 const MARKS = [TERMINAL_STEP_OP, '"terminal":{', '"ran":{', '"opened":{'];
 
 /** Whether a serialized frame may hold anything this window reads differently. */
@@ -38,7 +38,7 @@ function shownHere(action: { effect?: { arg?: unknown } }, reads: TerminalStepRe
 /**
  * `value` as this window reads it: Run in Terminal only where it would open,
  * and for a window from before the change, each terminal step as a step the
- * captain confirms by hand, its command the last instruction. A part with
+ * person confirms by hand, its command the last instruction. A part with
  * nothing to change comes back as the same object, so a reply without a
  * terminal step costs one walk and no copy.
  */

@@ -18,7 +18,7 @@ export {
   automationRuleTitle,
   automationWhenWords,
 } from "@shared/automationWords";
-// What a panel that draws tasks draws them with (FI3-1014 piece 6), so its
+// What a panel that draws tasks draws them with, so its
 // rows read as the app's own: the task status mark and its words, the
 // shared grouping the Tasks panel and the task board name their lanes by,
 // the keyboard's focus ring, and the in-place reveal of a group opening.
@@ -59,7 +59,7 @@ export {
 // question in the task record's own sentences.
 export { feedRelativeAge } from "@shared/relativeAge";
 export { foldForSearch } from "@shared/searchText";
-// A task's pin (INF-3127): Pin and Unpin in the record's own words.
+// A task's pin: Pin and Unpin in the record's own words.
 export {
   PIN_LABEL,
   PIN_WORDS,
@@ -143,7 +143,7 @@ export { FeedLine, type FeedLineProps, type FeedLineTone } from "./panel/FeedLin
 export { MicroLabel, type MicroLabelProps } from "./panel/MicroLabel";
 export { PanelExpandChevron } from "./panel/PanelExpandChevron";
 export { Row, type RowProps } from "./panel/Row";
-// A task key as a link, the app's own way (FI3-1271): a panel that reads
+// A task key as a link, the app's own way: a panel that reads
 // `tasks.board` and `tasks.search` links the keys its words write, and
 // resting on one or clicking it points at that task (`point`).
 export {

@@ -1,30 +1,30 @@
 /**
- * The first mate's card search (the approved plan for bringing up a card
- * from loose words; the captain: "when I ask to bring up a card I can
+ * The GM's card search (the approved plan for bringing up a card
+ * from loose words; the person: "when I ask to bring up a card I can
  * actually bring up precisely that card even when I don't write the title
- * exactly the same as the crew wrote it"). Before it the first
- * mate could not bring up "the card asking whether to allow this week's
+ * exactly the same as the studio wrote it"). Before it the
+ * GM could not bring up "the card asking whether to allow this week's
  * reach audit export": a closed card was reachable only through a task
  * whose title or goal held the typed phrase whole. The search reads open
  * and closed cards by every word in the card's title or its task's title,
  * newest first, and says where each stands, driven here through a real
- * CrewSupervisor (tests/helpers/crewHarness.ts).
+ * StudioSupervisor (tests/helpers/studioHarness.ts).
  */
 
 import { cardPlaceWords } from "@shared/cardPlace";
 import type { Card } from "@shared/cards";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { ON_STACK_PLACE, type OpenWorkHost, readOpenWork } from "./openWork";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 /** An open_work answer's body, below the line saying when it was read. */
 const afterReadAt = (text: string) => text.slice(text.indexOf("\n") + 1);
@@ -41,8 +41,8 @@ function rowsOf(text: string): { lead: string; rows: Row[] } {
 }
 
 function harness() {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate);
+  const helper = fakeHelper();
+  const h = setup(helper);
   const host: OpenWorkHost = {
     tasks: h.tasks,
     ending: h.supervisor.askEnding,
@@ -55,7 +55,7 @@ function harness() {
     searchCards: (words, limit, before) => h.supervisor.cards.search(words, limit, before),
     served: h.supervisor.cards.threads,
   };
-  /** A crew task whose crewmate asks one question on a card. */
+  /** A studio task whose helper asks one question on a card. */
   const asked = async (taskTitle: string, cardTitle: string) => {
     const { taskId } = await h.supervisor.intake.commission({
       title: taskTitle,
@@ -75,7 +75,7 @@ function harness() {
           { id: "no", label: "No" },
         ],
       } as never);
-    await reportTurn(crewmate, taskId, `I asked: ${cardTitle}`);
+    await reportTurn(helper, taskId, `I asked: ${cardTitle}`);
     h.supervisor.cards.flushBroadcast();
     // Each card a moment after the one before, so newest first has an order to keep.
     vi.advanceTimersByTime(60_000);
@@ -116,7 +116,7 @@ describe("open_work search", () => {
       },
     ]);
 
-    // "corners" is only in the task's title: the captain's words, not the crew's.
+    // "corners" is only in the task's title: the person's words, not the studio's.
     expect((await search("card corners")).rows).toEqual([
       {
         card_id: corners.cardId,
@@ -149,10 +149,10 @@ describe("open_work search", () => {
     for (let n = 1; n <= 21; n += 1) {
       h.cardStore.upsert({
         id: `card-weekly-export-${String(n).padStart(2, "0")}`,
-        author: "firstmate",
+        author: "gm",
         priority: 30,
         title: `Send week ${n}'s reach export?`,
-        meta: "first mate",
+        meta: "GM",
         body: "<p>The export is drafted.</p>",
         actions: [{ id: "send", label: "Send it", default: true }],
         status: "ready",

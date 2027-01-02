@@ -85,12 +85,12 @@ import type { SessionSend } from "./taskBrowserFrames";
  *
  * The page is driven over the browser's own protocol, attached to this one
  * page and nothing else: its accessibility tree, real mouse and keyboard
- * input at a point, and its picture. Nothing the crewmate sends reaches
+ * input at a point, and its picture. Nothing the helper sends reaches
  * that protocol directly; the host runs a fixed list of commands for the
  * core. A hidden window, not a view in the app's window, because only a
  * window's own page paints and takes input while nobody can see it.
  *
- * The captain watches it the same way (docs/task-browser.md, "The view"):
+ * The person watches it the same way (docs/task-browser.md, "The view"):
  * the protocol's own picture stream of the page, one picture whenever it
  * changes, which the app's window draws. The page itself never enters the
  * app's window, so nothing native covers the app's own menus.
@@ -170,7 +170,7 @@ function topPageOf(details: { initiatorOrigin?: string; frame?: Electron.WebFram
 function ordinaryUserAgent(userAgent: string): string {
   return userAgent
     .split(" ")
-    .filter((part) => !/^(Electron|firstmate|heygm)/i.test(part))
+    .filter((part) => !/^(Electron|gm|heygm)/i.test(part))
     .join(" ");
 }
 
@@ -229,7 +229,7 @@ function signInToGuard(ses: Session, proxy: HostBrowserProxy): Promise<void> {
 }
 
 /** Without the `persist:` prefix a partition's site data lives in memory only. */
-const PARTITION_PREFIX = "fm-task-browser-";
+const PARTITION_PREFIX = "gm-task-browser-";
 /** How long a load the page started on its own is waited for. */
 const SETTLE_MS = 10_000;
 
@@ -265,7 +265,7 @@ function nextLoad(contents: WebContents, bound: number): Promise<HostLoadOutcome
 
 /**
  * A task page's window: hidden, at the page's own size, never the app's.
- * Only the core resizes it, to the room the captain's maximized view gives
+ * Only the core resizes it, to the room the person's maximized view gives
  * the page (docs/task-browser.md, "The view").
  */
 function windowOptions(width: number, height: number): BrowserWindowConstructorOptions {
@@ -431,7 +431,7 @@ function grantsAllow(
   if (permission === "notifications" || permission === "clipboard-read") {
     return grants.has(permission, origin);
   }
-  // A site's plain-text write, granted while the captain holds the browser (`AskGrants.allowWrites`).
+  // A site's plain-text write, granted while the person holds the browser (`AskGrants.allowWrites`).
   if (permission === "clipboard-sanitized-write") return grants.has("clipboard-write", origin);
   if (permission !== "media" || media.length === 0) return false;
   return media.every(
@@ -464,7 +464,7 @@ function originOf(url: string): string {
 
 /**
  * Every permission and device permission refused, as a task page's always
- * are, but what the captain let a site use for now (`pageGrants`).
+ * are, but what the person let a site use for now (`pageGrants`).
  */
 function refuseEveryPermission(ses: Session): void {
   ses.setPermissionRequestHandler((contents, permission, callback, details) =>
@@ -993,8 +993,8 @@ function cookieJar(ses: Session): HostBrowserCookies {
  * The desktop's task browser: a fresh page per open, in the engine this
  * computer chooses for it ("./engineChoice.ts"): the built-in engine's
  * hidden window, or Google Chrome's when the switch asks for it and Chrome
- * can open it. `chooseFiles` is the captain's own picker, over the app's
- * window, and `openApp` opens an app link the captain allowed; a computer
+ * can open it. `chooseFiles` is the person's own picker, over the app's
+ * window, and `openApp` opens an app link the person allowed; a computer
  * that runs work with no window of the app's has neither.
  */
 export function createTaskBrowserHost(

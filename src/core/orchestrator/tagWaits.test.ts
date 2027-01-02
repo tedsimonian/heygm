@@ -1,5 +1,5 @@
 /**
- * The host's tag waits (docs/task-record.md, "A tag wait"; INF-7716's
+ * The host's tag waits (docs/task-record.md, "A tag wait"; an earlier task's
  * approved plan, Part 1, "Wait on a tag"). Each case builds real git: a bare
  * origin, an upstream clone where work merges and tags are made and pushed,
  * and the project's folder, which never fetches main, so the app's own tag
@@ -9,12 +9,12 @@
 
 import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { fakeHelper, setup } from "../../../tests/helpers/studioHarness";
 import { git, shop } from "../../../tests/helpers/tagShop";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import { GM_RECIPIENT } from "../storage/inboxStore";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { queueWaitOf } from "../tasks/queueWait";
 import { seedTask } from "../tasks/seedTask";
@@ -52,7 +52,7 @@ function padMerge(h: ReturnType<typeof shop>, id: string, title: string): void {
   h.tasks.close(id, { status: "done", reason: "merged", actor: "host" });
 }
 
-describe("a tag wait (INF-7716 Part 1)", () => {
+describe("a tag wait (HGM-7716 Part 1)", () => {
   // Plan: "It fires once when, for every named task, every merged part has its merge
   // commit in the history of one tag matching the expression; the event names that tag."
   it("fires once a matching tag holds the merge, names that tag, and never before or twice", async () => {
@@ -98,7 +98,7 @@ describe("a tag wait (INF-7716 Part 1)", () => {
     expect(() => h.wait({ tasks: "fix", tag: "^v[0-9" })).toThrow(
       'The tag expression "^v[0-9" is not a regular expression',
     );
-    expect(() => h.wait({ tasks: "fix, INF-404404" })).toThrow('No task is named "INF-404404"');
+    expect(() => h.wait({ tasks: "fix, HGM-404404" })).toThrow('No task is named "HGM-404404"');
     expect(() => h.wait({ tag: "^v[0-9]" })).toThrow("Name the Tasks for this event.");
     expect(h.scheduler.rules()).toEqual([]);
     expect(h.wait({ tasks: "fix", tag: "^v\\d+\\.\\d+\\.\\d+$" }).state).toBe("enabled");
@@ -124,9 +124,9 @@ describe("a tag wait (INF-7716 Part 1)", () => {
     const badExpression = await hold({ tasks: "fix", tag: "^v[0-9" });
     expect(badExpression.ok).toBe(false);
     expect(badExpression.text).toContain('The tag expression "^v[0-9" is not a regular expression');
-    const unknown = await hold({ tasks: "fix, INF-404404" });
+    const unknown = await hold({ tasks: "fix, HGM-404404" });
     expect(unknown.ok).toBe(false);
-    expect(unknown.text).toContain('No task is named "INF-404404"');
+    expect(unknown.text).toContain('No task is named "HGM-404404"');
     expect(h.scheduler.rules()).toEqual([]);
     expect(h.tasks.get("answer")?.gate ?? null).toBeNull();
     expect((await hold({ tasks: "fix", tag: "^v[0-9]" })).ok).toBe(true);
@@ -227,7 +227,7 @@ describe("a tag wait (INF-7716 Part 1)", () => {
 
   // Plan: "a folder with no origin reads its own tags".
   it("reads a project folder's own tags when it has no origin", async () => {
-    const h = setup(fakeCrewmate(), { realWorkspace: true });
+    const h = setup(fakeHelper(), { realWorkspace: true });
     const folder = scratchDir("heygm-tag-local-");
     git(folder, "init", "--quiet", "--initial-branch=main");
     git(folder, "commit", "--allow-empty", "-m", "init");
@@ -302,7 +302,7 @@ describe("a tag wait (INF-7716 Part 1)", () => {
   });
 });
 
-describe("a tag-moment side-effect task (INF-7716 Part 1)", () => {
+describe("a tag-moment side-effect task (HGM-7716 Part 1)", () => {
   // Plan: "A side-effect task's moment release becomes tag with the same optional expression."
   it("stays unstarted, saying it waits for a tag, until the watcher sees a matching tag hold its waits", async () => {
     const h = shop();
@@ -365,25 +365,25 @@ describe("a tag-moment side-effect task (INF-7716 Part 1)", () => {
     clock += 60_000;
     ticker.tick();
     await vi.waitFor(() => expect(status()).toBe("active"));
-    // INF-7716 Part 3: the reply cites "the first tag holding all of the work", so the brief names the tag found.
+    // An earlier task Part 3: the reply cites "the first tag holding all of the work", so the brief names the tag found.
     await vi.waitFor(() =>
-      expect(h.crewmate.promptCalls.join("\n")).toContain(
+      expect(h.helper.promptCalls.join("\n")).toContain(
         "Its moment is a tag: HeyGM started this task once the tag v0.8.15-alpha.1, one of the project's tags whose name matches the regular expression ^v[0-9], held every merged wait",
       ),
     );
   });
 });
 
-describe("a tag-moment side-effect task whose waits merged in two projects (INF-15656's audit)", () => {
-  // INF-14514 sat unstarted for hours with its line still waiting for a tag, and nobody heard:
+describe("a tag-moment side-effect task whose waits merged in two projects (HGM-15656's audit)", () => {
+  // An earlier task sat unstarted for hours with its line still waiting for a tag, and nobody heard:
   // its waits merged in two projects, and a tag belongs to one. The fix's goal: its line says
-  // the wait cannot clear by itself, naming the other project's work, and the first mate hears
+  // the wait cannot clear by itself, naming the other project's work, and the GM hears
   // once, as with nothing merged.
-  it("says it cannot start by itself, wakes the first mate once, and never starts on either project's tag", async () => {
+  it("says it cannot start by itself, wakes the GM once, and never starts on either project's tag", async () => {
     const h = shop();
-    h.supervisor.setFirstmateHooks({
+    h.supervisor.setGmHooks({
       notifyOp: (text, origin, ref) => {
-        h.inbox.enqueueWake(FIRSTMATE_RECIPIENT, text, origin, ref);
+        h.inbox.enqueueWake(GM_RECIPIENT, text, origin, ref);
       },
       retryConverse: vi.fn(),
     });
@@ -407,7 +407,7 @@ describe("a tag-moment side-effect task whose waits merged in two projects (INF-
     const key = (id: string) => h.tasks.get(id)?.key ?? id;
     const wakes = () =>
       h.inbox
-        .allFor(FIRSTMATE_RECIPIENT)
+        .allFor(GM_RECIPIENT)
         .filter((row) => renderWake(row).includes("merged in more than one project"));
     // Each project's own tag holds its share: shop's v0.8.15-alpha.1 and pad's v1.0.0.
     h.tag("v0.8.15-alpha.1");
@@ -417,7 +417,7 @@ describe("a tag-moment side-effect task whose waits merged in two projects (INF-
     }
 
     expect(h.tasks.get("tell-item")?.status).toBe("open");
-    expect(h.crewmate.promptCalls).toHaveLength(0);
+    expect(h.helper.promptCalls).toHaveLength(0);
     expect(queryTasks(h.tasks, { key: key("tell-item") }).rows[0]?.waiting?.split(" · ")[0]).toBe(
       `Cannot start by itself: no one tag holds work merged in more than one project (${key("runner")} in pad; the rest in shop)`,
     );
@@ -430,7 +430,7 @@ describe("a tag-moment side-effect task whose waits merged in two projects (INF-
   });
 });
 
-describe("a tag-moment task's match (INF-7716 Part 1)", () => {
+describe("a tag-moment task's match (HGM-7716 Part 1)", () => {
   // Plan: the task starts "once a matching tag holds every merged part"; a match read for
   // other inputs, or a wait with nothing merged, never lets it start.
   it("drops a match once its expression changes, and never starts with nothing merged", async () => {
@@ -471,7 +471,7 @@ describe("a tag-moment task's match (INF-7716 Part 1)", () => {
     await h.supervisor.starts.dispatchQueuedTask("tell-nothing");
     expect(h.tasks.get("tell-nothing")?.status).toBe("open");
 
-    h.tasks.updateFields("tell-item", { momentTag: "^phone-v" }, "firstmate");
+    h.tasks.updateFields("tell-item", { momentTag: "^phone-v" }, "gm");
     expect(startable("tell-item")).toBe(false);
     await h.supervisor.starts.dispatchQueuedTask("tell-item");
     expect(h.tasks.get("tell-item")?.status).toBe("open");
@@ -520,11 +520,11 @@ describe("a tag-moment task's match (INF-7716 Part 1)", () => {
     };
     expect(h.tasks.graph.tagStartable(record())).toBe(true);
 
-    addWait = () => h.tasks.graph.link("docs", "tell-item", "blocks", "firstmate");
+    addWait = () => h.tasks.graph.link("docs", "tell-item", "blocks", "gm");
     await h.supervisor.starts.dispatchQueuedTask("tell-item");
     expect(record().status).toBe("open");
     expect(h.tasks.graph.tagStartable(record())).toBe(false);
-    expect(h.crewmate.promptCalls).toEqual([]);
+    expect(h.helper.promptCalls).toEqual([]);
   });
 
   // Plan: "A side-effect task's moment release becomes tag", whatever does its work.
@@ -559,7 +559,7 @@ describe("a tag-moment task's match (INF-7716 Part 1)", () => {
   });
 });
 
-describe("tag waits read together (INF-7716 Part 1)", () => {
+describe("tag waits read together (HGM-7716 Part 1)", () => {
   // Review of the plan's Part 1: waits read in one look share the listing and fetch a tag once.
   it("fetches a new tag's commit once for every wait one look reads", async () => {
     const h = shop();
@@ -583,18 +583,18 @@ describe("tag waits read together (INF-7716 Part 1)", () => {
   });
 });
 
-// INF-11057 finding 2, which the captain started: a step for the captain takes the tag wait a
+// Which the person started: a step for the person takes the tag wait a
 // side-effect task already has, and its card names the tag found. On Dec 8 the step to tell an
 // outside reporter a fix shipped was put off with Not now until a stable release, and nothing
 // could bring its card back when one came.
-describe("a step for the captain that waits for a tag (INF-11057 finding 2)", () => {
+describe("a step for the person that waits for a tag", () => {
   const TELL = "Tell the reporter the fix is in a release";
 
   /** A step filed from a merged change, shown once and put off with Not now, as on Dec 8. */
   function putOffStep(h: ReturnType<typeof shop>, waits: string[]) {
     const id = fileStep(h, waits);
-    h.tasks.delivery.presentCaptainAction(id);
-    h.tasks.delivery.deferCaptainAction(id);
+    h.tasks.delivery.presentPersonAction(id);
+    h.tasks.delivery.deferPersonAction(id);
     return id;
   }
 
@@ -626,7 +626,7 @@ describe("a step for the captain that waits for a tag (INF-11057 finding 2)", ()
       },
       true,
     );
-    const row = h.tasks.listOpen().find((record) => record.delivery?.captainAction);
+    const row = h.tasks.listOpen().find((record) => record.delivery?.personAction);
     if (!row) throw new Error("the required action filed no step");
     return row.id;
   }
@@ -644,9 +644,9 @@ describe("a step for the captain that waits for a tag (INF-11057 finding 2)", ()
     h.tasks.updateFields(
       step,
       { sideEffect: true, moment: "tag", momentTag: "^v[0-9]+\\.[0-9]+\\.[0-9]+$" },
-      "firstmate",
+      "gm",
     );
-    expect(h.tasks.get(step)?.delivery?.captainAction?.state).toBe("blocked");
+    expect(h.tasks.get(step)?.delivery?.personAction?.state).toBe("blocked");
 
     await lookAndSweep(h);
     expect(shownCard(h, step)).toBeUndefined();
@@ -659,28 +659,27 @@ describe("a step for the captain that waits for a tag (INF-11057 finding 2)", ()
     const card = shownCard(h, step);
     expect(card?.title).toBe(TELL);
     expect(card?.body).toContain(m.cardRequiredActionTagFound({ tag: "v0.8.17" }));
-    // A cleared wait only raises the card: no crewmate starts on a step.
+    // A cleared wait only raises the card: no helper starts on a step.
     expect(h.tasks.get(step)).toMatchObject({ status: "open", startedAt: null });
-    expect(h.crewmate.promptCalls).toEqual([]);
+    expect(h.helper.promptCalls).toEqual([]);
 
     // A restart forgets the watcher's last look; the step kept the tag it showed.
     h.tasks.graph.holdTagged(new Map());
     await h.supervisor.watch.sweepGates(Date.now());
     expect(shownCard(h, step)?.id).toBe(card?.id);
-    expect(h.tasks.delivery.captainActionReady(step)).toBe(true);
+    expect(h.tasks.delivery.personActionReady(step)).toBe(true);
   });
 
-  // INF-14081, part step-way-back: six step cards went up before their release, and the first
-  // mate took them down promising to bring them back with no wait recorded, so nothing did.
-  it("refuses the first mate's close with no wait, then with a stable tag wait goes down, passes over an alpha tag and comes back on the stable tag naming it", async () => {
+  // Part step-way-back: six step cards went up before their release, and the
+  // GM took them down promising to bring them back with no wait recorded, so nothing did.
+  it("refuses the GM's close with no wait, then with a stable tag wait goes down, passes over an alpha tag and comes back on the stable tag naming it", async () => {
     const h = shop();
     h.merge("fix", "Fix the negative reading");
     const step = fileStep(h, ["fix"]);
     await h.supervisor.watch.sweepGates(Date.now());
     const shown = shownCard(h, step);
     if (!shown) throw new Error("the step's card did not go up");
-    const close = () =>
-      h.supervisor.closeCard(shown.id, { kind: "firstmate" }, "after the release");
+    const close = () => h.supervisor.closeCard(shown.id, { kind: "gm" }, "after the release");
 
     expect(close).toThrow("no wait is set to bring it back once it goes down");
     expect(shownCard(h, step)?.id).toBe(shown.id);
@@ -688,7 +687,7 @@ describe("a step for the captain that waits for a tag (INF-11057 finding 2)", ()
     h.tasks.updateFields(
       step,
       { sideEffect: true, moment: "tag", momentTag: "^v[0-9]+\\.[0-9]+\\.[0-9]+$" },
-      "firstmate",
+      "gm",
     );
     expect(close()).toContain("Closed card");
     expect(shownCard(h, step)).toBeUndefined();
@@ -703,7 +702,7 @@ describe("a step for the captain that waits for a tag (INF-11057 finding 2)", ()
     expect(back?.id).toBe(shown.id);
     expect(back?.body).toContain(m.cardRequiredActionTagFound({ tag: "v0.8.17" }));
     // The same step came back: no second step and no automation rule.
-    expect(h.tasks.listOpen().filter((record) => record.delivery?.captainAction)).toHaveLength(1);
+    expect(h.tasks.listOpen().filter((record) => record.delivery?.personAction)).toHaveLength(1);
     expect(h.scheduler.rules()).toEqual([]);
   });
 
@@ -711,12 +710,12 @@ describe("a step for the captain that waits for a tag (INF-11057 finding 2)", ()
     const h = shop();
     seedTask(h.tasks, { id: "fix", title: "Fix the negative reading", status: "queued" });
     const step = putOffStep(h, ["fix"]);
-    h.tasks.updateFields(step, { sideEffect: true, moment: "tag" }, "firstmate");
+    h.tasks.updateFields(step, { sideEffect: true, moment: "tag" }, "gm");
     h.tag("v0.8.17");
     await lookAndSweep(h);
     expect(shownCard(h, step)).toBeUndefined();
 
-    h.tasks.close("fix", { status: "dropped", reason: "cancelled", actor: "firstmate" });
+    h.tasks.close("fix", { status: "dropped", reason: "cancelled", actor: "gm" });
     await lookAndSweep(h);
     expect(shownCard(h, step)?.body).toContain(
       m.cardRequiredActionNothingMerged({ task: "Fix the negative reading" }),
@@ -724,14 +723,14 @@ describe("a step for the captain that waits for a tag (INF-11057 finding 2)", ()
     expect(shownCard(h, step)?.body).not.toContain("holds the work this step waited for");
   });
 
-  // INF-15656's audit: a step whose waits merged in two projects waited for a tag no project
+  // An earlier task's audit: a step whose waits merged in two projects waited for a tag no project
   // has. Its card comes back at once, naming the work that merged apart from the rest.
   it("brings its card back at once, saying why, when the work it waits on merged in two projects", async () => {
     const h = shop();
     h.merge("fix", "Fix the negative reading");
     padMerge(h, "runner", "Ship the reading runner");
     const step = putOffStep(h, ["fix", "runner"]);
-    h.tasks.updateFields(step, { sideEffect: true, moment: "tag" }, "firstmate");
+    h.tasks.updateFields(step, { sideEffect: true, moment: "tag" }, "gm");
     h.tag("v0.8.17");
     await lookAndSweep(h);
     expect(shownCard(h, step)?.body).toContain(
@@ -740,24 +739,24 @@ describe("a step for the captain that waits for a tag (INF-11057 finding 2)", ()
     expect(shownCard(h, step)?.body).not.toContain("holds the work this step waited for");
   });
 
-  it("is refused on a step the captain already confirmed", () => {
+  it("is refused on a step the person already confirmed", () => {
     const h = shop();
     h.merge("fix", "Fix the negative reading");
     const step = putOffStep(h, ["fix"]);
-    const generation = h.tasks.get(step)?.delivery?.captainAction?.generation ?? 0;
-    h.tasks.delivery.presentCaptainAction(step);
-    expect(h.tasks.delivery.completeCaptainAction(step, generation, "confirmed")).toBe(true);
-    expect(() => h.tasks.updateFields(step, { moment: "tag" }, "firstmate")).toThrow(
+    const generation = h.tasks.get(step)?.delivery?.personAction?.generation ?? 0;
+    h.tasks.delivery.presentPersonAction(step);
+    expect(h.tasks.delivery.completePersonAction(step, generation, "confirmed")).toBe(true);
+    expect(() => h.tasks.updateFields(step, { moment: "tag" }, "gm")).toThrow(
       "moment can only change on open work that has not started, or on a step for the user still waiting.",
     );
   });
 });
 
-// INF-12051 finding 2, which the captain started: three steps for the captain came up before a
-// release held their work, since a plan card could not name the tag wait and the first mate had
+// Which the person started: three steps for the person came up before a
+// release held their work, since a plan card could not name the tag wait and the GM had
 // to add it after filing. A plan card's part or step now names the same tag wait, moment tag and
 // moment_tag, and start_plan sets it as it files them.
-describe("a plan card's part and step that wait for a tag (INF-12051 finding 2)", () => {
+describe("a plan card's part and step that wait for a tag", () => {
   const SEND = "Send the customer the admin guide";
   const ALPHA = "^v[0-9]+\\.[0-9]+\\.[0-9]+-alpha";
 
@@ -832,7 +831,7 @@ describe("a plan card's part and step that wait for a tag (INF-12051 finding 2)"
     // A tag-moment part is a side-effect task, so its approved need waits for the merge.
     expect(h.tasks.get(part)?.shape?.needs_merge).toEqual([h.tasks.get("fix")?.key]);
 
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     await lookAndSweep(h);
     expect(shownCard(h, step)).toBeUndefined();
     expect(h.tasks.get(part)?.startedAt).toBeNull();

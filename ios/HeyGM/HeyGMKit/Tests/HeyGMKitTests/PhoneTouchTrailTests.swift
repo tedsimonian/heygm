@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-5408's goal: the card row's pan reads its rest from the touch sample that first passed 10 points and its travel
+/// An earlier task's goal: the card row's pan reads its rest from the touch sample that first passed 10 points and its travel
 /// from where the finger landed, so a swipe the app hears late, all at once after a busy main thread or after the system
 /// handed the touch over late, still reads the rest and the way the finger went. The row follows the travel less those
 /// first 10 points, which move nothing (`PhoneCardRowMotion.decide`). The swipes are four an iPhone
@@ -23,7 +23,7 @@ import Testing
         // 192.7 at 254.1486; 204.7 before it is 9.6 points from 214.3 at 254.0486; ends at 41.7. Every split of 15.
         "press and fast drag, main thread held": (1, 0.1, -172.6, -162.6, 16384),
         // 200.7 at 394.9308; 204.7 before it is 9.6 points from 214.3 at 394.7975; ends at 50.7. The app heard all 38
-        // samples in one event 0.7 s after the landing, which the row once read as a rest that selects text (INF-5406).
+        // samples in one event 0.7 s after the landing, which the row once read as a rest that selects text.
         // Every split of 38 samples into at most four events.
         "slow drag, main thread held": (3, 0.1333, -163.6, -153.6, 8474),
         // 144.0 at 449.8529, 13.3 points from 130.7 at 449.7196; ends at 344.7. Every split of 53 into at most four.

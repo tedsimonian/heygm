@@ -5,8 +5,8 @@ import { createInterface } from "node:readline";
 import { Worker } from "node:worker_threads";
 
 /**
- * The first mate's two reads of a project's folder (docs/axi-commands.md,
- * "The first mate's commands"): one file, and a search of names and text.
+ * The GM's two reads of a project's folder (docs/axi-commands.md,
+ * "The GM's commands"): one file, and a search of names and text.
  * Both only read, and only inside the folder: every path is taken to its
  * real location, links included, before anything is opened, and a search
  * never follows a link. Each answer is bounded, so a large file or folder
@@ -48,11 +48,11 @@ async function realInside(root: string, path: string): Promise<string> {
   try {
     real = await realpath(target);
   } catch {
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     throw new ProjectReadRefusal(`Nothing is at ${path} in this project.`);
   }
   if (!inside(root, real))
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     throw new ProjectReadRefusal(`${path} is outside this project's folder, so nothing was read.`);
   return real;
 }
@@ -100,18 +100,18 @@ export async function readProjectFile(
   const real = await realInside(root, path);
   const info = await stat(real);
   if (info.isDirectory())
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     throw new ProjectReadRefusal(`${path} is a folder; search it for the files it holds.`);
   if (!info.isFile())
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     throw new ProjectReadRefusal(`${path} is not a file, so nothing was read.`);
   if (await looksBinary(real))
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     throw new ProjectReadRefusal(`${path} is not text, so nothing was read.`);
   const from = Math.max(1, range.from ?? 1);
   const to = range.to;
   if (to !== undefined && to < from)
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     throw new ProjectReadRefusal(`The range ends at line ${to}, before its first line ${from}.`);
   const lines: string[] = [];
   let chars = 0;
@@ -130,7 +130,7 @@ export async function readProjectFile(
       }
       const cut =
         line.length > READ_LINE_MAX_CHARS
-          ? // i18n-exempt: a tool answer served to the first mate
+          ? // i18n-exempt: a tool answer served to the GM
             `${line.slice(0, READ_LINE_MAX_CHARS)} [cut: ${line.length} characters]`
           : line;
       if (lines.length >= READ_MAX_LINES || chars + cut.length > READ_MAX_CHARS) {
@@ -193,14 +193,14 @@ export async function searchProject(
   query: { names?: string; text?: string; under?: string },
 ): Promise<ProjectSearch> {
   if (!query.names && !query.text)
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     throw new ProjectReadRefusal("Give a names pattern, a text expression or both.");
   const expression = query.text ? textExpression(query.text) : undefined;
   if (expression) {
     try {
       new RegExp(expression.source, expression.flags);
     } catch (error) {
-      // i18n-exempt: a tool answer served to the first mate
+      // i18n-exempt: a tool answer served to the GM
       throw new ProjectReadRefusal(
         `The text expression does not parse: ${error instanceof Error ? error.message : String(error)}`,
       );
@@ -209,7 +209,7 @@ export async function searchProject(
   const root = await realpath(folder);
   const start = query.under ? await realInside(root, query.under) : root;
   if (!(await stat(start)).isDirectory())
-    // i18n-exempt: a tool answer served to the first mate
+    // i18n-exempt: a tool answer served to the GM
     throw new ProjectReadRefusal(`${query.under} is a file; read it instead.`);
   const found: ProjectSearch = { files: [], matches: [], skippedLarge: [] };
   const named = (path: string, name: string) =>
@@ -285,8 +285,8 @@ export async function searchProject(
 }
 
 /**
- * Time a search's expression may run over all the files it reads. The expression is the first
- * mate's and some take time growing with a line's length squared; it runs on a thread of its own,
+ * Time a search's expression may run over all the files it reads. The expression is the
+ * GM's and some take time growing with a line's length squared; it runs on a thread of its own,
  * so a slow one never holds the app, and past this the thread is stopped and the search answers
  * with what it found.
  */

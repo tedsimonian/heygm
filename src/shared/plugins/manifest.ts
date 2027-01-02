@@ -30,7 +30,7 @@ import {
  *   grants".
  */
 
-/** The four contribution slots (captain-accepted taxonomy). */
+/** The four contribution slots (person-accepted taxonomy). */
 export const CONTRIBUTION_SLOTS = [
   "card-kind",
   "settings-section",
@@ -171,9 +171,9 @@ export type PluginContributions = z.infer<typeof contributionsSchema>;
  * declaration side: what a plugin may ASK for. Serving a read, a view, its
  * store or an integration is the host's job.
  *
- * A panel brings no host, key or sign-in of its own (the captain's
+ * A panel brings no host, key or sign-in of its own (the person's
  * principle, 2026-11-02, "Integrations reach every surface the same way"):
- * a service outside the captain's projects is reached only through an
+ * a service outside the person's projects is reached only through an
  * integration, named under `integrations`. The per-plugin hosts and keys
  * (`net`, `secrets`) the first proposal sketched are retired: a manifest
  * naming either is refused with `RETIRED_GRANT_WORDS`.
@@ -268,14 +268,14 @@ export const capabilitiesSchema = z.strictObject({
    */
   sql: z.array(sqlViewNameSchema).max(SQL_VIEWS.length).optional(),
   /**
-   * It moves the captain's tasks - start, stop, continue, drop, queue,
+   * It moves the person's tasks - start, stop, continue, drop, queue,
    * unqueue - each only on his click or key in it (docs/ui-plugins.md, "A
    * panel's cards"). Never merge or discard.
    */
   moves: z.literal(true).optional(),
   /**
    * The app settings it may change, by the action catalog's line names,
-   * each only on the captain's own press in it (docs/ui-plugins.md,
+   * each only on the person's own press in it (docs/ui-plugins.md,
    * "Changing settings"); the host serves only the lines on its allowlist
    * (`PANEL_CHANGES`, src/shared/panelChanges.ts).
    */
@@ -313,7 +313,7 @@ export type HostCapabilitySupport = {
   readonly reads?: ReadonlySet<string>;
   /** The views of the record this host publishes. Absent or empty means no queries at all. */
   readonly sql?: ReadonlySet<string>;
-  /** It serves a plugin's moves on the captain's tasks. */
+  /** It serves a plugin's moves on the person's tasks. */
   readonly moves?: boolean;
   /** The settings a plugin may change, by catalog line. Absent or empty means none. */
   readonly actions?: ReadonlySet<string>;
@@ -365,7 +365,7 @@ export type ConsentSummary = {
   /** The integrations it uses, each with its actions, events and why. */
   integrations: PanelIntegrationUseDeclared[];
   storageBytes: number | null;
-  /** It may move the captain's tasks, each move on his click or key. */
+  /** It may move the person's tasks, each move on his click or key. */
   moves: boolean;
   /** The settings it may change, each on his click or key. */
   actions: string[];

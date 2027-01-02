@@ -22,14 +22,14 @@ the push condition and the assigned record,
 the kept proof files,
 the builder's newest report,
 its evidence folder,
-the merge card the captain read,
-the steps handed to the captain,
+the merge card the person read,
+the steps handed to the person,
 the delivery and any repair.
 
-The constraints and delivery note the review was started with, such as an ask the first mate passed beside `review_of`, are a part of their own after the goal, each constraint in the words a builder's brief gives it (`constraintText`, `src/core/orchestrator/briefLines.ts`), since the review's own goal replaces the one it was started with.
+The constraints and delivery note the review was started with, such as an ask the GM passed beside `review_of`, are a part of their own after the goal, each constraint in the words a builder's brief gives it (`constraintText`, `src/core/orchestrator/briefLines.ts`), since the review's own goal replaces the one it was started with.
 A review started with neither serves no such part.
 
-The runbook sections are the crew sections whose `when` names `changes` that match the checklist (`docs/runbooks.md`, "Reach by file names"), read again each round.
+The runbook sections are the studio sections whose `when` names `changes` that match the checklist (`docs/runbooks.md`, "Reach by file names"), read again each round.
 A review whose change matches none, and a proof read, serves no such part.
 
 The served live-validation record leaves out earlier scenario revisions and every review but the newest, and counts what it left out.
@@ -43,7 +43,7 @@ A review started before this rule keeps the brief it was started with.
 ## A handoff inside the same conversation
 
 The host keeps what a reviewer conversation last read of its assignment (`ReviewRead`, `src/core/orchestrator/reviewHandoff.ts`): a digest of each part, the checklist, a digest of each served validation entry and of each review history entry.
-It is held on the running task beside the conversation's id (`heldReview`), marked read the way the standing directions are (`crewDirections.ts`), and no longer counts once the conversation is summarized, renewed or reopened.
+It is held on the running task beside the conversation's id (`heldReview`), marked read the way the standing directions are (`studioDirections.ts`), and no longer counts once the conversation is summarized, renewed or reopened.
 
 A later turn whose assignment changed is served only the difference (`renderReviewHandoff`):
 
@@ -69,7 +69,7 @@ A handoff the conversation has not read yet is not counted as read: the next tur
 
 ## On another computer
 
-A builder on another computer reads its commits since the read head there: the `inf:working-copy:revision` order carries the read head as `since`, and its answer carries the commits and paths (`src/shared/contract-changes/review-since-read.md`).
+A builder on another computer reads its commits since the read head there: the `gm:working-copy:revision` order carries the read head as `since`, and its answer carries the commits and paths (`src/shared/contract-changes/review-since-read.md`).
 A computer on an older build is not asked, and the handoff names the git commands that read them instead.
 
 ## Tests

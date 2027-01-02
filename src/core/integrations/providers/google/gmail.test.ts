@@ -12,16 +12,16 @@ import { allowIntegrationReads } from "../../../../../tests/helpers/integrationA
 import { Scheduler } from "../../../orchestrator/scheduler";
 import { renderWake } from "../../../orchestrator/wakes";
 import { createScheduleTools } from "../../../pi/scheduleTools";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
 import { ScheduleStore } from "../../../storage/scheduleStore";
 import { GMAIL_MESSAGE_EVENT } from "./gmail";
 
 /**
- * Gmail through its MCP server (INF-7012's approved plan, piece 1), as the
- * captain picked on INF-7017's plan-mismatch card once the live check showed
+ * Gmail through its MCP server (an approved plan, piece 1), as the
+ * person picked on a plan-mismatch card once the live check showed
  * Google asking before anything reads someone else's mail and refusing the
  * whole message for mail with a file: a rule's look tells only which
- * conversation got mail, and the crewmate reads it by that id; a file comes
+ * conversation got mail, and the helper reads it by that id; a file comes
  * from Gmail's own API until February 1, 2027.
  *
  * Google is the stand-in (`tests/helpers/googleStandIn.ts`, its MCP servers
@@ -49,7 +49,7 @@ async function signedIn(): Promise<GoogleWorld> {
   return world;
 }
 
-/** The words of the one span Gmail fences an answer or a summary in (INF-951). */
+/** The words of the one span Gmail fences an answer or a summary in. */
 function outside(text: string): string {
   const [span] = fencedSpans(text);
   if (!span) throw new Error(`Not fenced as data from outside: ${text.slice(0, 120)}`);
@@ -66,10 +66,10 @@ function told(look: { items: { summary: string }[] }): string[] {
 }
 
 describe("Gmail through its MCP server", () => {
-  // The captain's pick on INF-7017's plan-mismatch card: "Keep saving files through Gmail's own
+  // The person's pick on a plan-mismatch card: "Keep saving files through Gmail's own
   // interface until February 1, 2027, then stop", the day Google's terms stop an AI agent's
   // client reaching attached files.
-  it("saves a file until February 1, 2027, then refuses one without asking Gmail, saying the captain saves it from Gmail", async () => {
+  it("saves a file until February 1, 2027, then refuses one without asking Gmail, saying the person saves it from Gmail", async () => {
     const { google, clock, integrations } = await signedIn();
     const notes = Buffer.from("Shot list\nRoof, 6am\n", "utf8");
     const id = google.deliver({
@@ -99,8 +99,8 @@ describe("Gmail through its MCP server", () => {
     expect(google.seen).toHaveLength(asked);
   });
 
-  // INF-7012's approved plan: message_received reads Gmail's MCP server by polling
-  // search_threads; the captain's pick B on INF-7017's plan-mismatch card: "Look reads only which
+  // An approved plan: message_received reads Gmail's MCP server by polling
+  // search_threads; the person's pick B on a plan-mismatch card: "Look reads only which
   // conversations got mail; Google asks once, at the read".
   it("tells each conversation that gets mail in the inbox by its id alone, asking Google nothing, and starts again from now for another mailbox or a cursor from before Gmail's MCP server", async () => {
     const { google, clock, tasks, integrations } = await signedIn();
@@ -211,7 +211,7 @@ describe("Gmail through its MCP server", () => {
     });
   });
 
-  // The captain's start on INF-7250's finding 2: a rule for one sender's mail saves Gmail's own
+  // The person's start on an earlier task: a rule for one sender's mail saves Gmail's own
   // search words, which join the look's search, so only matching mail fires it and the look still
   // asks Google for ids alone.
   it("tells only conversations whose new mail matches a rule's search words, still asking Google for ids alone", async () => {
@@ -261,7 +261,7 @@ describe("Gmail through its MCP server", () => {
   const REFUSED =
     "Gmail search words for a rule are one line, with every quote, parenthesis and brace closed in order.";
 
-  // The care points on INF-7250's finding 2: the words travel inside the look's own search, so
+  // The care points on an earlier task: the words travel inside the look's own search, so
   // words that would close its group or leave a quote open are refused when the rule is saved.
   it("refuses saving a rule whose search words would leave the look's group, and saves one that stays inside", async () => {
     const { integrations, clock, db } = await signedIn();
@@ -293,7 +293,7 @@ describe("Gmail through its MCP server", () => {
     });
   });
 
-  // INF-7017's live check: in seconds since 1970 Gmail's before: holds its own second, as after:
+  // An earlier task's live check: in seconds since 1970 Gmail's before: holds its own second, as after:
   // does, so two looks that met at a second both told its mail.
   it("tells mail from the second where two looks meet once, by the later look", async () => {
     const { google, clock, integrations } = await signedIn();
@@ -322,7 +322,7 @@ describe("Gmail through its MCP server", () => {
     expect(told(next)).toEqual([`New mail in Gmail conversation ${google.mail.get(on)?.threadId}`]);
   });
 
-  // The captain's pick B on INF-7017's plan-mismatch card builds each conversation with new
+  // The person's pick B on a plan-mismatch card builds each conversation with new
   // mail as one event, and a rule drops an item id it already carried, so a reply must come
   // under an id of its own to fire again.
   it("fires a rule again for a reply in a conversation it already told, through the scheduler", async () => {
@@ -332,7 +332,7 @@ describe("Gmail through its MCP server", () => {
     const scheduler = new Scheduler({
       store,
       inbox,
-      notify: (wake, origin) => inbox.enqueue(FIRSTMATE_RECIPIENT, wake, undefined, origin),
+      notify: (wake, origin) => inbox.enqueue(GM_RECIPIENT, wake, undefined, origin),
       broadcastEvent: () => {},
       now: () => clock.now,
       events: {
@@ -361,7 +361,7 @@ describe("Gmail through its MCP server", () => {
     const thread = google.mail.get(first)?.threadId ?? "";
     await tick();
     await tick();
-    // The first mate handles the first run, so the reply needs a run of its
+    // The GM handles the first run, so the reply needs a run of its
     // own: while a run waits unsent, new mail joins it instead.
     const [rule] = store.list();
     if (!rule) throw new Error("No saved rule");
@@ -383,13 +383,13 @@ describe("Gmail through its MCP server", () => {
       expect(run.events?.map((event) => outside(event.summary))).toEqual([
         `New mail in Gmail conversation ${thread}`,
       ]);
-    const delivered = inbox.allFor(FIRSTMATE_RECIPIENT);
+    const delivered = inbox.allFor(GM_RECIPIENT);
     expect(delivered).toHaveLength(2);
     for (const wake of delivered) expect(renderWake(wake)).toContain(thread);
   });
 
-  // INF-7264: looking each minute spent Gmail's 5,000 requests a day before 8 AM, and the
-  // captain chose "Every 5 minutes, like Calendar".
+  // Looking each minute spent Gmail's 5,000 requests a day before 8 AM, and the
+  // person chose "Every 5 minutes, like Calendar".
   it("looks for new mail once every five minutes through the scheduler", async () => {
     const { google, integrations, clock, db } = await signedIn();
     const store = new ScheduleStore(db);
@@ -397,7 +397,7 @@ describe("Gmail through its MCP server", () => {
     const scheduler = new Scheduler({
       store,
       inbox,
-      notify: (wake, origin) => inbox.enqueue(FIRSTMATE_RECIPIENT, wake, undefined, origin),
+      notify: (wake, origin) => inbox.enqueue(GM_RECIPIENT, wake, undefined, origin),
       broadcastEvent: () => {},
       now: () => clock.now,
       events: {
@@ -426,7 +426,7 @@ describe("Gmail through its MCP server", () => {
     expect((lookedAt[1] ?? 0) - (lookedAt[0] ?? 0)).toBe(5);
   });
 
-  // INF-7264's spec: "Keep all Gmail checks together under about 3,000 a day, for example by
+  // An earlier task's spec: "Keep all Gmail checks together under about 3,000 a day, for example by
   // stretching the interval per automation", since each look spends the same daily allowance.
   it("shares the five-minute look among every rule listening for new mail", async () => {
     const { google, integrations, clock, db } = await signedIn();
@@ -435,7 +435,7 @@ describe("Gmail through its MCP server", () => {
     const scheduler = new Scheduler({
       store,
       inbox,
-      notify: (wake, origin) => inbox.enqueue(FIRSTMATE_RECIPIENT, wake, undefined, origin),
+      notify: (wake, origin) => inbox.enqueue(GM_RECIPIENT, wake, undefined, origin),
       broadcastEvent: () => {},
       now: () => clock.now,
       events: {
@@ -474,7 +474,7 @@ describe("Gmail through its MCP server", () => {
     const scheduler = new Scheduler({
       store,
       inbox,
-      notify: (wake, origin) => inbox.enqueue(FIRSTMATE_RECIPIENT, wake, undefined, origin),
+      notify: (wake, origin) => inbox.enqueue(GM_RECIPIENT, wake, undefined, origin),
       broadcastEvent: () => {},
       now: () => clock.now,
       events: {
@@ -502,8 +502,8 @@ describe("Gmail through its MCP server", () => {
     expect(searches() - before).toBe(4);
   });
 
-  // The captain's pick B on INF-7017's plan-mismatch card: a rule names only the conversation, and
-  // the crewmate reads it by that id.
+  // The person's pick B on a plan-mismatch card: a rule names only the conversation, and
+  // the helper reads it by that id.
   it("reads the conversation a rule named as its newest message in the inbox, listing the rest by id, sender and date", async () => {
     const { google, integrations } = await signedIn();
     const first = google.deliver(ARRIVING);
@@ -514,7 +514,7 @@ describe("Gmail through its MCP server", () => {
       text: "One more thing: the PO number is 7731.",
       threadId: thread,
     });
-    // The captain's own answer from Gmail joins the conversation but not the inbox.
+    // The person's own answer from Gmail joins the conversation but not the inbox.
     const answered = google.deliver({
       from: `Ada Park <${STAND_IN_ACCOUNT}>`,
       subject: `Re: ${ARRIVING.subject}`,
@@ -558,8 +558,8 @@ describe("Gmail through its MCP server", () => {
     expect(google.seen).toHaveLength(asked);
   });
 
-  // INF-9048: reading the mail a reply answers for its subject was a Gmail read Google asked the
-  // captain about, a second Gmail question for one send. A reply names its subject instead, and one
+  // Reading the mail a reply answers for its subject was a Gmail read Google asked the
+  // person about, a second Gmail question for one send. A reply names its subject instead, and one
   // without is refused before any card.
   it("refuses a reply with no subject before any card or Gmail call, saying where its subject comes from", async () => {
     const world = await signedIn();

@@ -3,7 +3,7 @@ import { inLanguage } from "./i18n/current.ts";
 import { SOURCE_LANGUAGE } from "./i18n/languages.ts";
 import * as m from "./i18n/messages.generated.ts";
 /**
- * The Claude client is the one the person installed (F14, captain lock
+ * The Claude client is the one the person installed (F14, person lock
  * 2026-09-20): the app ships no copy and downloads none. When the machine
  * has none, or one too old for the SDK, the account is not signed out - its
  * credential is fine - but it cannot serve, and the ONE sentence below is

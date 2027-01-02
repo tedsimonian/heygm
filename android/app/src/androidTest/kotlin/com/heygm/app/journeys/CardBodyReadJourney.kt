@@ -46,7 +46,7 @@ class CardBodyReadJourney : TalkJourney() {
         /** A body read whole within 1 s of its card coming to the stage; a missed one never came back in 2 minutes. */
         const val READ_MS = 10_000L
 
-        /** The two projects `raiseBatchSetupCard` proposes (tests/helpers/phoneCrewCards.ts), whose rows are checkboxes. */
+        /** The two projects `raiseBatchSetupCard` proposes (tests/helpers/phoneStudioCards.ts), whose rows are checkboxes. */
         val BATCH_PROJECTS = listOf("alpha-service", "beta-cli")
     }
 }

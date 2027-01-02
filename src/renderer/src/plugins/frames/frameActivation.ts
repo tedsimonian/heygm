@@ -1,7 +1,7 @@
 /**
  * A frame's click or key does not outlive its focus (docs/ui-plugins.md,
  * "Focus and the frames"). Chromium lets a frame's own script take focus
- * for about five seconds after the captain's last click or key inside it
+ * for about five seconds after the person's last click or key inside it
  * (its user activation, which FRAME_ALLOW counts), so a script that waits
  * for focus to leave could take it straight back from the main message or
  * from another frame.
@@ -25,10 +25,10 @@
  * in its very next task, before the spending reaches its frame, can still
  * win where the pointer never crossed the page: so for the activation's
  * lifespan after focus left a frame for another, focus that lands back in
- * it while no click or key of the captain's holds the page goes back to
+ * it while no click or key of the person's holds the page goes back to
  * the frame he moved to.
  *
- * The page's own reading of the captain's gesture survives the spending:
+ * The page's own reading of the person's gesture survives the spending:
  * `windowGesture` still counts it for as long as it would have lasted, so a
  * press that brings focus back from a frame is still his own press to the
  * window's own gates.
@@ -36,7 +36,7 @@
 
 import { giveFocusBack } from "./frameFocus";
 
-/** How long Chromium counts a click or key as the captain's (its transient activation's lifespan). */
+/** How long Chromium counts a click or key as the person's (its transient activation's lifespan). */
 const ACTIVATION_LIFESPAN_MS = 5_000;
 
 function pageActive(): boolean {
@@ -62,7 +62,7 @@ function spend(): void {
 }
 
 /**
- * Whether the captain's own click or key holds the window now: its page's
+ * Whether the person's own click or key holds the window now: its page's
  * user activation, or one the shell spent less than its lifespan ago. The
  * window's own gates read this, never `navigator.userActivation` alone.
  */
@@ -104,7 +104,7 @@ export function guardFrameActivation(): () => void {
     holder = null;
     spend();
   };
-  // The page's own move into a frame, or the captain's from the page.
+  // The page's own move into a frame, or the person's from the page.
   const blur = () => {
     holder = focusedFrame();
     if (holder !== null) left.delete(holder);
@@ -116,7 +116,7 @@ export function guardFrameActivation(): () => void {
     if (event.data?.type === "typing") return;
     const now = focusedFrame();
     if (now !== null && holder !== null && now !== holder && leftLately(now) && !pageActive()) {
-      // The frame the captain left took focus back with what was left of
+      // The frame the person left took focus back with what was left of
       // his click or key in it: it goes back to the frame he moved to.
       giveFocusBack(holder);
       return;

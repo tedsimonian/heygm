@@ -20,9 +20,9 @@ import {
 import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * INF-1279: verified folder work is done, not discarded, without changing
+ * Verified folder work is done, not discarded, without changing
  * pre-existing edits, staged work, stashes or an unpushed commit.
- * The first mate's judgment is scripted; its tool, task owner, saved record,
+ * The GM's judgment is scripted; its tool, task owner, saved record,
  * task list and git readings are real. No accounts or shared data are used.
  */
 test("verified folder work finishes through its owner and preserves the project", async () => {
@@ -109,7 +109,7 @@ test("verified folder work finishes through its owner and preserves the project"
   try {
     const { page, mockProvider } = launched;
     const detail = () => page.evaluate(() => window.heygm.tasks.detail("folderwork"));
-    // Idle and reported alone is not proof. The first mate must declare its verification.
+    // Idle and reported alone is not proof. The GM must declare its verification.
     await promptInput(page).fill(`${MISSING_FOLDER_PROOF_PROMPT}${task.title}`);
     await pressKey(promptInput(page), "Enter");
     await expect

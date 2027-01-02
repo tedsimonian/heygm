@@ -20,14 +20,14 @@ import { DIRECTION_HOLD_MARKER, directionHold, heldQuestions } from "./scenarios
 
 /**
  * Automatic follows "not while I am using it" in a standing direction
- * (INF-14679, piece 1 of INF-14670's plan, kept in directions by the
- * captain's answer on INF-16603's plan; docs/helper.md, "Which computer a
+ * (piece 1 of a plan, kept in directions by the
+ * person's answer on a plan; docs/work-mode.md, "Which computer a
  * new task starts on"): with only this computer and such a direction, the
  * computer question is asked about the one computer, with no time in it,
  * and a task its answer keeps off it for now waits whatever its room,
  * quoting the direction in its wait and on the computer's Settings ->
  * Devices row. The wait names
- * the computer as this computer, in lowercase mid-sentence (INF-16954).
+ * the computer as this computer, in lowercase mid-sentence.
  *
  * Real: the direction as the app stores it, the question as the app sends
  * it through the person's own model, the placement and every surface.
@@ -68,14 +68,14 @@ test.beforeEach(async () => {
       id: "d:ledger-not-in-use",
       scope: PROJECT_ID,
       text: DIRECTION,
-      origin: "captain-turn",
+      origin: "person-turn",
       revision: 1,
       retired: false,
       createdAt: now,
       updatedAt: now,
     },
     "publish",
-    "The captain's words.",
+    "The person's words.",
   );
   knowledge.close();
   launched = await launchApp({

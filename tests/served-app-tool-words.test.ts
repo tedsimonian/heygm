@@ -13,22 +13,18 @@ import {
   withSeatWords,
 } from "../src/core/axi/appToolWords";
 import { browserCommands, browserRules } from "../src/core/axi/browserCommands";
-import { claudeCrewmateTools } from "../src/core/claude/claudeTaskTools";
+import { claudeHelperTools } from "../src/core/claude/claudeTaskTools";
 import { mergeWriteRefusal } from "../src/core/forge/apiWriteGuard";
 import { renderBriefKnowledge } from "../src/core/knowledge/context";
-import { crewmateAnswerAsk } from "../src/core/orchestrator/answerDelivery";
-import { captainWordsCards } from "../src/core/orchestrator/captainOverrides";
-import { threadAppCardPreamble, threadSteerPreamble } from "../src/core/orchestrator/captainWakes";
+import { helperAnswerAsk } from "../src/core/orchestrator/answerDelivery";
 import { standingWithoutWrite } from "../src/core/orchestrator/cardYeses";
 import { REBUILD_WORDS } from "../src/core/orchestrator/changeRebuild";
-import { foldRecoveryText } from "../src/core/orchestrator/crewFolds";
-import { waitingReplyNote } from "../src/core/orchestrator/crewmateCardChecks";
+import { BATCH_SENT_BACK_WORDS } from "../src/core/orchestrator/deliveryWakes";
+import { waitingReplyNote } from "../src/core/orchestrator/helperCardChecks";
 import {
   notYourProgramRefusal,
   programStartedAnswer,
-} from "../src/core/orchestrator/crewmatePrograms";
-import { crewmateRestartText } from "../src/core/orchestrator/crewSession";
-import { BATCH_SENT_BACK_WORDS } from "../src/core/orchestrator/deliveryWakes";
+} from "../src/core/orchestrator/helperPrograms";
 import { idleNoteNudgeText, idleThreadNudgeText } from "../src/core/orchestrator/idleWakes";
 import {
   renderAnswerBasisSection,
@@ -48,42 +44,46 @@ import {
   coveredOutsideLeftOutStep,
 } from "../src/core/orchestrator/mergeAuthorization";
 import { mergeCardAnswer } from "../src/core/orchestrator/mergeCardSteps";
+import { personWordsCards } from "../src/core/orchestrator/personOverrides";
+import { threadAppCardPreamble, threadSteerPreamble } from "../src/core/orchestrator/personWakes";
 import { renderPlanCritiqueBrief } from "../src/core/orchestrator/planCritiqueWords";
 import { unknownWaitRefusal, wholeAsksReceipt } from "../src/core/orchestrator/reportIntake";
 import { reviewCardRules } from "../src/core/orchestrator/reportWakes";
 import { foldStandingWords, restartStandingWords } from "../src/core/orchestrator/restartStanding";
 import { renderSideEffectSection } from "../src/core/orchestrator/sideEffectBrief";
+import { foldRecoveryText } from "../src/core/orchestrator/studioFolds";
+import { helperRestartText } from "../src/core/orchestrator/studioSession";
 import { guidanceMarkWords, renderWake, type WakeFacts } from "../src/core/orchestrator/wakes";
 import { seedWorkspaceSkills } from "../src/core/personal/workspaceSkills";
-import { crewmateToolsFor } from "../src/core/pi/crewmateTaskTools";
-import { createCrewmateTools } from "../src/core/pi/crewmateTools";
+import { helperToolsFor } from "../src/core/pi/helperTaskTools";
+import { createHelperTools } from "../src/core/pi/helperTools";
 import { renderCaptureText, renderPlaceText } from "../src/core/pi/panelTools";
 import {
-  buildCrewmateSystemPrompt,
-  buildFirstmateSystemPrompt,
-  type CrewmateBackend,
-  type CrewmateComputers,
-  type CrewmateProcedureFacts,
+  buildGmSystemPrompt,
+  buildHelperSystemPrompt,
+  type HelperBackend,
+  type HelperComputers,
+  type HelperProcedureFacts,
 } from "../src/core/pi/piResources";
 import { rigorSafety } from "../src/core/prompts/validationResources";
 import { BUILTIN_RUNBOOK_ORDER, Runbooks } from "../src/core/runbooks/runbooks";
 import { CHANGE_RECOVERY, changeRecoveryCheck } from "../src/core/session/workRecovery";
 import { deliveredAsk } from "../src/core/tasks/reportEntry";
 import { seedTask } from "../src/core/tasks/seedTask";
-import type { AlreadyAllowed } from "../src/shared/captainAllowances";
 import type { WorkInvokeChannel } from "../src/shared/ipc";
 import { emptyValidation } from "../src/shared/liveValidation";
+import type { AlreadyAllowed } from "../src/shared/personAllowances";
 import { setup as cardServiceSetup } from "./helpers/cardServiceHarness";
-import { crewmateToolDelegate } from "./helpers/crewmateToolDelegate";
+import { helperToolDelegate } from "./helpers/helperToolDelegate";
 
 /**
- * INF-9584 part 3 (`served-words`): every served mention of a bridged crewmate
+ * An earlier task (`served-words`): every served mention of a bridged helper
  * app tool goes through one words helper (`src/core/axi/appToolWords.ts`).
  *
  * When rendered in `"commands"` mode, no bare bridged snake_case tool name may
- * appear in any crewmate served surface (prompts, tool descriptions/parameters,
+ * appear in any helper served surface (prompts, tool descriptions/parameters,
  * runbooks, skills, briefs, wakes, or refusals). When rendered in `"tools"`
- * mode, the helper names the tools as today, and first mate text stays on tools.
+ * mode, the helper names the tools as today, and GM text stays on tools.
  */
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -91,10 +91,10 @@ const RUNBOOKS_DIR = join(ROOT, "resources", "runbooks");
 
 const BARE_TOOL_RE = new RegExp(`\\b(${DISTINCTIVE_BRIDGED_APP_TOOLS.join("|")})\\b`, "g");
 const PLAIN_TOOL_MENTION_RE =
-  /`(report|tasks|reply|knowledge)`|\bthe (report|tasks|reply|knowledge) (?:tool|query)\b|(?<!-axi )\b([Rr]eport)(?:'s\s+(?:waits_on|validation|responses|check_back|waiting_on_captain|needs_firstmate|finished)|\.(?:validation|responses|waits_on|check_back|waiting_on_captain|needs_firstmate)|\s+(?:to the GM\s+)?(?:with\s+)?(?:finished(?!\s+work\b)|waiting_on_captain|needs_firstmate|check_back|waits_on))|(?<!-axi )\bwith (tasks|reply)\b/g;
+  /`(report|tasks|reply|knowledge)`|\bthe (report|tasks|reply|knowledge) (?:tool|query)\b|(?<!-axi )\b([Rr]eport)(?:'s\s+(?:waits_on|validation|responses|check_back|waiting_on_person|needs_gm|finished)|\.(?:validation|responses|waits_on|check_back|waiting_on_person|needs_gm)|\s+(?:to the GM\s+)?(?:with\s+)?(?:finished(?!\s+work\b)|waiting_on_person|needs_gm|check_back|waits_on))|(?<!-axi )\bwith (tasks|reply)\b/g;
 
-const RUNTIMES: (CrewmateBackend | undefined)[] = [undefined, "pi", "claude", "antigravity"];
-const KINDS: (CrewmateProcedureFacts | undefined)[] = [
+const RUNTIMES: (HelperBackend | undefined)[] = [undefined, "pi", "claude", "antigravity"];
+const KINDS: (HelperProcedureFacts | undefined)[] = [
   undefined,
   { delivery: "direct-pr", rigor: "standard" },
   { delivery: "direct-pr", rigor: "reviewed" },
@@ -106,17 +106,17 @@ const KINDS: (CrewmateProcedureFacts | undefined)[] = [
   { delivery: "none", rigor: "none" },
 ];
 
-const COMPUTERS: CrewmateComputers = {
+const COMPUTERS: HelperComputers = {
   here: "Work Mac",
   workers: [{ name: "Work Mac", ssh: true }],
   files: true,
 };
 
-const CREWMATE_WAKES: WakeFacts[] = [
+const HELPER_WAKES: WakeFacts[] = [
   {
     kind: "program-bound",
-    to: "crewmate",
-    key: "INF-99",
+    to: "helper",
+    key: "HGM-99",
     task: { id: "t1", title: "Audit files" },
     calls: 10,
     bound: 10,
@@ -160,26 +160,26 @@ const CREWMATE_WAKES: WakeFacts[] = [
   },
   {
     kind: "dependency-closed",
-    dependency: { key: "INF-7", title: "Audit files", program: true },
+    dependency: { key: "HGM-7", title: "Audit files", program: true },
     closed: "done",
     wait: "blocks",
   },
   {
     kind: "dependency-closed",
-    dependency: { key: "INF-7", title: "Audit files", program: true },
+    dependency: { key: "HGM-7", title: "Audit files", program: true },
     closed: "dropped",
     wait: "blocks",
   },
   {
     kind: "base-closed-unmerged",
-    base: { key: "INF-8", title: "Base work", head: "0123456789abcdef" },
+    base: { key: "HGM-8", title: "Base work", head: "0123456789abcdef" },
     closed: "dropped",
   },
 ];
 
 /** Every branch of the held-batch repair's refusal: a fix or a member, whose approval ended or whose combine failed, yours or another task's. */
 const BATCH_REPAIR_REFUSED: WakeFacts[] = [
-  ...[undefined, "INF-42"].map(
+  ...[undefined, "HGM-42"].map(
     (other): WakeFacts => ({
       kind: "batch-repair-refused",
       role: "fix",
@@ -190,7 +190,7 @@ const BATCH_REPAIR_REFUSED: WakeFacts[] = [
     }),
   ),
   ...(["approval", "combine"] as const).flatMap((cause) =>
-    [undefined, "INF-42"].map(
+    [undefined, "HGM-42"].map(
       (other): WakeFacts => ({
         kind: "batch-repair-refused",
         role: "member",
@@ -209,14 +209,14 @@ type Surface = { name: string; text: string };
 /** More names than a refusal lists inline (`REFUSAL_LIST_CAP`), so it names the read for the rest. */
 const LISTED_PAST_CAP = Array.from({ length: 12 }, (_, at) => `pin-q${at}`);
 
-/** The refusal a crewmate's close of an unknown card gets, read from the card service itself. */
+/** The refusal a helper's close of an unknown card gets, read from the card service itself. */
 function unknownCloseCardWords(): string {
   const { tasks, make } = cardServiceSetup();
   seedTask(tasks, { id: "t1", title: "Fix the pin", status: "running" });
   const cards = make();
   try {
     for (const id of LISTED_PAST_CAP)
-      cards.emitCrewmateCard(
+      cards.emitHelperCard(
         "t1",
         {
           id,
@@ -229,7 +229,7 @@ function unknownCloseCardWords(): string {
         },
         "m",
       );
-    cards.close("card-missing", { kind: "crewmate", taskId: "t1" });
+    cards.close("card-missing", { kind: "helper", taskId: "t1" });
   } catch (refused) {
     const words = (refused as Error).message;
     // A refusal listing every card inline names no read, so it would prove nothing here.
@@ -241,20 +241,20 @@ function unknownCloseCardWords(): string {
   throw new Error("closing an unknown card was not refused");
 }
 
-/** The refusal a crewmate's new card carrying a reply gets while the captain's reply under another card waits, read from the card service itself. */
+/** The refusal a helper's new card carrying a reply gets while the person's reply under another card waits, read from the card service itself. */
 function waitingReplyEmitWords(): string {
   const { tasks, make } = cardServiceSetup();
   seedTask(tasks, { id: "t1", title: "Fix the pin", status: "idle" });
   const cards = make();
   try {
-    const first = cards.emitCrewmateCard(
+    const first = cards.emitHelperCard(
       "t1",
       { title: "The pin moved", body: "<p>It moved.</p>", actions: [] },
       "m",
     );
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
-    cards.addMessage(first, "captain", "Why did it move?");
-    cards.emitCrewmateCard(
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
+    cards.addMessage(first, "person", "Why did it move?");
+    cards.emitHelperCard(
       "t1",
       {
         id: "pin-answer",
@@ -276,14 +276,14 @@ function waitingReplyEmitWords(): string {
 /**
  * The refusals a revision of someone else's card gets when only its thread
  * takes words: the card has closed, or a choice on it carries an effect. Read
- * from the card service itself; the first mate and crewmates both meet them.
+ * from the card service itself; the GM and helpers both meet them.
  */
 function contributionRefusalWords(): string[] {
   const { tasks, make } = cardServiceSetup();
   seedTask(tasks, { id: "t1", title: "Fix the pin", status: "idle" });
   seedTask(tasks, { id: "t2", title: "Fix the footer", status: "idle" });
   const cards = make();
-  const other = { actor: "crewmate", taskId: "t2" } as const;
+  const other = { actor: "helper", taskId: "t2" } as const;
   const words = { title: "Pins", body: "<p>Pins.</p>", actions: [] };
   const refusal = (mutation: ReturnType<typeof cards.contribute>) => {
     if (mutation.effect !== "refused" || !mutation.refusal)
@@ -292,12 +292,12 @@ function contributionRefusalWords(): string[] {
   };
   try {
     const card = (actions: { id: string; label: string; effect?: unknown }[]) => {
-      const id = cards.emitCrewmateCard(
+      const id = cards.emitHelperCard(
         "t1",
         { title: "The pin moved", body: "<p>It moved.</p>", actions } as never,
         "m",
       );
-      cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+      cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
       return id;
     };
     const opened = card([
@@ -312,7 +312,7 @@ function contributionRefusalWords(): string[] {
     );
     const closing = card([]);
     const revision = cards.cardRead(closing)?.revision;
-    cards.close(closing, { kind: "crewmate", taskId: "t1" }, "answered elsewhere");
+    cards.close(closing, { kind: "helper", taskId: "t1" }, "answered elsewhere");
     const closed = refusal(
       cards.contribute(other, { ...words, id: closing }, { expectedRevision: revision }),
     );
@@ -322,19 +322,19 @@ function contributionRefusalWords(): string[] {
   }
 }
 
-/** The refusal the first mate's close of a crewmate's card gets, read from the card service itself. */
+/** The refusal the GM's close of a helper's card gets, read from the card service itself. */
 function notYoursCloseWords(): string {
   const { tasks, make } = cardServiceSetup();
   seedTask(tasks, { id: "t1", title: "Fix the pin", status: "idle" });
   const cards = make();
   try {
-    const id = cards.emitCrewmateCard(
+    const id = cards.emitHelperCard(
       "t1",
       { title: "The pin moved", body: "<p>It moved.</p>", actions: [] },
       "m",
     );
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
-    cards.close(id, { kind: "firstmate" });
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
+    cards.close(id, { kind: "gm" });
   } catch (refused) {
     return (refused as Error).message;
   } finally {
@@ -354,22 +354,22 @@ function planCritiqueBriefWords(): string {
         thread: [],
         card: { file: "plan.html" },
         plannerReport: "The plan is up.",
-        plannerKey: "INF-7",
+        plannerKey: "HGM-7",
       }),
     ),
   );
 }
 
-/** The mark a report's needs_firstmate carries when it arrives cut. */
-const CUT_ASK_MARK = () => deliveredAsk("x".repeat(5000), "needs_firstmate", "INF-1").delivered;
+/** The mark a report's needs_gm carries when it arrives cut. */
+const CUT_ASK_MARK = () => deliveredAsk("x".repeat(5000), "needs_gm", "HGM-1").delivered;
 
-/** A host whose task has a captain's reply waiting on its author, for the note a held completion card adds. */
+/** A host whose task has a person's reply waiting on its author, for the note a held completion card adds. */
 const THREAD_ANSWER_HOST = {
   cards: { threadAwaitingAuthor: () => true },
 } as unknown as Parameters<typeof waitingReplyNote>[0];
 
 /**
- * What the captain already allowed, as a crewmate reads it: the standing
+ * What the person already allowed, as a helper reads it: the standing
  * override (with holds it passes, and with only its standing words once the
  * count holds were retired) beside a kept yes.
  */
@@ -389,7 +389,7 @@ const ALLOWED: AlreadyAllowed[] = [
   { override: { ...STANDING, holds: [] }, allowances: [] },
 ];
 
-/** Each way a crewmate reads its Already allowed list, its standing override and the kept write's hold. */
+/** Each way a helper reads its Already allowed list, its standing override and the kept write's hold. */
 function allowedSurfaces(): Surface[] {
   return [
     ...ALLOWED.flatMap((allowed, at) => [
@@ -398,7 +398,7 @@ function allowedSurfaces(): Surface[] {
         text: renderWake({
           facts: {
             kind: "task-allowed-changed",
-            task: { id: "t1", key: "INF-1", title: "Fix the sign-in check" },
+            task: { id: "t1", key: "HGM-1", title: "Fix the sign-in check" },
             allowed,
           },
         }),
@@ -410,7 +410,7 @@ function allowedSurfaces(): Surface[] {
               text: renderWake({
                 facts: {
                   kind: "task-override-changed",
-                  task: { id: "t1", key: "INF-1", title: "Fix the sign-in check" },
+                  task: { id: "t1", key: "HGM-1", title: "Fix the sign-in check" },
                   override: allowed.override,
                 },
               }),
@@ -424,14 +424,14 @@ function allowedSurfaces(): Surface[] {
   ];
 }
 
-async function collectCrewmateSurfaces(): Promise<Surface[]> {
+async function collectHelperSurfaces(): Promise<Surface[]> {
   const surfaces: Surface[] = [];
 
   for (const runtime of RUNTIMES) {
     for (const kind of KINDS) {
       surfaces.push({
         name: `helper prompt (${runtime ?? "unplaced"}, ${kind ? `${kind.delivery}/${kind.rigor}` : "unknown"})`,
-        text: buildCrewmateSystemPrompt(
+        text: buildHelperSystemPrompt(
           runtime,
           "/tmp/evidence",
           "/tmp/card-bodies",
@@ -450,7 +450,7 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
     }
   }
 
-  for (const tool of crewmateToolsFor()) {
+  for (const tool of helperToolsFor()) {
     if (!isBridgedAppTool(tool.name)) continue;
     surfaces.push({ name: `helper tool ${tool.name} description`, text: tool.description });
     surfaces.push({
@@ -460,8 +460,8 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
   }
 
   // Also scan the bound Pi and Claude tools that sessions actually serve to models.
-  const delegate = crewmateToolDelegate();
-  for (const tool of createCrewmateTools(delegate)) {
+  const delegate = helperToolDelegate();
+  for (const tool of createHelperTools(delegate)) {
     if (!isBridgedAppTool(tool.name)) continue;
     surfaces.push({ name: `bound Pi tool ${tool.name} description`, text: tool.description });
     surfaces.push({
@@ -469,7 +469,7 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
       text: JSON.stringify(tool.parameters),
     });
   }
-  for (const tool of claudeCrewmateTools(delegate)) {
+  for (const tool of claudeHelperTools(delegate)) {
     if (!isBridgedAppTool(tool.name)) continue;
     surfaces.push({ name: `bound Claude tool ${tool.name} description`, text: tool.description });
     surfaces.push({
@@ -529,8 +529,8 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
       backend: "pi" as const,
     },
   ]) {
-    const served = runbooks.crew(facts);
-    surfaces.push({ name: `runbook crew text (${JSON.stringify(facts)})`, text: served.text });
+    const served = runbooks.studio(facts);
+    surfaces.push({ name: `runbook studio text (${JSON.stringify(facts)})`, text: served.text });
     for (const skill of served.skills) {
       for (const [file, base64] of Object.entries(skill.files)) {
         if (!file.endsWith(".md")) continue;
@@ -604,10 +604,10 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
       },
     }),
   });
-  const basis = { key: "INF-5", title: "Plan the pin" };
+  const basis = { key: "HGM-5", title: "Plan the pin" };
   surfaces.push({
     name: "renderReviewedPlanSection",
-    text: renderReviewedPlanSection("INF-6", basis),
+    text: renderReviewedPlanSection("HGM-6", basis),
   });
   surfaces.push({
     name: "renderAnswerBasisSection",
@@ -631,7 +631,7 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
     why: "The pin moves.",
     filedBy: "helper 1",
     originTitle: "Audit the pins",
-    originKey: "INF-5",
+    originKey: "HGM-5",
   };
   surfaces.push({
     name: "renderFollowupBrief",
@@ -644,7 +644,7 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
     ),
   });
 
-  for (const facts of CREWMATE_WAKES) {
+  for (const facts of HELPER_WAKES) {
     surfaces.push({ name: `wake ${facts.kind}`, text: renderWake({ facts }) });
   }
   for (const facts of BATCH_REPAIR_REFUSED) {
@@ -674,15 +674,15 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
   });
   surfaces.push({
     name: "renderProgramPartSection",
-    text: renderProgramPartSection({ key: "INF-1", title: "Program" }),
+    text: renderProgramPartSection({ key: "HGM-1", title: "Program" }),
   });
   surfaces.push({
     name: "renderSideEffectSection",
     text: renderSideEffectSection([], "merge"),
   });
   surfaces.push({
-    name: "crewmateRestartText",
-    text: crewmateRestartText({ restart: { from: "pi", changed: "context" }, taskKey: "INF-1" }),
+    name: "helperRestartText",
+    text: helperRestartText({ restart: { from: "pi", changed: "context" }, taskKey: "HGM-1" }),
   });
   surfaces.push({ name: "rigorSafety", text: rigorSafety() });
   surfaces.push({ name: "reviewCardRules", text: reviewCardRules() });
@@ -691,27 +691,27 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
     name: "foldRecoveryText",
     text: foldRecoveryText({
       told: "folded",
-      taskKey: "INF-1",
+      taskKey: "HGM-1",
       plan: {
         saved: { items: [{ label: "Step", short: "Step", state: "current", since: 0 }], at: 0 },
         now: 1000,
       },
     }),
   });
-  surfaces.push({ name: "programStartedAnswer", text: programStartedAnswer("INF-2", "Audit") });
-  surfaces.push({ name: "notYourProgramRefusal", text: notYourProgramRefusal("INF-3") });
-  surfaces.push({ name: "unknownWaitRefusal", text: unknownWaitRefusal("INF-404") });
+  surfaces.push({ name: "programStartedAnswer", text: programStartedAnswer("HGM-2", "Audit") });
+  surfaces.push({ name: "notYourProgramRefusal", text: notYourProgramRefusal("HGM-3") });
+  surfaces.push({ name: "unknownWaitRefusal", text: unknownWaitRefusal("HGM-404") });
   surfaces.push({
     name: "wholeAsksReceipt",
     text:
       wholeAsksReceipt(
-        { needsFirstmate: "Merge it.", waitReason: "A sign-in.", waitingFor: "The checks." },
-        "INF-1",
+        { needsGm: "Merge it.", waitReason: "A sign-in.", waitingFor: "The checks." },
+        "HGM-1",
       ) ?? "",
   });
-  const captainCards = captainWordsCards("INF-1", LISTED_PAST_CAP);
-  expect(captainCards).toContain("for the rest");
-  surfaces.push({ name: "captainWordsCards", text: captainCards });
+  const personCards = personWordsCards("HGM-1", LISTED_PAST_CAP);
+  expect(personCards).toContain("for the rest");
+  surfaces.push({ name: "personWordsCards", text: personCards });
   surfaces.push({ name: "unknownCloseCardRefusal (helper)", text: unknownCloseCardWords() });
   surfaces.push({ name: "emit_card waiting-reply refusal", text: waitingReplyEmitWords() });
   surfaces.push({ name: "waitingReplyNote", text: waitingReplyNote(THREAD_ANSWER_HOST, "t1") });
@@ -761,7 +761,7 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
     surfaces.push({ name: `browserCommands.${cmdName}`, text: cmd.description });
   }
   surfaces.push({ name: "mergeWriteRefusal", text: mergeWriteRefusal() });
-  surfaces.push({ name: "crewmateAnswerAsk", text: crewmateAnswerAsk() });
+  surfaces.push({ name: "helperAnswerAsk", text: helperAnswerAsk() });
   surfaces.push({ name: "standingWithoutWrite", text: standingWithoutWrite() });
   surfaces.push(...allowedSurfaces());
   surfaces.push({ name: "coveredBatchStep", text: coveredBatchStep() });
@@ -809,9 +809,9 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
   return surfaces;
 }
 
-describe("served crewmate text names app tools through one helper (INF-9584 part 3)", () => {
-  it("refuses any bare bridged tool name in crewmate served text when commands mode is active", async () => {
-    const surfaces = await withAppToolWords("commands", () => collectCrewmateSurfaces());
+describe("served helper text names app tools through one helper", () => {
+  it("refuses any bare bridged tool name in helper served text when commands mode is active", async () => {
+    const surfaces = await withAppToolWords("commands", () => collectHelperSurfaces());
     const leaks: string[] = [];
     for (const { name, text } of surfaces) {
       expect(typeof text, `${name} should produce a string`).toBe("string");
@@ -856,7 +856,7 @@ describe("served crewmate text names app tools through one helper (INF-9584 part
     expect(renderKeptAppToolMentions(kept, "tools")).toBe(tools);
   });
 
-  it("names reply and tasks as the crewmate's commands in the thread-answer texts, the plan critique brief and the cut mark", () => {
+  it("names reply and tasks as the helper's commands in the thread-answer texts, the plan critique brief and the cut mark", () => {
     const read = () => ({
       emit: waitingReplyEmitWords(),
       note: waitingReplyNote(THREAD_ANSWER_HOST, "t1"),
@@ -872,7 +872,7 @@ describe("served crewmate text names app tools through one helper (INF-9584 part
     expect(commands.preamble).toContain("with heygm-card-axi reply(card_id, text) - prose only");
     expect(commands.critique).toContain("read with heygm-task-axi tasks by that key");
     expect(commands.mark).toContain(
-      "the whole is on this report: heygm-task-axi tasks key INF-1 field reports]",
+      "the whole is on this report: heygm-task-axi tasks key HGM-1 field reports]",
     );
 
     const tools = withAppToolWords("tools", read);
@@ -880,17 +880,17 @@ describe("served crewmate text names app tools through one helper (INF-9584 part
     expect(tools.note).toContain("answer it now with reply, in one line");
     expect(tools.preamble).toContain("with reply(card_id, text) - prose only");
     expect(tools.critique).toContain("read with tasks by that key");
-    expect(tools.mark).toContain("the whole is on this report: tasks key INF-1 field reports]");
+    expect(tools.mark).toContain("the whole is on this report: tasks key HGM-1 field reports]");
   });
 
-  it("names the first mate's own commands in the texts it reads too: the close and contribution refusals and the cut mark", () => {
+  it("names the GM's own commands in the texts it reads too: the close and contribution refusals and the cut mark", () => {
     const read = () => [notYoursCloseWords(), ...contributionRefusalWords(), CUT_ASK_MARK()];
     const seat = withSeatWords(() => true, read);
     const [close, , , mark] = seat;
     expect(close).toContain(
       "write on its thread with heygm-card-axi emit under its full id carrying a reply alone",
     );
-    expect(mark).toContain("heygm-task-axi tasks key INF-1 field reports]");
+    expect(mark).toContain("heygm-task-axi tasks key HGM-1 field reports]");
     for (const text of seat) {
       expect([...text.matchAll(BARE_TOOL_RE)].map((match) => match[1])).toEqual([]);
       expect([...text.matchAll(PLAIN_TOOL_MENTION_RE)].map((match) => match[0])).toEqual([]);
@@ -900,8 +900,8 @@ describe("served crewmate text names app tools through one helper (INF-9584 part
     expect(toolsClose).toContain("write on its thread with emit_card under its full id");
   });
 
-  it("preserves tool names in tools mode and leaves first mate prompts on tools", async () => {
-    const toolSurfaces = await withAppToolWords("tools", () => collectCrewmateSurfaces());
+  it("preserves tool names in tools mode and leaves GM prompts on tools", async () => {
+    const toolSurfaces = await withAppToolWords("tools", () => collectHelperSurfaces());
     const joined = toolSurfaces.map((surface) => surface.text).join("\n");
     expect(joined).toContain("emit_card");
     expect(joined).toContain("check_change");
@@ -909,10 +909,10 @@ describe("served crewmate text names app tools through one helper (INF-9584 part
     expect(joined).toContain("note_progress");
     expect(joined).toContain("lint_panel");
 
-    // First mate keeps its tools whole even if commands mode is active.
-    const fmTools = buildFirstmateSystemPrompt("pi");
-    const fmUnderCommands = withAppToolWords("commands", () => buildFirstmateSystemPrompt("pi"));
-    expect(fmUnderCommands).toBe(fmTools);
-    expect(fmUnderCommands).toContain("emit_card");
+    // GM keeps its tools whole even if commands mode is active.
+    const gmTools = buildGmSystemPrompt("pi");
+    const gmUnderCommands = withAppToolWords("commands", () => buildGmSystemPrompt("pi"));
+    expect(gmUnderCommands).toBe(gmTools);
+    expect(gmUnderCommands).toContain("emit_card");
   });
 });

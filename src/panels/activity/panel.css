@@ -97,7 +97,7 @@
   background: var(--danger);
 }
 .dot.you {
-  background: var(--captain);
+  background: var(--person);
 }
 .time {
   color: var(--fg-3);

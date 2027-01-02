@@ -17,15 +17,15 @@ import { settingsSection } from "./settings";
 import { runFromSearch } from "./windowKeys";
 
 /**
- * INF-11679's captain words - adding a model "is the consent for it to be
- * used already" - and INF-11957's captain choice to cap the Use history lines
+ * An earlier task's person words - adding a model "is the consent for it to be
+ * used already" - and an earlier task's person choice to cap the Use history lines
  * such uses make (docs/secrets.md, "History"): a person who added Exa with
  * their own key sees the newest ten searches one by one in Secrets → Use
  * history and the older ones counted on one line a day; once a hundred wait,
  * the journal folds them on disk, and a restart reads the same history. Exa is
  * a local stand-in answering in its API's documented shape; Secrets is the
  * harness's disposable custody.
- * INF-14489: a recovery backup saved before the fold, restored on this
+ * A recovery backup saved before the fold, restored on this
  * computer, listed the searches it held whole again as recovered history
  * beside the counted line that counts them; it adds none of them.
  */
@@ -64,7 +64,7 @@ async function exaStandIn(): Promise<string> {
   return `http://127.0.0.1:${(server.address() as AddressInfo).port}/search`;
 }
 
-/** Searches Exa `count` times with the added key, numbered from `from`, as a crewmate's searches do. */
+/** Searches Exa `count` times with the added key, numbered from `from`, as a helper's searches do. */
 async function search(app: LaunchedApp, from: number, count: number): Promise<void> {
   const ended = await app.app.evaluate(
     (_electron, { from, count }) =>

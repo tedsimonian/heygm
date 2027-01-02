@@ -68,7 +68,7 @@ export type Authority = {
   devices: ApprovalDevice[];
   /**
    * The secrets set to Always allowed (docs/secrets.md, "Always allowed"):
-   * any crew run or brokered use naming only these runs with no card, unless
+   * any studio run or brokered use naming only these runs with no card, unless
    * a saved Never covers it. A list beside the rules, never an Allow rule
    * without an operation, which an older build's check refuses so that its
    * whole store would read as tampered; an older build keeps this list inside
@@ -80,7 +80,7 @@ export type Authority = {
 
 /**
  * `allowedBy` names why a use is allowed with no card when it is a typed fact
- * the crew is told: every secret it names is set to Always allowed.
+ * the studio is told: every secret it names is set to Always allowed.
  */
 export type Evaluation = { effect: RuleEffect; matched: string[]; allowedBy?: "setting" };
 
@@ -95,7 +95,7 @@ const pendingWrites = new Set<string>();
  * The authority record (docs/secrets.md, "Protected rules"). Its check is
  * keyed by custody and its head - revision and digest - lives in custody too,
  * so an agent-written file, an edited one or an older valid one is refused:
- * rules then answer `tampered` and every use is unavailable until the captain
+ * rules then answer `tampered` and every use is unavailable until the person
  * restores a backup or starts over, each under fresh authentication (owned by
  * ProtectedSecrets). Saving writes the next record, moves the head, then
  * renames, so an interruption leaves one record that matches the head.
@@ -175,7 +175,7 @@ export class ProtectedAuthority {
   }
 
   /**
-   * What the captain approves before a save: the digest of the next revision.
+   * What the person approves before a save: the digest of the next revision.
    * A change that names no `alwaysAllowed` keeps the current list, so a rule or
    * device change never drops a key's setting.
    */

@@ -67,7 +67,7 @@ export type HomeQuota = {
   /** Every model the quota catalog carries: provider-wide, served-aware. */
   catalogModels: () => QuotaCatalogModel[];
   /**
-   * A plan-window reading a Claude client pushed - a crewmate's, the
+   * A plan-window reading a Claude client pushed - a helper's, the
    * classifier's or the seat's - recorded for the account's quota.
    */
   recordClaudeRateLimit: (accountId: string, reading: ClaudeRateLimit) => void;
@@ -109,7 +109,7 @@ export type HomeQuota = {
    */
   readerChanged: (accountId: string) => void;
   /**
-   * The first mate's one-line allowance digest (`allowanceLine`): the
+   * The GM's one-line allowance digest (`allowanceLine`): the
    * home's own accounts, then each computer that runs work's, as the
    * computer port reads them (`allowanceOfComputers`).
    */
@@ -168,7 +168,7 @@ export function startHomeQuota(options: {
   auth: PiAuthService;
   /** Each new snapshot, once read. */
   broadcast: (snapshot: QuotaSnapshotView) => void;
-  /** The first mate's allowance reader offers, as the home keeps them (`SettingsStore.allowanceReaderOffers`). */
+  /** The GM's allowance reader offers, as the home keeps them (`SettingsStore.allowanceReaderOffers`). */
   allowanceReaderOffers?: () => AllowanceReaderOffers;
   /** Times what each reading sets off on landing, for the freeze recorder. */
   step?: StepRunner;
@@ -459,8 +459,8 @@ export function startHomeQuota(options: {
     broadcast: options.broadcast,
     ...(options.step ? { step: options.step } : {}),
   });
-  // The captain's Try again on a spent allowance ends the vault's hold and
-  // the refused readings laid over its meter together, so the seat, the crew
+  // The person's Try again on a spent allowance ends the vault's hold and
+  // the refused readings laid over its meter together, so the seat, the studio
   // and the meter never read two answers. Every other way a hold ends keeps
   // its own way with the readings: a reset ends them at their own reset, a
   // reading with more left ends them, credits serve past them, and another
@@ -567,11 +567,11 @@ export function startHomeQuota(options: {
 }
 
 /**
- * When the first mate offers an account's allowance reader, on the line that
- * shows the account: a refusal turn reaches the first mate as a bare report
+ * When the GM offers an account's allowance reader, on the line that
+ * shows the account: a refusal turn reaches the GM as a bare report
  * that opens no app_state, so the catalog line alone would go unread there.
  */
-// i18n-exempt: the first mate's context, read by its model, never shown as is.
+// i18n-exempt: the GM's context, read by its model, never shown as is.
 export const READER_OFFER_WHEN =
   "offer a reader for it once, on a card, when this line shows it refused for its limit or the user asks about limits, allowance or routing; once its reader offer is offered, started or declined, offer again only when the user asks for a reader, with no button or draft inviting the ask; app_state with area intelligence lists the allowance-reader-offer action, whose line says how to offer and keep it";
 
@@ -579,10 +579,10 @@ export type { AllowanceAt } from "./allowanceAt";
 export { type CustomTokenConnection, customTokenConnectionsWithoutReader } from "./readerless";
 
 /**
- * The first mate's allowance line over every computer it is given
+ * The GM's allowance line over every computer it is given
  * (docs/quota.md, "Offering a reader"): each computer's accounts by the one
  * rule `lineParts` words, those of a computer that runs work named
- * with where they are, and the first mate's reader offers kept by account
+ * with where they are, and the GM's reader offers kept by account
  * id on the home.
  */
 export function allowanceLine(
@@ -598,8 +598,8 @@ export function allowanceLine(
  * What `allowanceLine` says as typed state, one entry per subject it names:
  * whether it has run out, is held or keeps going on credits, and an unread
  * account's limit refusal and reader offer. A percentage or a reading's age
- * is not state, so the first mate's context sends the line again only when
- * one of these moves (INF-16819).
+ * is not state, so the GM's context sends the line again only when
+ * one of these moves.
  */
 export function allowanceState(
   computers: readonly AllowanceAt[],
@@ -637,14 +637,14 @@ export type ReaderFacts = {
 };
 
 /**
- * A compact one-line quota digest for the Firstmate context block: each
+ * A compact one-line quota digest for the GM context block: each
  * account's EFFECTIVE remaining (min across its bounding windows - never an
  * arbitrary window) plus its spend priority when measurable (higher =
  * paid allowance on track to expire unused). Each account on Claude Code
  * access or a custom connection with a token command and no allowance reader
- * follows, by its id, with its last limit refusal here and the first mate's
+ * follows, by its id, with its last limit refusal here and the GM's
  * allowance reader offer (docs/quota.md, "Offering a reader"): typed facts,
- * and when to offer is the first mate's judgment.
+ * and when to offer is the GM's judgment.
  */
 export function quotaContextLine(
   snapshot: QuotaSnapshotView | undefined,
@@ -680,10 +680,10 @@ function lineParts(
         const groups = modelGroupRooms(provider, now).map(({ group, percent, resetsAtMs }) => {
           const reset =
             percent <= 0 && resetsAtMs !== undefined
-              ? // i18n-exempt: the first mate's context, read by its model, never shown as is.
+              ? // i18n-exempt: the GM's context, read by its model, never shown as is.
                 ` (resets ${formatServedLocalTime(resetsAtMs, zone)})`
               : "";
-          // i18n-exempt: the first mate's context, read by its model, never shown as is.
+          // i18n-exempt: the GM's context, read by its model, never shown as is.
           return `${group} models ${Math.round(percent)}%${reset}`;
         });
         const out = modelGroupRooms(provider, now)
@@ -721,7 +721,7 @@ function lineParts(
   const formatUnread = (subject: string, id: string, detail: string): LinePart => {
     const refused = readers?.limitRefusedAt(id);
     const offer = readers?.offers[id];
-    // i18n-exempt: the first mate's context, read by its model, never shown as is.
+    // i18n-exempt: the GM's context, read by its model, never shown as is.
     const text = [
       `${subject} not measured (account ${id}: ${detail}`,
       // A time, never an age, so the line changes with the fact and not the clock.
@@ -751,7 +751,7 @@ function lineParts(
       const subject = `${
         provider.accountLabel ? `${provider.provider}/${provider.accountLabel}` : provider.provider
       }${on}`;
-      // i18n-exempt: the first mate's context, read by its model, never shown as is.
+      // i18n-exempt: the GM's context, read by its model, never shown as is.
       return formatUnread(subject, id, "Claude Code access with no allowance reader");
     });
   const unreadCustom = (readers?.customTokenConnections ?? []).map((connection) => {
@@ -761,7 +761,7 @@ function lineParts(
     return formatUnread(
       subject,
       connection.accountId,
-      // i18n-exempt: the first mate's context, read by its model, never shown as is.
+      // i18n-exempt: the GM's context, read by its model, never shown as is.
       "custom connection with a token command and no allowance reader",
     );
   });

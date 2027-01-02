@@ -17,12 +17,12 @@ import {
 import { openWindow } from "./window";
 
 /**
- * INF-3149, the captain's direction C on a merge card's after-merge steps:
+ * The person's direction C on a merge card's after-merge steps:
  * "the box takes too much prime real state space ... it blocks the main card
  * body". The steps move into the body, where they scroll with it, as one
- * strip: the captain's own steps first under a label in the warning color,
- * then the crew's. Nothing sits pinned between the body and the field, and
- * Merge stays in view. INF-8391, the captain's "it should be close to the
+ * strip: the person's own steps first under a label in the warning color,
+ * then the studio's. Nothing sits pinned between the body and the field, and
+ * Merge stays in view. The person's "it should be close to the
  * bottom": the strip ends the body, after the change's own account.
  */
 
@@ -40,10 +40,10 @@ const RISK: RiskAssessment = {
   },
 };
 
-test("a merge card's after-merge steps end its body and scroll with it, the captain's first", async () => {
+test("a merge card's after-merge steps end its body and scroll with it, the person's first", async () => {
   const bridge = fakeBridge(await seededHome({ title: TITLE, risk: RISK, paragraph: PARAGRAPH }));
-  bridge.answer("inf:cards:seen-update", { ok: true });
-  // The app's usual window, where the captain's photo showed the body squeezed.
+  bridge.answer("gm:cards:seen-update", { ok: true });
+  // The app's usual window, where the person's photo showed the body squeezed.
   await page.viewport(1200, 800);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -51,12 +51,12 @@ test("a merge card's after-merge steps end its body and scroll with it, the capt
   await stageAtRest();
   expect(document.querySelector(`${SHOWN_ENTRY} [data-card-attachment-row]`)).toBeNull();
 
-  // One strip ends the body: the captain's steps under a lead in the
-  // warning color, then the crew's under an untinted lead, every word shown.
+  // One strip ends the body: the person's steps under a lead in the
+  // warning color, then the studio's under an untinted lead, every word shown.
   const strip = await inCardBody(
     TITLE,
     (paragraph) => {
-      const panel = document.querySelector("[data-inf-after-merge]");
+      const panel = document.querySelector("[data-gm-after-merge]");
       if (!panel) return null;
       const shown = [...document.body.children].filter(
         (part) => part instanceof HTMLElement && !part.hidden,
@@ -70,7 +70,7 @@ test("a merge card's after-merge steps end its body and scroll with it, the capt
       const warn = getComputedStyle(probe).color;
       probe.remove();
       const lead = (who: string) =>
-        getComputedStyle(panel.querySelector(`[data-inf-after-merge-lead="${who}"]`) as Element)
+        getComputedStyle(panel.querySelector(`[data-gm-after-merge-lead="${who}"]`) as Element)
           .color;
       const { x, y, width, height } = panel.getBoundingClientRect();
       return {
@@ -86,8 +86,8 @@ test("a merge card's after-merge steps end its body and scroll with it, the capt
           label: section.getAttribute("aria-label"),
           words: section.textContent,
         })),
-        captainWarn: lead("captain") === warn,
-        crewWarn: lead("crew") === warn,
+        personWarn: lead("person") === warn,
+        studioWarn: lead("studio") === warn,
         box: { x, y, width, height },
       };
     },
@@ -109,9 +109,9 @@ test("a merge card's after-merge steps end its body and scroll with it, the capt
   expect(strip.sections[0]?.words).toContain("Link the skill after merge · your dotfiles");
   expect(strip.sections[0]?.words).toContain("The skill is not available until it is linked.");
   expect(strip.sections[1]?.words).toContain("DOT-41 Add the skill to the team's index");
-  expect(strip.sections[1]?.words).toContain(AFTER_MERGE_DOER_WORDS.firstmate);
-  expect(strip.captainWarn).toBe(true);
-  expect(strip.crewWarn).toBe(false);
+  expect(strip.sections[1]?.words).toContain(AFTER_MERGE_DOER_WORDS.gm);
+  expect(strip.personWarn).toBe(true);
+  expect(strip.studioWarn).toBe(false);
 
   const at = frame.getBoundingClientRect();
 

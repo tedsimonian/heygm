@@ -11,10 +11,10 @@ import { openSize, openWindow } from "./window";
 
 /**
  * Settings -> Projects -> Add project in a window on a computer that runs
- * work (INF-15297's approved plan, part folder-elsewhere: "a window on that
+ * work (an approved plan, part folder-elsewhere: "a window on that
  * computer uses its own picker"; docs/fleet.md, "A folder on another
  * computer"). This computer's folder picker shows its own folders, so the
- * folder it picks is added naming this computer, for the first mate's
+ * folder it picks is added naming this computer, for the GM's
  * computer to copy; another computer that runs work keeps its typed path.
  */
 
@@ -46,12 +46,12 @@ const PICKED = "/Users/sam/code/bakery";
 
 test("a window on a computer that runs work adds a folder it picks with its own picker, naming that computer", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:this-mac", STUDIO);
-  bridge.answer("inf:devices:list", () => [
+  bridge.answer("gm:devices:this-mac", STUDIO);
+  bridge.answer("gm:devices:list", () => [
     computer("studio", "Studio Mac"),
     computer("mini", "Mac mini"),
   ]);
-  bridge.answer("inf:app:healthcheck", () => ({
+  bridge.answer("gm:app:healthcheck", () => ({
     ok: true,
     version: "0.0.0",
     platform: "darwin",
@@ -59,8 +59,8 @@ test("a window on a computer that runs work adds a folder it picks with its own 
     capabilities: ["connection"],
     changes: ["folder-bundle"],
   }));
-  bridge.answer("inf:app:choose-folder", PICKED);
-  bridge.answer("inf:repos:setup", () => new Promise(() => {}));
+  bridge.answer("gm:app:choose-folder", PICKED);
+  bridge.answer("gm:repos:setup", () => new Promise(() => {}));
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
@@ -75,6 +75,6 @@ test("a window on a computer that runs work adds a folder it picks with its own 
   await userEvent.click(own);
 
   await expect
-    .poll(() => bridge.requests<"inf:repos:setup">("inf:repos:setup").map(([spec]) => spec))
+    .poll(() => bridge.requests<"gm:repos:setup">("gm:repos:setup").map(([spec]) => spec))
     .toEqual([{ kind: "adopt", path: PICKED, computer: "studio" }]);
 });

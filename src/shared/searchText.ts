@@ -13,7 +13,7 @@ export function plainQuotes(text: string): string {
 }
 
 /**
- * Text as task search compares it (FI3-930): lowercase, with every
+ * Text as task search compares it: lowercase, with every
  * typographic apostrophe and quote read as the plain one a keyboard types.
  * A title the app writes with a curly apostrophe ("What’s new in …") is
  * found by "what's new", and a straight title by pasted curly text. Fold

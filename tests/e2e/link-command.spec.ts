@@ -15,7 +15,7 @@ import { builtAppDir, defaultClaudeStubDir, hermeticEnv } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 
 /**
- * INF-1228's approved plan, piece 3: "`heygm link` prints a link for
+ * An approved plan, piece 3: "`heygm link` prints a link for
  * another computer or a code for a phone", from the HeyGM a command
  * started in this account. Promised result: a link another computer's
  * HeyGM joins with, a code and link a phone joins with, one JSON object
@@ -114,7 +114,7 @@ test("link prints a computer's link and a phone's code from a running command, e
   const notRunning = linkOutput({ for: "computer", json: false }, { kind: "not-running" }, 0);
 
   expect((await link(env, [], 1)).error).toBe(notRunning.error);
-  expect(existsSync(join(data, "firstmate.db"))).toBe(false);
+  expect(existsSync(join(data, "gm.db"))).toBe(false);
   expect((await link(env, ["--qr"], 2)).error).toBe(`${LINK_WORDS.usage.join("\n")}\n`);
 
   const running = command(env, ["run"]);

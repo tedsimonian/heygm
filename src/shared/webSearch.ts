@@ -3,13 +3,13 @@ import {
   type BackendId,
   CLAUDE_PROVIDER_ID,
   CODEX_PROVIDER_ID,
-  type CrewSearch,
-  crewSearchFor,
+  type StudioSearch,
+  studioSearchFor,
 } from "./providers";
 
 /**
  * The search services a person adds to the list with a key of their own
- * (INF-10079's approved plan, part 4): Brave Search, and Exa under the
+ * (an approved plan, part 4): Brave Search, and Exa under the
  * person's own key, apart from Exa Free. Each is added at most once.
  */
 export const SEARCH_SERVICES = ["brave", "exa-key"] as const;
@@ -17,8 +17,8 @@ export type SearchService = (typeof SEARCH_SERVICES)[number];
 export const searchServiceSchema = z.enum(SEARCH_SERVICES);
 
 /**
- * The Web search list in Settings → Intelligence (INF-10079's approved plan,
- * parts 3 and 4; docs/web-search.md): the places a crewmate's web search may
+ * The Web search list in Settings → Intelligence (an approved plan,
+ * parts 3 and 4; docs/web-search.md): the places a helper's web search may
  * go. Codex and Claude are the person's own plans and show while an account
  * of theirs is connected; the services the person added follow, in the order
  * added; Exa Free, Exa's public search with no account, always shows and
@@ -27,8 +27,8 @@ export const searchServiceSchema = z.enum(SEARCH_SERVICES);
 export const WEB_SEARCH_ROWS = ["codex", "claude", ...SEARCH_SERVICES, "exa"] as const;
 export type WebSearchRow = (typeof WEB_SEARCH_ROWS)[number];
 
-/** Each row's name in the answers a crewmate reads and the lines that show its search. */
-// i18n-exempt: served to a crewmate model; the rows' own names
+/** Each row's name in the answers a helper reads and the lines that show its search. */
+// i18n-exempt: served to a helper model; the rows' own names
 export const WEB_SEARCH_SOURCE_NAMES: Record<WebSearchRow, string> = {
   codex: "Codex",
   claude: "Claude",
@@ -54,7 +54,7 @@ export type WebSearchPlanRow = keyof typeof WEB_SEARCH_PLAN_PROVIDERS;
  * The choice: each row's switch, a row never switched absent, and the
  * services added, in the order added. An absent switch is allowed:
  * connected plans start allowed, an added service starts allowed, and Exa
- * Free starts allowed (the captain's `exa_default` answer on the plan),
+ * Free starts allowed (the person's `exa_default` answer on the plan),
  * since it answers only when nothing above it can. A service's key is never
  * part of it: `SettingsStore` keeps only its Secrets reference, beside it.
  */
@@ -160,7 +160,7 @@ export const webSearchAddedSchema = z.discriminatedUnion("added", [
 ]);
 export type WebSearchAdded = z.infer<typeof webSearchAddedSchema>;
 
-/** The row a crewmate's own provider is, when it is one. */
+/** The row a helper's own provider is, when it is one. */
 export function ownSearchRow(
   providerId: string | undefined,
   backend: BackendId,
@@ -171,13 +171,13 @@ export function ownSearchRow(
 }
 
 /**
- * The rows one search may go to, in the order it tries them: the crewmate's
+ * The rows one search may go to, in the order it tries them: the helper's
  * own provider's row first when it is on, then every other row that is on,
  * in the list's order, a plan row or an added service only while it can
  * serve. A row that is off, or a service not added, is never among them,
  * whatever else holds: this is the rule that no query reaches a row that is
  * off (`webSearchRoute.test.ts` checks it in every case). The own row needs
- * no connected account here: the crewmate runs on one.
+ * no connected account here: the helper runs on one.
  */
 export function searchOrder(
   choice: WebSearchChoice,
@@ -191,21 +191,21 @@ export function searchOrder(
 }
 
 /**
- * What a crewmate session is served for web search as it opens: the search
+ * What a helper session is served for web search as it opens: the search
  * its words name, whether its provider's own search stays (Claude's client
  * WebSearch, Codex's app search), and whether it gets the app's routed
- * `web_search`. A Claude crewmate whose row is on keeps WebSearch; one whose
+ * `web_search`. A Claude helper whose row is on keeps WebSearch; one whose
  * row is off loses it and gets `web_search` while any other row is on.
- * Every Pi crewmate gets `web_search` while a row it may reach is on, and
+ * Every Pi helper gets `web_search` while a row it may reach is on, and
  * Antigravity's program keeps its own search, which the app cannot route.
  */
 export type ServedWebSearch = {
-  words: CrewSearch | null;
+  words: StudioSearch | null;
   providerSearch: boolean;
   routed: boolean;
 };
 
-export const ROUTED_SEARCH: CrewSearch = { tool: "web_search" }; // i18n-exempt: a tool's own name
+export const ROUTED_SEARCH: StudioSearch = { tool: "web_search" }; // i18n-exempt: a tool's own name
 
 export function servedWebSearch(
   choice: WebSearchChoice,
@@ -214,10 +214,10 @@ export function servedWebSearch(
   backend: BackendId,
 ): ServedWebSearch {
   if (backend === "antigravity")
-    return { words: crewSearchFor(providerId, backend), providerSearch: true, routed: false };
+    return { words: studioSearchFor(providerId, backend), providerSearch: true, routed: false };
   const own = ownSearchRow(providerId, backend);
   if (backend === "claude" && own && rowAllowed(choice, own))
-    return { words: crewSearchFor(providerId, backend), providerSearch: true, routed: false };
+    return { words: studioSearchFor(providerId, backend), providerSearch: true, routed: false };
   const routed = searchOrder(choice, serves, own).length > 0;
   return { words: routed ? ROUTED_SEARCH : null, providerSearch: false, routed };
 }

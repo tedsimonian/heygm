@@ -6,7 +6,7 @@
       "kind": "feature",
       "title": "See your game while it is being built",
       "body": "While HeyGM builds the first version of a game that runs in a browser, the studio shows pictures of the real game: the first one as soon as it runs, then a new one when it gets better. Press Play it now to try it before the work is done. HeyGM takes the pictures itself, so they use none of your AI plan.",
-      "area": "crewmates",
+      "area": "helpers",
       "noPicture": "A release review takes the picture once the new studio is released.",
       "noDocsSite": "The docs site's pages belong to the website's own work.",
       "provenance": {

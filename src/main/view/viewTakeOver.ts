@@ -11,7 +11,7 @@ import {
   writeTakeOverAsk,
 } from "@core/standby/takeOver";
 import type { TakeOverOffer, ViewContact } from "@shared/devices";
-import { offersTakeOver } from "@shared/firstMateRoles";
+import { offersTakeOver } from "@shared/gmRoles";
 
 export type TakeOverOutcome = { ok: boolean; text: string };
 
@@ -47,8 +47,8 @@ export function viewTakeOverWords(platform: NodeJS.Platform): typeof VIEW_TAKE_O
 
 /**
  * Take over on a computer that keeps a copy (docs/devices.md, "Taking
- * over"): the offer the window shows while the first mate's computer is out
- * of reach, and the captain's click, confirmed by Touch ID or the password
+ * over"): the offer the window shows while the GM's computer is out
+ * of reach, and the person's click, confirmed by Touch ID or the password
  * on a Mac and by Windows Hello or the Windows password on a Windows PC,
  * written for the work running here, which answers it.
  */
@@ -58,7 +58,7 @@ export class ViewTakeOver {
   private timer: NodeJS.Timeout | null = null;
   /** Ends the wait for an answer still to come, with this outcome. */
   private waiting: ((answer: { state: "refused"; text: string }) => void) | null = null;
-  /** The work's word on the first mate's computer's reach, read again each look (`HOME_REACH`). */
+  /** The work's word on the GM's computer's reach, read again each look (`HOME_REACH`). */
   private reach: boolean | null = null;
   private reachTimer: NodeJS.Timeout | null = null;
 
@@ -66,13 +66,13 @@ export class ViewTakeOver {
     private readonly options: {
       /** The work folder of this Mac's own work, which keeps the copy. */
       workDir: string;
-      /** This Mac's id on the first mate's list. */
+      /** This Mac's id on the GM's list. */
       deviceId: string;
       /** This computer confirms the person now; none where it cannot. */
       authentication: () => FreshAuthentication | undefined;
       /** What it says, in its system's words (`viewTakeOverWords`); a Mac's by default. */
       words?: typeof VIEW_TAKE_OVER_WORDS;
-      /** The first mate started here: the window starts over as its own. */
+      /** The GM started here: the window starts over as its own. */
       started: () => void;
       /** The offer changed. */
       changed: () => void;
@@ -84,7 +84,7 @@ export class ViewTakeOver {
   ) {}
 
   /**
-   * Hears the work's word on the first mate's computer's reach change, which
+   * Hears the work's word on the GM's computer's reach change, which
    * a window cut for Can control being off reads instead of its own link
    * (`offer`): read again beside the work's own writes, as the ask's answer is.
    */
@@ -100,7 +100,7 @@ export class ViewTakeOver {
     this.reachTimer.unref?.();
   }
 
-  /** The first mate's computer said it is going to sleep (`inf:home:goodbye`). */
+  /** The GM's computer said it is going to sleep (`gm:home:goodbye`). */
   heardGoodbye(): void {
     this.goodbye = "sleep";
     this.options.changed();
@@ -114,10 +114,10 @@ export class ViewTakeOver {
   }
 
   /**
-   * `controlOff`: the first mate's computer cut this window for Can control
+   * `controlOff`: the GM's computer cut this window for Can control
    * being off, so the window's own contact says nothing of its reach, and
    * this computer's work, which still dials it, says instead: Take over is
-   * offered on a computer that can run the first mate whether or not it
+   * offered on a computer that can run the GM whether or not it
    * can control it.
    */
   offer(contact: ViewContact, controlOff = false): TakeOverOffer | undefined {
@@ -126,7 +126,7 @@ export class ViewTakeOver {
     const copy = readStandbyState(workDir);
     const copyAt = copy.stream ? copy.at : null;
     const inReach = contact !== "lost" && contact !== "closed";
-    // A window is never on the computer that runs the first mate.
+    // A window is never on the computer that runs the GM.
     if (!offersTakeOver({ run: copyAt !== null, runs: false }, inReach) || copyAt === null)
       return undefined;
     const home = readStandbyHome(workDir);
@@ -134,7 +134,7 @@ export class ViewTakeOver {
     return {
       copyAt,
       goodbye: contact === "closed" ? "quit" : this.goodbye,
-      // Every other copy, as the first mate's computer last said it; one that held
+      // Every other copy, as the GM's computer last said it; one that held
       // more changes than this one may be newer.
       copies: (home?.copies ?? [])
         .filter((each) => each.deviceId !== this.options.deviceId)
@@ -149,7 +149,7 @@ export class ViewTakeOver {
     };
   }
 
-  /** The captain's click: confirmed here, then asked of this computer's work, which answers. */
+  /** The person's click: confirmed here, then asked of this computer's work, which answers. */
   async takeOver(
     contact: ViewContact,
     homeName: string,

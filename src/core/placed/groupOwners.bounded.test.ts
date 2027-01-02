@@ -14,14 +14,14 @@ import { QuietRun } from "./quietRun";
 import { ShellGroups } from "./shellGroups";
 import { windowsBirth } from "./windowsProcesses";
 
-// The bug report: a crewmate asked the line for a place naming process 1. The line kept a
+// The bug report: a helper asked the line for a place naming process 1. The line kept a
 // running hold on it, and the quiet-run notice then advised a cancel, which would have sent
 // SIGTERM and SIGKILL to every program of the user. Its ask is the two rules checked here on
 // the real LoadLine: a run takes a place only when its process group is the asking task's, and
 // no signal goes to a group that was never shown to be (docs/heavy-runs.md, "Whose group it is").
 // No test here signals a process: every signal is recorded by a stand-in and sent nowhere.
 // Fixture: Mac ps rows in the shape of a live Mac with a Claude, a Pi and an Antigravity
-// crewmate, and the owners the app keeps for each (`ProcessRoots`, `ShellGroups`).
+// helper, and the owners the app keeps for each (`ProcessRoots`, `ShellGroups`).
 
 const APP = 40001;
 const BIRTH = "Thu Dec 24 16:02:11 2026";
@@ -90,7 +90,7 @@ afterEach(() => {
 });
 
 /** The owners the app keeps for the programs in `TABLE`. */
-function crewShells(): ShellGroups {
+function studioShells(): ShellGroups {
   cleanups.push(
     processRoots.add(40010, "task-a", true),
     processRoots.add(40030, "task-b", true),
@@ -114,7 +114,7 @@ function open(saved: Held[] = [], rows = table(), jobs?: LoadJobs) {
   const asked = new Set<number>();
   const clock = { now: 0 };
   const living = new Set(rows.map((each) => each.group));
-  const shells = crewShells();
+  const shells = studioShells();
   const line = new LoadLine({
     stateFile,
     now: () => clock.now,
@@ -317,7 +317,7 @@ describe("whose process group a run is", () => {
   });
 
   // A saved hold on process 1 had the line's 2-second watch call `kill(-1, 0)`, which walks every
-  // process on the computer and froze the app for up to 15 seconds (INF-17511's reading).
+  // process on the computer and froze the app for up to 15 seconds (an earlier task's reading).
   it("asks the system whether a saved run's group exists only where it was shown to be its task's", async () => {
     vi.useFakeTimers();
     let cases = 0;
@@ -362,7 +362,7 @@ describe("whose process group a run is", () => {
   });
 
   // On Windows no wrapper sends a launch: the line reads one from the table, whoever's program
-  // the hold names. Identities are the run INF-15191 recorded on hosted Windows (#1979).
+  // the hold names. Identities are the run an earlier task recorded on hosted Windows (#1979).
   it("ends a saved Windows run only where it joined as its task's, never for a launch the table shows", async () => {
     const win = (pid: number, parent: number, ticks: bigint): ProcessReading => ({
       pid,

@@ -91,10 +91,10 @@ export function CustomModelPrice({
     return () => cancelAnimationFrame(frame);
   }, [opening]);
   return (
-    <details className="fm-custom-price" open={open} data-custom-price>
+    <details className="gm-custom-price" open={open} data-custom-price>
       <summary>{m.accountsCustomApiPriceTitle()}</summary>
-      <div className="fm-custom-price-body">
-        <label className="fm-custom-field fm-custom-price-name" htmlFor={`${idPrefix}-name`}>
+      <div className="gm-custom-price-body">
+        <label className="gm-custom-field gm-custom-price-name" htmlFor={`${idPrefix}-name`}>
           <span>{m.accountsCustomApiPriceName()}</span>
           <Input
             id={`${idPrefix}-name`}
@@ -104,7 +104,7 @@ export function CustomModelPrice({
             onChange={(event) => onChange({ name: event.target.value })}
           />
         </label>
-        <label className="fm-custom-field fm-custom-price-name" htmlFor={`${idPrefix}-provider`}>
+        <label className="gm-custom-field gm-custom-price-name" htmlFor={`${idPrefix}-provider`}>
           <span>{m.accountsCustomApiPriceProvider()}</span>
           <Input
             id={`${idPrefix}-provider`}
@@ -116,7 +116,7 @@ export function CustomModelPrice({
             onChange={(event) => onChange({ providerName: event.target.value })}
           />
         </label>
-        <p id={`${idPrefix}-provider-hint`} className="fm-custom-hint">
+        <p id={`${idPrefix}-provider-hint`} className="gm-custom-hint">
           {m.accountsCustomApiPriceProviderHint({
             protocol: reportedProviderName(protocol, undefined),
           })}
@@ -124,7 +124,7 @@ export function CustomModelPrice({
         {PRICE_KEYS.map((key) => {
           const wrong = invalid && badPrice(prices?.[key]);
           return (
-            <label key={key} className="fm-custom-field" htmlFor={`${idPrefix}-${key}`}>
+            <label key={key} className="gm-custom-field" htmlFor={`${idPrefix}-${key}`}>
               <span>{LABEL[key]()}</span>
               <FormInput
                 {...(key === "input" ? { ref: firstPrice } : {})}
@@ -140,7 +140,7 @@ export function CustomModelPrice({
             </label>
           );
         })}
-        <label className="fm-custom-choice fm-custom-price-free">
+        <label className="gm-custom-choice gm-custom-price-free">
           <input
             type="checkbox"
             checked={isFree(prices)}
@@ -154,7 +154,7 @@ export function CustomModelPrice({
           />
           <span>{m.accountsCustomApiPriceFree()}</span>
         </label>
-        <p className="fm-custom-hint">{m.accountsCustomApiPriceHint()}</p>
+        <p className="gm-custom-hint">{m.accountsCustomApiPriceHint()}</p>
       </div>
     </details>
   );

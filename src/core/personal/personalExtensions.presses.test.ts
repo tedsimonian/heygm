@@ -14,7 +14,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 /**
- * The captain's ask that a panel pressed in even once may start sound
+ * The person's ask that a panel pressed in even once may start sound
  * afterwards with no new press, after the app restarts too
  * (docs/live-prototype-security.md, "Sound"): the real service keeps the
  * press in the home's record, a service started again over that record
@@ -27,7 +27,7 @@ function pressedPanels(snapshot: PersonalSnapshot): Record<string, boolean> {
   return Object.fromEntries(snapshot.extensions.map((panel) => [panel.id, panel.pressed === true]));
 }
 
-describe("a panel the captain pressed in", () => {
+describe("a panel the person pressed in", () => {
   it("stays pressed across a restart, alone, until it is removed", async () => {
     const h = await harness();
     for (const [id, title] of [
@@ -49,7 +49,7 @@ describe("a panel the captain pressed in", () => {
       expect(first.notePressed("no-such-panel")).toBe(false);
       expect(pressedPanels(first.snapshot())).toEqual({ notes: false, timer: true });
       // The window hears it at once, so the panel's next page takes the policy.
-      const pushed = h.pushes.filter((push) => push.channel === "inf:plugins:personal").at(-1);
+      const pushed = h.pushes.filter((push) => push.channel === "gm:plugins:personal").at(-1);
       expect(pressedPanels(pushed?.payload as PersonalSnapshot)).toEqual({
         notes: false,
         timer: true,

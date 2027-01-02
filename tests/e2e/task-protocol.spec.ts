@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { crewComposer, crewmateView } from "./crewmateTab";
+import { helperView, studioComposer } from "./helperTab";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_COMPLETION_TEXT, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -14,7 +14,7 @@ import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 /**
  * The task protocol end to end (task-system P3, design section 9): a task
- * made by talking to the Firstmate (design principle 5) reaches the feed,
+ * made by talking to the GM (design principle 5) reaches the feed,
  * the board and the Tasks panel.
  */
 
@@ -30,7 +30,7 @@ test.afterAll(async () => {
   await launched.close();
 });
 
-test("a commissioned crewmate starts, reports, and its task is on the board with its outcome", async () => {
+test("a commissioned helper starts, reports, and its task is on the board with its outcome", async () => {
   const { page } = launched;
   const input = promptInput(page);
   await input.click();
@@ -57,7 +57,7 @@ test("a commissioned crewmate starts, reports, and its task is on the board with
     return window.heygm.tasks.detail(id);
   }, key);
   expect(detail.outcome).toBe(MOCK_COMPLETION_TEXT);
-  // INF-1484 E2: the real supervisor records the same session at start and turn end.
+  // An earlier task E2: the real supervisor records the same session at start and turn end.
   // Re-reading its token must not add another immutable Activity observation.
   expect(
     detail.timeline?.filter(({ entry }) => entry.content.kind === "session-observation"),
@@ -68,8 +68,8 @@ test("a commissioned crewmate starts, reports, and its task is on the board with
   });
   await expect(nowRow(page, key)).toBeVisible();
   await pressRow(page, key);
-  await showTabByKeys(page, "crewmate");
-  const composer = crewComposer(crewmateView(page, detail.id));
+  await showTabByKeys(page, "helper");
+  const composer = studioComposer(helperView(page, detail.id));
   await focusOn(composer);
   await typeInto(composer, SESSION_REPEAT_MARKER);
   await pressKey(composer, "Enter");
@@ -112,7 +112,7 @@ test.describe("the delta carrier", () => {
     const key = await taskKey(page, TITLE);
     await expect(reportLine(page, key)).toBeVisible({ timeout: 30_000 });
     // The now panel is fed by the executor folding the deltas. An idle
-    // crewmate with a report stays working, open by default.
+    // helper with a report stays working, open by default.
     await expect(nowRow(page, key)).toBeVisible({ timeout: 10_000 });
     await expect(nowRow(page, key)).toContainText(TITLE);
   });

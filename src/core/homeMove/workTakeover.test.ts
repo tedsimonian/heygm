@@ -39,7 +39,6 @@ import {
   writeJson,
 } from "../../../tests/helpers/workTakeoverWorld";
 import { FileReach, protectedPlaces } from "../files/fileReach";
-import { HandOverEnd } from "../helper/handOverEnd";
 import { AccountVault } from "../pi/accountVault";
 import { STANDBY_DIR } from "../standby/keeper";
 import {
@@ -50,6 +49,7 @@ import {
 } from "../standby/takeOver";
 import { type KeptJob, keptJobsFile, keptJobsText, readKeptJobs } from "../tasks/keptJobs";
 import { readStops, stopsFile, taskStopsCommand } from "../tasks/taskStops";
+import { HandOverEnd } from "../workMode/handOverEnd";
 import { git } from "../workspace/git";
 import {
   HAND_OVER_STEPS_FILE,
@@ -68,7 +68,7 @@ import { hashFile, listRecord } from "./record";
 import { HOME_MOVE_WORDS } from "./words";
 
 /**
- * INF-13042 (INF-13035's approved plan, part 1): a first mate arriving on a
+ * An earlier task (an approved plan, part 1): a GM arriving on a
  * computer whose work service already ran its tasks takes that work over,
  * so the computer is one device with one set of sign-ins and one pool of
  * tasks. Real git and real folders laid out as a work service and a
@@ -80,7 +80,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 const TIMEOUT_MS = 15_000;
-describe("a first mate arriving over a computer's work service", () => {
+describe("a GM arriving over a computer's work service", () => {
   it(
     "takes its sign-ins, keeping one of each login and host both hold",
     async () => {
@@ -99,7 +99,7 @@ describe("a first mate arriving over a computer's work service", () => {
       expect(existsSync(join(at.homeData, "accounts", CODEX, "svc-codex", "auth.json"))).toBe(true);
       expect(
         JSON.parse(readFileSync(join(at.homeData, "forges", "github.com", "sign-in.json"), "utf8")),
-      ).toEqual({ from: "first mate" });
+      ).toEqual({ from: "GM" });
       expect(existsSync(join(at.homeData, "forges", "gitlab.com", "sign-in.json"))).toBe(true);
     },
     TIMEOUT_MS,
@@ -136,7 +136,7 @@ describe("a first mate arriving over a computer's work service", () => {
     TIMEOUT_MS,
   );
 
-  // INF-14072: a conflict resolved before a move left git's cleanup failing in the project at
+  // A conflict resolved before a move left git's cleanup failing in the project at
   // every commit and fetch, 3.88 GiB of partial packs in 28 hours.
   it(
     "brings all the copy's index and history log name, so git's cleanup finishes in the project folder",
@@ -228,7 +228,7 @@ describe("a first mate arriving over a computer's work service", () => {
       const at = await world();
       await handOver(at);
       const record = recordOf(at.homeData);
-      const own = join(at.homeData, "crewmates", "t1");
+      const own = join(at.homeData, "helpers", "t1");
       expect(record?.deviceId).toBeNull();
       expect(record?.worktreeDir).toBe(at.copy);
       expect(record?.sessionFile).toBe(join(own, "sessions", "conv-1.jsonl"));
@@ -258,7 +258,7 @@ describe("a first mate arriving over a computer's work service", () => {
   it(
     "sets display key parts aside without letting the files command read them",
     async () => {
-      // INF-15970: a start writes its key whole beside the display key and
+      // A start writes its key whole beside the display key and
       // links it into place; one that ended before removing that part file
       // left the live key under the part's name, and one that ended before
       // linking it left a key of its own.
@@ -293,7 +293,7 @@ describe("a first mate arriving over a computer's work service", () => {
   );
 
   it(
-    "sets the rest of the work folder aside, keeping what the first mate starts from",
+    "sets the rest of the work folder aside, keeping what the GM starts from",
     async () => {
       const at = await world();
       // A takeover hands the work over inside its own arrive: its ask, the
@@ -330,7 +330,7 @@ describe("a first mate arriving over a computer's work service", () => {
   it(
     "keeps the running service's display key in the work folder, where the files command refuses it",
     async () => {
-      // INF-15878: on Linux the running service's display reads this key, and
+      // On Linux the running service's display reads this key, and
       // its later children find that display by the key's path.
       const at = await world();
       // An X authority entry as the display's start writes it: any display here, one MIT-MAGIC-COOKIE-1.
@@ -360,7 +360,7 @@ describe("a first mate arriving over a computer's work service", () => {
 });
 
 /**
- * Outside request #2057: after a first mate moves to another computer, Kept
+ * Outside request #2057: after a GM moves to another computer, Kept
  * running still lists every recorded kept job under the computer it runs
  * on, each running job's kept folder stays at its path, and each task's
  * stops and keeps run or are decided on the computer that holds them. The
@@ -400,7 +400,7 @@ describe("the kept jobs and stops a hand-over finds", () => {
       job("mac-studio", "/Users/someone/Library/Application Support/HeyGM/work/kept/t9-s1", "t9"),
       job("old-home", "/Users/someone/Library/Application Support/HeyGM/kept/t8-s1", "t8"),
     ];
-    const file = keptJobsFile(join(at.homeData, "crewmates"));
+    const file = keptJobsFile(join(at.homeData, "helpers"));
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, keptJobsText(jobs));
     return { at, keep, left, jobs, file, stops: readStops(join(at.workDir, "tasks", "t1")) };
@@ -415,17 +415,17 @@ describe("the kept jobs and stops a hand-over finds", () => {
       expect(readFileSync(join(left, "sync.log"), "utf8")).toBe("synced\n");
       expect(readKeptJobs(file)).toEqual([{ ...jobs[0], computer: null }, jobs[1], jobs[2]]);
       // The task's close here runs the stop and decides the keep, which names its folder as it was.
-      expect(readStops(join(at.homeData, "crewmates", "t1"))).toEqual(stops);
+      expect(readStops(join(at.homeData, "helpers", "t1"))).toEqual(stops);
       expect(stops.keeps).toEqual([expect.objectContaining({ folder: keep.folder })]);
     },
     TIMEOUT_MS,
   );
 
   it(
-    "puts the service's stops after those the first mate holds for the task, and sets its file aside",
+    "puts the service's stops after those the GM holds for the task, and sets its file aside",
     async () => {
       const { at, stops } = await kept();
-      const own = join(at.homeData, "crewmates", "t1");
+      const own = join(at.homeData, "helpers", "t1");
       taskStopsCommand(own, NOW).add({ label: "the preview server", command: "kill 5151" });
       const first = readStops(own);
       await handOver(at);
@@ -435,7 +435,7 @@ describe("the kept jobs and stops a hand-over finds", () => {
         keeps: [{ ...stops.keeps?.[0], id: "s3" }],
       });
       expect(
-        readStops(join(at.homeData, "moved-away", MOVE, "handed-over", "crewmates", "t1")),
+        readStops(join(at.homeData, "moved-away", MOVE, "handed-over", "helpers", "t1")),
       ).toEqual(stops);
     },
     TIMEOUT_MS,
@@ -452,7 +452,7 @@ describe("the kept jobs and stops a hand-over finds", () => {
         throw new Error(line);
       });
       expect(readFileSync(stopsFile(join(at.workDir, "tasks", "t1")), "utf8")).toBe(service);
-      expect(existsSync(stopsFile(join(at.homeData, "crewmates", "t1")))).toBe(false);
+      expect(existsSync(stopsFile(join(at.homeData, "helpers", "t1")))).toBe(false);
       expect(readFileSync(file, "utf8")).toBe(record);
       expect(existsSync(join(at.workDir, "kept", "t0-s1", "sync.log"))).toBe(true);
     },
@@ -494,7 +494,7 @@ function serviceHost(calls: string[]) {
 
 describe("the hand-over inside the arrive", () => {
   it(
-    "stops the service before anything moves, and a first mate that does not start takes it all back and resumes the service",
+    "stops the service before anything moves, and a GM that does not start takes it all back and resumes the service",
     async () => {
       const calls: string[] = [];
       const to = destination(async () => false, undefined, undefined, serviceHost(calls));
@@ -552,7 +552,7 @@ describe("the hand-over inside the arrive", () => {
       expect(lines.filter(([index, count]) => index !== count)).toEqual([]);
       expect(sizes.size).toBe(1);
       expect(inodes.size).toBe(1);
-      // Written again as the first mate starts, arriving.json still holds none of the steps.
+      // Written again as the GM starts, arriving.json still holds none of the steps.
       expect(atStart).toEqual({ steps: [] });
       expect(existsSync(join(dir, HAND_OVER_STEPS_FILE))).toBe(false);
     },
@@ -564,7 +564,7 @@ describe("the hand-over inside the arrive", () => {
     async () => {
       const calls: string[] = [];
       let workDir = "";
-      // While the first mate fails to start, the first mate's forges folder stops letting anything out.
+      // While the GM fails to start, the GM's forges folder stops letting anything out.
       let forges = "";
       const blocked = async () => {
         if (forges) return false;
@@ -597,7 +597,7 @@ describe("the hand-over inside the arrive", () => {
         },
       ]);
       expect(existsSync(join(to.homeData, "forges", "gitlab.com", "sign-in.json"))).toBe(true);
-      expect(existsSync(join(to.homeData, "firstmate.db"))).toBe(true);
+      expect(existsSync(join(to.homeData, "gm.db"))).toBe(true);
       // Asked to arrive again meanwhile, it says the move is not undone yet.
       await expect(
         to.incoming.answer(HOME_ARRIVE_ORDER, [
@@ -624,7 +624,7 @@ describe("the hand-over inside the arrive", () => {
       const to = destination(undefined, undefined, undefined, serviceHost(calls));
       const workDir = join(to.homeData, "work");
       serviceFolder(workDir);
-      // The old home's `inf:home:moved` reaches nothing here, as while that computer sleeps (#2066).
+      // The old home's `gm:home:moved` reaches nothing here, as while that computer sleeps (#2066).
       const { outgoing, progress } = move(oldHome(), to);
       await outgoing.start("mini");
       expect(await finished(progress)).toMatchObject({ stage: "moved" });
@@ -640,7 +640,7 @@ describe("the hand-over inside the arrive", () => {
       expect(to.incoming.oldHomeHeard(1)).toBe(false);
       expect(existsSync(join(workDir, "home.json"))).toBe(true);
 
-      // The move's own number, as `inf:home:moved` tells it.
+      // The move's own number, as `gm:home:moved` tells it.
       expect(to.incoming.oldHomeHeard(2)).toBe(true);
       expect(calls.at(-1)).toBe("finished");
       expect(existsSync(join(workDir, "home.json"))).toBe(false);
@@ -659,7 +659,7 @@ describe("the hand-over inside the arrive", () => {
   );
 
   it(
-    "starts the first mate again when the old home asks the arrive again after a restart here, still holding the grant until it heard (#2066)",
+    "starts the GM again when the old home asks the arrive again after a restart here, still holding the grant until it heard (#2066)",
     async () => {
       const calls: string[] = [];
       const to = destination(undefined, undefined, undefined, serviceHost(calls));
@@ -685,15 +685,15 @@ describe("the hand-over inside the arrive", () => {
         ),
       );
 
-      // This computer restarts: its first mate is not running when the old home wakes and asks again.
-      to.firstMate.stop();
+      // This computer restarts: its GM is not running when the old home wakes and asks again.
+      to.gm.stop();
       to.incoming = to.incomingAt();
       expect(to.incoming.holdsHandOver()).toBe(true);
-      expect(await to.incoming.firstMateRunning()).toBe(false);
+      expect(await to.incoming.gmRunning()).toBe(false);
       const again = await to.incoming.answer(HOME_ARRIVE_ORDER, order);
       expect(again).toEqual({ addresses: ["192.168.1.30:47213"], started: true });
       expect(to.started).toHaveLength(2);
-      expect(await to.incoming.firstMateRunning()).toBe(true);
+      expect(await to.incoming.gmRunning()).toBe(true);
       expect(existsSync(join(workDir, "home.json"))).toBe(true);
       expect(calls).not.toContain("finished");
 
@@ -757,7 +757,7 @@ describe("the hand-over inside the arrive", () => {
       expect(calls).toEqual(["stop, its sign-ins there", "first step", "finished"]);
       expect(existsSync(join(to.homeData, "accounts", CODEX, "svc-codex", "auth.json"))).toBe(true);
       expect(existsSync(join(to.homeData, "forges", "gitlab.com", "sign-in.json"))).toBe(true);
-      expect(existsSync(join(to.homeData, "crewmates", "task-1", "sessions", "one.jsonl"))).toBe(
+      expect(existsSync(join(to.homeData, "helpers", "task-1", "sessions", "one.jsonl"))).toBe(
         true,
       );
       // The takeover's ask stays where its window reads the answer.
@@ -818,7 +818,7 @@ describe("the hand-over inside the arrive", () => {
           log: () => {},
         });
 
-      // Once the first mate began to start, it may run on what was handed over.
+      // Once the GM began to start, it may run on what was handed over.
       writeJson(arrivingFile, {
         ...JSON.parse(readFileSync(arrivingFile, "utf8")),
         starting: true,

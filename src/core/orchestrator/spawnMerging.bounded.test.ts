@@ -1,12 +1,12 @@
 /**
- * The rule behind the captain's "this is a batch repair which should have
- * auto-merged ... how would you fix it?" and their choice that the first
- * mate provide everything upfront at spawn, "so that we can save a wake and
- * a turn", as a bounded check on the first mate's own spawn_crewmate over a
- * real CrewSupervisor, knowledge collection and task record:
+ * The rule behind the person's "this is a batch repair which should have
+ * auto-merged ... how would you fix it?" and their choice that the
+ * GM provide everything upfront at spawn, "so that we can save a wake and
+ * a turn", as a bounded check on the GM's own spawn_helper over a
+ * real StudioSupervisor, knowledge collection and task record:
  *
  *   While the merge decision use is on and a standing direction heard from
- *   the captain is served to the work, the first mate's spawn of a change in
+ *   the person is served to the work, the GM's spawn of a change in
  *   a project that asks first, started now and saying nothing of its
  *   merging, is refused with nothing filed, naming both ways that pass;
  *   every other spawn is filed in that same call, starts in it unless it was
@@ -14,7 +14,7 @@
  *
  * Every case up to the bound: four things the spawn says of merging
  * (nothing, left to the project on purpose, autonomy_ask true or false on
- * the captain's words), five kinds of work (a change in a project started
+ * the person's words), five kinds of work (a change in a project started
  * now, the same change queued for later, an answer in a project, work in
  * the project's folder, work with no project), and four states of the
  * directions (the merge use on with a heard direction, on with only an
@@ -22,10 +22,10 @@
  * asks first and in one that merges on its own.
  */
 import { expect, it, vi } from "vitest";
-import { fakeClockEachTest, setup, tick, toolsOf } from "../../../tests/helpers/firstmateHarness";
+import { fakeClockEachTest, setup, tick, toolsOf } from "../../../tests/helpers/gmHarness";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
 import { DecisionStore } from "../storage/decisionStore";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 
 fakeClockEachTest();
 
@@ -63,7 +63,7 @@ async function run(c: Case): Promise<string[]> {
   const h = setup({
     db,
     silent: true,
-    crewKnowledge: true,
+    studioKnowledge: true,
     mergeDecision: {
       models: {
         allowsUse: () => c.directions !== "use-off",
@@ -88,8 +88,8 @@ async function run(c: Case): Promise<string[]> {
       ...(c.directions === "unheard" ? {} : { heard: { from: "turn" as const } }),
     });
   await h.agent.converse("Repair the held batch.");
-  const spawn = toolsOf(h.specs).get("spawn_crewmate");
-  if (!spawn) throw Error("Missing spawn_crewmate");
+  const spawn = toolsOf(h.specs).get("spawn_helper");
+  if (!spawn) throw Error("Missing spawn_helper");
   const shape = {
     ...(c.merging === "words-on" ? { autonomy_ask: true } : {}),
     ...(c.merging === "words-off" ? { autonomy_ask: false } : {}),
@@ -111,7 +111,7 @@ async function run(c: Case): Promise<string[]> {
   };
   let answer: string;
   try {
-    answer = (await spawn.execute("spawn_crewmate", params)).content[0]?.text ?? "";
+    answer = (await spawn.execute("spawn_helper", params)).content[0]?.text ?? "";
   } catch (e) {
     answer = String(e);
   }
@@ -129,7 +129,7 @@ async function run(c: Case): Promise<string[]> {
   }
   if (!filed) return [`nothing filed: ${answer.slice(0, 160)}`];
   const wakes = new InboxStore(h.db)
-    .allFor(FIRSTMATE_RECIPIENT)
+    .allFor(GM_RECIPIENT)
     .filter(
       (row) =>
         row.ref === filed.id &&
@@ -137,10 +137,10 @@ async function run(c: Case): Promise<string[]> {
     );
   if (wakes.length) broken.push("it waits on a ready-start wake");
   if (c.work === "queued") {
-    if (h.crewSessions.length) broken.push("a queued spawn started");
+    if (h.studioSessions.length) broken.push("a queued spawn started");
   } else {
     try {
-      await vi.waitFor(() => expect(h.crewSessions.length).toBeGreaterThan(0));
+      await vi.waitFor(() => expect(h.studioSessions.length).toBeGreaterThan(0));
     } catch {
       broken.push(`it never started (${h.tasks.get(filed.id)?.status})`);
     }

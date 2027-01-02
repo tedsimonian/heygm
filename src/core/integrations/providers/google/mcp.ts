@@ -21,8 +21,8 @@ import type { GoogleKeptCalls, KeptCall } from "./keptCalls";
  * The client declares that it can carry a form to a person
  * (`elicitation.form`) and registers no handler for one: the host never
  * answers Google's question itself. A tool call that comes back asking is a
- * `GoogleAsksToConfirm`, whose words and choices go to the captain on a card,
- * and whose `state` the same call takes back with the captain's pick.
+ * `GoogleAsksToConfirm`, whose words and choices go to the person on a card,
+ * and whose `state` the same call takes back with the person's pick.
  */
 
 export type GoogleService = "gmail" | "calendar" | "drive" | "docs" | "sheets";
@@ -32,7 +32,7 @@ export type GoogleService = "gmail" | "calendar" | "drive" | "docs" | "sheets";
  * list it checks each answer against the tool's output schema, and every
  * Google tool lists one, so Google's question, an `input_required` answer
  * with no structured content, would come back as a broken answer instead
- * of reaching the captain. Holding no list keeps that check off.
+ * of reaching the person. Holding no list keeps that check off.
  */
 const KEEPS_NOTHING: ResponseCacheStore = {
   get: () => undefined,
@@ -56,7 +56,7 @@ export type GoogleMcpOptions = {
   service: GoogleService;
   /** The service's MCP address. */
   url: string;
-  /** The service's name in words served to the crew: Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets. */
+  /** The service's name in words served to the studio: Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets. */
   label: string;
   /** The app's version, named to Google as the client's. */
   version: string;
@@ -75,7 +75,7 @@ export type GoogleMcpOptions = {
   renewed: (refused: string) => Promise<string | undefined>;
   /**
    * Google answered 429, with its Retry-After and its body: the words the
-   * refusal carries to the crew, once the service's wait is kept.
+   * refusal carries to the studio, once the service's wait is kept.
    */
   slowed: (retryAfter: string | null, body: unknown) => string;
   heard: (service: GoogleService, heard: GoogleHeard) => void;
@@ -88,7 +88,7 @@ export class GoogleToolRefused extends Error {}
 export type GoogleChoice = { value: string; label: string };
 
 /**
- * Google's question about one tool call, for the captain: its words, its
+ * Google's question about one tool call, for the person: its words, its
  * question line, its choices, and the call to retry. `asker` is the service
  * the call went to, in the words its card names it by (Gmail, Google
  * Calendar, Google Drive, Google Docs, Google Sheets), never read from
@@ -103,15 +103,15 @@ export type GoogleConfirm = {
   /** The call Google stopped, by its tool's name, and whether it changes or sends something. */
   call: { tool: string; change: boolean };
   /**
-   * Words for the crew naming the action's calls that changed or sent
+   * Words for the studio naming the action's calls that changed or sent
    * something before Google asked, which no answer undoes; absent when none
-   * did. The crew hears them with every outcome of the question, so a
+   * did. The studio hears them with every outcome of the question, so a
    * question that never runs still says what already happened.
    */
   ran?: string;
 };
 
-/** The tool call stopped to ask the captain (`GoogleConfirm`). */
+/** The tool call stopped to ask the person (`GoogleConfirm`). */
 export class GoogleAsksToConfirm extends Error {
   constructor(readonly confirm: GoogleConfirm) {
     // i18n-exempt: an error's words, which no person reads
@@ -119,7 +119,7 @@ export class GoogleAsksToConfirm extends Error {
   }
 }
 
-/** The captain's pick for a question Google asked, with the state the question came with. */
+/** The person's pick for a question Google asked, with the state the question came with. */
 export type GoogleAnswer = { state: string; choice: string };
 
 /**
@@ -141,12 +141,12 @@ type ConfirmState = {
 };
 
 /**
- * One run of one action, across every service it calls: the captain's
+ * One run of one action, across every service it calls: the person's
  * answer, given to the first call that matches its question; the calls an
  * earlier run finished before Google asked, whose answers this run takes in
  * place of sending them again; and the calls this run finished, kept for a
  * later question. Without `kept` nothing is kept, as for a look or a probe,
- * which put no question to the captain.
+ * which put no question to the person.
  */
 export type GoogleRun = {
   answer?: { answer: GoogleAnswer; state: ConfirmState };
@@ -165,7 +165,7 @@ export function googleRun(kept?: GoogleKeptCalls, answer?: GoogleAnswer): Google
   const state = stateOf(answer);
   const reused = state.kept !== undefined ? kept?.take(state.kept) : [];
   if (!reused && state.changed)
-    // i18n-exempt: words served to the crew, which stay English
+    // i18n-exempt: words served to the studio, which stay English
     throw new Error(
       "A step of this action changed or sent something before Google asked, and the app no longer holds that step's answer, so nothing ran again. Check in Google what that step did before calling again.",
     );
@@ -258,8 +258,8 @@ function textOf(result: CallToolResult): string {
 }
 
 /**
- * What already happened before Google asked, for the crew: each change by
- * its service and tool, with the id Google gave what it made, so the crew
+ * What already happened before Google asked, for the studio: each change by
+ * its service and tool, with the id Google gave what it made, so the studio
  * can find it in Google.
  */
 function ranWords(changes: readonly KeptCall[]): string {
@@ -268,12 +268,12 @@ function ranWords(changes: readonly KeptCall[]): string {
       ? `${call.label} ${call.tool} (id ${call.result.id})`
       : `${call.label} ${call.tool}`,
   );
-  // i18n-exempt: words served to the crew, which stay English
+  // i18n-exempt: words served to the studio, which stay English
   return `Before Google asked, this action already ran ${named.join(", ")}, which no answer undoes.`;
 }
 
 /**
- * Google's question, when it is one the captain can answer on a card: a
+ * Google's question, when it is one the person can answer on a card: a
  * form with one choice among named values. Anything else is refused, since
  * the host answers nothing itself.
  */
@@ -331,7 +331,7 @@ function confirmOf(
     );
   }
   if (options.length === 0) throw cannot;
-  // Kept only once the question is one the captain can answer, so a refused one holds nothing.
+  // Kept only once the question is one the person can answer, so a refused one holds nothing.
   const kept = run.kept && run.finished.length > 0 ? run.kept.keep(run.finished) : undefined;
   const state: ConfirmState = {
     service,
@@ -376,7 +376,7 @@ function stateOf(answer: GoogleAnswer): ConfirmState {
  * go after a failure of the connection itself, so the next call connects
  * again. `tools(run)` gives the calls of one action (`GoogleRun`): a call
  * an earlier run finished answers from it, and the first call that matches
- * the question's own carries the captain's answer.
+ * the question's own carries the person's answer.
  */
 export function googleMcp(options: GoogleMcpOptions): {
   tools: (run?: GoogleRun) => GoogleTool;
@@ -403,7 +403,7 @@ export function googleMcp(options: GoogleMcpOptions): {
         });
       } catch {
         options.heard(options.service, { kind: "unavailable" });
-        // i18n-exempt: words served to the crew, which stay English
+        // i18n-exempt: words served to the studio, which stay English
         throw new GoogleStopped(`Could not reach ${options.label}.`, call);
       }
     };
@@ -432,7 +432,7 @@ export function googleMcp(options: GoogleMcpOptions): {
       const link = disabledServiceLink(jsonOf(await response.clone().text()));
       if (link) {
         options.heard(options.service, { kind: "service", link });
-        // i18n-exempt: words served to the crew, which stay English
+        // i18n-exempt: words served to the studio, which stay English
         throw new GoogleStopped(
           `${options.label}'s MCP service is off in the user's Google Cloud project. The user turns it on there; Settings -> Games and tools links to it.`,
           false,
@@ -445,7 +445,7 @@ export function googleMcp(options: GoogleMcpOptions): {
     }
     if (response.status >= 500) {
       options.heard(options.service, { kind: "unavailable" });
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       throw new GoogleStopped(`${options.label} failed (status ${response.status}).`, call);
     }
     if (response.ok) options.heard(options.service, { kind: "answered" });
@@ -458,7 +458,7 @@ export function googleMcp(options: GoogleMcpOptions): {
         { name: "heygm", version: options.version },
         {
           versionNegotiation: { mode: "auto" },
-          // A form can reach a person, but no handler answers one: the captain does, on a card.
+          // A form can reach a person, but no handler answers one: the person does, on a card.
           capabilities: { elicitation: { form: {} } },
           inputRequired: { autoFulfill: false },
           responseCacheStore: KEEPS_NOTHING,
@@ -497,7 +497,7 @@ export function googleMcp(options: GoogleMcpOptions): {
     if (error instanceof GoogleStopped) {
       if (error.left) await letGo();
       if (change && error.left)
-        // i18n-exempt: words served to the crew, which stay English
+        // i18n-exempt: words served to the studio, which stay English
         throw new IntegrationOutcomeUnknown(`${error.message} The change may have happened.`);
       throw new Error(error.message);
     }
@@ -518,7 +518,7 @@ export function googleMcp(options: GoogleMcpOptions): {
     if (SdkHttpError.isInstance(error))
       throw new Error(`${options.label} refused (status ${error.status}).`);
     if (change)
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       throw new IntegrationOutcomeUnknown(
         `${options.label} did not answer: ${error instanceof Error ? error.message : String(error)}`,
       );

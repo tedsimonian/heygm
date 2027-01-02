@@ -5,7 +5,7 @@ import { useRestLabel } from "../../design";
 import { useCommandKeys } from "../keyHints";
 
 /**
- * The folded docks' edge tabs (the captain's tweak 2): a 4px accent strip
+ * The folded docks' edge tabs (the person's tweak 2): a 4px accent strip
  * at each side whose panels gave up their width, saying they are one click
  * away. The click collapses the thread, which is what returns them - the
  * thread's messages stay on the record and the reply row returns to the
@@ -98,7 +98,7 @@ export function FocusEdge({ onFocus }: { onFocus: () => void }) {
 export const EDGE_KEY_STEP = 16;
 
 /**
- * The captain's drag on a lone card's edges (his Q5 A: facts, then the
+ * The person's drag on a lone card's edges (his Q5 A: facts, then the
  * author's hint, then his own hand). The card is centred, so one edge moved
  * by a pixel moves the other the same way and the card grows by two. It
  * holds while the card is up and through its revisions; a double click, or

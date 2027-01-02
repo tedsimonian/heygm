@@ -9,7 +9,7 @@ import { FSEVENTSD_AUTO_RESTART } from "../connection/cardCompatibility";
 import { listsChange } from "../connection/contractChanges";
 import { askedInFrontOf } from "../devices/askedInFrontOf";
 import type { HomeDevices } from "../devices/homeDevices";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import type { StandIns } from "../standIns";
 import type { SettingsStore } from "../storage/settingsStore";
 import { fseventsdHelperPath } from "./fseventsdAutoRestart";
@@ -39,7 +39,7 @@ export function startHomeFseventsd({
   homeName: () => string;
   app: Parameters<typeof fseventsdHelperPath>[0];
   watched: () => boolean;
-  supervisor: Pick<CrewSupervisor, "cards" | "hostOps">;
+  supervisor: Pick<StudioSupervisor, "cards" | "hostOps">;
   settings: Pick<
     SettingsStore,
     | "fseventsdRestartPending"

@@ -7,19 +7,19 @@ import { seedTask } from "../src/core/tasks/seedTask";
 import { setup } from "./helpers/cardServiceHarness";
 
 /**
- * INF-15559's approved plan, part 2: "put aside then bring forward returns
+ * An approved plan, part 2: "put aside then bring forward returns
  * a card to its place, a row's move moves only its holder, and no move
  * changes answers, thread, task or turn owner", with one exception the
- * card service keeps: bring forward shows a crewmate's card held for its
- * close-out now (`CardRelease.shown`). The captain's ask: "we need
+ * card service keeps: bring forward shows a helper's card held for its
+ * close-out now (`CardRelease.shown`). The person's ask: "we need
  * to be able to move the cards either from put aside to in front of the
  * user or the other way."
  *
  * A bounded check on the real card service, over every sequence of up to
  * three moves - put aside, bring back (the minus's request with false) and
- * bring forward (`inf:cards:show`) - on one card in each state: standing
+ * bring forward (`gm:cards:show`) - on one card in each state: standing
  * alone with no wait, waiting for its author's answer or for its
- * crewmate's close-out, put aside or not; or a row of an automation card,
+ * helper's close-out, put aside or not; or a row of an automation card,
  * with the row and that card each put aside or not. A second card stands
  * on the stack beside it. Each move's expected place is worked out from
  * the plan's words (`expected`), never read from the code under test.
@@ -54,10 +54,10 @@ for (let length = 1; length <= 3; length++)
 const question = (id: string, taskId: string, n: number): Card => ({
   id,
   taskId,
-  author: "crewmate",
+  author: "helper",
   priority: 30,
   title: `Send this week's reach export ${n}?`,
-  meta: "crewmate",
+  meta: "helper",
   body: "<p>The export is drafted for 14 subscribers.</p>",
   actions: [
     { id: "send", label: "Send it", default: true },
@@ -69,7 +69,7 @@ const question = (id: string, taskId: string, n: number): Card => ({
   status: "ready",
 });
 
-/** The same question as its crewmate writes it. */
+/** The same question as its helper writes it. */
 const decisionOf = ({ title, body, actions }: Card) => ({ title, body, actions });
 
 /** Lay out one case: the card under check, its automation card for a row, and a card beside them. */
@@ -98,12 +98,12 @@ function layOut(one: Case) {
   cardStore.upsert(question(BESIDE, "other", 2));
   const cards = make();
   // A restart releases every close-out wait, so a card waits for its
-  // crewmate's close-out only once written after the cards are up.
+  // helper's close-out only once written after the cards are up.
   const target = closeOut
-    ? cards.emitCrewmateCard("export", decisionOf(question(TARGET, "export", 1)), "m")
+    ? cards.emitHelperCard("export", decisionOf(question(TARGET, "export", 1)), "m")
     : TARGET;
   if (closeOut && one.minimized) cards.setMinimized(target, true);
-  cardStore.appendMessage({ cardId: target, who: "captain", text: "Is the list current?" });
+  cardStore.appendMessage({ cardId: target, who: "person", text: "Is the list current?" });
   cards.runCardRows();
   if (one.row) {
     if (!cards.get(RUN_CARD)) throw new Error("the automation drew no card for its row");
@@ -133,7 +133,7 @@ function expected(one: Case, moves: Move[]): CardPlace {
   let aside = one.minimized;
   for (const move of moves) {
     aside = move === "aside";
-    // Bring forward shows a crewmate's card held for its close-out now; an
+    // Bring forward shows a helper's card held for its close-out now; an
     // author's answer it never stands in for.
     if (move === "forward" && wait === "close-out") wait = "none";
   }
@@ -141,7 +141,7 @@ function expected(one: Case, moves: Move[]): CardPlace {
   if (wait === "close-out")
     return {
       place: "waiting",
-      wait: { for: "close-out", writer: { kind: "crewmate", taskId: "export" } },
+      wait: { for: "close-out", writer: { kind: "helper", taskId: "export" } },
     };
   return { place: aside ? "aside" : "on_stack" };
 }
@@ -154,7 +154,7 @@ function run(cards: CardService, move: Move, id: string): void {
 /**
  * What no move may change: each card but its put-aside mark and its wait,
  * the thread, each task as saved (its status, so whose turn it is, among
- * them) and the captain gates the card service synced.
+ * them) and the person gates the card service synced.
  */
 function untouched(
   cards: CardService,
@@ -178,7 +178,7 @@ function untouched(
   };
 }
 
-describe("card moves (INF-15559 part 2), every sequence of up to three moves", () => {
+describe("card moves, every sequence of up to three moves", () => {
   it(`moves each of ${CASES.length} cards as the plan says, through ${SEQUENCES.length} sequences`, () => {
     let checked = 0;
     for (const one of CASES)
@@ -214,7 +214,7 @@ describe("card moves (INF-15559 part 2), every sequence of up to three moves", (
       const seen =
         start?.place === "on_stack" ||
         (start?.place === "inside" && start.holderPlace.place === "on_stack");
-      // A card the captain could see is back where it was; one waiting for its
+      // A card the person could see is back where it was; one waiting for its
       // author's answer still waits for it.
       if (seen || (!one.row && one.wait === "answer"))
         expect(cards.place(target), JSON.stringify(one)).toEqual(start);

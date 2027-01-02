@@ -50,23 +50,19 @@ describe("taskMovesOf", () => {
     });
   });
 
-  // The captain's choice on INF-8452's review (card-b7110f58-review-8452-r1):
-  // a task handed to the first mate shows "under Working, marked first mate,
-  // Start off", since starting it means asking the first mate to work on it
-  // (the captain's message 7874).
-  it("turns Start and the queue moves off for a task handed to the first mate, and keeps Drop", () => {
-    const handed = task({ firstmate: "handed" });
+  // The person's choice on a review (card-b7110f58-review-8452-r1):
+  // a task handed to the GM shows "under Working, marked GM,
+  // Start off", since starting it means asking the GM to work on it
+  // (the person's message 7874).
+  it("turns Start and the queue moves off for a task handed to the GM, and keeps Drop", () => {
+    const handed = task({ gm: "handed" });
     const off = { ok: false, text: "It is with your GM." };
     expect(taskMovesOf(handed)?.["start-task"]).toEqual(off);
     expect(taskMovesOf(handed)?.["queue-task"]).toEqual(off);
     expect(taskMovesOf(handed)?.["unqueue-task"]).toEqual(off);
     expect(allowed(handed)).toEqual(["drop-task"]);
     // Before the hand-off, Start is what hands it over.
-    expect(allowed(task({ firstmate: "assigned" }))).toEqual([
-      "start-task",
-      "drop-task",
-      "queue-task",
-    ]);
+    expect(allowed(task({ gm: "assigned" }))).toEqual(["start-task", "drop-task", "queue-task"]);
   });
 
   it("names what blocked work waits on", () => {
@@ -80,7 +76,7 @@ describe("taskMovesOf", () => {
     });
   });
 
-  // INF-2062: started work can also go back to the backlog, keeping its work.
+  // Started work can also go back to the backlog, keeping its work.
   it("lets started work stop or go back to the backlog, and interrupted work continue", () => {
     const working = task({ status: "active", activity: "running", startedAt: 5 });
     expect(allowed(working)).toEqual(["stop-task", "unqueue-task"]);
@@ -92,7 +88,7 @@ describe("taskMovesOf", () => {
     ]);
   });
 
-  // INF-16580's plan: a plan card away for its critique opens early from its task, so its
+  // A plan: a plan card away for its critique opens early from its task, so its
   // Show the card move passes where the record bar offers it (docs/card-threads.md).
   it("lets a task whose plan card is away for its critique show the card", () => {
     const planning = { status: "active", activity: "idle", startedAt: 5 } as const;
@@ -105,7 +101,7 @@ describe("taskMovesOf", () => {
     });
   });
 
-  // INF-2062: a started task back in the backlog waits for Start, and only Start picks it up.
+  // A started task back in the backlog waits for Start, and only Start picks it up.
   it("lets started work in the backlog start again or stop, and refuses queueing it", () => {
     const parked = task({ status: "active", activity: "idle", startedAt: 5, backlogSince: 9 });
     expect(allowed(parked)).toEqual(["start-task", "stop-task"]);
@@ -119,8 +115,8 @@ describe("taskMovesOf", () => {
     });
   });
 
-  // The one drop keeps open parts planned (INF-3169's piece 4, the
-  // captain's pick "Also fold the three into one drop").
+  // The one drop keeps open parts planned (the
+  // person's pick "Also fold the three into one drop").
   it("keeps a parent's parts as the work, and drops it with its parts still open", () => {
     const parent = task({ children: { total: 2, closed: 1 } });
     expect(allowed(parent)).toEqual(["drop-task"]);
@@ -129,7 +125,7 @@ describe("taskMovesOf", () => {
 
   it("offers dropped work only Start again, unless replaced or containing parts", () => {
     expect(allowed(task({ status: "dropped" }))).toEqual(["start-again"]);
-    expect(allowed(task({ status: "dropped", replacedBy: "FI3-8" }))).toEqual([]);
+    expect(allowed(task({ status: "dropped", replacedBy: "PI3-8" }))).toEqual([]);
     expect(allowed(task({ status: "dropped", children: { total: 1, closed: 1 } }))).toEqual([]);
   });
 

@@ -11,11 +11,11 @@ import type { BrowserOp, BrowserOpInput, BrowserReply, ChannelAnswer } from "./p
 
 /**
  * `heygm-browser-axi`, the task browser's command (docs/axi-commands.md, "The
- * browser command"; after chrome-devtools-axi): every way a crewmate opens,
+ * browser command"; after chrome-devtools-axi): every way a helper opens,
  * reads, uses, photographs and closes its task's own browser, as commands
  * in its shell. The table only turns arguments into the task browser's own
  * operations and prints their answers; every decision - where a page may
- * go, what a crewmate reads, a stale ref, the captain's control, a final
+ * go, what a helper reads, a stale ref, the person's control, a final
  * submission - stays `TaskBrowsers`'s, reached through the task's channel.
  *
  * Nothing here runs script on a page, answers a dialog, emulates a device,
@@ -34,7 +34,7 @@ export type BrowserConnection = {
 
 const DESCRIPTION = `This task's own browser: open public websites over https, private sites the user allowed and pages ${HERE.this} serves, read them as outlines with refs, use them with real input, and photograph them into your evidence folder.`;
 
-/** A ref as a crewmate may write it: `@g1:e5`, `g1:e5` or `[g1:e5]`. */
+/** A ref as a helper may write it: `@g1:e5`, `g1:e5` or `[g1:e5]`. */
 const REF_ARG = new RegExp(`^@?\\[?(${REF_PATTERN})\\]?$`, "i");
 
 /**
@@ -42,7 +42,7 @@ const REF_ARG = new RegExp(`^@?\\[?(${REF_PATTERN})\\]?$`, "i");
  * (docs/task-browser.md): the sign-in rule where a page is opened, the
  * payment rule and what its review names on the home view and in the help
  * of every command that presses, and the signed-in rule on every answer from a browser that may
- * show the captain's account. The document rule (INF-2375) rides the home
+ * show the person's account. The document rule rides the home
  * view and the click's help, where a site's one-time letter or receipt is
  * reached and downloaded. The prompt line carries the payment rule too.
  */
@@ -53,7 +53,7 @@ export function browserRules(mode?: AppToolWordsMode) {
     review: `That review names what the user commits to, read from the page now - for a trip the route, dates and times with time zones, passengers, seller, total and currency, baggage and fare rules - with anything uncertain and what changed; label the step, such as ${BROWSER_PAY_STEP}, beside one such as Stop here. If the page does not confirm the user's last step, the outcome is unknown: never submit, reload or resend it; check where the site lists it; ask the user. ${UNKNOWN_OUTCOME_WORDS} If the price or terms change after a review, stop and review again: an earlier choice does not cover them`,
     signedIn:
       "This browser may show the user's account: keep only the results the task needs, never passwords, codes or card numbers; a screenshot needs --reason",
-    document: `A document the task must keep, such as a confirmation letter or receipt: before submitting, read how the site delivers it and name on the review card any choice that loses a mailed copy or later access; once offered, download it at once (it lands in your evidence folder) and open it before other work, since the site's page can expire while the tab stays open; a screenshot does not replace it; if it is lost, ${appTool("report", mode)} needs_firstmate naming it, even while a card of yours waits`,
+    document: `A document the task must keep, such as a confirmation letter or receipt: before submitting, read how the site delivers it and name on the review card any choice that loses a mailed copy or later access; once offered, download it at once (it lands in your evidence folder) and open it before other work, since the site's page can expire while the tab stays open; a screenshot does not replace it; if it is lost, ${appTool("report", mode)} needs_gm naming it, even while a card of yours waits`,
   } as const;
 }
 
@@ -234,7 +234,7 @@ function command(
 }
 
 const NO_RULES: readonly string[] = [];
-// i18n-exempt: a command's usage, read in the crewmate's shell
+// i18n-exempt: a command's usage, read in the helper's shell
 const OPEN_SPEC = "open <url> [--start <command> --within <seconds>]";
 const SCROLL_DIRECTIONS = ["up", "down", "top", "bottom"] as const;
 type ScrollDirection = (typeof SCROLL_DIRECTIONS)[number];
@@ -268,14 +268,14 @@ export function browserCommands(
         if (start === undefined && within === undefined)
           return ask(browser, "open", "navigate", { url }, openRules);
         if (typeof start !== "string" || !start.trim())
-          // i18n-exempt: a command refusal read in the crewmate's shell
+          // i18n-exempt: a command refusal read in the helper's shell
           invalid(
             "--within goes with --start, the command that starts the page",
             usage("open", OPEN_SPEC),
           );
         const seconds = typeof within === "string" && /^\d+$/.test(within) ? Number(within) : 0;
         if (!Number.isSafeInteger(seconds) || seconds < 1)
-          // i18n-exempt: a command refusal read in the crewmate's shell
+          // i18n-exempt: a command refusal read in the helper's shell
           invalid(
             "--start needs --within, how many seconds the page may take to answer, a whole number from 1",
             usage("open", OPEN_SPEC),
@@ -584,7 +584,7 @@ async function home(browser: BrowserConnection): Promise<string> {
   // A kept refusal is told above a fresh look, which this call takes now
   // that the kept answer is read.
   if (reply.kind === "earlier" && reply.answer.refused) {
-    // i18n-exempt: a kept refusal read in the crewmate's shell
+    // i18n-exempt: a kept refusal read in the helper's shell
     const earlier = `Your earlier ${reply.command} was refused: ${reply.answer.text}`;
     const fresh = await browser.call("snapshot", "inspect", {});
     return `${encode({ earlier })}\n${homeView(fresh)}`;
@@ -629,7 +629,7 @@ export function browserAxi(
     description: DESCRIPTION,
     version,
     commands: browserCommands(),
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     bare: "the page as it is now, with its refs",
     home,
     connect,

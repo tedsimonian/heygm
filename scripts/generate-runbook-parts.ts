@@ -7,10 +7,10 @@ import { staleGeneratedFile } from "./github-errors.ts";
 // A card part a runbook ships is copied into a card body, whose size is capped. Its code - the
 // readable sources under src/core/runbooks/parts/, minified here - is the app's own part
 // (src/shared/appParts.generated.json), which every reader puts in place of the part's reference
-// (docs/card-authoring.md, "Parts by reference"), so the part a crewmate copies holds only its
+// (docs/card-authoring.md, "Parts by reference"), so the part a helper copies holds only its
 // markup, its data block and that reference.
 // Its page is the whole part, code included, in a document with the app's colors, which a
-// card's frame gives it, so a crewmate can open it in a browser and photograph it for a pull
+// card's frame gives it, so a helper can open it in a browser and photograph it for a pull
 // request.
 const parts = [
   {
@@ -54,7 +54,7 @@ for (const part of parts) {
     part.output,
     template
       .replace("<style data-source></style>\n", "")
-      .replace("<script data-source></script>", () => `<script data-inf-part="${part.source}"></script>`),
+      .replace("<script data-source></script>", () => `<script data-gm-part="${part.source}"></script>`),
   ]);
   appParts[part.source] = { style: css, script: js };
   const tokens = await minified(

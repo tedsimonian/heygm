@@ -34,7 +34,7 @@ import { sshRefusal } from "./sshRefusal";
 import { UBUNTU_PACKAGE_BIN, ubuntuPackageRelease } from "./ubuntuPackage";
 
 /**
- * Setting the first mate up on another computer over SSH, from the welcome
+ * Setting the GM up on another computer over SSH, from the welcome
  * screen's Another computer (docs/first-launch.md, "Setting it up from
  * here"): the first five of its seven steps, one call each time the person
  * answers, as Join by its address asks. Steps 1 to 4 are adding a computer
@@ -42,9 +42,9 @@ import { UBUNTU_PACKAGE_BIN, ubuntuPackageRelease } from "./ubuntuPackage";
  * person's own SSH or the password once, the look, and the copy, or the
  * Ubuntu package on Ubuntu 24.04 and 26.04. Step 5 is new: in place of
  * `work join`, the copy kept in that account's Applications folder runs its
- * own `start-at-boot`, which starts a first mate there with the record that
+ * own `start-at-boot`, which starts a GM there with the record that
  * account already has, or a fresh one. Nothing there joins this computer's
- * first mate; the window joins the one there after (`inf:devices:join-at`).
+ * GM; the window joins the one there after (`gm:devices:join-at`).
  *
  * A root sign-in on Linux makes an ordinary account named `heygm` once
  * the person agreed, carrying the keys root's SSH lets in, and goes on as
@@ -148,7 +148,7 @@ export async function homeAt(
       changed = true;
       const made = await runSsh({
         ...reach.sshFor(address),
-        command: ["/bin/sh", "-c", MAKE_ACCOUNT, "firstmate", HOME_ACCOUNT],
+        command: ["/bin/sh", "-c", MAKE_ACCOUNT, "gm", HOME_ACCOUNT],
         timeoutMs: reach.options.lookTimeoutMs ?? LOOK_TIMEOUT_MS,
       });
       if (made.code === SSH_FAILED) {
@@ -241,13 +241,7 @@ export async function homeAt(
       );
       const sent = await runSsh({
         ...reach.sshFor(address),
-        command: [
-          "/bin/sh",
-          "-c",
-          receive,
-          "firstmate",
-          build.form === "bundle" ? "" : build.sha256,
-        ],
+        command: ["/bin/sh", "-c", receive, "gm", build.form === "bundle" ? "" : build.sha256],
         stdin: (sink) => sendCopy(build, sink, copy.add),
         timeoutMs: reach.options.sendTimeoutMs ?? REMOTE_LOGIN_TIME_LIMIT_MS,
       });
@@ -270,7 +264,7 @@ export async function homeAt(
         }).catch(() => undefined);
       return stop("cancelled");
     }
-    // 5. Its own start-at-boot starts a first mate there, with that account's record or a fresh one.
+    // 5. Its own start-at-boot starts a GM there, with that account's record or a fresh one.
     at = "start";
     step.say("setting-up", remoteLoginSaid.starting(computer), {
       name: computer,
@@ -278,7 +272,7 @@ export async function homeAt(
     });
     const started = await runSsh({
       ...reach.sshFor(address),
-      command: ["/bin/sh", "-c", HOME_START, "firstmate", program],
+      command: ["/bin/sh", "-c", HOME_START, "gm", program],
       timeoutMs: reach.options.lookTimeoutMs ?? LOOK_TIMEOUT_MS,
     });
     if (started.code === SSH_FAILED) {
@@ -312,7 +306,7 @@ function lookStop(
   chip: Parameters<FarBuilds["canSend"]>[1],
   builds: FarBuilds,
 ): [HomeAtRefusal, Partial<Omit<HomeAtRefused, "refused" | "step">>] | null {
-  // A first mate started beside a work grant, or a closed window's, would share that account's record with another first mate.
+  // A GM started beside a work grant, or a closed window's, would share that account's record with another GM.
   if (look.joined || look.windowHome) return ["already-joined", {}];
   if (!ubuntuPackage) {
     if (look.needs.length > 0)
@@ -369,7 +363,7 @@ async function signIn(
   }
 }
 
-/** The same computer, at the same port, signed in to as the account made for the first mate. */
+/** The same computer, at the same port, signed in to as the account made for the GM. */
 function accountAddress(address: string): string | null {
   const parts = addressParts(address);
   const host = parts.address.slice(parts.address.lastIndexOf("@") + 1);

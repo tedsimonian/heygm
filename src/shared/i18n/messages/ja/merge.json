@@ -78,7 +78,7 @@
   "mergeRuleWorkflows": "必須のワークフロー",
   "mergeSentForReview": "{change} をレビューに送りました。{place} が {who} にレビューを依頼しました。",
   "mergeSentForReviewUnnamed": "{place} で {change} をレビューに送りました。",
-  "mergeSetByFirstMate": "このタスクのためにGMが設定しました。",
+  "mergeSetByGm": "このタスクのためにGMが設定しました。",
   "mergeSetInProject": "このプロジェクトの設定で決まっています。",
   "mergeStartHoldChanged": "このタスクの開始後に指示 {id} が変更または廃止されたため、このマージはあなたに確認します。",
   "mergeStartHoldElsewhere": "指示 {id} があなたの確認なしのマージを認めているのは、メインブランチ以外のブランチへのマージだけです。この指示によるマージは、すべてあなたに確認します。",

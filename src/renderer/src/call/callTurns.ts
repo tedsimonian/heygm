@@ -4,7 +4,7 @@ import { wordEnds } from "../design/core/wholeWords";
 
 /**
  * A call's turns as a page draws them (docs/live-voice/the-words.md). The
- * first mate's computer owns where a turn starts and ends and what it holds
+ * GM's computer owns where a turn starts and ends and what it holds
  * (src/core/call/callTurns.ts); this says what each line of a turn shows,
  * which of the voice's words have been heard, and where a turn stands among
  * the recorded rounds. It draws nothing and keeps nothing.
@@ -37,7 +37,7 @@ export function turnTaken(
   return turns.map((one) => (one === held ? next : one));
 }
 
-/** The captain spoke in the turn: the app hears them, or the provider took words it has yet to write. */
+/** The person spoke in the turn: the app hears them, or the provider took words it has yet to write. */
 const spokenIn = (turn: CallTurn): boolean => turn.hearing || turn.words.length > 0;
 
 /** A word the provider wrote nothing for is no word; one it still writes may be. */
@@ -145,7 +145,7 @@ export function turnsPaced(
   return moved ? next : turns;
 }
 
-/** A run of the captain's words in one ink; `dim` while they may change or no request took them. */
+/** A run of the person's words in one ink; `dim` while they may change or no request took them. */
 export type TurnPart = { text: string; dim: boolean };
 
 /** Two runs of words the provider wrote as turns of their own, spaced where their script is. */
@@ -161,7 +161,7 @@ function joined(before: string, next: string): string {
   return `${before} ${next}`;
 }
 
-/** The captain's words in a turn, and whether more of them are arriving. */
+/** The person's words in a turn, and whether more of them are arriving. */
 export function turnWords(turn: CallTurn): { parts: TurnPart[]; text: string; arriving: boolean } {
   const parts: TurnPart[] = [];
   const add = (text: string, dim: boolean) => {
@@ -188,7 +188,7 @@ export function turnWords(turn: CallTurn): { parts: TurnPart[]; text: string; ar
   };
 }
 
-/** The first mate's line in a turn, by the order the captain approved: its answer, work under way, the voice's own words. */
+/** The GM's line in a turn, by the order the person approved: its answer, work under way, the voice's own words. */
 export type TurnLine =
   | { kind: "answer"; text: string }
   | { kind: "working" }
@@ -221,11 +221,11 @@ export function turnDrawn(one: DrawnTurn): boolean {
 export type PlacedTurn<R> = { turn: string; parts: R[]; live?: DrawnTurn };
 export type Placed<R> = { round: R } | PlacedTurn<R>;
 
-/** A message the captain took back: its id where the page knows it, and its words. */
+/** A message the person took back: its id where the page knows it, and its words. */
 export type TakenBack = { ask?: string | undefined; text: string };
 
 /**
- * A live turn without the requests the captain took back: what it still asks
+ * A live turn without the requests the person took back: what it still asks
  * is all it says and waits for. One with nothing else left stays as it is,
  * and its recorded round says it was reverted.
  */
@@ -300,21 +300,21 @@ export function placeTurns<R>(
 }
 
 /**
- * The turns of a call with a first mate's computer that sends none, from
+ * The turns of a call with a GM's computer that sends none, from
  * the words it hears and says (`call-turns`, src/shared/contract-changes/):
- * one exchange at a time, over once the captain speaks after an answer.
+ * one exchange at a time, over once the person speaks after an answer.
  */
 export function turnsFromWords(
   turns: readonly DrawnTurn[],
-  who: "captain" | "first-mate",
+  who: "person" | "gm",
   text: string,
   now: { recorded: number; at: number },
 ): DrawnTurn[] {
   const last = turns.at(-1)?.turn;
-  const open = last && (who === "first-mate" || !last.voice) ? last : undefined;
+  const open = last && (who === "gm" || !last.voice) ? last : undefined;
   const before = open?.words[0]?.text ?? "";
-  const heard = who === "captain" ? joinHeard(before, text).trimStart() : before;
-  const said = (open?.voice?.text ?? "") + (who === "captain" ? "" : text);
+  const heard = who === "person" ? joinHeard(before, text).trimStart() : before;
+  const said = (open?.voice?.text ?? "") + (who === "person" ? "" : text);
   const turn: CallTurn = {
     key: open?.key ?? `words-${now.at}-${turns.length}`,
     words: heard ? [{ id: "piece-1", text: heard, settled: true, sent: false }] : [],

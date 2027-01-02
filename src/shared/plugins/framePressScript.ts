@@ -7,7 +7,7 @@
 export const WEBKIT_HIGHLIGHT_DELAY_MS = 120;
 
 /**
- * Trusted bridge code for a finger's held press (INF-1337), spliced into
+ * Trusted bridge code for a finger's held press, spliced into
  * `FRAME_BRIDGE_SCRIPT` after `FRAME_ANNOTATION_SCRIPT`, whose Point at it
  * reads: a touch or pen press held from 0.12 s up, and in Point at any press
  * on a part, acts on its own trusted release, so a press the browser's own
@@ -78,10 +78,10 @@ export const WEBKIT_HIGHLIGHT_DELAY_MS = 120;
  */
 export const FRAME_PRESS_SCRIPT = `  var press = { held: null, released: null, acted: false, clicking: null };
   var PRESS_OWN = "input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]), textarea, select, option, [contenteditable]:not([contenteditable=false]), video, audio, canvas, [draggable=true]";
-  var PRESS_CONTROL = "a[href], button, label, summary, input, [role=button], [data-inf-action], [data-inf-draft], [data-inf-log], [data-inf-demo-play], img, svg";
+  var PRESS_CONTROL = "a[href], button, label, summary, input, [role=button], [data-gm-action], [data-gm-draft], [data-gm-log], [data-gm-demo-play], img, svg";
   function takesOwnTouches(element) {
     for (var at = element; at && at.nodeType === 1; at = at.parentElement) {
-      if (at.classList.contains("inf-compare-stage")) return false;
+      if (at.classList.contains("gm-compare-stage")) return false;
       var action = getComputedStyle(at).touchAction;
       if (action && action !== "auto" && action !== "manipulation") return true;
     }
@@ -93,7 +93,7 @@ export const FRAME_PRESS_SCRIPT = `  var press = { held: null, released: null, a
   }
   function pressClick(held, at) {
     var activation = navigator.userActivation;
-    if (activation && !activation.isActive && held.target.closest("[data-inf-picture], .inf-compare-stage")) return;
+    if (activation && !activation.isActive && held.target.closest("[data-gm-picture], .gm-compare-stage")) return;
     press.acted = true;
     var click = new MouseEvent("click", {
       bubbles: true, cancelable: true, composed: true, view: window, detail: 1,

@@ -4,12 +4,12 @@ import { constraintText } from "./briefLines";
 import type { SpawnConstraint } from "./intentBrief";
 
 /** How the planner's notice of a critique's findings opens. */
-// i18n-exempt: served to the planner crewmate, stays English
+// i18n-exempt: served to the planner helper, stays English
 export const PLAN_CRITIQUE_FINDINGS_OPENING = "The user pressed Critique on your plan card";
 
 /**
  * The findings, as the planner hears them once: what to do with each - change
- * the plan where it agrees, ask the captain a real tradeoff with both views,
+ * the plan where it agrees, ask the person a real tradeoff with both views,
  * or say why it disagrees - and how to revise the same card.
  */
 export function critiqueFindingsWords(facts: {
@@ -20,19 +20,19 @@ export function critiqueFindingsWords(facts: {
   findings: readonly PlanCritiqueFinding[];
   words?: string;
 }): string {
-  // i18n-exempt: a notice served to the planner crewmate, never shown to a person
+  // i18n-exempt: a notice served to the planner helper, never shown to a person
   const by = facts.model ? ` on ${facts.model}` : "";
-  // i18n-exempt: a notice served to the planner crewmate, never shown to a person
+  // i18n-exempt: a notice served to the planner helper, never shown to a person
   const pressed = `${PLAN_CRITIQUE_FINDINGS_OPENING} ${facts.cardId}, and an independent critic${by} read it, without your session.${facts.words?.trim() ? ` Their words with the press, verbatim: "${facts.words.trim()}".` : ""}${facts.earlier ? " It read an earlier version than the card shows now; weigh each finding against the current plan." : ""}`;
   if (facts.verdict === "clear" || facts.findings.length === 0)
-    // i18n-exempt: a notice served to the planner crewmate, never shown to a person
+    // i18n-exempt: a notice served to the planner helper, never shown to a person
     return `${pressed} It found the plan's direction and shape sound and raised nothing. The card already says so; leave it as it is unless you see something yourself.`;
   const lines = facts.findings.map(
     (finding) =>
-      // i18n-exempt: served to the planner crewmate, stays English
-      `- ${finding.id} (${finding.seriousness}, ${finding.way === "ask-captain" ? "only the user's choice settles it" : "you can settle it from the code and the user's words"}) at ${finding.where}: ${finding.sentence} Instead: ${finding.instead} Evidence: ${finding.evidence}`,
+      // i18n-exempt: served to the planner helper, stays English
+      `- ${finding.id} (${finding.seriousness}, ${finding.way === "ask-person" ? "only the user's choice settles it" : "you can settle it from the code and the user's words"}) at ${finding.where}: ${finding.sentence} Instead: ${finding.instead} Evidence: ${finding.evidence}`,
   );
-  // i18n-exempt: a notice served to the planner crewmate, never shown to a person
+  // i18n-exempt: a notice served to the planner helper, never shown to a person
   return [
     `${pressed} Its findings:`,
     ...lines,
@@ -45,14 +45,14 @@ export function critiqueFindingsWords(facts: {
 export type PlanCritiqueFacts = {
   planTitle: string;
   goal: string;
-  /** The captain's words the plan was made for, verbatim. */
+  /** The person's words the plan was made for, verbatim. */
   userWords: string;
-  /** The user words a first mate's review_of start carried, when they are not the plan's own. */
+  /** The user words a GM's review_of start carried, when they are not the plan's own. */
   startWords?: string;
-  /** The words the captain sent with the Critique press. */
+  /** The words the person sent with the Critique press. */
   pressWords?: string;
   /**
-   * What a first mate's `review_of` spawn passed beside it: the critique's
+   * What a GM's `review_of` spawn passed beside it: the critique's
    * own goal and read-only constraint replace the spawn's, so its other
    * constraints and its delivery note reach the critic only here.
    */
@@ -68,26 +68,26 @@ export type PlanCritiqueFacts = {
   plannerKey: string;
 };
 
-// i18n-exempt: served to the critic crewmate, stays English
+// i18n-exempt: served to the critic helper, stays English
 export const PLAN_CRITIQUE_START_WORDS_LEAD =
   "The user's words the GM started this critique with, verbatim:";
 
-// i18n-exempt: served to the critic crewmate, stays English
+// i18n-exempt: served to the critic helper, stays English
 export const PLAN_CRITIQUE_BRIEF_OPENING = "You are the critic of a plan, not its builder";
 
 /**
- * A plan critique's brief (#426; the critic's words the captain chose to
+ * A plan critique's brief (#426; the critic's words the person chose to
  * build with, scored by the eval kept under `tests/plan-critique-eval/`):
  * the view from above on a plan card, answered with one typed verdict.
  */
 export function renderPlanCritiqueBrief(facts: PlanCritiqueFacts): string {
   const file = "file" in facts.card ? facts.card.file : "";
-  // i18n-exempt: served to the critic crewmate, stays English
+  // i18n-exempt: served to the critic helper, stays English
   const saved = `The plan card as the user sees it is handed over whole as ${file}: its path is on this brief's "Attached file ${file}" line. Read it first.`;
-  // i18n-exempt: served to the critic crewmate, stays English
+  // i18n-exempt: served to the critic helper, stays English
   const whole = "The plan card as the user sees it, whole:";
   const where = "file" in facts.card ? [saved] : [whole, facts.card.body];
-  // i18n-exempt: served to the critic crewmate in its brief, stays English
+  // i18n-exempt: served to the critic helper in its brief, stays English
   return [
     `Goal: critique the plan "${facts.planTitle}" before the user approves it, and report one typed verdict.`,
     "Your verdict is the whole deliverable of this internal critique: emit no card, change nothing, commit nothing, push nothing.",
@@ -126,7 +126,7 @@ export function renderPlanCritiqueBrief(facts: PlanCritiqueFacts): string {
     "The planner's last report, whole:",
     facts.plannerReport.trim() || "(the planner has not reported)",
     "",
-    // i18n-exempt: served to the critic crewmate, stays English
+    // i18n-exempt: served to the critic helper, stays English
     `The planner's task is ${facts.plannerKey}. Its record, read with ${appTool("tasks")} by that key, names its evidence folder and the computer it is on; read the evidence there, or copy single files with heygm-files-axi when it is on another computer.`,
     "",
     "Your working copy is a fresh copy of the project's default branch, at the commit it was on when this critique started. Read its AGENTS.md first, especially its principles, and docs/principles.md when it exists. You do not have the planner's session: judge the plan, not the planner's reasoning. Run nothing that writes a file or reaches the network.",
@@ -147,7 +147,7 @@ export function renderPlanCritiqueBrief(facts: PlanCritiqueFacts): string {
     "",
     "Way:",
     "- change-plan: the planner can fix it from the code and the user's words.",
-    "- ask-captain: only the user's choice settles it.",
+    "- ask-person: only the user's choice settles it.",
     "",
     "Raise at most three findings, the ones that would most change what gets built. Each names the concern in one sentence and what would change, and where names a part id or a section of the card, or whole plan, never only a file and line. When the plan's direction and shape are sound, the verdict is clear, with no findings. Use blocked, with blocked_reason, only when you could not read the plan or the code.",
     "",

@@ -1,8 +1,8 @@
 import {
   CACHE_LIFETIMES,
   type CacheLifetime,
-  type FmModelUsage,
-  type FmUsage,
+  type GmModelUsage,
+  type GmUsage,
   usageCostSourceSchema,
 } from "@shared/events";
 import {
@@ -39,10 +39,10 @@ import type { UsageWrappedQuery } from "@shared/usageWrapped";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
 import { taskReadTable } from "./taskRecordFields";
-import { FIRSTMATE_USAGE_TASK_ID, foldUsageDays, PRICED_RECORD, USAGE_DAY_SUMS } from "./usageDays";
+import { foldUsageDays, GM_USAGE_TASK_ID, PRICED_RECORD, USAGE_DAY_SUMS } from "./usageDays";
 import { type WindowUsage, type WindowUsageInput, windowUsage } from "./windowUsage";
 
-export { FIRSTMATE_USAGE_TASK_ID };
+export { GM_USAGE_TASK_ID };
 
 /**
  * The per-account usage ledger (broker phase 2, D-18): one `usage_events`
@@ -60,14 +60,14 @@ export type UsageInput = {
   accountId?: string;
   /** The model the session asked for. */
   model?: { provider: string; id: string };
-  usage: FmUsage;
+  usage: GmUsage;
   /**
    * The kind of inbox message that woke the run this turn request opened
    * (`wakeKindOf`); only on a run's first turn request.
    */
   wokenBy?: string;
   /**
-   * A request no accounting reader had a record for (`FmEvent` `observed`):
+   * A request no accounting reader had a record for (`GmEvent` `observed`):
    * kept in `usage_requests` for Observe alone, never in the ledger.
    */
   observed?: true;
@@ -139,7 +139,7 @@ export type UsageNames = {
 
 /**
  * A finished task (docs/usage.md, "Finished work"): done, not an operation,
- * with a crewmate, started and closed. The summary, its milestones and
+ * with a helper, started and closed. The summary, its milestones and
  * Wrapped count by it.
  */
 const FINISHED_TASK =
@@ -274,7 +274,7 @@ function sumBy<K>(
   return new Map([...parts].map(([at, amounts]) => [at, addUsageAmounts(amounts)]));
 }
 
-/** A place's identity: the Firstmate, other work, or one task. */
+/** A place's identity: the GM, other work, or one task. */
 function placeKey(group: LedgerGroup): string {
   return group.kind === "task" ? `task:${group.task_id}` : group.kind;
 }
@@ -458,7 +458,7 @@ export class UsageStore {
     const row = (
       model: { provider: string | null; id: string } | undefined,
       source: ModelSource | null,
-      counts: Omit<FmModelUsage, "model">,
+      counts: Omit<GmModelUsage, "model">,
       measured?: readonly string[],
       calls?: string,
     ) => {
@@ -510,7 +510,7 @@ export class UsageStore {
     };
     const served = input.usage.models ?? [];
     const requests = input.usage.requests ?? [];
-    const callsOf = (each: NonNullable<FmUsage["requests"]>) =>
+    const callsOf = (each: NonNullable<GmUsage["requests"]>) =>
       JSON.stringify(
         each.map((counts) => ({
           input: counts.input ?? null,
@@ -573,7 +573,7 @@ export class UsageStore {
   /**
    * Settings → Usage (docs/usage.md): the ledger over a period and kind of
    * work, grouped by local day, by provider and recorded model, and by
-   * where it went. Finished tasks count work with a crewmate that started,
+   * where it went. Finished tasks count work with a helper that started,
    * is done, and closed in the period; the milestones count them over all
    * retained history. Nothing here reads the newest model of a task: each
    * record keeps its own.
@@ -611,7 +611,7 @@ export class UsageStore {
           .map(([key]) => key);
       const named = new Set([...largest(usageTokens), ...largest((amount) => amount.cost ?? -1)]);
       return amounts.flatMap(([key, amount]): UsagePlace[] => {
-        if (key === "firstmate" || key === "other") return [{ kind: key, task: null, amount }];
+        if (key === "gm" || key === "other") return [{ kind: key, task: null, amount }];
         if (!named.has(key)) return [];
         const task = tasks.get(key.slice("task:".length));
         return task
@@ -678,7 +678,7 @@ export class UsageStore {
       .prepare(
         `WITH placed AS (
            SELECT d.*,
-                  CASE WHEN d.task_id = @firstmate THEN 'firstmate'
+                  CASE WHEN d.task_id = @gm THEN 'gm'
                        WHEN t.id IS NOT NULL THEN 'task'
                        ELSE 'other' END AS kind,
                   t.id AS known_task
@@ -693,7 +693,7 @@ export class UsageStore {
          GROUP BY day, provider, model, model_source, cost_source, kind, known_task`,
       )
       .all({
-        firstmate: FIRSTMATE_USAGE_TASK_ID,
+        gm: GM_USAGE_TASK_ID,
         since: since === null ? null : localDate(since),
         scope,
       }) as LedgerGroup[];
@@ -812,7 +812,7 @@ export class UsageStore {
     if (query.scope !== "all" && query.scope !== "task") return { query, tasks: [], matching: 0 };
     const since = periodStart(query.period, options.now);
     const params = {
-      firstmate: FIRSTMATE_USAGE_TASK_ID,
+      gm: GM_USAGE_TASK_ID,
       since: since === null ? null : localDate(since),
       limit: query.limit,
     };
@@ -821,7 +821,7 @@ export class UsageStore {
     // columns before any task column joins them.
     const recorded = `recorded AS (
            SELECT d.* FROM usage_days d JOIN tasks t ON t.id = d.task_id
-           WHERE d.task_id <> @firstmate AND (@since IS NULL OR d.day >= @since)
+           WHERE d.task_id <> @gm AND (@since IS NULL OR d.day >= @since)
          )`;
     const { matching } = this.db
       .prepare(`WITH ${recorded} SELECT COUNT(DISTINCT task_id) AS matching FROM recorded`)
@@ -879,7 +879,7 @@ export class UsageStore {
   }
 
   /**
-   * Settings → Usage's Cost per task (docs/usage.md, INF-6217's plan): each
+   * Settings → Usage's Cost per task (docs/usage.md, a plan): each
    * task that finished in the period, or in the window before it, with what
    * it and its reviews spent over their whole lives. A review is the task
    * under the one it checks whose saved kind is review; it, and anything
@@ -991,8 +991,8 @@ export class UsageStore {
 
   /**
    * One task's ledger readings since `since`, oldest first: each row is one
-   * reported request, recorded when it ended (the heartbeat reads the first
-   * mate's, docs/automation.md "The heartbeat").
+   * reported request, recorded when it ended (the heartbeat reads the
+   * GM's, docs/automation.md "The heartbeat").
    */
   readingsSince(
     taskId: string,
@@ -1320,7 +1320,7 @@ function workKindOf(kind: unknown): UsageWorkKind | null {
 }
 
 /**
- * Where a slice of the ledger went: the Firstmate, each project's task work
+ * Where a slice of the ledger went: the GM, each project's task work
  * by saved kind, and other work. A task the facts lack, or whose project is
  * gone, sums under the project no longer on the record.
  */
@@ -1351,7 +1351,7 @@ function whereOf(
   }
   const sum = (slice: readonly LedgerGroup[]) => addUsageAmounts(slice.map(amountOf));
   return {
-    firstmate: sum(groups.filter((group) => group.kind === "firstmate")),
+    gm: sum(groups.filter((group) => group.kind === "gm")),
     projects: [...projects.values()].map(({ project, kinds }) => ({
       project,
       amount: sum([...kinds.values()].flat()),

@@ -7,15 +7,15 @@ import {
 } from "./summaryPoint";
 
 /**
- * The catalog line for where conversations summarize (INF-6693): the same
- * request Settings → Intelligence sends, on the captain's ask.
+ * The catalog line for where conversations summarize: the same
+ * request Settings → Intelligence sends, on the person's ask.
  */
 export const summaryPointLines = {
   "summary-point": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:settings:summary-point:set",
-    current: "inf:settings:summary-point:get",
+    change: "gm:settings:summary-point:set",
+    current: "gm:settings:summary-point:get",
     value: z.strictObject({ point: summaryPointSchema }),
     line: `Set where the GM and helpers summarize a long conversation when asked: "automatic" (${AUTOMATIC_SUMMARY_TOKENS} tokens, the GM's own later when its helpers' context is large, or below a model's first price step), 150000, 200000, 300000, 500000, or "model" for each model's own limit. A number wins over price steps; steps lists the models that charge more once a conversation reaches the point.`,
     toRequest: (v) => [v.point],

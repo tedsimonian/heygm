@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button, Input, Switch } from "../design";
 import { focusWithRing } from "../design/focus";
 import { NearbyList, PortField, sshMustBeOn } from "../devices/NearbyList";
-import { useFirstMateName, useHereAs } from "../devices/useFirstMatePlace";
+import { useGmName, useHereAs } from "../devices/useGmPlace";
 import { useCopied } from "./DevicesLinks";
 import type { DevicesTabViewProps, PackageLineShown } from "./devicesState";
 import { type AddingMac, addingWords } from "./devicesWords";
@@ -24,7 +24,7 @@ import { SettingError } from "./settingRows";
  * Adding a computer in Settings -> Devices (design skill
  * `components/devices/AddAMac`): + A computer's address form with the
  * computers nearby and the two other ways under it, the check line, the
- * password asked once, the question for a Mac another first mate uses, and
+ * password asked once, the question for a Mac another GM uses, and
  * the row of one being added.
  */
 
@@ -46,11 +46,11 @@ function OtherWays({
     onMake(what, addAbilities);
   };
   return (
-    <div className="fm-devices-other-ways" data-device-other-ways="">
-      <div className="fm-devices-question">
+    <div className="gm-devices-other-ways" data-device-other-ways="">
+      <div className="gm-devices-question">
         {alone ? m.settingsDevicesAddWays() : m.settingsDevicesAddOtherWays()}
       </div>
-      <div className="fm-devices-other-way">
+      <div className="gm-devices-other-way">
         <Button
           variant="secondary"
           size="sm"
@@ -61,9 +61,9 @@ function OtherWays({
         >
           {m.settingsDevicesAddByLink()}
         </Button>
-        <span className="fm-devices-aside-say">{m.settingsDevicesAddByLinkWhen()}</span>
+        <span className="gm-devices-aside-say">{m.settingsDevicesAddByLinkWhen()}</span>
       </div>
-      <div className="fm-devices-other-way">
+      <div className="gm-devices-other-way">
         <Button
           variant="secondary"
           size="sm"
@@ -73,7 +73,7 @@ function OtherWays({
         >
           {m.settingsDevicesAddByCommand()}
         </Button>
-        <span className="fm-devices-aside-say">{m.settingsDevicesAddByCommandWhen()}</span>
+        <span className="gm-devices-aside-say">{m.settingsDevicesAddByCommandWhen()}</span>
       </div>
     </div>
   );
@@ -81,8 +81,8 @@ function OtherWays({
 
 /**
  * What the computer being added can do (design skill AddAMac, "What it can
- * do"; docs/devices.md, "Choosing what it can do"): Can control your first
- * mate and Can take work, above the address field, the link and the command,
+ * do"; docs/devices.md, "Choosing what it can do"): Can control your
+ * GM and Can take work, above the address field, the link and the command,
  * which each carry them. Turning off the only switch that is on turns the
  * other on, since an added computer does at least one thing.
  */
@@ -101,18 +101,18 @@ function AddAbilities({ addAbilities, onAddAbilities }: DevicesTabViewProps) {
     },
   ];
   return (
-    <fieldset className="fm-device-abilities fm-devices-add-abilities" data-device-add-abilities="">
-      <legend className="fm-device-abilities-label">{m.settingsDevicesAbilities()}</legend>
+    <fieldset className="gm-device-abilities gm-devices-add-abilities" data-device-add-abilities="">
+      <legend className="gm-device-abilities-label">{m.settingsDevicesAbilities()}</legend>
       {rows.map(({ ability, title, line }) => (
         <div
           key={ability}
-          className="fm-device-ability"
+          className="gm-device-ability"
           data-ability={ability}
           data-on={addAbilities[ability] ? "" : undefined}
         >
-          <span className="fm-device-ability-text">
-            <span className="fm-device-ability-title">{title}</span>
-            <span className="fm-device-ability-line">{line}</span>
+          <span className="gm-device-ability-text">
+            <span className="gm-device-ability-title">{title}</span>
+            <span className="gm-device-ability-line">{line}</span>
           </span>
           <Switch
             checked={addAbilities[ability]}
@@ -121,7 +121,7 @@ function AddAbilities({ addAbilities, onAddAbilities }: DevicesTabViewProps) {
           />
         </div>
       ))}
-      <span className="fm-device-ability-line" data-device-add-can-run="">
+      <span className="gm-device-ability-line" data-device-add-can-run="">
         {m.settingsDevicesAddCanRunLater()}
       </span>
     </fieldset>
@@ -130,7 +130,7 @@ function AddAbilities({ addAbilities, onAddAbilities }: DevicesTabViewProps) {
 
 /**
  * + A computer's address form (design skill `components/devices/DevicesTab`,
- * captain's pick on INF-4926): the one thing the captain supplies, the
+ * person's pick on an earlier task): the one thing the person supplies, the
  * address they use with SSH. Computers nearby stand under it; picking one
  * fills the field with your user name selected, to change before Add it, and
  * ↓ in the field reaches them. Under them, the link and the command for a
@@ -138,14 +138,14 @@ function AddAbilities({ addAbilities, onAddAbilities }: DevicesTabViewProps) {
  * worker's package update draws the same form with its own words and neither.
  */
 export function AddressQuestion(props: DevicesTabViewProps) {
-  // A Windows PC's first mate adds no computer by its address: only the link and the command,
+  // A Windows PC's GM adds no computer by its address: only the link and the command,
   // which work from every home, as while the home has not yet said whether it does.
   if (!props.packageUpdate && (!props.addresses || props.addresses.addsByAddress === false))
     return (
-      <div className="fm-devices-aside" data-device-address-question="">
+      <div className="gm-devices-aside" data-device-address-question="">
         <AddAbilities {...props} />
         <OtherWays {...props} alone />
-        <div className="fm-devices-aside-actions">
+        <div className="gm-devices-aside-actions">
           <Button variant="ghost" size="sm" type="button" onClick={props.onCancelAddress}>
             {m.settingsDevicesCancel()}
           </Button>
@@ -170,7 +170,7 @@ function AddressForm(props: DevicesTabViewProps) {
     onCancelAddress,
   } = props;
   const here = useHereAs();
-  const homeName = useFirstMateName();
+  const homeName = useGmName();
   // The address with the port typed beside it, or null while either is not one.
   const typed = addressAtPort(addressDraft, portDraft);
   // An add of the typed address under way, said beside the field until it answers.
@@ -193,7 +193,7 @@ function AddressForm(props: DevicesTabViewProps) {
   return (
     <form
       ref={form}
-      className="fm-devices-aside"
+      className="gm-devices-aside"
       data-device-address-question=""
       onSubmit={(event) => {
         event.preventDefault();
@@ -201,16 +201,16 @@ function AddressForm(props: DevicesTabViewProps) {
       }}
     >
       {!packageUpdate && <AddAbilities {...props} />}
-      <label className="fm-devices-question" htmlFor="device-remote-login">
+      <label className="gm-devices-question" htmlFor="device-remote-login">
         {packageUpdate ? m.settingsDevicesUpdate() : m.settingsDevicesAddressLabel()}
       </label>
-      <div className="fm-devices-aside-say">
+      <div className="gm-devices-aside-say">
         {packageUpdate
           ? here(remoteLoginWords.packageUpdateAddress(packageUpdate))
           : m.settingsDevicesAddressSay({ sshOn: sshMustBeOn() })}
       </div>
       {!packageUpdate && (
-        <div className="fm-devices-aside-say">
+        <div className="gm-devices-aside-say">
           {homeName
             ? m.settingsDevicesAddressKeepsThere({ name: homeName })
             : m.settingsDevicesAddressKeeps()}
@@ -218,7 +218,7 @@ function AddressForm(props: DevicesTabViewProps) {
       )}
       {underWay && (
         <div
-          className="fm-devices-aside-say"
+          className="gm-devices-aside-say"
           role="status"
           data-device-address-under-way={underWay.address}
         >
@@ -230,7 +230,7 @@ function AddressForm(props: DevicesTabViewProps) {
           {addressRefusal.map((line) => (
             <div
               key={line}
-              className="fm-devices-aside-say"
+              className="gm-devices-aside-say"
               data-tone="warn"
               data-device-address-refusal=""
             >
@@ -239,7 +239,7 @@ function AddressForm(props: DevicesTabViewProps) {
           ))}
         </div>
       )}
-      <div className="fm-devices-aside-actions">
+      <div className="gm-devices-aside-actions">
         <Input
           id="device-remote-login"
           mono
@@ -274,7 +274,7 @@ function AddressForm(props: DevicesTabViewProps) {
         </Button>
       </div>
       {packageUpdate && (
-        <div className="fm-devices-aside-say">
+        <div className="gm-devices-aside-say">
           {here(remoteLoginWords.packageUpdateThere(packageUpdate))}
         </div>
       )}
@@ -322,13 +322,13 @@ export function ConfirmQuestion({
   const here = useHereAs();
   const [found, compare] = remoteLoginWords.confirmQuestion(question.address);
   return (
-    <div className="fm-devices-aside" data-device-confirm-question={question.address}>
-      <div className="fm-devices-question">{here(found)}</div>
-      <div className="fm-devices-aside-say">{here(compare)}</div>
-      <div className="fm-devices-check" data-device-check-line="">
+    <div className="gm-devices-aside" data-device-confirm-question={question.address}>
+      <div className="gm-devices-question">{here(found)}</div>
+      <div className="gm-devices-aside-say">{here(compare)}</div>
+      <div className="gm-devices-check" data-device-check-line="">
         {question.line}
       </div>
-      <div className="fm-devices-aside-actions">
+      <div className="gm-devices-aside-actions">
         <Button size="sm" onClick={() => onConfirm(question)}>
           {m.settingsDevicesConfirmThis()}
         </Button>
@@ -341,7 +341,7 @@ export function ConfirmQuestion({
 }
 
 /**
- * That user's password, asked once when the Mac did not let the captain's
+ * That user's password, asked once when the Mac did not let the person's
  * key in (design skill AddAMac, "The password, once"). The field holds what
  * is typed until Add it sends it on that one call, then empties; a wrong one
  * is said above an empty field. Enter adds it, and Cancel keeps the address.
@@ -365,7 +365,7 @@ export function PasswordQuestion({
     : null;
   return (
     <form
-      className="fm-devices-aside"
+      className="gm-devices-aside"
       data-device-password-question={question.address}
       onSubmit={(event) => {
         event.preventDefault();
@@ -375,14 +375,14 @@ export function PasswordQuestion({
         onPassword(question, password);
       }}
     >
-      <div className="fm-devices-question">{here(found)}</div>
-      <div className="fm-devices-aside-say">{here(say)}</div>
+      <div className="gm-devices-question">{here(found)}</div>
+      <div className="gm-devices-aside-say">{here(say)}</div>
       {wrong && (
         <div role="alert">
           {wrong.map((line) => (
             <div
               key={line}
-              className="fm-devices-aside-say"
+              className="gm-devices-aside-say"
               data-tone="warn"
               data-device-password-refusal=""
             >
@@ -391,7 +391,7 @@ export function PasswordQuestion({
           ))}
         </div>
       )}
-      <div className="fm-devices-aside-actions">
+      <div className="gm-devices-aside-actions">
         <Input
           type="password"
           autoFocus
@@ -419,7 +419,7 @@ export function PasswordQuestion({
 }
 
 /**
- * Add it's one question for a Mac whose user runs another Firstmate's work
+ * Add it's one question for a Mac whose user runs another GM's work
  * (design skill `components/devices/AddAMac`, "Another GM's Mac"),
  * with Cancel focused so Enter never leaves it.
  */
@@ -431,14 +431,14 @@ export function LeaveQuestion({
   const here = useHereAs();
   const [found, ...said] = remoteLoginWords.leaveQuestion(question);
   return (
-    <div className="fm-devices-aside" data-device-leave-question={question.address}>
-      <div className="fm-devices-question">{here(found)}</div>
+    <div className="gm-devices-aside" data-device-leave-question={question.address}>
+      <div className="gm-devices-question">{here(found)}</div>
       {said.map((line) => (
-        <div key={line} className="fm-devices-aside-say">
+        <div key={line} className="gm-devices-aside-say">
           {here(line)}
         </div>
       ))}
-      <div className="fm-devices-aside-actions">
+      <div className="gm-devices-aside-actions">
         <Button variant="danger" size="sm" onClick={() => onLeaveAndAdd(question.address)}>
           {m.settingsDevicesLeaveAndAdd()}
         </Button>
@@ -454,18 +454,18 @@ export function AddingRow({ mac }: { mac: AddingMac }) {
   const here = useHereAs();
   return (
     <div
-      className="fm-devices-row"
+      className="gm-devices-row"
       data-device-adding={mac.address}
       data-copy={mac.copy?.state}
       role="status"
     >
-      <span className="fm-devices-dot" />
-      <span className="fm-devices-text">
-        <span className="fm-devices-name">{mac.name ?? mac.address}</span>
-        <span className="fm-devices-detail">
+      <span className="gm-devices-dot" />
+      <span className="gm-devices-text">
+        <span className="gm-devices-name">{mac.name ?? mac.address}</span>
+        <span className="gm-devices-detail">
           {m.settingsDevicesAddingDetail({ address: mac.address })}
         </span>
-        <span className="fm-devices-summary">
+        <span className="gm-devices-summary">
           {here(addingWords(mac, mac.name ?? mac.address))}
         </span>
       </span>
@@ -490,11 +490,11 @@ function PackageLine({ shown }: { shown: PackageLineShown | null }) {
   const { line, ubuntu } = shown;
   return (
     <div data-device-package-line="">
-      <div className="fm-devices-aside-say">
+      <div className="gm-devices-aside-say">
         {ubuntu ? m.devicesPackageLineUbuntu() : m.devicesPackageLineByHand()}
       </div>
-      <div className="fm-devices-panel-line">
-        <code className="fm-devices-link">{line}</code>
+      <div className="gm-devices-panel-line">
+        <code className="gm-devices-link">{line}</code>
         <Button size="sm" type="button" onClick={() => void copy(line)}>
           {copied === "copied" ? m.settingsDevicesCopied() : m.devicesPackageLineCopy()}
         </Button>

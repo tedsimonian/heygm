@@ -15,7 +15,7 @@ export type IconButtonProps = {
   label: string;
   /**
    * Words drawn on rest in place of `label` when the control says more
-   * than its name - what it does, where the thing goes (INF-770's Put aside
+   * than its name - what it does, where the thing goes (an earlier task's Put aside
    * and Close). Assistive technology reads them as its description.
    */
   restWords?: string | undefined;

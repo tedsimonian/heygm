@@ -5,7 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The goal's quality levels (INF-10376): "Step down after 3 late frames in 2 s or thermal headroom past 0.75; step up
+ * The goal's quality levels: "Step down after 3 late frames in 2 s or thermal headroom past 0.75; step up
  * after 20 s with no late frame and headroom under 0.5; start at the last steady level; Battery Saver caps at 30 Hz",
  * and Still "when animator duration scale is 0, the scene is hidden or the app is in the background".
  *

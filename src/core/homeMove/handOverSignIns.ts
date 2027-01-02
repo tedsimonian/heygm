@@ -6,8 +6,8 @@ import type { HandOverJournal } from "./handOverJournal";
 
 /**
  * The sign-ins one half of a computer hands to the other: a work service's
- * to the first mate arriving on the same computer (docs/devices.md, "The
- * work already there"), and a first mate's to the work half of the computer
+ * to the GM arriving on the same computer (docs/devices.md, "The
+ * work already there"), and a GM's to the work half of the computer
  * it leaves (docs/devices.md, "The computer it leaves"). Both sides
  * keep them in the same formats, written by the same writers
  * (`AccountVault`, `ForgeSignIns`, `WebSignIns`), so a sign-in moves as its
@@ -28,11 +28,11 @@ type Registry = {
 };
 
 export type SignInsHandedOver = {
-  /** Each account the service held, by its id there, and the id it has in the first mate's store. */
+  /** Each account the service held, by its id there, and the id it has in the GM's store. */
   accounts: Record<string, string>;
   /** Hosts whose sign-in moved over. */
   forges: string[];
-  /** Hosts both held, where the first mate's sign-in was kept. */
+  /** Hosts both held, where the GM's sign-in was kept. */
   forgesKept: string[];
   /** Kept browser profiles that moved over, by folder name. */
   profiles: string[];

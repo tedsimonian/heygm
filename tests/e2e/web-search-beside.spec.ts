@@ -5,17 +5,16 @@ import type { AddressInfo } from "node:net";
 import { userInfo } from "node:os";
 import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { joinHome } from "../../src/core/helper/join";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
+import { joinHome } from "../../src/core/workMode/join";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
-import { waitForFirstmateIdle } from "./crew";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { regionShot } from "./pictures";
@@ -23,17 +22,18 @@ import { promptInput } from "./prompt";
 import { served, sinceLastUser } from "./providerRequest";
 import { readSavedData } from "./savedData";
 import {
-  WEB_SEARCH_CREW_MARKER,
   WEB_SEARCH_QUERIES,
-  webSearchCrew,
-} from "./scenarios/webSearchCrew";
+  WEB_SEARCH_STUDIO_MARKER,
+  webSearchStudio,
+} from "./scenarios/webSearchStudio";
 import { openSettingsPlace, settingsPanel } from "./settingsPlaces";
 import { starterFor } from "./starters";
+import { waitForGmIdle } from "./studio";
 import { pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
- * INF-10175's review, the captain's answer (search-beside): a crewmate's web
- * search runs on the crewmate's own computer, on that computer's own
+ * A review, the person's answer (search-beside): a helper's web
+ * search runs on the helper's own computer, on that computer's own
  * accounts, and the home answers only which sources are on, just before each
  * search (docs/web-search.md, "Where it runs"). The home is the built app;
  * the computer that runs work is the helper as the work mode composes it, in
@@ -48,7 +48,7 @@ const MINI = "Mac mini";
 const GROK = starterFor("xai", "medium");
 const EXA_SETTING = "HEYGM_EXA_URL";
 
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 const apps: LaunchedApp[] = [];
 const stops: (() => Promise<void>)[] = [];
 const exaBefore = process.env[EXA_SETTING];
@@ -77,18 +77,18 @@ function projectWithOrigin(): string {
 }
 
 const GROK_ACCOUNT = {
-  id: "acct_crew",
+  id: "acct_studio",
   providerId: "xai",
   kind: "api_key" as const,
-  label: "Crew",
+  label: "Studio",
   enabled: true,
   createdAt: 1,
 };
 
-/** A Grok key, the crew's one account; `codex` adds a Codex plan account beside it. */
+/** A Grok key, the studio's one account; `codex` adds a Codex plan account beside it. */
 function seedAccounts(dir: string, codex = false): void {
-  seedAccountStore(dir, "xai", "acct_crew");
-  seedAccountAuth(dir, "xai", "acct_crew", { xai: { type: "api_key", key: "disposable-key" } });
+  seedAccountStore(dir, "xai", "acct_studio");
+  seedAccountAuth(dir, "xai", "acct_studio", { xai: { type: "api_key", key: "disposable-key" } });
   if (!codex) {
     seedAccountRegistry(dir, [GROK_ACCOUNT]);
     return;
@@ -115,7 +115,7 @@ function seedAccounts(dir: string, codex = false): void {
   ]);
 }
 
-/** The stand-in's models, with Grok's crew model answering there too. */
+/** The stand-in's models, with Grok's studio model answering there too. */
 function grokModels(port: number): string {
   const config = JSON.parse(mockModelsJson(port));
   config.providers.xai = {
@@ -168,7 +168,7 @@ async function homeAndComputer(options: { codexThere?: boolean; scenarios?: bool
   const app = await launchApp({
     userDataDir,
     withMockProvider: true,
-    ...(options.scenarios ? { scenarios: [webSearchCrew] } : {}),
+    ...(options.scenarios ? { scenarios: [webSearchStudio] } : {}),
     modelsJson: grokModels,
   });
   apps.push(app);
@@ -188,7 +188,7 @@ async function homeAndComputer(options: { codexThere?: boolean; scenarios?: bool
     timeoutMs: 5_000,
   });
   if (!joined.ok) throw new Error(joined.reason);
-  const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
+  const started = startWorkMode({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
   if (!started.ok) throw new Error(started.reason);
   runs.push(started.run);
   await expect
@@ -208,12 +208,12 @@ async function openIntelligence(app: LaunchedApp): Promise<Locator> {
 const switchOf = (list: Locator, name: string) =>
   list.getByRole("switch", { name: m.settingsWebSearchAllow({ source: name }) });
 
-/** The captain's words, answered by a Firstmate turn that makes `calls`. */
+/** The person's words, answered by a GM turn that makes `calls`. */
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<void> {
   if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
-  await waitForFirstmateIdle(app.page);
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(app.page);
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(app.page);
@@ -238,7 +238,7 @@ test("a Codex plan only the computer that runs work holds shows its switch in th
   test.setTimeout(120_000);
   const { app } = await homeAndComputer({ codexThere: true });
   const list = await openIntelligence(app);
-  // The home holds no Codex account; the Mac mini's own is what a crewmate there searches with.
+  // The home holds no Codex account; the Mac mini's own is what a helper there searches with.
   const rows = list.locator("[data-setting-row]");
   await expect(rows).toHaveCount(2, { timeout: 30_000 });
   await expect(rows.nth(0)).toContainText("Codex");
@@ -254,7 +254,7 @@ test("a Codex plan only the computer that runs work holds shows its switch in th
   if (dir) await regionShot(list, join(dir, "web-search-list-codex-there.png"));
 });
 
-test("a crewmate on the computer that runs work searches there, and no query leaves once the home turns the source off", async () => {
+test("a helper on the computer that runs work searches there, and no query leaves once the home turns the source off", async () => {
   test.setTimeout(240_000);
   const exa = await exaStandIn();
   process.env[EXA_SETTING] = exa.url;
@@ -267,11 +267,11 @@ test("a crewmate on the computer that runs work searches there, and no query lea
     },
     { path: projectWithOrigin(), device: deviceId },
   );
-  const goal = `Electron docs: ${WEB_SEARCH_CREW_MARKER}`;
-  // e2e-typed-words: the captain asks for a task in the project
+  const goal = `Electron docs: ${WEB_SEARCH_STUDIO_MARKER}`;
+  // e2e-typed-words: the person asks for a task in the project
   await ask(app, "Find the showInactive docs for website.", [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: "Find the showInactive docs",
         goal,
@@ -311,11 +311,11 @@ test("a crewmate on the computer that runs work searches there, and no query lea
   await pressKey(exaSwitch, "Escape");
   exa.release();
 
-  const crewRequests = () =>
+  const studioRequests = () =>
     (app.mockProvider?.requestBodies() ?? []).filter(
-      (body) => body.includes(WEB_SEARCH_CREW_MARKER) && body.includes("web_search"),
+      (body) => body.includes(WEB_SEARCH_STUDIO_MARKER) && body.includes("web_search"),
     );
-  const answered = () => sinceLastUser(crewRequests().at(-1) ?? "").results;
+  const answered = () => sinceLastUser(studioRequests().at(-1) ?? "").results;
   await expect.poll(() => answered().length, { timeout: 90_000 }).toBeGreaterThan(1);
   const [found, refused] = answered();
   expect(found).toMatch(/^web_search "electron showInactive" with Exa Free: 1 page\./);

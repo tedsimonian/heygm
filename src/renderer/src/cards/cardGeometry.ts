@@ -9,15 +9,15 @@ import {
 } from "./threadGeometry";
 
 /**
- * How wide a card is on the stage (the captain's Q5 to Q7 A of 2026-09-28,
+ * How wide a card is on the stage (the person's Q5 to Q7 A of 2026-09-28,
  * proposal 2 of `fm3000-card-decisions-width-s1`). The arithmetic lives
  * here, away from the DOM, for the reason `threadGeometry.ts` does: it is
  * the whole of the behaviour worth pinning, and `threadGeometry.test.ts`
- * walks it at the window sizes the captain reviewed.
+ * walks it at the window sizes the person reviewed.
  *
  * Who decides, in order: the host at emit (`Card.width`, from the body's
  * facts and the author's hint), widened by the saved opening size, then the
- * captain's drag on either edge, which holds while the card is up and through its revisions and is never
+ * person's drag on either edge, which holds while the card is up and through its revisions and is never
  * a setting. Every width is clamped to the stage less its margin, as 560
  * always was.
  */
@@ -35,8 +35,8 @@ export function openingCardWidth(
 
 export const CARD_DRAG_MIN = 480;
 /**
- * The conversation's width until it is dragged (INF-6337's plan, the
- * captain's chosen 720 px): between the regular and wide sizes, which no
+ * The conversation's width until it is dragged (a plan, the
+ * person's chosen 720 px): between the regular and wide sizes, which no
  * card width names.
  */
 export const CONVERSATION_WIDTH = 720;
@@ -47,14 +47,14 @@ export const CONVERSATION_WIDTH = 720;
  */
 export const WIDE_CARD_ROOM = 720;
 
-/** What the width rules read off a card: the host's size and the captain's drag. */
+/** What the width rules read off a card: the host's size and the person's drag. */
 export type SizedCard = {
   width?: CardWidth | undefined;
-  /** The captain's drag, in px, while the card is up. */
+  /** The person's drag, in px, while the card is up. */
   dragged?: number | undefined;
 };
 
-/** What a card asks for, in px, before any stage: the captain's drag, else its size. */
+/** What a card asks for, in px, before any stage: the person's drag, else its size. */
 export function requestedCardWidth(card: SizedCard): number {
   if (card.dragged !== undefined) {
     return Math.round(Math.min(CARD_SIZES.full, Math.max(CARD_DRAG_MIN, card.dragged)));
@@ -73,7 +73,7 @@ export type CardPlacement = { folded: boolean; card: number };
 /**
  * A card with no thread open, for a window of `windowWidth` with
  * `railsWidth` of symmetric expanded-rail clearance. A regular card folds when it cannot keep
- * its requested width (FI3-489, approved whole-window scaling).
+ * its requested width (approved whole-window scaling).
  * Default-wide yields to the docks down to 560px, then folds them.
  * A content-required or dragged wider card folds when the stage cannot give it
  * `WIDE_CARD_ROOM` (or all it asks, when it asks for less), and takes the
@@ -197,7 +197,7 @@ export type RequestPlacement = {
  * own widths, is added beside it, the pair centred as one. It walks the
  * thread's ladder: beside within the docks, then with the docks folded,
  * while the page keeps `WIDE_CARD_ROOM`; below that the column folds to its
- * latest line under the page, which takes the stage alone. The captain's
+ * latest line under the page, which takes the stage alone. The person's
  * Command-backslash choice (`choice`) wins over the width either way.
  * Maximized, its stage is a maximized card's (`maximizedStage`).
  */

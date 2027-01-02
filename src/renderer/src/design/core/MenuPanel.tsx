@@ -20,7 +20,7 @@ export type RowMenuItem =
       trailing?: React.ReactNode;
       /**
        * A small mark before the label that says the item's state, such as a
-       * first mate's reach (design skill RowMenu): decorative, since its
+       * GM's reach (design skill RowMenu): decorative, since its
        * detail says the same in words.
        */
       leading?: React.ReactNode;

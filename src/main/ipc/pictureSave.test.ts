@@ -8,7 +8,7 @@ const root = join(import.meta.dirname, "../../..");
 const PNG = readFileSync(join(root, "tests/e2e/fixtures/contribution-picture.png"));
 const MP4 = readFileSync(join(root, "tests/fixtures/demo/moving-box.mp4"));
 
-/** The home's media read (`inf:cards:media`): a piece of the kept recording from an offset. */
+/** The home's media read (`gm:cards:media`): a piece of the kept recording from an offset. */
 function mediaHome(file: Buffer, pieceBytes: number): PictureRead {
   return (async (_channel: string, args: unknown[]) => {
     const [, offset] = args as [string, number];
@@ -20,7 +20,7 @@ function mediaHome(file: Buffer, pieceBytes: number): PictureRead {
   }) as PictureRead;
 }
 
-// INF-6347's approved plan: Save to Downloads keeps the picture's or the recording's own file.
+// An approved plan: Save to Downloads keeps the picture's or the recording's own file.
 describe("pictureFile", () => {
   it("keeps a recording whole, read a piece at a time", async () => {
     const pieceBytes = Math.ceil(MP4.length / 3);

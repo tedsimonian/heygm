@@ -78,7 +78,7 @@
   "mergeRuleWorkflows": "các workflow bắt buộc",
   "mergeSentForReview": "Đã gửi {change} đi rà soát; {place} đã mời {who}.",
   "mergeSentForReviewUnnamed": "Đã gửi {change} đi rà soát trên {place}.",
-  "mergeSetByFirstMate": "Do GM của bạn đặt cho tác vụ này.",
+  "mergeSetByGm": "Do GM của bạn đặt cho tác vụ này.",
   "mergeSetInProject": "Được đặt trong cài đặt của dự án này.",
   "mergeStartHoldChanged": "Chỉ dẫn {id} của bạn đã thay đổi hoặc bị rút lại sau khi tác vụ này bắt đầu, nên lần hợp nhất này hỏi bạn.",
   "mergeStartHoldElsewhere": "Chỉ dẫn {id} của bạn chỉ cho phép hợp nhất thay đổi mà không cần bạn vào một nhánh khác nhánh chính. Ứng dụng để bạn quyết định mọi lần hợp nhất theo chỉ dẫn này.",

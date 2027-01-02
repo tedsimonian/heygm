@@ -22,10 +22,10 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// The merge card of a story pull request merged outside the app (INF-3799),
+// The merge card of a story pull request merged outside the app,
 // reached through show_merge_card's walk, the card call and check_change.
 describe("the merge card of a story pull request merged outside the app", () => {
-  // INF-3799, found on INF-3710: the pull request that carried the story
+  // Found on an earlier task: the pull request that carried the story
   // merged outside the app, and check_change asked for its merge card. The
   // walk and the card call show the story it merged with, at the version
   // that merged, saving and sending nothing again; a version the story
@@ -51,7 +51,7 @@ describe("the merge card of a story pull request merged outside the app", () => 
     const story = { ...saved, title: "feat: share the story" };
     expect((await at.service.mergeCard.walk("ab12cd34", story)).ready).toBeDefined();
     mergedOutside(at, original);
-    expect(await at.service.checkTool.checkForCrew("ab12cd34", {})).toContain(
+    expect(await at.service.checkTool.checkForStudio("ab12cd34", {})).toContain(
       "put up your merge card for this pull request with after close",
     );
     const walk = await at.service.mergeCard.walk("ab12cd34", {
@@ -72,7 +72,7 @@ describe("the merge card of a story pull request merged outside the app", () => 
     });
   });
 
-  // The review of INF-3799: check_change read the merge apart from the
+  // The review of an earlier task: check_change read the merge apart from the
   // card's own verdict, and asked for a card the walk and the card call
   // refused.
   it.each([
@@ -98,12 +98,12 @@ describe("the merge card of a story pull request merged outside the app", () => 
           ? `#1413 was merged outside the app at ${repaired}, a version its published story revision 1 at ${original} never reached.`
           : "#1413 was merged outside the app carrying story revision 1, and story revision 2 was prepared after it and never published.";
       const walk = await at.service.mergeCard.walk("ab12cd34");
-      expect(walk.stop).toMatchObject({ step: "pull", by: "crewmate" });
+      expect(walk.stop).toMatchObject({ step: "pull", by: "helper" });
       expect(walk.stop?.missing).toContain(refused);
       await expect(at.service.publication.completionPresentation("ab12cd34", 1)).rejects.toThrow(
         refused,
       );
-      const reading = await at.service.checkTool.checkForCrew("ab12cd34", {});
+      const reading = await at.service.checkTool.checkForStudio("ab12cd34", {});
       expect(reading).toContain(
         `Nothing is left to merge. ${refused} A merged pull request takes no new story, so it has no merge card: report the merge`,
       );
@@ -112,7 +112,7 @@ describe("the merge card of a story pull request merged outside the app", () => 
     },
   );
 
-  // The review of INF-3799: the card call answered a working copy past the
+  // The review of an earlier task: the card call answered a working copy past the
   // merged version with "Push it", which no push answers.
   it("tells a working copy past the merged version to check that version out, in the walk and the card call", async () => {
     const { at, story: saved, checkedOut } = await deliveringFromAnotherBranch();
@@ -124,14 +124,14 @@ describe("the merge card of a story pull request merged outside the app", () => 
     at.readHead.mockResolvedValue(repaired);
     const ahead = `#1413 was merged outside the app at ${original}, and the committed version here is ${repaired}, which did not merge. Its merge card shows the version that merged: check that version out to show it.`;
     const walk = await at.service.mergeCard.walk("ab12cd34");
-    expect(walk.stop).toMatchObject({ step: "commit", by: "crewmate" });
+    expect(walk.stop).toMatchObject({ step: "commit", by: "helper" });
     expect(walk.stop?.missing).toContain(ahead);
     await expect(at.service.publication.completionPresentation("ab12cd34", 1)).rejects.toThrow(
       ahead,
     );
   });
 
-  // The review of INF-3799: the walk's first read of the pull request comes
+  // The review of an earlier task: the walk's first read of the pull request comes
   // before the story step. Words saved while a merged pull request could
   // not be read would be a newer revision that refuses its merge card for
   // good, so a failed read stops the walk and says the words were not saved.
@@ -196,7 +196,7 @@ describe("a selected pull request on the way to its merge card", () => {
       readiness: "clean" as const,
     };
     Object.assign(at.forge, { pull: async () => pull });
-    expect(await at.service.checkTool.checkForCrew("ab12cd34", { pull: pull.number })).toContain(
+    expect(await at.service.checkTool.checkForStudio("ab12cd34", { pull: pull.number })).toContain(
       "current change",
     );
     const walk = await at.service.mergeCard.walk("ab12cd34", { ...story, title });
@@ -225,7 +225,7 @@ describe("a selected pull request on the way to its merge card", () => {
     checkedOut.branch = own.head.branch;
     const ownBranch = await at.service.mergeCard.walk("ab12cd34");
     expect(ownBranch.stop?.missing).toContain(`check_change({ change: "${own.id}" })`);
-    await at.service.checkTool.checkForCrew("ab12cd34", { change: own.id });
+    await at.service.checkTool.checkForStudio("ab12cd34", { change: own.id });
     expect(at.tasks.get("ab12cd34")?.delivery?.checkTarget).toBeUndefined();
     expect(opens(at)).toBe(0);
   });
@@ -236,7 +236,7 @@ describe("a selected pull request on the way to its merge card", () => {
     expect((await at.service.mergeCard.walk("ab12cd34", story)).ready).toBeDefined();
     at.forge.change = null;
     const walk = await at.service.mergeCard.walk("ab12cd34", story);
-    expect(walk.stop).toMatchObject({ step: "pull", by: "captain" });
+    expect(walk.stop).toMatchObject({ step: "pull", by: "person" });
     expect(walk.stop?.missing).toContain("is no longer open. Publication stops");
     expect(opens(at)).toBe(1);
   });

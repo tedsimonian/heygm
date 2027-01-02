@@ -1,16 +1,16 @@
 import { type Card, isReadyDecision, mergeHeldOn } from "@shared/cards";
 import type { Slot } from "@shared/modelSlots";
-import { waitsOnCaptain } from "@shared/nowPanel";
+import { waitsOnPerson } from "@shared/nowPanel";
 import { type Reasoning, reasoningSchema } from "@shared/reasoning";
-import { captainActionResult } from "@shared/requiredActions";
-import { assignedToFirstmate } from "@shared/routingPolicy";
+import { personActionResult } from "@shared/requiredActions";
+import { assignedToGm } from "@shared/routingPolicy";
 import type { ProjectTagView } from "@shared/tags";
 import { cardMerges, taskMovesOf } from "@shared/taskMoves";
 import type {
-  CrewStop,
-  CrewStopView,
   ProjectView,
   StartNotice,
+  StudioStop,
+  StudioStopView,
   TaskPlace,
   TaskView,
 } from "@shared/tasks";
@@ -27,7 +27,7 @@ import { boardDeliveryOf } from "./deliveryView";
 import { standingDependencyWaits } from "./dependencyWaits";
 import { GraphIndex, type Lookup } from "./graphIndex";
 import { holdingWaits, waitsSince } from "./holdingWaits";
-import { crewFilingStateOf, queueWaitOf } from "./queueWait";
+import { queueWaitOf, studioFilingStateOf } from "./queueWait";
 import { savedStartNotice } from "./roomRetry";
 import { stepWayBack } from "./stepWaits";
 import { askingDecision, liveGate, liveGates, taskHolds } from "./taskHolds";
@@ -68,7 +68,7 @@ export type Graph = {
   blockersOf: Lookup<readonly (TaskRecord | ClosedBlocker)[]>;
   blockingOf: Lookup<readonly TaskRecord[]>;
   children: ReadonlyMap<string, PartCounts>;
-  /** Each task's first crewmate-filed discovered-from edge. */
+  /** Each task's first helper-filed discovered-from edge. */
   filedFrom: Lookup<TaskLink | undefined>;
   decisionCards: Map<string, Card>;
   openCardIds: Set<string>;
@@ -144,7 +144,7 @@ export function graphFor(
   }
   const all = [...rows, ...tasks.getMany([...ends])];
   // What replaced each dropped row, read for all of them at once; one at
-  // a time, each read its task's whole timeline (INF-2070).
+  // a time, each read its task's whole timeline.
   const replacedBy = tasks.graph.replacementsOf(rows.filter(replaced).map((record) => record.id));
   tasks.readProjection(() => undefined, all);
   const index = new GraphIndex(all, links);
@@ -172,8 +172,8 @@ export function graphOf(
   const awayCardIds = new Set<string>();
   const awayCards = new Map<string, string>();
   for (const card of options.cards.listOpen()) {
-    // A plan card away for its critique is not the captain's turn - as its
-    // task, a gate or a captain wait naming it - until it returns.
+    // A plan card away for its critique is not the person's turn - as its
+    // task, a gate or a person wait naming it - until it returns.
     if (
       card.taskId &&
       critiqueHolds(byId.get(card.taskId), card, false, (options.now ?? Date.now)())
@@ -182,8 +182,8 @@ export function graphOf(
       awayCards.set(card.taskId, card.id);
       continue;
     }
-    // A merge card whose Merge is held waits on its crewmate's next card, so
-    // it neither asks the captain nor stands for the gate's card (`mergeHeldOn`).
+    // A merge card whose Merge is held waits on its helper's next card, so
+    // it neither asks the person nor stands for the gate's card (`mergeHeldOn`).
     if (mergeHeldOn(card)) continue;
     openCardIds.add(card.id);
     if (card.actions.length > 0 && card.taskId) durableDecisions.add(card.taskId);
@@ -209,7 +209,7 @@ export function graphOf(
       get: (id) =>
         index
           .linksOutOf(id)
-          .find((link) => link.type === "discovered-from" && link.actor === "crewmate"),
+          .find((link) => link.type === "discovered-from" && link.actor === "helper"),
     },
     decisionCards,
     durableDecisions,
@@ -220,7 +220,7 @@ export function graphOf(
   };
 }
 
-/** The served slot of each work row among these (a crewmate only exists for work). */
+/** The served slot of each work row among these (a helper only exists for work). */
 export function tiersOf(
   options: Pick<TaskProtocolOptions, "tiers">,
   records: readonly TaskRecord[],
@@ -230,8 +230,8 @@ export function tiersOf(
 }
 
 /**
- * The reasoning the crewmate's session opened at (`TaskView.reasoning`,
- * FI3-439): what its newest dispatch recorded beside the model, or the
+ * The reasoning the helper's session opened at (`TaskView.reasoning`,
+ * an earlier task): what its newest dispatch recorded beside the model, or the
  * newest reopen that carried out a change of effort
  * (`TaskPlacement.setEffortSwitch`), while the record still names that
  * model.
@@ -275,7 +275,7 @@ export function viewOf(
     ? []
     : standingDependencyWaits(graph.byId, record.delivery, options.tasks);
   // Blocked by names only the waits that hold the task now, by the one
-  // rule the tasks reader shares (./holdingWaits.ts, INF-999). Dropped
+  // rule the tasks reader shares (./holdingWaits.ts). Dropped
   // edges remain in the graph and still gate STARTING, but closed work is
   // never presented as something still underway.
   const holding = holdingWaits({
@@ -309,7 +309,7 @@ export function viewOf(
   const open = record.status === "open";
   // An active row shows the blockers that still hold its CLOSE: every live
   // blocker, since a recorded wait holds the merge until that work closes
-  // (INF-3167; TaskService.graph.flagsOf), unless the captain's recorded
+  // (TaskService.graph.flagsOf), unless the person's recorded
   // override passed that hold (`overridePasses`, as Blocked by reads it).
   // A dropped blocker holds no close, so it is no dead wait there either.
   const blocked = open
@@ -319,10 +319,10 @@ export function viewOf(
       !taskHolds(record, "close").waitsPassed;
   const held = liveGate(record) !== null;
   const deadBlocker = open && waiting.some((blocker) => blocker.status === "dropped");
-  const awaitsGo = open && options.tasks.graph.awaitsFirstmateGo(record);
-  // The decision card the captain must answer: one raised on this task,
-  // or the card its captain gate names - a decision row's own card, a
-  // host card's operation row, or the card holding a crewmate's task.
+  const awaitsGo = open && options.tasks.graph.awaitsGmGo(record);
+  // The decision card the person must answer: one raised on this task,
+  // or the card its person gate names - a decision row's own card, a
+  // host card's operation row, or the card holding a helper's task.
   const decision = liveGates(record).decision;
   const gateCard = decision?.ref && graph.openCardIds.has(decision.ref) ? decision.ref : null;
   const waitingCard = TaskService.isClosed(record) ? undefined : graph.decisionCards.get(record.id);
@@ -332,14 +332,14 @@ export function viewOf(
     : null;
   const answerNote = options.cards.answerNoteForTask?.(record.id);
   const awayCard = graph.awayCards.get(record.id);
-  const crewStop =
+  const studioStop =
     record.status === "active" && record.backlogSince != null
-      ? options.tasks.starts.crewStopOf(record)
+      ? options.tasks.starts.studioStopOf(record)
       : undefined;
   // A declaration remains an operational hold, not proof that a ready
-  // decision is available to the captain (FI3-702).
-  const wait = record.delivery?.captainWait;
-  const captainWait =
+  // decision is available to the person.
+  const wait = record.delivery?.personWait;
+  const personWait =
     record.status === "active" &&
     wait !== undefined &&
     !(wait.cardId !== undefined && graph.awayCardIds.has(wait.cardId));
@@ -347,13 +347,13 @@ export function viewOf(
     !TaskService.isClosed(record) &&
     (answerNote !== undefined ||
       waitingCardId !== null ||
-      captainWait ||
+      personWait ||
       graph.durableDecisions.has(record.id) ||
       gateCard !== null ||
       (open && askingDecision(record) !== null) ||
       deadBlocker);
-  const filing = crewFilingStateOf(record, crewFilingOrigin(record, graph) !== undefined, () =>
-    options.tasks.starts.stoppedByCaptain(record),
+  const filing = studioFilingStateOf(record, studioFilingOrigin(record, graph) !== undefined, () =>
+    options.tasks.starts.stoppedByPerson(record),
   );
   const view = withMoves({
     id: record.id,
@@ -362,9 +362,9 @@ export function viewOf(
     parentId: record.parentId,
     ...(record.kind === "work" ? { reviewOf, executionDeviceId: record.deviceId } : {}),
     ...(record.shape?.program ? { program: true as const } : {}),
-    ...(assignedToFirstmate(record)
+    ...(assignedToGm(record)
       ? {
-          firstmate: options.tasks.starts.handedToFirstmate(record.id)
+          gm: options.tasks.starts.handedToGm(record.id)
             ? ("handed" as const)
             : ("assigned" as const),
         }
@@ -388,9 +388,9 @@ export function viewOf(
       decision:
         waitingCardId !== null || gateCard !== null || graph.durableDecisions.has(record.id),
       parts: (graph.children.get(record.id)?.total ?? 0) > 0,
-      handed: assignedToFirstmate(record) && options.tasks.starts.handedToFirstmate(record.id),
+      handed: assignedToGm(record) && options.tasks.starts.handedToGm(record.id),
       ...(filing ? { filing } : {}),
-      ...(crewStop ? { stop: crewStop } : {}),
+      ...(studioStop ? { stop: studioStop } : {}),
     }),
     closedReason: record.closedReason,
     ...(replaced(record) ? { replacedBy: graph.replacedBy.get(record.id) } : {}),
@@ -436,23 +436,23 @@ export function viewOf(
     waitingCardId,
     ...(awayCard && !TaskService.isClosed(record) ? { awayCardId: awayCard } : {}),
     ...(answerNote ? { answerNoteId: answerNote.id, answerSince: answerNote.createdAt } : {}),
-    ...(record.delivery?.captainAction
+    ...(record.delivery?.personAction
       ? {
           requiredAction: {
-            cardId: record.delivery.captainAction.cardId,
-            state: record.delivery.captainAction.state,
-            result: captainActionResult(record.delivery.captainAction),
+            cardId: record.delivery.personAction.cardId,
+            state: record.delivery.personAction.state,
+            result: personActionResult(record.delivery.personAction),
             ...(open ? { wayBack: stepWayBack(options.tasks.graph, record) } : {}),
           },
         }
       : {}),
     ...(cardMerges(waitingCard) ? { waitingCardMerges: true as const } : {}),
-    ...(captainWait ? { captainWait } : {}),
+    ...(personWait ? { personWait } : {}),
     ...startMarksOf(record, startAttempt),
     ...(record.status === "active" && record.backlogSince != null
       ? {
           backlogSince: record.backlogSince,
-          ...backlogStopOf(crewStop),
+          ...backlogStopOf(studioStop),
         }
       : {}),
     ...(record.pinnedAt != null ? { pinnedAt: record.pinnedAt } : {}),
@@ -464,7 +464,7 @@ export function viewOf(
     closedAt: record.closedAt,
     ...filingMarks(record, graph),
     ...(filing
-      ? { crewFiling: { state: filing, ...(record.verdict ? { verdict: record.verdict } : {}) } }
+      ? { studioFiling: { state: filing, ...(record.verdict ? { verdict: record.verdict } : {}) } }
       : {}),
   });
   // The record keeps a reader's words marked for the agents that read it; the person reads them bare.
@@ -481,7 +481,7 @@ function countedAs(record: TaskRecord, view: TaskView, cutoff: number): (keyof C
     return record.status === "done" && (record.closedAt ?? 0) >= cutoff ? ["doneRecent"] : [];
   const as: (keyof Counts)[] = [record.status === "open" ? "open" : "active"];
   if (view.flags.needsYou) as.push("needsYou");
-  if (waitsOnCaptain(view)) as.push("waitingOnYou");
+  if (waitsOnPerson(view)) as.push("waitingOnYou");
   return as;
 }
 
@@ -654,8 +654,8 @@ export function replaced(record: TaskRecord): boolean {
   return record.status === "dropped" || record.closedReason === "superseded";
 }
 
-/** A crewmate-authored discovered-from edge, and the origin it names. */
-export function crewFilingOrigin(record: TaskRecord, graph: Graph): TaskRecord | undefined {
+/** A helper-authored discovered-from edge, and the origin it names. */
+export function studioFilingOrigin(record: TaskRecord, graph: Graph): TaskRecord | undefined {
   const link = graph.filedFrom.get(record.id);
   return link ? graph.byId.get(link.toId) : undefined;
 }
@@ -664,15 +664,15 @@ function filingMarks(
   record: TaskRecord,
   graph: Graph,
 ): { foundOn: string; filingNew: boolean } | undefined {
-  const origin = crewFilingOrigin(record, graph);
+  const origin = studioFilingOrigin(record, graph);
   if (!origin) return undefined;
   return {
     foundOn: origin.key || origin.id,
-    filingNew: record.captainOpenedAt == null && !TaskService.isClosed(record),
+    filingNew: record.personOpenedAt == null && !TaskService.isClosed(record),
   };
 }
 
-function backlogStopOf(stop: CrewStop | undefined): { backlogStop?: CrewStopView } {
+function backlogStopOf(stop: StudioStop | undefined): { backlogStop?: StudioStopView } {
   if (!stop) return {};
   const { owner: _owner, ...view } = stop;
   return { backlogStop: view };

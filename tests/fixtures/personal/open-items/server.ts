@@ -1,5 +1,5 @@
 import { hostname } from "node:os";
-import type { ServerModule } from "@firstmate/contracts";
+import type { ServerModule } from "@gm/contracts";
 
 export const actions: NonNullable<ServerModule["actions"]> = {
   fill: async (input, context) => {

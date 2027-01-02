@@ -13,7 +13,7 @@ import org.junit.Test
  * An open card's own script on Android reads the record and the board it declares, is refused what it did not declare,
  * and stops once the card ends or goes past, as on the iPhone (docs/ui-plugins.md, "A card's reads";
  * docs/live-prototype-security.md, "Phone cards": native code passes an ask "only while the card grants a read and only
- * on a read's channel", and the grant is "the card's crewmate's declaration while the card is neither past nor ended, and
+ * on a read's channel", and the grant is "the card's helper's declaration while the card is neither past nor ended, and
  * none for a fact strip or a cover").
  *
  * Formal verification, exhaustive check over a bounded space. The rule, in one sentence: a card's body is granted exactly
@@ -32,7 +32,7 @@ class PhoneCardReadsTest {
         "ended and past" to mapOf("ended" to ended(), "ending" to JsonPrimitive("You pressed Got it")),
     )
 
-    /** What a card's crewmate declared, by the names a card's `reads` and `sql` carry. */
+    /** What a card's helper declared, by the names a card's `reads` and `sql` carry. */
     private val declarations: Map<String, Map<String, JsonElement>> = mapOf(
         "nothing" to emptyMap(),
         "empty lists" to mapOf("reads" to names(), "sql" to names()),
@@ -44,17 +44,17 @@ class PhoneCardReadsTest {
     )
 
     /** Channels a body's script might name that the computer's list does not hold. */
-    private val unlisted = listOf("inf:converse", "inf:cards:answer", "inf:cards:data", "inf:plugins", "", "INF:TASKS:BOARD")
+    private val unlisted = listOf("gm:converse", "gm:cards:answer", "gm:cards:data", "gm:plugins", "", "INF:TASKS:BOARD")
 
     private fun ended() = JsonObject(mapOf(
-        "by" to JsonPrimitive("crewmate"), "reason" to JsonPrimitive("Superseded by a newer count"),
-        "at" to JsonPrimitive(1_797_200_000_000), "line" to JsonPrimitive("The crewmate ended it: Superseded by a newer count"),
+        "by" to JsonPrimitive("helper"), "reason" to JsonPrimitive("Superseded by a newer count"),
+        "at" to JsonPrimitive(1_797_200_000_000), "line" to JsonPrimitive("The helper ended it: Superseded by a newer count"),
     ))
 
     private fun names(vararg names: String) = JsonArray(names.map(::JsonPrimitive))
 
     private fun card(state: String, declaration: String) = PhoneCard.read(JsonObject(mapOf(
-        "id" to JsonPrimitive("card-live"), "title" to JsonPrimitive("Live count"), "author" to JsonPrimitive("crewmate"),
+        "id" to JsonPrimitive("card-live"), "title" to JsonPrimitive("Live count"), "author" to JsonPrimitive("helper"),
         "body" to JsonPrimitive("<p id=\"count\">count: waiting</p>"), "actions" to JsonArray(emptyList()),
     ) + states.getValue(state) + declarations.getValue(declaration)))
 
@@ -100,15 +100,15 @@ class PhoneCardReadsTest {
      */
     @Test fun aReadsChannelNeverChangesOrReachesAPanelsOwnThings() {
         val panelsOwn = setOf(
-            "inf:plugins:db", "inf:plugins:files", "inf:plugins:invoke", "inf:plugins:integrations", "inf:plugins:fetch",
-            "inf:plugins:kept-file", "inf:plugins:settings:change", "inf:task:run", "inf:task:pin",
+            "gm:plugins:db", "gm:plugins:files", "gm:plugins:invoke", "gm:plugins:integrations", "gm:plugins:fetch",
+            "gm:plugins:kept-file", "gm:plugins:settings:change", "gm:task:run", "gm:task:pin",
         )
         for (channel in PhonePanelRequest.cardReads) {
             assertFalse("${channel.raw} changes", channel.changes)
             assertFalse("${channel.raw} is a panel's own", channel.raw in panelsOwn)
         }
         val both = PhoneCardReads.granted(card("open", "both"), cover = false)
-        assertEquals(PhonePanelRequest.`tasksBoard`, PhoneCardReads.allows("inf:tasks:board", both))
-        assertEquals(PhonePanelRequest.`sqlQuery`, PhoneCardReads.allows("inf:sql:query", both))
+        assertEquals(PhonePanelRequest.`tasksBoard`, PhoneCardReads.allows("gm:tasks:board", both))
+        assertEquals(PhonePanelRequest.`sqlQuery`, PhoneCardReads.allows("gm:sql:query", both))
     }
 }

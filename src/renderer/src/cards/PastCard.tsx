@@ -35,7 +35,7 @@ export type PastRead =
   | { state: "unreadable" }
   | { state: "ready"; card: PastCard };
 
-/** Reads one closed card as the captain last saw it. Pure read; nothing is written. */
+/** Reads one closed card as the person last saw it. Pure read; nothing is written. */
 export function usePastCard(cardId: string | undefined): PastRead | null {
   const [read, setRead] = useState<{ cardId: string; value: PastRead } | null>(null);
   useEffect(() => {
@@ -107,9 +107,9 @@ function PastCardPriority({ past }: { past: PastCard }) {
 
 /**
  * The card column of a past card (design skill, "Past card"): the PAST strip,
- * the title, the version the captain last saw with its submitted answers
+ * the title, the version the person last saw with its submitted answers
  * filled in and every control disabled, its latest version's files for the
- * captain (`CardFiles`), and the actions it offered, shown but never
+ * person (`CardFiles`), and the actions it offered, shown but never
  * clickable. Nothing here calls the card service, the effect dispatcher or
  * the task record: a past card has no way to write.
  */
@@ -136,8 +136,8 @@ export function PastCardColumn({
   onInteraction?: () => void;
   onPicture?: React.ComponentProps<typeof HtmlCardBody>["onPicture"];
   /**
-   * A starter in the body was pressed (`data-inf-draft`): its words start the
-   * captain's message, which reaches the first mate with this card as context
+   * A starter in the body was pressed (`data-gm-draft`): its words start the
+   * person's message, which reaches the GM with this card as context
    * (design skill, "Past card"). It writes nothing to the card.
    */
   onDraft?: (text: string) => void;
@@ -174,7 +174,7 @@ export function PastCardColumn({
   const clearRefusedLink = () => setRefusedState(null);
   // A card the app wrote itself is titled in the window's language (docs/i18n.md).
   const shownTitle = wordedTitle(past.title, past.body);
-  const writer = past.author === "firstmate" ? cardModelWords(past) : undefined;
+  const writer = past.author === "gm" ? cardModelWords(past) : undefined;
   return (
     <ResponseCard
       bodyRef={bodyRef}
@@ -270,7 +270,7 @@ export function PastCardColumn({
           </>
         ) : undefined
       }
-      // What the card's field sent with the choice under the buttons (INF-924): its words in one
+      // What the card's field sent with the choice under the buttons: its words in one
       // quiet line, its notes as a sent reply draws them, its pictures small, or by name
       // when the home kept no link to them, and its text files as rows (`choice-attachments`);
       // nothing when it sent nothing.
@@ -295,7 +295,7 @@ export function PastCardColumn({
             {carried?.notes?.map((note, at) => (
               <div
                 key={JSON.stringify([note.key, note.start, note.span, placeKey(note.place)])}
-                className="inf-sent-note"
+                className="gm-sent-note"
                 data-past-card-note=""
               >
                 <NoteAnchor

@@ -66,7 +66,7 @@ export type OpenAskInput = {
   text: string;
   receipt?: string;
   /** Trusted input before file decoration; absent for legacy and replayed turns. */
-  captainText?: string | undefined;
+  personText?: string | undefined;
   images?: AskImage[];
   /** The message's own copies of `images` (`src/core/attachments.ts`). */
   attachments?: AttachmentRef[];
@@ -75,18 +75,18 @@ export type OpenAskInput = {
   at?: number;
   /** The message this one sends again (Ask again on the answer-delivery notice). */
   retryOf?: string;
-  /** The card the message was typed under and its line there (INF-6115 piece 3). */
+  /** The card the message was typed under and its line there. */
   typedUnder?: AskTypedUnder;
   /** The message this one replaces: taken back in the same write that saves this one. */
   correctionOf?: string;
-  /** Spoken on a call with the first mate (docs/live-voice.md). */
+  /** Spoken on a call with the GM (docs/live-voice.md). */
   spoken?: true;
   /** The call's turn it was spoken in (docs/live-voice.md, "Turns"). */
   callTurn?: string;
 };
 
 /**
- * A standalone one-off the Firstmate answered (or the host filed at turn
+ * A standalone one-off the GM answered (or the host filed at turn
  * end when nothing attached): a `question` task born closed (D1 - it exists
  * only when the ask is about no other work).
  */
@@ -106,7 +106,7 @@ export type FileQuestionInput = {
   related?: readonly string[];
 };
 
-/** A fleet/self operation the Firstmate performed: filed done/settled. */
+/** A fleet/self operation the GM performed: filed done/settled. */
 export type FileOperationInput = {
   id: string;
   title: string;
@@ -119,8 +119,8 @@ export type FileOperationInput = {
 };
 
 /**
- * A decision the Firstmate raised that gates no recorded work: an open
- * `decision` task waiting on the captain (its card id is the gate ref, the
+ * A decision the GM raised that gates no recorded work: an open
+ * `decision` task waiting on the person (its card id is the gate ref, the
  * same shape a parked decision carries).
  */
 export type FileDecisionInput = {
@@ -135,7 +135,7 @@ export type FileDecisionInput = {
 };
 
 /**
- * The capture side (design section 6): the `captain_asks` rows each turn
+ * The capture side (design section 6): the `person_asks` rows each turn
  * opens, attached to tasks with their `ask` event, their answers and
  * delivery, and the question, decision and operation kinds the attaching
  * paths file. Reached as `tasks.capture`.
@@ -182,7 +182,7 @@ export class TaskCapture {
    * The tasks whose work this one was handed: the work it took over (a
    * `replaced-by` link into it), the attempt it retries (`retry-of`) and the
    * task whose branch it continues (`branch-source`). The cards' You asked
-   * line and what the captain already allowed (`sameWorkLineage`) read it.
+   * line and what the person already allowed (`sameWorkLineage`) read it.
    */
   handedOver(taskId: string): string[] {
     return [
@@ -195,7 +195,7 @@ export class TaskCapture {
   }
 
   /**
-   * Where a task's work came from, for its cards' line (INF-1610, INF-2326;
+   * Where a task's work came from, for its cards' line (an earlier task;
    * docs/card-authoring.md "The You asked line"): read from the saved
    * messages and origins through the task graph, never from any card's
    * words. The walk is `originAbout` in `taskOrigin.ts`.
@@ -203,10 +203,10 @@ export class TaskCapture {
   originAbout(id: string): TaskOriginLine | undefined {
     // The walk asks each task's events up to three times; it reads them once.
     const events = new Map<string, TaskEvent[]>();
-    // A crewmate writes the same link for a follow-up it files and for a
-    // program it starts for its own work (`crewmatePrograms.ts`); only the
+    // A helper writes the same link for a follow-up it files and for a
+    // program it starts for its own work (`helperPrograms.ts`); only the
     // program carries `shape.program`.
-    const crewFound = (taskId: string) => !this.writer.store.get(taskId)?.shape?.program;
+    const studioFound = (taskId: string) => !this.writer.store.get(taskId)?.shape?.program;
     return originAbout(
       {
         get: (taskId) => this.writer.store.get(taskId),
@@ -217,22 +217,22 @@ export class TaskCapture {
           return basis ? this.tasks.graph.referenceTarget(basis)?.id : undefined;
         },
         // A merge that set an existing task to start links it to that merge
-        // after the task was filed (INF-3846 piece 4): that link is not where
+        // after the task was filed: that link is not where
         // its work came from, so its own line stays the one it had. The link
         // says itself whether the merge filed the task, even when both fall
-        // in one millisecond (`TaskGraph.mergesThatFiled`, INF-5647).
+        // in one millisecond (`TaskGraph.mergesThatFiled`).
         followsUp: (taskId) => {
           const filedBy = new Set(this.tasks.graph.mergesThatFiled(taskId));
           return this.writer.links
             .listFrom(taskId, "discovered-from")
             .filter((link) => link.actor !== "host" || filedBy.has(link.toId))
-            .filter((link) => link.actor !== "crewmate" || !crewFound(taskId))
+            .filter((link) => link.actor !== "helper" || !studioFound(taskId))
             .map((link) => link.toId);
         },
         foundOn: (taskId) =>
           this.writer.links
             .listFrom(taskId, "discovered-from")
-            .filter((link) => link.actor === "crewmate" && crewFound(taskId))
+            .filter((link) => link.actor === "helper" && studioFound(taskId))
             .map((link) => link.toId),
         // The app files a merge's step and links it to that merge in one
         // write (`TaskDeliveries.activateAfterMergeSteps`).
@@ -255,7 +255,7 @@ export class TaskCapture {
     );
   }
 
-  /** Where this task's own work began, when it saved an origin (INF-2326): an automation, a click or a report. */
+  /** Where this task's own work began, when it saved an origin: an automation, a click or a report. */
   savedOrigin(id: string): SavedOrigin | undefined {
     for (const event of this.writer.events.listFor(id)) {
       const saved = savedOriginOf(event);
@@ -404,8 +404,8 @@ export class TaskCapture {
   /**
    * Whether the host set this task's current `internal_step` from an
    * automation's origin: the newest line about the mark decides, so an
-   * explicit `update_task` edit after the host's mark makes it the first
-   * mate's declaration.
+   * explicit `update_task` edit after the host's mark makes it the
+   * GM's declaration.
    */
   hostMarked(id: string): boolean {
     const events = this.writer.events.listFor(id);
@@ -420,25 +420,25 @@ export class TaskCapture {
   }
 
   /**
-   * A crewmate's first brief enters its inbox (`enqueue`) in the write that
+   * A helper's first brief enters its inbox (`enqueue`) in the write that
    * decides who its answer is for, so the row and the brief always agree. A
-   * captain's start, by message or by its Start, clears a mark the host set
-   * from an automation's origin, so its answer is theirs again (INF-7712
-   * part 1); the first mate's own declaration stays, and the run stays kept.
+   * person's start, by message or by its Start, clears a mark the host set
+   * from an automation's origin, so its answer is theirs again (an earlier task
+   * part 1); the GM's own declaration stays, and the run stays kept.
    * A brief that never enters the inbox leaves the row as it was.
    */
-  commitBrief<T>(id: string, captainStart: boolean, enqueue: (crewAnswer: boolean) => T): T {
+  commitBrief<T>(id: string, personStart: boolean, enqueue: (studioAnswer: boolean) => T): T {
     return this.writer.write(() => {
       const record = this.writer.store.get(id);
       const marked = record?.shape?.internal_step === true;
-      const clear = captainStart && marked && this.hostMarked(id);
+      const clear = personStart && marked && this.hostMarked(id);
       if (clear && record?.shape)
         this.writer.patch(id, { shape: withShapeKey(record.shape, "internal_step", undefined) });
       return enqueue(marked && !clear);
     })();
   }
 
-  /** The automation this task's work leads back to with no words of the captain's on the way (`automationLead`). */
+  /** The automation this task's work leads back to with no words of the person's on the way (`automationLead`). */
   automationLead(id: string): AutomationOrigin | undefined {
     return automationLead(
       { events: (taskId) => this.writer.events.listOriginEvents(taskId) },
@@ -458,7 +458,7 @@ export class TaskCapture {
       : undefined;
   }
 
-  /** The task whose crewmate's report this task's work came from, when it saved one (INF-2326). */
+  /** The task whose helper's report this task's work came from, when it saved one. */
   reportOrigin(id: string): string | undefined {
     for (const event of this.writer.events.listFor(id)) {
       const saved = savedOriginOf(event);
@@ -469,8 +469,8 @@ export class TaskCapture {
 
   /**
    * Save where a task's work came from when it was not a message of the
-   * captain's (INF-2326): an automation run, a card click or a crewmate's
-   * report the first mate answered by filing or starting it. The first one
+   * person's: an automation run, a card click or a helper's
+   * report the GM answered by filing or starting it. The first one
    * saved stands; a later one adds nothing.
    */
   saveOrigin(taskId: string, origin: SavedOrigin, hostMarked?: boolean): boolean {
@@ -501,7 +501,7 @@ export class TaskCapture {
   }
 
   /**
-   * The work a captain's messages cover, and the messages above a task: the
+   * The work a person's messages cover, and the messages above a task: the
    * one walk (`AskThreads`, docs/task-capture.md "How a message ends").
    */
   askCoverage(
@@ -517,21 +517,21 @@ export class TaskCapture {
     this.threads.readAhead(askIds);
   }
 
-  /** The captain's messages whose thread includes this task, newest first (`AskThreads.asksAbove`). */
+  /** The person's messages whose thread includes this task, newest first (`AskThreads.asksAbove`). */
   asksAbove(id: string, ties = true): AskRecord[] {
     return this.threads.asksAbove(id, ties);
   }
 
   /**
    * The followed messages that have not ended, oldest first, each its own
-   * thread (INF-6115). `running` also reads the messages whose reply is
+   * thread. `running` also reads the messages whose reply is
    * still running.
    */
   openThreadAsks(running = false): AskRecord[] {
     return this.writer.asks.listNotEnded(running);
   }
 
-  /** The captain accepted a card as the answer to this message. */
+  /** The person accepted a card as the answer to this message. */
   acceptAnswer(askId: string, cardId: string): void {
     const at = this.writer.now();
     this.writer.write(() => this.writer.asks.setAccepted(askId, cardId, at))();
@@ -547,7 +547,7 @@ export class TaskCapture {
    * The messages open when the app moved to one thread per message, with
    * the message whose merged thread each was in then (`root`, from the
    * retired `continues` column, read only here), until the one-time step
-   * carries each (INF-6115).
+   * carries each.
    */
   threadCarries(): { ask: AskRecord; members: AskRecord[] }[] {
     return this.writer.asks.pendingCarries();
@@ -557,7 +557,7 @@ export class TaskCapture {
    * The one-time step kept a message's thread whole: each task of its
    * merged thread's still-open work it now attaches to as work
    * (`CARRIED_VIA`), each task it now waits on or is answered from as a tie,
-   * each response request it carries, and the crewmate ask its thread
+   * each response request it carries, and the helper ask its thread
    * already spent. Marked done in the same write.
    */
   carryThread(
@@ -567,7 +567,7 @@ export class TaskCapture {
       ties: readonly string[];
       requests: readonly { taskId: string; requestId: string }[];
       entries: readonly DeliveryEntry[];
-      crewmateAskedAt: number | null;
+      helperAskedAt: number | null;
     },
   ): void {
     const at = this.writer.now();
@@ -598,16 +598,16 @@ export class TaskCapture {
           ...ask.deliveryFacts,
           entries: [...ask.deliveryFacts.entries, ...carry.entries],
         });
-      if (carry.crewmateAskedAt !== null && ask?.crewmateAskedAt === null)
-        this.writer.asks.setCrewmateAsked(askId, carry.crewmateAskedAt);
+      if (carry.helperAskedAt !== null && ask?.helperAskedAt === null)
+        this.writer.asks.setHelperAsked(askId, carry.helperAskedAt);
       this.writer.asks.markCarried(askId, at);
     })();
   }
 
-  /** The once a message's last crewmate was asked for its answering card. */
-  markCrewmateAsked(askId: string): void {
+  /** The once a message's last helper was asked for its answering card. */
+  markHelperAsked(askId: string): void {
     const at = this.writer.now();
-    this.writer.write(() => this.writer.asks.setCrewmateAsked(askId, at))();
+    this.writer.write(() => this.writer.asks.setHelperAsked(askId, at))();
   }
 
   /** Complete text and kept files the messages and card choices attached to this task kept at acceptance. */
@@ -634,7 +634,7 @@ export class TaskCapture {
   }
 
   /**
-   * The captain's pictures, in message order, each copy once: each message's,
+   * The person's pictures, in message order, each copy once: each message's,
    * and those a choice on the task's card carried (`choice-attachments.md`).
    */
   pictures(
@@ -678,14 +678,14 @@ export class TaskCapture {
     return this.writer.asks.list();
   }
 
-  /** The captain's newest message's id: the one a turn's reply line answers. */
+  /** The person's newest message's id: the one a turn's reply line answers. */
   latestAskId(): string | undefined {
     return this.writer.asks.latestId();
   }
 
-  /** The newest message the first mate was handed (`AskStore.latestForFirstmate`). */
-  latestFirstmateAsk(): AskRecord | undefined {
-    return this.writer.asks.latestForFirstmate();
+  /** The newest message the GM was handed (`AskStore.latestForGm`). */
+  latestGmAsk(): AskRecord | undefined {
+    return this.writer.asks.latestForGm();
   }
 
   /** The last turn above the input: the newest message and its reply line. */
@@ -698,17 +698,17 @@ export class TaskCapture {
     return readConversation(this.writer.db, request);
   }
 
-  /** The captain's rounds in a review window, newest first (`readConversationWindow`). */
+  /** The person's rounds in a review window, newest first (`readConversationWindow`). */
   conversationWindow(input: ConversationWindowInput): ConversationPage {
     return readConversationWindow(this.writer.db, input);
   }
 
-  /** One picture the captain sent, by the record that sent it (`inf:pictures:sent`). */
+  /** One picture the person sent, by the record that sent it (`gm:pictures:sent`). */
   sentPicture(owner: SentPictureOwner, number: number): SentPictureRead {
     return readSentPicture(this.writer.db, owner, number);
   }
 
-  /** The Firstmate's reply line beside a message, kept for the next launch. */
+  /** The GM's reply line beside a message, kept for the next launch. */
   setAskReply(askId: string, reply: LastTurnReply): void {
     this.writer.write(() => this.writer.asks.setReply(askId, reply))();
   }
@@ -754,8 +754,8 @@ export class TaskCapture {
   }
 
   /**
-   * The open decision row a card carries: a decision the Firstmate raised
-   * without a task (P1), which keeps the card id as its captain gate's ref
+   * The open decision row a card carries: a decision the GM raised
+   * without a task (P1), which keeps the card id as its person gate's ref
    * and lives exactly as long as the card is on the stack.
    */
   openDecisionFor(cardId: string): TaskRecord | undefined {
@@ -765,9 +765,9 @@ export class TaskCapture {
   }
 
   /**
-   * The open row that exists only for a card: a Firstmate decision filed
+   * The open row that exists only for a card: a GM decision filed
    * without a task, or the operation row a host card with no task files
-   * (`fileHostCardTask`). Either keeps the card id as its captain gate's
+   * (`fileHostCardTask`). Either keeps the card id as its person gate's
    * ref and closes when the card leaves the stack.
    */
   openCardTaskFor(cardId: string): TaskRecord | undefined {
@@ -776,12 +776,12 @@ export class TaskCapture {
       .find(
         (record) =>
           (record.kind === "decision" ||
-            (record.kind === "operation" && !record.delivery?.captainAction)) &&
+            (record.kind === "operation" && !record.delivery?.personAction)) &&
           liveGates(record).decision?.ref === cardId,
       );
     if (waiting) return waiting;
     // A chosen card may leave its own operation awaiting a verified effect.
-    // The immutable raised-event ref retains that identity after its captain gate clears.
+    // The immutable raised-event ref retains that identity after its person gate clears.
     const id = this.writer.cardRaisedOn(cardId);
     const pending = id ? this.writer.store.get(id) : undefined;
     return pending?.status === "open" && pending.kind === "operation" && !liveGate(pending)
@@ -810,8 +810,8 @@ export class TaskCapture {
     run();
   }
 
-  onCaptainInput(listener: Parameters<TaskWriter["asks"]["onCaptainInput"]>[0]): () => void {
-    return this.writer.asks.onCaptainInput(listener);
+  onPersonInput(listener: Parameters<TaskWriter["asks"]["onPersonInput"]>[0]): () => void {
+    return this.writer.asks.onPersonInput(listener);
   }
 
   originalTurnsBefore(id: string) {
@@ -819,11 +819,11 @@ export class TaskCapture {
   }
 
   /** The private original caption, including known empty captions; no history inference. */
-  captainAskText(id: string): string | undefined {
-    return this.writer.asks.captainText(id);
+  personAskText(id: string): string | undefined {
+    return this.writer.asks.personText(id);
   }
 
-  /** A captain turn begins: the ask row exists before the agent runs. */
+  /** A person turn begins: the ask row exists before the agent runs. */
   openAsk(input: OpenAskInput): AskRecord {
     const through = messageThroughNow();
     const record: AskRecord = {
@@ -850,8 +850,8 @@ export class TaskCapture {
       answerCardId: null,
       acceptedAt: null,
       answeredAt: null,
-      crewmateAskedAt: null,
-      // A message the captain's own command sent says so (INF-3898 piece 2).
+      helperAskedAt: null,
+      // A message the person's own command sent says so.
       ...(through ? { through } : {}),
       // A call's voice answering a card says its words, like a message said on the call.
       ...(input.spoken || throughNow() === THROUGH_THE_VOICE ? { spoken: true as const } : {}),
@@ -861,12 +861,12 @@ export class TaskCapture {
     };
     const correctionOf = input.correctionOf;
     if (correctionOf === undefined) {
-      this.writer.asks.insert(record, input.captainText);
+      this.writer.asks.insert(record, input.personText);
       return record;
     }
     this.writer.write(() => {
       this.takeBackIn(correctionOf, record.at);
-      this.writer.asks.insert(record, input.captainText);
+      this.writer.asks.insert(record, input.personText);
     })();
     return record;
   }
@@ -877,7 +877,7 @@ export class TaskCapture {
   }
 
   /**
-   * The captain took a message back (docs/task-capture.md, "Taking back a
+   * The person took a message back (docs/task-capture.md, "Taking back a
    * message"): set once, and the message counts as covered from then on,
    * so answer delivery never retries it or raises its notice. Answers
    * whether this call took it back.
@@ -902,7 +902,7 @@ export class TaskCapture {
    *
    * With `tie`, the message is about the task without making it the
    * message's work (docs/task-capture.md "How a message ends"): a question
-   * the first mate asked there, or a change the task refused. A later
+   * the GM asked there, or a change the task refused. A later
    * attachment without `tie` makes it work.
    */
   attachAsk(
@@ -921,7 +921,7 @@ export class TaskCapture {
       const already = this.writer.events.askEvent(taskId, askId);
       // A steer to a task the message is tied to - "carry on" after its
       // answer - passes guidance on and leaves the tie as it is.
-      if (already?.data?.tie === true && via === "tool:steer_crewmate") return false;
+      if (already?.data?.tie === true && via === "tool:steer_helper") return false;
       if (already) {
         // A tie becomes work once an action for the message takes effect there.
         if (!tie && already.data?.tie === true) this.writer.events.clearAskTie(already.id);
@@ -932,14 +932,14 @@ export class TaskCapture {
       this.writer.addEvent({
         taskId,
         at,
-        actor: "captain",
+        actor: "person",
         kind: "ask",
         text: ask.text || (ask.images.length > 0 ? "(image attachment)" : "(empty)"),
         data: {
           askId,
           via,
           first,
-          // Whether this message filed or started the task (INF-2326), when
+          // Whether this message filed or started the task, when
           // the caller knows: the line under its cards reads the message
           // that did (`taskOrigin.ts`, `startedBy`).
           ...(starts === undefined ? {} : { starts }),
@@ -972,14 +972,14 @@ export class TaskCapture {
   }
 
   /**
-   * A response request the first mate asked of a task for a message: saved
+   * A response request the GM asked of a task for a message: saved
    * on the message's `ask` event there, tying the message to the task first
    * when nothing has yet. While the request is open the message waits for it.
    */
   tieRequest(askId: string, taskId: string, requestId: string): void {
     const run = this.writer.write(() => {
       if (!this.writer.events.askEvent(taskId, askId))
-        this.attachAsk(askId, taskId, "tool:steer_crewmate", undefined, true);
+        this.attachAsk(askId, taskId, "tool:steer_helper", undefined, true);
       const event = this.writer.events.askEvent(taskId, askId);
       if (event) this.writer.events.addAskRequest(event.id, requestId);
     });
@@ -994,7 +994,7 @@ export class TaskCapture {
   }
 
   /**
-   * Save one thing that took effect (or was refused) after Firstmate read
+   * Save one thing that took effect (or was refused) after GM read
    * these messages (answer delivery). Only a message still being judged
    * takes it; a covered, unresolved or legacy one is left as it is.
    */
@@ -1061,7 +1061,7 @@ export class TaskCapture {
   /** A standalone question task, born closed with its answer (D1). */
   fileQuestion(input: FileQuestionInput): TaskRecord {
     const at = this.writer.now();
-    const actor = input.actor ?? "firstmate";
+    const actor = input.actor ?? "gm";
     const run = this.writer.write((): TaskRecord => {
       this.tasks.create({
         id: input.id,
@@ -1115,7 +1115,7 @@ export class TaskCapture {
 
   fileOperation(input: FileOperationInput): TaskRecord {
     const at = this.writer.now();
-    const actor = input.actor ?? "firstmate";
+    const actor = input.actor ?? "gm";
     const run = this.writer.write((): TaskRecord => {
       this.tasks.create({
         id: input.id,
@@ -1152,10 +1152,10 @@ export class TaskCapture {
 
   /**
    * The row a host card with actions and no task files (docs/card-authoring.md,
-   * "A card places the gate"): an open `operation` waiting on the captain,
+   * "A card places the gate"): an open `operation` waiting on the person,
    * its card id the gate ref, so "waiting on you" counts the host's own
    * asks the way it counts every other card. Explicit resolution closes
-   * the row; the minus leaves its card and captain gate pending.
+   * the row; the minus leaves its card and person gate pending.
    */
   fileHostCardTask(input: { id: string; title: string; cardId: string }): TaskRecord {
     const at = this.writer.now();
@@ -1166,7 +1166,7 @@ export class TaskCapture {
         title: input.title,
         prompt: "",
         repoId: null,
-        gate: { kind: "captain", ref: input.cardId },
+        gate: { kind: "person", ref: input.cardId },
         actor: "host",
         createdAt: at,
       });
@@ -1187,7 +1187,7 @@ export class TaskCapture {
 
   fileDecision(input: FileDecisionInput): TaskRecord {
     const at = this.writer.now();
-    const actor = input.actor ?? "firstmate";
+    const actor = input.actor ?? "gm";
     const run = this.writer.write((): TaskRecord => {
       this.tasks.create({
         id: input.id,
@@ -1196,7 +1196,7 @@ export class TaskCapture {
         prompt: "",
         repoId: input.repoId ?? null,
         ...(input.projectId ? { projectId: input.projectId } : {}),
-        gate: { kind: "captain", ref: input.cardId },
+        gate: { kind: "person", ref: input.cardId },
         actor,
         createdAt: at,
       });
@@ -1222,7 +1222,7 @@ export class TaskCapture {
   }
 
   /**
-   * The tasks a first mate card named in `related` at its newest emit (#311):
+   * The tasks a GM card named in `related` at its newest emit (#311):
    * the `related` its newest filing line saved, the card's own and replaced on
    * each revision. The record's related links are no reading of it: they are
    * the record's, which every card on that task shares, and never removed.
@@ -1262,7 +1262,7 @@ export class TaskCapture {
       this.writer.addEvent({
         taskId: id,
         at,
-        actor: input.actor ?? "firstmate",
+        actor: input.actor ?? "gm",
         kind: "answered",
         text: input.title,
         data: { cardId: input.cardId, body: input.body, ...namedOf(input.related) },
@@ -1286,10 +1286,10 @@ export class TaskCapture {
   }
 
   /**
-   * A card about this task went on the stack. A crewmate's card is recorded
+   * A card about this task went on the stack. A helper's card is recorded
    * when it reaches the stage, with the close-out that released it
    * (`closeOut`), and again when it comes back with an answer to the
-   * captain's reply (`returned`) - the moment the replay counts a late
+   * person's reply (`returned`) - the moment the replay counts a late
    * return from (docs/card-threads.md "When a card reaches the stage").
    */
   recordCardRaised(
@@ -1301,7 +1301,7 @@ export class TaskCapture {
       actor?: TaskEventActor;
       closeOut?: string;
       returned?: boolean;
-      /** The fact that last held a reworked merge card before this return (INF-6241). */
+      /** The fact that last held a reworked merge card before this return. */
       heldFor?: string;
       /** The tasks the card named (`cardRelated`). */
       related?: readonly string[];
@@ -1314,7 +1314,7 @@ export class TaskCapture {
       this.writer.addEvent({
         taskId: id,
         at,
-        actor: input.actor ?? "firstmate",
+        actor: input.actor ?? "gm",
         kind: "card_raised",
         text: `${input.kind} card "${input.title}"${input.returned ? " back with its answer" : ""}`,
         data: {
@@ -1332,7 +1332,7 @@ export class TaskCapture {
     run();
   }
 
-  /** Verified delivery, not a verdict about whether the task is finished (INF-1426). */
+  /** Verified delivery, not a verdict about whether the task is finished. */
   recordResultHandoff(
     id: string,
     handoff: { taskId: string } | { cardId: string; action: string },
@@ -1352,11 +1352,11 @@ export class TaskCapture {
   }
 
   /**
-   * The captain's reply under a card started this task: `spawn_crewmate`'s
+   * The person's reply under a card started this task: `spawn_helper`'s
    * `from_card` wrote its line in that card's thread, which it does only
-   * under a captain's reply (`writeStartedLine`). Kept on the started task,
+   * under a person's reply (`writeStartedLine`). Kept on the started task,
    * so a close of the card's own task can read where its follow-up came
-   * from (INF-4526).
+   * from.
    */
   recordStartedFromCard(id: string, start: { cardId: string; reply: number }): void {
     this.tasks.note(id, said("recordNoteTaskStartedFromReply"), {
@@ -1366,7 +1366,7 @@ export class TaskCapture {
     });
   }
 
-  /** The cards whose captain's reply started this task (`recordStartedFromCard`). */
+  /** The cards whose person's reply started this task (`recordStartedFromCard`). */
   startedFromCardsOf(id: string): string[] {
     return this.writer.events.listFor(id).flatMap((event) => {
       const start = event.kind === "note" ? event.data?.startedFromCard : undefined;
@@ -1390,7 +1390,7 @@ export class TaskCapture {
        */
       how?: CardResolutionHow;
       actor?: TaskEventActor;
-      /** The captain's answers to the body's own questions (contract 4.22). */
+      /** The person's answers to the body's own questions (contract 4.22). */
       answers?: CardAnswer[];
       /**
        * The card evidence's observation of the same choice or close: the
@@ -1408,7 +1408,7 @@ export class TaskCapture {
       this.writer.addEvent({
         taskId: id,
         at,
-        actor: input.actor ?? "captain",
+        actor: input.actor ?? "person",
         kind: "card_resolved",
         text: `card "${input.title}": ${input.action}`,
         data: {

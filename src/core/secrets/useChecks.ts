@@ -28,7 +28,7 @@ type Ready = { vault: SecretVault; authority: ProtectedAuthority };
 
 /**
  * What a program use would meet, answered before anyone asks for it
- * (docs/secrets.md, "The crew's pre-check"). Nothing here journals, approves
+ * (docs/secrets.md, "The studio's pre-check"). Nothing here journals, approves
  * or runs a use. The protected owner (`protected.ts`) keeps custody and the
  * saved decisions, and hands in the same readings its own uses are prepared
  * with, so a check answers what the use would meet.
@@ -49,7 +49,10 @@ export class UseChecks {
       current: () => Promise<boolean>;
       canConfirm: () => Promise<boolean>;
       approvers: () => Authority["devices"];
-      crewEntries: (ready: Ready, env: Record<string, string>) => Promise<VaultEntry[] | undefined>;
+      studioEntries: (
+        ready: Ready,
+        env: Record<string, string>,
+      ) => Promise<VaultEntry[] | undefined>;
       evaluate: (
         ready: Ready,
         refs: string[],
@@ -66,7 +69,7 @@ export class UseChecks {
   ) {}
 
   /**
-   * The crew's pre-check (docs/secrets.md, "The crew's pre-check"): the same
+   * The studio's pre-check (docs/secrets.md, "The studio's pre-check"): the same
    * checks `prepare` makes before any card - every named secret, the working
    * folder, the program, its interpreter and file arguments - and the saved
    * decision the exact run meets, without journaling, approving or running
@@ -82,7 +85,7 @@ export class UseChecks {
     if (!input.cwd) return { problem: "folder" };
     if (!validInjection({ ...input, id: "check", reason: "Check before asking" }))
       return { problem: "variable" };
-    const entries = await this.host.crewEntries(ready, input.env);
+    const entries = await this.host.studioEntries(ready, input.env);
     if (!entries) return { problem: "secret" };
     const runDir = join(this.host.options.dir, "runs", `check-${randomUUID()}`);
     const place = asker ? this.host.options.workingCopy?.(asker.task) : undefined;
@@ -141,7 +144,7 @@ export class UseChecks {
   }
 
   /**
-   * The crew's pre-check for a run on a computer that runs work: that
+   * The studio's pre-check for a run on a computer that runs work: that
    * computer checked the folder, program and files and bound their facts;
    * this owner checks each named secret and the saved decision the exact run
    * there meets, without journaling, approving or running anything. A run
@@ -196,9 +199,9 @@ export class UseChecks {
   }
 
   /**
-   * Metadata-only rehearsal for the `inf:secrets:rehearse` request: which rules
+   * Metadata-only rehearsal for the `gm:secrets:rehearse` request: which rules
    * a use would meet and its checked facts, without journaling, approving or
-   * running anything. No surface calls it since the crew's pre-check (`check`)
+   * running anything. No surface calls it since the studio's pre-check (`check`)
    * took its place; the request goes with the contract's next major.
    */
   async rehearse(

@@ -1,4 +1,4 @@
-/** INF-1936: one diagnostic observer outside the phone runner's high-volume log consumer.
+/** One diagnostic observer outside the phone runner's high-volume log consumer.
  * It starts both sides' samplers before XCTest, independently of process lookups.
  * This is observation only: it changes no native test, deadline, retry or readiness condition.
  */

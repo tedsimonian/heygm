@@ -1,13 +1,13 @@
-/** Work stands at its area on the home stage: the word the GM filed it under reaches the task's view (docs/crew-stage.md). */
+/** Work stands at its area on the home stage: the word the GM filed it under reaches the task's view (docs/studio-stage.md). */
 import { describe, expect, it } from "vitest";
+import { CHAIN, plannerWithPlanCard } from "../../../tests/helpers/planCards";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { CHAIN, plannerWithPlanCard } from "../../../tests/helpers/planCards";
+} from "../../../tests/helpers/studioHarness";
 import type { TaskRecord } from "../storage/taskRecords";
 import { graphFor, type LiveFacts, viewOf } from "../tasks/taskView";
 
@@ -20,11 +20,11 @@ const NO_FACTS: LiveFacts = {
   startAttempt: undefined,
 };
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 describe("a task's work area", () => {
   it("reaches the task's view, and work under it or found in it stands there too", () => {
-    const h = setup(fakeCrewmate());
+    const h = setup(fakeHelper());
     const music = h.supervisor.intake.plan({
       title: "Write the battle music",
       intent: intentOf("write the battle music"),

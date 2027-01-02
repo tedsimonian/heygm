@@ -54,7 +54,7 @@ const slotted = [
 ];
 
 describe("route - the reasoning class is the caller's judgment", () => {
-  it("takes the class Firstmate judged and says so in the audit trail", () => {
+  it("takes the class Gm judged and says so in the audit trail", () => {
     const decision = route({ catalog, available, slotted, pins: [], bucket: "low" });
     expect(decision.bucket).toBe("low");
     expect(decision.choice).toEqual({ provider: "anthropic-claude", id: "gpt-4.1" });
@@ -310,7 +310,7 @@ describe("route", () => {
   });
 });
 
-describe("route - the premium boundary (captain decision A)", () => {
+describe("route - the premium boundary (person decision A)", () => {
   const premiumCatalog: CatalogModelView[] = [
     {
       provider: "claude",
@@ -575,8 +575,8 @@ describe("route - reviewer placement away from the builder's provider (R9, deliv
   });
 });
 
-// INF-5021's plan: the reviewer pick is a checked preference, never a pin.
-describe("route - a review's preferred model (INF-5021)", () => {
+// A plan: the reviewer pick is a checked preference, never a pin.
+describe("route - a review's preferred model", () => {
   const review = {
     catalog,
     available,
@@ -618,7 +618,7 @@ describe("route - a review's preferred model (INF-5021)", () => {
 });
 
 describe("checked connection-owned models without a quota catalog", () => {
-  const custom = { provider: "fm-custom-0123456789abcdef", id: "operator-model" };
+  const custom = { provider: "gm-custom-0123456789abcdef", id: "operator-model" };
   it("requires explicit placement rather than admitting an available custom model to default pools", () => {
     expect(route({ catalog: [], available: [custom], pins: [] }).choice).toBeUndefined();
     expect(
@@ -694,11 +694,11 @@ describe("checked connection-owned models without a quota catalog", () => {
   });
 });
 
-// INF-2523: an install signed in only to OpenRouter. Nothing reads its
-// allowance, so its models have no catalog row; the crewmate it started
+// An install signed in only to OpenRouter. Nothing reads its
+// allowance, so its models have no catalog row; the helper it started
 // opened with no model and failed as a sign-in. Its placed models route the
 // way a custom connection's do.
-describe("an offered provider whose allowance nobody reads (INF-2523)", () => {
+describe("an offered provider whose allowance nobody reads", () => {
   const sonnet = { provider: "openrouter", id: "~anthropic/claude-sonnet-latest" };
   const grok = { provider: "openrouter", id: "~x-ai/grok-latest" };
   const legacy = { provider: "openrouter", id: "anthropic/claude-3-haiku" };
@@ -823,11 +823,11 @@ describe("an offered provider whose allowance nobody reads (INF-2523)", () => {
   });
 });
 
-// INF-2654: a Claude-only install before its first allowance reading (or
+// A Claude-only install before its first allowance reading (or
 // when none lands) has an empty catalog. Its slotted models are unknown,
 // never spent, so they route by slot; routing used to place the task on no
 // model, and the start was refused with no model to open on.
-describe("no allowance read yet (INF-2654)", () => {
+describe("no allowance read yet", () => {
   const haiku = { provider: "anthropic-claude", id: "claude-haiku-5-5" };
   const sonnet = { provider: "anthropic-claude", id: "claude-sonnet-5-5" };
   const opus = { provider: "anthropic-claude", id: "claude-opus-5-5" };
@@ -938,14 +938,14 @@ describe("no allowance read yet (INF-2654)", () => {
   });
 });
 
-// INF-898, the captain: "our claude session quota is so tight, why aren't we
-// using codex models for more crewmates" - and "how come claude has higher
-// spending priority than codex in this case??". The readings are INF-898's
+// The person: "our claude session quota is so tight, why aren't we
+// using codex models for more helpers" - and "how come claude has higher
+// spending priority than codex in this case??". The readings are an earlier task's
 // saved 12:23:29 PM (Pacific) snapshot: Claude's session 25% left with its
 // reset at 3:10 PM, its week 86% left until Tuesday 2:00 PM, Codex's week 99%
 // left until next Thursday 10:09 AM. They arrived stale; here they are read
 // as if fresh, the case the accepted plan changes.
-describe("route - a session projected to run out is conserved (INF-898)", () => {
+describe("route - a session projected to run out is conserved", () => {
   const at = Date.parse("2026-10-22T19:23:29Z");
   const claudeRow = (sessionUsed: number) => ({
     provider: "claude",
@@ -1061,7 +1061,7 @@ describe("route - a session projected to run out is conserved (INF-898)", () => 
   });
 
   it("keeps an unknown reading below one projected to run out", () => {
-    // INF-898's 12:25 PM decision: a stale Claude reading has no score.
+    // An earlier task's 12:25 PM decision: a stale Claude reading has no score.
     const catalog = decide(75).catalog.map((model) =>
       model.provider === "claude"
         ? { provider: model.provider, id: model.id, label: model.label }
@@ -1072,11 +1072,11 @@ describe("route - a session projected to run out is conserved (INF-898)", () => 
   });
 });
 
-// INF-1714 on INF-1699's finding 6: eight tasks in three minutes went to the
+// An earlier task on an earlier task: eight tasks in three minutes went to the
 // provider with 2% of its allowance left. The recorded candidate facts of that
-// burst (INF-1680): Claude at 20% scored -1.08 before placed work and -3.98
+// burst: Claude at 20% scored -1.08 before placed work and -3.98
 // after; Codex at 4% scored -3.30; both projected to run out before reset.
-describe("route - allowance bands decide before spend priority (INF-1714)", () => {
+describe("route - allowance bands decide before spend priority", () => {
   const available = [
     { provider: "anthropic-claude", id: "claude-opus-5-5" },
     { provider: "openai-codex", id: "gpt-6-astra" },
@@ -1148,12 +1148,12 @@ describe("route - allowance bands decide before spend priority (INF-1714)", () =
   });
 });
 
-// INF-3782: a person placed two custom connection models in high
+// A person placed two custom connection models in high
 // ("opus-5.5" and "gpt-sol-6.1" in the report) and the first listed one won
 // every start. Nothing reads their allowance, so they take turns: the one
 // picked least recently goes, never-picked first in list order.
-describe("taking turns among models no allowance is read for (INF-3782)", () => {
-  const custom = "fm-custom-0123456789abcdef";
+describe("taking turns among models no allowance is read for", () => {
+  const custom = "gm-custom-0123456789abcdef";
   const opus = { provider: custom, id: "opus-5.5" };
   const sol = { provider: custom, id: "gpt-sol-6.1" };
   const placed = (...refs: { provider: string; id: string }[]): SlottedRef[] =>

@@ -44,7 +44,7 @@ Do not use a read to change anything; a change goes through its owner, usually a
   the version numbers `SQL_VIEWS_MAJOR` and `SQL_VIEWS_MINOR` in [`../src/shared/sql.ts`](../../src/shared/sql.ts).
 - The query engine:
   `SqlService` in [`../src/core/sql/sqlService.ts`](../../src/core/sql/sqlService.ts) over [`../src/core/sql/sqlEngine.ts`](../../src/core/sql/sqlEngine.ts),
-  behind the `sql` catalog entry over `inf:sql:query`.
+  behind the `sql` catalog entry over `gm:sql:query`.
 - The panel allowlist: `PANEL_READ_NAMES` and `undeclaredReadMessage` in [`../src/shared/personal/manifest.ts`](../../src/shared/personal/manifest.ts).
 
 One writer each: `src/core/storage/views.ts` over view SQL.
@@ -58,7 +58,7 @@ never composes a query),
 a `toRequest`,
 and a declared invalidation.
 An invalidation is any of:
-an `inf:event` predicate (`events`),
+an `gm:event` predicate (`events`),
 a push channel (`pushes`),
 a push whose payload is the value (`valueFromPush`),
 a push carrying a change folded onto the held value (`deltaFromPush`),
@@ -98,7 +98,7 @@ and every open reconciles them against `views.ts`.
 so a panel's feed can never say something the app's feed does not;
 only a Claude account's sign-in email reads there,
 and in `v_task_events_v1`,
-as the account's name (`fm_panel_names`).
+as the account's name (`gm_panel_names`).
 
 ## Authority
 
@@ -108,7 +108,7 @@ and the host enforces it:
 a plugin manifest's `capabilities.reads`,
 a panel `manifest.json`'s `reads` (a subset of `PANEL_READ_NAMES`),
 a card's `reads` and `sql` on `emit_card`,
-the crewmate's or the first mate's (the same subset and published views,
+the helper's or the GM's (the same subset and published views,
 checked when the card is emitted,
 declared only by the card's author and granted only while it is open),
 and the `sql` grant naming the views a query may reach.
@@ -120,9 +120,9 @@ The catalog deliberately has no card-content read (a plugin must not read other 
 ## Compositions
 
 - Panels declare reads and receive them as `PanelProps.reads` ([panels.md](panels.md)).
-- Frames (card bodies, Observe, framed panels) subscribe over the bridge's `inf.subscribe` ([cards-and-consent.md](cards-and-consent.md) for the card side).
+- Frames (card bodies, Observe, framed panels) subscribe over the bridge's `gm.subscribe` ([cards-and-consent.md](cards-and-consent.md) for the card side).
   A card,
-  the crewmate's or the first mate's,
+  the helper's or the GM's,
   mounts with the reads and views it declared while it is open,
   through the same `frameReads` shaping a framed panel uses;
   an ended or past card mounts with none ([the UI plugin system](../ui-plugins.md),
@@ -146,19 +146,19 @@ Unknown values stay unknown in a read and in a view column (a count nobody recor
 - The Activity panel reads `feed.recent`, a view over the task record's timeline (`src/panels/activity/manifest.json`).
 - Settings → Usage reads `usage.summary` and `usage.tasks` (`src/renderer/src/settings/UsageTab.tsx`).
 - The Automation panel and Settings → Automation read `automation.list`.
-- The task card's Crewmate tab reads `tasks.crewmate` and `tasks.crewmate.live` (`src/renderer/src/cards/CrewmateView.tsx`).
+- The task card's Helper tab reads `tasks.helper` and `tasks.helper.live` (`src/renderer/src/cards/HelperView.tsx`).
 - The Knowledge browser reads the `knowledge.*` entries ([knowledge](../knowledge.md), "The reads").
 - Personal panels query `v_usage_v1` through `sql`, taught by the seeded `usage` skill with the `token-watch` fixture.
-- A crewmate's card and the first mate's read what their `emit_card` declared while they are open ([`../tests/e2e/card-live-reads.spec.ts`](../../tests/e2e/card-live-reads.spec.ts),
-  [`../tests/e2e/firstmate-card-reach.spec.ts`](../../tests/e2e/firstmate-card-reach.spec.ts)).
+- A helper's card and the GM's read what their `emit_card` declared while they are open ([`../tests/e2e/card-live-reads.spec.ts`](../../tests/e2e/card-live-reads.spec.ts),
+  [`../tests/e2e/gm-card-reach.spec.ts`](../../tests/e2e/gm-card-reach.spec.ts)).
 - Panels read the app's settings through `settings.current`:
   each action catalog line's panel value (`PANEL_SETTINGS` in [`../src/shared/panelSettings.ts`](../../src/shared/panelSettings.ts)),
-  answered in core over `inf:settings:current`;
+  answered in core over `gm:settings:current`;
   a line without one,
   such as anything naming a project,
   computer or account,
   is refused.
-  A window on another computer reads the settings its own look holds from that look, and asks the first mate only for the rest (docs/view.md, "The switch and the layout").
+  A window on another computer reads the settings its own look holds from that look, and asks the GM only for the rest (docs/view.md, "The switch and the layout").
 
 ## Checks
 
@@ -190,4 +190,4 @@ Unknown values stay unknown in a read and in a view column (a count nobody recor
 - [The UI plugin system](../ui-plugins.md): "The read catalog, v0", "The record, through SQL (plugin data surface, Phase B)", "A card's reads".
 - [Writing panels](../personal-panels.md): "The app's own data: the reads a panel declares".
 - [The task record](../task-record.md): "Ready waiting is a presentation projection".
-- [Knowledge](../knowledge.md): "The reads"; [running work for another Mac](../helper.md): "Shared live readings".
+- [Knowledge](../knowledge.md): "The reads"; [running work for another Mac](../work-mode.md): "Shared live readings".

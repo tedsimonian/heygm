@@ -4,15 +4,15 @@ import { dropConfirmLead } from "@shared/recordDrop";
 import { type RecordStartInput, recordStartOf } from "@shared/recordStart";
 import type { TaskService } from "../../src/core/tasks/taskService";
 import {
-  CLAUDE_CREW_PROMPT_MARKER,
-  CLAUDE_STEER_MARKER,
-  MOCK_CLAUDE_STEERED_REPORT,
-} from "../e2e/crewScripts";
-import {
   ANSWER_PROMPT_MARKER,
   RETRY_SILENT_MARKER,
   SILENT_ANSWER_MARKER,
 } from "../e2e/mockProvider";
+import {
+  CLAUDE_STEER_MARKER,
+  CLAUDE_STUDIO_PROMPT_MARKER,
+  MOCK_CLAUDE_STEERED_REPORT,
+} from "../e2e/studioScripts";
 
 /** The board as the phone reads it: each row with the moves its record's rule allows. */
 type BoardRead = {
@@ -23,13 +23,13 @@ type BoardRead = {
 };
 
 /**
- * INF-2928 piece 3's row for the talk-tasks part: a Backlog task that waits on the talk fixture's task, so the Mac's
+ * An earlier task's row for the talk-tasks part: a Backlog task that waits on the talk fixture's task, so the Mac's
  * row Start cannot run and says why, and a long press offers Queue it, that dim Start and Drop task. What the phone
  * must show is read from its owners: the row's moves as the board the phone reads carries them, and the record's
  * Drop task question. Beside it a finished task under Done, which the Mac's board offers no menu for and its Tasks
- * panel row still pins and unpins at rest, so its long press must too. INF-6022 adds a Backlog task whose start could
+ * panel row still pins and unpins at rest, so its long press must too. An earlier task adds a Backlog task whose start could
  * not begin: the phone's record must say why in its bar in the Mac's record's words, its reading of that task as the
- * board carries it. INF-14767: its reason, the start failure that found the starting ref missing
+ * board carries it. Its reason, the start failure that found the starting ref missing
  * (`PlacedCopies.sourceRef`), says this computer of the computer `home` names, and the phone names it there.
  */
 export async function seedRowMoves(
@@ -82,8 +82,8 @@ export async function seedRowMoves(
 }
 
 /**
- * INF-64 piece 5's task for the talk parts, `phone-work`, in Backlog: the existing provider holds a real Pi turn on it
- * until the captain steers or interrupts it.
+ * An earlier task's task for the talk parts, `phone-work`, in Backlog: the existing provider holds a real Pi turn on it
+ * until the person steers or interrupts it.
  */
 export function seedTalkWork(tasks: TaskService) {
   return seedTask(tasks, {
@@ -91,10 +91,10 @@ export function seedTalkWork(tasks: TaskService) {
     title: "Count the harbour lights",
     status: "queued",
     startPolicy: "on-request",
-    prompt: `Count the harbour lights ${CLAUDE_CREW_PROMPT_MARKER}.`,
+    prompt: `Count the harbour lights ${CLAUDE_STUDIO_PROMPT_MARKER}.`,
     intent: {
       goal: "Count the harbour lights",
-      userWords: `Count the harbour lights ${CLAUDE_CREW_PROMPT_MARKER}.`,
+      userWords: `Count the harbour lights ${CLAUDE_STUDIO_PROMPT_MARKER}.`,
       constraints: [{ kind: "read-only" }],
     },
   });
@@ -114,7 +114,7 @@ export function seedTalkFixture(tasks: TaskService, heroId: string) {
 }
 
 /**
- * INF-6620 piece 5: the talk task's project gets three tags and the task carries feature, so the phone's Tasks search
+ * The talk task's project gets three tags and the task carries feature, so the phone's Tasks search
  * shows the tag row and its record the Tags row.
  */
 export function seedTalkTags(tasks: TaskService, taskId: string) {
@@ -126,6 +126,6 @@ export function seedTalkTags(tasks: TaskService, taskId: string) {
   ];
   for (const [name, description] of tags)
     tasks.changeProjectTags({ op: "add", projectId, name, description });
-  tasks.replaceTags(taskId, { names: ["feature"] }, "captain");
+  tasks.replaceTags(taskId, { names: ["feature"] }, "person");
   return { tags: tasks.tagsOf(taskId) };
 }

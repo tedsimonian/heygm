@@ -10,7 +10,7 @@
 @import "./voice/callControls.css";
 
 /* The stage lifts with the composer's growth (docs/composer.md): the
-   Firstmate and the card ease to their place, and land at once when the
+   GM and the card ease to their place, and land at once when the
    person has asked for less motion. */
 :root {
   /* The composer's growth over one line, with the last turn's share while
@@ -187,18 +187,18 @@ html {
      from the window's; the side place moves both (app/side/sidePlace.css). */
   --stage-rails: calc(2 * max(var(--occupied-rail-left), var(--occupied-rail-right)));
   --stage-shift: 0px;
-  --crew-stage-rail-left: var(--rail-docked-left);
-  --crew-stage-rail-right: var(--rail-docked-right);
+  --studio-stage-rail-left: var(--rail-docked-left);
+  --studio-stage-rail-right: var(--rail-docked-right);
 }
 /* The text cursor holds steady 10 s after the last key, press or move of
    focus (app/caretBlink.ts); the property is inherited by every field. */
 html[data-caret-steady] {
   caret-animation: manual;
 }
-/* A card borrows rail space without changing the room the crew returns to. */
+/* A card borrows rail space without changing the room the studio returns to. */
 html[data-rails-folded-for-prompt] {
-  --crew-stage-rail-left: 0px;
-  --crew-stage-rail-right: 0px;
+  --studio-stage-rail-left: 0px;
+  --studio-stage-rail-right: 0px;
 }
 /* The rails stay where a person docked them in a right-to-left language
    too: the left rail on the left, the right rail on the right, though the
@@ -247,7 +247,7 @@ html:has(
 ) {
   --rail-docked-right: var(--rail-width);
 }
-/* The fold (cards-as-threads phase 1, the captain's tweak 2): while a
+/* The fold (cards-as-threads phase 1, the person's tweak 2): while a
    card's thread is open beside it and the pair would leave the card under
    400px, the docked rails give their width back and the stage becomes the
    whole window. The headers of panels the person collapsed reserve no card
@@ -280,8 +280,8 @@ html[data-rails-folded]:not([data-rails-folded-for-settings])
 }
 /* Only what a rail draws takes the pointer: its panels, the create-your-own-
    panel slot and More. The rest of its column, such as the space above
-   collapsed headers at its foot, is the stage, where the crew under it are
-   read and pressed as anywhere else (docs/crew-stage.md). */
+   collapsed headers at its foot, is the stage, where the studio under it are
+   read and pressed as anywhere else (docs/studio-stage.md). */
 [data-rail] {
   flex: 0 0 auto;
   box-sizing: border-box;
@@ -402,9 +402,9 @@ html[data-card-maximized] [data-prompt-notices] {
   margin-bottom: auto;
 }
 
-/* A panel a crewmate is building (docs/personal-panels.md, "Built apart"):
+/* A panel a helper is building (docs/personal-panels.md, "Built apart"):
    drawn as a rail draws it, at rail width and up to a rail's height, but
-   out of the window and out of sight, for the crewmate's capture alone. */
+   out of the window and out of sight, for the helper's capture alone. */
 [data-panel-draft] {
   position: fixed;
   top: 0;
@@ -731,7 +731,7 @@ summary {
 summary::-webkit-details-marker {
   display: none;
 }
-:where(summary:not(.fm-record-fold > *, .fm-record-parts > *))::before {
+:where(summary:not(.gm-record-fold > *, .gm-record-parts > *))::before {
   content: "";
   display: inline-block;
   flex: none;

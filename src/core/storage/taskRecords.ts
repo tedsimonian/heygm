@@ -70,7 +70,7 @@ import {
 /**
  * The task record's row layer (task-system design section 4.1). A task is
  * a record, not a runtime handle: rows are created when intent exists and
- * are never deleted by success - settling closes them (captain decision
+ * are never deleted by success - settling closes them (person decision
  * D2; the D-13 purge is the one destructive control). This store is raw
  * SQL over the row shape; every write in the app goes through
  * `src/core/tasks/taskService.ts`, which owns project resolution, keys,
@@ -81,7 +81,7 @@ import {
  * The shape as the record stores it. The basis verdict is derived at every
  * read (`TaskService.graph.basisHolds`) and never stored: a stamp goes stale the
  * moment the basis answers. The relationships a shape is read with live in
- * `task_references` (INF-1296 piece 2), so they never reach the column.
+ * `task_references`, so they never reach the column.
  */
 function shapeJson(shape: WorkShape | null | undefined): string | null {
   if (!shape) return null;
@@ -105,7 +105,7 @@ function updateJson(gate: TaskGate | null | undefined): string | null {
  * never by an ORDER BY over these rows: SQLite's sorter copies every column
  * of every row, and once that copy outgrows its cache it writes it to a
  * temporary file, tens of megabytes per read of a long record, on the main
- * thread (INF-940).
+ * thread.
  */
 export function oldestFirst(records: TaskRecord[]): TaskRecord[] {
   return records.sort((a, b) => a.createdAt - b.createdAt || a.seq - b.seq);
@@ -146,7 +146,7 @@ const PATCH_COLUMNS = {
   startedAt: "started_at",
   closedAt: "closed_at",
   testPath: "test_path",
-  captainOpenedAt: "captain_opened_at",
+  personOpenedAt: "person_opened_at",
   verdict: "verdict",
   startNotice: "start_notice",
   pinnedAt: "pinned_at",
@@ -166,7 +166,7 @@ export type TaskPatch = Partial<Pick<TaskRecord, PatchField>> & {
   pendingSettle?: PendingSettleIntent | null;
 };
 
-/** The patch fields that can move the change a task carries (INF-1868 piece 1). */
+/** The patch fields that can move the change a task carries. */
 const CHANGE_PATCH_FIELDS: readonly (keyof TaskPatch)[] = [
   "delivery",
   "status",
@@ -276,13 +276,13 @@ export class TaskStore {
   }
   /** Read here so a record's shape carries them; written only by TaskService. */
   readonly references: TaskReferenceStore;
-  /** A task's running work (INF-1296 piece 3); a record reads it in its own fields. */
+  /** A task's running work; a record reads it in its own fields. */
   readonly execution: TaskExecutionStore;
-  /** A task's policy inputs (INF-1296 piece 3); a record's shape reads them. */
+  /** A task's policy inputs; a record's shape reads them. */
   readonly policies: TaskPolicyStore;
-  /** A task's change evidence and permissions (INF-1296 piece 4); a record's delivery reads them. */
+  /** A task's change evidence and permissions; a record's delivery reads them. */
   readonly delivery: TaskDeliveryStore;
-  /** The change a task carries (INF-1868 piece 1), projected from its record on every write that can move it. */
+  /** The change a task carries, projected from its record on every write that can move it. */
   readonly changes: ChangeStore;
   readonly specifications: TaskSpecificationStore;
   readonly shapes: TaskOwnedShapeStore;
@@ -487,7 +487,7 @@ export class TaskStore {
   }
 
   /**
-   * A shape write never changes a relationship (INF-1296 piece 2): those go
+   * A shape write never changes a relationship: those go
    * through TaskService's checked relationship operations. A shape that names
    * one other than the record's is a writer's mistake, refused before it
    * writes; one that leaves it out leaves the relationship standing.
@@ -544,7 +544,7 @@ export class TaskStore {
     this.assertReferencesKept(record.id, record.shape);
     const filing = this.columns().has("test_path");
     // The running work and the policy inputs have rows of their own once
-    // their tables exist (INF-1296 piece 3); before, the row holds them.
+    // their tables exist; before, the row holds them.
     const executing = this.execution.exists();
     const { shape, row: policies } = this.policies.exists()
       ? splitPolicies(record.shape)
@@ -554,7 +554,7 @@ export class TaskStore {
       : { delivery: record.delivery, turn: null };
     const kept = executing ? NO_EXECUTION : record;
     // The change evidence and permissions have rows of their own once their
-    // tables exist (INF-1296 piece 4); the column keeps the history.
+    // tables exist; the column keeps the history.
     const delivering = this.delivery.exists();
     const history = delivering && delivery ? splitDelivery(delivery).history : delivery;
     if (this.specifications.exists()) {
@@ -590,9 +590,9 @@ export class TaskStore {
         started_at: record.startedAt,
         closed_at: record.closedAt,
         test_path: record.testPath ?? null,
-        captain_opened_at: record.captainOpenedAt ?? null,
+        person_opened_at: record.personOpenedAt ?? null,
         verdict: record.verdict ?? null,
-        // The pin rides an imported task's line (INF-3127); a record from
+        // The pin rides an imported task's line; a record from
         // before its column keeps the row unpinned.
         ...(this.columns().has("pinned_at") ? { pinned_at: record.pinnedAt ?? null } : {}),
         ...(this.columns().has("short_title") ? { short_title: record.shortTitle ?? null } : {}),
@@ -625,7 +625,7 @@ export class TaskStore {
            gate_kind, gate_ref, gate_until, gate_reason, status, activity, closed_reason,
            priority, start_policy, workspace_state, outcome, outcome_summary, delivery_json,
            pending_settle_json, assignee, model, created_at, updated_at, started_at, closed_at,
-           idle_since, recovery_rung, recovery_count, recovery_at${filing ? ",\n           test_path, captain_opened_at, verdict" : ""}
+           idle_since, recovery_rung, recovery_count, recovery_at${filing ? ",\n           test_path, person_opened_at, verdict" : ""}
          ) VALUES (
            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
            ?, ?, ?, ?, ?, ?, ?, ?,
@@ -679,7 +679,7 @@ export class TaskStore {
           kept.recoveryCount ?? 0,
           kept.recoveryAt ?? null,
           ...(filing
-            ? [record.testPath ?? null, record.captainOpenedAt ?? null, record.verdict ?? null]
+            ? [record.testPath ?? null, record.personOpenedAt ?? null, record.verdict ?? null]
             : []),
         );
     }
@@ -727,7 +727,7 @@ export class TaskStore {
   private updateRows(id: string, patch: TaskPatch): void {
     const sets: string[] = [];
     const values: unknown[] = [];
-    // The running work goes to its own row once the table exists (INF-1296 piece 3).
+    // The running work goes to its own row once the table exists.
     const executing = this.execution.exists();
     const running: Partial<TaskExecution> = {};
     for (const [field, column] of Object.entries(PATCH_COLUMNS) as [PatchField, string][]) {
@@ -783,12 +783,12 @@ export class TaskStore {
     }
     if ("delivery" in patch) {
       // A delivery names the current turn's declarations it is read with, so its write replaces them.
-      // Each record is written again only when its saved value moves (INF-2220).
+      // Each record is written again only when its saved value moves.
       const split = executing
         ? splitTurn(patch.delivery)
         : { delivery: patch.delivery ?? null, turn: undefined };
       if (split.turn !== undefined && this.turnMoves(id, split.turn)) running.turn = split.turn;
-      // Its change evidence and permissions go to their own rows (INF-1296 piece 4).
+      // Its change evidence and permissions go to their own rows.
       const history = this.delivery.exists()
         ? this.delivery.setDelivery(id, split.delivery)
         : split.delivery;
@@ -823,13 +823,13 @@ export class TaskStore {
       values.push(id);
       this.db.prepare(`UPDATE tasks SET ${sets.join(", ")} WHERE id = ?`).run(...values);
     }
-    // The change a task carries follows the facts that can move it (INF-1868 piece 1).
+    // The change a task carries follows the facts that can move it.
     if (CHANGE_PATCH_FIELDS.some((field) => field in patch)) this.projectChange(id, patch.merges);
   }
 
   /**
-   * Whether saving this delivery would change any row it is saved in
-   * (INF-2220): the turn's declarations, the history its column keeps, its
+   * Whether saving this delivery would change any row it is saved in:
+   * the turn's declarations, the history its column keeps, its
    * change evidence or its permissions. A write that moves none of them is
    * an exact no-op. A database from before those records is written whole,
    * as before.
@@ -997,7 +997,7 @@ export class TaskStore {
     return childOrder(rows);
   }
 
-  /** A card's walk resolves every reference saved by key here, on each snapshot (INF-4464). */
+  /** A card's walk resolves every reference saved by key here, on each snapshot. */
   byKey(key: string): TaskRecord | undefined {
     const row = prepared(this.db, `SELECT * FROM ${this.readTable()} WHERE key = ?`).get(
       key.toUpperCase(),
@@ -1083,7 +1083,7 @@ export class TaskStore {
       .map((row) => row.id);
   }
 
-  /** The pinned rows (INF-3127), whatever their state or age: the board lists every one. */
+  /** The pinned rows, whatever their state or age: the board lists every one. */
   listPinned(): TaskRecord[] {
     const rows = prepared(
       this.db,
@@ -1096,7 +1096,7 @@ export class TaskStore {
    * Each closed row's retention fields whose close falls in `[from, upTo]`
    * (either bound left out reaches the end), sought through the index that
    * covers them (`tasks_status_reads`) without composing a record: a close's pass reads
-   * only the closes since the last pass, never the whole record (INF-3032).
+   * only the closes since the last pass, never the whole record.
    */
   listClosedRetentionFields(from: number | null, upTo: number | null): TaskRetentionFields[] {
     const bounds = [
@@ -1118,7 +1118,7 @@ export class TaskStore {
    * The closed tasks on this computer whose working copy the record still
    * counts as present, sought through `tasks_workspace_present` without
    * composing a record or reading the rest of its history: a work
-   * computer's contact asks at each roster read (INF-3040).
+   * computer's contact asks at each roster read.
    */
   closedPresentOn(deviceId: string): string[] {
     const device = this.execution.exists()
@@ -1178,7 +1178,7 @@ export class TaskStore {
 
   /**
    * Closed plans whose plan card declared a chain that start_plan never
-   * filed and whose first mate has not been told so (docs/task-graph.md, "An
+   * filed and whose GM has not been told so (docs/task-graph.md, "An
    * approved plan's chain"): what the sweep's one reminder reads. It seeks
    * the unfiled chains through their own index (`UNFILED_CHAIN`), so it never
    * reads a finished task that holds none, and composes only the rows it finds.
@@ -1234,14 +1234,14 @@ export class TaskStore {
    * holds a requirement from this source task or for one of these shared
    * actions: what a merged close's required-action step matches against
    * (`activateRequiredActions`). It walks only the partial
-   * `task_permissions_captain_action` index, the rows that hold such a
-   * record, and composes only the matching ones, never every task (INF-4224
+   * `task_permissions_person_action` index, the rows that hold such a
+   * record, and composes only the matching ones, never every task (an earlier task
    * timed that read at 308-426 ms on a 7,847-task record).
    */
   listWithRequirementFrom(source: string, sharedIds: readonly string[]): TaskRecord[] {
     if (!this.delivery.exists())
       return this.list().filter((record) =>
-        record.delivery?.captainAction?.requirements.some(
+        record.delivery?.personAction?.requirements.some(
           (requirement) =>
             requirement.source === source ||
             (requirement.action.sharedId !== undefined &&
@@ -1251,9 +1251,9 @@ export class TaskStore {
     const ids = prepared(
       this.db,
       `SELECT p.task_id FROM task_permissions p
-       WHERE p.captain_action_json IS NOT NULL AND EXISTS (
+       WHERE p.person_action_json IS NOT NULL AND EXISTS (
          SELECT 1 FROM json_each(
-           CASE WHEN json_valid(p.captain_action_json) THEN p.captain_action_json ELSE '{}' END,
+           CASE WHEN json_valid(p.person_action_json) THEN p.person_action_json ELSE '{}' END,
            '$.requirements'
          ) r
          WHERE json_extract(r.value, '$.source') = ?
@@ -1290,7 +1290,7 @@ export class TaskStore {
   }
 
   /**
-   * Where each crewmate turn runs now: one entry per active task starting or
+   * Where each helper turn runs now: one entry per active task starting or
    * running a turn, its device id, or null on this computer. Read without
    * composing a record, as staying awake reads it after every task write
    * (`startHomeAwake`).
@@ -1387,7 +1387,7 @@ export class TaskStore {
 
   /**
    * Whether a row closed done that is not an `operation`, a `question`
-   * counting only when a message of the captain's is attached to it,
+   * counting only when a message of the person's is attached to it,
    * answered without reading or composing one (`TaskService.hasFinishedTask`).
    */
   hasFinishedTask(): boolean {
@@ -1397,17 +1397,17 @@ export class TaskStore {
         `SELECT 1 FROM tasks t
          WHERE t.status = 'done' AND t.kind <> 'operation'
            AND (t.kind <> 'question'
-             OR EXISTS (SELECT 1 FROM captain_asks a WHERE a.task_id = t.id))
+             OR EXISTS (SELECT 1 FROM person_asks a WHERE a.task_id = t.id))
          LIMIT 1`,
       ).get() !== undefined
     );
   }
 
   /**
-   * How many `work` rows a crewmate started closed done, counted up to
-   * `upTo` without reading them (`TaskService.finishedCrewmates`).
+   * How many `work` rows a helper started closed done, counted up to
+   * `upTo` without reading them (`TaskService.finishedHelpers`).
    */
-  countFinishedCrewmates(upTo: number): number {
+  countFinishedHelpers(upTo: number): number {
     const row = prepared(
       this.db,
       `SELECT COUNT(*) AS n FROM (
@@ -1464,7 +1464,7 @@ export class TaskStore {
 
   /**
    * The rows among these ids whose status is one of these, unordered; a row in
-   * any other status is never composed (INF-2342). Inside a projection a row it
+   * any other status is never composed. Inside a projection a row it
    * already holds answers by that row's status, as `get` would, and so do
    * the row facts it read (`primeCoverageFields`): a row they place in
    * another status, or a task they found missing, is not read again.
@@ -1617,7 +1617,7 @@ export class TaskStore {
 
   /**
    * Every task of a project, open and closed, oldest first: the rows that
-   * join another project with its repositories (INF-5005). It seeks
+   * join another project with its repositories. It seeks
    * `tasks_project_status`.
    */
   listInProject(projectId: string): TaskRecord[] {

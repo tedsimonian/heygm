@@ -4,7 +4,7 @@ import { scratchDir } from "./scratchDirs";
 
 // Vitest holds no limit on a file's imports, so the run's first file to ask
 // waits out the build here: inside `bundleAxiProcess()` the wait counted
-// against the limit of whichever test or hook asked first (INF-17143).
+// against the limit of whichever test or hook asked first.
 const runBuild = await globalThis.heygmAxiProcessRunBuild?.();
 
 /**

@@ -22,7 +22,7 @@ import { buildDownloadUrl, HEYGM_TAP, publicTagFor, TAP_REPO } from "../update/u
 import { LINUX_APP_FILE } from "./farSystems";
 
 /**
- * The Firstmate published for another system, at this computer's own
+ * The GM published for another system, at this computer's own
  * version (docs/devices.md, "HeyGM for another system"): a Mac's
  * universal zip, a Windows x64 app zip, or Linux's AppImage or Ubuntu
  * package on x64 or arm64, from this version's release on the public tap.
@@ -71,7 +71,7 @@ export class PublishedBuildError extends Error {
 }
 
 export type PublishedBuildsOptions = {
-  /** This computer's version of Firstmate, which every build it gets matches. */
+  /** This computer's version of GM, which every build it gets matches. */
   version: string;
   /** Where the checked bytes are kept: `devices/builds/` in the app's own data. */
   dir: string;

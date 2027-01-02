@@ -12,7 +12,7 @@ type WindowRequestsGlobal = typeof globalThis & {
 
 /**
  * Intent: a read in the app's main process keeps its answer through a garbage
- * collection there (INF-12509). A batch's hosted Mac lost one in
+ * collection there. A batch's hosted Mac lost one in
  * task-browser-copy.spec.ts with "Resulting promise was garbage collected":
  * Electron's V8 inspector held the read's result only weakly until the
  * main-process turn it interrupted ended, and a full collection in that turn
@@ -49,10 +49,10 @@ test("a read in the main process keeps its answer through a garbage collection",
 });
 
 /**
- * Intent: a read in a Secrets journey's main process runs in the first mate
- * computer's own async context, never in the request it interrupts
- * (INF-14054). A merge batch's Linux run failed
- * secrets-window-uses.spec.ts when the first mate's own Secrets view, read
+ * Intent: a read in a Secrets journey's main process runs in the GM
+ * computer's own async context, never in the request it interrupts.
+ * A merge batch's Linux run failed
+ * secrets-window-uses.spec.ts when the GM's own Secrets view, read
  * while that computer answered a paired window's request, named the window's
  * Delete history question: the inspector ran the read inside that request's
  * AsyncLocalStorage store, which `askingWindow()` reads

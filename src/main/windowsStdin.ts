@@ -9,7 +9,7 @@ export type HandleRead = (
 
 /**
  * What a person types or pipes into the work mode on Windows
- * (docs/helper.md, "On Windows"). Electron's main process on Windows ends
+ * (docs/work-mode.md, "On Windows"). Electron's main process on Windows ends
  * `process.stdin` at once, so the typed yes of `work join` never arrived;
  * the standard input handle the process was given still reads. Each piece
  * is read off the main thread, and only when a reader asks for more, so a

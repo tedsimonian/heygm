@@ -4,7 +4,7 @@ import java.time.ZoneId
 
 /**
  * A question's words, shared by a card's asked line and the conversation's question bubble, as the iPhone kit's
- * `phoneQuestionWords`: folded, whitespace runs together; opened, the original paragraphs remain (INF-1963, INF-2219).
+ * `phoneQuestionWords`: folded, whitespace runs together; opened, the original paragraphs remain.
  */
 fun phoneQuestionWords(text: String, open: Boolean): String {
     val words = if (open) text.trim() else text.split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ")
@@ -12,12 +12,12 @@ fun phoneQuestionWords(text: String, open: Boolean): String {
 }
 
 /**
- * Where a card's work came from (INF-2326), as the Mac reads it: the person's message that filed or started it, a message
+ * Where a card's work came from, as the Mac reads it: the person's message that filed or started it, a message
  * aimed at that work alone, their click, a reply under a card, an automation, or the nearest task it came from.
  */
 enum class PhoneAskedKind { asked, said, chose, replied, automation, from }
 
-/** A card's asked line, as the iPhone kit's `PhoneAsked`: when its source was sent and its words, whole (INF-1610). */
+/** A card's asked line, as the iPhone kit's `PhoneAsked`: when its source was sent and its words, whole. */
 data class PhoneAsked(
     /** Epoch milliseconds. */
     val at: Double,
@@ -25,7 +25,7 @@ data class PhoneAsked(
     val kind: PhoneAskedKind = PhoneAskedKind.asked,
     /** A click's button words. */
     val choice: String? = null,
-    /** The title of the card a click or reply was on (INF-2744). */
+    /** The title of the card a click or reply was on. */
     val card: String? = null,
     /** The source card's id, which the line opens. */
     val cardId: String? = null,
@@ -49,7 +49,7 @@ data class PhoneAsked(
 
     /**
      * "You asked · 9:10 AM", with the date in front when it was not today, then "· through 3 tasks" when the source is on
-     * another task; "From INF-2081" for the nearest task.
+     * another task; "From HGM-2081" for the nearest task.
      */
     fun label(now: Double = System.currentTimeMillis().toDouble(), zone: ZoneId = ZoneId.systemDefault()): String {
         if (kind == PhoneAskedKind.from) return PhoneMessages.`phoneAskedFrom`(key = key ?: "")

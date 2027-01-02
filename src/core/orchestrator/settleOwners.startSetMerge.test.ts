@@ -1,28 +1,28 @@
 /**
- * A task the first mate set at its start to merge by itself under a heard
+ * A task the GM set at its start to merge by itself under a heard
  * direction's item shows its merge card, the app reads the merge question, and
  * merges at green only when the answer is that this direction covers the
  * change, naming the direction and item on the card. An unsure answer, an ask
  * naming any direction, or an unclear kept reading of
- * it, keeps the card for the captain's click with the reason on it. Drives a
- * real CrewSupervisor and change delivery through the kept merge fixture
- * (tests/helpers/crewHarnessGit.ts), a real project folder.
+ * it, keeps the card for the person's click with the reason on it. Drives a
+ * real StudioSupervisor and change delivery through the kept merge fixture
+ * (tests/helpers/studioHarnessGit.ts), a real project folder.
  */
 
 import type { DecisionAnswer, DecisionQuestion, DecisionState } from "@shared/decisions";
 import { describe, expect, it, vi } from "vitest";
+import { wordsRead } from "../../../tests/helpers/mergeReadings";
 import {
   completionBody,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   SETTLE_MERGE,
   type SetupExtras,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { APPROVED, approved, editPolicies, gitRepo } from "../../../tests/helpers/crewHarnessGit";
-import { wordsRead } from "../../../tests/helpers/mergeReadings";
+} from "../../../tests/helpers/studioHarness";
+import { APPROVED, approved, editPolicies, gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { ComputerCopiesSide } from "../computers/copies";
 import { nativeServing } from "../decisions/decisionModel";
@@ -36,13 +36,13 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const FIXES = {
   id: "d-meter-fixes",
   text: "In meter, a pull request that is only one of these merges on its own once all its checks pass: 1. A fix for a held batch. 2. Tests added or repaired, never weakened. Everything else asks first.",
   revision: 1,
-  origin: "captain-turn" as const,
+  origin: "person-turn" as const,
   heard: { from: "turn" as const },
   scope: "meter",
 };
@@ -78,8 +78,7 @@ function directionsRead(
   const directions = (): MergeDirection[] => [
     FIXES,
     DOCS,
-    ...(knowledge?.directions.standing({ kind: "firstmate", origin: "agent", canCreate: false }) ??
-      []),
+    ...(knowledge?.directions.standing({ kind: "gm", origin: "agent", canCreate: false }) ?? []),
   ];
   let on = false;
   let hear = () => {};
@@ -161,14 +160,14 @@ async function offered(
           autonomyDirection: { id: FIXES.id, revision: FIXES.revision, item: "1" },
         },
       },
-      "firstmate",
+      "gm",
     );
   read.turnOn();
   // The fixture's first card went up before the task was set to merge by
   // itself; an open merge card for the same pull request would supersede the
   // app's approval of the new one.
-  h.supervisor.closeCard(h.card.id, { kind: "crewmate", taskId: h.taskId }, "replaced");
-  await h.supervisor.steer.steerCrewmate(h.taskId, "show the merge card again");
+  h.supervisor.closeCard(h.card.id, { kind: "helper", taskId: h.taskId }, "replaced");
+  await h.supervisor.steer.steerHelper(h.taskId, "show the merge card again");
   // Another settle holding the task keeps the app's approval standing, as a place in line does.
   const settling = waiting ? h.supervisor.settling.locks.claim(h.taskId, "merge-pr") : undefined;
   const record = () => read.record(h.tasks.get(h.taskId)?.repoId ?? "");
@@ -179,7 +178,7 @@ async function offered(
   const emitted = h.emit("Ready to merge the batch fix");
   if (unread) await vi.advanceTimersByTimeAsync(MERGE_DECISION_DEADLINE_MS);
   await emitted;
-  h.crewmate.finishPrompt();
+  h.helper.finishPrompt();
   await tick();
   const card = () => h.cards().find((entry) => entry.title === "Ready to merge the batch fix");
   return { h, card, record, settling, hear: read.hear };
@@ -215,7 +214,7 @@ describe("a task set at its start to merge by itself under a direction", () => {
     expect(h.forge.merges).toEqual([]);
   });
 
-  it("keeps the card for the captain when the merge question answers ask naming that direction", async () => {
+  it("keeps the card for the person when the merge question answers ask naming that direction", async () => {
     const { h, card } = await offered("none", {
       value: `ask:d:${FIXES.id}`,
       outcome: "answered",
@@ -227,7 +226,7 @@ describe("a task set at its start to merge by itself under a direction", () => {
     expect(h.forge.merges).toEqual([]);
   });
 
-  it("keeps the card for the captain when the direction's kept reading is unsure", async () => {
+  it("keeps the card for the person when the direction's kept reading is unsure", async () => {
     const { h, card } = await offered("unsure", { value: "unsure", outcome: "abstained" });
     await vi.waitFor(() => expect(card()?.actions.length).toBeGreaterThan(0));
     expect(card()?.body).toContain(
@@ -457,9 +456,9 @@ describe("a project that merges by itself where the app keeps no approval", () =
         { value: "none", outcome: "answered" },
         { [NEW.id]: words },
       );
-      const crewmate = fakeCrewmate();
+      const helper = fakeHelper();
       const mergePullRequest = vi.fn(async () => ({ ok: true, text: "Change #7 is in." }));
-      const { supervisor, tasks, repos, specs, cards } = setup(crewmate, {
+      const { supervisor, tasks, repos, specs, cards } = setup(helper, {
         ...read.extras,
         mergePullRequest,
       });
@@ -488,7 +487,7 @@ describe("a project that merges by itself where the app keeps no approval", () =
         await vi.waitFor(() => expect(waiting()).toMatchObject({ actor: "app" }));
         read.record(repo.id);
         await tick();
-        crewmate.finishPrompt();
+        helper.finishPrompt();
         for (let i = 0; i < 20; i++) await tick();
         expect(mergePullRequest).not.toHaveBeenCalled();
         expect(waiting()).toMatchObject({ actor: "app" });

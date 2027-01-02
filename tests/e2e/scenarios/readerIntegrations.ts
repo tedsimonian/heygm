@@ -4,13 +4,13 @@ import type { Scenario } from "../mockProvider";
 import { calledTool, sinceLastUser } from "../providerRequest";
 
 /**
- * An unsafe data reader that reaches the captain's integrations
+ * An unsafe data reader that reaches the person's integrations
  * (docs/integrations.md, "A reader's integrations"): it lists them, reads the
- * stand-in integration's count, which the captain set to Always allow, then
+ * stand-in integration's count, which the person set to Always allow, then
  * lists and adds notes on an MCP notes server and opens an issue where its
- * project lives, all three kept for the captain's one approval card, and
+ * project lives, all three kept for the person's one approval card, and
  * reports what each answered. The marker holds the reader marker, so the
- * first mate starts it as one.
+ * GM starts it as one.
  */
 export const READER_INTEGRATIONS_MARKER = "triage the waiting outside issues against my notes";
 /** The stand-in integration's connection, which its call names. */
@@ -31,8 +31,8 @@ export const READER_ANSWERED = "Answered: ";
 
 export const readerIntegrations: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(READER_INTEGRATIONS_MARKER)) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(READER_INTEGRATIONS_MARKER)) return undefined;
     const { user, results, tail } = sinceLastUser(body);
     if (calledTool(tail, "report")) return { text: "The calls wait on the user." };
     if (user.includes(WRITE_ANSWERED_LEAD))

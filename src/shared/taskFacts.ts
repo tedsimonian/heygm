@@ -46,12 +46,12 @@ import {
 } from "./vocabulary";
 
 /**
- * The facts every view of a task reads, in the order the crew summary
- * draws them (FI3-565, direction A, piece 2; the design skill's NowPanel
+ * The facts every view of a task reads, in the order the studio summary
+ * draws them (piece 2; the design skill's NowPanel
  * "Shared task facts"). A surface may show fewer of them, never different
  * ones. The model, its intelligence and reasoning, the change, its checks
  * and a review are one fact strip, the merge card's own shape and its fact
- * names (FI3-1159), with the footnote saying why that model under it; the
+ * names, with the footnote saying why that model under it; the
  * task record draws that strip just above its action bar, after its rows.
  * The identities are what a reader selects (`data-task-fact`), never a
  * label's words.
@@ -86,11 +86,11 @@ export type TaskChange = {
 /**
  * The task's own browser on this Mac (docs/task-browser.md, "The view"): the
  * site, then who is driving it or what stopped it. The record's line ends
- * in Open; the crew summary, a smaller surface, has none.
+ * in Open; the studio summary, a smaller surface, has none.
  */
 export type TaskBrowserLine = {
   site: string;
-  /** `the crewmate is driving`, `nobody is driving`, or what stopped it. */
+  /** `the helper is driving`, `nobody is driving`, or what stopped it. */
   words: string;
   /** Who drives an open one; absent once it stopped. */
   driver?: TaskBrowserDriver;
@@ -98,7 +98,7 @@ export type TaskBrowserLine = {
 
 /**
  * The checks' newest reading: its dot, its word (`failed`), when it was
- * read, and how long they have run or took by the host's own times (INF-587).
+ * read, and how long they have run or took by the host's own times.
  */
 export type TaskChecks = {
   /** A refused reading has a reason, not an ongoing-work label. */
@@ -107,7 +107,7 @@ export type TaskChecks = {
   words: string;
   /**
    * The checks as one state (`running`, `passed`, `failed`), the hover
-   * preview's (INF-2528); `words` carries the counts the task card shows.
+   * preview's; `words` carries the counts the task card shows.
    */
   state: string;
   at: number | null;
@@ -134,8 +134,8 @@ export type TaskWhyModel = ModelChoiceCandidate & {
 };
 
 /**
- * The record's Why this model (INF-1714), drawn as kind, then difficulty,
- * then model (INF-11730, the captain's drawing A): each step from the
+ * The record's Why this model, drawn as kind, then difficulty,
+ * then model (the person's drawing A): each step from the
  * decision's saved facts, and the sentence it replaces as its label.
  */
 export type TaskModelWhy = {
@@ -143,9 +143,9 @@ export type TaskModelWhy = {
   line: string | null;
   /** How the allowance decided between models (`modelChoiceLine`). */
   choice: string | null;
-  /** The sentence the drawing replaced, its accessible name (the captain's "drop it"). */
+  /** The sentence the drawing replaced, its accessible name (the person's "drop it"). */
   label: string | null;
-  /** No comparison was saved and the captain's own choice did not decide (before INF-1714). */
+  /** No comparison was saved and the person's own choice did not decide (before an earlier task). */
   unrecorded: boolean;
   /**
    * The kind of work in words: null when the record cannot say, `used`
@@ -173,13 +173,13 @@ export type TaskFacts = {
   status: TaskStatusReading;
   title: string;
   /**
-   * The crewmate's own newest doing (`nowOf`, INF-557), with the words that
+   * The helper's own newest doing (`nowOf`), with the words that
    * name its pull request where it has a page: undefined until the record
    * is read, null when it has none.
    */
   now: { text: string; at: number; change?: TaskActivityLine["change"] } | null | undefined;
   /**
-   * The plan the crewmate reported last (FI3-734): undefined until the
+   * The plan the helper reported last: undefined until the
    * record is read, null when it never reported one.
    */
   plan: TaskPlan | null | undefined;
@@ -187,7 +187,7 @@ export type TaskFacts = {
   model: string | null;
   /**
    * How hard the task is (its Difficulty): the level its routing asked for,
-   * or the level its crewmate is served on when the record cannot say.
+   * or the level its helper is served on when the record cannot say.
    */
   tier: Slot | null;
   /** The reasoning its session opened at. */
@@ -195,14 +195,14 @@ export type TaskFacts = {
   /** Why the reasoning sits lower than its level asks; null when it does not. */
   reason: string | null;
   /**
-   * Why this model (INF-1714): the rule's reason and how the allowance
+   * Why this model: the rule's reason and how the allowance
    * compared, which only the task record shows; null before assignment or
    * when the record cannot say.
    */
   why: TaskModelWhy | null;
   delivery: TaskDelivery | null;
   /**
-   * Every pull request on a task with more than one (INF-2490), which the
+   * Every pull request on a task with more than one, which the
    * record lists; absent on a task with one or none, whose strip names it.
    */
   pullRequests?: TaskPullRequestLine[];
@@ -241,7 +241,7 @@ function modelWhyOf(
   const reason = task.modelReason;
   const line = reason ? modelReasonLine(reason) : null;
   const choice = task.modelChoice;
-  // A model the captain named or pinned is said by the line alone.
+  // A model the person named or pinned is said by the line alone.
   const compared = choice && choice.decidedBy !== "named" && choice.decidedBy !== "pinned";
   if (!line && !compared) return null;
   const own = reason?.named || reason?.pinned;
@@ -280,7 +280,7 @@ function modelWhyOf(
   };
 }
 
-/** One projection for the crew summary and the task record, so one task reads the same on both. */
+/** One projection for the studio summary and the task record, so one task reads the same on both. */
 export function taskFactsOf(task: TaskFactsInput, modelName: (model: string) => string): TaskFacts {
   const model = task.model ? modelName(task.model) : null;
   return {
@@ -304,8 +304,8 @@ export function taskFactsOf(task: TaskFactsInput, modelName: (model: string) => 
 }
 
 /**
- * The record's Pull requests row (INF-2490 round two): each pull request
- * merged, or with its own checks as last read (INF-2546); none while the
+ * The record's Pull requests row (an earlier task round two): each pull request
+ * merged, or with its own checks as last read; none while the
  * task has one or none.
  */
 function pullRequestLinesOf(delivery: TaskView["delivery"]): {
@@ -332,7 +332,7 @@ function pullChecksWords(ci: TaskPullRequest["ci"]): string {
   return ci === undefined || ci === "no-pr" ? checks.unread : checks[ci];
 }
 
-/** The rows a crewmate's own work writes: a note, a report, a card, a pull request, its checks. */
+/** The rows a helper's own work writes: a note, a report, a card, a pull request, its checks. */
 const DOING_KINDS: ReadonlySet<TaskEventKind> = new Set([
   "progress",
   "report",
@@ -342,17 +342,17 @@ const DOING_KINDS: ReadonlySet<TaskEventKind> = new Set([
 ]);
 
 /**
- * Rows the app writes to the crewmate or about its session, which never
+ * Rows the app writes to the helper or about its session, which never
  * stand as its Now: a message it was sent, and a compaction.
  */
 const SENT_KINDS: ReadonlySet<TaskEventKind> = new Set(["steered", "compacted"]);
 
 /**
- * The Now line (INF-554's audit, plan approved as INF-557): the crewmate's
+ * The Now line (an earlier task's audit, plan approved as an earlier task): the helper's
  * own newest doing, with that doing's time - the newest of its own rows
  * (`DOING_KINDS`), the last sentence it wrote (`said`) and its newest
  * action, in the description it gave the call or Activity's plain reading
- * of it. A message the app sent it never stands as Now, so a crewmate that
+ * of it. A message the app sent it never stands as Now, so a helper that
  * did nothing since reads its last doing at its true age. Before it did
  * anything, Now is the newest row of the task's own but those, such as the
  * start line. A row another task wrote is Activity's alone.
@@ -431,7 +431,7 @@ export function taskChangeOf(facts: NonNullable<TaskView["delivery"]>): TaskChan
  * verdict. Null when there is nothing to say. The words are the merge
  * card's (`CHECK_WORDS`), a change no reading reached yet `not read yet`.
  * With no change, the checks are the newest run the task started by hand
- * and the app watched (INF-594), when it has one.
+ * and the app watched, when it has one.
  */
 function deliveryOf(task: Pick<TaskView, "status" | "delivery">): TaskDelivery | null {
   const facts = task.delivery;
@@ -461,9 +461,9 @@ function deliveryOf(task: Pick<TaskView, "status" | "delivery">): TaskDelivery |
           }
         : null;
   // The version the review read rides its words; a pass the home says
-  // does not cover the version on offer reads as an earlier one (INF-3141).
+  // does not cover the version on offer reads as an earlier one.
   const earlier = facts.reviewVerdict === "pass" && facts.reviewCovers === false;
-  // A pass a takeover carries names the task that earned it (INF-6536 finding 3).
+  // A pass a takeover carries names the task that earned it.
   const carried = facts.reviewVerdict === "pass" ? facts.reviewFrom : undefined;
   const review = facts.reviewVerdict
     ? {
@@ -476,7 +476,7 @@ function deliveryOf(task: Pick<TaskView, "status" | "delivery">): TaskDelivery |
 
 /**
  * A task's priority for the record's facts row, in words; none for normal (2),
- * the default most tasks keep. Nothing in the window sets it (INF-10591).
+ * the default most tasks keep. Nothing in the window sets it.
  */
 export function taskPriorityWords(priority: number): string | undefined {
   const level = taskPriorityLevel(priority);

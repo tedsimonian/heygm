@@ -22,8 +22,8 @@ import {
 import { SomeoneHere } from "./someoneHere";
 
 /**
- * The phone sender on its own (docs/phone-push.md; INF-4774's plan, approved
- * by the captain: title and first line, sealed so only the phone reads it).
+ * The phone sender on its own (docs/phone-push.md; a plan, approved
+ * by the person: title and first line, sealed so only the phone reads it).
  * The relay is a stand-in that keeps what it was posted; the phone's side is
  * opened here as the page says a phone opens it, not with the sender's code.
  */
@@ -387,7 +387,7 @@ describe("PhonePushes", () => {
     },
   );
 
-  // INF-5275's plan, piece 2: a computer the phone is not showing learns a
+  // A plan, piece 2: a computer the phone is not showing learns a
   // renewed grant from the letter the phone left; the refused card goes once
   // more under it, and only once.
   it.each([403, 410])(
@@ -532,10 +532,10 @@ describe("PhonePushes", () => {
 function stageCard(id: string, overrides: Partial<Card> = {}): Card {
   return {
     id,
-    author: "crewmate",
+    author: "helper",
     priority: 15,
     title: "Fix the footer links",
-    meta: "crewmate",
+    meta: "helper",
     body: "The footer links open the old docs.",
     actions: [],
     status: "ready",
@@ -709,7 +709,7 @@ describe("PhonePushes withdrawals", () => {
     const w = withdrawing();
     await w.push(FOOTER, LOGIN, VENUE, DOCS);
     w.pushes.observe([FOOTER, LOGIN, VENUE, DOCS].map((id) => stageCard(id)));
-    // The captain replied under one: it waits on its author, off the stage.
+    // The person replied under one: it waits on its author, off the stage.
     w.pushes.observe([
       stageCard(FOOTER, { awaiting: "answer" }),
       stageCard(LOGIN),
@@ -722,7 +722,7 @@ describe("PhonePushes withdrawals", () => {
     // Within the spacing, an ended card and a gone card wait their turn.
     w.pushes.observe([
       stageCard(LOGIN, {
-        ended: { by: "crewmate", at: 5_000_100, line: "The helper ended this card." },
+        ended: { by: "helper", at: 5_000_100, line: "The helper ended this card." },
       }),
       stageCard(DOCS),
     ]);
@@ -808,7 +808,7 @@ describe("PhonePushes withdrawals", () => {
 
   it("withdraws a card seen before the relay took its push, only while the phone keeps that registration", async () => {
     const w = withdrawing();
-    // The captain sees the card on the computer before the relay answers its push.
+    // The person sees the card on the computer before the relay answers its push.
     const release = w.holdNextPush();
     w.pushes.send({ ...NOTICE, cardId: FOOTER });
     w.pushes.observe([stageCard(FOOTER, { currentUpdateSeen: true })]);
@@ -835,7 +835,7 @@ describe("PhonePushes withdrawals", () => {
     const [footerFirst, login] = w.pushNames();
     expect(w.cards()).toEqual([[{ cardId: FOOTER, pushes: [footerFirst] }]]);
 
-    // Its author answered the captain's reply: the broadcast shows it unseen,
+    // Its author answered the person's reply: the broadcast shows it unseen,
     // and it is pushed again; the list names only its first push, so its new
     // notification stays.
     w.pushes.observe([stageCard(FOOTER), stageCard(LOGIN, { currentUpdateSeen: true })]);
@@ -1120,7 +1120,7 @@ describe("PhonePushes withdrawals", () => {
   });
 });
 
-// The review of INF-5275's piece 2: a home paused mid-move writes nothing to the record it hands on, so the letter
+// The review of an earlier task: a home paused mid-move writes nothing to the record it hands on, so the letter
 // reads that may write push-letters.json and pushes.json start only when the core starts its timers.
 describe("each phone's box of letters", () => {
   it("is read only once started, then from the pass, until stopped", () => {
@@ -1162,9 +1162,9 @@ describe("each phone's box of letters", () => {
   });
 });
 
-// INF-7038's approved plan, Part 2, with the captain's answers: the phone waits only while
-// someone is at a computer showing the first mate. A window in front with nobody at it, on the
-// computer whose program runs the first mate, no longer holds the phone quiet; a first mate
+// An approved plan, Part 2, with the person's answers: the phone waits only while
+// someone is at a computer showing the GM. A window in front with nobody at it, on the
+// computer whose program runs the GM, no longer holds the phone quiet; a GM
 // whose program reads no computer of its own keeps the rule before, quiet while focused.
 describe("the phone sender beside a window that has the focus", () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -1223,10 +1223,10 @@ describe("the phone sender beside a window that has the focus", () => {
   });
 });
 
-// INF-14374's approved plan, part 1: a phone is never the first mate's computer, so the push of
+// An approved plan, part 1: a phone is never the GM's computer, so the push of
 // a card that computer wrote itself names it before it is sealed, as a window on another
 // computer names the card; a card someone else wrote keeps its words.
-describe("the push of a card the first mate's computer wrote itself", () => {
+describe("the push of a card the GM's computer wrote itself", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("names that computer where its words say this computer, and only on its own cards", () => {
@@ -1254,13 +1254,13 @@ describe("the push of a card the first mate's computer wrote itself", () => {
       { kind: "provider", id: "codex", name: "Codex" },
       "MacBook Pro",
     );
-    const crewmates = stageCard("card-crewmate", {
+    const helpers = stageCard("card-helper", {
       title: "Restart HeyGM on this computer",
       body: "<p>Quit and reopen HeyGM on this computer.</p>",
     });
     notifier.observe([
       { ...own, status: "ready", createdAt: 1_000_000, currentUpdateSeen: false },
-      crewmates,
+      helpers,
     ]);
     const pushed = relay.posts.map((post) =>
       openAsThePhone(phone.key, phonePushRelayRequestSchema.parse(JSON.parse(post.body)).sealed),
@@ -1270,12 +1270,12 @@ describe("the push of a card the first mate's computer wrote itself", () => {
         "card-sign-in-codex",
         "Sign in to Codex on Mac mini\nYour GM moved to Mac mini from MacBook Pro, which keeps its own sign-ins. Sign in to Codex on Mac mini so your GM and helpers can use it.",
       ],
-      ["card-crewmate", "Restart HeyGM on this computer\nQuit and reopen HeyGM on this computer."],
+      ["card-helper", "Restart HeyGM on this computer\nQuit and reopen HeyGM on this computer."],
     ]);
   });
 });
 
-// INF-17647's follow-up: a board the start has not built yet is not finished in one stretch for
+// An earlier task's follow-up: a board the start has not built yet is not finished in one stretch for
 // a push; the push goes with its card's words, and the widget's facts ride the pushes after it.
 describe("the widget's facts before the first board is built", () => {
   afterEach(() => vi.unstubAllGlobals());

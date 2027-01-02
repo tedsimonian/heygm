@@ -6,7 +6,7 @@ import { WaitingMoves } from "./waitingMoves";
 import { GIB, MINUTE, OTHER, ROOM, waitingWorld, worldRecord } from "./waitingMovesTestKit";
 
 /**
- * The rule INF-16603's plan names for its part 3: a task moves for a wait only
+ * The rule a plan names for its part 3: a task moves for a wait only
  * after 30 minutes, to a computer that may take it and has room, never when
  * its computer was named or kept; and "at most one such move per task per
  * quarter hour. A moved task is moved again only after a new 30-minute wait."
@@ -265,7 +265,7 @@ describe("four looks at one task", () => {
   }, 120_000);
 });
 
-/** What a move asked before still meets when its crewmate's turn ends, each value with the answer it alone gives. */
+/** What a move asked before still meets when its helper's turn ends, each value with the answer it alone gives. */
 const LANDINGS = {
   hours: [
     ["open", undefined],
@@ -327,7 +327,7 @@ describe("a move asked for a wait, once the turn ends", () => {
                     w.tasks.placement.waitMoveAsked(other, meter);
                     const back = {
                       from: OTHER,
-                      by: "firstmate",
+                      by: "gm",
                       at: NOW,
                       phase: "moving",
                     } as const;

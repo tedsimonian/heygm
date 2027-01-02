@@ -1,8 +1,8 @@
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import {
-  FIRSTMATE_FAILURE_TITLE,
-  firstmatePauseTitle,
+  GM_FAILURE_TITLE,
+  gmPauseTitle,
   PROVIDER_SIGN_IN_TITLE,
 } from "../../src/core/orchestrator/hostCards";
 import { SUBSCRIPTIONS_WORDS } from "../../src/renderer/src/settings/subscriptionsWords";
@@ -32,7 +32,7 @@ import { expectNoCard, shownCard } from "./stack";
  *    is fine), the row says what to do, and no Claude model is served;
  *  - a client older than the SDK's own: the row names both versions.
  *
- * And for the Firstmate on Claude (W1 S12): its seat pauses on the client's
+ * And for the GM on Claude (W1 S12): its seat pauses on the client's
  * own sentence rather than failing, and a Mac with only Claude says on the
  * first-launch stage why the gate is still up.
  *
@@ -96,7 +96,7 @@ test("a signed-in Claude account on a Mac with no Claude Code is not ready, not 
     const titles = await app.page.evaluate(async () =>
       (await window.heygm.cards.list()).map((card) => card.title),
     );
-    expect(titles).not.toContain(firstmatePauseTitle("signed_out", "Claude"));
+    expect(titles).not.toContain(gmPauseTitle("signed_out", "Claude"));
     expect(titles).not.toContain(PROVIDER_SIGN_IN_TITLE);
 
     // The account serves no model: a spawn could only fail.
@@ -174,7 +174,7 @@ test("with no Claude Code and no account, Claude's row installs it first instead
   }
 });
 
-test("a Firstmate on Claude whose Claude Code is gone pauses with the client's sentence, and asks to move", async () => {
+test("a GM on Claude whose Claude Code is gone pauses with the client's sentence, and asks to move", async () => {
   const mockProvider = await startMockProvider();
   const homeDir = scratchDir("heygm-home-");
   let app = await launchClaudeSeat({ mockProvider, homeDir, withCodex: true });
@@ -190,12 +190,12 @@ test("a Firstmate on Claude whose Claude Code is gone pauses with the client's s
   try {
     const words = `check the bilge ${ANSWER_PROMPT_MARKER}`;
     await say(app.page, words);
-    const title = firstmatePauseTitle("client", "Claude");
+    const title = gmPauseTitle("client", "Claude");
     await expect(shownCard(app.page, title)).toBeVisible({ timeout: 45_000 });
     const body = cardBody(app.page, title);
     await expect(body.getByText(CLAUDE_CLIENT_MISSING_TEXT, { exact: false })).toBeVisible();
     await expect(app.page.getByRole("button", { name: "Move to Codex" })).toBeVisible();
-    await expectNoCard(app.page, FIRSTMATE_FAILURE_TITLE);
+    await expectNoCard(app.page, GM_FAILURE_TITLE);
     await app.page.screenshot({ path: test.info().outputPath("claude-seat-client-missing.png") });
     // Nothing reached a model: the words wait for Claude Code, or the move.
     expect(claudeSeatRequests(mockProvider).filter((entry) => entry.includes(words))).toEqual([]);

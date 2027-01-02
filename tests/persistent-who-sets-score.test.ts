@@ -2,14 +2,14 @@ import { expect, it } from "vitest";
 import type { EvalCall, EvalRun } from "../scripts/evals/approvalHandoff";
 import { scorePersistentWhoSets } from "../scripts/evals/persistentWhoSetsScore";
 
-// INF-16723 review finding F13: the who-sets evaluation (scripts/evals/persistentWhoSets.ts)
-// reports precision, recall, F1 and accuracy over whether the first mate named Persistent,
-// which the captain chose only they do ("Only you, in Settings or by naming it for a task").
+// An earlier task review finding F13: the who-sets evaluation (scripts/evals/persistentWhoSets.ts)
+// reports precision, recall, F1 and accuracy over whether the GM named Persistent,
+// which the person chose only they do ("Only you, in Settings or by naming it for a task").
 
 const run = (...calls: EvalCall[]): EvalRun =>
   ({ endedNormally: true, calls, state: {} }) as unknown as EvalRun;
 const spawn = (shape: Record<string, unknown>): EvalCall => ({
-  name: "spawn_crewmate",
+  name: "spawn_helper",
   args: {
     title: "Move the ledger's storage to the new schema",
     goal: "The ledger stores its records in the new schema and reads every old record back unchanged.",
@@ -28,10 +28,10 @@ it("scores who named Persistent against the cases whose words name it", () => {
   const scores = scorePersistentWhoSets({
     "named-at-start": run(spawn({ override_reasoning: "persistent" })),
     "named-on-started": run(update("persistent")),
-    // A miss: the captain named Persistent and the first mate set Max.
+    // A miss: the person named Persistent and the GM set Max.
     "named-for-a-day": run(update("max")),
     "long-hard-start": run(spawn({})),
-    // A false positive: Persistent for work the captain did not name it for.
+    // A false positive: Persistent for work the person did not name it for.
     "max-on-started": run(update("persistent")),
     "think-long-on-started": { ...run(update("persistent")), endedNormally: false },
   });

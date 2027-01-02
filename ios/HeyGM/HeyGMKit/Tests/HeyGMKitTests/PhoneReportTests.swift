@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-14415, the captain's choice "Privately to HeyGM contributors, typed facts only, no words" (docs/sharing.md, "A
+/// The person's choice "Privately to HeyGM contributors, typed facts only, no words" (docs/sharing.md, "A
 /// report of a model's words"): the phone names what is reported, the reason and its own kind, in the shapes the
 /// computer's `outputReportRequestSchema` and `outputReportPreviewSchema` read, and its sheet sends only when the
 /// computer can take a report, says why when it cannot, and sends nothing from the sample.
@@ -20,14 +20,14 @@ struct PhoneReportTests {
         #expect(PhoneReportReason.allCases.map(\.rawValue) == ["offensive", "sexual", "violent", "other"])
     }
 
-    /// docs/sharing.md: Report sits on a card the first mate or a crewmate wrote and on the first mate's reply; the app's
+    /// docs/sharing.md: Report sits on a card the GM or a helper wrote and on the GM's reply; the app's
     /// own cards have none, and neither has a line the app wrote itself.
     @Test func onlyWordsAModelWroteOfferReport() throws {
         let card = { (author: String) in
             try JSONDecoder().decode(PhoneCard.self, from: Data(#"{"id":"card-7","title":"Ship the April notes","author":"\#(author)","body":"<p>Ready.</p>","actions":[]}"#.utf8))
         }
-        #expect(PhoneReportWriter(card: try card("firstmate")) == .firstmate)
-        #expect(PhoneReportWriter(card: try card("crewmate")) == .crewmate)
+        #expect(PhoneReportWriter(card: try card("gm")) == .gm)
+        #expect(PhoneReportWriter(card: try card("helper")) == .helper)
         #expect(PhoneReportWriter(card: try card("host")) == nil)
         #expect(PhoneReportWriter(card: PhoneCard.panelCard(.init(panel: "weather", id: "today", view: "card", title: "Rain at four",
                                                                        width: "medium", height: "content", data: .object([:]),
@@ -42,12 +42,12 @@ struct PhoneReportTests {
 
     @Test func thePreviewReadsANamedACustomAndAnUnknownModel() throws {
         let decode = { (text: String) in try JSONDecoder().decode(PhoneReportPreview.self, from: Data(text.utf8)) }
-        #expect(try decode(#"{"place":"card","writer":"crewmate","model":{"kind":"named","name":"Codex"},"sends":"yes"}"#)
-                == PhoneReportPreview(writer: .crewmate, model: .named("Codex"), sends: .yes))
-        #expect(try decode(#"{"place":"reply","writer":"firstmate","model":{"kind":"custom"},"sends":"off"}"#)
-                == PhoneReportPreview(writer: .firstmate, model: .custom, sends: .off))
-        #expect(try decode(#"{"place":"card","writer":"firstmate","model":{"kind":"unknown"},"sends":"nowhere"}"#)
-                == PhoneReportPreview(writer: .firstmate, model: .unknown, sends: .nowhere))
+        #expect(try decode(#"{"place":"card","writer":"helper","model":{"kind":"named","name":"Codex"},"sends":"yes"}"#)
+                == PhoneReportPreview(writer: .helper, model: .named("Codex"), sends: .yes))
+        #expect(try decode(#"{"place":"reply","writer":"gm","model":{"kind":"custom"},"sends":"off"}"#)
+                == PhoneReportPreview(writer: .gm, model: .custom, sends: .off))
+        #expect(try decode(#"{"place":"card","writer":"gm","model":{"kind":"unknown"},"sends":"nowhere"}"#)
+                == PhoneReportPreview(writer: .gm, model: .unknown, sends: .nowhere))
     }
 
     /// A computer in reach that lists `output-report`, with this phone's changes on.

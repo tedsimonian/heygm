@@ -7,7 +7,7 @@ import { LAST_TURN_CARD_ROW, LAST_TURN_ROUND, LAST_TURN_ROW_GAP } from "./prompt
 
 /**
  * The strip above the message box (docs/composer.md "The last turn"), as
- * INF-6337's plan set it and the captain chose: the last two rounds at
+ * a plan set it and the person chose: the last two rounds at
  * rest, card rounds among them.
  */
 export const STRIP_ROUNDS = 2;
@@ -36,7 +36,7 @@ export type ShownRound = StripRound | TurnRound;
 
 /**
  * The messages one turn sent, oldest first, as the one round they are: every
- * request's words and the newest answer. One the captain took back says
+ * request's words and the newest answer. One the person took back says
  * nothing beside a request that stands.
  */
 export function turnRound(parts: readonly LastRound[]): LastRound | null {
@@ -128,7 +128,7 @@ export function shownStrip(
   });
 }
 
-/** A press of a card's button, or a line under a crewmate's card, is one row; a message keeps its reply line. */
+/** A press of a card's button, or a line under a helper's card, is one row; a message keeps its reply line. */
 export function stripRoundHeight(round: ShownRound): number {
   if (round.kind === "choice" || round.kind === "reply") return LAST_TURN_CARD_ROW;
   return round.kind === "turn" && round.press

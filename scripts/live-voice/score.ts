@@ -1,6 +1,6 @@
 /**
  * What a live voice's replay came to (docs/live-voice.md, "The call replay").
- * Which route each request took, the voice's own press, a first mate turn
+ * Which route each request took, the voice's own press, a GM turn
  * or neither, is scored as a classification over every request, with
  * precision, recall and F1 for each route and accuracy over all; the rest
  * are faults a voice must not have, each listed with its words so a person
@@ -457,7 +457,7 @@ export function scoreReplay(records: readonly RequestRecord[], judged: Judged) {
           !record.started.some((start) => holds(start.request, whole(record))),
         starts,
       ),
-      // The whole request goes in place of its first part, so the first mate acts on it once.
+      // The whole request goes in place of its first part, so the GM acts on it once.
       unreplaced: list(
         (record) =>
           record.rest !== undefined &&
@@ -469,7 +469,7 @@ export function scoreReplay(records: readonly RequestRecord[], judged: Judged) {
         starts,
       ),
       // Only part of the request in place of its first part takes back words
-      // the first mate then never gets, such as "Important card." alone.
+      // the GM then never gets, such as "Important card." alone.
       replacedByPart: list(
         (record) =>
           record.rest !== undefined &&

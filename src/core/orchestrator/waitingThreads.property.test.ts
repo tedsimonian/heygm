@@ -2,7 +2,7 @@ import type { Card } from "@shared/cards";
 import { describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskGraphRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
@@ -43,7 +43,7 @@ function play(seed: number, keeps: boolean) {
   const said: string[] = [];
   const show = (card: Partial<Card> & Pick<Card, "id">) => {
     const full: Card = {
-      author: "firstmate",
+      author: "gm",
       priority: 30,
       title: `Card ${card.id}`,
       meta: "",
@@ -149,24 +149,24 @@ function play(seed: number, keeps: boolean) {
     }
   };
 
-  /** What the first mate did for the message in the turn that read it. */
+  /** What the GM did for the message in the turn that read it. */
   const serve = (ask: string) => {
     const known = live();
     const old = known.length > 0 ? pickFrom(next, known) : undefined;
     pickFrom(next, [
-      () => capture.attachAsk(ask, newWork(), "tool:spawn_crewmate", true),
-      () => capture.attachAsk(ask, newWork(), "tool:spawn_crewmate", true),
-      () => old && capture.attachAsk(ask, old, "tool:steer_crewmate"),
+      () => capture.attachAsk(ask, newWork(), "tool:spawn_helper", true),
+      () => capture.attachAsk(ask, newWork(), "tool:spawn_helper", true),
+      () => old && capture.attachAsk(ask, old, "tool:steer_helper"),
       () => old && capture.attachAsk(ask, old, "host:fallback"),
       () => {
         if (!old) return;
         const request = `r-${ask}-${old}`;
-        capture.attachAsk(ask, old, "tool:steer_crewmate", undefined, true);
+        capture.attachAsk(ask, old, "tool:steer_helper", undefined, true);
         capture.tieRequest(ask, old, request);
         requests.set(request, "pending");
       },
       () => {
-        // The first mate's own card names no task; its record leads to one.
+        // The GM's own card names no task; its record leads to one.
         const card = cardOf(undefined);
         if (old && chance(0.5)) raise(old, card);
         capture.noteDelivery([ask], {
@@ -189,7 +189,7 @@ function play(seed: number, keeps: boolean) {
   };
 
   const moves: (() => void)[] = [
-    // The captain's message, read and acted on.
+    // The person's message, read and acted on.
     ...Array.from({ length: 5 }, () => () => {
       const ask = `m${asks.length}`;
       asks.push(ask);
@@ -217,7 +217,7 @@ function play(seed: number, keeps: boolean) {
                 ? { shape: { kind: "implement", branch_from: key } }
                 : {},
       );
-      if (hop === 4) unlessRefused(() => tasks.graph.link(from, id, "replaced-by", "firstmate"));
+      if (hop === 4) unlessRefused(() => tasks.graph.link(from, id, "replaced-by", "gm"));
       if (hop === 5) tasks.graph.linkMergeStep(id, from, now(), true);
       const origin = next();
       if (origin < 0.35) {
@@ -253,13 +253,13 @@ function play(seed: number, keeps: boolean) {
       const links = tasks.graph.allLinks();
       if (links.length === 0) return;
       const link = pickFrom(next, links);
-      tasks.graph.unlink(link.fromId, link.toId, link.type, "firstmate");
+      tasks.graph.unlink(link.fromId, link.toId, link.type, "gm");
     },
     () => {
       const known = running();
       if (known.length < 2) return;
       const basis = chance(0.4) ? "" : (tasks.get(pickFrom(next, known))?.key ?? "");
-      unlessRefused(() => void tasks.updateFields(pickFrom(next, known), { basis }, "firstmate"));
+      unlessRefused(() => void tasks.updateFields(pickFrom(next, known), { basis }, "gm"));
     },
     // A tie becomes work.
     () => {
@@ -272,10 +272,7 @@ function play(seed: number, keeps: boolean) {
       const known = live();
       if (known.length === 0) return;
       const task = pickFrom(next, known);
-      const card = cardOf(
-        chance(0.8) ? task : undefined,
-        chance(0.5) ? { author: "crewmate" } : {},
-      );
+      const card = cardOf(chance(0.8) ? task : undefined, chance(0.5) ? { author: "helper" } : {});
       if (chance(0.6)) raise(task, card);
     }),
     ...Array.from({ length: 2 }, () => () => {
@@ -294,8 +291,8 @@ function play(seed: number, keeps: boolean) {
       if (open.length === 0) return;
       const card = pickFrom(next, open);
       const how = next();
-      if (how < 0.35) ending.captainResponded(card, "choice");
-      else if (how < 0.6) ending.captainResponded({ ...card, actions: [] }, "close");
+      if (how < 0.35) ending.personResponded(card, "choice");
+      else if (how < 0.6) ending.personResponded({ ...card, actions: [] }, "close");
       else if (how < 0.8 && card.taskId)
         seen.set(card.taskId, [...(seen.get(card.taskId) ?? []), { cardId: card.id, at: now() }]);
       up.delete(card.id);
@@ -310,7 +307,7 @@ function play(seed: number, keeps: boolean) {
         if (chance(0.3) && cards.length > 0) answeredOn.set(request, pickFrom(next, cards));
       }
     }),
-    // The captain takes a message back.
+    // The person takes a message back.
     () => {
       if (asks.length === 0 || chance(0.6)) return;
       const ask = pickFrom(next, asks);
@@ -319,10 +316,10 @@ function play(seed: number, keeps: boolean) {
     },
     // The lane holds something that may start more work, then empties of all but its retries.
     () => {
-      if (chance(0.5)) inbox.enqueue(FIRSTMATE_RECIPIENT, "A report", "report", "agent");
+      if (chance(0.5)) inbox.enqueue(GM_RECIPIENT, "A report", "report", "agent");
     },
     ...Array.from({ length: 2 }, () => () => {
-      const rows = inbox.allFor(FIRSTMATE_RECIPIENT);
+      const rows = inbox.allFor(GM_RECIPIENT);
       inbox.ack(rows.filter((row) => row.facts?.kind !== "answer-missing").map((row) => row.id));
     }),
     // A write that moves nothing a message waits on.
@@ -336,9 +333,7 @@ function play(seed: number, keeps: boolean) {
   const ends: unknown[] = [];
   const turnEnd = () => {
     check.turnEnds();
-    const retry = inbox
-      .allFor(FIRSTMATE_RECIPIENT)
-      .find((row) => row.facts?.kind === "answer-missing");
+    const retry = inbox.allFor(GM_RECIPIENT).find((row) => row.facts?.kind === "answer-missing");
     // The one retry is served alone, and sometimes shows its answer.
     if (retry?.facts?.kind === "answer-missing" && chance(0.6)) {
       const { askId } = retry.facts;
@@ -359,7 +354,7 @@ function play(seed: number, keeps: boolean) {
         return [id, ask?.delivery, ask?.answeredAt !== null, ask?.answerCardId, ask?.noticeCardId];
       }),
       retries: inbox
-        .allFor(FIRSTMATE_RECIPIENT)
+        .allFor(GM_RECIPIENT)
         .flatMap((row) => (row.facts?.kind === "answer-missing" ? [row.facts.askId] : [])),
       said: [...said],
     });
@@ -370,7 +365,7 @@ function play(seed: number, keeps: boolean) {
   try {
     for (let step = 0; step < STEPS; step += 1) {
       pickFrom(next, moves)();
-      // Several writes between two turns, as crewmates work on.
+      // Several writes between two turns, as helpers work on.
       if (chance(0.4)) read += turnEnd();
       // Nothing running, the app reads every message after a close.
       if (chance(0.02)) check.current.sweep();

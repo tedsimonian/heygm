@@ -10,13 +10,13 @@ import { type AskEnding, askEndingOf } from "./askEnding";
 import type { CardService } from "./cardService";
 
 /**
- * A crewmate's sign-off in front of the captain (INF-5561, the captain's
+ * A helper's sign-off in front of the person (the person's
  * words: "even if it's considered a sign-off, the card should not just
  * disappear in front of me. it should show me the close card button"): the
  * answering note they had seen stays on the window's stack, ended with one
- * Close, as INF-3071 keeps a card its author closed. Same fixture as
+ * Close, as an earlier task keeps a card its author closed. Same fixture as
  * cardSignOff.test.ts (real task record, card store and message ending, one
- * clock); the card and lines are the ones that vanished on INF-5555.
+ * clock); the card and lines are the ones that vanished on an earlier task.
  */
 function fixture() {
   const clock = { t: 1_000 };
@@ -27,7 +27,7 @@ function fixture() {
   let ending: AskEnding | undefined;
   const cards: CardService = f.make(
     undefined,
-    (card, response, action) => ending?.captainResponded(card, response, action),
+    (card, response, action) => ending?.personResponded(card, response, action),
     { closeAnsweredTask: closesAnswerTask(f.tasks) },
   );
   ending = askEndingOf(f.tasks, cards);
@@ -39,11 +39,11 @@ function fixture() {
   });
   later();
   f.tasks.capture.openAsk({ id: "m1", text: "did we carry those over?" });
-  f.tasks.capture.attachAsk("m1", "carried", "tool:spawn_crewmate");
+  f.tasks.capture.attachAsk("m1", "carried", "tool:spawn_helper");
   f.tasks.capture.closeAsk("m1", "closed");
   later();
-  // INF-5555's card: an answering note, no actions.
-  const id = cards.emitCrewmateCard(
+  // An earlier task's card: an answering note, no actions.
+  const id = cards.emitHelperCard(
     "carried",
     {
       title: "All 11 held changes carried over; none merged yet, none lost",
@@ -54,7 +54,7 @@ function fixture() {
     "Check the legacy batch line carried over",
     "model",
   );
-  cards.closeOut({ kind: "crewmate", taskId: "carried" }, "idle");
+  cards.closeOut({ kind: "helper", taskId: "carried" }, "idle");
   later();
   const card = cards.get(id) as Card;
   const shown = cards.snapshot().find((entry) => entry.id === id);
@@ -66,7 +66,7 @@ function fixture() {
   later();
   const asked = cards.addMessage(
     id,
-    "captain",
+    "person",
     "ok, i don't need to do anything special, right?",
   ).id;
   later();
@@ -81,11 +81,11 @@ function fixture() {
 const ANSWER =
   "Right, nothing special from you. The GM steers the 11 owners to put up fresh merge cards.";
 
-describe("a signed-off answer the captain had seen", () => {
-  it("stays on the window's stack, ended with one Close, with the crewmate's answer in its thread", () => {
+describe("a signed-off answer the person had seen", () => {
+  it("stays on the window's stack, ended with one Close, with the helper's answer in its thread", () => {
     const f = fixture();
     expect(f.pushed().some((entry) => entry.id === f.card.id)).toBe(true);
-    const receipt = f.cards.replyFromCrewmate("carried", {
+    const receipt = f.cards.replyFromHelper("carried", {
       cardId: f.card.id,
       text: ANSWER,
       answersMessage: f.asked,
@@ -93,25 +93,25 @@ describe("a signed-off answer the captain had seen", () => {
     });
     expect(receipt).toContain("signs the answer off");
     expect(f.tasks.get("carried")).toMatchObject({ status: "done", closedReason: "answered" });
-    // The captain was looking at it: the window should still draw it with Close.
+    // The person was looking at it: the window should still draw it with Close.
     const kept = f.pushed().find((entry) => entry.id === f.card.id);
     expect(kept, "the signed-off card left the window's stack").toBeDefined();
     expect(kept).toMatchObject({
       actions: [],
       noteDone: { label: ENDED_CLOSE_LABEL },
-      ended: { by: "crewmate" },
+      ended: { by: "helper" },
     });
-    expect(f.cards.thread(f.card.id).messages.map((m) => m.who)).toEqual(["captain", "crewmate"]);
+    expect(f.cards.thread(f.card.id).messages.map((m) => m.who)).toEqual(["person", "helper"]);
   });
 });
 
-// INF-15314: the past card saves Done's English under the signed-off action, so
+// The past card saves Done's English under the signed-off action, so
 // a French reader read "Son assistant a choisi Done" on its strip and the
 // record's Cards row, where a past note's Got it reads in their language.
 describe("a signed-off answer's past card", () => {
   it("names Done in the reader's language on its strip and the record's Cards row, and in English as before", () => {
     const f = fixture();
-    f.cards.replyFromCrewmate("carried", {
+    f.cards.replyFromHelper("carried", {
       cardId: f.card.id,
       text: ANSWER,
       answersMessage: f.asked,

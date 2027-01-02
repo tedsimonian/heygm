@@ -4,7 +4,7 @@ type Refresh = (round?: ReadRound) => void;
 
 /**
  * Every read this window holds, read again (docs/view.md): an app
- * controlling Firstmate on another Mac calls it when that Mac could not
+ * controlling GM on another Mac calls it when that Mac could not
  * replay what this one missed - it restarted, or this Mac was away too long -
  * so each panel, record and frame takes the other Mac's state as it is now.
  */

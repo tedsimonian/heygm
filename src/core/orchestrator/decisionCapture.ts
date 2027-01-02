@@ -14,7 +14,7 @@ import type { ServedMessage, ServedState } from "./seat";
 
 /**
  * Prospective provenance at a policy-step decision (R2): one owner per
- * decision-making agent (the Firstmate, the supervision session) opens a
+ * decision-making agent (the GM, the supervision session) opens a
  * decision when it serves a model an input and finishes it when the turn's
  * effects are known. Finishing writes ONE `decided` record through the one
  * task writer onto every task the decision touched - nothing is written on
@@ -23,7 +23,7 @@ import type { ServedMessage, ServedState } from "./seat";
  *
  * The record copies no served text. The exact input stays in the producer's
  * own session; the record carries the frame's typed segments (so a wake
- * and the captain's words are told apart structurally), where the input
+ * and the person's words are told apart structurally), where the input
  * landed in the session tree, the live prefix it extended, the contract and
  * producer in force, and the ids of what the decision led to.
  */
@@ -47,7 +47,7 @@ export type ServedInput = {
 };
 
 export type BeginDecision = {
-  /** A short producer tag for the id (`fm`, `sv`). */
+  /** A short producer tag for the id (`gm`, `sv`). */
   tag: string;
   producer: DecisionRecord["producer"];
   contract: DecisionRecord["contract"];
@@ -84,7 +84,7 @@ function triggerOf(segments: ServedSegmentRecord[]): DecisionRecord["trigger"] {
   const user = segments.some((segment) => segment.kind === "user");
   const wake = segments.some((segment) => segment.kind === "wake");
   if (user && wake) return "mixed";
-  return user ? "captain" : "wake";
+  return user ? "person" : "wake";
 }
 
 export class DecisionCapture {
@@ -141,7 +141,7 @@ export class DecisionCapture {
     this.open?.cards.add(cardId);
   }
 
-  /** Captain words steered into the running turn. */
+  /** Person words steered into the running turn. */
   noteSteer(input: ServedInput): void {
     this.open?.steers.push({
       frame: SERVED_FRAME_VERSION,

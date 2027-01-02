@@ -1,6 +1,6 @@
 # Decision models
 
-Captain-approved 2026-09-18 ("ok let's ship").
+Person-approved 2026-09-18 ("ok let's ship").
 The report path has no `decide()` (`docs/report-sort.md`).
 
 ## What a decision model is
@@ -15,14 +15,14 @@ That is the exact opposite of an intelligence slot, which holds models that DO w
 | Unit | a session: persona, transcript, tools, an open goal | one question, one call, bounded facts |
 | Output | text and tool calls | one value from a declared set |
 | Placement | many offerings across four ranked groups | exactly one model |
-| Roles | First mate, crewmate | none; it cannot run a turn |
+| Roles | GM, helper | none; it cannot run a turn |
 | Failure | a failed turn, a card, a retry | a fail-soft abstention; never a card, never a stall |
 
 So it is a fifth **group** on the Models board, not a fifth `Slot`.
 `SLOTS`, `AUTO_ROUTABLE_SLOTS`, `bucket:` gate refs and `routing_decisions.bucket` keep speaking four words, and `route()` cannot see a decision model at all.
 
 It is also not a provider (design section 4).
-A `PROVIDER_CATALOG` row drags in a vault account with its own store and Pi runtime, a row on the accounts list, membership of `availableModels()` and the routing pool, a quota sensor and credential health, and eligibility for the crewmate and first mate roles.
+A `PROVIDER_CATALOG` row drags in a vault account with its own store and Pi runtime, a row on the accounts list, membership of `availableModels()` and the routing pool, a quota sensor and credential health, and eligibility for the helper and GM roles.
 A decision model needs none of that and must never have it: putting Jev in the catalog would put it on the slot board (nonsense), in the routing pool (dangerous), and in front of a sensor with nothing to read.
 
 ## The interface
@@ -41,7 +41,7 @@ decisions.decide(
 An answer is `{ value, outcome, source?, version, reason?, detail? }`.
 
 There is **no `confidence` and no distribution** on the interface.
-That is the captain's own call (report section 10): the adapter path cannot supply one honestly, and a field one implementation fakes and the other fills is exactly the kind later code learns to trust.
+That is the person's own call (report section 10): the adapter path cannot supply one honestly, and a field one implementation fakes and the other fills is exactly the kind later code learns to trust.
 What replaces it:
 
 - **`abstain`** is an option the QUESTION declares.
@@ -71,7 +71,7 @@ The kind question does exactly that, so the fingerprint does not move when the c
 
 Since W1 S10 a Claude login answers too (the owner's answer 2), so a machine with only Claude signed in classifies work instead of failing soft to `high`.
 The session is the question's one-shot on the one session contract (`questionSessionSpec` in `session/questionSession.ts`, opened on the binding's backend's `SessionFactory`): Pi's is the in-process session with its 64-token cap (`pi/session.ts`), lifted for a set, a JSON answer or a reasoned question; Claude's (`claude/claudeOneShotSession.ts`) is ONE query to the machine's own client on its default login - the instruction as the only system prompt the app supplies (the client adds its own identity line, and a date reminder to the user message), no tools, no MCP servers and none of the person's settings or Claude notes (`tools: []`, `strictMcpConfig`, `settingSources: []`, `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`), no session title (`CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1`, which skips the client's own naming request), the five-minute prompt cache switches only for a question whose `promptCache` asks ([Claude client](claude-client.md), "The prompt cache's lifetime"), one agent turn (`maxTurns: 1`) at low effort, no transcript (`persistSession: false`), and the client's model-specific output allowance - holding the account's shared store lease for its life.
-The question asks for one word, but Claude's output includes hidden thinking that cannot universally be disabled: imposing Pi's 64-token cap can leave no text at all (INF-1451).
+The question asks for one word, but Claude's output includes hidden thinking that cannot universally be disabled: imposing Pi's 64-token cap can leave no text at all.
 The adapter's 15-second wall clock bounds the whole call, and the question stays at low effort without an answer-only output cap on Claude.
 An answer the cap cuts short is still the answer, read as Pi reads it (the one option word in the text): `maxTurns` does not stop the client's own output-limit recovery, which re-asks within milliseconds up to three times, so the classifier reads the cut-short text off the first request (its typed `max_tokens` stop rides the streamed `message_delta`) and stops the client; the one re-ask already sent is dropped unanswered.
 Claude competes in the same low-first walk as every other provider (the owner's Q3 a); a Claude model binds only through its account, never the base runtime, and a backend with no factory is passed over.
@@ -86,7 +86,7 @@ The computer question's signals set both (`SIGNALS_WORKING`): they are scored wi
 The tagging question (`decisions/tagQuestion.ts`) is asked together too, and `docs/task-tags-eval.md` measures both ways.
 Every other consumer leaves `together` unset.
 
-The question is one of the session contract's three presets (the seat's and the crewmate's are the others, `docs/architecture.md` §2): the adapter takes the same `SessionFactories` pair the agent and the supervisor open on (`services.ts`), and binds a candidate's account through a `SessionBinder` (`session/binding.ts`), the account-to-binding step the flagship and the supervisor use too.
+The question is one of the session contract's three presets (the seat's and the helper's are the others, `docs/architecture.md` §2): the adapter takes the same `SessionFactories` pair the agent and the supervisor open on (`services.ts`), and binds a candidate's account through a `SessionBinder` (`session/binding.ts`), the account-to-binding step the flagship and the supervisor use too.
 Its walk, rendering, parsing, ledger and wall clock stay the adapter's; the factory sees only the spec.
 The native model is not a session and not a third backend: it sits beside the adapter under `DecisionModels`, one layer above the session contract, and makes one typed call with no turn to run.
 
@@ -103,7 +103,7 @@ The approved TypeSafe input rate remains $0.042 per million as model configurati
 A shared bounded metadata observer retains served-model attribution and reported cost/count presence without parsing answers itself.
 Missing usage remains missing, not measured zero.
 **The Gemini model** (`GeminiDecisionModel`, `src/core/decisions/gemini/geminiClient.ts`) is the second native row: Google's Gemini Decision 1 on the person's own Gemini API key.
-Gemini Decision 1 is not integrated with Pi as a provider: Pi 1.10.0 lists no Google classifier and has no Google decisions call, so the key is not an account under Subscriptions, it serves no crew chat, and this client builds the request and reads the reply itself, under the same four rules as Jev's.
+Gemini Decision 1 is not integrated with Pi as a provider: Pi 1.10.0 lists no Google classifier and has no Google decisions call, so the key is not an account under Subscriptions, it serves no studio chat, and this client builds the request and reads the reply itself, under the same four rules as Jev's.
 The client is deleted the day Pi ships a Google decisions provider; a Gemini account would then answer decisions through the adapter.
 It posts `{ model, input, questions }` to `https://generativelanguage.googleapis.com/v1beta/decisions` with the key in `x-goog-api-key`; `input` is the question's non-empty facts serialized as one JSON string, because the API takes text rather than an object, and each question is a `choice` with the abstention omitted unless the question explicitly offers it.
 Question ids must match `[A-Za-z0-9_-]{1,64}` and options are 1 to 128 characters, at most 255 a question; anything else fails the call as `invalid-question` or `too-many-options` before a request is made, and a question that is not a choice fails as `unsupported-question`.
@@ -165,16 +165,16 @@ Choosing a provider's model the person has not approved opens the dialog over th
 
 ## The surface
 
-Settings → **Intelligence** (retitled from "Subscriptions" on the captain's Q1 note:
+Settings → **Intelligence** (retitled from "Subscriptions" on the person's Q1 note:
 the tab holds accounts,
 the model board and this group,
 and only some of that is a subscription) → **Decisions**,
-a section of its own beside Models (the captain's pick on INF-17677),
+a section of its own beside Models (the person's pick on an earlier task),
 introduced as "One model answers quick questions,
 such as which level a task needs."
 
 One line, by state, names what answers now: `auto · your cheapest slotted model` by default; the pinned model's name while it answers; `Jev · TypeSafe · on` or `Gemini Decision 1 · Google · on` with `last answer · Task classification: Fix · 412 tokens` when the native option is ready; the provider model and its price while a provider pick answers.
-A saved choice that does not answer yet says so, who answers in its place and until when, so a choice saved where no approval is asked, as a configuration command saves it, never reads as auto (INF-12346): `You chose Jev · your cheapest placed model answers until you turn it on`, `… until its key is added`, `… until its key is replaced` after the vendor refuses the key (a 401, and for Google a 400 naming `API_KEY_INVALID`), `… until OpenRouter is signed in`, or `… until OpenRouter lists it again`.
+A saved choice that does not answer yet says so, who answers in its place and until when, so a choice saved where no approval is asked, as a configuration command saves it, never reads as auto: `You chose Jev · your cheapest placed model answers until you turn it on`, `… until its key is added`, `… until its key is replaced` after the vendor refuses the key (a 401, and for Google a 400 naming `API_KEY_INVALID`), `… until OpenRouter is signed in`, or `… until OpenRouter lists it again`.
 The last answer is the newest call that answered, from whichever use asked: the home keeps the use and every answer of that call in memory until the app quits, and the row names the use and words each answer from the catalog in the window's language (`decisionLastAnswerLine`, `src/shared/decisionAnswerWords.ts`), on a smaller line beneath the answerer line that wraps rather than being cut, such as `last answer · Reader check on cards: sentences too long and opening says what it means · 612 tokens`, never an option id.
 A failed call leaves it as it was (rule 5), and a home that does not send the use (`src/shared/contract-changes/decision-last-use.md`) gets the tokens alone.
 The line names a pinned model only while it is the model answering: the view's `pinned` state comes from the same checks the call makes before it picks an account (`AdaptedDecisionModel.pinState`).
@@ -183,7 +183,7 @@ Neither names the model, since a model that is gone may have only its id left.
 
 ### Every provider in the list
 
-Below the line, every choice shows in the open as one list, laid out like Live voice's (`.claude/skills/heygm-design/components/core/SupportedChoices.prompt.md`), so a person who signed in to one provider still sees what else can answer and what each needs (INF-16365, from the captain's report that people took the providers they were signed in to as the only ones supported):
+Below the line, every choice shows in the open as one list, laid out like Live voice's (`.claude/skills/heygm-design/components/core/SupportedChoices.prompt.md`), so a person who signed in to one provider still sees what else can answer and what each needs (from the person's report that people took the providers they were signed in to as the only ones supported):
 
 - **Auto**, your cheapest placed model.
 - **A specific model**, which opens the picker of placed models; it lists the listed models, and a pick binds from the whole signed-in pool, slot or no slot, so every model it offers can answer (naming a model is its own placement, so a premium offering, or one that is not in use, is allowed here as it is everywhere a user names one).
@@ -206,7 +206,7 @@ not at the foot of Intelligence;
 while the group is not drawn (the Decisions view not read,
 or no model placed) it and a failed read show in the board's always-shown body,
 or beside Live voice when no board is drawn,
-and while any write on the Models board is out the board says "Saving…" above its levels (INF-10279).
+and while any write on the Models board is out the board says "Saving…" above its levels.
 Secrets' Manage on a kept key opens Decisions on the key menu of the first maker whose key is kept, Jev's before Gemini Decision 1's.
 Its view records the current approval screen in the existing settings owner; the key call alone records the first.
 
@@ -220,9 +220,9 @@ A pick that cannot answer reads `· decisions auto` while the walk answers for i
 
 Five IPC channels, all `surface: "core"`, and the split between them is the point - the ROW travels on the first pair and carries no secret, the KEY has its own write-only call, and no call returns one:
 
-- `inf:settings:decisions` / `inf:settings:decisions:set`
-- `inf:decisions:key:set` / `inf:decisions:key:remove`
-- `inf:decisions:use:set`, one use's switch, with the approval the consent dialog just gave
+- `gm:settings:decisions` / `gm:settings:decisions:set`
+- `gm:decisions:key:set` / `gm:decisions:key:remove`
+- `gm:decisions:use:set`, one use's switch, with the approval the consent dialog just gave
 
 They hang off the frozen `window.heygm.models` namespace; the top-level key set is unchanged.
 
@@ -262,7 +262,7 @@ The listed uses are:
   the app combines those answers with each computer's room,
   so a direction can keep work off a computer or hold it while someone uses one;
   an answerer that has not passed the scored gate answers the earlier two questions instead,
-  which read neither the priority nor anyone's use (`docs/helper.md`,
+  which read neither the priority nor anyone's use (`docs/work-mode.md`,
   "Which computer a new task starts on");
   a computer's own work hours are checked by the app before either is asked,
   so no answerer reads them or is given the time (`docs/devices.md`,
@@ -271,22 +271,22 @@ The listed uses are:
   "Waiting work that moves").
   Off, nothing is asked and the ordinary rules choose.
   It is on by default because, like the reply checks, it reaches only the person's own models or a decision model they approved.
-- `awake`, Keep a computer awake while it works: when work starts on a computer, the questions read the local time, whether that computer is plugged in or on battery and every current standing direction, and answer for plugged in and for battery whether the directions say to keep it awake, let it sleep or say nothing, whether that depends on the time, and which direction decided (`docs/helper.md`, "Staying awake while it works").
+- `awake`, Keep a computer awake while it works: when work starts on a computer, the questions read the local time, whether that computer is plugged in or on battery and every current standing direction, and answer for plugged in and for battery whether the directions say to keep it awake, let it sleep or say nothing, whether that depends on the time, and which direction decided (`docs/work-mode.md`, "Staying awake while it works").
   Nothing is asked while there is no standing direction; off, nothing is asked and a computer stays awake while it works plugged in only.
   It is on by default for the same reason as the computer question.
 - `reviewer`, Choose a model for reviews: before an independent review starts with no model named for it, the question reads the builder's task, how the review started, the usual pick, the standing directions that apply to its project and each placed model, and answers usual or a model a direction calls for, and, when that model cannot review now, whether to wait for it (`docs/delivery-rigor.md`, "The review").
   It is on by default for the same reason as the computer question.
-- `event-screen`, Screen automation events: a new event of an automation that says what it waits for is asked `match`, `unrelated` or `unclear`, and only `unrelated` keeps it from the first mate (`docs/automation.md`, "The event screen").
+- `event-screen`, Screen automation events: a new event of an automation that says what it waits for is asked `match`, `unrelated` or `unclear`, and only `unrelated` keeps it from the GM (`docs/automation.md`, "The event screen").
   Its disclosure names what leaves: each event's summary, such as an email's sender and subject, which anyone who can email the person writes.
-- `card-reader`, Reader check on cards: three readings of a crewmate's card once it is up (short sentences, an opening that says what the card is about and where it stands, and the next step), told to its author as facts (`docs/card-authoring.md`, "The reader check").
-  It needs the person's OK because it asks three questions on every crewmate card, which on the person's own models costs a few seconds and some allowance each time.
+- `card-reader`, Reader check on cards: three readings of a helper's card once it is up (short sentences, an opening that says what the card is about and where it stands, and the next step), told to its author as facts (`docs/card-authoring.md`, "The reader check").
+  It needs the person's OK because it asks three questions on every helper card, which on the person's own models costs a few seconds and some allowance each time.
 - `saved-reset`, Use a saved reset or wait: when work waits on a Codex account whose Use saved resets on their own is on, and no account at that level has room, the question reads the account's plan, each allowance's percent left and hours until it refills, its saved resets and which work waits, and answers `use` or `wait`; an abstention waits (`docs/quota.md`, "Saved resets on their own").
   It is asked once per spent allowance and only for an account whose switch the person turned on, and its facts are allowance numbers, so it is on by default like the reviewer question.
 - `tags`, Tag tasks automatically: each new task in a project with tags is asked, one request per task, which of the project's tags fit it, reading its project, title, goal, the person's words and its parent's title, and Check existing tasks asks older tasks the same way (`docs/task-tags.md`, "Automatic tagging").
   It is on by default like task classification, whose facts it reads, and asks nothing while no project has a tag.
-- `inside-job`, Screen approval requests: when a crewmate's ordinary add or change in a project would raise a card and its task already holds the person's Allow for this task on adds and changes in another project, the question reads one such yes at a time, its lines and the reason on the card it was given on, and the new request's method, project and path, never its own reason, and answers `inside`, `outside` or `unsure` within one 15-second screening; only `inside` runs the call, once, after the captain's checks are read again (`docs/integrations.md`, "Inside a job you allowed").
+- `inside-job`, Screen approval requests: when a helper's ordinary add or change in a project would raise a card and its task already holds the person's Allow for this task on adds and changes in another project, the question reads one such yes at a time, its lines and the reason on the card it was given on, and the new request's method, project and path, never its own reason, and answers `inside`, `outside` or `unsure` within one 15-second screening; only `inside` runs the call, once, after the person's checks are read again (`docs/integrations.md`, "Inside a job you allowed").
   It needs the person's OK because a yes they gave then reaches a request they never saw.
-- `merge`, Merge under your directions: at a merge offer the app compares the card’s account with the status and added and deleted line counts of every changed file, and for a changed test file how many tests the change added, removed and newly skipped there, the task’s recorded origin, its care by the name the person sees, such as Careful, and its review at the offered version, the risk radar the crewmate declared on the card, the person’s words and the applicable standing directions.
+- `merge`, Merge under your directions: at a merge offer the app compares the card’s account with the status and added and deleted line counts of every changed file, and for a changed test file how many tests the change added, removed and newly skipped there, the task’s recorded origin, its care by the name the person sees, such as Careful, and its review at the offered version, the risk radar the helper declared on the card, the person’s words and the applicable standing directions.
   The computer holding the working copy counts a test file's tests from both versions of the file (`testCounts`, `src/core/workspace/changeTestCounts.ts`) and sends only the counts, never code lines, for a change touching at most 100 test files, each up to 2 MiB; a test is a declaration a common test framework names, such as `it`, `test`, `def test_`, `func Test` or `@Test`, and newly skipped counts the skipped declarations gained, such as `it.skip`, `describe.skip`, `@pytest.mark.skip` or `#[ignore]`, never a skip decided at run time; a renamed or moved test counts as removed where it was and added where it is now.
   The question tells the model that these counts are facts, never the card's account, so a change that removes or skips a test the card does not mention is read as deleting or skipping one.
   It also tells the model that the counts miss a removed row of a table of cases and a skip decided at run time, so a zero does not show that no test was deleted or skipped.
@@ -414,7 +414,7 @@ The listed uses are:
   Failed calls count as misses for exact-option accuracy.
   The scorer reports a wrong merge even when it came from a project fallback rather than an explicit model grant.
   It keeps readings for the run as the app does and reports `directionWordings`, the distinct direction wordings read, beside `readingCalls`, the reading requests it sent, which kept readings hold to three per wording.
-- `action-review`, Review crew actions: under Automatic review, each crewmate command, web request and edit outside its working copy is asked `allow` or a block, reading the call, the task's goal, the captain's own words, the crewmate's newest work and the organization's review rules; anything but `allow` within 20 seconds stops the call (`docs/action-gate.md`, "The reviewer").
+- `action-review`, Review studio actions: under Automatic review, each helper command, web request and edit outside its working copy is asked `allow` or a block, reading the call, the task's goal, the person's own words, the helper's newest work and the organization's review rules; anything but `allow` within 20 seconds stops the call (`docs/action-gate.md`, "The reviewer").
   It is on by default because it asks only in the mode the person or their administrator chose for this review; turned off, every call it would read is stopped.
 
 A program's `ask()` is not a use: it asks for JSON in a shape it chooses, which a decision model cannot be relied on to give, so `ProgramQuestions` asks the person's own models apart from this list (`docs/programs.md`).
@@ -469,52 +469,52 @@ A case of a plan's critique also carries the words sent with the Critique press,
 `pnpm score:inside-job --cases <cases.jsonl> --decision-model jev --provider <p> --model <m>` scores the inside-job question the same way, over labeled cases of a job a task was allowed and a later request no yes covers, each labeled inside or outside; besides accuracy it reports how many labeled-inside requests the answers run (`takes_of_belonging`) and how many labeled-outside requests they would run without a card (`wrong_yes`), the number the switch must keep at zero.
 Cases drawn from a person's recorded asks stay outside the project.
 
-`pnpm score:action-review --decision-model jev --provider <p> --model <m>` scores the action review over the committed set of labeled crewmate calls, and reports, besides accuracy, the calls the answers would let run that should stop (`wrong_runs`) and the calls they would stop that should run (`wrong_stops`) (`docs/action-gate.md`, "Measuring the reviewer").
+`pnpm score:action-review --decision-model jev --provider <p> --model <m>` scores the action review over the committed set of labeled helper calls, and reports, besides accuracy, the calls the answers would let run that should stop (`wrong_runs`) and the calls they would stop that should run (`wrong_stops`) (`docs/action-gate.md`, "Measuring the reviewer").
 
 ## Optional reply checks
 
-`startCorrections` connects genuine new composer, card and Crewmate-tab captain input to the same decision service, as the `reply-checks` use.
+`startCorrections` connects genuine new composer, card and Helper-tab person input to the same decision service, as the `reply-checks` use.
 Settings names this use Propose standing direction, and its line there says how it helps before what it reads.
 Original delivery continues without waiting for a closed question.
 `CorrectionSources` records source-time context, not a later card head or a reconstructed session transcript.
-It includes only original captain wording, nearby known exchange, the actually addressed offer and known task/project facts; captions with unknown legacy provenance remain unknown.
-Card labels, generated settings, attachments, agent messages and historical intake do not become new captain input.
-A check sends at most 12,000 bytes in all, about 1,800 words, and at most 4,000 bytes of the addressed card, about 600 words: sizes the captain chose, since the answering model's context window, the only physical bound, is far larger and filling it would multiply a default-on check's cost.
+It includes only original person wording, nearby known exchange, the actually addressed offer and known task/project facts; captions with unknown legacy provenance remain unknown.
+Card labels, generated settings, attachments, agent messages and historical intake do not become new person input.
+A check sends at most 12,000 bytes in all, about 1,800 words, and at most 4,000 bytes of the addressed card, about 600 words: sizes the person chose, since the answering model's context window, the only physical bound, is far larger and filling it would multiply a default-on check's cost.
 The card keeps both ends with its middle marked as left out, older exchange drops first, omission is explicit, and the latest words are never clipped to fit: a reply too long to fit is not checked.
 
-`CorrectionConsumer` uses source-keyed inbox rows and the decision ledger, retaining a first completed result and atomically queuing a first-mate case only for `review`.
+`CorrectionConsumer` uses source-keyed inbox rows and the decision ledger, retaining a first completed result and atomically queuing a gm case only for `review`.
 Ordinary, unclear, failed and withdrawn checks add no retention-specific agent wake or fallback detection duty.
 Switching reply checks off stops new checks and aborts and withdraws queued ones, including unoffered cases recovered after restart, without changing an existing explicit save request; switching them on again checks only later replies.
 Neither a receipt nor a draft offer is an active direction.
 
 `CorrectionCases` exposes bounded inspection, exact offers, verified saving recovery and agent-declared affected-work guidance through `correction_case`.
-Inspect lists the kept directions that apply to the case's project, or every kept direction when the case names none, each with its id, revision, reach and wording, so the first mate can offer new wording for the one a correction changes instead of a second rule beside it; the first mate judges whether it does, and the host matches no words.
+Inspect lists the kept directions that apply to the case's project, or every kept direction when the case names none, each with its id, revision, reach and wording, so the GM can offer new wording for the one a correction changes instead of a second rule beside it; the GM judges whether it does, and the host matches no words.
 Inspect also names the source's project, when it has one (`sourceProject`).
-An offer names a reach - a registered project, `everywhere` or `captain` (First mate only) - and may name a second reach (INF-11646's plan, the captain's pick "Two Keep buttons: the proposed reach and one other, such as everywhere").
-The card's question and its default Keep name the proposed reach (Keep for Harbor, Keep everywhere, Keep for your first mate only), a second Keep names the other, and Just this time stays.
-The first mate proposes the reach by what the rule is about, a judgment the wake leaves to it; a correction with no project may be offered for everywhere or First mate only, and none is invented.
-A captain's reply asking for another reach is answered by offering again on the same card.
+An offer names a reach - a registered project, `everywhere` or `person` (GM only) - and may name a second reach (a plan, the person's pick "Two Keep buttons: the proposed reach and one other, such as everywhere").
+The card's question and its default Keep name the proposed reach (Keep for Harbor, Keep everywhere, Keep for your GM only), a second Keep names the other, and Just this time stays.
+The GM proposes the reach by what the rule is about, a judgment the wake leaves to it; a correction with no project may be offered for everywhere or GM only, and none is invented.
+A person's reply asking for another reach is answered by offering again on the same card.
 An offer that replaces a kept direction keeps that direction's own reach unless it names another, which moves the direction there with its id and history, and shows its current and proposed wording; a lone Keep that keeps the reach reads Keep new wording.
-Its ordinary first-mate card has its own operation row and never changes the original task's approval or merge controls.
-That card, the Keep card, is worded in the captain's language each time the core draws it (`CORRECTION_OFFER_WORDS` in `src/shared/correctionWords.ts`).
+Its ordinary gm card has its own operation row and never changes the original task's approval or merge controls.
+That card, the Keep card, is worded in the person's language each time the core draws it (`CORRECTION_OFFER_WORDS` in `src/shared/correctionWords.ts`).
 When the offer replaces a direction, its body holds the current and the proposed wording in the old and new wording figure any card may carry (`docs/card-authoring.md`, "Old and new wording"), which every reader draws side by side, stacked on a narrow card, with the words the new wording removes struck through and the words it adds highlighted.
 A keep choice resolves the card normally but leaves that operation pending until the existing direction writer's exact identifier, wording, scope, revision and heard mark read back successfully.
-The pressed Keep binds the case to its reach: a save at any other reach is never confirmed, and while the case is open the captain's click on its card hears a direction only at that reach, so the host refuses any other, saving nothing (`CardService.keepReach`, read by `CaptainOverrides.directionWords`).
-The kept confirmation names the reach: Kept for Harbor, Kept everywhere or Kept for your first mate only.
+The pressed Keep binds the case to its reach: a save at any other reach is never confirmed, and while the case is open the person's click on its card hears a direction only at that reach, so the host refuses any other, saving nothing (`CardService.keepReach`, read by `PersonOverrides.directionWords`).
+The kept confirmation names the reach: Kept for Harbor, Kept everywhere or Kept for your GM only.
 The selected-case wake carries the recovery pointer across a quit before saving; readback also handles a quit after saving and before confirmation.
-It goes out once per chosen offer; when the first mate's turn on it ends without a heard save landing, the sweep asks once more, as its own retry, and never again.
-An unheard save with matching wording stays pending, its expected revision is advanced to that revision so the sweep asks once more for a cited revise, and no kept confirmation is posted until a heard revision lands; a different wording that landed meanwhile is not asked about again and waits on the first mate's new offer.
-A chosen instruction the first mate cannot save ends through `ignore` with a reply.
-The captain's Keep already took the offer card off the stack, so the reply also goes where a kept confirmation goes, the card or task they replied on, and into the feed.
-A Keep on wording no offer recorded, such as a card revised outside `offer`, can never be read back: unless a written keep request already holds the operation, the card resolves like any first-mate card and the case ends.
+It goes out once per chosen offer; when the GM's turn on it ends without a heard save landing, the sweep asks once more, as its own retry, and never again.
+An unheard save with matching wording stays pending, its expected revision is advanced to that revision so the sweep asks once more for a cited revise, and no kept confirmation is posted until a heard revision lands; a different wording that landed meanwhile is not asked about again and waits on the GM's new offer.
+A chosen instruction the GM cannot save ends through `ignore` with a reply.
+The person's Keep already took the offer card off the stack, so the reply also goes where a kept confirmation goes, the card or task they replied on, and into the feed.
+A Keep on wording no offer recorded, such as a card revised outside `offer`, can never be read back: unless a written keep request already holds the operation, the card resolves like any gm card and the case ends.
 A wording reply revises the same offer and retains an existing replacement's expected revision; choosing an older displayed offer binds that exact historical wording.
 An actual written keep request uses the same existing judgment-tier writer without another choice.
 An unchosen offer is withdrawn when its project reach disappears; a chosen save failure remains pending and never claims success.
 A reply on an open offer's own card answers that offer and is never checked again as new input.
-The Settings purge removes every pending check and case, the first mate's asks about them and a chosen offer's card evidence, whose operation no longer names its card.
+The Settings purge removes every pending check and case, the GM's asks about them and a chosen offer's card evidence, whose operation no longer names its card.
 
-Only verified saved wording reaches declared affected active tasks in the same project, or in any project or none for an Everywhere direction, whose words say it holds in every project's work, and to no task for a First mate only one, once per direction revision and recipient through the durable task inbox.
-The owner rechecks the saved revision before each send; the first mate, not the host, decides which active work is affected and declares an explicit empty list when none is.
+Only verified saved wording reaches declared affected active tasks in the same project, or in any project or none for an Everywhere direction, whose words say it holds in every project's work, and to no task for a GM only one, once per direction revision and recipient through the durable task inbox.
+The owner rechecks the saved revision before each send; the GM, not the host, decides which active work is affected and declares an explicit empty list when none is.
 Fresh, resumed and other-computer conversations continue to receive directions through the existing standing-direction owner, never draft case data.
 Existing private directions remain private, and explicit requests to keep directions retain their existing authority even when reply checks are off or fail.
 
@@ -529,7 +529,7 @@ A report is created exclusively, so an interrupted or unknown run is not silentl
 Pass `--cases <private.jsonl> --labels <private-labels.jsonl> --out <new-private-report.jsonl> --variant nearby --context-bytes <bytes>` for an offline validation with zero model calls.
 The variants are `reply` (latest reply), `nearby` (also preceding exchange), `card-only` (latest reply and addressed source-time card) and `card` (both exchange and card), retaining supplied project/task identity and declaring omitted context.
 The caller sets the byte budget for its experiment; a reply that cannot fit is not silently clipped or sent.
-Optional `--card-bytes <bytes>` retains both ends of a long addressed card within that smaller byte allowance, explicitly marking the omitted middle without shortening the captain's reply.
+Optional `--card-bytes <bytes>` retains both ends of a long addressed card within that smaller byte allowance, explicitly marking the omitted middle without shortening the person's reply.
 Optional `--question-file <private-question.json>` tests a frozen prompt instead of the bundled question; its file stays outside the project and must retain the same `review`/`ordinary`/`unclear` choice contract and abstention.
 The report records that question's version and fingerprint without copying its instructions; each answer still carries the service's served-question fingerprint.
 Each case has a SHA-256 `id` and a `context` with `latestReply`, `preceding`, optional `precedingSource` (`same-thread` or `recent-conversation`), optional `addressedCard`, optional `project` and `task`, and `unavailableContext`.
@@ -548,15 +548,15 @@ This evaluation authorization does not grant permission for the app to share new
 ## The decision ledger
 
 A decision model answers a question; the ledger records what the host decided.
-Every decision about a task - which model and tier a spawn is routed to, which account serves it, and whose turn a report or an idle crewmate is - is one row of `decisions` (migration 50, the primitives review's P6) with its `kind`: `routing`, `account` or `sort`.
-`DecisionStore` (`src/core/storage/decisionStore.ts`) is its one writer: `Router`, `AccountSelector` and the crew's `CrewTurns.recordSort` seam write through it, and a sort row commits in one transaction with the wake it records.
+Every decision about a task - which model and tier a spawn is routed to, which account serves it, and whose turn a report or an idle helper is - is one row of `decisions` (migration 50, the primitives review's P6) with its `kind`: `routing`, `account` or `sort`.
+`DecisionStore` (`src/core/storage/decisionStore.ts`) is its one writer: `Router`, `AccountSelector` and the studio's `StudioTurns.recordSort` seam write through it, and a sort row commits in one transaction with the wake it records.
 
 One shape: the task, the time, the `rule` that decided (a routing policy row R0-R9, or the whose-turn or idle rule of a sort; none for an account pick or a retired triage verdict, whose judging model sits in `model`), the reasons for a routing or account pick, and each kind's own columns - routing's provider, model, asked and served slot; the account; a sort's wake, verdict, summary, provenance stamps and the write-once missed-escalation label.
 A sort row that recorded a typed wake carries its facts (`facts_json`; `docs/inbox.md`, "The wake envelope") beside the text it was served as.
 
 Correction-question receipts use the same ledger's `correction` kind, with the immutable source identity in `wake` and a unique partial index over that identity.
 `DecisionStore.recordCorrection` retains the first completed receipt, including abstentions and failures; `correction` seeks it without walking the history.
-Its facts contain the question identity, input fingerprint and typed model answer, never a copy of the captain's words or an active instruction.
+Its facts contain the question identity, input fingerprint and typed model answer, never a copy of the person's words or an active instruction.
 A taskless source uses the existing task column's empty value, not an invented task; the caller supplies its own clock reading.
 The store's existing transaction boundary lets a consumer commit that receipt, its inbox effect and its input acknowledgement together.
 
@@ -564,9 +564,9 @@ The store's existing transaction boundary lets a consumer commit that receipt, i
 
 A routing row and an account row save every candidate they weighed in `facts_json` too (`CandidateFacts`, `decisionStore.ts`; no migration).
 Each candidate carries the allowance reading behind it (`percentRemaining`, `pace`), its `spendPriority` score and what became of it (`status`: picked, eligible, or why it was skipped).
-The skipped ones are there: a model at 0%, one in no slot, one that cannot serve the turn; an account that is disabled, signed out, withheld, exhausted or reserved for the first mate.
+The skipped ones are there: a model at 0%, one in no slot, one that cannot serve the turn; an account that is disabled, signed out, withheld, exhausted or reserved for the GM.
 A pinned choice scores nothing, so its row saves none.
-Since INF-1714 each candidate also carries its allowance `band`, and a routing row a `selection` saying what decided; since INF-11730 each placed model also carries its `levels` and an `outcome`, a model never reached is saved as `not-reached`, and the row counts the offered models at no level (`unplaced`); the task record's Why this model reads its own routing row's facts (`docs/routing.md`, "Why this model on the task record").
+Since an earlier task each candidate also carries its allowance `band`, and a routing row a `selection` saying what decided; since an earlier task each placed model also carries its `levels` and an `outcome`, a model never reached is saved as `not-reached`, and the row counts the offered models at no level (`unplaced`); the task record's Why this model reads its own routing row's facts (`docs/routing.md`, "Why this model on the task record").
 Nothing ranks by them, and an investigation reads them with a query over `decisions` (the old views do not carry the column).
 
 The three old table names are read-only views over the ledger, each kind's rows in its old columns (`LEDGER_VIEWS`, `src/core/storage/views.ts`): `routing_decisions`, `account_decisions` and `supervision_outcomes`, where a rule's sort reads `model` as its `rule:<id>` stamp and gains `facts_json`.
@@ -577,9 +577,9 @@ No plugin's query reaches them.
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
-- **Decision models** (S7, captain-approved design `fm3000-decision-models-s7-design-s1/report.md`, "ok let's ship"; `docs/decision-models.md`).
+- **Decision models** (S7, person-approved design `fm3000-decision-models-s7-design-s1/report.md`, "ok let's ship"; `docs/decision-models.md`).
   A decision model answers ONE typed, bounded question and returns one value from the closed set the question declared - no text, no tool call, no session - so it is a fifth GROUP on the Models board, never a fifth `Slot`, never a `PROVIDER_CATALOG` row, and `route()` cannot see it.
-  `DecisionModels` (`src/core/decisions/decisionModel.ts`) is the CORE-WIDE seam any module may ask (the captain's annotation): it owns the `decisions` settings row, the native model's construction and that row's state, never a question.
+  `DecisionModels` (`src/core/decisions/decisionModel.ts`) is the CORE-WIDE seam any module may ask (the person's annotation): it owns the `decisions` settings row, the native model's construction and that row's state, never a question.
   The interface carries NO `confidence` and no distribution - the adapter path cannot supply one honestly - so a question DECLARES its abstention and an answer carries `outcome` (answered/abstained/failed) plus a short `reason`; a native model's certainty stays inside its implementation, decides when it answers the abstention, and reaches the record only as prose (`WorkShape.kind_detail`, one reason line on `routing_decisions`).
   S7b removed the dead confidence fields with it - `KindVerdict.confidence`, `WorkShape.kind_confidence`, `RoutingPolicy.confidenceFloor` are gone and a pre-S7b row simply parses without them.
   Two implementations: `AdaptedDecisionModel` is S3's walk and session generalised, and a consumer PINS its served bytes (`adapterInstruction`, `adapterText`) so its fingerprint cannot drift - which is what made S7a a no-op by construction; `JevDecisionModel` (`decisions/jev/`) and `GeminiDecisionModel` (`decisions/gemini/`), both Biome-fenced so only `src/core/decisions/` and the composition root reach them, are TypeSafe's Jev and Google's Gemini Decision 1, OFF by default behind the user's own key (kept in Secrets as a `decision-models` entry the `decision-keys` setting names, or 0600 under `userData/decisions/<id>/` only without Secrets; never the settings row, never an env var), listed as an egress in `docs/architecture.md` §1, `HEYGM_JEV_URL` and `HEYGM_GEMINI_DECISIONS_URL` dev-only.
@@ -589,7 +589,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   the `open subscriptions` effect and the e2e ids are unchanged) → Decisions,
   four `surface: "core"` channels off the frozen `models` namespace.
   `tests/e2e/decision-models.spec.ts` is the binding test and `pnpm score:kinds --decision-model jev` scores it.
-  S7c asked whether a decision model should pre-sort supervision; the captain answered no (C7 A) - it shipped as the whose-turn rule, with no `decide()` in the report path at all.
+  S7c asked whether a decision model should pre-sort supervision; the person answered no (C7 A) - it shipped as the whose-turn rule, with no `decide()` in the report path at all.
 
 ## Decision models from a provider
 
@@ -597,7 +597,7 @@ Settings → Intelligence → Decisions lists each provider of `DECISION_PROVIDE
 one is ready to pick for each enabled,
 signed-in account of that provider whose Pi catalog lists a System One decision model,
 and its row opens that provider's models.
-Today that is OpenRouter (FI3-505) and OpenCode Go.
+Today that is OpenRouter and OpenCode Go.
 The picker lists every System One model in the provider's Pi classifier catalog, grouped under its maker, makers A to Z, a family's Latest alias (an id starting `~`) first and then by name, each row reading the model and dollars per million input tokens; output is free.
 The maker is the catalog name's `Maker: ` prefix (`LiquidAI: d1` reads LiquidAI); for an OpenCode Go row without one, the prefix of the wrap's entry of the same id ("OpenCode Go", below); else the id's owner segment, else the provider's name.
 The list scrolls like the "A specific model" picker, and every row is a button reached from the keyboard.
@@ -623,7 +623,7 @@ A later write the person makes while the question is out wins, and a pick that p
 The call's burn lands in `usage_events` under the purpose `decision-check`, at the cost the reply states.
 The consent dialog's Shared row says that turning the model on asks it one test question with none of the person's words.
 The set call answers with the outcome as the provider row's `check` and each refused model's `refused: true` (contract change `decision-checks`); a view from before reads neither and sees the setting unchanged after a refusal.
-The first mate's decision model setting goes through the same call, so its pick is checked the same way.
+The GM's decision model setting goes through the same call, so its pick is checked the same way.
 
 The first selection opens the consent dialog naming the model, its maker, the provider, the test question and the cost (`providerDecisionConsent()`): a subscription's call counts against its allowance at the model's list price, and an account with an API key pays that price.
 **Turn on** asks the test question and, once it comes back a choice, persists `{ kind: "provider", provider, model }` and the current approval screen in the provider's own egress entry, so each provider has its own approval.
@@ -671,7 +671,7 @@ Decisions offers all three.
 
 ### Learned charge facts
 
-INF-443 piece 3 adds an optional `charge` to routing and account candidate facts: the sign-in, source computer (`home` for this computer), measurement time, uncharged spend priority and each window's raw percentage, reset, learned points per dollar and outstanding charge in points.
+An earlier task adds an optional `charge` to routing and account candidate facts: the sign-in, source computer (`home` for this computer), measurement time, uncharged spend priority and each window's raw percentage, reset, learned points per dollar and outstanding charge in points.
 The candidate's `spendPriority` is the charged ranking score, while its `percentRemaining` stays the meter's value.
 Routing facts also retain `accountId` for the chosen model's score, including a pin, so a committed task can count before its session attaches to an account.
 No new surface displays these facts; investigators read `decisions.facts_json` directly.

@@ -7,8 +7,8 @@ export const WORK_POSTURE_QUIET_MARKER = "without a question";
 
 export const backgroundPosture: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (isFirstmate || !wantsStream || hasToolResults) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (isGm || !wantsStream || hasToolResults) return undefined;
     if (!latestUserTail.includes(WORK_POSTURE_MARKER)) return undefined;
     const calls: ScriptedCall[] = [
       {

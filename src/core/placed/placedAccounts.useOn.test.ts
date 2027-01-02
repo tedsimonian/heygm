@@ -6,7 +6,7 @@ import { computerSelectors } from "../../../tests/helpers/accountSelectors";
 import { PlacedAccounts } from "./placedAccounts";
 
 /**
- * The captain's ask, on a computer that runs work: a task starting there
+ * The person's ask, on a computer that runs work: a task starting there
  * binds only an account whose Use on allows its project
  * (docs/subscriptions-tab.md, "Use on"), whatever has more room.
  */

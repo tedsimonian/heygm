@@ -66,7 +66,7 @@ import {
   browserWaitsForUpdate,
   changesOff,
   changesOffWords,
-  firstMatePlace,
+  gmPlace,
   isView,
 } from "../devices/viewWords";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
@@ -77,7 +77,7 @@ import {
   usePagePointAt,
   type WatchedPage,
 } from "./BrowserPointAt";
-import { CrewmateView } from "./CrewmateView";
+import { HelperView } from "./HelperView";
 import { pageQueue } from "./markedPictures";
 import { RecordPaneChrome } from "./RecordPaneChrome";
 import { recordPillToneOf } from "./recordFooter";
@@ -95,20 +95,20 @@ import { usePlacesHome } from "./useAnnotationHome";
  * design skill's `components/cards/TaskBrowser`): the task card's own top -
  * the record's chrome with Hide in its corner, the title and the tabs - then
  * one row of browser chrome, the live page and a foot line, where the
- * captain watches the crewmate drive. A shell-held stack entry like the
+ * person watches the helper drive. A shell-held stack entry like the
  * record.
  *
  * The page is a picture: the host streams the hidden page's own pictures
  * while this view is up, and the view draws the newest on a canvas. The page
  * never enters the app's window, so More's menu may sit over it, and
- * nothing here reaches the page while the captain watches - watching is not
+ * nothing here reaches the page while the person watches - watching is not
  * control. Take control makes it his (docs/task-browser.md, "Taking
  * control"): his pointer, wheel and keys on the picture go to the page as
  * they came, and nothing records them; Return control hands back directly,
  * with a visible sharing notice, a lasting site save choice (docs/task-browser.md,
  * "Signed-in sites") and a tick that hides the page ("Hiding the page").
  * The card's tab strip names each page Browser and its title; picking
- * another page is the captain's while he holds the browser, as navigation is.
+ * another page is the person's while he holds the browser, as navigation is.
  * Maximized, the view gives the page its room: the page lays out afresh at
  * that size, and goes back to its own once the view is restored.
  */
@@ -142,14 +142,14 @@ const pageMaxHeight = (notice: boolean, sharingHeight: number, top: number, line
 /** The row's tint and dot for who holds the browser: his violet, attention's ember, or none. */
 const ROW_TINT: Partial<Record<TaskBrowserDriver, string>> = {
   waiting: "var(--warn-dim)",
-  captain: "var(--captain-dim)",
+  person: "var(--person-dim)",
 };
-const DOT_TONE: Record<TaskBrowserDriver, "busy" | "idle" | "warn" | "captain"> = {
-  crewmate: "busy",
+const DOT_TONE: Record<TaskBrowserDriver, "busy" | "idle" | "warn" | "person"> = {
+  helper: "busy",
   nobody: "idle",
   waiting: "warn",
   taking: "busy",
-  captain: "captain",
+  person: "person",
 };
 
 /** Alt 1, Control 2, Meta 4, Shift 8: the browser protocol's own modifier bits. */
@@ -262,11 +262,11 @@ async function sendInput(taskId: string, input: TaskBrowserInput): Promise<void>
 }
 
 /**
- * The captain's own input on the page while he has control: the pointer,
+ * The person's own input on the page while he has control: the pointer,
  * the wheel and the keys on the picture, at the page's own pixels, sent as
  * they came. Moves go at most once a frame. Nothing here keeps any of it.
  */
-function useCaptainInput(taskId: string, enabled: boolean) {
+function usePersonInput(taskId: string, enabled: boolean) {
   const area = useRef<HTMLDivElement | null>(null);
   const pendingMove = useRef<TaskBrowserInput | null>(null);
   const frame = useRef(0);
@@ -321,7 +321,7 @@ function useCaptainInput(taskId: string, enabled: boolean) {
     node.addEventListener("wheel", onWheel, { passive: false });
     // A paste on the view carries the words on this computer's own
     // clipboard, which the page's computer may not share; the window reads
-    // them only from the paste the captain made (docs/task-browser.md, "Paste").
+    // them only from the paste the person made (docs/task-browser.md, "Paste").
     const onPaste = (event: ClipboardEvent) => {
       const focused = document.activeElement;
       if (!focused || !node.contains(focused)) return;
@@ -434,8 +434,8 @@ function useCaptainInput(taskId: string, enabled: boolean) {
 }
 
 /**
- * The page a request card's open-browser click handed the captain takes the
- * window's focus once it takes the captain's keys, so typing reaches it with
+ * The page a request card's open-browser click handed the person takes the
+ * window's focus once it takes the person's keys, so typing reaches it with
  * no click first (docs/task-browser.md, "Asking for help"). It waits while
  * control passes and the view comes forward, since an entry not yet shown
  * cannot take focus; a press begun since the click decides where focus goes
@@ -716,7 +716,7 @@ export function TaskBrowserView({
   from,
   onDrawn,
   request,
-  crew,
+  studio,
 }: {
   taskId: string;
   /**
@@ -727,21 +727,21 @@ export function TaskBrowserView({
    */
   from?: { cardId: string; session?: string; generation?: number };
   onDrawn: () => void;
-  crew?:
+  studio?:
     | { open: boolean; width: number; onToggle: (open: boolean, byKey: boolean) => void }
     | undefined;
   /**
    * The card docked beside the page, while it is still up
    * (docs/task-browser.md, "The request beside the page" and "A card beside
    * the page"). A request (`handoff`, with the browser it asked about) is
-   * drawn as a column beside that page while the captain holds it, and the
+   * drawn as a column beside that page while the person holds it, and the
    * words left in its field ride Return control; any other card is drawn
    * beside whatever page the task's browser shows.
    */
   request?:
     | {
         cardId: string;
-        /** A request's own browser: it docks only beside that page, while it is the captain's. */
+        /** A request's own browser: it docks only beside that page, while it is the person's. */
         handoff?: { session: string; generation: number };
         /** Open beside the page, else folded to `line` under it (the stage's `requestPlacement`). */
         open: boolean;
@@ -761,15 +761,15 @@ export function TaskBrowserView({
   const [refusal, setRefusal] = useState<string | null>(null);
   const [opening, setOpening] = useState(false);
   const [saveWarning, setSaveWarning] = useState<string | null>(null);
-  /** The rule the captain picked for the shown site, by the site it was picked for. */
+  /** The rule the person picked for the shown site, by the site it was picked for. */
   const [ruleFor, setRuleFor] = useState<{ key: string; automatic: boolean } | null>(null);
-  /** The captain's tick to hide the page from the crewmate at Return control. */
+  /** The person's tick to hide the page from the helper at Return control. */
   const [hidePage, setHidePage] = useState(false);
-  /** Why the address the captain typed did not open, for the line under the row. */
+  /** Why the address the person typed did not open, for the line under the row. */
   const [addressRefusal, setAddressRefusal] = useState<AddressRefusal | null>(null);
-  /** The captain's Take control or Return control is on its way. */
+  /** The person's Take control or Return control is on its way. */
   const [moving, setMoving] = useState<"take" | "return" | null>(null);
-  /** The captain's answer to the page's ask is on its way. */
+  /** The person's answer to the page's ask is on its way. */
   const [answering, setAnswering] = useState<TaskBrowserAskAnswer | null>(null);
   const watch = useWatchedPage(taskId);
   // Point at holds the page's picture still and marks a place on it
@@ -789,14 +789,14 @@ export function TaskBrowserView({
   const [topRef, topHeight] = useTopHeight();
   const [lineRef, lineHeight] = useTopHeight();
   const controlKeys = useCommandKeys("browser.control");
-  // Any window shows the page, wherever the first mate lives, unless the
-  // first mate there is too old to send it (docs/view.md).
+  // Any window shows the page, wherever the GM lives, unless the
+  // GM there is too old to send it (docs/view.md).
   const thisMac = useShellStore((s) => s.thisMac);
   const there = browserWaitsForUpdate(thisMac) ? browserShownThereWords(thisMac) : null;
-  // The words name the computer the first mate lives on, as every other
+  // The words name the computer the GM lives on, as every other
   // sentence on a computer that controls it does (docs/view.md).
-  const place = firstMatePlace(thisMac);
-  // Every control here changes the browser on the first mate's computer:
+  const place = gmPlace(thisMac);
+  // Every control here changes the browser on the GM's computer:
   // while changes are off they are marked off with the reason, as every
   // other card button there is.
   const offWords = changesOff(thisMac) && isView(thisMac) ? changesOffWords(thisMac) : null;
@@ -834,10 +834,10 @@ export function TaskBrowserView({
   const driver: TaskBrowserDriver = detail ? browserDriverOf(detail, fact) : "nobody";
   const helper = useHelperOf(taskId) ?? m.helperNamePlain();
   const who = viewDriverWords(driver, helper);
-  const captain = fact?.state === "open" && driver === "captain";
+  const person = fact?.state === "open" && driver === "person";
   // With Point at on the pointer and the keys mark, and none reaches the page.
-  const takesKeys = captain && offWords === null && !point.on;
-  const input = useCaptainInput(taskId, takesKeys);
+  const takesKeys = person && offWords === null && !point.on;
+  const input = usePersonInput(taskId, takesKeys);
   useHandedOverFocus(taskId, fact, takesKeys, input.ref);
   // A refusal belongs to the state it answered.
   const factState = fact?.state;
@@ -854,10 +854,10 @@ export function TaskBrowserView({
         : null,
     );
   }, [factUrl]);
-  // An address refusal is the captain's own while they hold the page.
+  // An address refusal is the person's own while they hold the page.
   useEffect(() => {
-    if (!captain) setAddressRefusal(null);
-  }, [captain]);
+    if (!person) setAddressRefusal(null);
+  }, [person]);
   const currentSite = fact?.state === "open" ? fact.site : undefined;
   const kept = fact?.state === "open" && fact.kept === true;
   const currentKey = `${fact?.session}:${fact?.generation}:${currentSite}`;
@@ -867,10 +867,10 @@ export function TaskBrowserView({
   // biome-ignore lint/correctness/useExhaustiveDependencies: the page and who holds it are what untick it.
   useEffect(() => {
     setHidePage(false);
-  }, [pageKey, captain]);
+  }, [pageKey, person]);
   // The site's rule on the computer the browser runs on, which its fact
   // carries: a listed site keeps its rule, and a new one starts at Use it
-  // without asking, the captain's chosen default (docs/task-browser.md, "Signed-in sites").
+  // without asking, the person's chosen default (docs/task-browser.md, "Signed-in sites").
   const listed = fact?.state === "open" ? fact.rule : undefined;
   const automatic = ruleFor?.key === currentKey ? ruleFor.automatic : listed !== "ask";
   // The record keeps the card the view came from, so Hide on it returns there too.
@@ -905,7 +905,7 @@ export function TaskBrowserView({
     googleRefused ??
     (standing === "same" ? undefined : STALE_ATTACHMENT_WORDS[standing]);
   // A request docks beside the page it asked about, never beside another,
-  // and only while that page is the captain's; any other card docks beside
+  // and only while that page is the person's; any other card docks beside
   // the page the task's browser shows, whoever drives it.
   const handoff = request?.handoff;
   const docked =
@@ -913,14 +913,14 @@ export function TaskBrowserView({
     fact?.state === "open" &&
     (!handoff ||
       (standing === "same" &&
-        (driver === "captain" || driver === "taking") &&
+        (driver === "person" || driver === "taking") &&
         attachmentStanding(handoff, fact) === "same"))
       ? request
       : undefined;
-  const talk = !docked && fact?.state === "open" && !fact.own ? crew : undefined;
+  const talk = !docked && fact?.state === "open" && !fact.own ? studio : undefined;
   const column = docked ?? talk;
   const folded = column !== undefined && !column.open;
-  // A note on the page leaves from the card beside it, or from the crewmate's
+  // A note on the page leaves from the card beside it, or from the helper's
   // message box: Point at is offered where one of them is there to take it.
   const pointOffered = placesHome && fact?.state === "open" && column !== undefined;
   const noteOwner = docked?.cardId ?? pageQueue(taskId);
@@ -931,8 +931,8 @@ export function TaskBrowserView({
   const noticeFit = useOverflowTitle(noticeWords);
   // Open over http (docs/task-browser.md, "Open over http"): for a typed
   // address whose https did not answer, or the plain-http address the page
-  // the captain holds rests on.
-  const httpUrl = !captain
+  // the person holds rests on.
+  const httpUrl = !person
     ? undefined
     : addressRefusal
       ? addressRefusal.http
@@ -988,7 +988,7 @@ export function TaskBrowserView({
       </div>
     );
   const facts = detail ? taskFactsOf(detail, modelName) : null;
-  // The record's own top, as the Info and Crewmate tabs draw it, so Hide and
+  // The record's own top, as the Info and Helper tabs draw it, so Hide and
   // the size control stay in the card's corner whichever tab is shown. The
   // card's tab strip names each page Browser and its title; picking another
   // page is the controller's, as navigation is.
@@ -1009,7 +1009,7 @@ export function TaskBrowserView({
             shown="browser"
             browser={fact}
             facts={detail ? taskTabFactsOf(detail) : NO_TAB_FACTS}
-            captain={captain}
+            person={person}
             pagesOff={offWords}
           />
         }
@@ -1091,9 +1091,9 @@ export function TaskBrowserView({
     );
   }
 
-  // What the crewmate did last while it drives, or why it asked for him.
+  // What the helper did last while it drives, or why it asked for him.
   const did =
-    driver === "crewmate" ? fact.did : driver === "waiting" ? fact.request?.reason : undefined;
+    driver === "helper" ? fact.did : driver === "waiting" ? fact.request?.reason : undefined;
   const handle =
     fact.session !== undefined && fact.generation !== undefined
       ? { session: fact.session, generation: fact.generation }
@@ -1142,12 +1142,12 @@ export function TaskBrowserView({
   const copyAddress = () => void navigator.clipboard.writeText(fact.url).catch(() => undefined);
   const navigation = (label: string, go: "back" | "forward" | "reload", glyph: React.ReactNode) =>
     // Navigation belongs to whoever has control; watching is not control.
-    captain && offWords !== null ? (
+    person && offWords !== null ? (
       // Its label says why, as a watcher's says who drives.
       <IconButton label={`${label} · ${offWords}`} off style={{ flexShrink: 0 }}>
         {glyph}
       </IconButton>
-    ) : captain ? (
+    ) : person ? (
       <IconButton
         label={label}
         onClick={() => {
@@ -1202,15 +1202,15 @@ export function TaskBrowserView({
     </Button>
   );
   const control =
-    driver === "captain" ? (
-      // A browser his own click opened has no crewmate to hand to: it closes.
+    driver === "person" ? (
+      // A browser his own click opened has no helper to hand to: it closes.
       fact.own ? (
         controlButton(m.cardPageClose(), () => void handOver("return"), "primary", false)
       ) : (
         controlButton(m.cardPageGive(), () => void handOver("return"), "primary", true)
       )
     ) : driver === "taking" ? (
-      // The crewmate's current action finishes first: the place shows that, with no button.
+      // The helper's current action finishes first: the place shows that, with no button.
       <span
         data-browser-taking=""
         style={{
@@ -1234,21 +1234,21 @@ export function TaskBrowserView({
         true,
       )
     );
-  const question = captain && !fact.own;
+  const question = person && !fact.own;
   const sharingHeight = !question
     ? 0
     : CHROME_HEIGHT + QUESTION_LINE_HEIGHT * ((kept ? 1 : 0) + (fact.canHide ? 1 : 0));
-  // What the page asks the captain now, and a passkey or another app it told no to while its site shows.
-  const ask = captain ? fact.ask : undefined;
-  // A dialog the page waits on the captain to answer (docs/task-browser.md, "A page's dialog").
-  const dialog = captain ? fact.dialog : undefined;
-  const told = captain && !ask && fact.told?.site === fact.site ? fact.told : undefined;
+  // What the page asks the person now, and a passkey or another app it told no to while its site shows.
+  const ask = person ? fact.ask : undefined;
+  // A dialog the page waits on the person to answer (docs/task-browser.md, "A page's dialog").
+  const dialog = person ? fact.dialog : undefined;
+  const told = person && !ask && fact.told?.site === fact.site ? fact.told : undefined;
   // A refused call to a program on the browser's computer, while its site is on the page
   // (docs/task-browser.md, "A program on the browser's computer").
-  const reach = captain && !ask && fact.reach?.site === fact.site ? fact.reach : undefined;
+  const reach = person && !ask && fact.reach?.site === fact.site ? fact.reach : undefined;
   const reachAsks = reach !== undefined && !reach.allowed;
   const toldApp =
-    captain && !ask && !told && !reach && fact.toldApp?.site === fact.site
+    person && !ask && !told && !reach && fact.toldApp?.site === fact.site
       ? fact.toldApp
       : undefined;
   const toldLine = told
@@ -1382,7 +1382,7 @@ export function TaskBrowserView({
     <section
       ref={room}
       data-task-browser={taskId}
-      data-browser-state={driver === "crewmate" ? "watching" : driver}
+      data-browser-state={driver === "helper" ? "watching" : driver}
       aria-label={m.cardBrowserSurface()}
       style={SURFACE}
     >
@@ -1437,8 +1437,8 @@ export function TaskBrowserView({
                 site={fact.site}
                 notSecure={fact.blocked === undefined && notSecureAddress(fact.url)}
                 did={did}
-                typable={captain && offWords === null}
-                readOnlyWhy={captain ? (offWords ?? undefined) : who}
+                typable={person && offWords === null}
+                readOnlyWhy={person ? (offWords ?? undefined) : who}
                 page={() => input.ref.current}
                 onRefusal={setAddressRefusal}
               />
@@ -1481,7 +1481,7 @@ export function TaskBrowserView({
                 gap: "var(--space-2)",
                 padding: "0 var(--space-3)",
                 borderBottom: "1px solid var(--line-1)",
-                background: "var(--captain-dim)",
+                background: "var(--person-dim)",
                 fontSize: "var(--text-sm)",
                 color: "var(--fg-1)",
                 flexShrink: 0,
@@ -1590,11 +1590,11 @@ export function TaskBrowserView({
             <div
               ref={input.ref}
               data-browser-page=""
-              data-browser-input={captain && offWords === null && !point.on ? "captain" : undefined}
-              data-browser-off={captain && offWords !== null ? "" : undefined}
-              // Under the captain's control the page takes the keyboard and pointer
+              data-browser-input={person && offWords === null && !point.on ? "person" : undefined}
+              data-browser-off={person && offWords !== null ? "" : undefined}
+              // Under the person's control the page takes the keyboard and pointer
               // as they come, unless changes are off or Point at holds its picture.
-              role={captain && offWords === null && !point.on ? "application" : undefined}
+              role={person && offWords === null && !point.on ? "application" : undefined}
               {...input.handlers}
               style={{
                 // Point at's marks sit over the picture wherever it is drawn.
@@ -1623,7 +1623,7 @@ export function TaskBrowserView({
                 data-browser-canvas=""
                 data-browser-fit={fit ? "fit" : "actual"}
                 aria-label={
-                  captain
+                  person
                     ? offWords
                       ? m.cardBrowserPageYoursOff({ site: fact.site, off: offWords })
                       : m.cardBrowserPageYours({ site: fact.site })
@@ -1653,7 +1653,7 @@ export function TaskBrowserView({
                   point={point}
                   owner={noteOwner}
                   canvas={canvasNode}
-                  shows={captain}
+                  shows={person}
                   openColumn={() => {
                     if (!folded) return;
                     if (docked) docked.onOpen?.();
@@ -1682,7 +1682,7 @@ export function TaskBrowserView({
             >
               {docked?.line ??
                 (talk && (
-                  <CrewmateView taskId={taskId} dock={{ folded: true, onToggle: talk.onToggle }} />
+                  <HelperView taskId={taskId} dock={{ folded: true, onToggle: talk.onToggle }} />
                 ))}
             </div>
           )}
@@ -1720,10 +1720,10 @@ export function TaskBrowserView({
               {m.cardBrowserRecord()}
             </button>
             <span data-browser-sign-ins="" style={{ color: "var(--fg-3)", whiteSpace: "nowrap" }}>
-              · {signInCaption(fact, captain, signInPlace(fact, place), hidePage)}
+              · {signInCaption(fact, person, signInPlace(fact, place), hidePage)}
             </span>
           </div>
-          {(refusal || saveWarning || (captain && offNote)) && (
+          {(refusal || saveWarning || (person && offNote)) && (
             <div
               role="status"
               data-browser-passing=""
@@ -1753,7 +1753,7 @@ export function TaskBrowserView({
             >
               {docked?.column ??
                 (talk && (
-                  <CrewmateView taskId={taskId} dock={{ folded: false, onToggle: talk.onToggle }} />
+                  <HelperView taskId={taskId} dock={{ folded: false, onToggle: talk.onToggle }} />
                 ))}
             </div>
           </aside>

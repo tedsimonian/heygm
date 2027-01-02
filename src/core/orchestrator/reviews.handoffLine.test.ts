@@ -3,20 +3,20 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   reviewTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { condenseActivity } from "../tasks/recordActivity";
-import { outgrownSteerWords } from "./crewFacts";
 import { outgrownFixRule } from "./reportWakes";
 import { outgrownPlanRules } from "./reviewBrief";
 import { reviewHistory } from "./reviewHistory";
+import { outgrownSteerWords } from "./studioFacts";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -29,15 +29,15 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // on the Linux check machine (2.0 s), rounded up (docs/test-cohorts.md).
 vi.setConfig({ testTimeout: 15_000 });
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 // Outside request #357: a change went round review and repair again, and its
 // author could not see from the record why work went on. Its approved plan
 // (part relay-lines) makes each review handoff read on the task's record as
 // one plain sentence, such as "Review round 2 at 7551832 found 8 things to
-// fix; the app sent them to the crewmate.", with the round counted from the
+// fix; the app sent them to the helper.", with the round counted from the
 // verdicts already on the record, while the words served stay in the
-// Crewmate tab.
+// Helper tab.
 const F1 = {
   id: "F1",
   severity: "error" as const,
@@ -59,11 +59,11 @@ describe("a review handoff on the record (#357, relay-lines)", () => {
   it("reads one sentence per handoff, its round counted from the verdicts on the record", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const env = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { supervisor, tasks, repos, workspace, specs } = env;
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
@@ -103,7 +103,7 @@ describe("a review handoff on the record (#357, relay-lines)", () => {
         findings: [F1, F2],
       });
       await tick();
-      // The served handoff stays whole on the steer, which the Crewmate tab reads.
+      // The served handoff stays whole on the steer, which the Helper tab reads.
       expect(served(taskId)).toEqual([expect.stringContaining(F1.text)]);
       expect(handoffRows(taskId).map((row) => row.text)).toEqual([
         `Review round 1 at ${first.slice(0, 7)} found 2 things to fix; the app sent them to the helper.`,
@@ -150,16 +150,16 @@ describe("a review handoff on the record (#357, relay-lines)", () => {
   // across six review rounds and no one was told. Its approved plan (part
   // size-each-round) has the host read the change's lines at each reviewed
   // version, as the merge card counts them, and name them in that round's
-  // handoff, its Activity line and its history entry; the captain's
+  // handoff, its Activity line and its history entry; the person's
   // approval note asks that generated files be counted apart from the rest.
   it("names each round's own lines in its handoff, Activity line and history entry, generated files apart", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, specs } = setup(builder, {
         realWorkspace: true,
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -264,17 +264,17 @@ describe("a review handoff on the record (#357, relay-lines)", () => {
     }
   });
 
-  // #411's plan, part outgrow-guidance, with the captain's choice to
+  // #411's plan, part outgrow-guidance, with the person's choice to
   // disclose its words only once a change has grown since its first
   // reviewed round: a change that has not grown is served none of them.
   it("serves the scope words only once the change grew since its first reviewed round", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, specs } = setup(builder, {
         realWorkspace: true,
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -300,7 +300,7 @@ describe("a review handoff on the record (#357, relay-lines)", () => {
         run("commit", "-m", message);
         return run("rev-parse", "HEAD");
       };
-      const crewLine = () => supervisor.facts.crewStatus(taskId)[0]?.review ?? "";
+      const studioLine = () => supervisor.facts.studioStatus(taskId)[0]?.review ?? "";
       const roundOne = { added: 2, deleted: 0 };
 
       const first = commit("const a = 1;\nconst b = 2;\n", "feat: the meter");
@@ -321,8 +321,8 @@ describe("a review handoff on the record (#357, relay-lines)", () => {
       await tick();
       expect(builder.promptCalls.at(-1)).toContain("Auto-fix findings");
       expect(builder.promptCalls.at(-1)).not.toContain(outgrownFixRule(roundOne));
-      expect(crewLine()).toContain("a change of +2 −0 lines");
-      expect(crewLine()).not.toContain(outgrownSteerWords(roundOne));
+      expect(studioLine()).toContain("a change of +2 −0 lines");
+      expect(studioLine()).not.toContain(outgrownSteerWords(roundOne));
 
       // Round 2's version adds three lines: the change grew since round 1.
       const second = commit(
@@ -338,7 +338,7 @@ describe("a review handoff on the record (#357, relay-lines)", () => {
       });
       await tick();
       expect(builder.promptCalls.at(-1)).toContain(outgrownFixRule(roundOne));
-      expect(crewLine()).toContain(outgrownSteerWords(roundOne));
+      expect(studioLine()).toContain(outgrownSteerWords(roundOne));
     } finally {
       repo.dispose();
     }

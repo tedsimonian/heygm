@@ -4,7 +4,7 @@ import { formatServedLocalTime, localTimeZoneName, timeZoneFact } from "./timeZo
 const JULY = Date.parse("2026-07-01T19:11:00Z");
 const JANUARY = Date.parse("2026-01-15T19:11:00Z");
 
-describe("the captain's time zone as the agents read it (FI3-1006)", () => {
+describe("the person's time zone as the agents read it", () => {
   it("names the zone with the offset in force at that moment, daylight saving included", () => {
     expect(timeZoneFact(JULY, "America/Los_Angeles")).toBe("America/Los_Angeles (UTC-07:00)");
     expect(timeZoneFact(JANUARY, "America/Los_Angeles")).toBe("America/Los_Angeles (UTC-08:00)");

@@ -4,28 +4,28 @@ import { join } from "node:path";
 import { cardNavigationParts } from "@shared/cardParts";
 import type { Card } from "@shared/cards";
 import { describe, expect, it, vi } from "vitest";
+import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   reviewTurn,
   setup,
   tick,
   typedReview,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
-import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
-import type { CrewMachines } from "../placed/crewMachines";
+import type { StudioMachines } from "../placed/studioMachines";
 import { bindTool } from "../session/tools";
-import type { CrewmateSpec } from "./crewSession";
 import { IDLE_NUDGE_TEXT } from "./idleWakes";
 import { REVIEW_NEW_HEAD_NEXT, REVIEWER_IDLE_NEXT, reviewFindingsNext } from "./reportWakes";
 import { renderReviewHistory } from "./reviewHistory";
+import type { HelperSpec } from "./studioSession";
 import { renderWake } from "./wakes";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -34,11 +34,11 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// Session audit finding E: the host delivers routine review work; only decisions wake the first mate.
-const received = (crew: ReturnType<typeof fakeCrewmate>) =>
-  [...crew.promptCalls, ...vi.mocked(crew.steer).mock.calls.map(([text]) => text)].join("\n");
+// Session audit finding E: the host delivers routine review work; only decisions wake the GM.
+const received = (studio: ReturnType<typeof fakeHelper>) =>
+  [...studio.promptCalls, ...vi.mocked(studio.steer).mock.calls.map(([text]) => text)].join("\n");
 
 describe("the reviewed tier (delivery rigor phase 2)", () => {
   const BUILDER_REPORT =
@@ -64,12 +64,12 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
   it("the served text of every review verdict wake (the typed envelope, P3)", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
-      const reviewer2 = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
+      const reviewer2 = fakeHelper();
       const env = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer, reviewer2],
+        helpers: [reviewer, reviewer2],
       });
       const { supervisor, tasks, repos, ops, workspace, specs } = env;
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
@@ -91,26 +91,26 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       await tick();
       const before = ops.length;
       await reportTurn(reviewer, reviewId, "Standing by for the new head, nothing to say yet.");
-      (specs[1] as CrewmateSpec).onCard?.({
+      (specs[1] as HelperSpec).onCard?.({
         title: "A finding to look at",
         body: "<p>One finding.</p>",
         actions: [],
       });
       await tick();
-      await supervisor.steer.steerCrewmate(reviewId, "review again");
+      await supervisor.steer.steerHelper(reviewId, "review again");
       await tick();
       await reviewTurn({ tasks, specs }, reviewer, 1, reviewId, "The test is racy.", {
         code: "findings",
         findings: [RACY],
         risk: { level: "medium", why: "one line moves." },
       });
-      await supervisor.steer.steerCrewmate(reviewId, "review again");
+      await supervisor.steer.steerHelper(reviewId, "review again");
       await tick();
       await reviewTurn({ tasks, specs }, reviewer, 1, reviewId, "no access to the branch", {
         code: "blocked",
       });
       vi.mocked(workspace.branchHead).mockResolvedValue(HEAD);
-      await supervisor.steer.steerCrewmate(reviewId, "review again");
+      await supervisor.steer.steerHelper(reviewId, "review again");
       await tick();
       seedDelivery(tasks, builderId, {
         liveValidation: noSurfaceProof(tasks.get(reviewId)!.delivery!.headSha!, reviewId),
@@ -132,8 +132,8 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(received(builder)).toContain("F1 error src/meter.test.ts:12 racy - auto-fix");
       expect(received(builder)).toContain("The review passed. Follow your brief's delivery");
       expect(ops.slice(before)).toEqual([
-        `[fm-op] helper 2 reported on review task ${reviewId} "Review: Fix the meter test" - the review of task ${builderId} "Fix the meter test" - with no typed review record, so no verdict was recorded: Standing by for the new head, nothing to say yet. ${REVIEWER_IDLE_NEXT}`,
-        `[fm-op] helper 2 reported on review task ${reviewId} "Review: Fix the meter test" - the review of task ${builderId} "Fix the meter test" - with verdict blocked: no access to the branch\n${renderReviewHistory([{ kind: "round", at: 0, review: reviewKey ?? "", verdict: "findings", head: HEAD, findings: ["F1 error src/meter.test.ts:12 racy - auto-fix"] }])}\n Its card on the user's screen: card-${reviewId}-1 (note) "A finding to look at". ${reviewFindingsNext()}`,
+        `[gm-op] helper 2 reported on review task ${reviewId} "Review: Fix the meter test" - the review of task ${builderId} "Fix the meter test" - with no typed review record, so no verdict was recorded: Standing by for the new head, nothing to say yet. ${REVIEWER_IDLE_NEXT}`,
+        `[gm-op] helper 2 reported on review task ${reviewId} "Review: Fix the meter test" - the review of task ${builderId} "Fix the meter test" - with verdict blocked: no access to the branch\n${renderReviewHistory([{ kind: "round", at: 0, review: reviewKey ?? "", verdict: "findings", head: HEAD, findings: ["F1 error src/meter.test.ts:12 racy - auto-fix"] }])}\n Its card on the user's screen: card-${reviewId}-1 (note) "A finding to look at". ${reviewFindingsNext()}`,
       ]);
       // The builder changes its code after the pass, so the pass no longer covers it.
       vi.mocked(workspace.reviewChangeReading).mockImplementation(async (_dir, sha) =>
@@ -170,7 +170,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  // INF-2672, the captain's direction A: "review the code first, prove once,
+  // The person's direction A: "review the code first, prove once,
   // and the reviewer reads that proof once".
   it.each(["local-only", "direct-pr"] as const)(
     "a code pass preserves proof order and nudges a stopped proof builder (%s, F2/F3/F7)",
@@ -181,13 +181,13 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       }).trim();
       let now = Date.now();
       try {
-        const builder = fakeCrewmate();
-        const reviewer = fakeCrewmate();
-        const reviewer2 = fakeCrewmate();
+        const builder = fakeHelper();
+        const reviewer = fakeHelper();
+        const reviewer2 = fakeHelper();
         const env = setup(builder, {
           now: () => now,
           routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-          crewmates: [reviewer, reviewer2],
+          helpers: [reviewer, reviewer2],
         });
         const { supervisor, tasks, repos, ops, workspace, specs } = env;
         const { repo: view } = await repos.setup({
@@ -282,11 +282,11 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       try {
         const git = (...args: string[]) =>
           execFileSync("git", ["-C", repo.dir, ...args], { encoding: "utf8" }).trim();
-        const builder = fakeCrewmate();
-        const reviewer = fakeCrewmate();
+        const builder = fakeHelper();
+        const reviewer = fakeHelper();
         const { supervisor, tasks, repos, ops, workspace, specs, sorts } = setup(builder, {
           routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-          crewmates: [reviewer],
+          helpers: [reviewer],
         });
         const { repo: view } = await repos.setup({
           kind: "adopt",
@@ -358,7 +358,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
             .split("\n")
             .filter((line) => line.startsWith("Host handoff from"));
         expect(returns()).toHaveLength(1);
-        // F4: extra declared work may wake the first mate, but never asks it to
+        // F4: extra declared work may wake the GM, but never asks it to
         // repeat the re-review the host just delivered.
         if (withResult) {
           expect(sorts.at(-1)?.rule).not.toBe("review-reread");
@@ -373,19 +373,19 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         const dispute = "I dispute F1: the committed repair is unchanged and needs a decision.";
         await reportTurn(builder, taskId, dispute);
         await tick();
-        // INF-9867: an unchanged dispute after findings is the builder's answer,
+        // An unchanged dispute after findings is the builder's answer,
         // returned to the reviewer once per verdict at the same version, and
-        // with nothing else declared it wakes no first mate.
+        // with nothing else declared it wakes no GM.
         expect(returns()).toHaveLength(2);
         expect(received(reviewer)).toContain(dispute);
         expect(ops.slice(beforeDispute)).toEqual([]);
-        // INF-8303 finding 1: a progress report naming a check-back while the
+        // A progress report naming a check-back while the
         // findings stand is the builder's own next look, so it wakes no one;
-        // the same report through needs_firstmate still reaches the first mate.
+        // the same report through needs_gm still reaches the GM.
         const beforeCheckBack = ops.length;
         const builderTurn = async (text: string) => {
           const turns = builder.promptCalls.length;
-          await supervisor.steer.steerCrewmate(taskId, text);
+          await supervisor.steer.steerHelper(taskId, text);
           await vi.waitFor(() => expect(builder.promptCalls).toHaveLength(turns + 1));
         };
         await builderTurn("Run the repair's tests again.");
@@ -399,11 +399,11 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         await builderTurn("Say what F1 asks of this task.");
         specs[0]?.onReport?.("F1 asks for a change outside this task.", undefined, {
           checkBack: { minutes: 20, waitingFor: "the repair's tests" },
-          needsFirstmate: ask,
+          needsGm: ask,
         });
         await reportTurn(builder, taskId, "F1 asks for a change outside this task.");
         expect(ops.slice(beforeCheckBack)).toContainEqual(expect.stringContaining(ask));
-        expect(sorts.at(-1)?.rule).toBe("needs-firstmate");
+        expect(sorts.at(-1)?.rule).toBe("needs-gm");
         console.info(
           "Direct review handoff:",
           JSON.stringify({
@@ -421,7 +421,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         const beforeDecision = ops.length;
         await specs[1]?.onReport?.("The review needs a decision before publishing.", undefined, {
           validation: typedReview(tasks, reviewId, { code: "clear" }),
-          needsFirstmate: "Choose whether the new requirement belongs in this change",
+          needsGm: "Choose whether the new requirement belongs in this change",
         });
         await reportTurn(reviewer, reviewId, "The review needs a decision before publishing.");
         expect(ops.slice(beforeDecision)).toEqual([
@@ -434,11 +434,11 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       }
     },
   );
-  // INF-5142: on Nov 19 a builder on the Mac mini reported its fix while the
+  // On Nov 19 a builder on the Mac mini reported its fix while the
   // connection to that computer was cut; the read of its version for the
-  // reviewer failed and the first mate had to recover the handoff. The
-  // captain's words: "it shouldn't have required any user intervention".
-  it("returns a fix whose builder's computer went mid-read once it is back, and tells the first mate only when it goes twice", async () => {
+  // reviewer failed and the GM had to recover the handoff. The
+  // person's words: "it shouldn't have required any user intervention".
+  it("returns a fix whose builder's computer went mid-read once it is back, and tells the GM only when it goes twice", async () => {
     const repo = gitRepo();
     try {
       const MINI = "875ece86-3e09-4c54-a108-15fafad9b31b";
@@ -469,7 +469,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
           }
           return { headSha: reading.head, changedFiles: ["src/meter.test.ts"] };
         },
-        prepare: async () => ({ cwd: repo.dir, branch: "fm/review" }),
+        prepare: async () => ({ cwd: repo.dir, branch: "heygm/review" }),
         bringBranchHome: async () => undefined,
         signInsOf: async () => null,
         served: async () => undefined,
@@ -478,12 +478,12 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         cutOffOf: () => undefined,
         servingAccount: () => undefined,
         takesCheckDeclarations: () => true,
-      } as unknown as CrewMachines;
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      } as unknown as StudioMachines;
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, ops, workspace, specs } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
         machines,
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
@@ -518,11 +518,11 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
           .timeline(builderId)
           .filter((event) => event.text.includes("went out of reach while the fix was read"));
 
-      // The connection goes as the fix is read: nothing for the first mate, and the fix waits.
+      // The connection goes as the fix is read: nothing for the GM, and the fix waits.
       const before = ops.length;
       reading.drops = 1;
       reading.head = FIXED;
-      await supervisor.steer.steerCrewmate(builderId, "Repair F1.");
+      await supervisor.steer.steerHelper(builderId, "Repair F1.");
       await tick();
       await reportTurn(builder, builderId, "Committed the flush repair for F1.");
       await tick();
@@ -542,7 +542,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       expect(tasks.get(reviewId)?.delivery?.headSha).toBe(FIXED);
       expect(ops.slice(before)).toEqual([]);
 
-      // Lost again on its retry: the first mate hears once, with the computer and the point.
+      // Lost again on its retry: the GM hears once, with the computer and the point.
       await reviewTurn({ tasks, specs }, reviewer, 1, reviewId, "F1 still needs a repair.", {
         code: "findings",
         findings: [RACY],
@@ -550,7 +550,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       const beforeTwice = ops.length;
       reading.drops = 2;
       reading.head = SECOND;
-      await supervisor.steer.steerCrewmate(builderId, "Repair F1 again.");
+      await supervisor.steer.steerHelper(builderId, "Repair F1 again.");
       await tick();
       await reportTurn(builder, builderId, "Committed a second flush repair.");
       await tick();
@@ -572,17 +572,17 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
     }
   });
 
-  // docs/routing.md: a review spawned behind the first mate's answer wakes it
-  // with `asked` only when it started on another model than the one named (INF-5123).
-  it("tells the first mate a review named a model for started on another (INF-5123)", async () => {
+  // docs/routing.md: a review spawned behind the GM's answer wakes it
+  // with `asked` only when it started on another model than the one named.
+  it("tells the GM a review named a model for started on another", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
+      const builder = fakeHelper();
       // Routing chose the named model; the reviewer's session opened on another.
-      const reviewer = fakeCrewmate({ model: { provider: "openai-codex", id: "gpt-5.4" } });
+      const reviewer = fakeHelper({ model: { provider: "openai-codex", id: "gpt-5.4" } });
       const { supervisor, tasks, repos, workspace, ops } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -601,7 +601,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         intent: intentOf("review it on gpt"),
         shape: { review_of: taskId, override_model_id: "gpt-5.5" },
       });
-      expect(review.crewmate).toBe("starting");
+      expect(review.helper).toBe("starting");
       await review.started;
       expect(tasks.get(review.taskId)?.model).toBe("openai-codex/gpt-5.4");
       expect(ops.filter((line) => line.includes(`task ${review.taskId} `))).toEqual([
@@ -623,14 +623,14 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
 describe("a review of plan-built work", () => {
   const HEAD = "0123456789abcdef0123456789abcdef01234567";
 
-  it("serves the plan approval note in the plan section and Decided so far (INF-8032)", async () => {
+  it("serves the plan approval note in the plan section and Decided so far", async () => {
     const repo = gitRepo();
     try {
-      const planner = fakeCrewmate();
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const planner = fakeHelper();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const h = setup(planner, {
-        crewmates: [builder, reviewer],
+        helpers: [builder, reviewer],
         classifier: {
           classify: async (input) =>
             input.title.startsWith("Plan")
@@ -648,9 +648,9 @@ describe("a review of plan-built work", () => {
         repoId: view.id,
       });
       await tick();
-      await bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec).run({
+      await bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec).run({
         title: "Plan: type a price for each custom model",
-        body: '<p>Editing a name or price never re-runs the check.</p><fieldset data-inf-options-only><legend>Review</legend><label><input type="radio" name="careful" value="part-1" data-inf-recommended> Part 1</label></fieldset>',
+        body: '<p>Editing a name or price never re-runs the check.</p><fieldset data-gm-options-only><legend>Review</legend><label><input type="radio" name="careful" value="part-1" data-gm-recommended> Part 1</label></fieldset>',
         actions: [
           { id: "build", label: "Approve and build", default: true },
           { id: "defer", label: "Save and defer" },
@@ -687,7 +687,7 @@ describe("a review of plan-built work", () => {
         shape: { basis: plan?.key ?? planId, rigor_ask: "reviewed" },
       });
       await tick();
-      await bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec).run({
+      await bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec).run({
         title: "Display decimal precision",
         body: "<p>Display prices to two decimal places.</p>",
         actions: [
@@ -754,10 +754,10 @@ describe("a review of plan-built work", () => {
   it("sends the builder a fix the reviewer settled after its first record at that head", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, workspace, specs } = setup(builder, {
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -813,7 +813,7 @@ describe("a review of plan-built work", () => {
       // #2120: F1 already went to the builder at this head, so a record
       // keeping it is refused, and the settled record leaves it out.
       await expect(
-        (specs[1] as CrewmateSpec).onReport?.("The plan settles F2.", undefined, {
+        (specs[1] as HelperSpec).onReport?.("The plan settles F2.", undefined, {
           validation: typedReview(tasks, reviewId, {
             code: "findings",
             findings: [zero, ...settled],

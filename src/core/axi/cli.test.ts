@@ -1,8 +1,8 @@
 import { decode } from "@toon-format/toon";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { CREWMATE_LOAD_LINE, CREWMATE_STOPS_LINE } from "../pi/piResources";
-import { CREWMATE_SECRETS_LINE } from "../secrets/commandWords";
+import { HELPER_LOAD_LINE, HELPER_STOPS_LINE } from "../pi/piResources";
+import { HELPER_SECRETS_LINE } from "../secrets/commandWords";
 import { taskStopsCommand } from "../tasks/taskStops";
 import { parseAxiArguments, runTaskAxiCli, type TaskAxiCli } from "./cli";
 import { loadAxi } from "./loadCommands";
@@ -134,8 +134,8 @@ describe("the isolated task AXI runtime", () => {
     });
   });
 
-  // INF-9559 piece E (captain approved): heygm-stops-axi help carries the
-  // keep-a-job rules verbatim alongside its existing description, and CREWMATE_STOPS_LINE points to it.
+  // An earlier task (person approved): heygm-stops-axi help carries the
+  // keep-a-job rules verbatim alongside its existing description, and HELPER_STOPS_LINE points to it.
   it("carries the moved keep-a-job sentences verbatim in stops command help", async () => {
     const movedSentences = [
       "A job the user's words ask to keep running after the task, such as a scheduled backup, is theirs, not scaffolding: register no stop for it.",
@@ -173,14 +173,14 @@ describe("the isolated task AXI runtime", () => {
         "A merge or an answer leaves it running; a discard, cancel or failure runs its remove once, after the stops.",
       );
     }
-    expect(CREWMATE_STOPS_LINE).toContain("`heygm-stops-axi keep --help`");
+    expect(HELPER_STOPS_LINE).toContain("`heygm-stops-axi keep --help`");
     for (const sentence of movedSentences) {
-      expect(CREWMATE_STOPS_LINE).not.toContain(sentence);
+      expect(HELPER_STOPS_LINE).not.toContain(sentence);
     }
   });
 
-  // INF-9559 piece E (captain approved): heygm-secrets-axi help carries the
-  // ask, place and --how details verbatim alongside its existing description, and CREWMATE_SECRETS_LINE points to it.
+  // An earlier task (person approved): heygm-secrets-axi help carries the
+  // ask, place and --how details verbatim alongside its existing description, and HELPER_SECRETS_LINE points to it.
   it("carries the moved secrets ask, place and --how sentences verbatim in secrets command help", async () => {
     const movedSentences = [
       "When the work needs a secret the user has not kept, run `ask` with a short name and your reason, or `--replace` with the reference of one that stopped working: HeyGM draws its own field for the user, and you hear once which reference was kept, never the value.",
@@ -214,15 +214,15 @@ describe("the isolated task AXI runtime", () => {
         "Ask the user to keep a secret, by name and reason, never a value: HeyGM draws its own field for them.",
       );
     }
-    expect(CREWMATE_SECRETS_LINE).toContain("`heygm-secrets-axi ask --help`");
+    expect(HELPER_SECRETS_LINE).toContain("`heygm-secrets-axi ask --help`");
     for (const sentence of movedSentences) {
-      expect(CREWMATE_SECRETS_LINE).not.toContain(sentence);
+      expect(HELPER_SECRETS_LINE).not.toContain(sentence);
     }
   });
 
-  // INF-16143 finding 2 (captain chose to build it): a crewmate asked the captain to make a token
+  // An earlier task (person chose to build it): a helper asked the person to make a token
   // it could make itself, so both the ask and the bring help send such a value to bring from a generator.
-  it("tells the crew in secrets ask and bring help to keep a value it can make with bring from a generator", async () => {
+  it("tells the studio in secrets ask and bring help to keep a value it can make with bring from a generator", async () => {
     const tool = secretsAxi("1.0.0", async () => {
       throw new Error("help must not connect");
     });
@@ -249,7 +249,7 @@ describe("the isolated task AXI runtime", () => {
   });
 
   // The load command's top-level help holds how a declared run waits and what stays reserved, and
-  // CREWMATE_LOAD_LINE names that help (docs/orchestrator-contract.md, "How a trim works"). It is the
+  // HELPER_LOAD_LINE names that help (docs/orchestrator-contract.md, "How a trim works"). It is the
   // top-level help because the launcher sends `run --help` to the native wrapper's usage.
   it("says in load command help how a declared run waits and what stays reserved", async () => {
     const tool = loadAxi("1.0.0", async () => {
@@ -275,12 +275,12 @@ describe("the isolated task AXI runtime", () => {
     expect(run).toContain(
       "Processors stay reserved until a complete reading covers verified launch, then measured load counts instead; memory growth stays reserved until the group exits.",
     );
-    expect(CREWMATE_LOAD_LINE).toContain(
+    expect(HELPER_LOAD_LINE).toContain(
       "`heygm-load-axi --help` says how a run waits and what stays reserved.",
     );
-    expect(CREWMATE_LOAD_LINE).not.toContain("measured processor load");
+    expect(HELPER_LOAD_LINE).not.toContain("measured processor load");
     // #2120's approved plan: a restart ends a waiting run's wrapper, and its place waits for it.
-    expect(CREWMATE_LOAD_LINE).toContain(
+    expect(HELPER_LOAD_LINE).toContain(
       "An app restart ends a waiting run but keeps its place: run the same command with the same processors and memory again, and it rejoins where it was.",
     );
   });
@@ -324,7 +324,7 @@ describe("the isolated task AXI runtime", () => {
     });
   });
 
-  // INF-10718 finding 6: crewmates ran `heygm-stops-axi list` 51 times
+  // Helpers ran `heygm-stops-axi list` 51 times
   // and 49 were refused with only "Run `--help`". An unknown command names the
   // real commands, the closest one and what the bare command shows; `list`
   // answers as the bare command does, as `heygm-secrets-axi list` does.

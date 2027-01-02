@@ -41,7 +41,7 @@ export function SpendLine({
       {onAddPrices && unpricedModels?.length ? (
         <>
           {" · "}
-          <button type="button" className="fm-custom-link fm-spend-link" onClick={onAddPrices}>
+          <button type="button" className="gm-custom-link gm-spend-link" onClick={onAddPrices}>
             {m.settingsSpendAddPrices()}
           </button>
         </>

@@ -8,13 +8,13 @@ import { earlierAllow } from "../../../tests/helpers/earlierDecision";
 import { fixture, INPUT } from "../../../tests/helpers/settingsHome";
 import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
 
-// Intent: INF-15946's plan, part 1, from the captain's ask for "a setting that
+// Intent: A plan, part 1, from the person's ask for "a setting that
 // makes a secret never ask the user for approval (always allow for any usage
 // from within heygm). this is often useful for non-critical api keys
 // that's well protected by usage caps etc on the provider side". Each kept
 // secret is at Asks you or Always allowed; Always allowed is turned on in
 // Settings or with Add secret under fresh confirmation, outranks an Ask,
-// lets a run start where it is with no card, is named in the crew's answers
+// lets a run start where it is with no card, is named in the studio's answers
 // and the history, and stops applying while the administrator's policy turns
 // it off. Custody and confirmation are disposable stand-ins; `/bin/sh` and the
 // scripts are real.
@@ -76,7 +76,7 @@ async function saveAsk(f: ReturnType<typeof fixture>) {
 }
 
 describe("a secret set to Always allowed", () => {
-  it("is turned on from its row under fresh confirmation, then any run uses it in place with no card, and the crew hears why", async () => {
+  it("is turned on from its row under fresh confirmation, then any run uses it in place with no card, and the studio hears why", async () => {
     const f = fixture();
     await f.settings.put(KEY);
     const w = await folder(f);
@@ -114,7 +114,7 @@ describe("a secret set to Always allowed", () => {
     });
   });
 
-  // Intent: INF-17677's candidate 21, which the captain took with its cost
+  // Intent: An earlier task's candidate 21, which the person took with its cost
   // named, "You read the risk of Always allowed after pressing it, in the
   // confirmation": the page no longer warns under Asks you, so the row's
   // question states the whole risk before the system confirms.
@@ -151,7 +151,7 @@ describe("a secret set to Always allowed", () => {
     expect((await f.settings.view()).alwaysAllowed ?? []).toEqual([]);
   });
 
-  // The served rule and the crew's answer say "every key is Always allowed":
+  // The served rule and the studio's answer say "every key is Always allowed":
   // a run whose other key only a decision saved earlier covers is no such run.
   it("is not named as why a run is allowed when another key it names is allowed only by a decision saved earlier", async () => {
     const f = fixture();

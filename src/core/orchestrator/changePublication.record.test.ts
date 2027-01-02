@@ -17,18 +17,18 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 // The review record at the end of a published story (docs/forge.md, "No-mistakes' attestation").
 describe("the review record at the end of a published story", () => {
-  // INF-1793, the captain: "it's my intended design to have heygm's careful rigor be counted
-  // as no-mistakes in those PR enforcements". Since INF-1876 the records decide, not the care's
+  // The person: "it's my intended design to have heygm's careful rigor be counted
+  // as no-mistakes in those PR enforcements". Since an earlier task the records decide, not the care's
   // name: a passed review and accepted live proof at the version write the lines at any care.
-  // INF-7476, the captain's answer A: "Only where the project's checks read it, with no new
-  // setting"; a crewmate asks for it where a failed check kept outside those files reads it.
+  // The person's answer A: "Only where the project's checks read it, with no new
+  // setting"; a helper asks for it where a failed check kept outside those files reads it.
   it.each([
     ["reviewed", true, undefined, true],
     ["standard", true, undefined, true],
     ["reviewed", false, undefined, false],
     ["reviewed", false, true, true],
   ] as const)(
-    "INF-1793: a %s story, checks naming the record %s and a helper's ask %s, carries no-mistakes' attestation: %s",
+    "HGM-1793: a %s story, checks naming the record %s and a helper's ask %s, carries no-mistakes' attestation: %s",
     async (rigor, checksRead, record, carried) => {
       const at = await saved();
       at.tasks.placement.setDevice("ab12cd34", null);

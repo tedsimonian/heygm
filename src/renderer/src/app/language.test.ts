@@ -8,7 +8,7 @@ import { COMPUTER_LOCALE_ATTRIBUTE } from "@shared/i18n/languages";
 import { afterEach, describe, expect, it } from "vitest";
 import { documentLanguage, followLanguage } from "./language";
 
-// The approved plan (INF-3674): a window speaks the language its preload
+// The approved plan: a window speaks the language its preload
 // marked on the document. The page's module script runs while the document
 // is `interactive`, before DOMContentLoaded, when the preload's mark has not
 // landed yet, so a window read then spoke English whatever the mark said.
@@ -48,7 +48,7 @@ describe("the window's language", () => {
   });
 });
 
-// The approved plan (INF-3674): the window follows the captain's choice in
+// The approved plan: the window follows the person's choice in
 // Settings, and the computer's language while there is none, live.
 describe("following the language choice", () => {
   afterEach(() => {
@@ -68,7 +68,7 @@ describe("following the language choice", () => {
     return { doc, attributes };
   };
 
-  // The captain's answer to the review of the first languages (INF-3850):
+  // The person's answer to the review of the first languages:
   // English stays the default and only a choice switches the language; in
   // English, dates and times take the computer's own locale, named outright.
   it("speaks the choice, marks lang and dir, and returns to English with the computer's date forms", async () => {

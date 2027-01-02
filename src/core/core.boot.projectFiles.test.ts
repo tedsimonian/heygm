@@ -103,7 +103,7 @@ describe("a merge card on a change to the project's own files, open at a restart
       taskId: "t-triage",
       title: "Add the triage rule",
       meta: "the app",
-      body: '<p>The triage rule is ready to merge.</p><div class="inf-facts" data-facts></div>',
+      body: '<p>The triage rule is ready to merge.</p><div class="gm-facts" data-facts></div>',
       actions: [
         {
           id: "merge",
@@ -115,7 +115,7 @@ describe("a merge card on a change to the project's own files, open at a restart
     });
     const filesLine = (cards: readonly Card[]) => {
       const body = cards.find((card) => card.id === "card-merge-triage")?.body ?? "";
-      const line = body.match(/<div class="inf-foot-files" data-project-files>(.*?)<\/div>/)?.[1];
+      const line = body.match(/<div class="gm-foot-files" data-project-files>(.*?)<\/div>/)?.[1];
       return [...(line ?? "").matchAll(/<p [^>]*>([^<]*)<\/p>/g)].map((each) => each[1]);
     };
     const shown = () => earlier.services.supervisor.cards.snapshot();
@@ -127,7 +127,7 @@ describe("a merge card on a change to the project's own files, open at a restart
 
     const next = await startCore(fakeHost(userDataDir).host);
     core = next;
-    expect(filesLine(await next.dispatch("inf:cards:list", []))).toEqual([
+    expect(filesLine(await next.dispatch("gm:cards:list", []))).toEqual([
       englishOf(said("projectFilesMergePrompt", { rule: "Nightly sweep" })),
       englishOf(said("projectFilesMergeAdd", { rule: "triage" })),
     ]);
@@ -135,7 +135,7 @@ describe("a merge card on a change to the project's own files, open at a restart
 });
 
 /**
- * INF-14675's approved plan, parts 1 and 2, and INF-8221's: the card that adds
+ * An approved plan, parts 1 and 2, and an earlier task's: the card that adds
  * a folder, and the one that moves its repository to another project, say what
  * the folder's own `.heygm/` files bring. Each card's own tests hold its
  * words over counts they are handed; this holds that the booted core counts a
@@ -169,10 +169,10 @@ describe("a folder whose own files bring a rule, a runbook and a panel", () => {
         id: "release",
         name: "Release",
         description: "How a release of the tide tables goes out.",
-        firstmate: "firstmate.md",
-        firstmateWhen: "Before planning a release.",
+        gm: "gm.md",
+        gmWhen: "Before planning a release.",
       }),
-      ".heygm/runbooks/release/firstmate.md": "Plan each release with its notes first.\n",
+      ".heygm/runbooks/release/gm.md": "Plan each release with its notes first.\n",
       ".heygm/panels/deploys/manifest.json": JSON.stringify({
         title: "Deploys",
         placement: { x: "left", y: "top" },
@@ -220,7 +220,7 @@ describe("a folder whose own files bring a rule, a runbook and a panel", () => {
     await projectChanges.request(
       "project-move",
       { repoIds: [repo.id], project: project.key },
-      { kind: "firstmate", wake: "other" },
+      { kind: "gm", wake: "other" },
     );
     expect(
       missing(`card-project-change-project-move-${project.id}`, [

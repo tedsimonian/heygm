@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-1926, the captain's pick of the desktop's summary in a sheet: the phone says each task's facts in the desktop's
+/// The person's pick of the desktop's summary in a sheet: the phone says each task's facts in the desktop's
 /// words. scripts/generate-phone-scene.ts records `taskFactsOf` and the summary's line for rows in each state it reads.
 struct PhoneTaskFactsTests {
     private struct Fixture: Decodable { let now: Double; let modelNames: [String: String]; let cases: [Case] }
@@ -26,10 +26,10 @@ struct PhoneTaskFactsTests {
         let now: Now?; let plan: PhoneTask.Plan?
         let model: String?; let tier: String?; let reasoningWords: String?; let reason: String?
         let delivery: Delivery?
-        /// The record's Priority word, null at normal (INF-10593); the summary draws it in its second row.
+        /// The record's Priority word, null at normal; the summary draws it in its second row.
         let priority: String?
         let nowAge: String?; let planAge: String?; let checksWords: String?; let checksAgo: String?
-        /// INF-2528, the captain's direction B: the summary's footer says the checks as one state with its time.
+        /// The person's direction B: the summary's footer says the checks as one state with its time.
         let checksStateWords: String?
         let planWords: PlanWords?; let planDots: [PlanDot]?
 
@@ -67,19 +67,19 @@ struct PhoneTaskFactsTests {
         return try JSONDecoder().decode(Fixture.self, from: Data(contentsOf: url))
     }
 
-    // INF-8452: the captain's answer "Show it under Working, marked first mate, Start off". The row's short state and its
-    // group say Working for a task handed to the first mate; one only assigned waits in the backlog for Start. Either
-    // row's dim word is the Mac's `wordOf`: first mate.
-    @Test func aTaskHandedToTheFirstMateReadsWorking() throws {
+    // The person's answer "Show it under Working, marked GM, Start off". The row's short state and its
+    // group say Working for a task handed to the GM; one only assigned waits in the backlog for Start. Either
+    // row's dim word is the Mac's `wordOf`: GM.
+    @Test func aTaskHandedToTheGmReadsWorking() throws {
         let cases = try fixture().cases
-        let handed = try #require(cases.first { $0.name == "handed to the first mate" }).row
-        #expect(handed.state == "Working · With your first mate")
+        let handed = try #require(cases.first { $0.name == "handed to the GM" }).row
+        #expect(handed.state == "Working · With your GM")
         #expect(handed.group == .working)
-        #expect(PhoneTaskList.word(handed) == "first mate")
-        let assigned = try #require(cases.first { $0.name == "assigned to the first mate" }).row
+        #expect(PhoneTaskList.word(handed) == "GM")
+        let assigned = try #require(cases.first { $0.name == "assigned to the GM" }).row
         #expect(assigned.state == "Backlog")
         #expect(assigned.group == .backlog)
-        #expect(PhoneTaskList.word(assigned) == "first mate")
+        #expect(PhoneTaskList.word(assigned) == "GM")
     }
 
     @Test func saysEachTaskAsTheDesktopSummaryDoes() throws {

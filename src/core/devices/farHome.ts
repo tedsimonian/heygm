@@ -2,10 +2,10 @@ import { CONNECTION_PORT } from "@shared/connection";
 import { type CopyForm, type FarSystem, LINUX_APP_FILE } from "./farSystems";
 
 /**
- * The shell that sets a first mate up on another computer over SSH, from
+ * The shell that sets a GM up on another computer over SSH, from
  * the welcome screen's Another computer (docs/first-launch.md, "Setting it
  * up from here"): the copy kept where this account keeps its
- * apps, then the copy's own `start-at-boot`, which starts a first mate
+ * apps, then the copy's own `start-at-boot`, which starts a GM
  * there with the record that account already has, or a fresh one. Each
  * script is fixed and names no value: values are quoted words after it.
  */
@@ -114,7 +114,7 @@ export const FIREWALL = [
 ];
 
 /**
- * Starts a first mate there with the program at `$1` (the kept app, or the
+ * Starts a GM there with the program at `$1` (the kept app, or the
  * Ubuntu package's program): first what the welcome screen says of that
  * computer - a private address, its firewall, and on a Mac whether this
  * account is logged in, since its agent starts only in a logged-in session
@@ -159,14 +159,14 @@ const ADD_KEYS = [
   'chmod 600 "$1/.ssh/authorized_keys"',
 ].join("\n");
 
-/** The account a root sign-in makes there for the first mate. */
+/** The account a root sign-in makes there for the GM. */
 export const HOME_ACCOUNT = "heygm";
 
 /**
  * What root runs once the person agreed to make an account there: an
  * ordinary account named `$1` with a home folder, the keys root's own SSH
- * lets in added to its own, owned by it alone, and linger on so its first
- * mate runs before anyone logs in. An account of that name already there
+ * lets in added to its own, owned by it alone, and linger on so its
+ * GM runs before anyone logs in. An account of that name already there
  * is kept, and only the keys it lacks are added. Says
  * `heygm:account=<name>` once it can sign in. Exit 6: no keys to carry;
  * exit 7: the account has no home folder.
@@ -185,7 +185,7 @@ export const MAKE_ACCOUNT = [
   'id -u "$U" >/dev/null 2>&1 || useradd -m -s /bin/sh "$U"',
   'H="$(getent passwd "$U" | cut -d: -f6)"',
   '{ [ -n "$H" ] && [ "$H" != / ] && [ -d "$H" ]; } || exit 7',
-  `su -s /bin/sh "$U" -c '${ADD_KEYS}' firstmate "$H" < "$HOME/.ssh/authorized_keys"`,
+  `su -s /bin/sh "$U" -c '${ADD_KEYS}' gm "$H" < "$HOME/.ssh/authorized_keys"`,
   'loginctl enable-linger "$U" 2>/dev/null || true',
   "printf 'heygm:account=%s\\n' \"$U\"",
 ].join("\n");
@@ -196,9 +196,9 @@ export type HomeStarted = {
   boot: number | null;
   /** It has an address on a local or private network. */
   private: boolean;
-  /** A Mac where this account is not logged in: its first mate starts at its next login. */
+  /** A Mac where this account is not logged in: its GM starts at its next login. */
   waitsForLogin: boolean;
-  /** A Linux account that does not linger: its first mate stops when it logs out. */
+  /** A Linux account that does not linger: its GM stops when it logs out. */
   lingerOff: boolean;
   firewall?: "ufw" | "firewalld" | "nixos";
 };

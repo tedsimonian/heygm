@@ -27,7 +27,7 @@ const devBundlePackageJson = () =>
   JSON.stringify({ name: "heygm", version: "0.1.1", heygmBuildFlavor: "dev" });
 
 describe("chooseUserDataDir", () => {
-  // The captain's ask on INF-5635's plan: pnpm dev opens the person's own saved data.
+  // The person's ask on a plan: pnpm dev opens the person's own saved data.
   it("opens the person's own folder, the release's, on an unpackaged run", () => {
     expect(chooseUserDataDir(input())).toEqual({
       kind: "flavor",
@@ -40,9 +40,9 @@ describe("chooseUserDataDir", () => {
     expect(
       chooseUserDataDir(input({ packaged: true, readAppPackageJson: devBundlePackageJson })),
     ).toEqual({ kind: "flavor", flavor: "dev", dir: `${appData}/heygm-dev` });
-    // Stamped under Firstmate 3000's older key, it is still the dev bundle.
+    // Stamped under GM 3000's older key, it is still the dev bundle.
     const older = () =>
-      JSON.stringify({ name: "firstmate-3000", version: "0.1.1", fm3000BuildFlavor: "dev" });
+      JSON.stringify({ name: "gm-3000", version: "0.1.1", fm3000BuildFlavor: "dev" });
     expect(chooseUserDataDir(input({ packaged: true, readAppPackageJson: older }))).toMatchObject({
       flavor: "dev",
     });
@@ -101,20 +101,18 @@ describe("chooseUserDataDir", () => {
     ).toEqual({ kind: "switch" });
   });
 
-  it("opens Firstmate 3000's own folder when a run from source stands in its spelling", () => {
-    const spelling = folderSpellingFor({ packaged: false, env: { FM3000_FOLDER_SPELLING: "fm" } });
+  it("opens GM 3000's own folder when a run from source stands in its spelling", () => {
+    const spelling = folderSpellingFor({ packaged: false, env: { FM3000_FOLDER_SPELLING: "gm" } });
     expect(chooseUserDataDir(input({ spelling }))).toEqual({
       kind: "flavor",
       flavor: "release",
-      dir: `${appData}/firstmate-3000`,
+      dir: `${appData}/gm-3000`,
     });
   });
 
   it("never lets a packaged build stand in another spelling's folders", () => {
-    expect(folderSpellingFor({ packaged: true, env: { HEYGM_FOLDER_SPELLING: "fm" } })).toBe("inf");
-    expect(folderSpellingFor({ packaged: false, env: { FM3000_FOLDER_SPELLING: "x" } })).toBe(
-      "inf",
-    );
+    expect(folderSpellingFor({ packaged: true, env: { HEYGM_FOLDER_SPELLING: "gm" } })).toBe("gm");
+    expect(folderSpellingFor({ packaged: false, env: { FM3000_FOLDER_SPELLING: "x" } })).toBe("gm");
   });
 });
 
@@ -159,7 +157,7 @@ describe("sourceRunIsolated", () => {
   it("reads a named data folder, work folder, switch or test folder as isolated", () => {
     for (const env of [
       { HEYGM_USER_DATA_DIR: "/tmp/scratch" },
-      { HEYGM_HELPER_DATA_DIR: "/tmp/work" },
+      { HEYGM_WORK_MODE_DATA_DIR: "/tmp/work" },
     ])
       expect(sourceRunIsolated({ env, hasUserDataDirSwitch: false })).toBe(true);
     expect(sourceRunIsolated({ env: {}, hasUserDataDirSwitch: true })).toBe(true);

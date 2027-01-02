@@ -39,7 +39,7 @@ import {
 
 /**
  * A card made almost full screen and given back (design skill ResponseCard,
- * "Maximize"; FI3-1133's approved plan, extent A): the size control beside
+ * "Maximize"; an approved plan, extent A): the size control beside
  * Close, or Maximize or restore card in command search, gives the shown card
  * the window below its top bar, with the main message aside and the open
  * side panels beside it while it keeps a Full card's width (#362); Restore, or an Escape nothing in the card used, gives it back the
@@ -54,8 +54,8 @@ const PARTS = 24;
 function card(id: string, title: string, priority: number): Card {
   return {
     id,
-    author: "firstmate",
-    meta: "firstmate",
+    author: "gm",
+    meta: "gm",
     priority,
     title,
     body:
@@ -63,7 +63,7 @@ function card(id: string, title: string, priority: number): Card {
       `<fieldset><legend>Which plan should ship?</legend>` +
       `<label><input type="radio" name="plan" value="one"> Ship Tuesday</label>` +
       `<label><input type="radio" name="plan" value="two"> Wait a week</label>` +
-      `<label><input type="radio" name="plan" value="else" data-inf-write-in> Something else</label>` +
+      `<label><input type="radio" name="plan" value="else" data-gm-write-in> Something else</label>` +
       Array.from(
         { length: PARTS },
         (_, n) =>
@@ -139,8 +139,8 @@ test("a card maximizes into the window and comes back with its page, answers, re
     const store = new CardStore(db);
     store.upsert(card("card-read", READ, 30));
     store.upsert(card("card-threaded", THREADED, 20));
-    store.appendMessage({ cardId: "card-threaded", who: "captain", text: "Keep them together." });
-    store.appendMessage({ cardId: "card-threaded", who: "firstmate", text: "Kept beside it." });
+    store.appendMessage({ cardId: "card-threaded", who: "person", text: "Keep them together." });
+    store.appendMessage({ cardId: "card-threaded", who: "gm", text: "Kept beside it." });
   } finally {
     db.close();
   }
@@ -200,13 +200,13 @@ test("a card maximizes into the window and comes back with its page, answers, re
     });
 
     await test.step("Tab and Shift+Tab go round the card and its pager", async () => {
-      // INF-1879 places the one minus after Maximize, retaining the whole focus round.
+      // An earlier task places the one minus after Maximize, retaining the whole focus round.
       await pressKey(sizeControl(page, PUT_ASIDE_LABEL), "Shift+Tab");
       await expect(sizeControl(page, RESTORE_LABEL)).toBeFocused();
-      // The card's ⋯ menu, holding Find in this card and Share, stands just before Maximize (INF-15064).
+      // The card's ⋯ menu, holding Find in this card and Share, stands just before Maximize.
       await page.keyboard.press("Shift+Tab");
       await expect(sizeControl(page, CARD_MENU_LABEL)).toBeFocused();
-      // Point at leads a replyable card's head, before the menu (INF-9039).
+      // Point at leads a replyable card's head, before the menu.
       await page.keyboard.press("Shift+Tab");
       await expect(sizeControl(page, POINT_AT)).toBeFocused();
       await page.keyboard.press("Shift+Tab");
@@ -466,9 +466,9 @@ test("a task's record, a past card and the task board maximize too, and Escape r
 });
 
 test("under Vim keys, Escape on a maximized card goes to the card and stops there, and Maximize or restore card gives the size back", async () => {
-  // INF-4176: under a preset with plain keys, an Escape from the card's
+  // Under a preset with plain keys, an Escape from the card's
   // size control, a footer button or its reply restored a maximized card,
-  // while one from its body only went to the card. The captain's rule: Esc
+  // while one from its body only went to the card. The person's rule: Esc
   // goes to the card and stops there; Ctrl+W O or Restore gives the size back.
   test.setTimeout(150_000);
   const userDataDir = scratchDir("heygm-card-maximize-vim-");
@@ -500,17 +500,17 @@ test("under Vim keys, Escape on a maximized card goes to the card and stops ther
     });
 
     await test.step("j moves the cursor and the view follows, and an Escape hides it while staying maximized", async () => {
-      // INF-9440 (vim-default): j shows and moves the cursor, and the view follows at its edge.
+      // An earlier task (vim-default): j shows and moves the cursor, and the view follows at its edge.
       const frame = cardBody(page, READ);
       await pressWindowKey(app, "j");
-      await expect(frame.locator("[data-inf-cursor]")).toBeVisible();
+      await expect(frame.locator("[data-gm-cursor]")).toBeVisible();
       await expect(page.locator('[data-visual-keys="cursor"]')).toBeVisible();
       const top = await cardScroller(page).evaluate((e) => e.scrollTop);
       // G jumps the cursor to the end of the long body so the view follows it down.
       await pressWindowKey(app, "G", ["shift"]);
       await expect.poll(() => cardScroller(page).evaluate((e) => e.scrollTop)).toBeGreaterThan(top);
       await pressWindowKey(app, "Escape");
-      await expect(frame.locator("[data-inf-cursor]")).toHaveCount(0);
+      await expect(frame.locator("[data-gm-cursor]")).toHaveCount(0);
       await expect(shownEntry(page)).toBeFocused();
       await maximized();
     });
@@ -554,7 +554,7 @@ test("under Vim keys, Escape on a maximized card goes to the card and stops ther
 });
 
 test("a maximized card whose body overflows by a few pixels stays inside the window", async () => {
-  // INF-6510: a body that still scrolls a little once the card is maximized
+  // A body that still scrolls a little once the card is maximized
   // left the stage's shell at its unmaximized height plus that little, while
   // the card's surface filled the room a maximized card has; the stage centred
   // the short shell, so the surface hung past the window's foot with its

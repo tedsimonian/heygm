@@ -1,7 +1,7 @@
 import { resultRefusal } from "../tasks/taskResult";
 
 /**
- * A program's ask(prompt, schema) (INF-799 piece 2, docs/programs.md):
+ * A program's ask(prompt, schema) (docs/programs.md):
  * one tool-less typed read through the decision models' one-question
  * session. The answer is JSON the host checks against the schema; one that
  * does not parse or fit is asked once more with why, then the call answers

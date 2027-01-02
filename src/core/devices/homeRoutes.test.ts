@@ -17,7 +17,7 @@ import { HOME_ADDRESSES_FILE, JoinedHome } from "./joinedHome";
 import { DevicePairing } from "./pairing";
 
 /**
- * INF-4207 piece 1, "Find the home on any route": a Mac's window and a
+ * "Find the home on any route": a Mac's window and a
  * computer that runs work keep every address the home offers, refreshed on
  * each connection, fall back to the home's announcement on the local network,
  * and check every route against the home's key (docs/devices.md, "Finding the
@@ -39,7 +39,7 @@ afterEach(async () => {
  */
 async function home(dir = join(scratchDir("heygm-routes-home-"), "devices")) {
   const dispatch = (async (channel) => {
-    if (channel === "inf:app:healthcheck")
+    if (channel === "gm:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -180,7 +180,7 @@ describe("a device finds its home on any route it keeps or hears, and only with 
     // The welcome offered the home's own address: kept after the one that answered.
     await until(() => device.kept().also.includes(homeAt));
     expect(device.kept()).toEqual({ at: old.at, also: [homeAt] });
-    // The captain's pick on the review: the other addresses sit beside the grant, so a
+    // The person's pick on the review: the other addresses sit beside the grant, so a
     // version that knows no `also` still reads the grant's own file as it was.
     expect(device.saved()).toEqual({
       grant: grant,
@@ -210,8 +210,8 @@ describe("a device finds its home on any route it keeps or hears, and only with 
     await until(device.inReach);
     expect(device.kept()).toEqual({ at: homeAt, also: [] });
 
-    // The captain keeps a copy on Mac Studio after this device connected: its
-    // hello says where a first mate there would answer, and the home tells
+    // The person keeps a copy on Mac Studio after this device connected: its
+    // hello says where a GM there would answer, and the home tells
     // every device now rather than at their next welcome.
     const studio = await anotherComputer();
     copies = [[studio.at]];
@@ -229,7 +229,7 @@ describe("a device finds its home on any route it keeps or hears, and only with 
     const device = follow(grant);
     await until(device.inReach);
 
-    // The home is gone, and this computer's first mate took over on the same
+    // The home is gone, and this computer's GM took over on the same
     // record at another address, as home 2.
     await first.stop();
     await until(() => !device.inReach());

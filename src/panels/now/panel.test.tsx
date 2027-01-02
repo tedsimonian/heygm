@@ -7,7 +7,7 @@ import { Group } from "./panel";
 function task(overrides: Partial<PanelTaskRow> = {}): PanelTaskRow {
   return {
     id: "t1",
-    key: "FI3-12",
+    key: "PI3-12",
     projectId: "proj-r1",
     parentId: null,
     kind: "work",
@@ -37,9 +37,9 @@ function task(overrides: Partial<PanelTaskRow> = {}): PanelTaskRow {
 function board(): PanelTaskBoard {
   const project: PanelProject = {
     id: "proj-r1",
-    key: "FI3",
-    name: "firstmate-3000",
-    repo: { name: "firstmate-3000" },
+    key: "PI3",
+    name: "gm-3000",
+    repo: { name: "gm-3000" },
     archived: false,
     counts: { needsYou: 0, waitingOnYou: 0, open: 1, active: 0, doneRecent: 0 },
   };
@@ -75,7 +75,7 @@ function expandChevron(html: string): string {
 describe("the earlier group", () => {
   const earlierTask = task({
     id: "t9",
-    key: "FI3-81",
+    key: "PI3-81",
     title: "Investigate idle answer-task cleanup",
     status: "done",
     closedAt: 5,
@@ -95,14 +95,14 @@ describe("the earlier group", () => {
     // The status is in the name too: the keyboard and a screen reader get
     // what the pointer reads in the row's tooltip.
     expect(html).toContain(
-      'aria-label="FI3-81 · Investigate idle answer-task cleanup · firstmate-3000 · Done"',
+      'aria-label="PI3-81 · Investigate idle answer-task cleanup · gm-3000 · Done"',
     );
     expect(html).toContain("data-now-dot");
     expect(html).toContain('data-now-status="done"');
   });
 });
 
-describe("a row lit by a rest elsewhere in the window (INF-237)", () => {
+describe("a row lit by a rest elsewhere in the window", () => {
   it("marks only the lit task's row, as the view hands it", () => {
     expect(group("backlog", true, task(), "t1")).toContain("data-now-lit");
     expect(group("backlog", true, task(), "t2")).not.toContain("data-now-lit");
@@ -120,7 +120,7 @@ describe("a group that opens and closes", () => {
   });
 });
 
-// INF-3750's option B: a collapsed Done counts the rows a board read without
+// A collapsed Done counts the rows a board read without
 // its closed rows left out beside the ones it holds.
 describe("a Done group whose closed rows were left out", () => {
   it("counts them with its own rows", () => {
@@ -142,9 +142,9 @@ describe("a Done group whose closed rows were left out", () => {
 });
 
 /**
- * A row's pin (INF-3127) is the task's: a minimized card with no task
+ * A row's pin is the task's: a minimized card with no task
  * behind it lists among the tasks, but the app has no task to pin there,
- * so its row carries no pin (review of INF-3138).
+ * so its row carries no pin (review of an earlier task).
  */
 describe("a row's pin", () => {
   const pinned = (row: PanelTaskRow) =>
@@ -172,19 +172,19 @@ describe("a row's pin", () => {
   });
 });
 
-// INF-6803's plan, with the captain's choice 1b: grouped by tag, a task
+// A plan, with the person's choice 1b: grouped by tag, a task
 // waiting on you lists in its tag group, and a folded group keeps it listed
 // under the bar with the brighter title Waiting on you gives it.
 describe("a folded tag group", () => {
   it("lists only its rows waiting on you, each with the waiting row's title", () => {
-    const waiting = task({ id: "tw", key: "FI3-30", waitingCardId: "card-w" });
+    const waiting = task({ id: "tw", key: "PI3-30", waitingCardId: "card-w" });
     const html = renderToStaticMarkup(
       <Group
         group="tag:tag-b"
         label="bug"
         rows={[
           { task: waiting, group: "waiting", depth: 0 },
-          { task: task({ id: "tb", key: "FI3-31" }), group: "backlog", depth: 0 },
+          { task: task({ id: "tb", key: "PI3-31" }), group: "backlog", depth: 0 },
         ]}
         board={board()}
         open={false}
@@ -201,7 +201,7 @@ describe("a folded tag group", () => {
   });
 });
 
-// INF-11097's plan: a priority group's heading is the level's mark beside
+// A plan: a priority group's heading is the level's mark beside
 // its word, normal with no mark, as a normal row has none; folded, it says
 // its count and still lists its rows waiting on you.
 describe("a priority group's heading", () => {
@@ -212,11 +212,11 @@ describe("a priority group's heading", () => {
         label={label}
         rows={[
           {
-            task: task({ id: "pw", key: "FI3-40", waitingCardId: "card-p" }),
+            task: task({ id: "pw", key: "PI3-40", waitingCardId: "card-p" }),
             group: "waiting",
             depth: 0,
           },
-          { task: task({ id: "pq", key: "FI3-41" }), group: "queued", depth: 0 },
+          { task: task({ id: "pq", key: "PI3-41" }), group: "queued", depth: 0 },
         ]}
         board={board()}
         open={false}

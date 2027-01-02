@@ -75,7 +75,7 @@ export function Age({
 
 /**
  * The checks' state word with how long they have run or took, by the
- * host's own times (INF-587): `running for 15m`, `passed in 14m`. When the
+ * host's own times: `running for 15m`, `passed in 14m`. When the
  * first check started and when the app last read them show on rest, as an
  * age's exact time does.
  */
@@ -167,8 +167,8 @@ function Cell({
 }
 
 /**
- * The word the plan is labelled with on every surface (the captain's pick,
- * FI3-734), in English for the tests; the surfaces call the message when
+ * The word the plan is labelled with on every surface (the person's pick,
+ * an earlier task), in English for the tests; the surfaces call the message when
  * they draw.
  */
 export const PLAN_LABEL = m.uiTaskFactsProgress();
@@ -280,7 +280,7 @@ function PlanShort({ node }: { node: PlanNode }) {
 }
 
 /**
- * The plan on the line (the crew summary): one dot per item with its short
+ * The plan on the line (the studio summary): one dot per item with its short
  * label under it, the line filled in behind the finished dots. Past
  * `PLAN_FOLD_PAST` items the finished ones fold into one counted dot; a line
  * that still holds more than eight staggers its labels above and below, and
@@ -403,7 +403,7 @@ export function hasFactStrip(facts: TaskFacts): boolean {
 }
 
 /**
- * The task record's row of facts (INF-2261, the captain's pick: "At the end
+ * The task record's row of facts (the person's pick: "At the end
  * of the Info body, under a hairline, scrolling with it"): one cell per fact,
  * each an uppercase micro label over a one-line value (a check-read refusal
  * wraps within its cell), the cells wrapping whole. The hover preview's row
@@ -425,7 +425,7 @@ export function TaskFactStrip({
 }: {
   facts: TaskFacts;
   /**
-   * Show Why this model under the cells (INF-1714): the full task record
+   * Show Why this model under the cells: the full task record
    * only, never a summary someone points at.
    */
   why?: boolean;
@@ -559,7 +559,7 @@ export function RecordCell({
   ...data
 }: {
   label: string;
-  /** Dim mono, as Use reads (INF-2261, the captain's pick: "A Use cell beside Runs on, dim mono"). */
+  /** Dim mono, as Use reads (the person's pick: "A Use cell beside Runs on, dim mono"). */
   dim?: boolean;
   children: ReactNode;
 } & Record<`data-${string}`, string>) {
@@ -576,10 +576,10 @@ export function RecordCell({
 }
 
 /**
- * The hover preview's footer (INF-2528, the captain's direction B): one row
+ * The hover preview's footer (the person's direction B): one row
  * that never wraps - the model, then its Difficulty badge, then the change
  * with its checks as one state and its time (`#813 running for 11m`). A
- * pull request's number and the checks' time are never cut (INF-17251); what
+ * pull request's number and the checks' time are never cut; what
  * gives way, and in which order, is taskFacts.css's `.cells.summary`. A
  * priority other than normal and a review's verdict take a second row, the
  * record's Priority word first. Reasoning, the footnote, the check counts, a
@@ -674,7 +674,7 @@ function readBefore(measuredAt: number, at: number): string {
 }
 
 /**
- * Why this model (INF-1714; INF-11730, the captain's drawing A): a native
+ * Why this model (the person's drawing A): a native
  * disclosure under the fact strip that draws the three steps that chose the
  * model - the kind of work, the level it asked for, then the model - in one
  * row, each with one line on why. The model step holds the chosen model's
@@ -946,7 +946,7 @@ export function NowWords({
  * "Shared task facts"): the task, Now, Progress, the task's own browser,
  * then the fact strip - the model, its intelligence and reasoning, the
  * change, its checks and a review, and the footnote - in that order. The
- * crew summary and the task record both draw them from one projection
+ * studio summary and the task record both draw them from one projection
  * (`taskFactsOf`), so one task reads the same values on both. The record
  * leads with its relations and its goal (`lead`), names its project, and
  * draws its row of facts itself after the Use cell joins it (`omitStrip`).
@@ -971,21 +971,21 @@ export function TaskFactRows({
   facts: TaskFacts;
   /**
    * Rows drawn first, in the same label column: on the record the task's
-   * relations as keys, then its goal with the captain's words folded under
-   * it (INF-2261); on a program's summary its parts (INF-1037).
+   * relations as keys, then its goal with the person's words folded under
+   * it; on a program's summary its parts.
    */
   lead?: ReactNode;
   withTask?: boolean;
   /**
    * The Tasks row's project name, with where another computer runs the task
    * ("website · on Mac mini"), on the summary under Task; on the record the
-   * project's name, under the goal (INF-2261).
+   * project's name, under the goal.
    */
   project?: string;
   /** Rows the record draws after the project: its Tags row (docs/task-tags.md). */
   afterProject?: ReactNode;
   /**
-   * How the plan is drawn (FI3-734): `dots` on the summary, `list` on the
+   * How the plan is drawn: `dots` on the summary, `list` on the
    * record; absent, the plan is not drawn.
    */
   planView?: "dots" | "list";
@@ -993,12 +993,12 @@ export function TaskFactRows({
   omitStrip?: boolean;
   /**
    * How much of the strip to draw: every cell (`full`), or the hover
-   * preview's one footer row (`summary`, INF-2528).
+   * preview's one footer row (`summary`).
    */
   strip?: "full" | "summary";
   /**
-   * The record lists every pull request of a task with more than one
-   * (INF-2490); the summary, like the task row, names only the current one.
+   * The record lists every pull request of a task with more than one;
+   * the summary, like the task row, names only the current one.
    */
   pullRequests?: boolean;
   /**
@@ -1013,7 +1013,7 @@ export function TaskFactRows({
    */
   onOpenBrowser?: () => void;
   /**
-   * How the record draws Now's words, its task keys linked (FI3-1271);
+   * How the record draws Now's words, its task keys linked;
    * without it - the summary, which never takes the pointer - they are text.
    */
   nowWords?: (text: string) => ReactNode;
@@ -1028,7 +1028,7 @@ export function TaskFactRows({
   const current = plan ? planCounts(plan.items).current : null;
   return (
     <div
-      className="fm-task-facts"
+      className="gm-task-facts"
       data-task-facts=""
       data-held-label={planView && m.uiTaskFactsProgress()}
     >

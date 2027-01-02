@@ -8,11 +8,11 @@ import { PIECE_BYTES, rewrite } from "../integrations/outsideDataFiles";
 import { type LegacyCalls, type ScrubRule, scrubText } from "./outsideDataScrub";
 
 /**
- * INF-952: "Google-derived content is not kept indefinitely", and the
- * captain's answer that a due passage is replaced with a note while the
+ * "Google-derived content is not kept indefinitely", and the
+ * person's answer that a due passage is replaced with a note while the
  * conversation stays ("Yes, replace the passage and keep the
  * conversation"). Each case is a line as Pi or the Claude client saves it,
- * holding a Gmail answer as INF-951's fence hands it to an agent.
+ * holding a Gmail answer as an earlier task's fence hands it to an agent.
  */
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -33,7 +33,7 @@ async function scrubLines(
   options: { at: number; legacy?: readonly LegacyCalls[] },
   by: ScrubRule = rule,
 ) {
-  const file = join(scratchDir("fm-scrub-"), "2026-09-20T16-05-00-000Z_01a09ddd.jsonl");
+  const file = join(scratchDir("gm-scrub-"), "2026-09-20T16-05-00-000Z_01a09ddd.jsonl");
   writeFileSync(file, content);
   utimesSync(file, new Date(options.at), new Date(options.at));
   const replaced = await rewrite(file, by, options.legacy ?? []);
@@ -58,7 +58,7 @@ function fence(at: number, value = "6b1f0c9e2a4d7385") {
   return { label: "google-data", value, at };
 }
 
-/** A crewmate's Pi session: its shell call to the integrations command, and the result. */
+/** A helper's Pi session: its shell call to the integrations command, and the result. */
 function piCall(id: string, command: string, at: number) {
   return JSON.stringify({
     type: "message",
@@ -220,7 +220,7 @@ describe("replacing words from outside in a saved record", () => {
     expect(done).toEqual({ value: NOTE, replaced: 1 });
   });
 
-  it("replaces a rule's fenced event summary in the first mate's own words, keeping the list's line", () => {
+  it("replaces a rule's fenced event summary in the GM's own words, keeping the list's line", () => {
     const summary = fenced(
       "From Lena Ortiz <lena@ortiz-studio.com>: Invoice 2214 for the October shoot",
       fence(READ),
@@ -314,7 +314,7 @@ describe("replacing words from outside in a saved record", () => {
   describe("words read before the fence existed", () => {
     const legacy = [{ label: "google-data", names: ["google"] }];
 
-    it("go whole from a crewmate's call to Google, and a call to another integration stays", async () => {
+    it("go whole from a helper's call to Google, and a call to another integration stays", async () => {
       const lines = [
         claudeCall("toolu_01", CALL, READ),
         claudeResult("toolu_01", MESSAGE, READ),
@@ -351,7 +351,7 @@ describe("replacing words from outside in a saved record", () => {
       expect(JSON.parse(out[2] ?? "").toolUseResult.stdout).toBe(NOTE);
     });
 
-    it("go whole from the first mate's use_integration call, dated by the result's line", async () => {
+    it("go whole from the GM's use_integration call, dated by the result's line", async () => {
       const call = JSON.stringify({
         type: "message",
         id: "a1",

@@ -2,8 +2,8 @@ import HeyGMKit
 import SwiftUI
 import UIKit
 
-/// INF-1208's direction C, the captain's pick "Pages: one panel per page, the record in its place, the one-row bar". On
-/// an open iPhone Duo the fold is the seam between two pages: one holds a panel, Tasks, Activity or the captain's own
+/// The person's pick "Pages: one panel per page, the record in its place, the one-row bar". On
+/// an open iPhone Duo the fold is the seam between two pages: one holds a panel, Tasks, Activity or the person's own
 /// panels, and the other Home. Direction A (`PhoneLayout.wide`, `PhoneLayout.sidebarWidth`) already brings the sidebar
 /// to the fold like a book; C adds the pose on its side and half folded, the record in the panel's place and the bar.
 extension PhoneLayout {
@@ -21,7 +21,7 @@ extension PhoneLayout {
         /// Typing on Home at a fold across the window, open or half folded: the card on the page above the fold and the
         /// message box over the keyboard, while the panel waits under the keyboard rather than show a strip of itself.
         case typing(CGRect)
-        /// The captain: a panel's own field, such as Tasks' search or a record's steer box, typing at a fold across the
+        /// The person: a panel's own field, such as Tasks' search or a record's steer box, typing at a fold across the
         /// window swaps the pages: the panel on the page above the fold, and Home's card and message box waiting under
         /// the keyboard until it closes.
         case panelTyping(CGRect)
@@ -42,7 +42,7 @@ extension PhoneLayout {
     /// while the hinge is partly folded (the fold is then active), and one column otherwise. The workspace's room decides,
     /// so a pose reached while another tab shows still brings the panel beside Home; Home's own room places the split
     /// once Home is drawn, since a line under the bar may move Home down from the workspace's top.
-    /// The captain: open on its side with the keyboard up for Home's typing, the half-folded placement, so the card keeps
+    /// The person: open on its side with the keyboard up for Home's typing, the half-folded placement, so the card keeps
     /// the page above the fold and the message box rides over the keyboard.
     static func pages(wide: Bool, sidebar: CGFloat, horizontal: UserInterfaceSizeClass?, vertical: UserInterfaceSizeClass?,
                       window: Room, home: Room, typing: Bool = false, panelTyping: Bool = false) -> Pages {
@@ -65,21 +65,21 @@ extension PhoneLayout {
         }
     }
 
-    /// The captain's "Yes, move it under the side panel": on a Duo open like a book, where the sidebar reaches the fold,
+    /// The person's "Yes, move it under the side panel": on a Duo open like a book, where the sidebar reaches the fold,
     /// the message box sits at the foot of the sidebar's page and the card's page holds the card and its pager alone. An
     /// iPad's sidebar, with no fold, and every other pose keep the message box under the card.
     static func composerUnderPanel(_ pages: Pages, width: CGFloat, folds: [CGRect]) -> Bool {
         if case .beside = pages { foldPage(width: width, folds: folds) != nil } else { false }
     }
 
-    /// The captain's pick "Maximize card, as on the Mac": the card takes the window wherever a side panel shares it with
+    /// The person's pick "Maximize card, as on the Mac": the card takes the window wherever a side panel shares it with
     /// Home, while one shows and the choice is on; with no card, or one column, the layout is as before. Home waiting
     /// under the keyboard for a panel's field keeps the split, so the field the person types in stays in sight.
     static func maximized(_ pages: Pages, chosen: Bool, cardShown: Bool) -> Bool {
         chosen && cardShown && pages != .column && !pages.homeWaits
     }
 
-    /// The captain's Approve and build on comfortable Apple Pencil input: with a Pencil in hand and the switch on, the
+    /// The person's Approve and build on comfortable Apple Pencil input: with a Pencil in hand and the switch on, the
     /// message box stands at the top of Home's column, upright or beside an iPad's sidebar. A window with a fold, a Duo's,
     /// and the message box under a Duo's sidebar keep today's placement.
     static func composerOnTop(_ pages: Pages, pencil: Bool, chosen: Bool, folds: [CGRect], composerUnderPanel: Bool) -> Bool {
@@ -112,7 +112,7 @@ extension VerticalAlignment {
     static let capsuleFoot = VerticalAlignment(CapsuleFoot.self)
 }
 
-/// INF-1208's direction C: places the panel, the stage and the message box for `PhoneLayout.Pages`. One layout for every
+/// Places the panel, the stage and the message box for `PhoneLayout.Pages`. One layout for every
 /// pose keeps each part where it is in the view tree, so a turn or a fold moves the card, the draft and the panel without
 /// drawing them afresh.
 struct PhonePagesLayout: Layout {
@@ -127,12 +127,12 @@ struct PhonePagesLayout: Layout {
     var maximized = false
     /// The folds the layout heeds in its own space (`PhoneLayout.Room`, Split at the fold applied): the stage and the
     /// message box keep to the wider side of one running down them (`PhoneLayout.keepOff`), worked out here from where
-    /// each is placed, never read back from its own frame, so placing them cannot change the reading (INF-4838).
+    /// each is placed, never read back from its own frame, so placing them cannot change the reading.
     var folds: [CGRect] = []
     var panelsFolded = false
     var openDuo = false
     var cardWidth: CGFloat?
-    /// The captain's full-screen cards: the pager's pill at the left of one bottom row and the message box, whose capsule
+    /// The person's full-screen cards: the pager's pill at the left of one bottom row and the message box, whose capsule
     /// leaves the pill its room (`PhoneMessageContext.pillInset`), across it,
     /// the card from under the top bar to the box's own 8-point gap above the row.
     var besideRow = false
@@ -309,7 +309,7 @@ struct PhonePagesLayout: Layout {
 }
 
 extension View {
-    /// INF-1208's direction C: reads Home's size and the window's division regions in Home's space, the keyboard left
+    /// Reads Home's size and the window's division regions in Home's space, the keyboard left
     /// out so typing never moves the fold, from iOS 27.1; before it there is no fold to read.
     func phoneReadsRoom(_ room: Binding<PhoneLayout.Room>) -> some View {
         background {
@@ -328,7 +328,7 @@ extension View {
     }
 }
 
-/// INF-1208's direction C: the one-row bar wherever it fits. From iOS 27.1 a foldable puts the bar's symbol buttons and the
+/// The one-row bar wherever it fits. From iOS 27.1 a foldable puts the bar's symbol buttons and the
 /// status bar in a rail on one side, which took 84 points from both of the Duo's displays; this view controller, in the
 /// window's own content, asks for the horizontal bar instead, so Settings, the strip and the computer stay in one row
 /// above the content as on every other iPhone. Elsewhere there is no vertical bar and nothing changes.
@@ -351,7 +351,7 @@ struct PhoneOneRowBar: UIViewControllerRepresentable {
 }
 
 extension View {
-    /// INF-1208's direction C: asks the view controller that shows this view, a tab or a sheet, for the one-row bar.
+    /// Asks the view controller that shows this view, a tab or a sheet, for the one-row bar.
     func phoneOneRowBar() -> some View { modifier(PhoneOneRowBarAsk()) }
 }
 
@@ -370,7 +370,7 @@ private struct PhoneOneRowBarAsk: ViewModifier {
 }
 
 extension View {
-    /// INF-1208's direction C: a panel's own text field tells Home while it holds focus on a foldable's pages, so the
+    /// A panel's own text field tells Home while it holds focus on a foldable's pages, so the
     /// pages swap while the keyboard is up (`PhoneLayout.Pages.panelTyping`).
     func phonePanelField(_ focused: Bool) -> some View { modifier(PhonePanelField(focused: focused)) }
 }
@@ -398,12 +398,12 @@ private struct PhonePanelField: ViewModifier {
 }
 
 extension EnvironmentValues {
-    /// INF-1208's direction C: Tasks opens a record in its own place, with a way back, instead of a sheet: the panel's
+    /// Tasks opens a record in its own place, with a way back, instead of a sheet: the panel's
     /// page on an open iPhone Duo.
     @Entry var phoneRecordInPlace = false
 }
 
-/// INF-1208's direction C: the way back from a record shown in the panel's place, named for the list it returns to, with
+/// The way back from a record shown in the panel's place, named for the list it returns to, with
 /// the sheet's name for leaving a record and Command-[ for its key. Its arrow means back, so it turns over right to left
 /// (docs/i18n.md, "On the phone").
 struct PhoneRecordBackButton: View {

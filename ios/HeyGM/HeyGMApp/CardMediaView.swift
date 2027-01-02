@@ -7,7 +7,7 @@ import SwiftUI
 struct CardMediaView: View {
     let presentation: PhoneJSON
     let session: ReadOnlySession
-    /// The viewer's own title in place of the picture's kind, as for the pictures the captain sent.
+    /// The viewer's own title in place of the picture's kind, as for the pictures the person sent.
     var title: String? = nil
     /// The picture shown changed, by its place in the presentation's pictures.
     var onIndex: ((Int) -> Void)? = nil
@@ -56,7 +56,7 @@ struct CardMediaView: View {
                     } else { ProgressView(PhoneMessages.phoneMediaLoadingRecording()) }
                     Text(presentation["caption"].text ?? "").font(PhoneFont.caption)
                 } else if pictures.indices.contains(at), let source = pictures[at]["src"].text {
-                    // INF-3107: one viewer for pictures and diagrams - fitted, pinch to 8x, double-tap to its own size, drag.
+                    // One viewer for pictures and diagrams - fitted, pinch to 8x, double-tap to its own size, drag.
                     PassiveCardMedia(source: source, session: session,
                                      zoom: CardMediaZoom(width: pictures[at]["width"].numeric ?? 0,
                                                          height: pictures[at]["height"].numeric ?? 0,
@@ -92,12 +92,12 @@ struct CardMediaView: View {
         HStack {
             Button(PhoneMessages.phoneMediaPreviousPicture()) { page(to: at - 1) }.disabled(at == 0)
             // The message writes the total in the phone region's digits, ungrouped, so the place is written alike: in
-            // Egypt's Arabic ٢ من ٣, never 2 من ٣ (INF-14151).
+            // Egypt's Arabic ٢ من ٣, never 2 من ٣.
             let place = (at + 1).formatted(.number.locale(PhoneFormats.locale).grouping(.never))
             let count = Text(PhoneMessages.phoneMediaPicturePosition(count: max(pictures.count, 2), position: place))
             // Equal-width digits keep the kept row's count as wide as the shown row's, so both wrap alike.
             if selected != nil { count.monospacedDigit() } else { count }
-            // INF-7148: the card's own name for the picture's column or section, such as After.
+            // The card's own name for the picture's column or section, such as After.
             if let place = pictures[at]["where"].text { Text(place).font(PhoneFont.caption) }
             Button(PhoneMessages.phoneMediaNextPicture()) { page(to: at + 1) }.disabled(at >= pictures.count - 1)
         }.padding()
@@ -147,7 +147,7 @@ struct CardMediaView: View {
     }
 }
 
-/// INF-3107: how the viewer zooms a picture or diagram - its own size, from the card, and whether it is a drawing,
+/// How the viewer zooms a picture or diagram - its own size, from the card, and whether it is a drawing,
 /// which may fill the screen larger than its own size since it stays sharp at any zoom.
 struct CardMediaZoom: Equatable {
     var width: Double
@@ -397,7 +397,7 @@ private struct CardRecordingPlayer: UIViewControllerRepresentable {
     }
 }
 
-/// INF-3881: one of a card's parts, such as the map, live and filling the screen: the same body read-only, opened where the
+/// One of a card's parts, such as the map, live and filling the screen: the same body read-only, opened where the
 /// part stood in the card. A drag moves it, a pinch zooms and a tap chooses, all the part's own; Done hands back where it
 /// stands now, so the card's part follows.
 struct CardDiagramCover: View {

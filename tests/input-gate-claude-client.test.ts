@@ -17,7 +17,7 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // Intent: the approved paired comparison's input ceiling holds before every request a real Claude
 // client makes leaves the computer, its own side calls included, while the client sends what it
-// sends on its first-party route (INF-16004's goal: "enforce a fresh, cache-read and cache-write
+// sends on its first-party route (an earlier task's goal: "enforce a fresh, cache-read and cache-write
 // input ceiling before dispatch, including client-owned auxiliary calls, without changing the
 // plain comparison prompt"). The client is the SDK's co-released one, boxed with a dummy
 // subscription token; the API is a stand-in behind the gate.

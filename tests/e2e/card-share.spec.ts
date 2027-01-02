@@ -22,7 +22,7 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { showCard, shownEntry, stageAtRest } from "./stack";
 import { commandSearch, focusOn, pressWindowKey, runFromSearch } from "./windowKeys";
 
-// INF-14427's plan, part 3: Share in a card's menu and as a command, by its own key ⇧⌘S (INF-15064), opens the Share
+// A plan, part 3: Share in a card's menu and as a command, by its own key ⇧⌘S, opens the Share
 // panel; Create link is the only press that sends; what leaves is read back from the share service and compared with
 // the panel, and holds no hidden word, path or key; End link and Settings' list end it; no Share where the plan forbids
 // it.
@@ -77,7 +77,7 @@ async function shareService(): Promise<{
 }
 
 /**
- * A crewmate's decision with a path, a pasted key and a client's name; a card carrying a script; one the app raised;
+ * A helper's decision with a path, a pasted key and a client's name; a card carrying a script; one the app raised;
  * and a decision already answered, which the stage shows as a past card.
  */
 function seedCards(userDataDir: string): void {
@@ -87,13 +87,13 @@ function seedCards(userDataDir: string): void {
     const at = Date.now();
     cards.upsert({
       id: "card-tax",
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       priority: 30,
       title: DECISION,
       body:
-        `<p>The checkout for ${CLIENT} rounds tax twice. The cause is in <code class="inf-mono">${PATH}</code>.</p>` +
-        `<p>I tested with the staging key <code class="inf-mono">${KEY}</code>, which the run printed.</p>` +
+        `<p>The checkout for ${CLIENT} rounds tax twice. The cause is in <code class="gm-mono">${PATH}</code>.</p>` +
+        `<p>I tested with the staging key <code class="gm-mono">${KEY}</code>, which the run printed.</p>` +
         "<p>Round once, at the end, or keep both and show the rounding line?</p>",
       status: "ready",
       createdAt: at,
@@ -104,8 +104,8 @@ function seedCards(userDataDir: string): void {
     });
     cards.upsert({
       id: "card-chart",
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       priority: 20,
       title: SCRIPTED,
       body:
@@ -132,8 +132,8 @@ function seedCards(userDataDir: string): void {
     });
     cards.upsert({
       id: "card-ship",
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       priority: 30,
       title: ANSWERED,
       body: "<p>Each parcel gets two labels when the order has a gift note.</p><p>One label per parcel, or keep both?</p>",
@@ -368,7 +368,7 @@ test("Share opens the panel from the card's menu and the command, and Create lin
       await expect(panel(page).locator("[data-share-allowance]")).toContainText(
         m.cardShareAllowance({ inUse: "1", links: "3" }),
       );
-      // INF-16627, the captain's choice "Yes: a Diagnostics event per share, under its install ID".
+      // The person's choice "Yes: a Diagnostics event per share, under its install ID".
       const version = (await page.evaluate(() => window.heygm.app.healthcheck())).version;
       const installId = (await page.evaluate(() => window.heygm.settings.getSharing())).diagnostics
         .installId;
@@ -446,7 +446,7 @@ test("Share opens the panel from the card's menu and the command, and Create lin
   }
 });
 
-// INF-17263, the captain's ask "can we grandfather my own first mate instance in, to have unlimited card shares?".
+// The person's ask "can we grandfather my own GM instance in, to have unlimited card shares?".
 test("Create link goes past ten open links once the service says it counts none", async () => {
   test.setTimeout(3 * 60_000);
   const service = await shareService();

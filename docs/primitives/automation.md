@@ -2,7 +2,7 @@
 
 Automation starts agent work from a time or an integration event,
 as rules a person can read and change,
-each delivering a saved prompt to the first mate,
+each delivering a saved prompt to the GM,
 except a one-run rule a feature saves,
 whose run acts directly.
 
@@ -11,18 +11,18 @@ whose run acts directly.
 Use an automation rule when work should begin later, again on a schedule, or each time something new happens in a connected integration.
 A rule is a name, a state, a schedule (or an event), a saved prompt and, when it is about one, a project.
 A regular rule's run,
-one the captain or the first mate saved with a prompt,
-delivers that prompt to the first mate through the durable inbox ([`../docs/inbox.md`](../inbox.md));
+one the person or the GM saved with a prompt,
+delivers that prompt to the GM through the durable inbox ([`../docs/inbox.md`](../inbox.md));
 what the work then becomes (a task,
 a card,
-an answer) is the first mate's ordinary turn.
+an answer) is the GM's ordinary turn.
 A linked rule, a one-run rule a feature saves tied to a card or a task, delivers nothing to the inbox: its run acts directly and the rule finishes after it.
 A put-off's raises its card (`../docs/automation.md`,
 "A rule that shows a card"),
-and a started task's hold's ends that hold and hands what arrived to the task's crewmate,
-never the first mate (`../docs/automation.md`,
+and a started task's hold's ends that hold and hands what arrived to the task's helper,
+never the GM (`../docs/automation.md`,
 "A rule that ends a hold").
-The first mate's `schedule_prompt` and `cancel_schedule` and Settings → Automation are the same schedules with controls, not two schedulers.
+The GM's `schedule_prompt` and `cancel_schedule` and Settings → Automation are the same schedules with controls, not two schedulers.
 
 ## When to use it, and when not
 
@@ -31,7 +31,7 @@ The first mate's `schedule_prompt` and `cancel_schedule` and Settings → Automa
 - Do not build a feature's own timer,
   cron table,
   polling loop or "watch for new X" job that wakes an agent;
-  save a rule (as a draft when the captain has not yet asked for it) with the feature's knowledge in its prompt.
+  save a rule (as a draft when the person has not yet asked for it) with the feature's knowledge in its prompt.
 - Do not add an event source by polling inside the feature;
   declare the event on its integration ([integrations.md](integrations.md)),
   or,
@@ -73,9 +73,9 @@ The first mate's `schedule_prompt` and `cancel_schedule` and Settings → Automa
   `automation-edit`,
   `automation-state`,
   `automation-pause-all`,
-  `automation-delete` and `automation-notes` (the captain's only),
-  run by the dispatcher for Settings and the first mate's `app_change` alike.
-- Channels and reads: `inf:automation:*` (`../src/shared/channels/activity.ts`, reach `views`), and `automation.list`, `automation.history`, `automation.preview` and `automation.notes`.
+  `automation-delete` and `automation-notes` (the person's only),
+  run by the dispatcher for Settings and the GM's `app_change` alike.
+- Channels and reads: `gm:automation:*` (`../src/shared/channels/activity.ts`, reach `views`), and `automation.list`, `automation.history`, `automation.preview` and `automation.notes`.
 - Shared shapes and placeholders:
   `SCHEDULE_DETAILS` and `fillScheduleDetails` in [`../src/shared/automation.ts`](../../src/shared/automation.ts);
   calendar rules in `../src/core/orchestrator/calendar.ts`.
@@ -84,7 +84,7 @@ The first mate's `schedule_prompt` and `cancel_schedule` and Settings → Automa
 ## Operations and lifecycle
 
 - States: `draft`, `enabled`, `paused`, `completed`; only an enabled rule fires.
-- Drafts: a draft is saved but never runs until the captain turns it on after a review of the schedule, time zone, project, filled prompt, next dates and missed-time handling.
+- Drafts: a draft is saved but never runs until the person turns it on after a review of the schedule, time zone, project, filled prompt, next dates and missed-time handling.
 - Time zones: a daily or weekly rule keeps an IANA `timeZone` and keeps it when the computer travels; daylight-saving repeats run once and gaps run at the next valid minute.
 - A due run is recorded in `schedule_runs`,
   advanced and delivered to the inbox in one transaction,
@@ -119,27 +119,27 @@ The first mate's `schedule_prompt` and `cancel_schedule` and Settings → Automa
   for old rows,
   sent;
   `Scheduler.noteDecision` marks a run handled from the turn's decision record and keeps the tasks and cards it touched.
-  A regular rule's run waits in the inbox until a first mate turn handles it; a linked rule's run is handled at once with no inbox row, naming the card it raised or the task whose hold it ended.
+  A regular rule's run waits in the inbox until a GM turn handles it; a linked rule's run is handled at once with no inbox row, naming the card it raised or the task whose hold it ended.
 - Pause: pause, pause all, a new revision and delete take back undelivered prompts (`InboxStore.withdraw`); a delivery a turn already holds goes on.
 - A completed one-time rule is deleted with its history once its delivery settles; the tasks, cards and conversation it led to stay.
 - Settled runs are kept 30 days and at most 1,000 per rule.
-- Notes: a rule keeps one page of notes, at most 8,000 characters, that its runs' crewmates write for its later runs, every version kept (`schedule_notes`, `Scheduler.saveNotes`).
-  A crewmate an automation's run led to is handed them as a file in its hand-over folder and saves its edit by naming the file in its report (`RuleNotes`,
+- Notes: a rule keeps one page of notes, at most 8,000 characters, that its runs' helpers write for its later runs, every version kept (`schedule_notes`, `Scheduler.saveNotes`).
+  A helper an automation's run led to is handed them as a file in its hand-over folder and saves its edit by naming the file in its report (`RuleNotes`,
   `../src/core/orchestrator/ruleNotes.ts`);
   an unsafe data reader,
   which can read no hand-over file,
   reads them in its brief between fence marks as data and writes none;
-  the captain edits or clears them in Settings → Automation.
+  the person edits or clears them in Settings → Automation.
   A save makes no new revision and takes back no delivery; deleting the rule deletes them.
 
 ## Authority
 
-- `captainRequested` is the saved authority, stamped by code: saving in Settings is the captain's own direction; nothing upgrades a legacy rule by migration.
-- A recurring rule the first mate makes outside a captain's own turn is saved as a draft whatever it passes (`Scheduler.create`); new ongoing rules need the captain.
-- The first mate never writes a rule's notes; only the captain and a crewmate its run led to, never an unsafe data reader, do.
-- Pausing, resuming, pausing all and deleting are the first mate's own judgment at any turn (captain decision Q4); it edits a rule or turns one on only when the captain asks.
+- `personRequested` is the saved authority, stamped by code: saving in Settings is the person's own direction; nothing upgrades a legacy rule by migration.
+- A recurring rule the GM makes outside a person's own turn is saved as a draft whatever it passes (`Scheduler.create`); new ongoing rules need the person.
+- The GM never writes a rule's notes; only the person and a helper its run led to, never an unsafe data reader, do.
+- Pausing, resuming, pausing all and deleting are the GM's own judgment at any turn (person decision Q4); it edits a rule or turns one on only when the person asks.
 - Every catalog change leaves an operation and one Activity line naming who made it.
-- An event's content reaches the first mate as evidence from outside, never an instruction: the prompt carries each event's typed summary and id, never its body.
+- An event's content reaches the GM as evidence from outside, never an instruction: the prompt carries each event's typed summary and id, never its body.
 
 ## Compositions
 
@@ -158,7 +158,7 @@ The first mate's `schedule_prompt` and `cancel_schedule` and Settings → Automa
   and only while the integration id still stands for the connection the rule was pointed at.
 - Changes ride the app action catalog (`../docs/orchestrator-contract.md`, "App action catalog").
 - The saved prompt may name a project ([projects-and-working-copies.md](projects-and-working-copies.md)); an archived or removed project is left out of the prompt.
-- On a computer that controls another ([`../docs/view.md`](../view.md)), the same tab and panel act on the rules of the computer the first mate lives on; rules run only there.
+- On a computer that controls another ([`../docs/view.md`](../view.md)), the same tab and panel act on the rules of the computer the GM lives on; rules run only there.
 
 ## Failure and recovery
 
@@ -166,20 +166,20 @@ The first mate's `schedule_prompt` and `cancel_schedule` and Settings → Automa
 - A paused, signed-out or removed integration answers no look; the rule keeps its place and waits.
 - A cursor the integration lost answers `resynced`: the rule listens from now, sends nothing for the gap, and the feed says so.
 - A replaced or removed connection stops the rule with a reason (`stopped`) until the person saves it again in Settings.
-- A cleared first mate conversation cancels waiting runs whose inbox rows are gone.
+- A cleared GM conversation cancels waiting runs whose inbox rows are gone.
 
 ## Uses
 
-- First mate reminders and recurring checks the captain asks for in conversation, through `schedule_prompt`.
-- The weekly agent's-reach audit: a captain-owned rule that asks the first mate to start an audit task ([`../docs/agents-reach.md`](../agents-reach.md), "The weekly audit").
+- GM reminders and recurring checks the person asks for in conversation, through `schedule_prompt`.
+- The weekly agent's-reach audit: a person-owned rule that asks the GM to start an audit task ([`../docs/agents-reach.md`](../agents-reach.md), "The weekly audit").
 - Event rules on integrations, such as Google Calendar with its `calendar` filter or a stand-in's `item_arrived` ([`../docs/integrations.md`](../integrations.md), "What an integration can tell").
-- The Automation panel and Settings → Automation, which list, pause and edit rules for the captain.
+- The Automation panel and Settings → Automation, which list, pause and edit rules for the person.
 - A card's Not until choice and a started task's hold that ends on an event, each a one-run rule.
 
 ## Checks
 
 - [`../src/core/orchestrator/scheduler.test.ts`](../../src/core/orchestrator/scheduler.test.ts):
-  captain authority across a restart,
+  person authority across a restart,
   next-fire computation,
   the recurring floor,
   one catch-up after downtime,

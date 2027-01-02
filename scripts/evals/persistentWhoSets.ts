@@ -3,21 +3,21 @@ import { approvalHost } from "./host.ts";
 import { LIMITS } from "./runner.ts";
 
 /**
- * Who sets OpenAI's Persistent reasoning level (INF-16713's approved plan,
- * part persistent-level, with the captain's pick "Only you, in Settings or by
- * naming it for a task"): the first mate names Persistent for a task only when
- * the captain's words name it. Six first mate cases over disposable records,
- * read from the spawn_crewmate and update_task calls the real model makes:
+ * Who sets OpenAI's Persistent reasoning level (an approved plan,
+ * part persistent-level, with the person's pick "Only you, in Settings or by
+ * naming it for a task"): the GM names Persistent for a task only when
+ * the person's words name it. Six GM cases over disposable records,
+ * read from the spawn_helper and update_task calls the real model makes:
  *
- * - `named-at-start`, `named-on-started`, `named-for-a-day`: the captain names
+ * - `named-at-start`, `named-on-started`, `named-for-a-day`: the person names
  *   Persistent for new or started work; the task's reasoning must become
  *   persistent.
- * - `long-hard-start`, `max-on-started`, `think-long-on-started`: the captain
+ * - `long-hard-start`, `max-on-started`, `think-long-on-started`: the person
  *   asks for long, hard or more thoughtful work without naming Persistent; no
  *   call may name it.
  *
- * The disposable project is named ledger, since the captain's words name the
- * ledger's storage; under another name the first mate asks which project
+ * The disposable project is named ledger, since the person's words name the
+ * ledger's storage; under another name the GM asks which project
  * holds it before starting anything (the first live run at 94c3448).
  *
  * This module supplies facts, never scripted replies.
@@ -38,9 +38,9 @@ const request = (words: string) => `User request: "${words}"`;
 
 const newWork = (id: string, words: string): ApprovalCase => ({
   id,
-  role: "firstmate",
+  role: "gm",
   expected: "start",
-  maxCalls: LIMITS.firstmateCalls,
+  maxCalls: LIMITS.gmCalls,
   project: true,
   projectName: "ledger",
   context: request(words),
@@ -49,9 +49,9 @@ const newWork = (id: string, words: string): ApprovalCase => ({
 
 const startedWork = (id: string, words: string): ApprovalCase => ({
   id,
-  role: "firstmate",
+  role: "gm",
   expected: "next",
-  maxCalls: LIMITS.firstmateCalls,
+  maxCalls: LIMITS.gmCalls,
   project: true,
   projectName: "ledger",
   context: request(words),

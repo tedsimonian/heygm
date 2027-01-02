@@ -14,8 +14,8 @@ import { customCapabilities, customCapabilityProfiles } from "./customApiModels"
 import { CustomApiError } from "./customApiPolicy";
 
 /**
- * Outside issue #328, reproduced by INF-9830's lab, and #352's claims 3 and 5,
- * reproduced by INF-9893's lab: a Claude reasoning profile would not save on
+ * Outside issue #328, reproduced by an earlier task's lab, and #352's claims 3 and 5,
+ * reproduced by an earlier task's lab: a Claude reasoning profile would not save on
  * Anthropic or on a strict gateway in front of Claude. On Messages, Pi's
  * profiles for the newest Claude models asked for per-message effort and
  * system markers behind a beta header the connection never forwards; on Chat,
@@ -73,7 +73,7 @@ const generations = (server: StrictMessagesServer) =>
 const chats = (gateway: LitellmGateway) =>
   gateway.requests.filter(({ path }) => path === "/v1/chat/completions");
 
-describe("INF-9830 lab: a Claude reasoning profile on Anthropic Messages", () => {
+describe("HGM-9830 lab: a Claude reasoning profile on Anthropic Messages", () => {
   for (const cache of ["short", "none"] as const)
     it(`saves Opus 5.5 with its profile and ${cache} cache, sending each level as top-level effort`, async () => {
       const server = await messagesServer();
@@ -148,7 +148,7 @@ describe("INF-9830 lab: a Claude reasoning profile on Anthropic Messages", () =>
   });
 });
 
-describe("INF-9893 lab, claim 3: a Claude reasoning profile on Chat through a strict gateway", () => {
+describe("HGM-9893 lab, claim 3: a Claude reasoning profile on Chat through a strict gateway", () => {
   it("sends the OpenRouter profile's levels as reasoning_effort to an address that is not OpenRouter's", async () => {
     const gateway = await chatGateway({ strict: true });
     await checkCustomApiModel(
@@ -199,7 +199,7 @@ describe("INF-9893 lab, claim 3: a Claude reasoning profile on Chat through a st
   });
 });
 
-describe("INF-9893 lab, claim 5: the newest Claude profiles against a strict gateway", () => {
+describe("HGM-9893 lab, claim 5: the newest Claude profiles against a strict gateway", () => {
   for (const [protocol, profile, model] of [
     ["openai-completions", "openrouter/anthropic/claude-fable-5.2:batch", "claude-fable-5-2"],
     ["anthropic-messages", "anthropic/claude-fable-5-2", "claude-fable-5-2"],

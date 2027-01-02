@@ -2,7 +2,7 @@ import { z } from "zod";
 import { resolveLanguage } from "./i18n/languages";
 
 /**
- * The fonts the captain chose in Settings → Appearance (docs/fonts.md): one
+ * The fonts the person chose in Settings → Appearance (docs/fonts.md): one
  * for each of three places the app writes in, each HeyGM's own font
  * unless named. Pure and shared, so the window, its frames and the core read
  * one rule.
@@ -176,7 +176,7 @@ function unique(names: readonly string[]): string[] {
  * scripts"): an argument the preload marks on the document under
  * `COMPUTER_LANGUAGES_ATTRIBUTE`.
  */
-export const COMPUTER_LANGUAGES_ARG = "--fm-computer-languages=";
+export const COMPUTER_LANGUAGES_ARG = "--gm-computer-languages=";
 export const COMPUTER_LANGUAGES_ATTRIBUTE = "data-computer-languages";
 const LANGUAGE_TAG = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$/;
 

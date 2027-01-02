@@ -146,7 +146,7 @@ export function selectEntries(input: SelectInput): Selection {
   const target = byVersion.get(to);
   if (!target) return unavailable();
   // Backfilled history keeps the changelog's commit wording, never written
-  // for a person (the captain's FI3-783 answer): the catalog keeps it so
+  // for a person (the person's an earlier task answer): the catalog keeps it so
   // every release's membership checks out, and no note lists it.
   const entryById = new Map(
     catalog.entries

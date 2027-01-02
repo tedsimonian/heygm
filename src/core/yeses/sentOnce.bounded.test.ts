@@ -6,7 +6,7 @@ import { KnowledgeService } from "../knowledge/knowledgeService";
 /**
  * Bounded checks of the one consent check's rules where the forge gateway
  * acts on its answer (part 2 of the approved plan for one consent model,
- * INF-8232), on the real gateway against the GitHub stand-in:
+ * an earlier task), on the real gateway against the GitHub stand-in:
  *
  * R3: no yes lets a merge or a default-branch move go: not a named yes in
  *     words, not the task's own project, not an integration's yes.

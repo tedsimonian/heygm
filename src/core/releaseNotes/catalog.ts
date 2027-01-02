@@ -16,7 +16,7 @@ import { readPicture } from "../pictureFormat.ts";
  *
  * The ledger declares; it never judges. A deterministic check can say a
  * source change has a note or a reviewed exclusion, never whether the prose
- * is true or well written - that is the release crewmate's review.
+ * is true or well written - that is the release helper's review.
  */
 
 export const ENTRY_KINDS = ["feature", "improvement", "fix", "removal", "maintenance"] as const;
@@ -27,16 +27,16 @@ export type ProvenanceOrigin = (typeof PROVENANCE_ORIGINS)[number];
 
 /**
  * The feature areas the full list groups by, in the order a person meets
- * them (the captain's FI3-745 plan). Closed: an entry declares its area and
+ * them (the person's an earlier task plan). Closed: an entry declares its area and
  * nothing infers one from its words. `other` also holds every entry that
  * declares none, which is backfilled history.
  */
 export const NOTE_AREAS = [
-  { id: "firstmate", label: "GM" },
+  { id: "gm", label: "GM" },
   { id: "message-box", label: "Message box" },
   { id: "cards", label: "Cards" },
   { id: "tasks", label: "Tasks" },
-  { id: "crewmates", label: "Helpers" },
+  { id: "helpers", label: "Helpers" },
   { id: "projects", label: "Projects" },
   { id: "subscriptions", label: "Subscriptions" },
   { id: "settings", label: "Settings and appearance" },
@@ -56,7 +56,7 @@ export const PICTURED_KINDS: readonly EntryKind[] = ["feature", "improvement", "
 
 /**
  * A note is for a change a person notices; internal work takes an exclusion
- * with a reason (the captain's FI3-783 rule, docs/release-notes.md "What a
+ * with a reason (the person's an earlier task rule, docs/release-notes.md "What a
  * note may say"). So a change or a release review writes no `maintenance`
  * entry. The one listed here was written and shipped before the rule.
  */
@@ -64,7 +64,7 @@ const MAINTENANCE_BEFORE_THE_RULE: readonly string[] = ["pi-1-0"];
 
 /**
  * The kinds whose note from a change names the docs site pages it edited, or
- * says why none needs to change (the captain's INF-6704 pick: features,
+ * says why none needs to change (the person's an earlier task pick: features,
  * improvements and removals rename and move steps a page describes; fixes
  * rarely do, so they need not declare, though any page one names is still
  * checked).
@@ -143,7 +143,7 @@ export type ReleaseManifest = {
   date: string;
   promotedFrom: string | null;
   /**
-   * A stable's highlights as the captain picked them for its promotion, lead
+   * A stable's highlights as the person picked them for its promotion, lead
    * first: the only ranks its catalog carried. Absent on an alpha, and on a
    * stable published before the picks.
    */
@@ -680,9 +680,9 @@ export function validateLedger(ledger: Ledger): string[] {
 }
 
 /**
- * What a change or a release review declares beyond its prose (FI3-745): an
+ * What a change or a release review declares beyond its prose: an
  * area, and for a kind a person can see, a hero picture pair or one sentence
- * saying why there is none. It never declares maintenance (FI3-783). The
+ * saying why there is none. It never declares maintenance. The
  * lead highlight always has a picture. Backfilled history declares neither.
  */
 function declarationProblems(entry: NoteEntry, path: string): string[] {
@@ -710,14 +710,14 @@ function declarationProblems(entry: NoteEntry, path: string): string[] {
 }
 
 /**
- * What a change's own note file declares about the docs site (INF-6704): a
+ * What a change's own note file declares about the docs site: a
  * feature, improvement or removal from a change names the hand-written
  * English pages it edited in `docsSite`, or says in `noDocsSite` why none
  * needs to change, and every page it names exists in `pages` (name to path)
  * and is among the paths the same change added or modified, `edited`. A note
  * that names other commits in a non-empty `covers` need not declare, and any
  * page it names need only exist, since the page may have changed there. Whether the page now tells the truth is the reviewing
- * crewmate's judgment, never this check.
+ * helper's judgment, never this check.
  */
 export function docsSiteProblems(
   file: LedgerFile,
@@ -758,7 +758,7 @@ export function docsSiteProblems(
  * `PICTURES_DIR` to its bytes, or null when it is missing): a WebP or PNG
  * whose header matches its name, at most `MAX_HERO_WIDTH` wide and
  * `MAX_HERO_BYTES` large, and never taller than it is wide. Whether it shows
- * the right thing is the release crewmate's review, never this check.
+ * the right thing is the release helper's review, never this check.
  */
 export function pictureProblems(
   files: LedgerFile[],
@@ -1048,7 +1048,7 @@ function lastStable(target: ReleaseManifest, releases: ReleaseManifest[]): Relea
 }
 
 /**
- * The changes a stable's highlights are picked from (the captain's FI3-1392
+ * The changes a stable's highlights are picked from (the person's an earlier task
  * plan): every entry it carries that the last stable did not, never
  * backfilled history, which no note lists.
  */
@@ -1146,7 +1146,7 @@ export function highlightCandidates(value: unknown): {
 }
 
 /**
- * A stable's catalog with the captain's picks as its only highlights, ranked
+ * A stable's catalog with the person's picks as its only highlights, ranked
  * in his order, every other rank cleared and the pictures map rebuilt for
  * them (docs/alpha.md "Promoting an alpha"). The catalog comes from the
  * promoted alpha's own tooling, so nothing else in it changes. The lead must

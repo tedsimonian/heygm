@@ -16,10 +16,10 @@ import {
 } from "./scenarios/personalHooks";
 
 /**
- * INF-11292's approved plan, part personal-hooks: "with Hooks on, a
- * crewmate on ... a Pi model ... is stopped before a call a turned-on hook
+ * An approved plan, part personal-hooks: "with Hooks on, a
+ * helper on ... a Pi model ... is stopped before a call a turned-on hook
  * denies, reads an after-call hook's words in that call's result". A Pi
- * crewmate on the stand-in model runs two shell commands under Full
+ * helper on the stand-in model runs two shell commands under Full
  * access: the person's guard script, a real file turned on in Settings,
  * denies the first, and an after-call check fails the second's result.
  */
@@ -60,7 +60,7 @@ async function verdicts(page: Page, taskId: string): Promise<GateRecord[]> {
   );
 }
 
-test("a Pi crewmate is stopped by a hook the person turned on, and reads an after-call hook's words", async () => {
+test("a Pi helper is stopped by a hook the person turned on, and reads an after-call hook's words", async () => {
   test.setTimeout(180_000);
   const proof = join(scratchDir("heygm-hooks-gate-"), "ran.txt");
   writeFileSync(proof, "");
@@ -100,7 +100,7 @@ test("a Pi crewmate is stopped by a hook the person turned on, and reads an afte
 
   const taskId = await commission(page, HOOKS_MARKER);
 
-  await test.step("the denied command never runs, the crewmate reads the guard's words, and the stop is recorded", async () => {
+  await test.step("the denied command never runs, the helper reads the guard's words, and the stop is recorded", async () => {
     await expect.poll(() => hooksResults.length, { timeout: 60_000 }).toBeGreaterThanOrEqual(2);
     const [denied, checked] = hooksResults;
     expect(denied).toContain(GUARD_WORDS);

@@ -19,15 +19,15 @@
  * after it asks the bridge for a fresh reading (`collect`), and the host
  * bounds what it sends. The `form` message carries the shell's draft back
  * to every new document of the card, which the bridge reapplies by name
- * where the captain changed a pick, so a pick survives a revision that
+ * where the person changed a pick, so a pick survives a revision that
  * keeps its question and a renamed question starts fresh. A question's
- * Something else row (`data-inf-write-in`, FI3-1002) is never an option
+ * Something else row (`data-gm-write-in`) is never an option
  * value: while it is picked the bridge shows a text field of its own under
  * it and reads the words as the answer's `written`. A question marked
- * `data-inf-options-only` has no row; the mark is for the card lint, and the
+ * `data-gm-options-only` has no row; the mark is for the card lint, and the
  * bridge draws nothing for it.
  *
- * A `data-inf-check-all` checkbox is the bridge's too: it ticks or clears
+ * A `data-gm-check-all` checkbox is the bridge's too: it ticks or clears
  * every named checkbox in its own fieldset, and shows ticked once all of
  * them are. It carries no name, so it is no question. The bridge, not a
  * body script, runs it, so the host's gap checklist (docs/delivery-rigor.md)
@@ -85,16 +85,16 @@ export const FRAME_FORM_SCRIPT = `  function kindOf(control) {
   function recommended(control, fallback) {
     var owner = control.tagName === "OPTION" ? control.closest("select") : control;
     var marked = owner.tagName === "SELECT"
-      ? owner.querySelector("option[data-inf-recommended]")
-      : document.querySelector('input[name="' + CSS.escape(control.name) + '"][data-inf-recommended]');
-    return marked ? control.hasAttribute("data-inf-recommended") : fallback;
+      ? owner.querySelector("option[data-gm-recommended]")
+      : document.querySelector('input[name="' + CSS.escape(control.name) + '"][data-gm-recommended]');
+    return marked ? control.hasAttribute("data-gm-recommended") : fallback;
   }
-  // A question's Something else row (FI3-1002): the author writes it as one
+  // A question's Something else row: the author writes it as one
   // more radio or checkbox of the question, or an <option> of its select,
-  // marked data-inf-write-in. It is never an option value: once picked the
+  // marked data-gm-write-in. It is never an option value: once picked the
   // app opens a text field under it, and the words in it are the answer.
   function isWriteIn(control) {
-    return control.hasAttribute("data-inf-write-in");
+    return control.hasAttribute("data-gm-write-in");
   }
   function rowPicked(row) {
     return row.tagName === "OPTION" ? row.selected : row.checked;
@@ -118,7 +118,7 @@ export const FRAME_FORM_SCRIPT = `  function kindOf(control) {
     return field && rowPicked(row) ? field.value.trim() : "";
   }
   // Words past WRITTEN_MAX stay whole in the field (#1505), and the
-  // question waits on it until the captain shortens them. A footer click's
+  // question waits on it until the person shortens them. A footer click's
   // reading leaves them out, so no button sends them cut; the draft keeps
   // their first WRITTEN_MAX, so a redrawn body loses no more than before.
   function writtenOf(row, sending) {
@@ -135,7 +135,7 @@ export const FRAME_FORM_SCRIPT = `  function kindOf(control) {
     var row = pickedWriteIn(group);
     return overLimit(group) || (!!row && typedOf(row) === "" && answerOf(group).values.length === 0);
   }
-  // A skip's Default is what the card proposed, never the captain's answer.
+  // A skip's Default is what the card proposed, never the person's answer.
   function hasAnswer(answer) {
     return !answer.skipped && (answer.values.length > 0 || answer.written !== undefined);
   }
@@ -144,7 +144,7 @@ export const FRAME_FORM_SCRIPT = `  function kindOf(control) {
     if (!group) return;
     // A picked Something else with nothing written, or too much: its field is what waits.
     var field = form.fields.get(pickedWriteIn(group));
-    var control = field && !field.hidden ? field : group.controls.find(function (control) { return !control.disabled && (!boxless(control) || control.closest("[data-inf-part-off]")); });
+    var control = field && !field.hidden ? field : group.controls.find(function (control) { return !control.disabled && (!boxless(control) || control.closest("[data-gm-part-off]")); });
     showPartOf(control);
     if (control) { control.focus(); control.scrollIntoView({ block: "center", behavior: "smooth" }); }
   }
@@ -152,9 +152,9 @@ ${FRAME_QUESTION_SCRIPT}
 ${FRAME_PAGES_SCRIPT}
 ${FRAME_PARTS_SCRIPT}
   // A question that recommends rather than pre-picks: nothing is chosen
-  // until the captain chooses, so any answer it has is the captain's pick.
+  // until the person chooses, so any answer it has is the person's pick.
   function tagged(group) {
-    return group.controls.some(function (control) { return control.hasAttribute("data-inf-recommended") || (kindOf(control) === "select" && control.querySelector("option[data-inf-recommended]")); });
+    return group.controls.some(function (control) { return control.hasAttribute("data-gm-recommended") || (kindOf(control) === "select" && control.querySelector("option[data-gm-recommended]")); });
   }
   function answerOf(group, sending) {
     if (group.staged) return { name: group.name, values: [form.staged[group.name]], changed: true, json: true };
@@ -197,12 +197,12 @@ ${FRAME_PARTS_SCRIPT}
         if (initial) proposed.push(initial);
       }
     });
-    // The captain's own words are never what the author proposed.
+    // The person's own words are never what the author proposed.
     var written = writtenOf(pickedWriteIn(group), sending);
     var changed = written !== "" || overLimit(group) || ((!tagged(group) || values.length > 0 || (form.touched[group.name] === true && group.controls.some(function (control) { return kindOf(control) === "checkbox"; }))) && JSON.stringify(values.slice().sort()) !== JSON.stringify(proposed.slice().sort()));
     var answer = { name: group.name, values: values, changed: changed };
-    // A question the captain may skip and left untouched sends its Default
-    // (INF-4425), marked as a skip: every reader words it from this fact.
+    // A question the person may skip and left untouched sends its Default,
+    // marked as a skip: every reader words it from this fact.
     if (skipped(group)) {
       answer = { name: group.name, values: proposed.slice(), changed: false, skipped: true };
       labels = proposed.map(function (value) { return defaultLabel(group, value); });
@@ -364,10 +364,10 @@ ${FRAME_PARTS_SCRIPT}
       answers.push(answer);
       if (answer.skipped) defaults += 1;
       // A Something else past its limit holds the default even on a
-      // question the captain may skip, so no button sends a cut answer.
+      // question the person may skip, so no button sends a cut answer.
       if ((!group.required || hasAnswer(answer)) && !waitsOnField(group)) answered += 1;
       if (answer.changed) changed += 1;
-      // The captain's own answers, which a close would lose: a change from
+      // The person's own answers, which a close would lose: a change from
       // the author's proposal, a pick where the author only recommended, or
       // words written under Something else. An untouched prefilled field or
       // authored default is not one.
@@ -401,14 +401,14 @@ ${FRAME_PARTS_SCRIPT}
       readForm();
     }
   }
-  // The question the captain is typing in now: a text field of it, or its
+  // The question the person is typing in now: a text field of it, or its
   // Something else field, holds focus in a document that has it. A pick
   // under focus is no typing, and takes another window's change at once.
   function typingIn(group) {
     var focused = document.activeElement;
     if (!focused || !document.hasFocus()) return false;
     // A preview's setting has no control of its own: any field the preview
-    // takes words in holds it while the captain types there.
+    // takes words in holds it while the person types there.
     if (group.staged) return takesWords(focused);
     if (group.controls.indexOf(focused) >= 0) return kindOf(focused) === "text";
     return writeInRows(group).some(function (row) { return form.fields.get(row) === focused; });
@@ -418,7 +418,7 @@ ${FRAME_PARTS_SCRIPT}
   }
   // Another window's change to a question being typed in waits, with the
   // question's answer it arrived over, until typing there stops; the
-  // captain's own words since then keep it from showing.
+  // person's own words since then keep it from showing.
   function settleWaiting() {
     var names = Object.keys(form.waiting);
     if (names.length === 0 || form.locked) return;
@@ -448,13 +448,13 @@ ${FRAME_PARTS_SCRIPT}
       var group = byName[answer.name];
       if (answer.json) {
         // A preview's setting goes through the preview's own controls, by
-        // the function it staged the setting with, as if the captain set
+        // the function it staged the setting with, as if the person set
         // them; a preview that gave none keeps what it shows and sends.
         var apply = form.appliers[answer.name];
         if (!apply || typeof answer.values[0] !== "string") return;
         if (live) delete form.waiting[answer.name];
         if (live && group && typingIn(group)) {
-          // Words the captain types in the preview after this arrived are
+          // Words the person types in the preview after this arrived are
           // theirs, even where the preview stages them only later.
           form.waiting[answer.name] = { answer: answer, over: JSON.stringify(answerOf(group)), staged: true };
           return;
@@ -479,7 +479,7 @@ ${FRAME_PARTS_SCRIPT}
       if (answer.skipped && !form.locked) return;
       if (!live && !answer.changed && group.controls.every(function (control) { var kind = kindOf(control); return kind === "text" || kind === "hidden"; })) return;
       var values = answer.values.map(String);
-      // A restored change the captain made is still the captain's: an
+      // A restored change the person made is still the person's: an
       // emptied checkbox question stays touched, so its default comes back
       // neither as a ring nor as what a skip sends.
       if (!answer.skipped && (answer.changed || values.length > 0)) form.touched[answer.name] = true;
@@ -500,7 +500,7 @@ ${FRAME_PARTS_SCRIPT}
       if (values.length > 0 && !offered) {
         // Another window's or the app's answer this body cannot show, such as
         // a revised card's new option reaching the earlier body still on
-        // screen: its readings carry that answer until the captain touches
+        // screen: its readings carry that answer until the person touches
         // the question, so they never send the earlier pick back as theirs.
         if (live) {
           form.unshown[answer.name] = answer;
@@ -554,7 +554,7 @@ ${FRAME_TAG_SCRIPT}
     var owner = row.tagName === "OPTION" ? row.closest("select") : row;
     if (!owner || !owner.name) return null;
     field = document.createElement("textarea");
-    field.setAttribute("data-inf-write-in-field", owner === row ? "row" : "select");
+    field.setAttribute("data-gm-write-in-field", owner === row ? "row" : "select");
     field.rows = 1;
     field.placeholder = "Say what you want instead";
     var named = [];
@@ -575,8 +575,8 @@ ${FRAME_TAG_SCRIPT}
     anchor.after(field);
     // Its count, as the app's own limited fields show theirs.
     var count = document.createElement("span");
-    count.id = "inf-write-in-count-" + Math.random().toString(36).slice(2);
-    count.setAttribute("data-inf-write-in-count", owner === row ? "row" : "select");
+    count.id = "gm-write-in-count-" + Math.random().toString(36).slice(2);
+    count.setAttribute("data-gm-write-in-count", owner === row ? "row" : "select");
     count.setAttribute("dir", "ltr");
     count.hidden = true;
     // Above the field, beside the row the caret keeps in view: below it, a
@@ -607,14 +607,14 @@ ${FRAME_TAG_SCRIPT}
     var text = hidden ? "" : counted(length) + " / " + counted(WRITTEN_MAX);
     if (count.textContent !== text) count.textContent = text;
     if (count.hidden !== hidden) count.hidden = hidden;
-    if (count.getAttribute("data-inf-band") !== band) count.setAttribute("data-inf-band", band);
+    if (count.getAttribute("data-gm-band") !== band) count.setAttribute("data-gm-band", band);
     if (band === "over") field.setAttribute("aria-invalid", "true");
     else if (field.hasAttribute("aria-invalid")) field.removeAttribute("aria-invalid");
   }
   // Each Something else row's field shows only while the row is picked, and
   // keeps its words while it hides: they are sent only with the row.
   function offerWriteIns() {
-    document.querySelectorAll('input[data-inf-write-in]:is([type="radio"], [type="checkbox"]), select option[data-inf-write-in]').forEach(function (row) {
+    document.querySelectorAll('input[data-gm-write-in]:is([type="radio"], [type="checkbox"]), select option[data-gm-write-in]').forEach(function (row) {
       var field = writeInField(row);
       if (!field) return;
       var shown = rowPicked(row);
@@ -622,7 +622,7 @@ ${FRAME_TAG_SCRIPT}
       showCount(field);
     });
   }
-  // Picking Something else puts the captain in its field, ready to write. A
+  // Picking Something else puts the person in its field, ready to write. A
   // pick the bridge restored (a revision's draft) moves no focus.
   function focusWriteIn(event) {
     var target = event.target;
@@ -634,24 +634,24 @@ ${FRAME_TAG_SCRIPT}
     if (field && !field.hidden) field.focus();
   }
   // A locked card answers nothing more, but its demo still plays, its
-  // starters still start the captain's message and its Copy still copies: a
+  // starters still start the person's message and its Copy still copies: a
   // Play button is a viewer, a starter and a copy send nothing, so none is an
   // answer.
   function lockForm() {
-    document.querySelectorAll("input, select, textarea, button:not([data-inf-demo-play]):not([data-inf-draft]):not([data-inf-copy-button]), fieldset").forEach(function (control) {
+    document.querySelectorAll("input, select, textarea, button:not([data-gm-demo-play]):not([data-gm-draft]):not([data-gm-copy-button]), fieldset").forEach(function (control) {
       if (!control.disabled) control.disabled = true;
     });
   }
   function checkAllRows(all) {
     var scope = all.closest("fieldset") || document;
     return Array.prototype.filter.call(
-      scope.querySelectorAll('input[type="checkbox"][name]:not([data-inf-check-all]):not([data-inf-write-in])'),
+      scope.querySelectorAll('input[type="checkbox"][name]:not([data-gm-check-all]):not([data-gm-write-in])'),
       function (row) { return !row.disabled; }
     );
   }
   // Rows change one by one, by a pick or a draft's fill, so the box follows them.
   function showCheckAll() {
-    document.querySelectorAll("input[data-inf-check-all]").forEach(function (all) {
+    document.querySelectorAll("input[data-gm-check-all]").forEach(function (all) {
       var rows = checkAllRows(all);
       var on = rows.length > 0 && rows.every(function (row) { return row.checked; });
       if (all.checked !== on) all.checked = on;
@@ -661,7 +661,7 @@ ${FRAME_TAG_SCRIPT}
   // it shows the box from its rows: the rows follow the box first.
   function checkAll(event) {
     var all = event.target;
-    if (form.filling || form.locked || !all || !all.matches || !all.matches("input[data-inf-check-all]")) return;
+    if (form.filling || form.locked || !all || !all.matches || !all.matches("input[data-gm-check-all]")) return;
     var on = all.checked;
     checkAllRows(all).forEach(function (row) {
       if (row.checked === on) return;
@@ -680,7 +680,7 @@ ${FRAME_TAG_SCRIPT}
     dressForm();
     if (form.fill) fillForm(form.fill);
     form.fill = null;
-    // A draft filled into a new document shows as the captain's own picks
+    // A draft filled into a new document shows as the person's own picks
     // do - its rows' fields, its chart marks, no Default ring on a question
     // it answers - since no watch heard that fill. A mark left unpicked
     // over a picked radio drops every press on it.
@@ -689,7 +689,7 @@ ${FRAME_TAG_SCRIPT}
     if (!form.on) {
       form.on = true;
       var watch = function () { dressForm(); if (form.locked) lockForm(); readForm(); };
-      // Whatever the captain changes in a question is theirs from then on.
+      // Whatever the person changes in a question is theirs from then on.
       var touch = function (event) {
         var target = event.target;
         if (form.filling || form.locked || !target || !target.name || !kindOf(target)) return;
@@ -699,7 +699,7 @@ ${FRAME_TAG_SCRIPT}
       };
       document.addEventListener("input", checkAll, true);
       document.addEventListener("input", touch, true);
-      // The captain's words in a preview's field outrank a setting waiting on them.
+      // The person's words in a preview's field outrank a setting waiting on them.
       document.addEventListener("input", function (event) {
         if (form.filling || form.applying || !event.target || !takesWords(event.target)) return;
         Object.keys(form.waiting).forEach(function (name) {
@@ -726,7 +726,7 @@ ${FRAME_TAG_SCRIPT}
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: visibility.concat(["name", "value", "disabled", "required", "checked", "selected", "data-inf-recommended", "data-inf-current", "data-inf-write-in"])
+        attributeFilter: visibility.concat(["name", "value", "disabled", "required", "checked", "selected", "data-gm-recommended", "data-gm-current", "data-gm-write-in"])
       });
     }
     readForm();

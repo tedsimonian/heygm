@@ -81,7 +81,7 @@ import kotlinx.coroutines.launch
 fun PanelsColumn(model: PanelsModel, modifier: Modifier, readingRoom: Dp = 0.dp) {
     val scroll = rememberScrollState()
     PhoneMotion.Scroll(scroll)
-    // The captain's full-screen reading: the column's scroll steps the top bar aside (`HomeChrome.panelsScrolled`),
+    // The person's full-screen reading: the column's scroll steps the top bar aside (`HomeChrome.panelsScrolled`),
     // and the column scrolls by the bar's move, so what is read keeps its place.
     val chrome = LocalHomeChrome.current
     val density = LocalDensity.current.density
@@ -306,7 +306,7 @@ private fun StatusSection(model: PanelsModel, panel: PhonePanel, section: PhoneP
             if (section.reads.all { it.asked }) {
                 PhoneButton(PhoneMessages.`panelFailingAsked`(), enabled = false) {}
                 Text(PhoneMessages.`panelFailingLooking`(), style = PhoneFonts.caption, color = palette.muted)
-            } else button(PhoneMessages.`panelFailingAsk`(), PanelStatusPress.AskFirstmate)
+            } else button(PhoneMessages.`panelFailingAsk`(), PanelStatusPress.AskGm)
         }
         is PhonePanelStatus.Asking, is PhonePanelStatus.Declined -> {
             val asks = (section as? PhonePanelStatus.Asking)?.asks ?: (section as PhonePanelStatus.Declined).asks
@@ -337,7 +337,7 @@ private fun StatusSection(model: PanelsModel, panel: PhonePanel, section: PhoneP
 private fun toneColor(tone: String) = LocalPalette.current.let { palette ->
     when (tone) {
         "warn" -> palette.warning
-        "captain" -> palette.captain
+        "person" -> palette.person
         else -> palette.idle
     }
 }
@@ -364,7 +364,7 @@ private fun failingLine(row: PhonePanel.FailingRead): String {
 }
 
 /**
- * A file the captain's own panel showed with `files.show` (docs/android.md, "Files a panel shows"), under the panel's
+ * A file the person's own panel showed with `files.show` (docs/android.md, "Files a panel shows"), under the panel's
  * page on the Panels tab or its card on Home: from the press, a line waiting for the computer and Cancel; while the
  * computer sends it, a card file row's line, progress bar and Cancel; once it arrived whole, the system viewer; if it
  * stopped, why on a line under the file's name and size, until the panel shows a file again.

@@ -8,13 +8,13 @@ import type { GuardMediaCase, GuardMediaReading } from "./browserProvided";
  * The task browser's page guard (`pickerGuard`, src/main/host/pageGuard.ts)
  * in a real Chromium page, installed as the host installs it, with the
  * host's own answer to each ask (`answerScript`, src/main/host/pageHold.ts):
- * no, as the core answers while the crewmate drives, or yes, as the
- * captain's Allow once is. Each case clicks a site's button, as the
- * crewmate's own click does, which asks for the camera, the microphone or
+ * no, as the core answers while the helper drives, or yes, as the
+ * person's Allow once is. Each case clicks a site's button, as the
+ * helper's own click does, which asks for the camera, the microphone or
  * both as the case says: through the page's own function, one from a frame
  * on the page, or one of the two older callback functions on Navigator. The
  * site holds the camera and microphone grants, as a site does
- * in Chrome's kept profile while another browser there holds the captain's
+ * in Chrome's kept profile while another browser there holds the person's
  * Allow once. The browser's camera and microphone are Chromium's stand-ins,
  * never the computer's. A reading gives the kinds of the tracks the page
  * got, or the error it met, and the kind of each ask the host heard.
@@ -73,7 +73,7 @@ export async function pageGuardMedia(
     const readings: GuardMediaReading[] = [];
     for (const each of cases) {
       await page.goto(`${SITE_ORIGIN}/`);
-      allow = each.who === "captain";
+      allow = each.who === "person";
       asked = [];
       await page.evaluate((chosen) => {
         (globalThis as unknown as { mediaCase: GuardMediaCase }).mediaCase = chosen;

@@ -22,9 +22,9 @@ import {
 } from "./integrationApprovalCard";
 
 /**
- * The card for a crewmate's rows asked ahead to one connection (INF-7339
+ * The card for a helper's rows asked ahead to one connection (an earlier task
  * piece 3, docs/integrations.md "Asking ahead"; the prototype's job card):
- * the crewmate's reason, then "The job needs" with one ticked line per row
+ * the helper's reason, then "The job needs" with one ticked line per row
  * saying what its yes would cover, a removal marked, each example request
  * folded, one quiet line on how far the yes reaches, and a fold counting
  * the rows on cards waiting behind it. Not now and Allow for this task are
@@ -44,19 +44,19 @@ export function integrationAheadCard(
   const shared = reasons.length === 1 ? reasons[0] : undefined;
   const rows = listed.map((ask, index) =>
     [
-      `<li class="inf-ask${removes(ask) ? " inf-ask-removes" : ""}" data-inf-ask-row="${text(ask.id)}">`,
-      '<div class="inf-ask-head">',
-      `<span class="inf-ask-n">${index + 1}</span>`,
-      `<span class="inf-ask-name inf-ask-call">${aheadLine(ask)}</span>`,
+      `<li class="gm-ask${removes(ask) ? " gm-ask-removes" : ""}" data-gm-ask-row="${text(ask.id)}">`,
+      '<div class="gm-ask-head">',
+      `<span class="gm-ask-n">${index + 1}</span>`,
+      `<span class="gm-ask-name gm-ask-call">${aheadLine(ask)}</span>`,
       options.joined?.has(ask.id)
-        ? `<span class="inf-ask-joined">${ASK_ROW_WORDS.joined}</span>`
+        ? `<span class="gm-ask-joined">${ASK_ROW_WORDS.joined}</span>`
         : "",
-      `<label class="inf-ask-out"><input type="checkbox" name="${text(allowFieldOf(ask.id))}" value="${ALLOW_VALUE}" checked> ${text(AHEAD_CARD_WORDS.allow)}</label>`,
+      `<label class="gm-ask-out"><input type="checkbox" name="${text(allowFieldOf(ask.id))}" value="${ALLOW_VALUE}" checked> ${text(AHEAD_CARD_WORDS.allow)}</label>`,
       "</div>",
-      !shared && ask.reason ? `<p class="inf-ask-why">${text(ask.reason)}</p>` : "",
-      `<details class="inf-grants-more" data-inf-ask-whole><summary>${text(AHEAD_CARD_WORDS.example)}</summary>`,
+      !shared && ask.reason ? `<p class="gm-ask-why">${text(ask.reason)}</p>` : "",
+      `<details class="gm-grants-more" data-gm-ask-whole><summary>${text(AHEAD_CARD_WORDS.example)}</summary>`,
       ask.description ? `<p>${text(ask.description)}</p>` : "",
-      `<div data-inf-call>${inputLines(ask.input)}</div>`,
+      `<div data-gm-call>${inputLines(ask.input)}</div>`,
       "</details>",
       "</li>",
     ].join(""),
@@ -68,14 +68,14 @@ export function integrationAheadCard(
     priority: HOST_CARD_PRIORITY,
     title: AHEAD_CARD_WORDS.title(first.place),
     meta: task.title,
-    answeredBy: "crewmate",
+    answeredBy: "helper",
     body: [
-      '<dl class="inf-grants" data-inf-ask-facts>',
+      '<dl class="gm-grants" data-gm-ask-facts>',
       shared ? `<dt>${text(INTEGRATION_ASK_WORDS.reason)}</dt><dd>${text(shared)}</dd>` : "",
       `<dt>${text(AHEAD_CARD_WORDS.needs)}</dt>`,
-      `<dd><ol class="inf-asks" data-inf-ahead>${rows.join("")}</ol></dd>`,
+      `<dd><ol class="gm-asks" data-gm-ahead>${rows.join("")}</ol></dd>`,
       "</dl>",
-      `<p class="inf-grants-note" data-inf-ask-still>${text(
+      `<p class="gm-grants-note" data-gm-ask-still>${text(
         screenedWords(
           AHEAD_CARD_WORDS.note,
           listed.map((ask) => ask.scope),
@@ -108,7 +108,7 @@ function aheadLine(ask: IntegrationAsk): string {
   const text = escapeCardText;
   const scope = ask.scope;
   const place = placeOf(scope);
-  const mono = (value: string) => `<span class="inf-mono">${text(value)}</span>`;
+  const mono = (value: string) => `<span class="gm-mono">${text(value)}</span>`;
   if (place?.container && place.size === "changes")
     return withMono((project) => m.integrationsPlaceChanges({ project }), place.container);
   if (place?.container && place.size === "removals")

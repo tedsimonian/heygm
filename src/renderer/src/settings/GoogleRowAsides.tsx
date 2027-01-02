@@ -34,13 +34,13 @@ export function GoogleRemoveConfirm({
   onCancel: () => void;
 }) {
   return (
-    <div className="fm-connect-aside fm-forges-aside" data-integration-remove={integration.id}>
-      <p className="fm-integrations-notice-lead">
+    <div className="gm-connect-aside gm-forges-aside" data-integration-remove={integration.id}>
+      <p className="gm-integrations-notice-lead">
         {m.integrationsGoogleRemoveOthers({
           account: integration.account ?? integration.name,
         })}
       </p>
-      <div className="fm-forges-aside-actions">
+      <div className="gm-forges-aside-actions">
         <Button variant="danger" size="sm" onClick={onRemove}>
           {m.settingsIntegrationsSignOutRemove()}
         </Button>
@@ -76,17 +76,17 @@ export function GoogleOtherAccount({
 }) {
   return (
     <div
-      className="fm-connect-aside fm-forges-aside"
+      className="gm-connect-aside gm-forges-aside"
       role="status"
       data-integration-other-account={integration.id}
     >
-      <p className="fm-integrations-notice-lead">
+      <p className="gm-integrations-notice-lead">
         {m.integrationsGoogleOtherAccountLead({
           account: other.account,
           row: integration.account ?? integration.name,
         })}
       </p>
-      <div className="fm-forges-aside-actions">
+      <div className="gm-forges-aside-actions">
         <Button variant="secondary" size="sm" onClick={() => onAnswer(true)}>
           {m.integrationsGoogleOtherAccountAdd({ account: other.account })}
         </Button>

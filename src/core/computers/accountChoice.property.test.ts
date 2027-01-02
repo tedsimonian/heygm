@@ -16,7 +16,7 @@ import { AccountSelectors, SelectionMarks, withheldModelsOf } from "./accountCho
 import { ownAccountFacts } from "./accountFacts";
 import { signInsReport } from "./signInsReport";
 
-// INF-8732 (INF-8661 part 3): one rule chooses an account on every computer.
+// One rule chooses an account on every computer.
 // Rule: given the same account facts - which accounts are on, signed in,
 // pinned, which projects each one's Use on allows, how much allowance each
 // reading shows, which cut-off stands on each, when each was last picked and
@@ -29,7 +29,7 @@ import { signInsReport } from "./signInsReport";
 // switch card (`roomElsewhere`).
 // Each case is a seeded set of two to four Claude accounts; the facts are
 // laid on one real vault, and both selectors read it.
-// INF-11370 (INF-11366's plan, part 1): the home's selector reads its own
+// An earlier task (a plan, part 1): the home's selector reads its own
 // facts the way it reads a computer's - built by the same function
 // (`ownAccountFacts`) and read through the same pool - so from the same
 // facts, fresh or older than the staleness limit, both also give the same
@@ -258,8 +258,8 @@ describe("one account rule on every computer", () => {
         return held && { ...held, account: held.account.replace(`@${DEVICE}`, "") };
       };
       expect(hold(DEVICE), label).toEqual(hold(null));
-      expect(at.there.crewAccount(CLAUDE_PROVIDER_ID, OPUS, undefined, "task"), label).toBe(
-        at.home.crewAccount(CLAUDE_PROVIDER_ID, OPUS, undefined, "task"),
+      expect(at.there.studioAccount(CLAUDE_PROVIDER_ID, OPUS, undefined, "task"), label).toBe(
+        at.home.studioAccount(CLAUDE_PROVIDER_ID, OPUS, undefined, "task"),
       );
       for (const id of at.ids) {
         expect(at.there.offers(id, "task"), `${label} offers ${id}`).toBe(

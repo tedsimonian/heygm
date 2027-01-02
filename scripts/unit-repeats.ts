@@ -40,10 +40,10 @@ import {
 
 /**
  * Every edited Vitest file runs three rounds with no retries, on hosted Linux in the branch check
- * (INF-17739, the captain's pick "Repeat on GitHub, start now", which replaces his INF-2273 override for these
+ * (the person's pick "Repeat on GitHub, start now", which replaces his an earlier task override for these
  * files). Only a file Linux cannot prove also keeps three local rounds: a Mac-listed one, a Windows-only one or one of
- * `LINUX_SKIPS`. An unedited direct importer or literal path reader (INF-2394 measure 3) runs once in the branch
- * check, a probe included, or once locally when it is Mac-listed; a data file counts as part of the module importing it (INF-2426), and so does served text such as the generated runbook fallback (INF-2925).
+ * `LINUX_SKIPS`. An unedited direct importer or literal path reader (an earlier task measure 3) runs once in the branch
+ * check, a probe included, or once locally when it is Mac-listed; a data file counts as part of the module importing it, and so does served text such as the generated runbook fallback.
  *
  *   node scripts/unit-repeats.ts [--base <ref>] [--head <ref>] [--workers <n>] [--shard <index/count>] [--full] [--run]
  *     (what still runs locally; a full pass is kept in the working copy's git folder, and a later run, unless --full,
@@ -58,7 +58,7 @@ import {
  *     windows.yml's tests job runs, as its `tests` output, for the branch check's Windows job)
  *   node scripts/unit-repeats.ts --owed --root <checkout> [--base <ref>] --all-parts | --part <index>/<count> [--end-history] --run
  *     (ci.yml's `edited_rounds` request, for another checkout's version: only the edited files' rounds and the
- *     unedited probes, what a branch check from before INF-17739 left to local rounds, so its branch needs no new push)
+ *     unedited probes, what a branch check from before an earlier task left to local rounds, so its branch needs no new push)
  *
  * The existing changed-path reader owns selection. Fresh rounds stop at the
  * first failure or interruption, without retries. An unreadable base fails.
@@ -71,7 +71,7 @@ const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const MAC_LISTED: ReadonlySet<string> = new Set(MAC_UNIT_FILES);
 const PROBE_LISTED: ReadonlySet<string> = new Set(PROBE_FILES);
 
-/** INF-2259 accepted override: ordinary coverage plus two more rounds. */
+/** An earlier task accepted override: ordinary coverage plus two more rounds. */
 export const REPEATS = 3;
 
 export type Selection = { repeat: string[]; onMac: string[] };
@@ -86,7 +86,7 @@ export type LocalPick = LocalSelection & { hostedRounds: string[]; toBranchCheck
  */
 export const LINUX_SKIPS: Readonly<Record<string, string>> = {
   "src/core/antigravity/antigravityTools.live.test.ts": "runs only when asked, on a signed-in Antigravity",
-  "src/core/claude/claudeFirstmateSeat.live.test.ts": "runs only when asked, on a signed-in Claude",
+  "src/core/claude/claudeGmSeat.live.test.ts": "runs only when asked, on a signed-in Claude",
   "src/core/claude/claudeIdleReattach.live.test.ts": "runs only when asked, on a signed-in Claude",
   "src/core/claude/claudeLoginProbe.test.ts": "runs only when asked, on a real Claude sign-in",
   "src/core/claude/claudeModelProbe.test.ts": "runs only when asked, on a signed-in Claude",
@@ -131,17 +131,17 @@ export function selectLocalUnits(
  * The branch check runs the unedited direct readers once, on
  * Linux, in the in-memory cohorts and the integration cohort: an integration
  * reader such as a workflow's test was listed and never run, so
- * its break merged (INF-2478). It runs each edited Vitest file three rounds
+ * its break merged. It runs each edited Vitest file three rounds
  * there too (`runEditedRounds`), whichever kind it is. A browser file
  * runs here too, in the browser project, when the browser step skips: a
  * change to src/shared/cards.ts alone reached twelve browser tests and ran
- * none (INF-2999). Naming a project costs a round with no file of it
+ * none. Naming a project costs a round with no file of it
  * nothing, and the step before installs the Chromium the browser one draws in.
- * An unedited probe that reads a changed file runs here as well (INF-17739):
+ * An unedited probe that reads a changed file runs here as well:
  * every change adds a release note, which tests/release-notes.test.ts reads,
  * so leaving probes to a local round kept every change in the Mac's line.
  * Two kinds of unedited reader stay with another run, listed apart with
- * where each runs: a Mac-listed one with the crewmate's local round, and a
+ * where each runs: a Mac-listed one with the helper's local round, and a
  * browser file with the browser step when the change touches the renderer or
  * its browser tests, since that step then runs every browser file.
  */
@@ -151,7 +151,7 @@ export const REACH_PROJECTS = ["pure", "unit", "unit-isolated", "integration", "
  * `windows` holds the selected files windows.yml's tests job runs (scripts/windows-paths.ts windowsOnlyTests). They
  * stay in the Linux run too, for any case they hold that runs anywhere, but their Windows cases skip on Linux, so the branch
  * check also runs them through that job on Windows: bf9c0f3b05 broke readPolicy.registry.integration.test.ts, whose
- * branch check passed with every Windows case skipped, and held a batch (INF-16142's fix 3).
+ * branch check passed with every Windows case skipped, and held a batch.
  */
 export type LinuxReach = {
   /** Unedited readers: once. */
@@ -181,7 +181,7 @@ export function selectLinuxReach(
     // edited tests/run-temp-root.test.ts is Mac-listed and failed on Linux.
     if (edited.has(file)) reach.repeat.push(file);
     else if (MAC_LISTED.has(file))
-      reach.elsewhere.push({ file, where: "needs a Mac: the crewmate's local round" });
+      reach.elsewhere.push({ file, where: "needs a Mac: the helper's local round" });
     else if (file.startsWith("tests/browser/") && browserStep)
       reach.elsewhere.push({
         file,
@@ -192,7 +192,7 @@ export function selectLinuxReach(
   return reach;
 }
 
-/** What a branch check from before INF-17739 left to local rounds: the edited files' rounds and the unedited probes. */
+/** What a branch check from before an earlier task left to local rounds: the edited files' rounds and the unedited probes. */
 export function owedRounds({ run, repeat, windows }: LinuxReach): LinuxReach {
   return { run: run.filter((file) => PROBE_LISTED.has(file)), repeat, elsewhere: [], windows };
 }
@@ -234,7 +234,7 @@ export function unreported(
 }
 
 /**
- * The most selected test files one Vitest run of the reader step takes (INF-4163).
+ * The most selected test files one Vitest run of the reader step takes.
  * The pure and unit projects share one module cache per worker (isolate: false), so a worker keeps what each file
  * leaves behind - its modules, state a test kept, native memory the heap does not count - until its run ends.
  * A branch whose selection reached 454 files ran two such workers at 3.2 and 2.4 GB on the check's runner, which has
@@ -255,7 +255,7 @@ export function reachRuns(files: readonly string[], most = REACH_RUN_FILES): str
 }
 
 /**
- * The most measured seconds of tests one part of the reader step holds (INF-5493): a measured second is one the file
+ * The most measured seconds of tests one part of the reader step holds: a measured second is one the file
  * took in main's Linux test groups (tests/helpers/shardTimings.json and reachTimings.json, scripts/shard-timings.ts).
  * The step once ran every selected file on one machine, so its time grew with the selection and with that machine's
  * pace: a change to the shared orchestrator and forge files selected 334 files holding 2,579 measured seconds, which
@@ -284,8 +284,8 @@ export function reachSeconds(
 }
 
 /**
- * The fewest measured seconds each part holds when the first REACH_SPREAD_PARTS parts share a selection (INF-8949's
- * velocity review, the captain's pick "Split a branch check's reached tests across the four part machines it already
+ * The fewest measured seconds each part holds when the first REACH_SPREAD_PARTS parts share a selection (an earlier task's
+ * velocity review, the person's pick "Split a branch check's reached tests across the four part machines it already
  * starts, with a floor per part"). Parts 2 to REACH_PARTS_AT_ONCE start beside the first on every change, so a part
  * they take costs only its own Chromium, test tools and Vitest start, about half a minute; 120 measured seconds is
  * about a minute at the usual pace, so a part this light still takes more off the first part than it adds, while a
@@ -325,9 +325,9 @@ export function reachParts(
  * How many parts start beside the first, before anything counts them: ci.yml's reached-tests-parts lists parts 2 to
  * this one, and each machine counts the parts itself and ends after its install when the version needs fewer. They
  * once waited for the code checks job to count them, which started them a median 3.2 minutes after the first part in
- * 13 multi-part checks (INF-8593's velocity review); an unneeded one now costs about a minute of a hosted machine.
+ * 13 multi-part checks (an earlier task's velocity review); an unneeded one now costs about a minute of a hosted machine.
  * Parts 5 to 8 waited for the code checks too, a median 3.2 minutes per wide check, once refreshed test times made
- * more selections need more than four parts (INF-10719's velocity review, the captain's pick "start branch-check parts
+ * more selections need more than four parts (an earlier task's velocity review, the person's pick "start branch-check parts
  * 5 to 8 with 2 to 4"). The code checks still count and start any part past it (`laterParts`).
  */
 export const REACH_PARTS_AT_ONCE = 8;
@@ -384,7 +384,7 @@ export function partMatrix(parts: readonly string[][], started = 0): string {
 /**
  * Leave the checkout the history the swept batch's tests have, its own commit alone. The branch check's checkout holds
  * every commit but few of their files (blob:none), and git refuses to serve a copy with files missing, so a test that
- * copies the project from its checkout failed here alone (tests/task-restart-run.test.ts, INF-17128's rounds). For a
+ * copies the project from its checkout failed here alone (tests/task-restart-run.test.ts, an earlier task's rounds). For a
  * disposable checkout only, and only once the change's files are chosen, since its base is gone after it.
  */
 export function endHistoryAtHead(root: string): void {
@@ -654,7 +654,7 @@ export function summaryLines(
   return [...lines, ...branchCheckLines(selection)];
 }
 
-/** What this run leaves to the branch check, so a crewmate waits for that check and not for a local place. */
+/** What this run leaves to the branch check, so a helper waits for that check and not for a local place. */
 function branchCheckLines({ hostedRounds, toBranchCheck }: LocalPick): string[] {
   const list = (files: readonly string[]) => files.map((file) => `- \`${file}\``);
   return [

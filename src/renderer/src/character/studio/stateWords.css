@@ -1,0 +1,56 @@
+/* The helper's state words (docs/first-launch.md "The helper's state
+   words"): one small word directly over a helper. --text-xs, --fg-2,
+   4px over the cartridge, on a plate like the areas' names, and never the
+   state's color: the color stays on the cartridge. Like the names, the
+   text is counter-scaled so a fitted formation never shrinks it. It fades in
+   over --dur-med and out over --dur-slow; under reduced motion the fade is
+   opacity alone. */
+.gm-studio-state-words {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.gm-studio-state-word-anchor {
+  position: absolute;
+  left: 0; /* physical: the painter writes left-based stage coordinates */
+  top: 0;
+}
+.gm-studio-state-word {
+  position: absolute;
+  left: 0; /* physical: translate(-50%) centres the box on its painted anchor */
+  transform-origin: 50% 100%;
+  transform: translate(-50%, calc(-100% - var(--studio-state-word-gap) / var(--studio-fit-scale)))
+    scale(calc(1 / var(--studio-fit-scale)));
+  margin: 0;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #3f3330d9;
+  color: #f6f0ea;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--studio-state-word-fade-out) var(--ease-out);
+}
+.gm-studio-state-word[data-on="true"] {
+  opacity: 1;
+  animation: gm-studio-state-word-in var(--studio-state-word-fade-in) var(--ease-out);
+}
+@keyframes gm-studio-state-word-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gm-studio-state-word {
+    transition-duration: var(--dur-fade);
+    transition-timing-function: linear;
+  }
+  .gm-studio-state-word[data-on="true"] {
+    animation-duration: var(--dur-fade);
+    animation-timing-function: linear;
+  }
+}

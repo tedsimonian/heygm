@@ -27,7 +27,7 @@ export type StallCardHost = {
     taskId: string,
     title: string,
     wake: string | TypedWake,
-    verdict: "routine" | "captain",
+    verdict: "routine" | "person",
     reason: string,
     rule: IdleRule,
     effect: () => void,
@@ -38,7 +38,7 @@ export type StallCardHost = {
 
 /**
  * The task's current pull request, linked from the record's typed facts
- * (outside issue #407): the words the card repeats from the crew name it as
+ * (outside issue #407): the words the card repeats from the studio name it as
  * plain text. Empty unless the record knows both the number and its page,
  * and the page is the current change's own (a selected pull request moves
  * both, `changeProjection.ts`).
@@ -48,20 +48,20 @@ function pullRequestLine(record: TaskRecord): string {
   const url = record.delivery?.prUrl;
   if (number === undefined || number !== record.delivery?.prNumber) return "";
   if (!url || !/^https:\/\//.test(url)) return "";
-  const link = `<a class="inf-mono" href="${escapeCardText(url)}">PR #${number}</a>`;
+  const link = `<a class="gm-mono" href="${escapeCardText(url)}">PR #${number}</a>`;
   return `<p>${m.cardStallPullRequest({ pullRequest: link })}</p>`;
 }
 
 /**
- * Rung 3 of the idle ladder (the captain's Q3, a decision of 2026-09-26
- * that revises the card rule): the Firstmate let two wakes about a stuck
- * crewmate go, so the work cannot move without the captain, and the host
+ * Rung 3 of the idle ladder (the person's Q3, a decision of 2026-09-26
+ * that revises the card rule): the GM let two wakes about a stuck
+ * helper go, so the work cannot move without the person, and the host
  * raises its own card - the app's attention, like the sign-in card. Like
- * every card with actions it places the captain gate on its task, so it
+ * every card with actions it places the person gate on its task, so it
  * holds the turn while it is up and nothing repeats; it leaves on a
- * choice (Back to backlog parks the task, INF-3143), when the task moves -
- * unless a reply under it still waits on the first mate, which answers it
- * (INF-1670) - when it goes back to the backlog, or when the task closes.
+ * choice (Back to backlog parks the task), when the task moves -
+ * unless a reply under it still waits on the GM, which answers it
+ * - when it goes back to the backlog, or when the task closes.
  * The minus only minimizes the alert and keeps its card and gate pending.
  */
 export function raiseStallCard(
@@ -92,20 +92,20 @@ export function raiseStallCard(
     : last.kind === "report"
       ? `<p>What it last said: ${escapeCardText(reportSummary(last.text) || last.text)}</p>`
       : `<p>Its last try ended in a problem: ${escapeCardText(failureProblem(last.data, last.text, true))}.</p>`;
-  // A held lane's nudge never reached its crewmate, so the card does not count it.
+  // A held lane's nudge never reached its helper, so the card does not count it.
   const told =
     nudged && !crashHeld
       ? "It was nudged once, and your GM was told twice, and nothing has moved since."
       : "Your GM was told twice, and nothing has moved since.";
-  // A wait its crewmate declared with no card up is a question nobody put
-  // to him (INF-11): the card names it in the crewmate's words.
-  const wait = record.delivery?.captainWait;
+  // A wait its helper declared with no card up is a question nobody put
+  // to him: the card names it in the helper's words.
+  const wait = record.delivery?.personWait;
   const opening = wait
     ? `<p>It waits on you to ${escapeCardText(wait.reason)}, and no card has asked you. ${told}</p>`
     : `<p>It stopped with nothing running and no question for you. ${told}</p>`;
-  // The same typed wait it stopped on (F1 of INF-1554, "Keep the card for
+  // The same typed wait it stopped on (F1 of an earlier task, "Keep the card for
   // you after the last wake"): what it still waits on, and the recovery
-  // attempts the first mate recorded since, never an older verdict.
+  // attempts the GM recorded since, never an older verdict.
   const attempts = observed
     ? host.tasks
         .timeline(record.id)
@@ -138,8 +138,8 @@ export function raiseStallCard(
     priority: HOST_CARD_PRIORITY,
     title: stallCardTitle(record.title, stuckFor),
     // The head leads with the task's key from `taskId`, as on every card
-    // about a task (INF-358), and the title names the task: nothing is
-    // left for the meta words to add, so the key reads once (INF-418).
+    // about a task, and the title names the task: nothing is
+    // left for the meta words to add, so the key reads once.
     meta: "",
     body: [
       opening,
@@ -148,15 +148,15 @@ export function raiseStallCard(
       lastLine,
       `<p>${nudges} Back to backlog parks it with its work kept until you start it, and your GM hears once if news reaches it. Discard ends it without merging, but keeps its work saved. For anything else, reply here.</p>`,
     ].join(""),
-    // The captain's choice on INF-1670: a reply here goes to the first
-    // mate, which can always answer, and nuanced operations ride it.
-    answeredBy: "firstmate",
+    // The person's choice on an earlier task: a reply here goes to the
+    // GM, which can always answer, and nuanced operations ride it.
+    answeredBy: "gm",
     actions: [
       ...(crashHeld ? [] : [nudge]),
       {
-        // INF-3143's direction A: a blocker nothing will change soon parks
+        // A blocker nothing will change soon parks
         // where its wait shows, its work kept, instead of a Nudge starting
-        // the cycle again. It took Keep waiting's place (the captain's
+        // the cycle again. It took Keep waiting's place (the person's
         // pick: a card holds three buttons).
         id: "backlog",
         label: "Back to backlog",
@@ -176,12 +176,12 @@ export function raiseStallCard(
     createdAt: now,
   };
   // In place of any further wake: the ledger row carries what went up,
-  // and the Firstmate's context shows the card and the task's stall line.
+  // and the GM's context shows the card and the task's stall line.
   host.recordSort(
     record.id,
     record.title,
     `host card ${id}: "${card.title}"`,
-    "captain",
+    "person",
     "two wakes about this idle helper went ignored; the host raised its own card.",
     "idle-card",
     () => {

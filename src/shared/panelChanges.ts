@@ -6,19 +6,19 @@ import type { ActionName } from "./actions";
  * (docs/primitives/app-actions.md, "A panel's changes"; docs/ui-plugins.md,
  * "Changing settings"): the host allowlist a panel's manifest `actions`
  * grant is read against. Every line answers: `true`, a panel granted it may
- * change it while the captain's own click or key is in the panel, or an excuse whose
- * ground comes from the catalog's closed set, as the first mate's do. A new
+ * change it while the person's own click or key is in the panel, or an excuse whose
+ * ground comes from the catalog's closed set, as the GM's do. A new
  * line answers here too, or the catalog does not compile.
  *
  * The grant covers how the app looks and sounds, and how work runs
  * (projects, models, accounts, automations), each named on the panel's
  * approval card. Nothing a panel may change uses a credential, answers a
- * consent card, deletes, or moves the first mate's record. Some of what it
+ * consent card, deletes, or moves the GM's record. Some of what it
  * may change does widen how far the app goes on its own, each by the
- * captain's choice of the setting on that card: a project's merging without
- * asking (`autonomy`), choosing on its crew's decision cards
+ * person's choice of the setting on that card: a project's merging without
+ * asking (`autonomy`), choosing on its studio's decision cards
  * (`decisionCards`) or with no checks required (`requireChecks`), a lifted
- * cost limit, and an automation's prompt, which runs as the captain's
+ * cost limit, and an automation's prompt, which runs as the person's
  * scheduled words. Where a project's code lives or is pushed never changes
  * from a panel (`personal/panelChange.ts`).
  *
@@ -29,7 +29,7 @@ import type { ActionName } from "./actions";
 export const PANEL_CHANGES = {
   "project-setup": [
     "ruling",
-    "Adding a project stays on its own setup card and Settings → Games and tools (FI3-1531)",
+    "Adding a project stays on its own setup card and Settings → Games and tools (PI3-1531)",
   ],
   "project-remove": ["destructive", "Takes a project off the list and ends its planned work"],
   "project-settings": true,
@@ -71,13 +71,13 @@ export const PANEL_CHANGES = {
   "custom-connection": ["credential", "A custom connection's key"],
   "decision-key": ["credential", "A decision model's key"],
   "panel-remove": ["destructive", "Removes a panel and its folder from the rail"],
-  "task-actions": ["crew-only", "A panel moves tasks through its own moves grant"],
+  "task-actions": ["studio-only", "A panel moves tasks through its own moves grant"],
   settle: ["consent", "A merge or discard stays on its task's own card"],
   "card-close": ["consent", "Closing a card stays the user's on that card"],
   "plugin-consent": ["consent", "A panel never answers its own or another panel's approval card"],
   recovery: ["consent", "Recovery buttons stay on the recovery card"],
   "ask-first-merge": ["consent", "An ask-first project's merge stays on its merge card"],
-  "show-card": ["crew-only", "A panel brings a card forward through its own pointing"],
+  "show-card": ["studio-only", "A panel brings a card forward through its own pointing"],
   "card-aside": [
     "window",
     "Putting a card aside stays the user's minus, their voice and the GM on their ask",
@@ -112,12 +112,12 @@ export const PANEL_CHANGES = {
   "kept-files": ["destructive", "A shorter time deletes kept working files at once"],
   "panels-switch": ["consent", "The panels switch is the user's consent to run panels at all"],
   dictation: true,
-  "firstmate-model": true,
-  "firstmate-account": true,
-  "crew-slots": true,
-  "crew-speed": true,
-  "crew-reasoning": true,
-  "crew-slots-reset": true,
+  "gm-model": true,
+  "gm-account": true,
+  "studio-slots": true,
+  "studio-speed": true,
+  "studio-reasoning": true,
+  "studio-slots-reset": true,
   "model-pins": true,
   "decision-model": true,
   "live-voice-style": true,
@@ -148,7 +148,7 @@ export const PANEL_CHANGES = {
   "project-batch-control": true,
   "cost-limit": true,
   "summary-point": true,
-  "crew-actions": [
+  "studio-actions": [
     "consent",
     "Helper actions is the user's choice of how much the helpers do without a yes",
   ],
@@ -158,9 +158,9 @@ export const PANEL_CHANGES = {
   "personal-resources": true,
   "window-wash": true,
   "window-size": true,
-  "crew-model-names": true,
-  "crew-labels": true,
-  "crew-grouping": true,
+  "studio-model-names": true,
+  "studio-labels": true,
+  "studio-grouping": true,
   "side-by-side-views": true,
   "card-view": true,
   "ambient-music": true,
@@ -182,7 +182,7 @@ export const PANEL_CHANGES = {
   "automation-edit": true,
   "automation-state": true,
   "automation-pause-all": true,
-  "automation-notes": ["crew-only", "An automation's notes are written by its run's helper"],
+  "automation-notes": ["studio-only", "An automation's notes are written by its run's helper"],
   "automation-delete": ["destructive", "Deletes an automation and its run history"],
   "automation-apply": ["consent", "Applies a project file's change the user looked at"],
   "project-file-apply": [
@@ -197,8 +197,8 @@ export const PANEL_CHANGES = {
   "keep-home": ["other-computer", "Chooses which of two GMs keeps the record"],
   "kept-job-forget": ["destructive", "Forgets a kept job whose remove did not finish"],
   "secrets-page": ["credential", "Secrets stay in Settings → Privacy and data"],
-  "show-task": ["crew-only", "A panel opens a task's record through its own pointing"],
-  "show-settings": ["crew-only", "A panel opens Settings through its own pointing"],
+  "show-task": ["studio-only", "A panel opens a task's record through its own pointing"],
+  "show-settings": ["studio-only", "A panel opens Settings through its own pointing"],
   "update-channel": true,
   "update-check": true,
   "models-check": true,

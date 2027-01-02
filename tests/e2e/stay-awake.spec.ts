@@ -8,8 +8,7 @@ import { KnowledgeStore } from "../../src/core/storage/knowledgeStore";
 import { DECISION_APPROVAL_VERSION } from "../../src/shared/decisionUses";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
-import { launchClaudeCrew } from "./claudeCrew";
-import { CLAUDE_CREW_PROMPT_MARKER } from "./crewScripts";
+import { launchClaudeStudio } from "./claudeStudio";
 import { openDevices } from "./deviceFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -22,10 +21,11 @@ import {
   RESOURCE_USE_RELEASE,
   resourceUse,
 } from "./scenarios/resourceUse";
+import { CLAUDE_STUDIO_PROMPT_MARKER } from "./studioScripts";
 import { MAC_ONLY_TAG } from "./tags";
 
 /**
- * INF-14680, from INF-14670's approved plan: while crew work runs on a
+ * From an approved plan: while studio work runs on a
  * computer the app keeps it from idle sleep, by default only plugged in, and
  * lets it go when the last work ends and at quit; Settings -> Devices says so
  * on the computer's row. macOS's own record of sleep holds (`pmset -g
@@ -50,7 +50,7 @@ async function startHeldTurn(launched: LaunchedApp, title: string): Promise<stri
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
   await input.press("Enter");
-  // The crewmate's step waits on the model, so its turn runs until stopped.
+  // The helper's step waits on the model, so its turn runs until stopped.
   await expect.poll(() => mockProvider?.heldRequests(), { timeout: 30_000 }).toBe(1);
   const key = await taskKey(page, title);
   const id = await page.evaluate(
@@ -63,21 +63,24 @@ async function startHeldTurn(launched: LaunchedApp, title: string): Promise<stri
 
 const ownAwakeLine = (page: Page) => page.locator('[data-device-while="this"] [data-device-awake]');
 
-test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () => {
+test.describe("staying awake while the studio works", { tag: MAC_ONLY_TAG }, () => {
   test.skip(
     process.platform !== "darwin",
     "pmset, which lists the holds macOS obeys, is the Mac's own.",
   );
   test("holds idle sleep plugged in from a turn's start to its stop, again for the next, and lets go at quit", async () => {
     test.setTimeout(180_000);
-    const launched = await launchClaudeCrew({ env: { HEYGM_STAND_IN_POWER: "plugged" } });
+    const launched = await launchClaudeStudio({ env: { HEYGM_STAND_IN_POWER: "plugged" } });
     const pid = launched.app.process().pid ?? 0;
     let closed = false;
     try {
       const { page, mockProvider } = launched;
       expect(sleepHolds(pid)).toEqual([]);
 
-      const first = await startHeldTurn(launched, `count the rivets ${CLAUDE_CREW_PROMPT_MARKER}`);
+      const first = await startHeldTurn(
+        launched,
+        `count the rivets ${CLAUDE_STUDIO_PROMPT_MARKER}`,
+      );
       await expect.poll(() => sleepHolds(pid).length, { timeout: 15_000 }).toBe(1);
       await openDevices(page);
       await expect(ownAwakeLine(page)).toHaveText(m.settingsDevicesAwakeKeeps());
@@ -87,7 +90,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
       await expect.poll(() => sleepHolds(pid).length, { timeout: 15_000 }).toBe(0);
 
       await page.keyboard.press("Escape");
-      await startHeldTurn(launched, `count the hatches ${CLAUDE_CREW_PROMPT_MARKER}`);
+      await startHeldTurn(launched, `count the hatches ${CLAUDE_STUDIO_PROMPT_MARKER}`);
       await expect.poll(() => sleepHolds(pid).length, { timeout: 15_000 }).toBe(1);
       await launched.close();
       closed = true;
@@ -97,8 +100,8 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
     }
   });
 
-  // INF-14680, the captain's answer: "Also hold while background runs continue".
-  test("keeps holding while a command the crewmate left running outlives its turn, and lets go when the command ends", async () => {
+  // The person's answer: "Also hold while background runs continue".
+  test("keeps holding while a command the helper left running outlives its turn, and lets go when the command ends", async () => {
     test.setTimeout(180_000);
     const launched = await launchApp({
       scenarios: [resourceUse],
@@ -153,13 +156,13 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
     }
   });
 
-  test("sleeps as usual on battery, holding nothing while the crew works, and says so on the row", async () => {
+  test("sleeps as usual on battery, holding nothing while the studio works, and says so on the row", async () => {
     test.setTimeout(180_000);
-    const launched = await launchClaudeCrew({ env: { HEYGM_STAND_IN_POWER: "battery" } });
+    const launched = await launchClaudeStudio({ env: { HEYGM_STAND_IN_POWER: "battery" } });
     const pid = launched.app.process().pid ?? 0;
     try {
       const { page } = launched;
-      await startHeldTurn(launched, `count the rivets ${CLAUDE_CREW_PROMPT_MARKER}`);
+      await startHeldTurn(launched, `count the rivets ${CLAUDE_STUDIO_PROMPT_MARKER}`);
       await openDevices(page);
       await expect(ownAwakeLine(page)).toHaveText(m.settingsDevicesAwakeBattery());
       expect(sleepHolds(pid)).toEqual([]);
@@ -178,7 +181,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
         id: "d:let-it-sleep",
         scope: "all",
         text: NEVER_AWAKE,
-        origin: "captain-turn",
+        origin: "person-turn",
         revision: 1,
         retired: false,
         createdAt: now,
@@ -189,7 +192,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
     );
     knowledge.close();
     const jev = await startAwakeJev();
-    const launched = await launchClaudeCrew({
+    const launched = await launchClaudeStudio({
       userDataDir,
       env: { HEYGM_STAND_IN_POWER: "plugged", HEYGM_JEV_URL: jev.url },
     });
@@ -207,7 +210,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
           }),
         DECISION_APPROVAL_VERSION,
       );
-      await startHeldTurn(launched, `count the rivets ${CLAUDE_CREW_PROMPT_MARKER}`);
+      await startHeldTurn(launched, `count the rivets ${CLAUDE_STUDIO_PROMPT_MARKER}`);
       await expect.poll(() => jev.asked.length, { timeout: 30_000 }).toBeGreaterThan(0);
       expect(jev.asked[0]?.standing_directions).toBe(`da: ${NEVER_AWAKE}`);
       await openDevices(page);

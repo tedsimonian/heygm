@@ -7,11 +7,11 @@ import {
   DELIVERY_COMPACT,
   DELIVERY_COMPLETE,
 } from "../../src/core/orchestrator/contextDelivery";
-import { FIRSTMATE_FAILURE_CARD_ID } from "../../src/core/orchestrator/hostCards";
+import { GM_FAILURE_CARD_ID } from "../../src/core/orchestrator/hostCards";
 import { chatFrame, customChatText } from "../helpers/customApiDialect";
 import { fillCustomApi, saveCustomApi } from "./customApi";
-import { chooseWhereFirstMateLives, justTalkFromStart } from "./firstLaunch";
-import { askFirstmate } from "./lastTurn";
+import { chooseWhereGmLives, justTalkFromStart } from "./firstLaunch";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { regionShot } from "./pictures";
 import { servedContext } from "./providerRequest";
@@ -34,7 +34,7 @@ type Logged = {
   messages: number;
   status: number;
   summaryInputChars?: number;
-  /** The newest context a first mate request carries, and whether it holds the fold's recovery. */
+  /** The newest context a GM request carries, and whether it holds the fold's recovery. */
   context?: "complete" | "changes";
   recovery?: boolean;
 };
@@ -52,7 +52,7 @@ function filler(turn: number, bytes: number): string {
   return lines.join("\n");
 }
 
-test("Firstmate compacts and keeps answering on a 48k custom model", async () => {
+test("GM compacts and keeps answering on a 48k custom model", async () => {
   const out = test.info().outputPath("wire");
   mkdirSync(out, { recursive: true });
   const log: Logged[] = [];
@@ -85,7 +85,7 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
       : system.includes("context summarization assistant")
         ? "summary"
         : body.tools?.some((tool) => tool.function.name === "emit_card")
-          ? "firstmate"
+          ? "gm"
           : "other";
     const entry: Logged = {
       n: log.length + 1,
@@ -102,7 +102,7 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
       status: 200,
     };
     if (kind === "summary") entry.summaryInputChars = transcript.length;
-    if (kind === "firstmate" && body.messages.at(-1)?.role === "user") {
+    if (kind === "gm" && body.messages.at(-1)?.role === "user") {
       const context = servedContext(raw);
       if (context?.delivery === DELIVERY_COMPLETE || context?.delivery === DELIVERY_COMPACT)
         entry.context = "complete";
@@ -136,9 +136,9 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
         return;
       }
       const result = transcript.includes('"role":"tool"');
-      if (result) res.end(customChatText("FIRSTMATE_CUSTOM_API_OK"));
+      if (result) res.end(customChatText("GM_CUSTOM_API_OK"));
       else {
-        const args = '{"text":"FIRSTMATE_CUSTOM_API_OK"}';
+        const args = '{"text":"GM_CUSTOM_API_OK"}';
         res.end(
           chatFrame({
             tool_calls: [
@@ -146,7 +146,7 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
                 index: 0,
                 id: "check_call",
                 type: "function",
-                function: { name: "firstmate_echo", arguments: args },
+                function: { name: "gm_echo", arguments: args },
               },
             ],
           }) +
@@ -171,11 +171,11 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
       );
       return;
     }
-    // A fold inside a turn steers its recovery in after the tool result
-    // (INF-1712): that user message is the app's own, not a captain message,
+    // A fold inside a turn steers its recovery in after the tool result:
+    // that user message is the app's own, not a person message,
     // so it is answered like the tool result it follows.
     const recoverySteer = entry.recovery === true && body.messages.at(-2)?.role === "tool";
-    if (kind === "firstmate" && body.messages.at(-1)?.role === "user" && !recoverySteer) {
+    if (kind === "gm" && body.messages.at(-1)?.role === "user" && !recoverySteer) {
       calls += 1;
       const args = JSON.stringify({
         title: `Noted part ${calls}`,
@@ -208,7 +208,7 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
   try {
     launched = await launchApp({ modelsJson: () => JSON.stringify({ providers: {} }) });
     const page = launched.page;
-    await chooseWhereFirstMateLives(page, "here");
+    await chooseWhereGmLives(page, "here");
     await page.locator("[data-first-run-gate] [data-connect-custom-api]").click();
     await fillCustomApi(page, {
       name: "Small context model",
@@ -220,15 +220,12 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
     await page.getByRole("button", { name: `Use ${MODEL}`, exact: true }).click();
     // A new person's first words go through the first game's start, whose box takes 10,000
     // characters, so the log parts wait for the main message.
-    await askFirstmate(page, "hello", undefined, justTalkFromStart);
+    await askGm(page, "hello", undefined, justTalkFromStart);
     expect(calls).toBe(1);
     for (let turn = 1; turn <= 10; turn++) {
-      await askFirstmate(
-        page,
-        `Here is log part ${turn}, just acknowledge it:\n${filler(turn, 12000)}`,
-      );
+      await askGm(page, `Here is log part ${turn}, just acknowledge it:\n${filler(turn, 12000)}`);
       const cards = await page.evaluate(() => window.heygm.cards.list());
-      const failure = cards.find((card) => card.id === FIRSTMATE_FAILURE_CARD_ID);
+      const failure = cards.find((card) => card.id === GM_FAILURE_CARD_ID);
       if (failure) {
         await expect(pager(page, cards.length)).toBeVisible();
         await showCard(page, failure.title);
@@ -243,25 +240,25 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
     // Short messages after the compactions: the saved summary and the kept
     // turns leave room for them, so none is refused.
     for (const text of ["try again", "hello", "hello again", "hello"]) {
-      await askFirstmate(page, text);
+      await askGm(page, text);
       const after = await page.evaluate(() => window.heygm.cards.list());
       expect(
-        after.find((card) => card.id === FIRSTMATE_FAILURE_CARD_ID),
+        after.find((card) => card.id === GM_FAILURE_CARD_ID),
         `"${text}" after compaction recovers instead of showing a context failure`,
       ).toBeUndefined();
     }
     // A fold can follow the last reply; its recovery is only sent on the next request.
     if (log.at(-1)?.kind === "summary") {
-      await askFirstmate(page, "one more after the fold");
+      await askGm(page, "one more after the fold");
       const after = await page.evaluate(() => window.heygm.cards.list());
       expect(
-        after.find((card) => card.id === FIRSTMATE_FAILURE_CARD_ID),
+        after.find((card) => card.id === GM_FAILURE_CARD_ID),
         "the follow-up after a trailing fold recovers instead of showing a context failure",
       ).toBeUndefined();
     }
     expect(log.filter((entry) => entry.kind === "summary").length).toBeGreaterThan(0);
     expect(log.every((entry) => entry.status === 200)).toBe(true);
-    // INF-1712 over the real wire: the conversation's first context is
+    // An earlier task over the real wire: the conversation's first context is
     // complete, later ones carry only what changed, and the first request
     // after each summary is complete again with the fold's recovery.
     const served = log.filter((entry) => entry.context !== undefined);

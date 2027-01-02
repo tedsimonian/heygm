@@ -17,7 +17,7 @@ description: How the user wants work of each kind approached. The GM reads it wh
  * The packaged plan-step lines, whitespace-normalized the way a relayed
  * constraint is. A line is its whole bullet: the first line and every
  * indented line under it. Attaching one is a closed fact: the text equals a
- * line this seed defines, not a reading of the captain's words.
+ * line this seed defines, not a reading of the person's words.
  */
 export function packagedPlanStepLines(seed = SEQUENCES_SEED): string[] {
   return [...seed.matchAll(/^- (plan:.*(?:\n[ \t].*)*)/gm)].flatMap((match) => {

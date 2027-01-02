@@ -7,7 +7,7 @@ import type { IntegrationSettingsStore } from "./store";
  * (docs/integrations.md, "Paid actions"). `paidJobAsks` decides
  * (`src/shared/paidJobs.ts`); this gives it the call's listed price and what
  * the task already spent since the person's last yes, and is that sum's one
- * writer. Only a crewmate's call may go under the limit: the first mate and a
+ * writer. Only a helper's call may go under the limit: the GM and a
  * panel have no task whose end would bound the sum, so each of their paid
  * calls asks.
  */
@@ -51,8 +51,8 @@ export class PaidLimit {
   }
 }
 
-/** What the crew reads after a call that went under the limit, so the person still hears the cost. */
+/** What the studio reads after a call that went under the limit, so the person still hears the cost. */
 export function underLimitWords(usd: number): string {
-  // i18n-exempt: words served to the crew, which stay English
+  // i18n-exempt: words served to the studio, which stay English
   return `This paid call went without a card, since its listed price, about $${Math.max(usd, 0.01).toFixed(2)}, fits the user's limit for paid jobs. Say so, with the price, in your report.`;
 }

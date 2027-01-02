@@ -7,7 +7,7 @@ import { mergeShellCall, mergeShellTurn } from "./mergeShell";
 /**
  * One small game job that settles something about the game
  * (docs/game-notebook.md, "Until the work is in the game"): a scripted
- * crewmate makes the sword stronger, writes that down in the game's notebook
+ * helper makes the sword stronger, writes that down in the game's notebook
  * and shows its merge card. It is a replay of the host's part, not a claim
  * about what a live model writes down.
  */
@@ -16,7 +16,7 @@ export const GAME_NOTEBOOK_PROJECT = "repo-moth";
 export const GAME_NOTEBOOK_TITLE = "feat: the sword does 14 damage";
 export const GAME_NOTEBOOK_WORDS = "The sword does 14 damage.";
 
-/** What the crewmate was told by each call, for the journey to read. */
+/** What the helper was told by each call, for the journey to read. */
 export const gameNotebookAnswers: string[] = [];
 
 const SWORD_STORY = {
@@ -37,7 +37,7 @@ function started(body: string): ScenarioAnswer | undefined {
   return {
     calls: [
       {
-        name: "spawn_crewmate",
+        name: "spawn_helper",
         args: {
           title: "Make the sword stronger",
           goal: "The sword does 14 damage.",
@@ -54,9 +54,9 @@ function started(body: string): ScenarioAnswer | undefined {
 
 export const gameNotebook: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
+  ({ body, isGm, wantsStream }) => {
     if (!wantsStream || !body.includes(GAME_NOTEBOOK_MARKER)) return undefined;
-    if (isFirstmate) return started(body);
+    if (isGm) return started(body);
     const { results, pending } = mergeShellTurn(body, GAME_NOTEBOOK_MARKER);
     if (pending) return { text: "" };
     gameNotebookAnswers.splice(0, gameNotebookAnswers.length, ...results);
@@ -92,5 +92,5 @@ export const gameNotebook: Scenario =
       { name: "report", args: { text: "The sword does 14 damage." } },
     ];
     const next = steps[results.length];
-    return next ? { calls: [next] } : { text: "Waiting for the captain." };
+    return next ? { calls: [next] } : { text: "Waiting for the person." };
   };

@@ -18,8 +18,8 @@ import {
 
 /**
  * The rule (the approved plan's part "browser-native rules";
- * docs/managed-policy.md, "The crew's browser"): the organization's rules
- * for the crew's browser, merged from every source, are never looser than
+ * docs/managed-policy.md, "The studio's browser"): the organization's rules
+ * for the studio's browser, merged from every source, are never looser than
  * any one source's alone. For every address, a page any one source refuses
  * - its blocked list names it, or its allowed list does not - the merged
  * rules refuse; a header any one source adds there, the merged rules add
@@ -206,9 +206,9 @@ describe("merged browser rules are never looser than any one source", () => {
 });
 
 /**
- * The rule (the captain's answer to this change's review, "also apply the
+ * The rule (the person's answer to this change's review, "also apply the
  * home's rules on computers that run its work"; docs/managed-policy.md,
- * "The crew's browser"): a task's browser rules on a computer that runs
+ * "The studio's browser"): a task's browser rules on a computer that runs
  * work are never looser than that computer's policy alone or its home's
  * alone. A bounded check on the real join, `strictestBrowserRules`: every
  * pair of computers whose policy is one of the sources above, the

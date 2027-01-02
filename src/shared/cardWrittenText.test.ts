@@ -3,7 +3,7 @@ import type { CardAnswer, CardQuestion } from "./cards";
 import { cardWrittenText } from "./cardWrittenText";
 
 /**
- * Intent: the approved correction detector considers captain-written text
+ * Intent: the approved correction detector considers person-written text
  * accompanying a reply or choice, never bare labels or staged settings.
  * These realistic submitted-form shapes own extraction, not classification
  * quality; that belongs to the private frozen-label live evaluations.
@@ -25,7 +25,7 @@ const question = (
   complete: kind !== "opaque",
 });
 
-describe("captain-written card text", () => {
+describe("person-written card text", () => {
   it("excludes a bare choice even when its option label looks like an instruction", () => {
     const answer: CardAnswer = {
       name: "approach",
@@ -68,7 +68,7 @@ describe("captain-written card text", () => {
     expect(cardWrittenText("", [answer])).toBe("");
   });
 
-  it("does not turn generated snapshots or hidden values into a new captain reply", () => {
+  it("does not turn generated snapshots or hidden values into a new person reply", () => {
     const words = "Keep the toolbar visible.";
     const answers: CardAnswer[] = [
       { name: "preview", values: [JSON.stringify({ text: words })], json: true, changed: true },

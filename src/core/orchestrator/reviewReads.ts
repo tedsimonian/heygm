@@ -5,13 +5,10 @@ import {
 } from "@shared/liveValidation";
 import { isHostAssessment } from "@shared/planCritique";
 import { keepAppToolMentions, renderKeptAppToolMentions } from "../axi/appToolWords";
-import { NotOpenThere } from "../placed/crewMachines";
+import { NotOpenThere } from "../placed/studioMachines";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { currentCarefulApproval, routineRepairReviewDeferred } from "./carefulRepair";
-import type { CrewFacts } from "./crewFacts";
-import type { PlacementRecord, TaskRuntime } from "./crewRuntime";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { lostComputer } from "./lostStarts";
 import type { WakeOpenReview } from "./reportWakes";
 import { type ReviewBriefFacts, reviewBriefParts } from "./reviewBrief";
@@ -19,6 +16,9 @@ import { storeFilesTree } from "./reviewCarry";
 import { readsBuilder } from "./reviewCopy";
 import { type ReviewRead, renderReviewHandoff, reviewRead } from "./reviewHandoff";
 import type { Reviews } from "./reviews";
+import type { StudioFacts } from "./studioFacts";
+import type { PlacementRecord, TaskRuntime } from "./studioRuntime";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 import { innerFactsOf } from "./wakes";
 
 /**
@@ -29,11 +29,11 @@ export type ReviewServed = { text?: string; read?: ReviewRead };
 
 /** What the review owner reads from the supervisor that builds it. */
 export interface ReviewReadsHost {
-  readonly options: CrewSupervisorOptions;
+  readonly options: StudioSupervisorOptions;
   reviewFacts: Reviews["reviewFacts"];
   claimRepair: Reviews["claimRepair"];
-  taskDelivery: CrewFacts["taskDelivery"];
-  outOfReach: CrewFacts["outOfReach"];
+  taskDelivery: StudioFacts["taskDelivery"];
+  outOfReach: StudioFacts["outOfReach"];
 }
 
 /** The review still has the assignment its commission prepared, and never reported on it. */
@@ -54,7 +54,7 @@ export class ReviewReads {
 
   /**
    * The live review task of a builder, if one is open (delivery rigor phase
-   * 2). A repair assessment (FI3-663) is not its review.
+   * 2). A repair assessment is not its review.
    */
   openReviewOf(builderId: string): TaskRecord | undefined {
     return this.host.options.tasks.graph
@@ -160,7 +160,7 @@ export class ReviewReads {
    * Refresh only between review turns; never move a checkout under a running reviewer.
    * A turn whose `rows` open a new conversation is served the assignment even when it
    * is still the first one, unless the restart reason carries the review section itself:
-   * a review's carries only the rest of its brief (`CrewSessions.recordRestart`).
+   * a review's carries only the rest of its brief (`StudioSessions.recordRestart`).
    * `held` is what this very conversation already read of its assignment: a turn then
    * serves only what changed since (`renderReviewHandoff`), and nothing when nothing did.
    */
@@ -186,7 +186,7 @@ export class ReviewReads {
     // Keep it through retries while the builder's head is still that one;
     // a turn after a first turn that ended with no report, such as a
     // provider failure, takes the builder's newer commit like any later
-    // turn (INF-3141). A head that cannot be read then keeps the prepared one.
+    // turn. A head that cannot be read then keeps the prepared one.
     const firstAssignment = keepsFirstAssignment(review);
     const facts = await this.host.reviewFacts(builder, read?.head).catch((caught: unknown) => {
       if (firstAssignment) return undefined;
@@ -246,7 +246,7 @@ export class ReviewReads {
       );
       storeFilesTree(this.host.options.tasks, builder.id, facts.headSha, facts.filesTree);
     }
-    // A review assigned at a repair's version its crewmate declared unknown settles that repair.
+    // A review assigned at a repair's version its helper declared unknown settles that repair.
     if (facts.repair) this.host.claimRepair(builder.id, review.id, facts.headSha);
     const built = this.briefParts(review, builder, facts);
     if (read) {
@@ -266,7 +266,7 @@ export class ReviewReads {
         : { text, read: reviewRead(built, this.scoped(review, facts), read) };
     }
     // The whole assignment, on every turn of a conversation that holds none of it: the turn
-    // leaves it out only when its conversation already read this very one (`CrewTurns.runTurn`,
+    // leaves it out only when its conversation already read this very one (`StudioTurns.runTurn`,
     // `heldAssignment`), so a prompt that failed before the model read it sends it again.
     return {
       text: built.parts.flatMap((part) => part.lines).join("\n"),
@@ -274,7 +274,7 @@ export class ReviewReads {
     };
   }
 
-  /** The scope set at commission holds for every turn (INF-401). */
+  /** The scope set at commission holds for every turn. */
   private scoped(review: TaskRecord, facts: ReviewBriefFacts): ReviewBriefFacts {
     const passedHead = review.delivery?.passedHead;
     return passedHead ? { ...facts, passedHead } : facts;

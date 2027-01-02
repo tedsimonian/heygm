@@ -9,7 +9,7 @@ import type { DecisionModels } from "./decisionModel";
 
 /**
  * The offer of the event screen (docs/automation.md, "Offering the screen";
- * INF-4667 finding 1): a rule with an Only if condition that is saved or
+ * an earlier task): a rule with an Only if condition that is saved or
  * turned on while Screen automation events is off raises one host card that
  * explains the screen, with its own disclosure, and offers Turn on beside
  * Not now. Every such save revises the one card in place, so it never stacks.
@@ -97,7 +97,7 @@ export type EventScreenOfferOptions = {
   };
   /** One feed line, for a Turn on the home refused. */
   note: (text: string) => void;
-  /** Persistent offer-decline record at the home (`OfferAnswers`, INF-9313 part 2). */
+  /** Persistent offer-decline record at the home (`OfferAnswers`). */
   offerAnswers?: Pick<OfferAnswers, "isDeclined">;
 };
 

@@ -42,7 +42,7 @@ import { type HomeComputerOptions, homeComputer } from "./homeComputer";
 import { type HomeCopiesWorkspace, homeCopies, recordedCopy } from "./homeCopies";
 
 /**
- * The computer port (docs/helper.md, "A new feature"; docs/architecture.md
+ * The computer port (docs/work-mode.md, "A new feature"; docs/architecture.md
  * §14): each rule at the home reads a computer's facts and sends it orders
  * through `ComputerPort.at`, where null is the home itself, and never asks
  * whether it is at home. Two adapters answer it: the home's own by direct
@@ -70,9 +70,9 @@ export type AccountChange =
   | { kind: "use-on"; accountId: string; projects: string[] | null }
   | { kind: "allow-new-project"; accountId: string; projectId: string }
   /**
-   * Holds the account as its provider refused it, read by the first mate
-   * from a crewmate's report, or ends that refusal on the captain's word
-   * (docs/inbox.md, "A refusal in a crewmate's report").
+   * Holds the account as its provider refused it, read by the GM
+   * from a helper's report, or ends that refusal on the person's word
+   * (docs/inbox.md, "A refusal in a helper's report").
    */
   | { kind: "refusal"; accountId: string; refused: boolean }
   /** Signs the computer out of the account; its row goes. */
@@ -282,7 +282,7 @@ export class ComputerPort {
     return deviceId === null ? this.home : this.there(deviceId);
   }
 
-  /** The computer a crew machine id names: the home for `LOCAL_MACHINE_ID`. */
+  /** The computer a studio machine id names: the home for `LOCAL_MACHINE_ID`. */
   atMachine(machineId: string): Computer {
     return this.at(machineId === LOCAL_MACHINE_ID ? null : machineId);
   }

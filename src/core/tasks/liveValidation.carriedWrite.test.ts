@@ -10,27 +10,27 @@ import {
 import { decideValidation, effectsAwaitingClearance, recordValidation } from "./liveValidation";
 
 /**
- * INF-16179's goal: "A validation write's reviewer clearance and the captain's approval survive a
+ * An earlier task's goal: "A validation write's reviewer clearance and the person's approval survive a
  * new commit or scenario revision that leaves the write's request, body and scenario unchanged, so
- * the captain is not asked again." On INF-16040 the captain approved the same two GitHub
+ * the person is not asked again." On an earlier task the person approved the same two GitHub
  * environment writes four times. This bounded check walks every state an exact forge write reaches
  * from its request, through every order of these steps on the real record: a commit, a rewording of
  * the other check, rewordings of the write's own check, a review that clears the code and names the
  * write, one that clears the code and leaves it out, one with code findings, the card's binding, the
- * captain's yes or no, the start and its outcome, with either the same write asked a second time or
+ * person's yes or no, the start and its outcome, with either the same write asked a second time or
  * a run. Each step is held to these rules, worked out from the model below, never from the code:
  *
- * 1. Binding the card and the captain's yes count while the write's own check reads as it was
+ * 1. Binding the card and the person's yes count while the write's own check reads as it was
  *    asked and the reviewer's newest review cleared the code and named the write, whatever
  *    commits, runs or rewordings of other checks came since.
  * 2. The write starts only under those conditions and once the newest review of the version it
  *    starts at cleared the code there, and never beside an identical write with no outcome.
  * 3. The same write asked again for the same check is refused while an earlier one is asked or
- *    approved, so the captain gets no second card.
- * 4. INF-15068's agreement: a write counts as waiting for a review at a version exactly when the gate
+ *    approved, so the person gets no second card.
+ * 4. An earlier task's agreement: a write counts as waiting for a review at a version exactly when the gate
  *    refuses its next step for want of one, the fact the host routes reviews from.
  *
- * Its fixture is INF-16040's environment write and its two checks, at that task's first two
+ * Its fixture is an earlier task's environment write and its two checks, at that task's first two
  * versions.
  */
 const HEADS = [
@@ -421,7 +421,7 @@ function gateHolds(state: LiveValidation, id: string, at: string): boolean {
   return bind || click || start;
 }
 
-describe("INF-16179: an exact write's clearance and yes carry across changes that leave it alone", () => {
+describe("an exact write's clearance and yes carry across changes that leave it alone", () => {
   it("holds the record to the rules in every state the steps reach", () => {
     const reached = {
       states: 0,

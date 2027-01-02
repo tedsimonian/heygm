@@ -8,12 +8,12 @@
  *   node scripts/tap-publication.ts cask
  *     One channel's cask on stdout, from the environment: CHANNEL (stable
  *     when unset), VERSION, SHA256, DOWNLOAD_URL, and NAMES (`heygm`
- *     when unset, or `firstmate` for the old-cask switch).
+ *     when unset, or `gm` for the old-cask switch).
  *     `scripts/generate-cask.sh` runs this.
  *
  *   node scripts/tap-publication.ts advance --tap <dir> --channel <stable|alpha>
  *       --version <version> --asset <zip name> --sha256 <hex> --source-commit <sha>
- *       [--linux <manifest>] [--names heygm|firstmate] [--rehearsal]
+ *       [--linux <manifest>] [--names heygm|gm] [--rehearsal]
  *     Reads the tap's targets file in <dir> (absent on a tap that has none
  *     yet - then the stable cask's version is the floor), writes the next
  *     targets file and the cask of every channel whose target moved into
@@ -37,8 +37,8 @@
  *     refused: nothing is written and it exits 1 with the reason.
  *
  * `--names` says whose tap <dir> is: HeyGM's own (`heygm`, the
- * default), or Firstmate 3000's (`firstmate`), where the old-cask switch
- * publishes HeyGM under Firstmate 3000's casks, tags and update files
+ * default), or GM 3000's (`gm`), where the old-cask switch
+ * publishes HeyGM under GM 3000's casks, tags and update files
  * (docs/alpha.md "The old-cask switch").
  *
  * On HeyGM's own tap, the newest stable in the record of past releases
@@ -73,7 +73,7 @@ const USAGE = `tap-publication: the tap's casks and update targets
               --sha256 <hex> --source-commit <sha> [--linux <manifest>] [--rehearsal]
   activation  --tap <dir>
   republish   --tap <dir>
-  --names heygm|firstmate   whose tap <dir> is (heygm when unset)
+  --names heygm|gm   whose tap <dir> is (heygm when unset)
 `;
 
 const SWITCHES = new Set(["rehearsal"]);
@@ -98,8 +98,8 @@ type TapNames = TapPublicationModule["TAP"];
 
 function namesOf(module: TapPublicationModule, value: string | undefined): TapNames {
   if (value === undefined || value === "heygm") return module.HEYGM_TAP;
-  if (value === "firstmate") return module.FIRSTMATE_TAP;
-  throw new Error(`--names ${value} is not heygm or firstmate`);
+  if (value === "gm") return module.GM_TAP;
+  throw new Error(`--names ${value} is not heygm or gm`);
 }
 
 function readTargets(names: TapNames, tap: string): unknown | undefined {
@@ -114,8 +114,8 @@ function readBuilds(names: TapNames, tap: string): unknown | undefined {
 
 /**
  * The newest stable the record of past releases names, for HeyGM's own
- * tap, which starts empty after Firstmate 3000's stables
- * (`alphaActivationProblem`); undefined on Firstmate 3000's tap or without a record.
+ * tap, which starts empty after GM 3000's stables
+ * (`alphaActivationProblem`); undefined on GM 3000's tap or without a record.
  */
 function archivedStable(names: TapNames): string | undefined {
   if (names.throughOldCask || !existsSync(ARCHIVE_FILE)) return undefined;

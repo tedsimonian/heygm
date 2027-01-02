@@ -106,7 +106,7 @@ export type ServerFacts = {
   /** Whether a project on the server may choose batched pull requests. */
   batches: boolean;
   /**
-   * The server's own REST API, whose paths the crew's gateway, its write
+   * The server's own REST API, whose paths the studio's gateway, its write
    * rules and an integration's actions read in place of the kind's
    * (`docs/forge.md`, "The gateway").
    */
@@ -164,7 +164,7 @@ export const CHANGE_REQUEST_HOSTS: Readonly<Record<ChangeRequestKind, ChangeRequ
    * token the person makes on their Atlassian account with Bitbucket's
    * scopes, sent as a bearer token; its pull requests are `#N` under
    * `pull-requests/`. The scopes are the ones the app reads and writes
-   * with once the crew's reach is built too, so one key serves them all.
+   * with once the studio's reach is built too, so one key serves them all.
    */
   bitbucket: {
     kind: "bitbucket",

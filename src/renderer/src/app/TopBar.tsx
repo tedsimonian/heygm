@@ -8,7 +8,7 @@ import { IconButton } from "../design";
 import { WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../design/core/desktop";
 import { fixedKeys } from "../design/core/fixedKeys";
 import { useRestLabel } from "../design/core/restLabel";
-import { FirstMateLine } from "../devices/FirstMateSwitcher";
+import { GmLine } from "../devices/GmSwitcher";
 import { GameMenu } from "../game/GameMenu";
 import { useFirstStart } from "../game/GoOn";
 import { openGamePath } from "../game/gamePathStore";
@@ -166,7 +166,7 @@ function Word({
       {...rest}
       {...restLabel}
       type="button"
-      className="fm-bar-word"
+      className="gm-bar-word"
       aria-current={here ? "page" : undefined}
     >
       {children}
@@ -236,7 +236,7 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
           <button
             ref={backButtonRef}
             type="button"
-            className="fm-bar-word"
+            className="gm-bar-word"
             data-topbar-back=""
             aria-keyshortcuts="Escape"
             onClick={() => onView("home")}
@@ -249,7 +249,7 @@ export function TopBar({ view, onView, backButtonRef }: TopBarProps) {
         {home && <ProjectFocusControl room={room} />}
         {home && quiet && start === "no" && <GameMenu />}
         {/* Which GM the window shows, and the switcher while several are kept (docs/view.md). */}
-        {home && <FirstMateLine />}
+        {home && <GmLine />}
         {/* The work notice put away with Not now, which reopens it (WorkSetupNotice). */}
         {home && <WorkSetupLine style={noDrag} />}
         {/* Beside the game, where there is room: at the end it would push the words off the middle. */}

@@ -41,7 +41,7 @@ export function awakeHolds(facts: {
 }
 
 /**
- * The hold on one computer (docs/helper.md, "Staying awake while it works"):
+ * The hold on one computer (docs/work-mode.md, "Staying awake while it works"):
  * on exactly while allowed work runs here. Work, the rule and the power
  * source each move it, and `dispose` at quit lets it go for good. A system
  * that refuses the hold leaves it off until the next event.

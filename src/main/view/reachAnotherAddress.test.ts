@@ -15,7 +15,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ViewBackend } from "./viewBackend";
 
 /**
- * The rule from outside request #386 (INF-10489's approved plan, part
+ * The rule from outside request #386 (an approved plan, part
  * reach-another-address), checked on every short history: a window keeps,
  * and a home offers, an address a person typed only after a dial answered
  * there with the home's key.
@@ -74,7 +74,7 @@ const pairing = new DevicePairing({
   ownUid: 501,
 });
 afterAll(() => pairing.dispose());
-const windowKey = createKeyIdentity("Firstmate device");
+const windowKey = createKeyIdentity("GM device");
 const claimed = pairing.claim(
   {
     code: parsePairingLink(pairing.invite({ kind: "view" }).link).code,
@@ -133,7 +133,7 @@ async function run(
         state: () => ({ ...state, contact: open ? "in-reach" : "lost" }),
         // The dispatcher's rule: a view's add names the view that asked.
         invoke: (async (channel: string, args: [string]) => {
-          if (channel === "inf:devices:added-address:add")
+          if (channel === "gm:devices:added-address:add")
             return pairing.addAddress(args[0], windowId);
           return null;
         }) as never,

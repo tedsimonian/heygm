@@ -5,9 +5,9 @@ import { userEvent } from "vitest/browser";
 import { CardStack, type CardStageView } from "../../src/renderer/src/design/cards/CardStack";
 
 /**
- * The view switch beside the pager stays quiet (the captain: "it's too
+ * The view switch beside the pager stays quiet (the person: "it's too
  * prominent and standing out. i want it to be quiet and not trying to catch
- * attention"), and INF-10906's approved answers: the hairline track, and the
+ * attention"), and an earlier task's approved answers: the hairline track, and the
  * views you are not on shown only under the pointer or the keyboard, one
  * gray icon at rest. Nothing in it draws in the accent, which the row keeps
  * for a new card.

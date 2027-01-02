@@ -14,12 +14,12 @@ import { hostEnv } from "../hostEnv";
 import { systemSshTool } from "./ssh";
 
 /**
- * Firstmate's own SSH key (docs/devices.md, "The password, once"): made the
- * first time a Mac does not let the captain's key in, and kept in its own
+ * GM's own SSH key (docs/devices.md, "The password, once"): made the
+ * first time a Mac does not let the person's key in, and kept in its own
  * folder in the devices folder, 0700, with both halves 0600. Its public half
- * is what the captain's password places on that Mac, once. A later reach of
+ * is what the person's password places on that Mac, once. A later reach of
  * an address where it was placed offers it first and only it, with the keys
- * the captain's SSH settings name, so the captain's agent is not asked there.
+ * the person's SSH settings name, so the person's agent is not asked there.
  * The private half never leaves this Mac and is never added to an agent.
  */
 
@@ -33,9 +33,9 @@ const PUBLIC_FILE = `${PRIVATE_FILE}.pub`;
 export const OWN_KEY_COMMENT = "heygm";
 /**
  * Every comment a key of this kind may carry: the one this app writes, and
- * Firstmate 3000's, which a key made before the HeyGM rename keeps.
+ * GM 3000's, which a key made before the HeyGM rename keeps.
  */
-export const OWN_KEY_COMMENTS = [OWN_KEY_COMMENT, "firstmate-3000"] as const;
+export const OWN_KEY_COMMENTS = [OWN_KEY_COMMENT, "gm-3000"] as const;
 const KEYGEN_TIMEOUT_MS = 15_000;
 
 const ownKeyPlacedSchema = z.strictObject({
@@ -137,7 +137,7 @@ export async function makeOwnKey(dir: string): Promise<OwnKey> {
 }
 
 /**
- * What an ssh Firstmate starts adds for an address where its key is placed:
+ * What an ssh GM starts adds for an address where its key is placed:
  * the key first, only the keys named (`IdentitiesOnly`), and none of them
  * handed to an agent.
  */
@@ -145,7 +145,7 @@ export function ownKeySshOptions(key: OwnKey): string[] {
   return ["-i", key.privatePath, "-o", "IdentitiesOnly=yes", "-o", "AddKeysToAgent=no"];
 }
 
-/** ssh-keygen's exit code, with no passphrase and Firstmate's comment. */
+/** ssh-keygen's exit code, with no passphrase and GM's comment. */
 function keygen(path: string): Promise<number | null> {
   return new Promise((resolve) => {
     const child = spawn(

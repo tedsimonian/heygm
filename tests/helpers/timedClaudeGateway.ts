@@ -3,7 +3,7 @@ import type { CustomApiTransport } from "../../src/core/pi/customApiTransport";
 import { chatFrame } from "./customApiDialect";
 
 /**
- * A gateway in front of Claude, as INF-9893's lab stood one in for outside
+ * A gateway in front of Claude, as an earlier task's lab stood one in for outside
  * issue #352, answered in memory through the check's transport seam so a test
  * drives its time with a fake clock. It speaks Anthropic Messages or a
  * LiteLLM-style Chat Completions, thinks when a request turns thinking on (or
@@ -37,7 +37,7 @@ export type TimedGateway = {
   released: () => number;
 };
 
-const CHECK_TEXT = "FIRSTMATE_CUSTOM_API_OK";
+const CHECK_TEXT = "GM_CUSTOM_API_OK";
 const THOUGHT = "The check asks me to call the echo tool.";
 export const SIGNED_REPLAY_REFUSAL = (index: number) =>
   `messages.${index}.content.0.type: Expected \`thinking\` or \`redacted_thinking\`, but found \`tool_use\`. When \`thinking\` is enabled, a final \`assistant\` message must start with a thinking block.`;
@@ -113,7 +113,7 @@ export function startTimedGateway(options: TimedGatewayOptions): TimedGateway {
                 id: `call_${id}`,
                 type: "function",
                 function: {
-                  name: "firstmate_echo",
+                  name: "gm_echo",
                   arguments: JSON.stringify({ text: CHECK_TEXT }),
                 },
               },
@@ -172,7 +172,7 @@ export function startTimedGateway(options: TimedGatewayOptions): TimedGateway {
       frames.push(
         event("content_block_start", {
           index,
-          content_block: { type: "tool_use", id: `toolu_${id}`, name: "firstmate_echo", input: {} },
+          content_block: { type: "tool_use", id: `toolu_${id}`, name: "gm_echo", input: {} },
         }),
         event("content_block_delta", {
           index,

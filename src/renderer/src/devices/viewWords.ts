@@ -7,7 +7,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { HERE } from "../../../shared/deviceNames";
 
 /**
- * The words an app controlling Firstmate on another Mac says (design skill
+ * The words an app controlling GM on another Mac says (design skill
  * `components/devices/RemoteControl` and `JoinAnotherMac`; docs/view.md).
  * The other Mac is named by its own name, never as a home or a server, and
  * an address stays the thing itself.
@@ -21,7 +21,7 @@ export function isView(thisMac: ThisMac | null): thisMac is ViewMac {
 }
 
 /**
- * Whether this app shows a Settings section: all of them where the first mate
+ * Whether this app shows a Settings section: all of them where the GM
  * lives; on a computer that controls another, those a view shows (docs/view.md).
  */
 export function showsSection(
@@ -32,16 +32,16 @@ export function showsSection(
 }
 
 /**
- * Where the first mate lives, as a sentence in its Settings names it: this
+ * Where the GM lives, as a sentence in its Settings names it: this
  * computer, or that computer by its name from one that controls it.
  */
-export function firstMatePlace(thisMac: ThisMac | null): { this: string; This: string } {
+export function gmPlace(thisMac: ThisMac | null): { this: string; This: string } {
   return isView(thisMac) ? { this: thisMac.name, This: thisMac.name } : HERE;
 }
 
 /**
  * Whether this Mac may change anything on the other one right now: only
- * while it is in reach and the two Firstmates are close enough. Changes
+ * while it is in reach and the two Gms are close enough. Changes
  * are refused at once otherwise, and never sent later.
  */
 export function changesOff(thisMac: ThisMac | null): boolean {
@@ -49,10 +49,10 @@ export function changesOff(thisMac: ThisMac | null): boolean {
 }
 
 /**
- * Whether the window's link to the first mate came back between two
+ * Whether the window's link to the GM came back between two
  * readings of `thisMac`: a welcome after a drop on either kind of window
  * (`linkBack` rose, however short the drop, so a view can stay in reach
- * throughout), or a view's first mate coming back in reach. What the
+ * throughout), or a view's GM coming back in reach. What the
  * window asked only once is asked again on each (docs/view.md).
  */
 export function linkCameBack(before: ThisMac | null, now: ThisMac | null): boolean {
@@ -64,8 +64,8 @@ export function linkCameBack(before: ThisMac | null, now: ThisMac | null): boole
 }
 
 /**
- * Whether this Mac's plain-text messages still go to the first mate while
- * changes are off: in reach, too far apart, and the first mate there hears
+ * Whether this Mac's plain-text messages still go to the GM while
+ * changes are off: in reach, too far apart, and the GM there hears
  * them while reading only (`messagesWhileReading`, docs/view.md "Read only").
  */
 export function messagesWhileReading(thisMac: ThisMac | null): boolean {
@@ -89,37 +89,37 @@ export function fromHomeWords(mac: ViewMac): string {
   return m.viewFromHomeOnly({ mac: mac.name });
 }
 
-/** What this app says of something the first mate there is too old to answer. */
+/** What this app says of something the GM there is too old to answer. */
 export function updateThereWords(mac: ViewMac): string {
   return `Update HeyGM on ${mac.name} to do this from here.`;
 }
 
-/** Whether the first mate there is too old to answer what this version asks of it. */
+/** Whether the GM there is too old to answer what this version asks of it. */
 export function waitsForUpdate(thisMac: ThisMac | null): thisMac is ViewMac {
   return isView(thisMac) && thisMac.needsUpdateThere === true;
 }
 
-/** Whether a Settings section waits for an update on the first mate's computer. */
+/** Whether a Settings section waits for an update on the GM's computer. */
 export function sectionWaitsForUpdate(
   thisMac: ThisMac | null,
-  section: { readonly onAnOlderFirstMate?: boolean },
+  section: { readonly onAnOlderGm?: boolean },
 ): thisMac is ViewMac {
-  return waitsForUpdate(thisMac) && !section.onAnOlderFirstMate;
+  return waitsForUpdate(thisMac) && !section.onAnOlderGm;
 }
 
 /**
- * What Google's notice says on a computer that controls a first mate too old
+ * What Google's notice says on a computer that controls a GM too old
  * to take its sign-in's return from here (docs/view.md, "A sign-in that
- * returns to the first mate's computer"), in place of its accept.
+ * returns to the GM's computer"), in place of its accept.
  */
 export function googleUpdateThereWords(mac: ViewMac): string {
   return m.viewGoogleUpdateThere({ mac: mac.name });
 }
 
 /**
- * What Settings says on a computer that controls a first mate when its
+ * What Settings says on a computer that controls a GM when its
  * browser's return could not be caught here, so the address it ended on is
- * pasted instead (docs/view.md, "A sign-in that returns to the first mate's
+ * pasted instead (docs/view.md, "A sign-in that returns to the GM's
  * computer").
  */
 export const RETURN_PASTE_WORDS = {
@@ -136,22 +136,22 @@ export const RETURN_PASTE_WORDS = {
 };
 
 /**
- * What a request card's button that hands the captain a task's browser says
- * when the first mate there is too old to show it here.
+ * What a request card's button that hands the person a task's browser says
+ * when the GM there is too old to show it here.
  */
 export function browserNotHereWords(mac: ViewMac): string {
   return `Update HeyGM on ${mac.name} to show this task's browser here.`;
 }
 
-/** Whether the first mate there is too old to show its task's browsers here. */
+/** Whether the GM there is too old to show its task's browsers here. */
 export function browserWaitsForUpdate(thisMac: ThisMac | null): thisMac is ViewMac {
   return isView(thisMac) && thisMac.browserNeedsUpdateThere === true;
 }
 
 /**
  * What a card's button says when this app never sends it: one that hands
- * the captain a task's browser, or one that opens Settings - Devices
- * included - that a first mate on an older version cannot answer. Nothing is
+ * the person a task's browser, or one that opens Settings - Devices
+ * included - that a GM on an older version cannot answer. Nothing is
  * sent, and the card stays on both computers. Null for every other button.
  */
 export function doneThereWords(mac: ViewMac, action: Pick<CardAction, "effect">): string | null {
@@ -174,7 +174,7 @@ export function doneThereWords(mac: ViewMac, action: Pick<CardAction, "effect">)
 }
 
 /**
- * What a task's browser view shows in place of its page while the first mate
+ * What a task's browser view shows in place of its page while the GM
  * there is too old to show it here.
  */
 export function browserShownThereWords(mac: ViewMac): { lead: string; detail: string } {
@@ -247,7 +247,7 @@ export function sinceWhen(at: number, now: number): string {
 /**
  * The top line's parts: the dot, the name, what follows it while this
  * window is not simply live - "· catching up" while missed changes arrive
- * or it reads everything again, "· read only" while the Firstmates are too
+ * or it reads everything again, "· read only" while the Gms are too
  * far apart, or "is out of reach · since" - and the time, in mono, that
  * names the day when it was not today. Live says nothing more than its `ok`
  * dot, whose words say this window controls that computer.
@@ -300,7 +300,7 @@ export function topLine(
 
 /** The one line under the top bar that says why changes are off, or null while they are on. */
 export function pillWords(mac: ViewMac): string | null {
-  // Refused because its Can control your first mate is off (docs/devices.md, "What a computer can do").
+  // Refused because its Can control your GM is off (docs/devices.md, "What a computer can do").
   if (mac.controlOff) return m.viewPillControlOff({ name: mac.name });
   if (mac.contact === "lost")
     return `Changes are off until ${mac.name} is back. It may be asleep, or on another network.`;

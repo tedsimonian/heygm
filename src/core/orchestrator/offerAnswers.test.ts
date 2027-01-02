@@ -15,12 +15,12 @@ import { CreditsCards } from "../quota/creditsCards";
 import { openInMemoryDatabase } from "../storage/db";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { SettingsStore } from "../storage/settingsStore";
-import { claudeSwitchCard, creditsOfferCard, firstmateMoveBackCard } from "./hostCards";
+import { claudeSwitchCard, creditsOfferCard, gmMoveBackCard } from "./hostCards";
 import { OfferAnswers } from "./offerAnswers";
 import { Scheduler } from "./scheduler";
 
 /**
- * INF-9313 part 2 (offer-answers): one home record written only by
+ * An earlier task (offer-answers): one home record written only by
  * `SettingsStore` keeps a person's no on app-raised offers across restarts for
  * the same subject and choices; a new subject, a new choice, or (for the
  * Claude switch card) the allowance answering again asks again.
@@ -237,7 +237,7 @@ function makeEventScreenWorld(
   return { settings, offerAnswers, service, offer, scheduler, raised };
 }
 
-describe("OfferAnswers in SettingsStore (INF-9313 part 2)", () => {
+describe("OfferAnswers in SettingsStore", () => {
   it("keeps a credits run-out Keep waiting no across restarts and resets, and asks again on a new choice or subject", () => {
     const db = openInMemoryDatabase();
     const state = {
@@ -368,15 +368,15 @@ describe("OfferAnswers in SettingsStore (INF-9313 part 2)", () => {
   });
 });
 
-// Intent: INF-9313 part 2 item 5 — every app card that offers a change declares its own `declines` choice.
-describe("app offer cards declare their own declines choice (INF-9313 part 2)", () => {
+// Intent: An earlier task item 5 — every app card that offers a change declares its own `declines` choice.
+describe("app offer cards declare their own declines choice", () => {
   it("holds that every app card offering a change carries a declines action", () => {
     const disclosure = decisionUse("event-screen")?.disclosure;
     if (!disclosure) throw new Error("event-screen disclosure missing");
     const offers: { name: string; card: RaisedCard }[] = [
       {
-        name: "firstmateMoveBackCard",
-        card: firstmateMoveBackCard({
+        name: "gmMoveBackCard",
+        card: gmMoveBackCard({
           providerId: "openai-codex",
           providerName: "Codex",
           currentProviderName: "Claude",
@@ -428,7 +428,7 @@ describe("app offer cards declare their own declines choice (INF-9313 part 2)", 
 });
 
 /**
- * Bounded formal verification (INF-9313 part 2 item 6):
+ * Bounded formal verification (an earlier task item 6):
  * Rule: An offer the app raises on its own (credits run-out, Claude switch, or
  * event screen) is not raised again for the same subject with the same choices
  * after the person said no, across restarts; a new subject, a new choice, or
@@ -445,7 +445,7 @@ function sequencesOf<T>(alphabet: readonly T[], maxLength: number): T[][] {
   return result;
 }
 
-describe("formal verification: bounded check of app offer no rule (INF-9313 part 2)", () => {
+describe("formal verification: bounded check of app offer no rule", () => {
   it("holds for every length 1..4 sequence on CreditsCards backed by SQLite SettingsStore", () => {
     const actions = [
       "triggerSame",

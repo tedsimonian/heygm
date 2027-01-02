@@ -55,8 +55,8 @@ Name the columns you use - never `SELECT *` into a fixed shape.
 | `v_task_tags_v1` | tag on a task, on or off | task_id, key, tag, state, at |
 | `v_cards_v1` | card; no body. `chosen_action` is what closed it: an action's id, `close` a dismissal, `host:<id>` the app's choice, `script:<id>` a script's close; `action_label` the named action's label, `replies` its thread lines | card_id, task_id, key, author, title, status, created_at, resolved_at, chosen_action, action_label, replies, model |
 | `v_card_answers_v1` | value the user's closing press answered on a card; words written alone have a null value | card_id, key, resolved_at, question, value, label, changed, written |
-| `v_card_threads_v1` | line in a card's thread; `who` is captain (the user), crewmate (a helper), firstmate (the GM) or host | card_id, key, at, who, text |
-| `v_captain_messages_v1` | message of the user's to the GM and a task it attached to | message_id, at, task_id, key, text |
+| `v_card_threads_v1` | line in a card's thread; `who` is person (the user), helper (a helper), gm (the GM) or host | card_id, key, at, who, text |
+| `v_person_messages_v1` | message of the user's to the GM and a task it attached to | message_id, at, task_id, key, text |
 | `v_version_v1` | (one row) | version, major, minor |
 
 Times are milliseconds since the epoch. A query sees nothing else: no table,
@@ -86,7 +86,7 @@ const QUERY = `
 
 `since` is a parameter, fixed when you subscribe: for a sliding window, keep it
 in state and move it on a minute's timer, which re-subscribes. The GM's
-own conversation is its own row, keyed `FIRSTMATE` and titled `First mate`.
+own conversation is its own row, keyed `GM` and titled `GM`.
 
 ## The honesty rules
 
@@ -101,7 +101,7 @@ own conversation is its own row, keyed `FIRSTMATE` and titled `First mate`.
 - **Say what a row counts.** One row is one model request on Pi and one whole
   turn on Claude, so row counts do not compare across providers - tokens do.
 - **The GM is not a helper.** Show its row apart from the helpers',
-  labelled GM, never folded into "the crew".
+  labelled GM, never folded into "the studio".
 - **Never an account's id.** The views carry `account_label` - the name the
   user gave the account, or for a Claude account its place among the
   Claude accounts ("Account 2"), never a sign-in email - and never its

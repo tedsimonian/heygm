@@ -10,9 +10,9 @@ export function isCodeHost(integration: Pick<IntegrationView, "kind" | "host">):
 
 /**
  * Where each connection draws in Settings -> Integrations (docs/integrations.md,
- * "Settings -> Integrations"): a code host's sign-in in the first mate's
+ * "Settings -> Integrations"): a code host's sign-in in the GM's
  * computer's group, since it clones and pushes there and carries the actions
- * the crew uses from every computer; every other connection in Connections;
+ * the studio uses from every computer; every other connection in Connections;
  * and the inbox in its own box. Each connection lands in exactly one place.
  */
 export function splitIntegrations<T extends Pick<IntegrationView, "kind" | "host">>(

@@ -9,13 +9,13 @@
 
 import { randomUUID } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
+import { pngImage } from "../../../tests/helpers/images";
 import {
   catalogLessRouter,
-  fakeCrewmate,
+  fakeHelper,
   intentOf,
   setup,
-} from "../../../tests/helpers/crewHarness";
-import { pngImage } from "../../../tests/helpers/images";
+} from "../../../tests/helpers/studioHarness";
 import { keepImages } from "../attachments";
 
 const CODEX = { provider: "openai-codex", id: "gpt-6.1-sol" };
@@ -43,8 +43,8 @@ async function pictureTask(
     [TEXT_ONLY.id, { reasoning: true, input: ["text"], contextWindow: 1_048_576 }],
     [GROK.id, { reasoning: true, input: ["text", "image"], contextWindow: 500_000 }],
   ]);
-  const crewmate = fakeCrewmate({ model: CODEX });
-  const h = setup(crewmate, {
+  const helper = fakeHelper({ model: CODEX });
+  const h = setup(helper, {
     realRouter: (db) =>
       catalogLessRouter(db, [CODEX, TEXT_ONLY, GROK], {
         capabilityFor: (ref) => defs.get(ref.id),
@@ -63,8 +63,8 @@ async function pictureTask(
   });
   h.tasks.capture.openAsk({ id: "dialog", text: words, attachments });
   h.tasks.capture.attachAsk("dialog", taskId, "tool:create_task");
-  await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
-  return { ...h, taskId, crewmate };
+  await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
+  return { ...h, taskId, helper };
 }
 
 describe("the record's model menu", () => {
@@ -143,10 +143,10 @@ describe("the record's model menu", () => {
     expect(level("medium")).toEqual([expect.objectContaining({ key: key(GROK), miss: "kept" })]);
   });
 
-  // Review finding pick-lands-on-running-model: a captain's choice that
+  // Review finding pick-lands-on-running-model: a person's choice that
   // routes to the running model needs no switch; the shape keeps it so the
   // menu checks it, and a waiting switch ends with one Activity line.
-  it("keeps a captain's choice that lands on the running model, ending a waiting switch", async () => {
+  it("keeps a person's choice that lands on the running model, ending a waiting switch", async () => {
     const h = await pictureTask();
     expect((await h.supervisor.moves.switchModel(h.taskId, { level: "medium" })).ok).toBe(true);
     const before = h.tasks.timeline(h.taskId).length;

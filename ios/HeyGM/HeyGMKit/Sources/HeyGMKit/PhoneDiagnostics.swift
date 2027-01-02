@@ -1,6 +1,6 @@
 import Foundation
 
-/// INF-2631: what a phone's usage events say about the phone itself: its kind and its own app version.
+/// What a phone's usage events say about the phone itself: its kind and its own app version.
 public struct PhoneUsage: Equatable, Sendable {
     public let device: PhoneDiagnosticDevice
     public let version: String
@@ -11,7 +11,7 @@ public struct PhoneUsage: Equatable, Sendable {
     }
 }
 
-/// INF-2631 (docs/sharing.md, "A phone's events"): the phone's own usage events wait here, in memory only, until its
+/// An earlier task (docs/sharing.md, "A phone's events"): the phone's own usage events wait here, in memory only, until its
 /// computer is in reach, and go to that computer alone. The computer decides from its own Diagnostics switch whether
 /// anything leaves, so the phone holds no switch, no install ID and no address but its computer's.
 public struct PhoneDiagnosticsQueue: Sendable {

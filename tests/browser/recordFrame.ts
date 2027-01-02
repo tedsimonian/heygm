@@ -8,7 +8,7 @@ import { wordedActivity } from "../../src/shared/i18n/wordedActivity";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { presentTask } from "../../src/shared/taskWaiting";
 
-type RecordWindow = Window & typeof globalThis & { inf: unknown };
+type RecordWindow = Window & typeof globalThis & { gm: unknown };
 
 /** Waits for `view` to lay out and paint twice. */
 function painted(view: Window): Promise<void> {
@@ -38,7 +38,7 @@ export async function drawRecord(
   const view = frame.contentWindow as RecordWindow;
   const doc = frame.contentDocument as Document;
   let publish: (value: TaskDetail) => void = () => {};
-  view.inf = {
+  view.gm = {
     state: { view: tab },
     onState: () => () => {},
     action: () => Promise.resolve(),

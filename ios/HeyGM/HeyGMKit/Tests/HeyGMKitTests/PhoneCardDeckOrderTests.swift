@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-11143, the captain: "when i start dragging a card, the next card reveals, but after i actually release the first
+/// The person: "when i start dragging a card, the next card reveals, but after i actually release the first
 /// card, it's not the previously revealed card that shows up underneath" and "i click on the diagram, instead of opening
 /// the diagram it would jump to another card". The plan's answer: the card that comes up after a throw is the card drawn
 /// underneath, in stack order, and nothing moves the deck while a throw holds it.
@@ -172,7 +172,7 @@ struct PhoneCardDeckOrderTests {
     /// Plan item 10: a throw that resists on a card that cannot take a press says why, in the order the throw checks.
     @Test func aResistOnAnUnavailableCardSaysWhy() throws {
         func makeCard(_ actions: [PhoneJSON]) throws -> PhoneCard {
-            try PhoneCard(.object(["id": .string("card-1"), "title": .string("Harbour notice"), "author": .string("crewmate"),
+            try PhoneCard(.object(["id": .string("card-1"), "title": .string("Harbour notice"), "author": .string("helper"),
                                    "body": .string("<p>The notice is ready.</p>"), "actions": .array(actions)]))
         }
         let card = try makeCard([.object(["id": .string("send"), "label": .string("Send"), "default": .bool(true)])])
@@ -183,7 +183,7 @@ struct PhoneCardDeckOrderTests {
         #expect(PhoneSwipeWait.of(card, cannot, inReach: true) == nil)
         #expect(PhoneSwipeWait.of(card, PhoneSwipeCardState(changing: true, revealed: false), inReach: true) == .sending)
         #expect(PhoneSwipeWait.of(card, PhoneSwipeCardState(revealed: false), inReach: true) == .loading)
-        // INF-14163: a note's button waits for the body as a choice does, so its throw says the same.
+        // A note's button waits for the body as a choice does, so its throw says the same.
         #expect(PhoneSwipeWait.of(note, PhoneSwipeCardState(revealed: false, carryHolds: true), inReach: true) == .loading)
         #expect(PhoneSwipeWait.of(card, PhoneSwipeCardState(carryHolds: true), inReach: true) == nil)
     }

@@ -31,7 +31,7 @@ import { panelDrafts } from "./PanelDrafts";
  * the built-in UI and any third-party plugin use: `registerPlugin` with a
  * manifest and a Tier-1 side-panel binding. Nothing about the rails learns
  * a new concept - a personal panel is a side-panel contribution that names
- * no maker, since it is the captain's own.
+ * no maker, since it is the person's own.
  *
  * The snapshot is the whole truth: a new extension registers, one that is
  * gone unregisters, one whose manifest data moved (title, placement, order,
@@ -45,11 +45,11 @@ import { panelDrafts } from "./PanelDrafts";
  * panels reads (docs/personal-panels.md, "Placed on the rail"), never a crash.
  *
  * One snapshot carries both sources (one plugin vehicle, Phase A item 5):
- * the captain's own panels register as `personal-<id>` and name no maker,
+ * the person's own panels register as `personal-<id>` and name no maker,
  * the ones he added as `installed-<id>` and read the plugin's own name.
  * Both register through the same door with the grants they are served, and
  * neither's code runs in this window: each body is a frame in the frame
- * realm (./FramedPanelBody.tsx), served exactly those grants (INF-2205
+ * realm (./FramedPanelBody.tsx), served exactly those grants (an earlier task
  * piece C).
  *
  * Each panel's cards ride the same registration (docs/ui-plugins.md, "A
@@ -59,7 +59,7 @@ import { panelDrafts } from "./PanelDrafts";
  * every panel taken back by the switch or safe mode - takes its cards off
  * the stack with it.
  *
- * A panel a crewmate is building stays on its rail as its last commit
+ * A panel a helper is building stays on its rail as its last commit
  * holds it; the version being built rides the snapshot's `drafts`, which
  * go to ./PanelDrafts.tsx and never register (docs/personal-panels.md,
  * "Built apart").
@@ -259,7 +259,7 @@ export function startPersonalPlugins(
     first = false;
     booted();
   };
-  // The create-your-own-panel slot leaves once a panel of the captain's exists.
+  // The create-your-own-panel slot leaves once a panel of the person's exists.
   const apply = (snapshot: PersonalSnapshot) => {
     if (stopped) return;
     plugins.apply(snapshot);
@@ -276,7 +276,7 @@ export function startPersonalPlugins(
       boot();
     });
   const offReach = windowReads.follow((round) =>
-    round.ask("inf:plugins:personal:list", [], () => api.list()).then(apply),
+    round.ask("gm:plugins:personal:list", [], () => api.list()).then(apply),
   );
   return () => {
     stopped = true;

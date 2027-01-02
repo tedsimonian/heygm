@@ -9,11 +9,11 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * What the three app shortcuts send and say (docs/android.md, "App shortcuts"; the iPhone's `PhoneShortcut`), apart from
- * Android so the kit's tests reach it. Message your first mate sends over the phone's own pinned connection; Check
+ * Android so the kit's tests reach it. Message your GM sends over the phone's own pinned connection; Check
  * what's waiting and Open a waiting card read the home screen widget's record (`PhoneGlance`).
  */
 object PhoneShortcut {
-    /** How long Message your first mate tries before it says nothing was sent, the iPhone's `sendLimit`. */
+    /** How long Message your GM tries before it says nothing was sent, the iPhone's `sendLimit`. */
     const val SEND_LIMIT_MS = 15_000L
 
     /** How long Check what's waiting tries the computer before it answers from the record, the iPhone's `checkLimit`. */
@@ -55,7 +55,7 @@ object PhoneShortcut {
     }
 
     /**
-     * Sends `words` to the first mate once and answers only once the computer accepted or refused, or `limitMs` passed.
+     * Sends `words` to the GM once and answers only once the computer accepted or refused, or `limitMs` passed.
      * It never queues, keeps or sends the words again: `sender.send` is called at most once.
      */
     suspend fun send(words: String, sender: Sender, limitMs: Long = SEND_LIMIT_MS): Sent {

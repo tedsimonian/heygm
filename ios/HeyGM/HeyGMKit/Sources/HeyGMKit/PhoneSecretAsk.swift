@@ -1,6 +1,6 @@
 import Foundation
 
-/// INF-4239 piece 4: HeyGM's own ask to keep a secret, typed on the phone (docs/secrets.md, "Asking to keep a
+/// HeyGM's own ask to keep a secret, typed on the phone (docs/secrets.md, "Asking to keep a
 /// secret"; docs/ios.md, "Asking to keep a secret"). A host card's Save secret button carries the secrets it asks
 /// for as its host effect's argument, as on the Mac (`secretKeepFields`); the phone draws one masked field each and
 /// sends what was typed with that button's one-time pass in its own request, never as a card choice, so a value
@@ -72,7 +72,7 @@ public struct PhoneSecretAsk: Equatable, Sendable {
     }
 }
 
-/// The home's answer to a Keep (`inf:secrets:keep`): kept, or the words saying why not.
+/// The home's answer to a Keep (`gm:secrets:keep`): kept, or the words saying why not.
 struct PhoneSecretKept: Decodable, Sendable { let kept: Bool; let words: String? }
 
 /// What the phone's Keep asks of the home: the session to the joined computer. Tests give a stand-in home.

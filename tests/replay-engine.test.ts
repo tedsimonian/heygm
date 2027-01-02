@@ -3,43 +3,43 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   factsWakeRef,
-  firstmatePromptParts,
+  gmPromptParts,
   normalizeWording,
-  readCrewRecording,
-  readFirstmateRecording,
+  readGmRecording,
+  readStudioRecording,
   wakeRef,
 } from "../scripts/replay/recording.ts";
 import { recordedQuestions, recordedShape } from "../scripts/replay/translation.ts";
 import { renderWake, type WakeFacts } from "../src/core/orchestrator/wakes.ts";
-import { lintCrewmateCard } from "../src/core/pi/cardLint.ts";
+import { lintHelperCard } from "../src/core/pi/cardLint.ts";
 import { SessionRecordStore } from "../src/core/storage/sessionRecordStore.ts";
 import { frameServedInput, parseServedInput } from "../src/shared/servedFrame.ts";
-import {
-  CREW_TWIN_TURNS,
-  claudeCrewTwin,
-  crewSessionsDir,
-  crewTwinTime,
-  piCrewTwin,
-} from "./helpers/crewTwins.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
+import {
+  claudeStudioTwin,
+  piStudioTwin,
+  STUDIO_TWIN_TURNS,
+  studioSessionsDir,
+  studioTwinTime,
+} from "./helpers/studioTwins.ts";
 
 describe("framed replay inputs", () => {
-  it("keeps every captain segment in served order", () => {
+  it("keeps every person segment in served order", () => {
     const text = frameServedInput([
-      { kind: "context", body: "[fm-op] context" },
-      { kind: "user", body: "[user]\nfirst request", origin: "captain" },
-      { kind: "user", body: "[user]\nsecond request", origin: "captain" },
+      { kind: "context", body: "[gm-op] context" },
+      { kind: "user", body: "[user]\nfirst request", origin: "person" },
+      { kind: "user", body: "[user]\nsecond request", origin: "person" },
     ]).text;
 
-    expect(firstmatePromptParts(text).user).toBe("first request\n\nsecond request");
+    expect(gmPromptParts(text).user).toBe("first request\n\nsecond request");
   });
 });
 
-describe("a crewmate's typed line matched to its recorded input", () => {
-  // INF-10097's review: a live thread reply or Crewmate tab line now carries words marks a
-  // recording made before them lacks, and the crew matcher pairs the two by their wording.
+describe("a helper's typed line matched to its recorded input", () => {
+  // A review: a live thread reply or Helper tab line now carries words marks a
+  // recording made before them lacks, and the studio matcher pairs the two by their wording.
   it("reads a marked live line and its unmarked recording as the same wording", () => {
-    const facts: WakeFacts = { kind: "crewmate-tab-line", words: "Keep the toggle reachable" };
+    const facts: WakeFacts = { kind: "helper-tab-line", words: "Keep the toggle reachable" };
     const live = renderWake({ facts });
     expect(live).toContain("\u2064");
     expect(normalizeWording(live)).toBe(normalizeWording(live.replaceAll("\u2064", "")));
@@ -51,14 +51,14 @@ describe("live wakes classified by their typed facts (P6)", () => {
   // Every typed kind the recordings have a word for: its facts name the
   // same kind and task the recorded half reads off the words.
   const spoken: WakeFacts[] = [
-    { kind: "report", task, crewmate: "helper 1", excerpt: "Done.", filed: [], cards: [] },
-    { kind: "turn-failed", task, crewmate: "helper 1", error: "HTTP 529" },
+    { kind: "report", task, helper: "helper 1", excerpt: "Done.", filed: [], cards: [] },
+    { kind: "turn-failed", task, helper: "helper 1", error: "HTTP 529" },
     { kind: "task-failed", task, error: "boom" },
     { kind: "job-bound", task, jobId: "j1", command: "pnpm test", runMs: 7_200_000 },
     { kind: "guidance-set-aside", task, attempts: 3, excerpt: "rebase it" },
     {
       kind: "card-choice",
-      to: "firstmate",
+      to: "gm",
       card: { title: "Land it?" },
       choice: { id: "land", label: "Land" },
     },
@@ -67,8 +67,8 @@ describe("live wakes classified by their typed facts (P6)", () => {
   it("speaks the recorded half's vocabulary for every kind the recordings name", () => {
     for (const facts of spoken) {
       if (facts.kind === "card-choice") {
-        // The recorded wake used to be operational; live Firstmate choices
-        // now enter as the captain's own user segment. Preserve the old
+        // The recorded wake used to be operational; live GM choices
+        // now enter as the person's own user segment. Preserve the old
         // ref so the historical turn can still be matched.
         expect(factsWakeRef(facts)).toBe("chose:Land it?");
         expect(renderWake({ facts })).toBe('[user]\nLand\nChoice on card "Land it?".');
@@ -78,10 +78,10 @@ describe("live wakes classified by their typed facts (P6)", () => {
     }
   });
 
-  // INF-87: the existing approval recording must still answer the same receipt.
+  // The existing approval recording must still answer the same receipt.
   it("matches the legacy recorded acceptance after the wake gains a recovery read", () => {
     const rows = readFileSync(
-      "tests/fixtures/replay/handoff-approval/firstmate/sessions/sample.jsonl",
+      "tests/fixtures/replay/handoff-approval/gm/sessions/sample.jsonl",
       "utf8",
     )
       .split("\n")
@@ -96,10 +96,10 @@ describe("live wakes classified by their typed facts (P6)", () => {
       .find(
         (part) =>
           part.kind === "wake" &&
-          part.body.startsWith('[fm-op] {"version":1,"event":"answer_task_closed"'),
+          part.body.startsWith('[gm-op] {"version":1,"event":"answer_task_closed"'),
       )!.body;
     expect(receipt).toBeDefined();
-    const handoff = JSON.parse(receipt.slice("[fm-op] ".length));
+    const handoff = JSON.parse(receipt.slice("[gm-op] ".length));
     const facts: WakeFacts = { kind: "answer-closed", handoff };
     const live = renderWake({ facts });
     expect(live).not.toBe(receipt);
@@ -108,12 +108,12 @@ describe("live wakes classified by their typed facts (P6)", () => {
     expect(wakeRef(live)).not.toBe("other:");
   });
 
-  it("replays an approved repair report without asking the first mate to commission routine review", () => {
-    // INF-10745: an approved repair's report still joins its recorded turn, not a review turn.
+  it("replays an approved repair report without asking the GM to commission routine review", () => {
+    // An approved repair's report still joins its recorded turn, not a review turn.
     const old: WakeFacts = {
       kind: "report",
       task,
-      crewmate: "helper 1",
+      helper: "helper 1",
       excerpt: "I rebased the meter fix and am checking the candidate version.",
       filed: [],
       cards: [],
@@ -130,7 +130,7 @@ describe("live wakes classified by their typed facts (P6)", () => {
   });
 
   it("reads an outage's first failure as the failed turn a recording of that moment named", () => {
-    expect(factsWakeRef({ kind: "outage-failed", task, crewmate: "helper 1", error: "529" })).toBe(
+    expect(factsWakeRef({ kind: "outage-failed", task, helper: "helper 1", error: "529" })).toBe(
       "turn-failed:ab12cd34",
     );
   });
@@ -214,20 +214,20 @@ describe("recorded questions in today's authoring (contract 4.56)", () => {
       '<label>How <select name="how" required><option value="a">A</option><option value="b">B</option></select></label>',
       '<label>Note <textarea name="note" required>Keep it</textarea></label>',
     ].join("");
-    expect(lintCrewmateCard(card(recorded))).toContain('the required question "q1_place"');
+    expect(lintHelperCard(card(recorded))).toContain('the required question "q1_place"');
     const today = recordedQuestions(recorded, actions);
     expect(today).toBe(
       [
         lead,
-        '<fieldset><legend>Where?</legend><label><input type="radio" name="q1_place" value="front" data-inf-recommended required> Front</label>',
+        '<fieldset><legend>Where?</legend><label><input type="radio" name="q1_place" value="front" data-gm-recommended required> Front</label>',
         '<label><input type="radio" name="q1_place" value="back"> Back</label>',
-        '<label><input type="radio" name="q1_place" value="other" data-inf-write-in> Something else</label></fieldset>',
-        '<label>When <select name="when" required><option value="">Choose</option><option value="fri" data-inf-recommended>Friday</option><option value="mon">Monday</option><option value="other" data-inf-write-in>Something else</option></select></label>',
-        '<label>How <select name="how" required><option value="">Choose</option><option value="a" data-inf-recommended>A</option><option value="b">B</option><option value="other" data-inf-write-in>Something else</option></select></label>',
+        '<label><input type="radio" name="q1_place" value="other" data-gm-write-in> Something else</label></fieldset>',
+        '<label>When <select name="when" required><option value="">Choose</option><option value="fri" data-gm-recommended>Friday</option><option value="mon">Monday</option><option value="other" data-gm-write-in>Something else</option></select></label>',
+        '<label>How <select name="how" required><option value="">Choose</option><option value="a" data-gm-recommended>A</option><option value="b">B</option><option value="other" data-gm-write-in>Something else</option></select></label>',
         '<label>Note <textarea name="note" required>Keep it</textarea></label>',
       ].join(""),
     );
-    expect(lintCrewmateCard(card(today))).toBeUndefined();
+    expect(lintHelperCard(card(today))).toBeUndefined();
   });
 
   it("leaves what the lint passes as recorded: optional questions, quoted words, notes and previews", () => {
@@ -235,28 +235,28 @@ describe("recorded questions in today's authoring (contract 4.56)", () => {
     expect(recordedQuestions(optional, actions)).toBe(optional);
     const quoted = `${lead}<label><input type="radio" name="pace" title="was checked" value="slow" required checked> Slow</label>`;
     expect(recordedQuestions(quoted, actions)).toBe(
-      `${lead}<label><input type="radio" name="pace" title="was checked" value="slow" required data-inf-recommended> Slow</label><label><input type="radio" name="pace" value="other" data-inf-write-in> Something else</label>`,
+      `${lead}<label><input type="radio" name="pace" title="was checked" value="slow" required data-gm-recommended> Slow</label><label><input type="radio" name="pace" value="other" data-gm-write-in> Something else</label>`,
     );
     // A question that already ends with Something else, or is marked as
-    // options only, is the author's as written (FI3-1002).
-    const asked = `${lead}<fieldset><legend>Where?</legend><label><input type="radio" name="place" value="front" required> Front</label><label><input type="radio" name="place" value="other" data-inf-write-in> Something else</label></fieldset><fieldset data-inf-options-only><legend>Who?</legend><label><input type="radio" name="who" value="me" required> Me</label></fieldset>`;
+    // options only, is the author's as written.
+    const asked = `${lead}<fieldset><legend>Where?</legend><label><input type="radio" name="place" value="front" required> Front</label><label><input type="radio" name="place" value="other" data-gm-write-in> Something else</label></fieldset><fieldset data-gm-options-only><legend>Who?</legend><label><input type="radio" name="who" value="me" required> Me</label></fieldset>`;
     expect(recordedQuestions(asked, actions)).toBe(asked);
-    // Until INF-4425 a question the captain could skip needed no marked
+    // Until an earlier task a question the person could skip needed no marked
     // option; today's author writes one that names none as required.
-    const skippable = `${lead}<fieldset data-inf-options-only><legend>Who?</legend><label><input type="radio" name="who" value="me"> Me</label><label><input type="radio" name="who" value="you"> You</label></fieldset>`;
+    const skippable = `${lead}<fieldset data-gm-options-only><legend>Who?</legend><label><input type="radio" name="who" value="me"> Me</label><label><input type="radio" name="who" value="you"> You</label></fieldset>`;
     expect(recordedQuestions(skippable, actions)).toBe(
       skippable.replace('value="me">', 'value="me" required>'),
     );
-    expect(lintCrewmateCard(card(recordedQuestions(skippable, actions)))).toBeUndefined();
+    expect(lintHelperCard(card(recordedQuestions(skippable, actions)))).toBeUndefined();
     const preanswered = `${lead}<label><input type="radio" name="pace" value="slow" checked required> Slow</label>`;
     expect(recordedQuestions(preanswered, [])).toBe(preanswered);
-    const preview = `${preanswered}<script>fm.stage("look", {})</script>`;
+    const preview = `${preanswered}<script>gm.stage("look", {})</script>`;
     expect(recordedQuestions(preview, actions)).toBe(preview);
   });
 });
 
 /**
- * One Firstmate session written twice by hand, the way each seat records it
+ * One GM session written twice by hand, the way each seat records it
  * (W1 S11): Pi's session file, and the Claude client's transcript in the
  * app's store with its served sidecar. The replay reads both through the
  * one session reader, so they are the same recorded turns.
@@ -264,26 +264,26 @@ describe("recorded questions in today's authoring (contract 4.56)", () => {
 describe("a Claude-served session replays like its Pi twin (W1 S11)", () => {
   type Turn = {
     served: string;
-    /** The captain's words folded into the running turn after its tool ran. */
+    /** The person's words folded into the running turn after its tool ran. */
     steer?: string;
     tool: { name: string; args: Record<string, unknown>; result: string };
     closing: string;
   };
-  const captain = (words: string) =>
+  const person = (words: string) =>
     frameServedInput([
-      { kind: "context", body: "[fm-op] context (not the user)\nrepos: []" },
-      { kind: "user", body: `[user]\n${words}`, origin: "captain" },
+      { kind: "context", body: "[gm-op] context (not the user)\nrepos: []" },
+      { kind: "user", body: `[user]\n${words}`, origin: "person" },
     ]).text;
   const wake = (words: string) =>
     frameServedInput([
-      { kind: "context", body: "[fm-op] context (not the user)\nrepos: []" },
-      { kind: "wake", body: `[fm-op] ${words}`, origin: "agent" },
+      { kind: "context", body: "[gm-op] context (not the user)\nrepos: []" },
+      { kind: "wake", body: `[gm-op] ${words}`, origin: "agent" },
     ]).text;
   const turns: Turn[] = [
     {
-      served: captain("How is the helpers doing?"),
-      steer: captain("Also start on the settings typo."),
-      tool: { name: "crew_status", args: {}, result: "No crew right now." },
+      served: person("How is the helpers doing?"),
+      steer: person("Also start on the settings typo."),
+      tool: { name: "studio_status", args: {}, result: "No studio right now." },
       closing: "The helpers are idle; starting the typo fix.",
     },
     {
@@ -299,7 +299,7 @@ describe("a Claude-served session replays like its Pi twin (W1 S11)", () => {
   function piTwin(dir: string): string {
     const lines: unknown[] = [
       { type: "session", version: 3, id: "pi-twin", timestamp: time(0, 0), cwd: "/app" },
-      { type: "custom", customType: "fm-contract", data: contract, id: "c0" },
+      { type: "custom", customType: "gm-contract", data: contract, id: "c0" },
     ];
     turns.forEach((turn, n) => {
       const message = (step: number, body: Record<string, unknown>) => ({
@@ -392,7 +392,7 @@ describe("a Claude-served session replays like its Pi twin (W1 S11)", () => {
               {
                 type: "tool_use",
                 id: `toolu-${n}`,
-                name: `mcp__firstmate__${turn.tool.name}`,
+                name: `mcp__gm__${turn.tool.name}`,
                 input: turn.tool.args,
               },
             ],
@@ -457,13 +457,13 @@ describe("a Claude-served session replays like its Pi twin (W1 S11)", () => {
   }
 
   it("yields the same recorded turns from either seat's record", () => {
-    const pi = readFirstmateRecording([piTwin(scratchDir("heygm-pi-twin-"))]);
-    const claude = readFirstmateRecording([claudeTwin(scratchDir("heygm-claude-twin-"))]);
+    const pi = readGmRecording([piTwin(scratchDir("heygm-pi-twin-"))]);
+    const claude = readGmRecording([claudeTwin(scratchDir("heygm-claude-twin-"))]);
     expect(claude).toEqual(pi);
-    // And they are the session: two captain turns (the steer is its own),
+    // And they are the session: two person turns (the steer is its own),
     // one drain, each tool answered.
-    expect(pi.captain.map((turn) => [turn.user, turn.calls.map((call) => call.name)])).toEqual([
-      ["How is the helpers doing?", ["crew_status"]],
+    expect(pi.person.map((turn) => [turn.user, turn.calls.map((call) => call.name)])).toEqual([
+      ["How is the helpers doing?", ["studio_status"]],
       ["Also start on the settings typo.", []],
     ]);
     expect(pi.op.map((turn) => [turn.refs, turn.closing])).toEqual([
@@ -473,21 +473,22 @@ describe("a Claude-served session replays like its Pi twin (W1 S11)", () => {
 
   it("trims both the same way to a replay window", () => {
     const window = { from: Date.parse(time(1, 0)), to: null };
-    const pi = readFirstmateRecording([piTwin(scratchDir("heygm-pi-twin-"))], window);
-    const claude = readFirstmateRecording([claudeTwin(scratchDir("heygm-claude-twin-"))], window);
+    const pi = readGmRecording([piTwin(scratchDir("heygm-pi-twin-"))], window);
+    const claude = readGmRecording([claudeTwin(scratchDir("heygm-claude-twin-"))], window);
     expect(claude).toEqual(pi);
-    expect(pi.captain).toEqual([]);
+    expect(pi.person).toEqual([]);
     expect(pi.op).toHaveLength(1);
   });
 });
 
-describe("a Claude-served crewmate replays like its Pi twin (the session contract's step 6)", () => {
-  const pi = () => piCrewTwin(crewSessionsDir(scratchDir("heygm-pi-crew-"), "pi"));
-  const claude = () => claudeCrewTwin(crewSessionsDir(scratchDir("heygm-claude-crew-"), "cl"));
+describe("a Claude-served helper replays like its Pi twin (the session contract's step 6)", () => {
+  const pi = () => piStudioTwin(studioSessionsDir(scratchDir("heygm-pi-studio-"), "pi"));
+  const claude = () =>
+    claudeStudioTwin(studioSessionsDir(scratchDir("heygm-claude-studio-"), "cl"));
 
   it("yields the same recorded work from either backend's record", () => {
-    const fromPi = readCrewRecording("crewmate", [pi()]);
-    const fromClaude = readCrewRecording("crewmate", [claude()]);
+    const fromPi = readStudioRecording("helper", [pi()]);
+    const fromClaude = readStudioRecording("helper", [claude()]);
     expect(fromClaude).toEqual(fromPi);
     // And they are the work: each brief and the folded steer open a
     // segment, the app's tools under their bare names, each one answered.
@@ -501,24 +502,24 @@ describe("a Claude-served crewmate replays like its Pi twin (the session contrac
       })),
     ).toEqual([
       {
-        user: CREW_TWIN_TURNS[0]?.brief,
-        calls: [CREW_TWIN_TURNS[0]?.tool.name],
-        results: [CREW_TWIN_TURNS[0]?.tool.result],
+        user: STUDIO_TWIN_TURNS[0]?.brief,
+        calls: [STUDIO_TWIN_TURNS[0]?.tool.name],
+        results: [STUDIO_TWIN_TURNS[0]?.tool.result],
       },
-      { user: CREW_TWIN_TURNS[0]?.steer, calls: [], results: [] },
+      { user: STUDIO_TWIN_TURNS[0]?.steer, calls: [], results: [] },
       {
-        user: CREW_TWIN_TURNS[1]?.brief,
-        calls: [CREW_TWIN_TURNS[1]?.tool.name],
-        results: [CREW_TWIN_TURNS[1]?.tool.result],
+        user: STUDIO_TWIN_TURNS[1]?.brief,
+        calls: [STUDIO_TWIN_TURNS[1]?.tool.name],
+        results: [STUDIO_TWIN_TURNS[1]?.tool.result],
       },
     ]);
   });
 
   it("trims both the same way to a replay window", () => {
-    const window = { from: Date.parse(crewTwinTime(1, 0)), to: null };
-    const fromPi = readCrewRecording("crewmate", [pi()], window);
-    const fromClaude = readCrewRecording("crewmate", [claude()], window);
+    const window = { from: Date.parse(studioTwinTime(1, 0)), to: null };
+    const fromPi = readStudioRecording("helper", [pi()], window);
+    const fromClaude = readStudioRecording("helper", [claude()], window);
     expect(fromClaude).toEqual(fromPi);
-    expect(fromPi.segments.map((segment) => segment.user)).toEqual([CREW_TWIN_TURNS[1]?.brief]);
+    expect(fromPi.segments.map((segment) => segment.user)).toEqual([STUDIO_TWIN_TURNS[1]?.brief]);
   });
 });

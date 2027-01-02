@@ -1,9 +1,9 @@
 /**
- * The kept jobs record answers from memory (INF-10016's answer, which the
- * captain chose to fix: Automation's kept-jobs read opened the absent
+ * The kept jobs record answers from memory (an answer, which the
+ * person chose to fix: Automation's kept-jobs read opened the absent
  * `kept/jobs.json` on every call and a busy disk held each open for 1 to
  * 2 s on the core's main thread). The record is its file's one writer while
- * a first mate runs, so a read after the first, or after a write, never
+ * a GM runs, so a read after the first, or after a write, never
  * touches the disk.
  */
 import * as fs from "node:fs";
@@ -34,7 +34,7 @@ afterEach(() => {
 
 describe("kept jobs reads", () => {
   it("opens an absent record once for repeated reads", () => {
-    const tasksDir = join(scratchDir("heygm-kept-reads-"), "crewmates");
+    const tasksDir = join(scratchDir("heygm-kept-reads-"), "helpers");
     const file = join(keptRoot(tasksDir), KEPT_JOBS_FILE);
     const jobs = keptJobsAt(tasksDir);
     for (let read = 0; read < 5; read += 1) expect(jobs.list()).toEqual([]);
@@ -42,10 +42,10 @@ describe("kept jobs reads", () => {
   });
 
   it("answers its own writes from memory, and a restart reads them from the file", () => {
-    const tasksDir = join(scratchDir("heygm-kept-reads-"), "crewmates");
+    const tasksDir = join(scratchDir("heygm-kept-reads-"), "helpers");
     const file = join(keptRoot(tasksDir), KEPT_JOBS_FILE);
     const jobs = keptJobsAt(tasksDir, () => 1_700_000_000_000);
-    jobs.record([JOB], { computer: null, task: "task-7", key: "INF-7" });
+    jobs.record([JOB], { computer: null, task: "task-7", key: "HGM-7" });
     jobs.note(null, JOB.folder, { removeFailed: { at: 1, outcome: "failed", exitCode: 3 } });
     const kept = jobs.list();
     expect(kept).toEqual([

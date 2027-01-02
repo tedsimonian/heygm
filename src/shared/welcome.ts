@@ -5,20 +5,20 @@ import { wordedCardText } from "./i18n/said";
 
 /**
  * The legacy welcome note kept for existing profiles that already saved it
- * (FI3-1164; docs/first-launch.md "The stage greeting"): a picture of the
+ * (docs/first-launch.md "The stage greeting"): a picture of the
  * window that shows one part per press, each with its words inside the
  * picture beside the thing it names, then three starters that put the start
  * of an ask in the message box. App copy, never a model's.
  *
  * Its words are catalog messages, worded in the language of whoever shows
  * them (docs/i18n.md, "Saved facts"): the record keeps the English body,
- * marked `data-inf-app-body="welcome"`, and a window draws `welcomeBody()`
+ * marked `data-gm-app-body="welcome"`, and a window draws `welcomeBody()`
  * in its own language in its place (`appBodyOf`).
  */
 /** Words in English, as the record keeps them. */
 const english = <T>(word: () => T): T => inLanguage(SOURCE_LANGUAGE, word);
 
-/** Captain, INF-417: the previous screen already says welcome, so this card does not. */
+/** Person, an earlier task: the previous screen already says welcome, so this card does not. */
 export const WELCOME_TITLE = english(() => m.welcomeTitle());
 
 /** Each chapter's words, beside the part of the picture they name. */
@@ -57,7 +57,7 @@ export const WELCOME_LABELS = english(labels);
 
 /**
  * The folder starter on a saved welcome card (docs/first-launch.md, "The
- * stage greeting"): on the first mate's own computer its press opens the
+ * stage greeting"): on the GM's own computer its press opens the
  * system's folder picker and adds the chosen folder as a project, as
  * Settings -> Projects adds one; a window on another computer puts its words
  * in the message box as the other starters do.
@@ -83,7 +83,7 @@ const round = (value: number) => Math.round(value * 10) / 10;
  * home stage (src/renderer/src/character/cartridge/) in plain blocks, `width`
  * across, with its two eyes and its mouth.
  */
-function firstmateStill(cx: number, cy: number, width: number): string {
+function gmStill(cx: number, cy: number, width: number): string {
   const dot = width / 48;
   const block = (x: number, y: number, w: number, h: number, fill: string, corner = 0) =>
     `<rect x="${round(cx + x * dot)}" y="${round(cy + y * dot)}" width="${round(w * dot)}" height="${round(h * dot)}"${corner ? ` rx="${round(corner * dot)}"` : ""} style="fill:${fill}"/>`;
@@ -108,13 +108,13 @@ const words = (x: number, y: number, width: number, height: number, text: string
 const PICTURE = { width: 520, height: 212 } as const;
 
 /**
- * Where the live first mate draws (INF-5609's approved plan, the captain's
+ * Where the live GM draws (an approved plan, the person's
  * 176 of 520 units): centered on the still's place, under the card shape.
  */
-const FIRSTMATE = { x: 263, y: 88, size: 176 } as const;
+const GM = { x: 263, y: 88, size: 176 } as const;
 
-/** Where the live crewmate beside the card's top corner draws, from the third chapter. */
-const CREWMATE = { x: 374, y: 20, size: 30 } as const;
+/** Where the live helper beside the card's top corner draws, from the third chapter. */
+const HELPER = { x: 374, y: 20, size: 30 } as const;
 
 /** A box's place over the picture, in shares of its size, so it follows the card's width. */
 const over = (place: { x: number; y: number; size: number }) => {
@@ -123,21 +123,21 @@ const over = (place: { x: number; y: number; size: number }) => {
 };
 
 /**
- * The stage part (`APP_ONLY_PARTS`, ./appParts): the home stage's own first
- * mate and crewmate, drawn by the table's painters, calm, in the marks
+ * The stage part (`APP_ONLY_PARTS`, ./appParts): the home stage's own
+ * GM and helper, drawn by the table's painters, calm, in the marks
  * beside the picture. A reader without the part keeps the stills marked
- * `data-inf-stage-still`. Its reference sits inside the figure, so the
+ * `data-gm-stage-still`. Its reference sits inside the figure, so the
  * welcome stays prose (`isPreviewBody`, ./cards).
  */
-const STAGE_PART = '<script data-inf-part="stage"></script>';
+const STAGE_PART = '<script data-gm-part="stage"></script>';
 
 /**
  * The picture at rest is the whole explanation: every part with its words,
- * the card over the Firstmate as the window shows it, the box lit. The
+ * the card over the GM as the window shows it, the box lit. The
  * script beside it starts it at the first chapter and shows one part per
- * press; without the script the card still reads whole. The live first mate
+ * press; without the script the card still reads whole. The live GM
  * draws under the picture's lines and fades as the card rises, as the
- * window hides the character while a card is up, and the live crewmate
+ * window hides the character while a card is up, and the live helper
  * draws over them; the stills they cover follow the chapter unseen, for a
  * copy of the picture that shows them.
  */
@@ -147,20 +147,20 @@ const picture = (
 ) => `<div style="position:relative;max-width:${PICTURE.width}px;background:var(--bg-1);border-radius:8px">
 <svg viewBox="0 0 ${PICTURE.width} ${PICTURE.height}" width="${PICTURE.width}" style="display:block;position:relative;z-index:1;width:100%;height:auto;font-size:var(--text-sm)">
 <rect x="0.5" y="0.5" width="519" height="211" rx="8" style="fill:none;stroke:var(--line-1)"/>
-<g data-part="firstmate" data-inf-stage-still style="visibility:hidden">${firstmateStill(FIRSTMATE.x, FIRSTMATE.y, 150)}</g>
+<g data-part="gm" data-gm-stage-still style="visibility:hidden">${gmStill(GM.x, GM.y, 150)}</g>
 <g transform="translate(0 22)"><g data-part="box"><rect data-look="box" x="190" y="122" width="140" height="18" rx="9" style="fill:none;stroke:var(--accent)"/><text data-look="box-label" x="260" y="135" text-anchor="middle" style="fill:var(--fg-1)">${named.box}</text>
 ${words(140, 146, 240, 42, said.box, ";text-align:center").replace("<div ", `<div data-part="words" data-last="${said.end}" `)}</g>
 <g data-part="card"><rect data-look="card" x="160" y="40" width="200" height="62" rx="6" style="fill:var(--bg-2);stroke:var(--line-2)"/>${words(171, 48, 180, 50, said.card, ";color:var(--fg-1)")}</g></g>
 <g data-part="activity"><line x1="130" y1="1" x2="130" y2="211" style="stroke:var(--line-1)"/><text x="14" y="24" style="fill:var(--fg-1)">${named.activity}</text>
 <g style="fill:var(--line-2)"><circle cx="18" cy="42" r="2.5"/><rect x="26" y="40.5" width="88" height="3" rx="1.5"/><circle cx="18" cy="58" r="2.5"/><rect x="26" y="56.5" width="70" height="3" rx="1.5"/><circle cx="18" cy="74" r="2.5"/><rect x="26" y="72.5" width="94" height="3" rx="1.5"/></g>
 ${words(12, 88, 112, 98, said.activity)}
-<path data-look="crew" data-inf-stage-still d="M366 11h16v18h-3v-2h-10v2h-3zM369 15h10v7h-10z" style="fill:none;stroke:var(--line-2);stroke-linejoin:round"/><path d="M364 24C300 18 200 26 132 40" style="fill:none;stroke:var(--line-2);stroke-dasharray:3 3"/></g>
+<path data-look="studio" data-gm-stage-still d="M366 11h16v18h-3v-2h-10v2h-3zM369 15h10v7h-10z" style="fill:none;stroke:var(--line-2);stroke-linejoin:round"/><path d="M364 24C300 18 200 26 132 40" style="fill:none;stroke:var(--line-2);stroke-dasharray:3 3"/></g>
 <g data-part="tasks"><line x1="390" y1="1" x2="390" y2="211" style="stroke:var(--line-1)"/><text x="404" y="24" style="fill:var(--fg-1)">${named.tasks}</text>
 <g style="fill:var(--line-2)"><rect data-look="task" x="404" y="40.5" width="96" height="3" rx="1.5"/><rect x="404" y="56.5" width="72" height="3" rx="1.5"/><rect x="404" y="72.5" width="84" height="3" rx="1.5"/></g>
 ${words(402, 88, 112, 98, said.tasks)}</g>
 </svg>
-<div data-part="firstmate" data-inf-stage="firstmate" aria-hidden="true" style="position:absolute;z-index:0;visibility:hidden;${over(FIRSTMATE)}"></div>
-<div data-part="crewmate" data-inf-stage="crewmate" aria-hidden="true" style="position:absolute;z-index:2;${over(CREWMATE)}"></div>
+<div data-part="gm" data-gm-stage="gm" aria-hidden="true" style="position:absolute;z-index:0;visibility:hidden;${over(GM)}"></div>
+<div data-part="helper" data-gm-stage="helper" aria-hidden="true" style="position:absolute;z-index:2;${over(HELPER)}"></div>
 </div>`;
 
 /**
@@ -193,13 +193,13 @@ const PRESENTATION_SCRIPT = `<script>
   var said = figure.querySelector('[data-part="words"]');
   var first = said.textContent;
   var last = said.getAttribute("data-last");
-  var ADDS = [["firstmate", "box"], ["card"], ["activity", "crewmate"], ["tasks"], []];
-  var LIT = ["box", "card", "crew", "task", "box"];
+  var ADDS = [["gm", "box"], ["card"], ["activity", "helper"], ["tasks"], []];
+  var LIT = ["box", "card", "studio", "task", "box"];
   var LOOKS = {
     "box": [["stroke", "var(--accent)", "var(--line-2)"]],
     "box-label": [["fill", "var(--fg-1)", "var(--fg-3)"]],
     "card": [["fill", "var(--accent-dim)", "var(--bg-2)"], ["stroke", "var(--accent)", "var(--line-2)"]],
-    "crew": [["stroke", "var(--accent)", "var(--line-2)"]],
+    "studio": [["stroke", "var(--accent)", "var(--line-2)"]],
     "task": [["fill", "var(--accent)", "var(--line-2)"]]
   };
   var chapter = 1;
@@ -219,7 +219,7 @@ const PRESENTATION_SCRIPT = `<script>
     figure.getAnimations({ subtree: true }).forEach(function (running) { running.cancel(); });
     for (var c = 0; c < ADDS.length; c++) {
       for (var p = 0; p < ADDS[c].length; p++) {
-        var shown = c < chapter && !(ADDS[c][p] === "firstmate" && chapter > 1);
+        var shown = c < chapter && !(ADDS[c][p] === "gm" && chapter > 1);
         parts(ADDS[c][p]).forEach(function (element) {
           element.style.visibility = shown ? "visible" : "hidden";
           if (pass > 0 && shown && c === chapter - 1 && drawn(element)) {
@@ -229,10 +229,10 @@ const PRESENTATION_SCRIPT = `<script>
       }
     }
     if (pass > 0 && chapter === 2) {
-      parts("firstmate").filter(drawn).forEach(function (firstmate) {
-        firstmate.style.visibility = "visible";
-        firstmate.animate([{ opacity: 1 }, { opacity: 0 }], { duration: pass, easing: ease, fill: "forwards" }).onfinish = function () {
-          firstmate.style.visibility = "hidden";
+      parts("gm").filter(drawn).forEach(function (gm) {
+        gm.style.visibility = "visible";
+        gm.animate([{ opacity: 1 }, { opacity: 0 }], { duration: pass, easing: ease, fill: "forwards" }).onfinish = function () {
+          gm.style.visibility = "hidden";
         };
       });
     }
@@ -274,19 +274,19 @@ const PRESENTATION_SCRIPT = `<script>
 })();
 </script>`;
 
-/** Each starter is a button the frame bridge carries to the message box (`data-inf-draft`). */
+/** Each starter is a button the frame bridge carries to the message box (`data-gm-draft`). */
 const startersHtml = () => {
   return `<p>${m.welcomeStartersLead()}</p>
 <div style="display:flex;flex-wrap:wrap;gap:var(--space-2)">${starters()
     .map(
       (starter) =>
-        `<button type="button" data-inf-draft="${starter.words}"${"starter" in starter ? ` data-welcome-starter="${starter.starter}"` : ""}>${starter.label}</button>`,
+        `<button type="button" data-gm-draft="${starter.words}"${"starter" in starter ? ` data-welcome-starter="${starter.starter}"` : ""}>${starter.label}</button>`,
     )
     .join("")}</div>`;
 };
 
 /** The mark a saved welcome body carries, so a window draws it again in its own language. */
-export const WELCOME_BODY_MARK = 'data-inf-app-body="welcome"';
+export const WELCOME_BODY_MARK = 'data-gm-app-body="welcome"';
 
 /** The welcome's body in the process's language. */
 export function welcomeBody(): string {

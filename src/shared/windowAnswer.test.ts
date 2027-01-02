@@ -4,10 +4,10 @@ import type { KeyReminderChange } from "./keyReminders";
 import { answerKeyReminders, answerWindowAsk } from "./windowAnswer";
 
 /**
- * The captain's pick (add-window-target): a window answers the first mate's
+ * The person's pick (add-window-target): a window answers the GM's
  * ask about its own settings as its own Settings would, and only an ask for it.
  */
-describe("a window's answer to the first mate", () => {
+describe("a window's answer to the GM", () => {
   const ask = (deviceId: string, channel: string, args: unknown[] = []) => ({
     id: "ask-1",
     deviceId,
@@ -26,18 +26,18 @@ describe("a window's answer to the first mate", () => {
   };
 
   it("answers its own ask with the result, or with why it could not, and leaves another window's alone", async () => {
-    expect(WINDOW_ASK_LIVE).toBe("inf:view:ask");
+    expect(WINDOW_ASK_LIVE).toBe("gm:view:ask");
     expect(
-      await answering(ask("studio", "inf:settings:layout:get"), async () => ({ morePick: null })),
+      await answering(ask("studio", "gm:settings:layout:get"), async () => ({ morePick: null })),
     ).toEqual([["ask-1", { ok: true, result: { morePick: null } }]]);
     expect(
-      await answering(ask("studio", "inf:update:check"), async () => {
+      await answering(ask("studio", "gm:update:check"), async () => {
         throw new Error("Updates are off on this Mac.");
       }),
     ).toEqual([["ask-1", { ok: false, message: "Updates are off on this Mac." }]]);
     let ran = false;
     expect(
-      await answering(ask("laptop", "inf:settings:layout:get"), async () => {
+      await answering(ask("laptop", "gm:settings:layout:get"), async () => {
         ran = true;
       }),
     ).toEqual([]);
@@ -48,7 +48,7 @@ describe("a window's answer to the first mate", () => {
     let own = start;
     const applied: unknown[] = [];
     const answer = async (channel: string, args: readonly unknown[]) => {
-      if (channel === "inf:settings:appearance:get") return own;
+      if (channel === "gm:settings:appearance:get") return own;
       applied.push(args[0]);
       own = args[0] as Record<string, unknown>;
       return own;
@@ -57,12 +57,12 @@ describe("a window's answer to the first mate", () => {
   };
 
   it("changes only what the change changes, over its own value now, and answers its value from before", async () => {
-    // The first mate read dark; this window's own Settings chose light since.
+    // The GM read dark; this window's own Settings chose light since.
     const start = { theme: "light", usageUnit: "tokens" };
     const { answer, applied } = ownSettings(start);
     const sent = await answering(
       {
-        ...ask("studio", "inf:settings:appearance:set", [{ theme: "dark", usageUnit: "usd" }]),
+        ...ask("studio", "gm:settings:appearance:set", [{ theme: "dark", usageUnit: "usd" }]),
         changes: [{ field: "usageUnit", was: "tokens" }],
       },
       answer,
@@ -73,14 +73,12 @@ describe("a window's answer to the first mate", () => {
     ]);
   });
 
-  it("changes nothing when a field it changes moved here since the first mate read it", async () => {
-    // The first mate read the music at 40 and asks to play it; here it went to 70 since.
+  it("changes nothing when a field it changes moved here since the GM read it", async () => {
+    // The GM read the music at 40 and asks to play it; here it went to 70 since.
     const { answer, applied } = ownSettings({ ambientMusic: false, ambientVolume: 70 });
     const sent = await answering(
       {
-        ...ask("studio", "inf:settings:appearance:set", [
-          { ambientMusic: true, ambientVolume: 40 },
-        ]),
+        ...ask("studio", "gm:settings:appearance:set", [{ ambientMusic: true, ambientVolume: 40 }]),
         changes: [
           { field: "ambientMusic", was: false },
           { field: "ambientVolume", was: 40 },
@@ -103,14 +101,14 @@ describe("a window's answer to the first mate", () => {
         return { on, pressed: {} };
       },
     };
-    expect(answerKeyReminders(reminders, "inf:keyboard:reminders:set", [false])).toMatchObject({
+    expect(answerKeyReminders(reminders, "gm:keyboard:reminders:set", [false])).toMatchObject({
       on: false,
     });
-    expect(answerKeyReminders(reminders, "inf:keyboard:reminders", [])).toMatchObject({
+    expect(answerKeyReminders(reminders, "gm:keyboard:reminders", [])).toMatchObject({
       on: false,
     });
-    expect(() => answerKeyReminders(null, "inf:keyboard:reminders", [])).toThrow("no key reminder");
-    expect(() => answerKeyReminders(reminders, "inf:keyboard:reminders:set", ["off"])).toThrow(
+    expect(() => answerKeyReminders(null, "gm:keyboard:reminders", [])).toThrow("no key reminder");
+    expect(() => answerKeyReminders(reminders, "gm:keyboard:reminders:set", ["off"])).toThrow(
       "malformed request",
     );
     expect(on).toBe(false);

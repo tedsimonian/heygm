@@ -1,10 +1,10 @@
 import { SHORT_TITLE_MAX, SHORT_TITLE_WORDS } from "@shared/taskTitle";
 import { describe, expect, it } from "vitest";
 import {
-  CREWMATE_TOOLS,
-  crewmateToolsFor,
+  HELPER_TOOLS,
+  helperToolsFor,
   NOTE_PROGRESS_TOOL_DESCRIPTION,
-} from "../pi/crewmateTaskTools";
+} from "../pi/helperTaskTools";
 import { verbCallTemplate } from "./appToolCommands";
 import {
   type AppToolSwitch,
@@ -13,7 +13,7 @@ import {
   appToolCommandsOn,
 } from "./appToolSwitch";
 
-// Intent: INF-9584's approved plan, part 6 (`switch`): each runtime's switch
+// Intent: An approved plan, part 6 (`switch`): each runtime's switch
 // has an alpha setting and a release setting, an alpha being a build whose
 // version is an alpha; an environment setting turns it on for a test or
 // evaluation run, and `none` turns every runtime off for an evaluation's
@@ -31,35 +31,33 @@ const NO_ENV = {};
 
 describe("appToolCommandsOn", () => {
   it("reads the alpha setting on an alpha build and the release setting otherwise", () => {
-    expect(appToolCommandsOn("crewmate", "claude", { version: ALPHA, env: NO_ENV }, SPLIT)).toBe(
+    expect(appToolCommandsOn("helper", "claude", { version: ALPHA, env: NO_ENV }, SPLIT)).toBe(
       true,
     );
-    expect(appToolCommandsOn("crewmate", "claude", { version: RELEASE, env: NO_ENV }, SPLIT)).toBe(
+    expect(appToolCommandsOn("helper", "claude", { version: RELEASE, env: NO_ENV }, SPLIT)).toBe(
       false,
     );
-    expect(appToolCommandsOn("crewmate", "pi", { version: ALPHA, env: NO_ENV }, SPLIT)).toBe(false);
-    expect(appToolCommandsOn("crewmate", "pi", { version: RELEASE, env: NO_ENV }, SPLIT)).toBe(
-      true,
-    );
+    expect(appToolCommandsOn("helper", "pi", { version: ALPHA, env: NO_ENV }, SPLIT)).toBe(false);
+    expect(appToolCommandsOn("helper", "pi", { version: RELEASE, env: NO_ENV }, SPLIT)).toBe(true);
     // A beta or a local build's version is no alpha.
     expect(
-      appToolCommandsOn("crewmate", "claude", { version: "0.8.16-beta.2", env: NO_ENV }, SPLIT),
+      appToolCommandsOn("helper", "claude", { version: "0.8.16-beta.2", env: NO_ENV }, SPLIT),
     ).toBe(false);
   });
 
-  // Intent: INF-9584's approved plan, part 9 (`switch-on`), as the captain revised it: "turn on
-  // everything in alpha, but off in release builds"; INF-14533's answer `claude-release` then
-  // turned Claude crewmates on in release builds, INF-15568's answer "Start the release change"
-  // Antigravity crewmates and INF-15109's answer `release` Pi crewmates; INF-15553's answer
+  // Intent: An approved plan, part 9 (`switch-on`), as the person revised it: "turn on
+  // everything in alpha, but off in release builds"; an answer `claude-release` then
+  // turned Claude helpers on in release builds, an answer "Start the release change"
+  // Antigravity helpers and an answer `release` Pi helpers; an answer
   // `switch-now`, "Switch Claude now; Pi after its title fix passes a rerun", a Claude GM,
-  // and a Pi one once INF-16711's rerun passed. Antigravity seats no first mate.
-  it("serves commands on every runtime in an alpha build, and in a release build to every crewmate and a Claude or Pi first mate", () => {
-    for (const seat of ["crewmate", "firstmate"] as const)
+  // and a Pi one once an earlier task's rerun passed. Antigravity seats no GM.
+  it("serves commands on every runtime in an alpha build, and in a release build to every helper and a Claude or Pi GM", () => {
+    for (const seat of ["helper", "gm"] as const)
       for (const runtime of ["claude", "pi", "antigravity"]) {
         const at = `${seat} ${runtime}`;
         expect(appToolCommandsOn(seat, runtime, { version: ALPHA, env: NO_ENV }), at).toBe(true);
         expect(appToolCommandsOn(seat, runtime, { version: RELEASE, env: NO_ENV }), at).toBe(
-          seat === "crewmate" || runtime !== "antigravity",
+          seat === "helper" || runtime !== "antigravity",
         );
       }
   });
@@ -74,16 +72,16 @@ describe("appToolCommandsOn", () => {
       version: RELEASE,
       env: { HEYGM_APP_TOOL_COMMANDS: "Claude, antigravity" },
     };
-    expect(appToolCommandsOn("firstmate", "claude", build, off)).toBe(true);
-    expect(appToolCommandsOn("firstmate", "antigravity", build, off)).toBe(true);
-    expect(appToolCommandsOn("firstmate", "pi", build, off)).toBe(false);
+    expect(appToolCommandsOn("gm", "claude", build, off)).toBe(true);
+    expect(appToolCommandsOn("gm", "antigravity", build, off)).toBe(true);
+    expect(appToolCommandsOn("gm", "pi", build, off)).toBe(false);
     const all = { HEYGM_APP_TOOL_COMMANDS: "all" };
     for (const runtime of ["claude", "pi", "antigravity"])
-      expect(appToolCommandsOn("firstmate", runtime, { version: RELEASE, env: all })).toBe(true);
+      expect(appToolCommandsOn("gm", runtime, { version: RELEASE, env: all })).toBe(true);
     // It only turns runtimes on: another word leaves the table's setting.
     expect(
       appToolCommandsOn(
-        "crewmate",
+        "helper",
         "pi",
         { version: RELEASE, env: { HEYGM_APP_TOOL_COMMANDS: "off" } },
         SPLIT,
@@ -94,16 +92,16 @@ describe("appToolCommandsOn", () => {
   it("turns every runtime off when the environment setting is none, whatever the build", () => {
     const none = { HEYGM_APP_TOOL_COMMANDS: "none" };
     for (const runtime of ["claude", "pi", "antigravity"]) {
-      expect(appToolCommandsOn("crewmate", runtime, { version: ALPHA, env: none })).toBe(false);
-      expect(appToolCommandsOn("crewmate", runtime, { version: RELEASE, env: none })).toBe(false);
+      expect(appToolCommandsOn("helper", runtime, { version: ALPHA, env: none })).toBe(false);
+      expect(appToolCommandsOn("helper", runtime, { version: RELEASE, env: none })).toBe(false);
     }
   });
 
-  // Intent: INF-9584's approved plan, part 9 (`switch-on`): "turn on everything in alpha";
-  // INF-14533's answer `claude-release`: Claude crewmates get commands in release builds;
-  // INF-15568's answer: Antigravity crewmates too; INF-15109's answer `release`: Pi crewmates
-  // too; INF-15553's answer `switch-now`: "Switch Claude now; Pi after its title fix passes a
-  // rerun", and INF-16711's rerun passed, so a release build serves the first mate commands on
+  // Intent: An approved plan, part 9 (`switch-on`): "turn on everything in alpha";
+  // an answer `claude-release`: Claude helpers get commands in release builds;
+  // an answer: Antigravity helpers too; an answer `release`: Pi helpers
+  // too; an answer `switch-now`: "Switch Claude now; Pi after its title fix passes a
+  // rerun", and an earlier task's rerun passed, so a release build serves the GM commands on
   // Claude and on Pi. A bounded check of the shipped table over every seat, runtime, build kind and environment setting below
   // (2 x 3 x 3 x 7 = 126 cases).
   it("serves commands by the shipped table over every seat, runtime, build and setting", () => {
@@ -114,7 +112,7 @@ describe("appToolCommandsOn", () => {
     ];
     const settings = [undefined, "", "all", "none", "Pi", "claude, antigravity", "off"];
     let cases = 0;
-    for (const seat of ["crewmate", "firstmate"] as const)
+    for (const seat of ["helper", "gm"] as const)
       for (const runtime of ["claude", "pi", "antigravity"])
         for (const { version, alpha } of builds)
           for (const setting of settings) {
@@ -128,7 +126,7 @@ describe("appToolCommandsOn", () => {
               : named.includes("all") ||
                 named.includes(runtime) ||
                 alpha ||
-                seat === "crewmate" ||
+                seat === "helper" ||
                 runtime !== "antigravity";
             const at = `${seat} ${runtime} ${version} ${JSON.stringify(setting)}`;
             expect(appToolCommandsOn(seat, runtime, { version, env }), at).toBe(expected);
@@ -138,7 +136,7 @@ describe("appToolCommandsOn", () => {
   });
 
   it("serves tools to a runtime it has no switch for", () => {
-    for (const seat of ["crewmate", "firstmate"] as const)
+    for (const seat of ["helper", "gm"] as const)
       expect(
         appToolCommandsOn(seat, "openai", {
           version: ALPHA,
@@ -148,32 +146,31 @@ describe("appToolCommandsOn", () => {
   });
 });
 
-// Intent: INF-11054 item 7: a seat holding only some of a command's verbs was told the command
+// Intent: A seat holding only some of a command's verbs was told the command
 // files follow-ups or checks CI status, and its calls of those verbs were refused as unknown.
-// INF-13056's approved plan, part `call-templates`: the lines carry one call template per held
+// An approved plan, part `call-templates`: the lines carry one call template per held
 // verb, its required flags with placeholders, and no longer order a help read before first use.
-// The schemas are the crewmate's own tools, so each template below is worked out from them.
-// INF-13348's approved plan, part `progress-plan-first-call`: in all 18 progress-cadence commands
-// trials of INF-13089 progress was the first call, with no help read and no plan, and no trial
+// The schemas are the helper's own tools, so each template below is worked out from them.
+// An approved plan, part `progress-plan-first-call`: in all 18 progress-cadence commands
+// trials of an earlier task progress was the first call, with no help read and no plan, and no trial
 // called it between steps; so progress's template shows the plan with its shape, and
 // note_progress's description, which says when to call it and to send the plan, sits whole under
 // it.
-// INF-13348's approved plan, part `templates-common-flags`: in INF-13089's Claude round the call
+// An approved plan, part `templates-common-flags`: in an earlier task's Claude round the call
 // after a help read added one flag the template did not show, tasks --key on 54 of 79 reads,
 // forge read --fields on 62 of 62 and report --summary on 50 of 51; so those templates show that
 // flag, a list's flag twice as help says to repeat it. Every other verb keeps its required flags
 // only and no description.
-// INF-13677's approved plan, part `commands-words-less-output`: a template's placeholder is its
+// An approved plan, part `commands-words-less-output`: a template's placeholder is its
 // field's own description, word for word, when it fits in 64 characters, else the field's name,
 // since commands sessions shown "<text>" wrote progress's first note at three times the tools
-// length; and report shows --needs-firstmate with its value, in brackets as passed only when it
+// length; and report shows --needs-gm with its value, in brackets as passed only when it
 // applies, since Claude sent it as a bare switch and then sent each whole report again.
-// INF-15111: on INF-14533's second alpha day, three tasks lines (Claude 200,000 twice, Pi 1,200)
+// On an earlier task's second alpha day, three tasks lines (Claude 200,000 twice, Pi 1,200)
 // were refused for a --limit past 100, shown only "<limit>"; so tasks' --limit names its cap and
 // its default (TASK_QUERY_MAX_LIMIT and TASK_QUERY_DEFAULT_LIMIT), typed as served text.
 describe("appCommandLines", () => {
-  const holding = (...names: string[]) =>
-    CREWMATE_TOOLS.filter((tool) => names.includes(tool.name));
+  const holding = (...names: string[]) => HELPER_TOOLS.filter((tool) => names.includes(tool.name));
 
   it("says only what the held verbs do and gives each held verb's template", () => {
     expect(
@@ -181,7 +178,7 @@ describe("appCommandLines", () => {
     ).toEqual([
       [
         "- `heygm-task-axi`: Report finished work, note timeline progress, start programs, and query the task record.",
-        '  - `heygm-task-axi report --text "<The report: outcome first, then what you verified; plain prose>" --summary "<summary>" [--check-back-minutes <minutes> --check-back-waiting-for "<What you wait for.>"] [--needs-firstmate "<needs_firstmate>"]`',
+        '  - `heygm-task-axi report --text "<The report: outcome first, then what you verified; plain prose>" --summary "<summary>" [--check-back-minutes <minutes> --check-back-waiting-for "<What you wait for.>"] [--needs-gm "<needs_gm>"]`',
         "  - `heygm-task-axi progress --text \"<One line, sentence case, factual>\" --plan-json <{label: string; short: string; state: 'done'|'current'|'next'|'skipped'}[]>`",
         `    ${NOTE_PROGRESS_TOOL_DESCRIPTION}`,
         "  - `heygm-task-axi program`",
@@ -213,12 +210,12 @@ describe("appCommandLines", () => {
     ]);
   });
 
-  // INF-15099: on INF-14533's second alpha day, 23 Claude lines sent `--artifact-id 0 --list` to
+  // On an earlier task's second alpha day, 23 Claude lines sent `--artifact-id 0 --list` to
   // list a run's artifacts and about 31 asked workflow for `--limit` 550 to 100,000, all refused;
   // so artifact's template says where its id comes from and that list needs it, and workflow's
   // names the cap. The tools are in commands words, as a commands seat is served them.
   it("says where artifact's id comes from and workflow's line cap in commands words", () => {
-    const held = crewmateToolsFor("commands").filter((tool) =>
+    const held = helperToolsFor("commands").filter((tool) =>
       ["read_workflow", "download_artifact"].includes(tool.name),
     );
     expect(appCommandLines(held)).toEqual([
@@ -230,7 +227,7 @@ describe("appCommandLines", () => {
     ]);
   });
 
-  // A long description's title is INF-16711's: origin's 346-character rule showed as `<origin>`.
+  // A long description's title is an earlier task's: origin's 346-character rule showed as `<origin>`.
   it("shows a field's description as its placeholder only when it fits in 64 characters and the shell keeps it, else its title that does", () => {
     const at64 = "x".repeat(63) + ".";
     const parameters = {
@@ -255,7 +252,7 @@ describe("appCommandLines", () => {
     );
   });
 
-  // INF-9709's approved plan, part `command-templates`: on the alpha day 177 of 206 Claude build
+  // An approved plan, part `command-templates`: on the alpha day 177 of 206 Claude build
   // sessions read help, most often for report, tasks, the change verbs and forge's workflow and
   // write; the flags their next call added now sit in brackets after the ones every call sends.
   it("writes a shown small object as a flag per field, a shown switch bare and a long shape as JSON", () => {
@@ -284,7 +281,7 @@ describe("appCommandLines", () => {
   });
 
   it("puts emit's action rules under its template, and the hand-off's only where the card can hand off", () => {
-    const emit = CREWMATE_TOOLS.find((tool) => tool.name === "emit_card");
+    const emit = HELPER_TOOLS.find((tool) => tool.name === "emit_card");
     if (!emit) throw new Error("emit_card missing");
     const rules = (lines: string[]) =>
       (lines[0] ?? "").split("\n").filter((line) => line.startsWith("    "));
@@ -294,7 +291,7 @@ describe("appCommandLines", () => {
       decision,
       '    A hand-off is a decision naming site and why, with exactly one action whose effect is { kind: "open", target: "browser" }, labeled as their step such as Open browser and sign in, beside one such as Leave waiting.',
     ]);
-    // A crewmate whose task has no browser is bound emit_card without browser_handoff.
+    // A helper whose task has no browser is bound emit_card without browser_handoff.
     const { browser_handoff: _handoff, ...properties } = (
       emit.parameters as unknown as { properties: Record<string, unknown> }
     ).properties;
@@ -302,11 +299,11 @@ describe("appCommandLines", () => {
     expect(rules(appCommandLines([plain]))).toEqual([decision]);
   });
 
-  // Intent: outside issue #1521's fix: crewmates learned these from refusals, 18 short titles past
+  // Intent: outside issue #1521's fix: helpers learned these from refusals, 18 short titles past
   // their room and 61 task searches by a guessed flag in one week.
   it("shows the short title's room and the task search", () => {
     const lines = appCommandLines(
-      crewmateToolsFor("commands").filter((tool) => ["file_followup", "tasks"].includes(tool.name)),
+      helperToolsFor("commands").filter((tool) => ["file_followup", "tasks"].includes(tool.name)),
     );
     const template = (verb: string) =>
       lines.find((line) => line.includes(`heygm-task-axi ${verb} `)) ?? "";
@@ -316,7 +313,7 @@ describe("appCommandLines", () => {
     expect(template("tasks")).toContain('[--text "<Substring over title and goal>"]');
   });
 
-  // INF-13683's baseline: 58 of Claude's 81 failed commands lines were `tasks --key <key> --full`,
+  // An earlier task's baseline: 58 of Claude's 81 failed commands lines were `tasks --key <key> --full`,
   // under a line saying to "add `--full`" with no verb beside it; it now names --full with --help.
   it("orders no help read and says when to read a verb's help", () => {
     const note = appCommandsNote(holding("report")) ?? "";

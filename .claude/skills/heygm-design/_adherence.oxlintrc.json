@@ -146,8 +146,8 @@
         "message": "<StatusDot> doesn't accept that prop. Declared props: tone, label, nativeTitle, focusable, style."
       },
       {
-        "selector": "JSXOpeningElement[name.name='StatusDot'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:ok|ring|warn|danger|idle|busy|captain)$/]",
-        "message": "<StatusDot> tone must be one of 'ok' | 'ring' | 'warn' | 'danger' | 'idle' | 'busy' | 'captain'."
+        "selector": "JSXOpeningElement[name.name='StatusDot'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:ok|ring|warn|danger|idle|busy|person)$/]",
+        "message": "<StatusDot> tone must be one of 'ok' | 'ring' | 'warn' | 'danger' | 'idle' | 'busy' | 'person'."
       },
       {
         "selector": "JSXOpeningElement[name.name='RowMenu'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|items|size|word|style|triggerTabIndex|restoreFocus|key|ref|className|style|children)$/]",

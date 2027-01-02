@@ -21,13 +21,13 @@ vi.mock("../utilityQos", async (importOriginal) =>
 const OWN_BRANCH: readonly ActionName[] = [
   "ambient-music",
   "card-aside",
-  "crew-reasoning",
-  "crew-slots",
-  "crew-slots-reset",
-  "crew-speed",
+  "studio-reasoning",
+  "studio-slots",
+  "studio-slots-reset",
+  "studio-speed",
   "device-remove",
   "direction",
-  "firstmate-account",
+  "gm-account",
   "forge-sign-out",
   "integration-add",
   "integration-add-mcp",
@@ -68,7 +68,7 @@ function genericTail(): ActionName[] {
 }
 
 /**
- * Keys a value leaves out on purpose: only a theme of the captain's own has a name, and the
+ * Keys a value leaves out on purpose: only a theme of the person's own has a name, and the
  * voice model's status says whether it is ready, never that its download was requested.
  */
 const LEFT_OUT: Partial<Record<ActionName, readonly string[]>> = {

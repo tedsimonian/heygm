@@ -5,7 +5,7 @@ export type InLine = { priority: number; holding: number; index: number };
 
 /**
  * The order waiting runs may start in: most urgent first, then the run whose
- * task holds the least memory (`taskHoldings`; INF-11418, the captain's "Least-held
+ * task holds the least memory (`taskHoldings`; an earlier task, the person's "Least-held
  * first"), then their saved order, which is the order they joined.
  */
 export function compareInLine(a: InLine, b: InLine): number {
@@ -15,7 +15,7 @@ export function compareInLine(a: InLine, b: InLine): number {
 /**
  * The memory each task's running runs hold: for each, the larger of its
  * declaration and the 90th percentile of its memory readings (`memoryHeld`) taken
- * since it started (INF-11418, the captain's "P90 of all memory usage reads so
+ * since it started (the person's "P90 of all memory usage reads so
  * far"). A reading with no process table adds nothing. Once a run has ten
  * readings no single high reading sets its holding; before its tenth, the
  * nearest rank is its highest reading. A run whose program exited counts

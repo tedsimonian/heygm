@@ -19,7 +19,7 @@ import { TaskService } from "../tasks/taskService";
 import { approvalReview, batchTakes } from "./batchMembership";
 import type { ChangePresentations } from "./changePresentations";
 import { BATCH_SENT_BACK_WORDS, type RunBatchFacts } from "./deliveryWakes";
-import type { FirstmateAgent } from "./firstmateAgent";
+import type { GmAgent } from "./gmAgent";
 import type { KeptApproval } from "./keptApproval";
 import {
   candidateHead,
@@ -56,8 +56,8 @@ export async function settleBatchMembers(
  * Batches of your own (docs/forge.md, "Batches of your own"), wired to the
  * owners its callbacks reach: only approved work is carried, each task's
  * kept merge reads its place, a change sent back keeps its approval as the
- * only change of a failed batch does and its crewmate is told why, with its
- * earlier send-backs, and a held batch of several reaches the first mate
+ * only change of a failed batch does and its helper is told why, with its
+ * earlier send-backs, and a held batch of several reaches the GM
  * once, with its changes' earlier send-backs. The first pass after a start reconciles every open batch from the host.
  */
 export function createOwnBatches(owners: {
@@ -79,7 +79,7 @@ export function createOwnBatches(owners: {
   };
   mergeDecision?: import("./mergeDirections").MergeDirections["current"];
   approvalsRead?: import("./mergeDirections").MergeDirections["approvalsRead"];
-  firstmate: () => Pick<FirstmateAgent, "notifyOp"> | undefined;
+  gm: () => Pick<GmAgent, "notifyOp"> | undefined;
   /** A line for the Activity feed, as a fact so it follows the language. */
   note: (fact: Said) => void;
   /** The open batch's checks reading changed (`Batches.checksReading`). */
@@ -174,8 +174,8 @@ export function createOwnBatches(owners: {
       );
       return carried ? candidateHead(carried) : undefined;
     },
-    // The captain's words hold the task's kept merge, which its standing approval keeps
-    // whichever of its approvals covers this version (FI3-662).
+    // The person's words hold the task's kept merge, which its standing approval keeps
+    // whichever of its approvals covers this version.
     guidanceHolds: (taskId, head) => {
       const top = standingAuthorization(tasks.get(taskId)?.delivery);
       return (
@@ -268,11 +268,11 @@ export function createOwnBatches(owners: {
       );
     },
     sentBack: (change, sent, earlier) => {
-      // The approval is kept, as a failed batch of one keeps it (INF-5097,
-      // the captain's answer Keep): the repair is declared from this version.
+      // The approval is kept, as a failed batch of one keeps it (an earlier task,
+      // the person's answer Keep): the repair is declared from this version.
       const kept = approval(change.taskId, change.head);
       if (kept) standInFront(tasks, change.taskId, (item) => item.id === kept.id);
-      // Until its crewmate answers it, the kept merge does not rest (INF-12070).
+      // Until its helper answers it, the kept merge does not rest.
       recordSentBack(tasks, change.taskId, change.head, sent.at);
       const front = kept ? standingAuthorization(tasks.get(change.taskId)?.delivery) : undefined;
       // The approval moved past the version sent back before the send-back came.
@@ -311,7 +311,7 @@ export function createOwnBatches(owners: {
       const kept = approval(change.taskId, change.head);
       const front = kept ? standingAuthorization(tasks.get(change.taskId)?.delivery) : undefined;
       // No approval covers the version any more: its line and merge card say what follows,
-      // except once the batch it waited on merged, when nothing else would tell it (INF-6854).
+      // except once the batch it waited on merged, when nothing else would tell it.
       if (!front && !merged) return;
       const repoId = tasks.get(change.taskId)?.repoId;
       const repo = repoId ? owners.repos.get(repoId) : undefined;
@@ -346,16 +346,16 @@ export function createOwnBatches(owners: {
           approval: offerHead(front)
             ? NEW_MERGE_OFFER
             : front
-              ? // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
+              ? // i18n-exempt: served to a helper, never shown to a person (docs/i18n.md, "What stays English")
                 `${approvalOwner(front.issuer, true)} merge approval is kept and covers ${candidateHead(front)}: impact none keeps it, with no new card.`
-              : // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
+              : // i18n-exempt: served to a helper, never shown to a person (docs/i18n.md, "What stays English")
                 "No merge approval of the user's covers this version any more: once the new version's own checks pass, show a new merge card.",
         },
       });
     },
     addressMoved: (change, reason) => {
       // The approval belongs to the project's former address: it ends, and
-      // the crewmate asks for fresh approval at the new one.
+      // the helper asks for fresh approval at the new one.
       const kept = approval(change.taskId, change.head);
       if (kept) {
         standInFront(tasks, change.taskId, (item) => item.id === kept.id);
@@ -374,7 +374,7 @@ export function createOwnBatches(owners: {
     },
     leftLine: ({ taskId, head, place }) => {
       const record = tasks.get(taskId);
-      // A newer approval, or one held for the captain's guidance, still stands: nothing ended.
+      // A newer approval, or one held for the person's guidance, still stands: nothing ended.
       if (!record || TaskService.isClosed(record) || standingAuthorization(record.delivery)) return;
       // A new merge card or click supersedes an approval, and a merge spends one: neither ended it.
       const ended = record.delivery?.mergeAuthorization;
@@ -384,9 +384,9 @@ export function createOwnBatches(owners: {
         task: { id: taskId, key: record.key, title: record.title },
         head,
         place,
-        // i18n-exempt: served to the crew inside a wake, never shown to a person
+        // i18n-exempt: served to the studio inside a wake, never shown to a person
         why: ended.reason ?? "it no longer stands",
-        ...(ended.issuer !== "captain" ? { app: true as const } : {}),
+        ...(ended.issuer !== "person" ? { app: true as const } : {}),
         ended: `${ended.id}:${ended.generation}`,
         ...(reviewOf(record, ended) ? { outside: true as const } : {}),
       };
@@ -394,17 +394,13 @@ export function createOwnBatches(owners: {
       const once = `approval-left-line:${facts.ended}`;
       owners.inbox.enqueueWake(
         taskId,
-        { facts: { ...facts, lane: "crewmate" }, once: `${once}:crewmate` },
+        { facts: { ...facts, lane: "helper" }, once: `${once}:helper` },
         "agent",
         taskId,
       );
       owners
-        .firstmate()
-        ?.notifyOp(
-          { facts: { ...facts, lane: "firstmate" }, once: `${once}:firstmate` },
-          "agent",
-          taskId,
-        );
+        .gm()
+        ?.notifyOp({ facts: { ...facts, lane: "gm" }, once: `${once}:gm` }, "agent", taskId);
     },
     clashMerged: ({ taskId, head, ahead }) => {
       const record = tasks.get(taskId);
@@ -507,18 +503,18 @@ export function createOwnBatches(owners: {
           facts: { ...facts, other: target?.key || taskId },
         });
     },
-    // A batch version GitHub, or any host, never started a check for reaches the first
-    // mate once (docs/forge.md, "A project with no checks"); each pass past the two hours
+    // A batch version GitHub, or any host, never started a check for reaches the
+    // GM once (docs/forge.md, "A project with no checks"); each pass past the two hours
     // tells it again and the inbox's once rule drops a repeat.
     noneStarted: ({ repo, open, waitedMs }) =>
-      owners.firstmate()?.notifyOp(
+      owners.gm()?.notifyOp(
         {
           facts: {
             kind: "batch-no-checks",
             project: { id: repo.id, name: repo.name },
             change:
               open.number === undefined
-                ? // i18n-exempt: a wake's words served to the first mate, never shown to a person
+                ? // i18n-exempt: a wake's words served to the GM, never shown to a person
                   "its pull request"
                 : forgeFor(repo).label({
                     number: open.number,
@@ -535,10 +531,10 @@ export function createOwnBatches(owners: {
         },
         "agent",
       ),
-    // The first mate's start-now was answered before the batch formed, so one that started none
+    // The GM's start-now was answered before the batch formed, so one that started none
     // reaches it here.
     startFailed: ({ repo, reason, at }) =>
-      owners.firstmate()?.notifyOp(
+      owners.gm()?.notifyOp(
         {
           facts: {
             kind: "batch-start-failed",
@@ -550,18 +546,18 @@ export function createOwnBatches(owners: {
         },
         "agent",
       ),
-    // A batch whose checks passed and that has not merged half an hour later reaches the first
-    // mate once for its version (#1941; docs/forge.md, "A batch whose checks passed"); each pass
+    // A batch whose checks passed and that has not merged half an hour later reaches the
+    // GM once for its version (#1941; docs/forge.md, "A batch whose checks passed"); each pass
     // past the half hour tells it again and the inbox's once rule drops a repeat.
     unmerged: ({ repo, open, waitedMs, tries, said, readiness }) =>
-      owners.firstmate()?.notifyOp(
+      owners.gm()?.notifyOp(
         {
           facts: {
             kind: "batch-unmerged",
             project: { id: repo.id, name: repo.name },
             change:
               open.number === undefined
-                ? // i18n-exempt: a wake's words served to the first mate, never shown to a person
+                ? // i18n-exempt: a wake's words served to the GM, never shown to a person
                   "its pull request"
                 : forgeFor(repo).label({
                     number: open.number,
@@ -583,7 +579,7 @@ export function createOwnBatches(owners: {
         "agent",
       ),
     held: ({ repo, batch, sentBack }) =>
-      owners.firstmate()?.notifyOp(
+      owners.gm()?.notifyOp(
         {
           facts: {
             kind: "batch-held",
@@ -624,16 +620,13 @@ export function createOwnBatches(owners: {
 }
 
 /**
- * A held batch the stuck rule reads stalled reaches the first mate once for
+ * A held batch the stuck rule reads stalled reaches the GM once for
  * that version (docs/forge.md, "A held batch"), as the `batch-stalled` wake.
  * Each look tells every such batch again and the inbox's once rule drops a
- * repeat, so a look that ran before the first mate was built tells it later.
+ * repeat, so a look that ran before the GM was built tells it later.
  */
 function tellStalled(
-  owners: Pick<
-    Parameters<typeof createOwnBatches>[0],
-    "ticker" | "repos" | "forgeFor" | "firstmate"
-  >,
+  owners: Pick<Parameters<typeof createOwnBatches>[0], "ticker" | "repos" | "forgeFor" | "gm">,
   sources: NonNullable<Parameters<typeof createOwnBatches>[0]["stalled"]>,
   batches: Batches,
 ): void {
@@ -643,14 +636,14 @@ function tellStalled(
       const repo = owners.repos.get(found.repoId);
       const open = batches.record(found.repoId).open;
       if (!repo || open?.head !== found.head) continue;
-      owners.firstmate()?.notifyOp(
+      owners.gm()?.notifyOp(
         {
           facts: {
             kind: "batch-stalled",
             project: { id: repo.id, name: repo.name },
             change:
               open.number === undefined
-                ? // i18n-exempt: a wake's words served to the first mate, never shown to a person
+                ? // i18n-exempt: a wake's words served to the GM, never shown to a person
                   "its pull request"
                 : owners.forgeFor(repo).label({
                     number: open.number,
@@ -677,7 +670,7 @@ function tellStalled(
 
 /**
  * What the app knows when a task's watched run checks a batch of the
- * captain's approved changes (INF-4574 change 3): the project's open batch,
+ * person's approved changes (an earlier task change 3): the project's open batch,
  * matched by the run's branch, and whether the run is at its version or an
  * earlier one the app replaced by combining it again. Nothing for a run on
  * any other branch, for a task that is one of the batch's changes - its own

@@ -10,7 +10,7 @@ import { TaskService } from "../../../tasks/taskService";
 import { RepoRegistry } from "../../../workspace/repoRegistry";
 import { GitHubForge } from "./githubForge";
 
-// Finding D: a lost crewmate read retries once; a definite refusal does not.
+// Finding D: a lost helper read retries once; a definite refusal does not.
 // Use the real HTTP reader, gateway policy, task record and common bound tool.
 const databases: ReturnType<typeof freshDatabase>[] = [];
 afterEach(() => {
@@ -38,7 +38,7 @@ function reader(fetcher: typeof fetch) {
     now: Date.now,
   });
   const tool = bindTool(GITHUB_READ_TOOL, {
-    onGithubRead: (input) => service.readForCrew("read-repository", input),
+    onGithubRead: (input) => service.readForStudio("read-repository", input),
   });
   if (!tool) throw new Error("The read callback was not bound.");
   return tool;
@@ -48,7 +48,7 @@ const INPUT = { path: "/repos/octocat/Hello-World" };
 // Repository identity from GitHub's documented REST example.
 const BODY = { id: 1296269, full_name: "octocat/Hello-World" };
 
-describe("the crewmate's gateway retry", () => {
+describe("the helper's gateway retry", () => {
   it("retries a lost HTTP read through the gateway, then returns the host's complete answer", async () => {
     const fetcher = vi
       .fn<typeof fetch>()

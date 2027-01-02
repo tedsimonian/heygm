@@ -64,8 +64,8 @@ function claudeAccountsAt(computers: ClaudeComputers, computer: string | null) {
  * account of the same computer that the one run-out rule picks there
  * (`AccountSelector.runOutTarget` on that computer's selector): one whose
  * Use on allows the task's project, with the most room, serving its model.
- * The run-out moves and the first mate's cut-off wake read this one rule,
- * so the wake never tells the first mate a task waits that is moving.
+ * The run-out moves and the GM's cut-off wake read this one rule,
+ * so the wake never tells the GM a task waits that is moving.
  */
 export function claudeRunOutTarget(deps: {
   computers: () => ClaudeComputers;
@@ -123,7 +123,7 @@ export function startClaudeAccountCards(deps: {
   boundAccount: (record: TaskRecord) => string | undefined;
   /**
    * Whether a started task's lane holds a turn waiting to run
-   * (`CrewFacts.servesTurn`): work a spent account stopped, as against
+   * (`StudioFacts.servesTurn`): work a spent account stopped, as against
    * idle work that only moves along with the switch card's click.
    */
   waitsToRun: (taskId: string) => boolean;
@@ -156,7 +156,7 @@ export function startClaudeAccountCards(deps: {
   // up again for each question they ask (is it spent, its organization, the
   // task's target), and the home's cards open every Claude account's folder
   // record from disk, so reading anew per lookup made a sync's folder reads
-  // grow with the square of the accounts (INF-10903).
+  // grow with the square of the accounts.
   let reading: Map<string | null, SignInsNow | null> | undefined;
   const computers = (): ClaudeComputers => {
     const port = deps.computers();

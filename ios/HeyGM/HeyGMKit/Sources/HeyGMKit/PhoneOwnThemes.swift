@@ -1,6 +1,6 @@
 import Foundation
 
-/// One of the person's own color themes as the computer worked it out (`inf:settings:own-themes:get`,
+/// One of the person's own color themes as the computer worked it out (`gm:settings:own-themes:get`,
 /// docs/themes.md, "On the phone"): its id and name, the base it sits on and every color token, so the phone draws it
 /// with none of the math.
 public struct PhoneOwnTheme: Codable, Hashable, Sendable, Identifiable {

@@ -5,14 +5,14 @@ import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
-// Intent: the stay number (INF-15979, part "stay-number" of INF-15289's approved plan;
-// docs/helper.md, "A task's stay"). The home alone numbers a task's stays: one more when
+// Intent: the stay number (part "stay-number" of an approved plan;
+// docs/work-mode.md, "A task's stay"). The home alone numbers a task's stays: one more when
 // it first starts on a computer and at a move's one commit; and each side passes only the
 // stay it holds, refusing or dropping any other, a computer clearing an ended stay for a
 // later one.
 
 const TASK = "meter-units";
-/** Two computers that run work, and null for the first mate's computer. */
+/** Two computers that run work, and null for the GM's computer. */
 const COMPUTERS = ["mini", "studio", null] as const;
 type Computer = (typeof COMPUTERS)[number];
 type Step =
@@ -46,14 +46,14 @@ function run(tasks: TaskService, id: string, step: Step): void {
       tasks.starts.dispatch(id, {
         workspace: { repoDir: "/work/meter", worktreeDir: "", branch: "heygm/meter-units" },
         accountId: null,
-        assignee: "crewmate",
+        assignee: "helper",
       });
     } else if (step.kind === "commit") {
       const from = tasks.get(id)?.deviceId ?? "home";
       const move = {
         from,
         to: step.to ?? "home",
-        by: "captain" as const,
+        by: "person" as const,
         at: 1,
         phase: "retiring" as const,
       };
@@ -63,7 +63,7 @@ function run(tasks: TaskService, id: string, step: Step): void {
         worktreeDir: "",
         branch: "heygm/meter-units",
         move,
-        actor: "captain",
+        actor: "person",
         text: "moved",
       });
     } else if (step.kind === "takeOver") tasks.placement.takeOverHere(id, { worktreeDir: "" });
@@ -101,7 +101,7 @@ function expected(steps: readonly Step[]): { stay: number; on: Computer } {
   return { stay, on: on ?? null };
 }
 
-describe("a task's stay number (INF-15979)", () => {
+describe("a task's stay number", () => {
   it(`advances by exactly one at a first start on a computer, a commit and a take-over, and at nothing else, for every sequence of up to ${BOUND} steps (bounded check)`, () => {
     // One record per case, each its own task.
     const tasks = new TaskService({ db: openInMemoryDatabase(), strict: true, now: () => 1 });

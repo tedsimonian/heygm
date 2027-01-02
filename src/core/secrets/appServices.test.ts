@@ -101,14 +101,14 @@ describe("an app service's hidden keeps", () => {
     expect(await app.reference(LABEL)).not.toBe(moving);
   });
 
-  it("never replaces a secret the captain adds under the reference it picked before its write", async () => {
+  it("never replaces a secret the person adds under the reference it picked before its write", async () => {
     const { app, backend, dir, custody } = await services();
-    const captains = "invented-captain-notes-token";
+    const people = "invented-person-notes-token";
     const read = backend.metadata.bind(backend);
-    // The captain's own save lands between the keep's read of the entries and its write.
+    // The person's own save lands between the keep's read of the entries and its write.
     vi.spyOn(backend, "metadata").mockImplementationOnce(async () => {
       const before = await read();
-      await backend.putSecret("notes-sign-in", LABEL, Buffer.from(captains), {
+      await backend.putSecret("notes-sign-in", LABEL, Buffer.from(people), {
         discoverable: true,
         expectedVersion: 0,
         expectedRevision: null,
@@ -118,7 +118,7 @@ describe("an app service's hidden keeps", () => {
     const kept = await app.keepHidden({ label: LABEL, value: Buffer.from(FIRST) });
     expect(kept).toBeDefined();
     expect(kept).not.toBe("notes-sign-in");
-    expect(await valueAt(dir, custody, "notes-sign-in")).toBe(captains);
+    expect(await valueAt(dir, custody, "notes-sign-in")).toBe(people);
     expect(await valueAt(dir, custody, kept as string)).toBe(FIRST);
     const entries = await read();
     expect(entries.find((entry) => entry.ref === "notes-sign-in")).toMatchObject({

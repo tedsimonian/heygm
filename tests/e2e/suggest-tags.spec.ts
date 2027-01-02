@@ -21,10 +21,10 @@ import { pressKey, pressWindowKey } from "./windowKeys";
 /**
  * The approved Suggest tags plan (docs/task-tags.md, "Suggesting tags"): a
  * project with no tags shows Suggest tags before Add a tag, reached by keys;
- * its press goes home with the person's own message, and the first mate's
+ * its press goes home with the person's own message, and the GM's
  * turn carries the note the press added, naming the project. Its data is one
- * disposable project with one task in the launcher's private home; the first
- * mate is the scripted stand-in, which puts up its card only for a turn
+ * disposable project with one task in the launcher's private home; the
+ * GM is the scripted stand-in, which puts up its card only for a turn
  * carrying that note.
  */
 
@@ -35,7 +35,7 @@ test.afterEach(async () => {
   launched = undefined;
 });
 
-test("Suggest tags in an empty Tags box asks the first mate by keys, with the press's note naming the project", async () => {
+test("Suggest tags in an empty Tags box asks the GM by keys, with the press's note naming the project", async () => {
   test.setTimeout(180_000);
   const userDataDir = scratchDir("heygm-suggest-tags-");
   const { repoDir } = seedRepo(userDataDir);
@@ -76,7 +76,7 @@ test("Suggest tags in an empty Tags box asks the first mate by keys, with the pr
     await expect(suggest).toBeFocused();
   });
 
-  await test.step("Enter goes home with the person's message, and the first mate's card answers the press's note", async () => {
+  await test.step("Enter goes home with the person's message, and the GM's card answers the press's note", async () => {
     await page.keyboard.press("Enter");
     await expect(tagsBox).toHaveCount(0);
     await expect(bubbleWords(yourBubble(page))).toHaveText(words);

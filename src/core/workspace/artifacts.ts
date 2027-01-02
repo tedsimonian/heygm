@@ -6,9 +6,9 @@ import { join } from "node:path";
 export const ARTIFACTS_FOLDER = ".heygm-artifacts";
 /**
  * The folder a computer from before the HeyGM rename writes them in
- * (`HEYGM_NAMES_SINCE`), so the home names that path to its crewmate.
+ * (`HEYGM_NAMES_SINCE`), so the home names that path to its helper.
  */
-export const OLDER_ARTIFACTS_FOLDER = ".firstmate-artifacts";
+export const OLDER_ARTIFACTS_FOLDER = ".gm-artifacts";
 
 /** A selection's name in its path: the first twelve hex digits of its SHA-256. */
 export const ARTIFACT_PART = /^[0-9a-f]{12}$/;
@@ -39,7 +39,7 @@ export class ArtifactFolderError extends Error {
 
 /**
  * Writes a downloaded artifact into the working copy at `cwd`, the same on
- * this Mac and on a computer that runs work (docs/helper.md, "Its working
+ * this Mac and on a computer that runs work (docs/work-mode.md, "Its working
  * copies"): each folder made 0700 and refused when it is a link, and the
  * file created 0600, never following a link and never over a file already
  * there (`EEXIST`). Answers the path it wrote, relative to the working copy.

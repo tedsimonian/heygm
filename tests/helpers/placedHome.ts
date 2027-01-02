@@ -22,7 +22,7 @@ import { GitHubForge } from "../../src/core/forge/providers/github/githubForge";
 import { homeSetAsideWords } from "../../src/core/homeMove/outsideWordsSetAsideHome";
 import { HomeImages } from "../../src/core/image/homeImages";
 import {
-  FIRSTMATE_READER,
+  GM_READER,
   githubIntegration,
   googleIntegration,
   googleSetup,
@@ -38,14 +38,14 @@ import {
   createChangeDelivery,
 } from "../../src/core/orchestrator/changeDelivery";
 import { ChangePresentations } from "../../src/core/orchestrator/changePresentations";
-import { CrewSupervisor } from "../../src/core/orchestrator/crewSupervisor";
 import { GithubGatewayService } from "../../src/core/orchestrator/githubGateway";
+import { StudioSupervisor } from "../../src/core/orchestrator/studioSupervisor";
 import type { TypedWake } from "../../src/core/orchestrator/wakes";
 import { WorkflowEvidenceService } from "../../src/core/orchestrator/workflowEvidence";
-import { type AppPaths, appPathsFor, crewmateCardPicturesDir } from "../../src/core/paths";
-import type { PlacedBrowserSink } from "../../src/core/placed/crewMachines";
+import { type AppPaths, appPathsFor, helperCardPicturesDir } from "../../src/core/paths";
 import { PlacedSessions } from "../../src/core/placed/placedSessions";
 import { stayOn } from "../../src/core/placed/stays";
+import type { PlacedBrowserSink } from "../../src/core/placed/studioMachines";
 import { WorkDevices } from "../../src/core/placed/workDevices";
 import type { QuotaCatalogModel } from "../../src/core/quota/auth";
 import type { QuotaService } from "../../src/core/quota/quotaService";
@@ -76,7 +76,7 @@ import { TaskTimeline } from "../../src/core/tasks/taskTimeline";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry";
 import { WorkspaceService } from "../../src/core/workspace/workspaceService";
 import type { Card } from "../../src/shared/cards";
-import type { FmEvent } from "../../src/shared/events";
+import type { GmEvent } from "../../src/shared/events";
 import type { InvokeRequest } from "../../src/shared/ipc";
 import {
   HOME_CAPABILITIES,
@@ -90,21 +90,21 @@ import { STAND_IN_CLIENT_ID, STAND_IN_CLIENT_SECRET } from "./googleStandIn";
 import { integrationKeys } from "./integrationKeys";
 
 /**
- * A home whose crew runs on a computer that runs work (docs/helper.md,
+ * A home whose studio runs on a computer that runs work (docs/work-mode.md,
  * "Holding a conversation"), composed from the home's own parts as
  * `createServices` composes them: the task record, the durable inbox and
- * the card stack over a real database in `userData`, the crew supervisor,
+ * the card stack over a real database in `userData`, the studio supervisor,
  * `PlacedSessions` as its computers, and the real connection on `port`
  * answering what a computer asks, with each computer's own sign-ins as
- * `DeviceSignIns` hears them. No Firstmate: a test places and starts each
+ * `DeviceSignIns` hears them. No GM: a test places and starts each
  * task itself, and every task runs on a computer. Routing only when a test
  * names this Mac's own subscriptions, over the slot record as
  * `createServices` keeps it; otherwise every task binds `binding`.
- * Given a forge, the crew's open_change, check_change, read_workflow and
+ * Given a forge, the studio's open_change, check_change, read_workflow and
  * download_artifact, and the run watch, are the home's own (`createChangeDelivery`,
  * `WorkflowEvidenceService`), composed as `createServices` composes them.
  * Given a github.com sign-in, the integrations are the home's own too, and
- * a crewmate's integrations command there is answered by them here; given
+ * a helper's integrations command there is answered by them here; given
  * Google's stand-in, Google is one of them, with the pass that deletes its
  * words from saved conversations (`SavedOutsideData`).
  * A restart is a new one over the same folder and port.
@@ -114,7 +114,7 @@ export type PlacedHome = {
   tasks: TaskService;
   repos: RepoRegistry;
   inbox: InboxStore;
-  supervisor: CrewSupervisor;
+  supervisor: StudioSupervisor;
   integrations?: IntegrationsService;
   /** The files command's router, given `files`. */
   files?: FileRouter;
@@ -130,15 +130,15 @@ export type PlacedHome = {
   /** The database beneath, for reading what the ledger keeps to itself (a decision's reasons). */
   db: AppDatabase;
   /** Every event the home broadcast, oldest first. */
-  events: FmEvent[];
-  /** Every wake the Firstmate was sent, oldest first. */
+  events: GmEvent[];
+  /** Every wake the GM was sent, oldest first. */
   wakes: TypedWake[];
-  /** Each computer whose Update card the crew brought back, oldest first. */
+  /** Each computer whose Update card the studio brought back, oldest first. */
   updateCards: string[];
   /** The card stack, as last broadcast. */
   cards: () => Card[];
   paths: AppPaths;
-  /** Firstmate quits on the home: the crew lets go, the connection closes, the folder stays. */
+  /** GM quits on the home: the studio lets go, the connection closes, the folder stays. */
   quit: () => Promise<void>;
   /** Only the connection drops; the home keeps running. */
   drop: () => Promise<void>;
@@ -182,7 +182,7 @@ export function startPlacedHome(options: {
   now: () => number;
   /** The live-copy clock's cancellable scheduler, for deterministic lifecycle checks. */
   scheduleCopy?: (ms: number, run: () => void) => () => void;
-  /** The home's limit on crewmate requests runs on this timer (`RequestLimit`). */
+  /** The home's limit on helper requests runs on this timer (`RequestLimit`). */
   scheduleRequestLimit?: (ms: number, run: () => void) => () => void;
   /** What every task's account binds to here; the computer binds its own. */
   binding: SessionBinding;
@@ -190,13 +190,13 @@ export function startPlacedHome(options: {
   build?: Parameters<typeof startConnection>[0]["build"];
   /** The backends' control planes, as this Mac's factories declare them. */
   profiles: { pi: ControlProfile; claude?: ControlProfile; antigravity?: ControlProfile };
-  /** Where each project lives, for the crew's change and artifact tools. */
+  /** Where each project lives, for the studio's change and artifact tools. */
   forgeFor?: (repo: ForgeRepo | undefined, fallbackDir?: string) => Forge;
   /**
    * This Mac's github.com sign-in, signed in as `login` with `token`, at a
    * stand-in GitHub API: its integrations are composed as `createServices`
    * composes them, GitHub over the gateway's calls through that sign-in
-   * (docs/integrations.md). Absent, the crew has no integrations.
+   * (docs/integrations.md). Absent, the studio has no integrations.
    */
   github?: { apiBaseUrl: string; token: string; login: string };
   /**
@@ -207,37 +207,37 @@ export function startPlacedHome(options: {
   google?: { base: string };
   /**
    * The home's knowledge, composed as `createServices` composes it over its
-   * projects, in its folder here: the standing directions a crewmate is
-   * told (docs/knowledge.md). Absent, the crew has none.
+   * projects, in its folder here: the standing directions a helper is
+   * told (docs/knowledge.md). Absent, the studio has none.
    */
   knowledge?: boolean;
   /**
    * The files command, as `createServices` composes it (docs/files.md),
    * with `home` the folder `~` names on this Mac and `name` this Mac's own.
-   * Absent, the crew has no files command.
+   * Absent, the studio has no files command.
    */
   files?: { home: string; name: string };
-  /** The program process the crew's programs run in; absent, no crewmate here is served start_program. */
-  programProcess?: import("../../src/core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["programProcess"];
+  /** The program process the studio's programs run in; absent, no helper here is served start_program. */
+  programProcess?: import("../../src/core/orchestrator/studioSupervisorOptions").StudioSupervisorOptions["programProcess"];
   /** Metadata-only command reach for the home's tasks, and with `elsewhere` its uses from a computer that runs work. */
   secrets?: {
     forTask: (taskId: string) => SecretsCommand;
     elsewhere?: (taskId: string) => SecretUsesElsewhere;
   };
   runbooks?: Runbooks;
-  /** The home crew's disk space, account choice and git endpoint where they stand in for this Mac's own. */
-  homeCrew?: Partial<
+  /** The home studio's disk space, account choice and git endpoint where they stand in for this Mac's own. */
+  homeStudio?: Partial<
     Pick<
-      import("../../src/core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions,
+      import("../../src/core/orchestrator/studioSupervisorOptions").StudioSupervisorOptions,
       "freeBytes" | "accounts" | "gitCreated"
     >
   >;
   /** A project's working branch, where its new work starts (docs/forge.md, "The working branch"); absent, none. */
   workingBranch?: import("../../src/core/placed/placedCopies").PlacedCopiesOptions["workingBranch"];
-  /** The administrator's policy each task's crew reads for its computer; absent, none. */
-  policyOf?: import("../../src/core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["policyOf"];
-  /** The crew's approval where a task runs (docs/managed-policy.md, "Approval modes"); absent, Full access. */
-  crewApproval?: import("../../src/core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["crewApproval"];
+  /** The administrator's policy each task's studio reads for its computer; absent, none. */
+  policyOf?: import("../../src/core/orchestrator/studioSupervisorOptions").StudioSupervisorOptions["policyOf"];
+  /** The studio's approval where a task runs (docs/managed-policy.md, "Approval modes"); absent, Full access. */
+  studioApproval?: import("../../src/core/orchestrator/studioSupervisorOptions").StudioSupervisorOptions["studioApproval"];
   /**
    * This Mac's own subscriptions, for a home that routes as `createServices`
    * composes it: the models its own sign-ins serve, their allowance as read
@@ -248,8 +248,8 @@ export function startPlacedHome(options: {
     catalog: CatalogModelView[];
     catalogModels: QuotaCatalogModel[];
   };
-  /** Whether Firstmate on a computer runs work for another Firstmate now, as this Mac's own SSH connection found. */
-  runsForAnotherFirstmate?: (deviceId: string) => boolean;
+  /** Whether GM on a computer runs work for another GM now, as this Mac's own SSH connection found. */
+  runsForAnotherGm?: (deviceId: string) => boolean;
   /** The one reach value. Absent, out of reach. */
   reachOf?: (deviceId: string) => ComputerReach;
   /** Whether the home follows that computer's update now (`Computers.updatingOf`). Absent, never. */
@@ -270,9 +270,9 @@ export function startPlacedHome(options: {
    */
   personal?: { home: string; plugins?: () => Promise<EnabledClaudePlugins | undefined> };
   /**
-   * The crew's pictures, as `createServices` composes them (docs/image-generation.md):
+   * The studio's pictures, as `createServices` composes them (docs/image-generation.md):
    * the Image generation switches in this Mac's settings, and each computer's
-   * accounts as it last said them. Absent, no crewmate is served `generate_image`.
+   * accounts as it last said them. Absent, no helper is served `generate_image`.
    */
   pictures?: boolean;
   /**
@@ -289,7 +289,7 @@ export function startPlacedHome(options: {
   const db: AppDatabase = openDatabase(options.userData);
   const paths = appPathsFor(options.userData);
   // The task service reads each task's policies through the same projects
-  // the crew does, as the app wires them.
+  // the studio does, as the app wires them.
   const repos = new RepoRegistry(db, paths.fleetDir);
   const tasks = new TaskService({ db, repos, now });
   const cardStore = new CardStore(db);
@@ -300,7 +300,7 @@ export function startPlacedHome(options: {
       .filter((record) => record.deviceId)
       .map((record) => record.id),
   );
-  const events: FmEvent[] = [];
+  const events: GmEvent[] = [];
   const wakes: TypedWake[] = [];
   const updateCards: string[] = [];
   let cards: Card[] = [];
@@ -309,7 +309,7 @@ export function startPlacedHome(options: {
     stayFor: (deviceId, task, landing) => stayOn(tasks, task, deviceId, landing),
     door: (task) => tasks.stays.door(task, "working-copy-order"),
   });
-  // What a computer says of its sign-ins reaches the crew once it exists.
+  // What a computer says of its sign-ins reaches the studio once it exists.
   let signInsChanged: (deviceId: string) => void = () => {};
   const signIns = new DeviceSignIns({
     devices: () => options.pairing().list(),
@@ -389,7 +389,7 @@ export function startPlacedHome(options: {
       repoId ? repos.get(repoId)?.path : await workspace.ensureDefaultRepo(),
     refreshDefaultBranch: (repoDir) => workspace.dispatchBase(repoDir),
     // A branch never comes into a missing folder: the refusal names it and
-    // the repair that brings it back (INF-572). Late-bound: the crew is set up below.
+    // the repair that brings it back. Late-bound: the studio is set up below.
     folderMissing: (repoId, taskId): string =>
       supervisor.inPlaceWork.folderMissing(repoId, "branch-home", tasks.get(taskId)),
     projectOrigin: (repoId) => repos.get(repoId)?.origin,
@@ -399,9 +399,7 @@ export function startPlacedHome(options: {
     saidSignIns: (deviceId) => signIns.lastSaid(deviceId),
     refreshSignIns: (deviceId) => signIns.refresh(deviceId),
     catalogModels: () => routing?.catalogModels ?? [],
-    ...(options.runsForAnotherFirstmate
-      ? { runsForAnotherFirstmate: options.runsForAnotherFirstmate }
-      : {}),
+    ...(options.runsForAnotherGm ? { runsForAnotherGm: options.runsForAnotherGm } : {}),
     ...(options.reachOf ? { reachOf: options.reachOf } : {}),
     ...(options.policyOf ? { policyOf: options.policyOf } : {}),
     ...(options.updatingOf ? { updatingOf: options.updatingOf } : {}),
@@ -436,7 +434,7 @@ export function startPlacedHome(options: {
         adoptBranch: (taskId, from, to, restore) => placed.adoptBranch(taskId, from, to, restore),
         presentations: new ChangePresentations({
           tasks,
-          mediaDir: (taskId) => crewmateCardPicturesDir(paths, taskId),
+          mediaDir: (taskId) => helperCardPicturesDir(paths, taskId),
           head: (taskId) => {
             if (!delivery) throw new Error("No delivery service");
             return delivery.publication.presentationHead(taskId);
@@ -475,7 +473,8 @@ export function startPlacedHome(options: {
         repos,
         forgeFor: forgeFor ?? accountForge,
         accountForge,
-        readChecks: async (taskId) => delivery?.checkTool.checkForCrew(taskId) ?? "No checks here.",
+        readChecks: async (taskId) =>
+          delivery?.checkTool.checkForStudio(taskId) ?? "No checks here.",
         now,
       })
     : undefined;
@@ -559,7 +558,7 @@ export function startPlacedHome(options: {
         projects: { get: (id) => repos.get(id), list: () => repos.list() },
       })
     : undefined;
-  // Typed here: its crew is the supervisor below, which takes it.
+  // Typed here: its studio is the supervisor below, which takes it.
   const files: FileRouter | undefined = options.files
     ? startHomeFiles({
         paths,
@@ -569,7 +568,7 @@ export function startPlacedHome(options: {
         onThisMac: (deviceId) => options.pairing().onThisMac(deviceId),
         work: devices,
         tasks,
-        crew: (): CrewSupervisor => supervisor,
+        studio: (): StudioSupervisor => supervisor,
       })
     : undefined;
   const keptRunning = keptRunningAt(
@@ -580,14 +579,14 @@ export function startPlacedHome(options: {
   );
   const leftovers = options.leftovers
     ? new LeftoverPrograms({
-        crewmatesDir: paths.crewmatesDir,
+        helpersDir: paths.helpersDir,
         keptJobs: placed.keptJobs,
         removeKept: (job, say) => keptRunning.remove(keptJobId(job), { say }),
         tasks,
         ...(options.log ? { log: options.log } : {}),
       })
     : undefined;
-  const supervisor = new CrewSupervisor({
+  const supervisor = new StudioSupervisor({
     ...(leftovers ? { leftovers } : {}),
     ...(options.scheduleRequestLimit ? { scheduleRequestLimit: options.scheduleRequestLimit } : {}),
     personalResourcesEnabled: () => settings.getPersonalResourcesEnabled(),
@@ -618,8 +617,8 @@ export function startPlacedHome(options: {
       : {}),
     ...(options.secrets ? { secrets: options.secrets } : {}),
     ...(options.runbooks ? { runbooks: options.runbooks } : {}),
-    ...(options.crewApproval ? { crewApproval: options.crewApproval } : {}),
-    ...options.homeCrew,
+    ...(options.studioApproval ? { studioApproval: options.studioApproval } : {}),
+    ...options.homeStudio,
     ...(options.pictures
       ? {
           images: new HomeImages({
@@ -654,7 +653,7 @@ export function startPlacedHome(options: {
             input: import("@shared/changePresentation").OpenChangeInput,
           ) => delivery.publication.open(taskId, input),
           checkChange: (taskId: string, input?: import("@shared/checkRepair").CheckChangeInput) =>
-            delivery.checkTool.checkForCrew(taskId, input),
+            delivery.checkTool.checkForStudio(taskId, input),
         }
       : {}),
     ...(evidence
@@ -676,14 +675,14 @@ export function startPlacedHome(options: {
       cards = snapshot;
     },
   });
-  supervisor.setFirstmateHooks({
+  supervisor.setGmHooks({
     notifyOp: (wake) => {
       if (typeof wake !== "string") wakes.push(wake);
     },
     retryConverse: () => {},
   });
   // The pass over saved conversations, as `createServices` composes it; no
-  // first mate runs here, so its own conversation is never busy.
+  // GM runs here, so its own conversation is never busy.
   const outsideData =
     google && composed
       ? new SavedOutsideData({
@@ -695,14 +694,12 @@ export function startPlacedHome(options: {
           kept: () => composed.kept(),
           legacy: () => composed.legacyCalls(),
           claudeConfigDirs: () => [join(options.userData, "claude")],
-          firstmateClaudeSessions: () => [],
+          gmClaudeSessions: () => [],
           conversations: {
-            busy: (reader) =>
-              reader !== FIRSTMATE_READER && supervisor.sessions.conversationBusy(reader),
+            busy: (reader) => reader !== GM_READER && supervisor.sessions.conversationBusy(reader),
             release: async (reader) =>
-              reader === FIRSTMATE_READER || supervisor.sessions.releaseConversation(reader),
-            held: (reader) =>
-              reader !== FIRSTMATE_READER && supervisor.sessions.conversationHeld(reader),
+              reader === GM_READER || supervisor.sessions.releaseConversation(reader),
+            held: (reader) => reader !== GM_READER && supervisor.sessions.conversationHeld(reader),
           },
           placed: (record, due, files, filesOnly) =>
             placed.deleteOutside(record, due, files, filesOnly),
@@ -742,7 +739,7 @@ export function startPlacedHome(options: {
     forgeReady: (deviceId, host) =>
       void supervisor.placement.resumeDeviceForgeSignInTasks(deviceId, host),
   });
-  // This home composes no first launch: its Firstmate answers, so no card waits for a subscription.
+  // This home composes no first launch: its GM answers, so no card waits for a subscription.
   setup.readsGate(() => false);
   repos.onRunsOn((repo) => setup.runsOnChanged(repo));
   devices.onWorkDevice((contact) => setup.contact(contact));
@@ -757,7 +754,7 @@ export function startPlacedHome(options: {
     caughtUp: (taskIds) => supervisor.placedCaughtUp(taskIds),
     settled: (taskId) => supervisor.placedSettled(taskId),
     jobExit: (taskId, exit) =>
-      supervisor.watch.deliverJobResult(taskId, jobExitWake(exit, "crewmate")),
+      supervisor.watch.deliverJobResult(taskId, jobExitWake(exit, "helper")),
     reopened: (taskId) => supervisor.placedReopened(taskId),
     toolsNow: (taskId) => supervisor.toolsNow(taskId),
     reopenModel: (taskId, machine, attach) => supervisor.reopenModel(taskId, machine, attach),
@@ -773,7 +770,7 @@ export function startPlacedHome(options: {
       supervisor.updates.letGoReturned(deviceId, saveThereFor(devices, deviceId)),
   });
   const dispatch = (async (channel, rawArgs, actor) => {
-    if (channel === "inf:app:healthcheck")
+    if (channel === "gm:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -785,10 +782,10 @@ export function startPlacedHome(options: {
       throw new Error(`Rejected ${channel}`);
     const [request] = parseInvokeRequest(channel, rawArgs);
     // What a computer says of its own sign-ins is not about a task it holds.
-    if (channel === "inf:work:sign-in")
-      return signIns.step(actor.deviceId, request as InvokeRequest<"inf:work:sign-in">[0]);
-    if (channel === "inf:work:sign-ins")
-      return signIns.changed(actor.deviceId, request as InvokeRequest<"inf:work:sign-ins">[0]);
+    if (channel === "gm:work:sign-in")
+      return signIns.step(actor.deviceId, request as InvokeRequest<"gm:work:sign-in">[0]);
+    if (channel === "gm:work:sign-ins")
+      return signIns.changed(actor.deviceId, request as InvokeRequest<"gm:work:sign-ins">[0]);
     return placed.answer(actor.deviceId, channel, request as InvokeRequest<typeof channel>[0]);
   }) as CoreDispatch;
   let connection: HomeConnection | undefined;

@@ -27,7 +27,7 @@ export function NotJoined({
     setSaid(await press().catch(() => m.shellWorkJoinFailed()));
   };
   return (
-    <div className="fm-not-joined" data-not-joined="">
+    <div className="gm-not-joined" data-not-joined="">
       <p>
         <b>{left ? m.shellWorkLeftOut() : m.shellWorkNotJoined()}</b>{" "}
         {left ? m.shellWorkLeftOutWhy() : m.shellWorkNotJoinedWhy()}
@@ -36,7 +36,7 @@ export function NotJoined({
         {asked ? m.shellWorkJoinAsked() : said}
       </p>
       {!asked && (
-        <div className="fm-work-acts">
+        <div className="gm-work-acts">
           <Button
             variant={left ? "secondary" : "primary"}
             data-join=""

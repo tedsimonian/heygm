@@ -10,7 +10,7 @@ import { createKeyIdentity } from "../../src/core/devices/identity";
 import { LOCAL_DOOR_FOLDER } from "../../src/shared/connection";
 
 export type RunningAppStandIn = {
-  /** The task channel a crewmate's shell names: its address and the file holding its key. */
+  /** The task channel a helper's shell names: its address and the file holding its key. */
   readonly channel: { readonly address: string; readonly keyFile: string };
   /** Each request that carried the task channel's key or a door's key. */
   readonly reached: readonly string[];

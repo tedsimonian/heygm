@@ -8,7 +8,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 
 /**
  * A panel's pictures on Windows (outside issue #1507, reproduced by
- * INF-13503; kin of #846 and #1371): the capture's hidden copy of the panel
+ * an earlier task; kin of #846 and #1371): the capture's hidden copy of the panel
  * never drew a frame there, so every `capture_panel` waited out its bound
  * and returned no picture, with the app's window shown or minimized. The
  * real `captureDockedPanel` runs in a bare Electron beside an app window

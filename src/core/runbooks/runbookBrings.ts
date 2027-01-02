@@ -1,19 +1,19 @@
 import { readFile } from "node:fs/promises";
-import { crewSectionsOf, type RunbookManifest, type RunbookTool } from "@shared/runbooks";
+import { type RunbookManifest, type RunbookTool, studioSectionsOf } from "@shared/runbooks";
 import { skillWords } from "../pi/skillWords";
 import { skillFolders } from "../session/projectResources";
 import { runbookPath } from "./runbookFiles";
 
-/** What a runbook adds to the crew, for its add card (docs/runbooks.md, "Adding and removing"). */
+/** What a runbook adds to the studio, for its add card (docs/runbooks.md, "Adding and removing"). */
 export type RunbookBrings = {
   skills: string[];
-  /** Those of its skills the crew already has one of by that name, which is the one served. */
+  /** Those of its skills the studio already has one of by that name, which is the one served. */
   already: string[];
   programs: string[];
   tools: RunbookTool[];
   /**
-   * About how many tokens each crew conversation reads at its start because
-   * of it: its crew sections, and each skill's name and description. A
+   * About how many tokens each studio conversation reads at its start because
+   * of it: its studio sections, and each skill's name and description. A
    * skill's own text is read only when a task needs it.
    */
   tokens: number;
@@ -33,7 +33,7 @@ export async function runbookBrings(
     characters +=
       name.length +
       (skillWords(await readFile(`${dir}/SKILL.md`, "utf8"))?.description.length ?? 0);
-  for (const { file } of crewSectionsOf(manifest))
+  for (const { file } of studioSectionsOf(manifest))
     characters += (await readFile(runbookPath(root, file), "utf8")).length;
   return {
     skills: skills.map(({ name }) => name),

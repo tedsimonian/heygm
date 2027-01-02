@@ -138,7 +138,7 @@ describe("the judge", () => {
     const judge = at.judge();
     const first = at.offer({ "fall.js": "restart();\n" });
     expect(await judge.step(TASK, first, at.base)).toMatchObject({
-      by: "crewmate",
+      by: "helper",
       missing: expect.stringMatching(/"Falling never sends you far back" \(A fall now starts/),
     });
     // The same version again is the helper's word against the judge's, and holds nothing.

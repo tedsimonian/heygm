@@ -6,7 +6,7 @@ import { type Reasoning, reasoningNote } from "./reasoning";
 import { ruleIdSchema, workKindSchema } from "./routingPolicy";
 
 /**
- * Why a crewmate runs on its model, as its routing decision recorded it
+ * Why a helper runs on its model, as its routing decision recorded it
  * (`docs/routing.md`): the rule that answered, the slot it asked for and the
  * slot that served, with the few typed facts a rule's line names. The
  * decision's reason prose stays in the ledger and is never read for this;
@@ -20,7 +20,7 @@ export const modelReasonSchema = z.object({
   kind: z.enum(["plan", "research", "reproduce", "review"]).optional(),
   /** R4, R6: the key of the verified basis. */
   basis: z.string().optional(),
-  /** R1b: the key of the attempt the captain rejected. */
+  /** R1b: the key of the attempt the person rejected. */
   escalatedFrom: z.string().optional(),
   /** A review: the key of the builder whose change it reads. */
   reviewOf: z.string().optional(),
@@ -29,15 +29,15 @@ export const modelReasonSchema = z.object({
   /**
    * R9: the review stayed on the builder's provider because every other
    * provider's model at its level was at or below the near-floor or on
-   * credits (INF-9161).
+   * credits.
    */
   kept: z.boolean().optional(),
-  /** R0: the served model is the one the captain named. */
+  /** R0: the served model is the one the person named. */
   named: z.boolean().optional(),
   /** The served model is pinned in Settings, which outranks every slot. */
   pinned: z.boolean().optional(),
   /**
-   * The kind of work as its shape saved it, for every rule (INF-11730): the
+   * The kind of work as its shape saved it, for every rule: the
    * Why this model drawing's first step names it in words.
    */
   work: workKindSchema.optional(),
@@ -45,7 +45,7 @@ export const modelReasonSchema = z.object({
   operation: z.literal(true).optional(),
   /**
    * Why the level asked for could not serve, read from the outcomes the
-   * decision saved for the models placed there (INF-11730): none was
+   * decision saved for the models placed there: none was
    * offered there (`empty`), each had used up its allowance (`used-up`),
    * each could not serve the turn (`cannot-serve`), or some of each
    * (`mixed`). Absent when it served as asked, or on a decision saved before
@@ -55,7 +55,7 @@ export const modelReasonSchema = z.object({
 });
 export type ModelReason = z.infer<typeof modelReasonSchema>;
 
-/** What the rule read about the work, in the captain's words; null when the record cannot say. */
+/** What the rule read about the work, in the person's words; null when the record cannot say. */
 function workOf(reason: ModelReason): string | null {
   switch (reason.rule) {
     case "R1b":
@@ -97,11 +97,11 @@ function workOf(reason: ModelReason): string | null {
 }
 
 /**
- * Why a crewmate runs on its model, in the captain's words (FI3-427). What
- * chose the model outranks what chose its level: a model the captain named
+ * Why a helper runs on its model, in the person's words. What
+ * chose the model outranks what chose its level: a model the person named
  * or pinned, then a level that could not serve, then the rule's own reason.
  * The level itself is never in the line: the summary shows it on its own,
- * beside the reasoning (FI3-439), so a bare "High" never stands for either.
+ * beside the reasoning, so a bare "High" never stands for either.
  */
 export function modelReasonLine(reason: ModelReason): string | null {
   if (reason.rule === "R0" && reason.named) return "You asked for this model";
@@ -119,8 +119,8 @@ export function modelReasonLine(reason: ModelReason): string | null {
 }
 
 /**
- * The summary's footnote under a crewmate's model, level and reasoning
- * (FI3-439): why the model, then why the reasoning sits below what its level
+ * The summary's footnote under a helper's model, level and reasoning:
+ * why the model, then why the reasoning sits below what its level
  * asks, as two sentences when there are both; null when neither is known.
  */
 export function modelFootnote(

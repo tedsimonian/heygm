@@ -6,8 +6,8 @@ import { seedTask } from "./seedTask";
 import { queryTasks } from "./taskQuery";
 import { TaskService } from "./taskService";
 
-// INF-1296 piece 1 (plan B): a report and the result it carried live on the
-// report's entry alone, and the captain's "existing users don't get
+// An earlier task (plan B): a report and the result it carried live on the
+// report's entry alone, and the person's "existing users don't get
 // regressed": a result an older release kept on the task's delivery facts
 // still reads, with the precedence it had, until a later report carries one.
 
@@ -33,7 +33,7 @@ function setup() {
 
 const FOUND = { files: ["tests/e2e/knowledge.spec.ts", "tests/e2e/notes.spec.ts"] };
 
-describe("reports and results as entries (INF-1296 piece 1)", () => {
+describe("reports and results as entries", () => {
   it("keeps a report's result on its entry alone, and the newest result stands until a later report carries another", () => {
     const { tasks } = setup();
     tasks.turns.recordReport("finder", {
@@ -130,7 +130,7 @@ describe("reports and results as entries (INF-1296 piece 1)", () => {
     if (!event) throw new Error("The report was not recorded.");
     const odd = {
       ...event,
-      data: { summary: 7, result: ["not", "an", "object"], waitingOnCaptain: "soon" },
+      data: { summary: 7, result: ["not", "an", "object"], waitingOnPerson: "soon" },
     };
     expect(reportEntryOf(odd)).toMatchObject({
       text: "Done.",

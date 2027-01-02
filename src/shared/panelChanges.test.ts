@@ -13,7 +13,7 @@ describe("the settings a panel may change", () => {
   it("names the same settings in the panel's types as the host allows", () => {
     expectTypeOf<PanelChangeSetting>().toEqualTypeOf<PanelChangeName>();
     // The manifest check those types describe takes each catalog line the
-    // host grants panels and refuses each one it keeps for the captain.
+    // host grants panels and refuses each one it keeps for the person.
     const lines = Object.entries(PANEL_CHANGES);
     const kept = lines.filter(([, grant]) => grant !== true).map(([name]) => name);
     expect(kept.length).toBeGreaterThan(0);

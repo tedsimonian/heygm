@@ -1,12 +1,12 @@
 {
-  "firstCrewmateCards": "Wenn es eine Antwort hat oder du etwas entscheiden musst, bringe ich das als Karte wie diese hierher. Nur die Karten brauchen dich.",
-  "firstCrewmateHandoff": "Ich habe deine Bitte an einen Helfer gegeben. Er arbeitet im Hintergrund, und das kann eine Weile dauern.",
-  "firstCrewmateLater": "Später",
-  "firstCrewmateLaterCard": "Eine Karte kommt hierher zurück",
-  "firstCrewmateLaterWhat": "Eine Antwort oder eine Entscheidung",
-  "firstCrewmateNow": "Jetzt",
-  "firstCrewmateNowWatch": "Du musst nicht zusehen",
-  "firstCrewmateNowWorks": "Ein Helfer arbeitet",
-  "firstCrewmatePutAway": "Du kannst diese Karte weglegen. Die Arbeit geht weiter, und du kannst mich in der Zwischenzeit um etwas anderes bitten.",
-  "firstCrewmateTitle": "Ein Helfer ist dran"
+  "firstHelperCards": "Wenn es eine Antwort hat oder du etwas entscheiden musst, bringe ich das als Karte wie diese hierher. Nur die Karten brauchen dich.",
+  "firstHelperHandoff": "Ich habe deine Bitte an einen Helfer gegeben. Er arbeitet im Hintergrund, und das kann eine Weile dauern.",
+  "firstHelperLater": "Später",
+  "firstHelperLaterCard": "Eine Karte kommt hierher zurück",
+  "firstHelperLaterWhat": "Eine Antwort oder eine Entscheidung",
+  "firstHelperNow": "Jetzt",
+  "firstHelperNowWatch": "Du musst nicht zusehen",
+  "firstHelperNowWorks": "Ein Helfer arbeitet",
+  "firstHelperPutAway": "Du kannst diese Karte weglegen. Die Arbeit geht weiter, und du kannst mich in der Zwischenzeit um etwas anderes bitten.",
+  "firstHelperTitle": "Ein Helfer ist dran"
 }

@@ -3,9 +3,9 @@ import type { FoldedInto16 } from "@shared/contractFeatures";
 
 /**
  * A sign-in's return from another computer (docs/view.md, "A sign-in that
- * returns to the first mate's computer").
+ * returns to the GM's computer").
  *
- * A provider that sends the browser back to the first mate's own loopback
+ * A provider that sends the browser back to the GM's own loopback
  * address, as Google's sign-in for an installed app does, cannot finish in
  * a browser on another computer: that address reaches nothing there. So the
  * computer the person is at listens on the same port of its own loopback

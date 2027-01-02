@@ -15,14 +15,14 @@ import java.util.regex.Pattern
 import kotlin.math.abs
 
 /**
- * The `cards-top-bar` part (scripts/android-test-plan.ts), what the iPhone's `testCardTopBar` checks. INF-6136, the
- * captain: "now the header area is sticky and takes a massive vertical space, leaving not much space for card content,
+ * The `cards-top-bar` part (scripts/android-test-plan.ts), what the iPhone's `testCardTopBar` checks. The
+ * person: "now the header area is sticky and takes a massive vertical space, leaving not much space for card content,
  * and the bottom action buttons area can't even show. i do appreciate a sticky header but i think it should limit to only
  * the top bar to provide the minimize button row (whose Y offset seems off too, but vertically centered on the same line
  * as the text line)".
  *
- * Data: a crewmate's decision with the tallest head a card draws, a body several screens long with a required question,
- * three choices and a thread, beside a short first mate card (`top-bar-card`). Completion, upright, for both cards, as
+ * Data: a helper's decision with the tallest head a card draws, a body several screens long with a required question,
+ * three choices and a thread, beside a short GM card (`top-bar-card`). Completion, upright, for both cards, as
  * each first shows and after the thread and a revision, a choice pressed with the question unanswered, a swipe to the
  * neighbour and back, and a turn onto the side and back: only one 48 dp bar stays in place, the minus's centre sits on
  * its line's centre, the title scrolls away with the body, and every choice can be pressed at rest or after one scroll
@@ -46,7 +46,7 @@ class CardsTopBarJourney : CardLayoutJourney() {
         problems += topBarProblems("1 first shown", tall)
         picture("top-bar-hero")
 
-        // The thread's latest line on the face, above the card's reply row and choices, the crewmate's revision while it
+        // The thread's latest line on the face, above the card's reply row and choices, the helper's revision while it
         // shows, then the card's own words again. The cue is one control with no words of its own to a reader.
         reveal(tall, By.res("thread-cue"), "the thread's latest line on the card's face")
         val added = home("top-bar-card-revise").getString("added")
@@ -91,10 +91,10 @@ class CardsTopBarJourney : CardLayoutJourney() {
     }
 
     /**
-     * INF-16351's approved plan, the captain: "allow the cards to be more "full screen" and those persistent elements become
+     * An approved plan, the person: "allow the cards to be more "full screen" and those persistent elements become
      * more floating and can disappear when not needed" (`docs/android/reading-nearly-full-screen.md`). On the
      * long card beside its short neighbour, at rest the pager's pill stands at the left of the bottom row with the message
-     * box 8 dp after it (its words, Ask first mate, are `PhoneBesideRowScreensTest`'s); from there a drag as the bar leaves
+     * box 8 dp after it (its words, Ask GM, are `PhoneBesideRowScreensTest`'s); from there a drag as the bar leaves
      * and as it returns moves a line by the finger's travel alone (`fingerHoldsTheLine`); a slow drag through the words steps
      * the top bar and that row aside and shows the count on the card's bar, a Tab press brings them back, and a short drag
      * back after a second read does too. The end of the words brings everything back, and on its side the phone keeps the

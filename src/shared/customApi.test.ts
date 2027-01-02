@@ -65,7 +65,7 @@ describe("custom API model limits", () => {
   });
 });
 
-// Intent: outside issue #352, claim 6 (INF-9929's plan, part cache-reasons): the
+// Intent: outside issue #352, claim 6 (a plan, part cache-reasons): the
 // Cache retention field says why an option is off, from the format and the picked
 // profile. The retentions are the shapes a catalog profile's snapshot takes.
 describe("why a cache option is off", () => {

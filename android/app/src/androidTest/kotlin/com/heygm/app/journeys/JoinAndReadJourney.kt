@@ -12,7 +12,7 @@ import org.junit.runner.RunWith
 
 /**
  * The `join-read` part (scripts/android-test-plan.ts), what the iPhone's `testJoinAndRead` checks: a link that names a
- * different computer is refused with nothing sent; the typed link joins; the first mate's card and a review finding are
+ * different computer is refused with nothing sent; the typed link joins; the GM's card and a review finding are
  * read; the computer lists the phone as a viewing Android phone; Settings opens at Your computer through the keyboard and
  * the bar; the system's font scale grows a card's words; and an idle phone keeps its one connection.
  *
@@ -40,7 +40,7 @@ class JoinAndReadJourney : Journey() {
         join(typed = true)
         cardTitle("Your phone is reading your Mac")
 
-        // The review finding: the first mate's card is its own, so its head carries no task key.
+        // The review finding: the GM's card is its own, so its head carries no task key.
         home("review-finding")
         showCard("Review the phone connection finding")
         requireAbsent(By.text("Check the phone connection"), "unexpected")
@@ -58,17 +58,17 @@ class JoinAndReadJourney : Journey() {
         seeText("This card belongs to the disposable test home.")
         picture("cards")
 
-        // Settings: the bar's leading button opens the list at its First mate side (INF-14041), whose first row is the
+        // Settings: the bar's leading button opens the list at its GM side, whose first row is the
         // computer, by its name and reach, with no General or Devices row.
         tap(By.res("settings-button"))
         requireVisible(By.res("settings-sheet"), "By.res(\"settings-sheet\")")
-        requireVisible(By.res("settings-side-computer").hasDescendant(By.text(PhoneMessages.`phoneSettingsSideFirstMate`())), "The switch's First mate side")
+        requireVisible(By.res("settings-side-computer").hasDescendant(By.text(PhoneMessages.`phoneSettingsSideGm`())), "The switch's GM side")
         requireVisible(By.res("settings-side-phone").hasDescendant(By.text(PhoneMessages.`phoneSettingsThisPhone`())), "The switch's This phone side")
         requireVisible(By.res("settings-computer").hasDescendant(By.text("Test Mac mini")), "The computer's row names it")
         requireVisible(By.res("settings-computer").hasDescendant(By.text("Live")), "The computer's row says its reach")
         requireAbsent(By.res("settings-appearance"), "Appearance waits on the This phone side")
         requireAbsent(By.res("settings-devices"), "No Devices row")
-        picture("settings-first-mate")
+        picture("settings-gm")
         tapSettingsRow("settings-computer")
         requireVisible(By.res("computer-row"), "By.res(\"computer-row\")")
         seeText("Test Mac mini")
@@ -79,8 +79,8 @@ class JoinAndReadJourney : Journey() {
         // Under the computers, what this phone may do there, which Devices held.
         settingsReveal(By.res("this-phone-capability"), "What this phone may do, on Your computer")
         tap(By.res("settings-back"))
-        // Back shows the First mate side it came from; This phone holds Appearance and About with the version.
-        requireVisible(By.res("settings-computer"), "Back shows the First mate side")
+        // Back shows the GM side it came from; This phone holds Appearance and About with the version.
+        requireVisible(By.res("settings-computer"), "Back shows the GM side")
         showThisPhoneSide()
         seeText("Theme: Device")
         picture("settings-this-phone")

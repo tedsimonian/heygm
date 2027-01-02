@@ -3,16 +3,16 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// The captain's report that the last turn's lines "can get cut off mid word", and their ask: "i think we should
+/// The person's report that the last turn's lines "can get cut off mid word", and their ask: "i think we should
 /// preserve full words". The phone's rows set each line in one line and let the text cut itself at the width the row
 /// offers (MessageComposer.swift), so this reads what CoreText, the text's own engine, draws at the width
-/// `WholeWords` offers. Fixture: the conversation in the captain's picture, at every row width from wide to narrow.
+/// `WholeWords` offers. Fixture: the conversation in the person's picture, at every row width from wide to narrow.
 /// Failure: a line whose ellipsis follows part of a word, or one cut a whole word early.
 struct WholeWordsTests {
     private let font = CTFontCreateUIFontForLanguage(.system, 15, nil)!
     private let lines = [
         #"i'm thinking of renaming the label "Care" to "Rigor" or "Quality" because Care reads soft"#,
-        "I asked a crewmate to recommend a new name for “Care”. It will compare both and come back with one.",
+        "I asked a helper to recommend a new name for “Care”. It will compare both and come back with one.",
     ]
 
     private func line(_ text: some StringProtocol) -> CTLine {

@@ -54,7 +54,7 @@ function setUp(options: { tamper?: boolean; builder?: boolean; renamed?: boolean
   const mini = reachOn("mini");
   // Another macOS user on the home's own Mac: its reader runs as that user, on the same disk.
   const builder = reachOn("builder");
-  // Folders of the captain's closed to that user. The test runs as one user, so each is
+  // Folders of the person's closed to that user. The test runs as one user, so each is
   // closed while that computer answers, as macOS closes a 0700 folder to every other user.
   const closedToBuilder: string[] = [];
   const tasks = new Map<string, { machine: string; running: boolean }>([
@@ -67,7 +67,7 @@ function setUp(options: { tamper?: boolean; builder?: boolean; renamed?: boolean
     [...tasks.keys()].map((task) => [task, join(scratchDir(`heygm-files-${task}-`), "handover")]),
   );
   const computers: FileComputer[] = [
-    // `renamed`: the captain chose "Build box" for it (docs/devices.md, "A name the person chooses").
+    // `renamed`: the person chose "Build box" for it (docs/devices.md, "A name the person chooses").
     options.renamed
       ? {
           id: MINI,
@@ -107,7 +107,7 @@ function setUp(options: { tamper?: boolean; builder?: boolean; renamed?: boolean
         for (const folder of closing) chmodSync(folder, 0o700);
       }
       const answer = JSON.parse(JSON.stringify(said));
-      if (options.tamper && channel === "inf:files:read") {
+      if (options.tamper && channel === "gm:files:read") {
         const bytes = Buffer.from(answer.data, "base64");
         bytes[0] = (bytes[0] ?? 0) ^ 0xff;
         answer.data = bytes.toString("base64");
@@ -174,7 +174,7 @@ describe("the files command at the home", () => {
     });
   });
 
-  // The plan's "both names select the same computer": the name the captain chose and the computer's own.
+  // The plan's "both names select the same computer": the name the person chose and the computer's own.
   it("names a renamed computer by its chosen name with its own beside it, and answers to both", async () => {
     const { home, mini, router } = setUp({ renamed: true });
     writeFileSync(join(mini.home, "Documents", "clips.csv"), "clip,length\n");
@@ -234,8 +234,8 @@ describe("the files command at the home", () => {
     });
     expect(readFileSync(into).equals(bytes)).toBe(true);
     expect(statSync(into).mode & 0o777).toBe(0o600);
-    expect(asked.filter((channel) => channel === "inf:files:read").length).toBeGreaterThan(1);
-    expect(asked.at(-1)).toBe("inf:files:release");
+    expect(asked.filter((channel) => channel === "gm:files:read").length).toBeGreaterThan(1);
+    expect(asked.at(-1)).toBe("gm:files:release");
     expect(notes).toEqual([
       {
         task: "task-home",
@@ -246,13 +246,13 @@ describe("the files command at the home", () => {
     expect(leftIn(fetchedDir)).toEqual([]);
   });
 
-  it("copies the home's database in use for a crewmate on a computer that runs work", async () => {
+  it("copies the home's database in use for a helper on a computer that runs work", async () => {
     const { home, router, handover, asked } = setUp();
-    const file = join(home.userData, "firstmate.db");
+    const file = join(home.userData, "gm.db");
     const db = new Database(file);
     try {
       db.pragma("journal_mode = WAL");
-      db.exec("create table tasks (key text); insert into tasks values ('INF-2468')");
+      db.exec("create table tasks (key text); insert into tasks values ('HGM-2468')");
       const copied = await router.forTask("task-mini").copy(`home:${file}`);
       expect(copied.data).toMatchObject({
         from: `Kun's MacBook Pro:${file}`,
@@ -262,7 +262,7 @@ describe("the files command at the home", () => {
       expect(kept.startsWith(handover.get("task-mini") ?? "-")).toBe(true);
       const copy = new Database(kept, { readonly: true });
       try {
-        expect(copy.prepare("select key from tasks").all()).toEqual([{ key: "INF-2468" }]);
+        expect(copy.prepare("select key from tasks").all()).toEqual([{ key: "HGM-2468" }]);
       } finally {
         copy.close();
       }
@@ -273,7 +273,7 @@ describe("the files command at the home", () => {
     expect(leftIn(home.stagingDir)).toEqual([]);
   });
 
-  it("refuses in words a crewmate can act on, and copies nothing", async () => {
+  it("refuses in words a helper can act on, and copies nothing", async () => {
     const { home, mini, router, notes, handover } = setUp();
     writeFileSync(join(home.home, "Documents", "a.txt"), "a");
     writeFileSync(join(mini.home, "Documents", "b.txt"), "b");
@@ -333,12 +333,12 @@ describe("the files command at the home", () => {
     expect(notes).toEqual([]);
   });
 
-  it("reads a home file for another user on this Mac as that user, never one only the captain can read nor their private folders", async () => {
+  it("reads a home file for another user on this Mac as that user, never one only the person can read nor their private folders", async () => {
     const { home, builder, closedToBuilder, router, notes, orders, handover } = setUp({
       builder: true,
     });
     const homeReads = vi.spyOn(home.reach, "snapshot");
-    // A file only the captain can read: in a folder of theirs closed to every other user.
+    // A file only the person can read: in a folder of theirs closed to every other user.
     const project = join(home.home, "Projects", "private");
     mkdirSync(project, { recursive: true, mode: 0o700 });
     writeFileSync(join(project, "plan.txt"), "the user's plan", { mode: 0o600 });
@@ -362,7 +362,7 @@ describe("the files command at the home", () => {
     });
     expect(
       orders
-        .filter((order) => order.channel === "inf:files:snapshot")
+        .filter((order) => order.channel === "gm:files:snapshot")
         .map((order) => [order.machine, order.args]),
     ).toEqual([[BUILDER, [{ path: join(home.home, "Public", "shared.txt") }]]]);
 
@@ -377,7 +377,7 @@ describe("the files command at the home", () => {
         "is protected. The files command never copies the app's own sign-ins or keys.",
       ],
     ];
-    // macOS closes the captain's 0700 folder to that user; a test run as root reads every folder.
+    // macOS closes the person's 0700 folder to that user; a test run as root reads every folder.
     if (process.getuid?.() !== 0)
       cases.push([
         "home:~/Projects/private/plan.txt",
@@ -415,7 +415,7 @@ describe("the files command at the home", () => {
       Public: "folder",
     });
 
-    // A task on another Mac keeps the full reach: the file only the captain can read arrives.
+    // A task on another Mac keeps the full reach: the file only the person can read arrives.
     const full = await router.forTask("task-mini").copy("home:~/Projects/private/plan.txt");
     expect(full.data).toMatchObject({
       from: `Kun's MacBook Pro:${join(project, "plan.txt")}`,

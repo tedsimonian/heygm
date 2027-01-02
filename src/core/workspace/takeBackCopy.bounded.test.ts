@@ -7,7 +7,7 @@ import { git } from "./git";
 import { WorkspaceService } from "./workspaceService";
 
 /**
- * The rule (INF-15335, from the pool's own "fail closed"): a task's start
+ * The rule (from the pool's own "fail closed"): a task's start
  * finds a copy at its own path that is not on its branch, as a quit between
  * a copy's arrival there and its branch switch leaves one, and switches it
  * to the task's branch only when the switch can lose nothing - detached, no
@@ -86,7 +86,7 @@ async function project(): Promise<string> {
   return dir;
 }
 
-/** Makes the case's copy at `cwd`, as git and a crewmate would. */
+/** Makes the case's copy at `cwd`, as git and a helper would. */
 async function copyFor(repo: string, cwd: string, taskId: string, c: Case): Promise<void> {
   await git(repo, ["worktree", "add", "--quiet", "--detach", cwd, "main"]);
   if (c.committed) {
@@ -163,7 +163,7 @@ describe("a start takes back a copy at its task's path only when switching it lo
             expect(ws.cwd, named(c)).toBe(cwd);
             expect(ws.acquired?.source, named(c)).toBe("new");
             expect(await git(cwd, ["symbolic-ref", "--short", "HEAD"]), named(c)).toBe(
-              `fm/task-${taskId}`,
+              `heygm/task-${taskId}`,
             );
             expect(await git(cwd, ["rev-parse", "HEAD"]), named(c)).toBe(main);
             expect(await git(cwd, ["status", "--porcelain", "--ignored"]), named(c)).toBe(

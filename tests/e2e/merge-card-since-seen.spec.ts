@@ -24,16 +24,16 @@ import {
 import { cardReply, expectCardSeen, shownCard, shownEntry, stageAtRest } from "./stack";
 
 /**
- * INF-5035, the captain's "make sure to add a journey test that would have
- * caught the bug": a merge card that comes back opens with its crewmate's
- * summary of what changed under a label naming the captain's last act on the
- * earlier card (docs/card-authoring.md, "Since the card you saw"). INF-3715
+ * The person's "make sure to add a journey test that would have
+ * caught the bug": a merge card that comes back opens with its helper's
+ * summary of what changed under a label naming the person's last act on the
+ * earlier card (docs/card-authoring.md, "Since the card you saw"). An earlier task
  * built it, but only the older sighting report kept the earlier card, and
  * every window has sent today's report since, so no summary was ever drawn.
  * This journey reaches the summary only through the window's own sighting
- * and the captain's own click.
+ * and the person's own click.
  *
- * Its data is a disposable local project and the scripted crewmate in
+ * Its data is a disposable local project and the scripted helper in
  * `scenarios/returningMergeCard.ts`. Its completion signals are the
  * returning cards' bodies, read in their frames. It shares no sign-in,
  * account or folder with another journey.
@@ -68,7 +68,7 @@ const shownAgain = (page: Page, earlier: string | undefined) =>
     )
     .toBe(true);
 
-test("a merge card that comes back opens with its crewmate's summary under the captain's last act", async () => {
+test("a merge card that comes back opens with its helper's summary under the person's last act", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = scratchDir("heygm-since-seen-");
   const dir = join(userDataDir, "meterlab");
@@ -106,13 +106,13 @@ test("a merge card that comes back opens with its crewmate's summary under the c
     const section = frame.locator("[data-since-seen]");
     let firstOffer: string | undefined;
 
-    await test.step("the captain sees the crewmate's merge card", async () => {
+    await test.step("the person sees the helper's merge card", async () => {
       const input = promptInput(page);
       await input.fill(`${SPAWN_PROMPT_MARKER} meterlab ${RETURNING_MERGE_MARKER}`);
       await input.press("Enter");
       await expect(card).toBeVisible({ timeout: 60_000 });
       await expect(frame.locator("body")).toContainText(why);
-      // A hidden test window has the card in front of the captain once it has the focus.
+      // A hidden test window has the card in front of the person once it has the focus.
       await card.locator("[data-card-title]").click();
       await expectCardSeen(page, RETURNING_MERGE_TITLE);
       firstOffer = await offerOf(page);
@@ -120,7 +120,7 @@ test("a merge card that comes back opens with its crewmate's summary under the c
       await expect(section).toHaveCount(0);
     });
 
-    await test.step("after a reply, the card comes back with the summary under the card the captain saw", async () => {
+    await test.step("after a reply, the card comes back with the summary under the card the person saw", async () => {
       const reply = cardReply(page);
       await reply.field.fill(RETURNING_MERGE_REPLY);
       await reply.send.click();
@@ -136,7 +136,7 @@ test("a merge card that comes back opens with its crewmate's summary under the c
       await regionShot(card, test.info().outputPath("since-seen-after-sighting.png"));
     });
 
-    await test.step("after Not now, the card comes back naming the captain's choice", async () => {
+    await test.step("after Not now, the card comes back naming the person's choice", async () => {
       const seen = await offerOf(page);
       // The card's buttons sit at the foot of its thread, beside the body.
       await shownEntry(page)

@@ -62,7 +62,7 @@ type Chain = Awaited<ReturnType<typeof startChain>>;
 
 /**
  * A disposable GitHub serving a project on batched pull requests, the app
- * launched on it, and the first mate's start of the chain: the first part
+ * launched on it, and the GM's start of the chain: the first part
  * started and the second and third filed behind it.
  */
 async function startChain(prefix: string, paused: boolean) {
@@ -122,7 +122,7 @@ async function startChain(prefix: string, paused: boolean) {
         userDataDir,
         (savedDb) => new RepoRegistry(savedDb, userDataDir).get("repo-meterlab")?.batch,
       );
-    /** The newest version the captain's kept approval of a part covers. */
+    /** The newest version the person's kept approval of a part covers. */
     const approvedAt = (id: string) => {
       const approval = saved(id)?.delivery?.mergeAuthorization;
       return approval ? candidateHead(approval) : undefined;
@@ -211,7 +211,7 @@ function keepCarryFacts(chain: Chain): void {
   );
 }
 
-/** The captain's Resume on the Batches panel, which forms the batch a paused line waits for. */
+/** The person's Resume on the Batches panel, which forms the batch a paused line waits for. */
 async function resumeBatches(page: Chain["page"]): Promise<void> {
   const panel = page.locator('[data-side-panel="batches-panel"]');
   if ((await panel.getAttribute("data-side-panel-collapsed")) !== null)
@@ -236,11 +236,11 @@ async function onChain(prefix: string, section: (chain: Chain) => Promise<void>,
 }
 
 /**
- * INF-5269's plan, part 3, the captain's "Approve and build": a part that
+ * A plan, part 3, the person's "Approve and build": a part that
  * started on the approved version of the part under it follows that part.
  * When the parent changes its work, the part hears once how to replay only its own commits.
  * A verified pure rebase can carry an approved child without that instruction. Under
- * the captain's kept approval, its repair onto that newer version is
+ * the person's kept approval, its repair onto that newer version is
  * accepted with only its own paths compared, and the approval stays. Without
  * an approval, a merge card at a version that does not hold the newer
  * version is refused in the batch line's words, and the card at the
@@ -250,16 +250,16 @@ async function onChain(prefix: string, section: (chain: Chain) => Promise<void>,
  * version waiting in line: one a running batch carries waits for that batch
  * (docs/forge.md, "A repair while its batch runs").
  *
- * Real git supplies the crewmates' commits, rebases and the app's own
+ * Real git supplies the helpers' commits, rebases and the app's own
  * combine and push; a disposable GitHub serves a project on batched pull
  * requests, each pushed branch's passing check and the batch pull requests
  * the app opens, and records each merge, moving the project's default
- * branch as GitHub does. The crewmates' moves are scripted
+ * branch as GitHub does. The helpers' moves are scripted
  * (`scenarios/followBase.ts`); the first part's move starts from the
- * journey's own words in its Crewmate tab, after the journey moves the
+ * journey's own words in its Helper tab, after the journey moves the
  * default branch. One journey: each section needs the one before it.
  * Completion signals are the host's own records: the tasks' recorded
- * bases and approvals, the steers in the crewmates' requests, the merges and
+ * bases and approvals, the steers in the helpers' requests, the merges and
  * the default branch's commits. Requires desktop Electron and local git; no
  * real sign-in or shared pull request.
  */
@@ -443,14 +443,14 @@ test("three approved parts merge without rewriting the child on a pure parent re
 });
 
 /**
- * INF-5269's plan, part 3: a part that started on the approved version of
+ * A plan, part 3: a part that started on the approved version of
  * the part under it is told once when that part closes without merging.
- * The captain drops the first part from its record while its approved
+ * The person drops the first part from its record while its approved
  * change waits in the batch line; the second part, building on that
  * approved version, hears the closed-unmerged steer once, naming the first
  * part and the version it builds on, instead of the closed dependency's
  * steer, and reports. Completion signals are the host's records: the first
- * part's close, the steers in the crewmate's requests and its report.
+ * part's close, the steers in the helper's requests and its report.
  */
 test("a chained part is told once when the part under it closes without merging", async () => {
   test.setTimeout(6 * 60_000);
@@ -470,7 +470,7 @@ test("a chained part is told once when the part under it closes without merging"
     );
     expect(heard(told)).toBe(0);
 
-    // told-closed: the captain drops the first part from its record.
+    // told-closed: the person drops the first part from its record.
     await openRecord(page, saved(first)?.key ?? "", first);
     await recordBarButton(page, "end").click();
     await expect(recordBar(page)).toHaveAttribute("data-record-footer", "confirm");

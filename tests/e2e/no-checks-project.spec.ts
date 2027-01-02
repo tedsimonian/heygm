@@ -29,16 +29,16 @@ import { focusOn, pressKey } from "./windowKeys";
 const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString().trim();
 
 /**
- * INF-2114, the captain's checked improvement: "A project with no checks is
+ * The person's checked improvement: "A project with no checks is
  * a recorded fact: its card offers Merge now, nothing watches for two
- * hours", shown in Settings → Projects as a switch the captain flips by
- * keys, which the captain later moved to sit right below Where changes go.
+ * hours", shown in Settings → Projects as a switch the person flips by
+ * keys, which the person later moved to sit right below Where changes go.
  *
  * A project on GitHub whose pull requests run no checks: a local stand-in
  * GitHub serves the app's real sign-in, forge and merge and lists no check
  * run on any version, and every push lands on a bare repository here. The
- * captain turns Require pull request checks off by keys; a scripted
- * crewmate (`scenarios/githubChange.ts`) then commits, pushes, opens its
+ * person turns Require pull request checks off by keys; a scripted
+ * helper (`scenarios/githubChange.ts`) then commits, pushes, opens its
  * pull request and reads its checks with its own tools. Completion signals
  * are the saved project record, the task's saved reading with no watch,
  * and the one merge the stand-in records at the pushed version.
@@ -98,7 +98,7 @@ test("a project recorded by keys as running no checks shows its merge card at on
       });
 
     // Settings → Projects: Require pull request checks is the next control
-    // after Where changes go, on for a new project, and the captain turns it
+    // after Where changes go, on for a new project, and the person turns it
     // off by keys.
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await openSettingsPlace(page, "games");
@@ -132,7 +132,7 @@ test("a project recorded by keys as running no checks shows its merge card at on
     await pressKey(require, "Escape");
     await page.keyboard.press("Escape");
 
-    // A crewmate's change in the project: its reading lists no check run.
+    // A helper's change in the project: its reading lists no check run.
     const input = promptInput(page);
     await input.fill(`${SPAWN_PROMPT_MARKER} meterlab ${GITHUB_CHANGE_PROMPT_MARKER}`);
     await input.press("Enter");

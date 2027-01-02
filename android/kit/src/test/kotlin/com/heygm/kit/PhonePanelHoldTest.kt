@@ -65,7 +65,7 @@ class PhonePanelHoldTest {
                 Event.Push -> {
                     if (!inReach) return false
                     computer += 1
-                    val push = PhonePanelPush("inf:tasks", JsonPrimitive(computer))
+                    val push = PhonePanelPush("gm:tasks", JsonPrimitive(computer))
                     if (hears) hear(push) else hold.miss(listOf(push), keep = acts)
                 }
                 Event.Reload -> {

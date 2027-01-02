@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { carried, enqueue, toldPractice } from "./line";
 import { freeOf } from "./lineBehind";
 
-// Intent: INF-17171, the captain's answer on INF-17152's card, "Behind every change that fits".
+// Intent: The person's answer on an earlier task's card, "Behind every change that fits".
 // As two rules: a change that comes back from a rebuild goes behind every change then waiting, but
 // those that wait for it, and reorders none of them that neither came back rebuilt nor was built on
 // one that did, while one that joins later goes behind it in turn; and it never waits in a loop, so
@@ -45,13 +45,13 @@ function changeAt(index: number, link: Link, at: number, admitted: number): Batc
   const head = `${index + 1}`.repeat(40);
   return {
     taskId: id(index),
-    branch: `fm/${id(index)}`,
+    branch: `heygm/${id(index)}`,
     head,
     title: `feat: ${id(index)}`,
     body: "",
     at,
     admitted,
-    ...(link.kind === "after" ? { after: id(link.on), base: `fm/${id(link.on)}` } : {}),
+    ...(link.kind === "after" ? { after: id(link.on), base: `heygm/${id(link.on)}` } : {}),
     ...(link.kind === "over"
       ? {
           onBatch: {
@@ -111,7 +111,7 @@ it("puts a change that comes back behind every change then waiting, and never in
           };
           const comeback = enqueue(toldPractice(record, told, target, 1).record, returned);
           const after = carried(comeback).map(({ taskId }) => taskId);
-          const later = { ...told, taskId: "t-later", branch: "fm/t-later", at: 2_000 };
+          const later = { ...told, taskId: "t-later", branch: "heygm/t-later", at: 2_000 };
           const grown = carried(enqueue(comeback, { ...later, admitted: 2_000 }));
           checked += 1;
           const place = after.indexOf(told.taskId);

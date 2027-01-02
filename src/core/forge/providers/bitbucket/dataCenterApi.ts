@@ -17,14 +17,14 @@ import { dataCenterProjectKey } from "./dataCenterProjects";
  * read reaches whatever the token may read (no read list). A write under
  * the task's own repository,
  * `/rest/{api}/{version}/projects/{KEY}/repos/{slug}/...`, goes at once;
- * any other waits on the captain's click. A person's own project is
+ * any other waits on the person's click. A person's own project is
  * `/projects/~{user slug}` or `/users/{user slug}`. No write deletes the repository
  * itself. The server names a page's size `limit` and its place `start`,
  * and the next page's place sits in the answer's `nextPageStart`.
  */
 
 const SCOPE =
-  // i18n-exempt: served to the crewmate in the gateway's answer
+  // i18n-exempt: served to the helper in the gateway's answer
   "A path is the part after the server's address, starting with /rest/. A read reaches whatever the token may read through the REST API; a write to this task's own repository goes at once, and any other waits on the user's click.";
 
 /** A repository's path as the served words write it. */
@@ -66,7 +66,7 @@ export function parseDataCenterApiRequest(
     pageParam: DATA_CENTER_PAGE_PARAM,
   });
   if (segments[0] !== "rest" || !segments[1] || !segments[2]) {
-    // i18n-exempt: served to the crewmate in the gateway's answer
+    // i18n-exempt: served to the helper in the gateway's answer
     refuse(`Give a REST path such as /rest/api/latest/... ${SCOPE}`);
   }
   const [, module = "", version = "", root = "", owner = "", repos = "", slug = "", ...under] =
@@ -76,7 +76,7 @@ export function parseDataCenterApiRequest(
   const placeholder =
     inRepository && standsForOwnProject([owner, slug], REPOSITORY_PATH, project !== null);
   if (write && verb === "DELETE" && inRepository && under.every((part) => part === "")) {
-    // i18n-exempt: served to the crewmate in the gateway's answer
+    // i18n-exempt: served to the helper in the gateway's answer
     refuse("Deleting the repository itself is not available.");
   }
   const key = project ? dataCenterProjectKey(project.owner) : "";

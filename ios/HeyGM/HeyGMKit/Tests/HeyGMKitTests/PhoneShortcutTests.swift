@@ -2,8 +2,8 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-7418, piece 2 of INF-7404's approved plan: what Check what's waiting says, read from the widget's record of the
-/// board the desktop records for the project filter (PhoneProjectFocus.generated.json), and what Message your first mate
+/// Piece 2 of an approved plan: what Check what's waiting says, read from the widget's record of the
+/// board the desktop records for the project filter (PhoneProjectFocus.generated.json), and what Message your GM
 /// says for each way a send ends. The record's own counts and rows are `PhoneGlanceTests`'s.
 struct PhoneShortcutTests {
     private struct Fixture: Decodable {
@@ -30,7 +30,7 @@ struct PhoneShortcutTests {
         let now = Date(timeIntervalSince1970: 1_793_984_400)
         let pills = try fixture().pills
         let said = PhoneShortcut.said(try record(at: now), live: true, now: now)
-        let cards = PhoneFormats.list(["Answer the harbour master", "Relight the lamp", "First mate's note", "Ring the bell", "3 more cards"])
+        let cards = PhoneFormats.list(["Answer the harbour master", "Relight the lamp", "GM's note", "Ring the bell", "3 more cards"])
         #expect(said == "\(pills.waiting) tasks wait on you on Studio. Waiting: \(cards). \(pills.working) tasks are working.")
     }
 

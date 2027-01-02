@@ -31,20 +31,20 @@ import {
   seatBoxesFlushed,
 } from "../../../tests/helpers/claudeSeatHarness";
 import { codingSpec } from "../../../tests/helpers/codingSession";
-import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
-import { firstmateTools } from "../../../tests/helpers/firstmateTools";
+import { gmTools } from "../../../tests/helpers/gmTools";
+import { helperToolDelegate } from "../../../tests/helpers/helperToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { readPagedTaskQuery } from "../../../tests/helpers/taskQueryText";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
+import { helperSessionSpec } from "../orchestrator/studioSession";
 import { appPathsFor } from "../paths";
 import { createAppTools } from "../pi/appTools";
 import { EMIT_CARD_TOOL, EMIT_CARD_TOOL_DESCRIPTION } from "../pi/cardTool";
-import { FOLLOWUP_AFTER_MERGE_RULE } from "../pi/crewmateTaskTools";
+import { FOLLOWUP_AFTER_MERGE_RULE } from "../pi/helperTaskTools";
 import { createTasksQueryTool, parseTasksFieldPage, parseTasksQueryText } from "../pi/taskTools";
 import { piToolOf } from "../pi/toolSpec";
 import { CLAUDE_TOOL_DESCRIPTION_CAP } from "../prompts/cardContract";
 import { LOCAL_MACHINE_ID } from "../session/session";
-import { type BoundTool, bindTool, FIRSTMATE_TOOLS } from "../session/tools";
+import { type BoundTool, bindTool, GM_TOOLS } from "../session/tools";
 import {
   CLAUDE_SEAT_TOOL_PREFIX,
   CLAUDE_SEAT_TOOL_SERVER,
@@ -58,10 +58,7 @@ import {
   stageClaudeToolsPlugin,
 } from "./claudeClientTools";
 import { CLAUDE_MODEL_PROVIDER, MessageQueue, userMessage } from "./claudeQueryCore";
-import {
-  CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS,
-  claudeSessionOptions,
-} from "./claudeSessionOptions";
+import { CLAUDE_GM_TOOL_RESULT_CHARACTERS, claudeSessionOptions } from "./claudeSessionOptions";
 import { resetStoreLeasesForTest } from "./claudeStoreLease";
 import { claudeToolOf, claudeToolServer, claudeToolsOf, zodShapeOf } from "./claudeTaskTools";
 import { locateClaudeTranscriptAsync } from "./claudeTranscript";
@@ -73,14 +70,14 @@ import { createClaudeSessionFactory } from "./session";
  * The visual-density audit (`fm3000-card-visual-density-audit-s1`, section
  * 4.3a and appendix A) found the vendored client truncating a tool
  * description at 2,048 characters and dropping every nested parameter
- * description - so from contract v2.0 to v3.5 a Claude crewmate received
+ * description - so from contract v2.0 to v3.5 a Claude helper received
  * 2,061 of the card contract's 5,283 characters and rebuilt the rest from
  * refusals. It cost behaviour, not just bytes: on the completion rules those
- * crewmates never saw, compliance ran 50-75% against 100% for the Pi
+ * helpers never saw, compliance ran 50-75% against 100% for the Pi
  * families. Nothing in the repository guarded it, which is why it lasted.
  * The nested loss was not the client's: the SDK's own tool server wrote each
  * schema with the older zod it bundles, which also dropped every limit, and
- * the app serves its own since INF-744 (`claudeToolServer`).
+ * the app serves its own since an earlier task (`claudeToolServer`).
  *
  * Two guards, in the order they are worth having:
  *
@@ -91,42 +88,42 @@ import { createClaudeSessionFactory } from "./session";
  *    a dummy key and a throwaway HOME. No credential is read, no sign-in is
  *    started, nothing is billed. This one caught a second loss the audit had
  *    not found on its first run: the client transliterates non-ASCII in a
- *    description (`close_card` said `card-fm-...` with an ellipsis and the
+ *    description (`close_card` said `card-gm-...` with an ellipsis and the
  *    model was served three periods), so app tool text stays ASCII. It
- *    runs for a crewmate's server and for the Firstmate's set (contract
+ *    runs for a helper's server and for the GM's set (contract
  *    v4.13), where every rule the source declares must arrive: a Claude
  *    seat reads what a Pi seat reads.
- * 3. What the client adds to the Firstmate seat on its own, beside what the
+ * 3. What the client adds to the GM seat on its own, beside what the
  *    app serves: every attachment type the client records for a seat's
  *    session is one docs/claude-client.md accepts, so a client that starts
- *    injecting a new one fails here instead of reaching the Firstmate
+ *    injecting a new one fails here instead of reaching the GM
  *    unseen.
  */
 
 /**
- * A Claude crewmate's tools as its preset binds them, with every optional
+ * A Claude helper's tools as its preset binds them, with every optional
  * callback present, so the census sees them all.
  */
 function censusTools(cwd: string): readonly BoundTool[] {
-  return crewmateSessionSpec(
+  return helperSessionSpec(
     appPathsFor(cwd),
-    { ...crewmateToolDelegate(), machineId: LOCAL_MACHINE_ID, cwd },
+    { ...helperToolDelegate(), machineId: LOCAL_MACHINE_ID, cwd },
     { backend: "claude", accountId: "acct_census" },
   ).tools;
 }
 
 /**
  * Every app-owned description, by the name it is served under: the
- * Firstmate's whole set as the live agent serves it (all 27, through the
- * same generator a Claude seat uses), the crewmate's emit_card, and every
- * tool a Claude crewmate is served.
+ * GM's whole set as the live agent serves it (all 27, through the
+ * same generator a Claude seat uses), the helper's emit_card, and every
+ * tool a Claude helper is served.
  */
 async function appToolDescriptions(): Promise<Map<string, string>> {
   const descriptions = new Map<string, string>([
     ["emit_card (helper)", EMIT_CARD_TOOL_DESCRIPTION],
   ]);
-  for (const tool of claudeToolsOf(await firstmateTools())) {
-    descriptions.set(`${tool.name} (firstmate)`, tool.description);
+  for (const tool of claudeToolsOf(await gmTools())) {
+    descriptions.set(`${tool.name} (gm)`, tool.description);
   }
   for (const tool of claudeToolsOf(censusTools(tmpdir()))) {
     descriptions.set(`${tool.name} (helper, claude)`, tool.description);
@@ -134,11 +131,11 @@ async function appToolDescriptions(): Promise<Map<string, string>> {
   return descriptions;
 }
 
-// INF-968, re-typed by INF-2744: a saved-story merge card reaches the home
+// Re-typed by an earlier task: a saved-story merge card reaches the home
 // the same way through both session backends, which alone knows the task's
 // autonomy, and neither accepts content that competes with the saved story.
-// INF-3060: a copy of the story's risk or required actions goes to the home,
-// which holds it against the story (crewmateCards.storyNote.test.ts).
+// A copy of the story's risk or required actions goes to the home,
+// which holds it against the story (helperCards.storyNote.test.ts).
 it.each(["Pi", "Claude"] as const)(
   "forwards saved-story merge cards and copies of their risk or required actions through %s, refusing competing content",
   async (backend) => {
@@ -200,7 +197,7 @@ it("Claude carries the catalog value intact to the strict action validator", asy
       calls.push([channel, args]);
       return true as never;
     },
-    actor: () => ({ kind: "firstmate", wake: "captain" }),
+    actor: () => ({ kind: "gm", wake: "person" }),
   });
   const change = tools.find((tool) => tool.name === "app_change");
   if (!change) throw new Error("Missing app_change");
@@ -211,7 +208,7 @@ it("Claude carries the catalog value intact to the strict action validator", asy
     evidence: "off",
   });
   await change.run(accepted);
-  expect(calls).toContainEqual(["inf:settings:notifications:set", [false]]);
+  expect(calls).toContainEqual(["gm:settings:notifications:set", [false]]);
   calls.length = 0;
   const rejected = schema.parse({
     action: "notifications",
@@ -222,7 +219,7 @@ it("Claude carries the catalog value intact to the strict action validator", asy
   expect(calls).toEqual([]);
 });
 
-// INF-5326's piece 3: a named read's args are one object, and a Claude seat
+// A named read's args are one object, and a Claude seat
 // must hand a nested schedule on unchanged to the request Settings asks.
 it("Claude carries a named read's nested args intact to its request", async () => {
   const calls: unknown[] = [];
@@ -231,7 +228,7 @@ it("Claude carries a named read's nested args intact to its request", async () =
       calls.push([channel, args]);
       return { dates: [] } as never;
     },
-    actor: () => ({ kind: "firstmate", wake: "captain" }),
+    actor: () => ({ kind: "gm", wake: "person" }),
   }).find((tool) => tool.name === "app_state");
   if (!state) throw new Error("Missing app_state");
   const spec = {
@@ -248,12 +245,12 @@ it("Claude carries a named read's nested args intact to its request", async () =
     read: "automation.preview",
     value: { dates: [] },
   });
-  expect(calls).toEqual([["inf:automation:preview", [spec]]]);
+  expect(calls).toEqual([["gm:automation:preview", [spec]]]);
 });
 
-// INF-799 piece 1: a step's result shape is a whole JSON Schema, served as a
+// A step's result shape is a whole JSON Schema, served as a
 // bare object parameter, and a Claude seat must hand it on unchanged.
-it("Claude carries a declared result shape whole through create_task and spawn_crewmate", async () => {
+it("Claude carries a declared result shape whole through create_task and spawn_helper", async () => {
   const findings = {
     type: "object",
     required: ["files", "summary"],
@@ -262,8 +259,8 @@ it("Claude carries a declared result shape whole through create_task and spawn_c
       summary: { type: "string" },
     },
   };
-  const tools = await firstmateTools();
-  for (const name of ["create_task", "spawn_crewmate", "update_task"]) {
+  const tools = await gmTools();
+  for (const name of ["create_task", "spawn_helper", "update_task"]) {
     const tool = tools.find((candidate) => candidate.name === name);
     if (!tool) throw new Error(`Missing ${name}`);
     const shape = zodShapeOf(tool.parameters as Parameters<typeof zodShapeOf>[0]);
@@ -275,9 +272,9 @@ describe("the app's tool descriptions fit the Claude transport", () => {
   it("keeps every app-owned description under the client's 2,048-character cap", async () => {
     const descriptions = await appToolDescriptions();
     expect(
-      [...descriptions.keys()].filter((name) => name.endsWith("(firstmate)")),
+      [...descriptions.keys()].filter((name) => name.endsWith("(gm)")),
       "the census covers the GM's whole tool set",
-    ).toHaveLength(FIRSTMATE_TOOLS.length);
+    ).toHaveLength(GM_TOOLS.length);
     const over = [...descriptions]
       .filter(([, description]) => description.length >= CLAUDE_TOOL_DESCRIPTION_CAP)
       .map(([name, description]) => `${name}: ${description.length} chars`);
@@ -410,7 +407,7 @@ async function captureServedTools(
 }
 
 describe("what the Claude client serves equals the source", () => {
-  it("sends every crewmate tool's description verbatim, with its top-level parameter descriptions", {
+  it("sends every helper tool's description verbatim, with its top-level parameter descriptions", {
     timeout: 180_000,
   }, async () => {
     const cwd = scratchDir("heygm-tool-surface-");
@@ -432,7 +429,7 @@ describe("what the Claude client serves equals the source", () => {
       );
     }
 
-    // INF-125: exact effect consent must reach Claude, including the top-level parameter help.
+    // Exact effect consent must reach Claude, including the top-level parameter help.
     const write = ours.find((tool) => tool.name === `${CLAUDE_SEAT_TOOL_PREFIX}github_write`);
     const writeSource = tools.find((tool) => tool.name === "github_write");
     const effectHelp = (writeSource?.parameters as Schema | undefined)?.properties?.validationEffect
@@ -440,7 +437,7 @@ describe("what the Claude client serves equals the source", () => {
     expect(effectHelp).toBeTruthy();
     expect(write?.input_schema?.properties?.validationEffect?.description).toBe(effectHelp);
     console.info(
-      "INF-125 captured Claude forge consent",
+      "HGM-125 captured Claude forge consent",
       JSON.stringify({
         description: write?.description,
         descriptionLength: write?.description?.length,
@@ -448,7 +445,7 @@ describe("what the Claude client serves equals the source", () => {
       }),
     );
 
-    // INF-733: the change story's relationships, which no schema can say,
+    // The change story's relationships, which no schema can say,
     // reach Claude whole in the story's own description before it is sent.
     const prepare = ours.find((tool) => tool.name === `${CLAUDE_SEAT_TOOL_PREFIX}prepare_change`);
     const storySource = tools.find((tool) => tool.name === "prepare_change");
@@ -456,14 +453,14 @@ describe("what the Claude client serves equals the source", () => {
       ?.description;
     expect(storyHelp).toBeTruthy();
     expect(prepare?.input_schema?.properties?.story?.description).toBe(storyHelp);
-    // INF-2142's approved plan: the story's own help says who reads it and
+    // An approved plan: the story's own help says who reads it and
     // what publishable declares, on Claude as on Pi.
     expect(storyHelp).toContain("write for a stranger");
     expect(storyHelp).toContain(
       "publishable true declares you read it whole once as that stranger and it holds nothing personal or local",
     );
 
-    // INF-744: each tool's schema arrives as the source declares it, so every
+    // Each tool's schema arrives as the source declares it, so every
     // limit on it - an integer, a minimum or maximum, a pattern, an item
     // count, a length - reaches Claude before a call, as it reaches Pi.
     for (const tool of tools) {
@@ -477,7 +474,7 @@ describe("what the Claude client serves equals the source", () => {
 
     // `emit_card` is the only app tool with nested parameters, and the
     // audit found only its top-level descriptions surviving. Whatever a
-    // Claude crewmate must know lives in the description or in one of
+    // Claude helper must know lives in the description or in one of
     // these; since v4.59 no nested parameter is described at all.
     const emitCard = ours.find((tool) => tool.name === `${CLAUDE_SEAT_TOOL_PREFIX}emit_card`);
     expect(emitCard?.description).toContain(
@@ -490,10 +487,10 @@ describe("what the Claude client serves equals the source", () => {
     for (const name of ["title", "body", "body_file", "id", "actions"]) {
       expect(properties[name]?.description, `emit_card.${name} lost its description`).toBeTruthy();
     }
-    // FI3-249: a crewmate declares its completion decision's merge without
+    // A helper declares its completion decision's merge without
     // a label, as it is told, so the client must not ask it for one.
     expect(properties.actions?.items?.required).toEqual(["id"]);
-    // Contract 4.22: a Claude crewmate reads that a pick in the body sends
+    // Contract 4.22: a Claude helper reads that a pick in the body sends
     // nothing - the footer click carries the body's named fields.
     expect(emitCard?.description).toContain(
       "A footer button is the one send and carries every named field in the body",
@@ -526,7 +523,7 @@ function nestedFields(schema: Schema | undefined): string[] {
 /**
  * Where each nested emit_card field's rule is said. Since contract v4.59 a
  * nested field carries no description on any runtime - a Claude seat was
- * served none until INF-744, and the copy a Pi seat read repeated the served
+ * served none until an earlier task, and the copy a Pi seat read repeated the served
  * text - so each rule lives in its top-level parameter's description, such
  * as `actions` or `asks_again`, or in the tool's own (`CARD_MECHANICS`).
  * Keyed by the nested path: a new nested field fails
@@ -560,7 +557,7 @@ const EMIT_CARD_NESTED_CARRIERS: Record<string, string> = {
     "An action's effect is what the host does on the click; with no effect the click returns to you as a message.",
   "actions[].danger": "danger true renders a destructive choice",
   "actions[].declines": "declines true marks your own way to say no to every choice",
-  // INF-3846 piece 3: a choice the captain puts off until a task closes, a time, an event or their word.
+  // A choice the person puts off until a task closes, a time, an event or their word.
   "actions[].until": "until on an action with no effect offers Not until",
   "actions[].until.task":
     "kind close with task (a task key; back when that task closes, merged or not)",
@@ -595,14 +592,14 @@ const EMIT_CARD_NESTED_CARRIERS: Record<string, string> = {
     "section and item with target settings open one Settings row with its control ringed",
 };
 
-describe("what the Claude client serves the Firstmate equals the source (contract v4.13)", () => {
+describe("what the Claude client serves the GM equals the source (contract v4.13)", () => {
   it("carries every rule the source declares, so a Claude seat reads what a Pi seat reads", {
     timeout: 180_000,
   }, async () => {
-    const cwd = scratchDir("heygm-firstmate-surface-");
-    const tools: BoundTool[] = await firstmateTools();
-    // The Firstmate's tools on the one in-process server every Claude
-    // session serves its tools on, a crewmate's included.
+    const cwd = scratchDir("heygm-gm-surface-");
+    const tools: BoundTool[] = await gmTools();
+    // The GM's tools on the one in-process server every Claude
+    // session serves its tools on, a helper's included.
     const served = await captureServedTools(cwd, claudeToolServer(tools));
     const ours = new Map(
       served
@@ -620,7 +617,7 @@ describe("what the Claude client serves the Firstmate equals the source (contrac
       expect(arrived?.description, `${tool.name} arrived truncated or rewritten`).toBe(
         tool.description,
       );
-      // INF-744: and its schema as declared, every limit on it included.
+      // And its schema as declared, every limit on it included.
       expect(arrived?.input_schema, `${tool.name} arrived with its schema rewritten`).toEqual(
         asJson(tool.parameters),
       );
@@ -660,7 +657,7 @@ describe("what the Claude client serves the Firstmate equals the source (contrac
 });
 
 /**
- * Every attachment type the client may add to the Firstmate seat's session,
+ * Every attachment type the client may add to the GM seat's session,
  * each one accepted in docs/claude-client.md ("What the client adds to the
  * seat"). Measured on the installed 2.1.283 with the seat's switch
  * (`CLAUDE_SEAT_ENV`); the SDK's co-released 2.1.234 records none of them.
@@ -695,9 +692,9 @@ const SEAT_ENVIRONMENT_FIELDS = [
 const SEAT_SESSION_CONTEXT_FIELDS = ["userEmail"];
 
 /** A made-up address, never the person's: it proves where an email would go. */
-const BOXED_EMAIL = "captain@example.invalid";
+const BOXED_EMAIL = "person@example.invalid";
 
-describe("what the Claude client adds to the Firstmate seat", () => {
+describe("what the Claude client adds to the GM seat", () => {
   afterEach(async () => {
     resetStoreLeasesForTest();
     await seatBoxesFlushed();
@@ -718,18 +715,18 @@ describe("what the Claude client adds to the Firstmate seat", () => {
         join(b.configDir, ".claude.json"),
         JSON.stringify({ oauthAccount: { emailAddress: BOXED_EMAIL } }),
       );
-      const tools = await firstmateTools();
+      const tools = await gmTools();
       // Eight tool calls without a word before the answer: past the point
       // the installed client tells a quiet turn "the user hasn't heard from you".
       let quietCalls = 8;
       api.answer((request, res) => {
         if (quietCalls === 0) return answerText(request, res, "Aye.");
         quietCalls -= 1;
-        return answerTool(request, res, "crew_status", {});
+        return answerTool(request, res, "studio_status", {});
       });
       const session = await b.factory({
         cwd: b.cwd,
-        sessionsDir: join(b.home, "firstmate", "sessions"),
+        sessionsDir: join(b.home, "gm", "sessions"),
         binding: { backend: "claude", accountId: "acct_census" },
         model: { provider: "anthropic-claude", id: "claude-opus-5-5" },
         tools,
@@ -780,7 +777,7 @@ describe("what the Claude client adds to the Firstmate seat", () => {
   });
 });
 
-// INF-113: a complete keyed plan must reach the model through the installed client's own cap.
+// A complete keyed plan must reach the model through the installed client's own cap.
 describe("the accepted plan through the real Claude client", () => {
   afterEach(async () => {
     resetStoreLeasesForTest();
@@ -789,7 +786,7 @@ describe("the accepted plan through the real Claude client", () => {
   it.each([
     { name: acceptedPlanCase.id, test: acceptedPlanCase, key: "PLAN" },
     { name: largeDesignCase.id, test: largeDesignCase, key: "PLAN" },
-    { name: "captured INF-91", test: acceptedPlanCase, key: "182c1d82" },
+    { name: "captured HGM-91", test: acceptedPlanCase, key: "182c1d82" },
   ])(
     "serves the complete native tasks result for $name without oversized-result substitution",
     {
@@ -803,9 +800,9 @@ describe("the accepted plan through the real Claude client", () => {
         const box = claudeSeatBox(api, resolveClaudeExecutable() ?? sdkBundledClaudeClient());
         const captured =
           key === "182c1d82"
-            ? JSON.parse(readFileSync("tests/fixtures/accepted-plan/inf91.json", "utf8"))
+            ? JSON.parse(readFileSync("tests/fixtures/accepted-plan/hgm91.json", "utf8"))
             : undefined;
-        // INF-1306: a paged field request reaches the native query owner too.
+        // A paged field request reaches the native query owner too.
         // Derive that field from the request issued below; keep the exact shape assertion.
         let requestedField: string | undefined;
         const capturedRead = captured
@@ -860,7 +857,7 @@ describe("the accepted plan through the real Claude client", () => {
         });
         const session = await box.factory({
           cwd: box.cwd,
-          sessionsDir: join(box.home, "firstmate", "sessions"),
+          sessionsDir: join(box.home, "gm", "sessions"),
           binding: { backend: "claude", accountId: "acct_fixture" },
           model,
           tools,
@@ -892,8 +889,8 @@ describe("the accepted plan through the real Claude client", () => {
             scorePlanRead(test, [{ ...reads[0]!, servedText: "truncated" }], native),
           ).not.toEqual([]);
           expect(scorePlanRead(test, reads, [])).not.toEqual([]);
-          // INF-8684 fix 3: the report and offer must be read whole, as words or markup;
-          // an offer whose words the overview keeps (INF-8711) needs no further read.
+          // The report and offer must be read whole, as words or markup;
+          // an offer whose words the overview keeps needs no further read.
           const spec = ["outcome", "reports", "card", "card_words"];
           const named = parseTasksQueryText(served[0]!).omitted.map(({ field }) => field);
           if (named.some((field) => field === "outcome" || field === "card_words")) {
@@ -912,48 +909,48 @@ describe("the accepted plan through the real Claude client", () => {
   );
 });
 
-// INF-451: past its 50,000-character default the client saves a tool result to a file and
+// Past its 50,000-character default the client saves a tool result to a file and
 // serves a preview, which the seat has no tool to open. Every result in the seat's band
 // must reach the model whole.
-describe("a first mate tool result past the client's default band", () => {
+describe("a GM tool result past the client's default band", () => {
   afterEach(async () => {
     resetStoreLeasesForTest();
     await seatBoxesFlushed();
   });
-  // The captured INF-91 row as one read would serve it whole, before the tasks tool pages it.
+  // The captured an earlier task row as one read would serve it whole, before the tasks tool pages it.
   const record = JSON.stringify(
-    JSON.parse(readFileSync("tests/fixtures/accepted-plan/inf91.json", "utf8")),
+    JSON.parse(readFileSync("tests/fixtures/accepted-plan/hgm91.json", "utf8")),
     null,
     2,
   );
   it.each([
-    { name: "the captured INF-91 row", text: record },
+    { name: "the captured HGM-91 row", text: record },
     {
       name: "that record filling the seat's band to its last character",
-      text: record.repeat(2).slice(0, CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS),
+      text: record.repeat(2).slice(0, CLAUDE_GM_TOOL_RESULT_CHARACTERS),
     },
   ])("reaches the model whole: $name", { timeout: 180_000 }, async ({ text }) => {
     expect(text.length).toBeGreaterThan(CLAUDE_MCP_UNCONDITIONAL_TEXT_CHARACTERS);
-    expect(text.length).toBeLessThanOrEqual(CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS);
+    expect(text.length).toBeLessThanOrEqual(CLAUDE_GM_TOOL_RESULT_CHARACTERS);
     const api = await startStubApi();
     try {
       const box = claudeSeatBox(api, resolveClaudeExecutable() ?? sdkBundledClaudeClient());
-      const tools = (await firstmateTools()).map((tool) =>
+      const tools = (await gmTools()).map((tool) =>
         tool.name === "tasks" ? { ...tool, run: async () => ({ text }) } : tool,
       );
       api.answer((request, res) =>
         answersTool(request)
           ? answerText(request, res, "Read it.")
-          : answerTool(request, res, "tasks", { key: "INF-91" }),
+          : answerTool(request, res, "tasks", { key: "HGM-91" }),
       );
       const session = await box.factory({
         cwd: box.cwd,
-        sessionsDir: join(box.home, "firstmate", "sessions"),
+        sessionsDir: join(box.home, "gm", "sessions"),
         binding: { backend: "claude", accountId: "acct_fixture" },
         model: { provider: "anthropic-claude", id: "claude-opus-5-5" },
         tools,
       });
-      await session.prompt("Read INF-91.");
+      await session.prompt("Read HGM-91.");
       session.dispose();
       await session.closed();
       expect(api.requests).toHaveLength(2);
@@ -1024,11 +1021,11 @@ function listedSkills(request: StubRequest): string[] {
   return names;
 }
 
-// INF-9559 piece A, the captain's answers: a Claude crewmate passes the client
+// The person's answers: a Claude helper passes the client
 // SDK's `skills` option as a kept list — every staged project, personal,
 // plugin and runbook skill plus `dataviz` and `claude-api` — so every other
 // bundled client skill, and any new one, stays off.
-describe("which client skills a Claude crewmate is sent", () => {
+describe("which client skills a Claude helper is sent", () => {
   it("lists only staged project, personal, plugin and runbook skills plus the kept bundled skills", {
     timeout: 180_000,
   }, async () => {
@@ -1107,7 +1104,7 @@ describe("which client skills a Claude crewmate is sent", () => {
         "acme-tools:acme-tools",
         "runbooks:careful-check",
       ];
-      console.info("INF-9559 client skills", JSON.stringify({ client, listed }));
+      console.info("HGM-9559 client skills", JSON.stringify({ client, listed }));
       expect(new Set(listed)).toEqual(new Set([...expectedStaged, ...CLAUDE_KEPT_BUNDLED_SKILLS]));
     } finally {
       vi.unstubAllEnvs();
@@ -1116,15 +1113,15 @@ describe("which client skills a Claude crewmate is sent", () => {
   });
 });
 
-// INF-4201, the captain's answers: a Claude crewmate is sent only the kept
+// The person's answers: a Claude helper is sent only the kept
 // client tools whole and every other client tool by name only, loaded when it
 // searches for one. The installed client answers the app's tools plugin's
 // `tool.describe`; the SDK's own copy (2.1.234) has no such event, nor
 // ToolSearch, and sends its tools whole, which a session on it must survive.
-// The four tools a crewmate loses are served only to a signed-in client, so
+// The four tools a helper loses are served only to a signed-in client, so
 // no hermetic run can show them gone (`claudeClientTools.test.ts` holds the
 // option that removes them).
-describe("which client tools a Claude crewmate is sent", () => {
+describe("which client tools a Claude helper is sent", () => {
   it("sends the kept client tools and the app's whole, and the rest by name only", {
     timeout: 180_000,
   }, async () => {
@@ -1184,7 +1181,7 @@ describe("which client tools a Claude crewmate is sent", () => {
       const [opening, next] = api.requests;
       const tools = (opening?.body.tools ?? []) as ServedTool[];
       console.info(
-        "INF-4201 client tools",
+        "HGM-4201 client tools",
         JSON.stringify({
           client,
           tools: tools.map((tool) => `${tool.name}${tool.defer_loading ? " (by name)" : ""}`),

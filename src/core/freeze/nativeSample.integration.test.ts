@@ -53,7 +53,7 @@ function expectWaitOnProgram(native: NonNullable<FreezeIncident["native"]>): voi
   expect(native.frames.at(-1)).toMatchObject({ name: "start", library: "dyld" });
 }
 
-// INF-16244: "When a core main-thread stall passes a few seconds with no
+// "When a core main-thread stall passes a few seconds with no
 // JavaScript frame captured, the freeze recorder keeps a native stack sample
 // of the main thread beside the stall, so a wait outside JavaScript names its
 // native frames."
@@ -69,7 +69,7 @@ describe.runIf(process.platform === "darwin")("a real stall's native sample", ()
     expectWaitOnProgram(native);
   }, 90_000);
 
-  // INF-17252: one of the longest waits with no call path came while a write
+  // One of the longest waits with no call path came while a write
   // of the record was stuck too. A pipe nobody reads holds that write here
   // until the sampler has come and gone. The write then moves the pipe onto
   // the record, so the program waits for the next one to replace it.

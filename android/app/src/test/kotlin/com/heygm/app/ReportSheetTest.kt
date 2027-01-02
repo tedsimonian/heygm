@@ -43,11 +43,11 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class ReportSheetTest : PhoneScreenFixture() {
-    /** The shown card's Report: the fixture's chart card, which the first mate wrote, comes first. */
+    /** The shown card's Report: the fixture's chart card, which the GM wrote, comes first. */
     private val chartReport = hasTestTag("card-report") and hasAnyAncestor(hasTestTag("card-c-chart"))
 
     /**
-     * INF-14415, the captain's choice "Privately to HeyGM contributors, typed facts only, no words" (docs/sharing.md, "A
+     * The person's choice "Privately to HeyGM contributors, typed facts only, no words" (docs/sharing.md, "A
      * report of a model's words"): a card a model wrote has Report beside its size. The sheet lists what would go, with the
      * kind of model the computer names (the chart card's chip names a Codex model); Send waits for a reason; once sent,
      * Send goes, the sheet says so and points to /feedback, and the head's Cancel reads Done, the sheet's one Done. The send names the card, the reason picked and
@@ -55,7 +55,7 @@ class ReportSheetTest : PhoneScreenFixture() {
      */
     @Test fun aModelsCardOffersReportWhoseSendCarriesThePickedReason() {
         val computer = StandInComputer(mapOf(
-            PhoneRequest.`reportPreview`.raw to PhoneJson.parse("""{"place":"card","writer":"firstmate","model":{"kind":"named","name":"Codex"},"sends":"yes"}"""),
+            PhoneRequest.`reportPreview`.raw to PhoneJson.parse("""{"place":"card","writer":"gm","model":{"kind":"named","name":"Codex"},"sends":"yes"}"""),
             PhoneRequest.`report`.raw to PhoneJson.parse("""{"outcome":"sent"}"""),
         ))
         inReach(computer, changes = listOf(PhoneContract.outputReport))
@@ -64,7 +64,7 @@ class ReportSheetTest : PhoneScreenFixture() {
         compose.onNode(chartReport).performClick()
         val model = PhoneMessages.`phoneReportFactModel`(`model` = "Codex")
         until { computer.answer(); compose.onAllNodesWithText(model).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText(PhoneMessages.`phoneReportFactFirstmate`()).assertExists()
+        compose.onNodeWithText(PhoneMessages.`phoneReportFactGm`()).assertExists()
         compose.onNodeWithTag("report-send").assertIsNotEnabled()
         compose.onNodeWithTag("report-reason-violent").performClick().assertIsSelected()
         compose.onNodeWithTag("report-send").assertIsEnabled()
@@ -97,10 +97,10 @@ class ReportSheetTest : PhoneScreenFixture() {
     }
 
     /**
-     * The first mate's reply on the strip is reported from its menu: a long press opens it, and so does the context-menu
+     * The GM's reply on the strip is reported from its menu: a long press opens it, and so does the context-menu
      * key once the round has focus. The sheet reports the reply by its place.
      */
-    @Test fun theFirstMatesReplyOffersReportFromALongPressAndTheContextMenuKey() {
+    @Test fun theGmsReplyOffersReportFromALongPressAndTheContextMenuKey() {
         val computer = StandInComputer(mapOf(PhoneRequest.`lastTurn`.raw to conversation["lastTurn"]!!))
         inReach(computer, cards = JsonArray(emptyList()), changes = listOf(PhoneContract.outputReport))
         until { showing("last-turn-reply") }
@@ -109,7 +109,7 @@ class ReportSheetTest : PhoneScreenFixture() {
         compose.onNodeWithTag("last-turn-reply-report").assertTextContains(PhoneMessages.`phoneReportReply`()).performClick()
         until { showing("report-sheet") }
         compose.onNodeWithText(PhoneMessages.`phoneReportFactReply`()).assertExists()
-        compose.onNodeWithText(PhoneMessages.`phoneReportFactFirstmate`()).assertExists()
+        compose.onNodeWithText(PhoneMessages.`phoneReportFactGm`()).assertExists()
         compose.onNodeWithTag("viewer-done").assertTextEquals(PhoneMessages.`phoneCommonCancel`()).performClick()
         until { !showing("report-sheet") }
 

@@ -1,7 +1,7 @@
 import { totalmem } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { openDatabase } from "../../src/core/storage/db";
 import { migrateAlwaysRoute } from "../../src/core/storage/migrateAlwaysRoute";
 import { MIGRATIONS } from "../../src/core/storage/migrations";
@@ -19,7 +19,6 @@ import {
 import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
-import { waitForFirstmateIdle } from "./crew";
 import { seedRepo } from "./githubStub";
 import { type LaunchedApp, type LaunchOptions, launchApp, SHORT_TICK } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
@@ -34,19 +33,20 @@ import { readSavedData } from "./savedData";
 import { GIT_STATUS_PROMPT_MARKER, gitStatus, MOCK_GIT_REPORT_PREFIX } from "./scenarios/gitStatus";
 import { openSettingsPlace } from "./settingsPlaces";
 import { starterFor } from "./starters";
+import { waitForGmIdle } from "./studio";
 import { pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
  * A new task in a project set to Automatic, the default for every project
- * that lives on a host (docs/helper.md, "Automatic starts"), starts on this
- * computer after a controlled busy-to-ready CPU transition (INF-1129,
- * captain-approved). The real sampler consumes captured CPU counters;
+ * that lives on a host (docs/work-mode.md, "Automatic starts"), starts on this
+ * computer after a controlled busy-to-ready CPU transition (an earlier task,
+ * person-approved). The real sampler consumes captured CPU counters;
  * memory, including macOS page and pressure reads, and the program,
  * project-access and identity facts still come from this computer. A Mac in
  * ordinary use keeps almost no memory page empty, so counting only empty pages left
- * every such task waiting for a computer with room (FI3-1733); a virtual
+ * every such task waiting for a computer with room; a virtual
  * machine, such as the hosted Linux runner, once read no identity and waited
- * the same way (FI3-1738). This journey runs that whole path on the
+ * the same way. This journey runs that whole path on the
  * computer the suite runs on.
  */
 
@@ -58,7 +58,7 @@ const PROJECT_ID = "repo-ledger";
  * and the start against this computer's own memory, so the task asks only
  * for room every computer the suite runs on has spare beside the app and
  * the suite: a standard task asks 2 GiB above the margin, and GitHub's 7 GB
- * Mac read 1.98 GiB there (INF-6336). Counting only empty pages (FI3-1733)
+ * Mac read 1.98 GiB there. Counting only empty pages
  * still leaves no room even for this size.
  */
 const PROFILE = "conversation";
@@ -75,8 +75,8 @@ const BUSY_WAIT = placementWait(
 /**
  * The words a task waits with while this computer has no current reading,
  * from their owner: a read that overran its five-second deadline is unknown,
- * and one past the ten-second allowance too old (docs/helper.md). The next
- * round reads again, so neither is a comparison. INF-1899: on the release
+ * and one past the ten-second allowance too old (docs/work-mode.md). The next
+ * round reads again, so neither is a comparison. On the release
  * run's Mac lane, whose processor another runner slot shares, a read after
  * the release overran its deadline and this journey failed on that wait.
  */
@@ -141,7 +141,7 @@ async function startsAfterCpuRelease(
     .not.toBe(UNCOMPARED_WAIT.words);
   const waiting = await detail();
   // Kept before the wait's words are checked, so a run that also waited for
-  // memory keeps the reading that made it wait (INF-4891).
+  // memory keeps the reading that made it wait.
   await recordCpuState(app, waiting, "busy");
   expect(state).toBe(BUSY_WAIT);
   expect(waiting).toMatchObject({ status: "open", startedAt: null, startPolicy: "when-ready" });
@@ -168,11 +168,11 @@ async function startsAfterCpuRelease(
 }
 
 /**
- * The crew's model is a real routing choice, as a person's is: an isolated
+ * The studio's model is a real routing choice, as a person's is: an isolated
  * Grok key whose catalog entry the router picks, served by the mock
  * provider (retrieval-routing.spec.ts seeds its lookup model the same way).
  */
-function seedGrokCrew(userDataDir: string): Pick<LaunchOptions, "env" | "modelsJson"> {
+function seedGrokStudio(userDataDir: string): Pick<LaunchOptions, "env" | "modelsJson"> {
   const model = starterFor("xai", "medium");
   const quota = join(userDataDir, "quota");
 
@@ -186,11 +186,11 @@ function seedGrokCrew(userDataDir: string): Pick<LaunchOptions, "env" | "modelsJ
     },
   );
 
-  seedAccountStore(userDataDir, "xai", "acct_crew", { recursive: true });
+  seedAccountStore(userDataDir, "xai", "acct_studio", { recursive: true });
   seedAccountAuth(
     userDataDir,
     "xai",
-    "acct_crew",
+    "acct_studio",
     { xai: { type: "api_key", key: "disposable-key" } },
     {},
   );
@@ -198,10 +198,10 @@ function seedGrokCrew(userDataDir: string): Pick<LaunchOptions, "env" | "modelsJ
     userDataDir,
     [
       {
-        id: "acct_crew",
+        id: "acct_studio",
         providerId: "xai",
         kind: "api_key",
-        label: "Crew",
+        label: "Studio",
         enabled: true,
         createdAt: 1,
       },
@@ -263,7 +263,7 @@ async function askForTask(app: LaunchedApp): Promise<{ key: string; id: string |
 }
 
 /**
- * The crewmate ran in a working copy of its own branch: the first mate named
+ * The helper ran in a working copy of its own branch: the GM named
  * none, so the app named it from the task's title.
  */
 function ranOnItsBranch(app: LaunchedApp, key: string) {
@@ -276,13 +276,13 @@ test("a new task in an Automatic project waits for CPU room, then starts with th
   test.setTimeout(180_000);
   const userDataDir = scratchDir("heygm-automatic-placement-");
   seedAutomaticProject(userDataDir);
-  const crew = seedGrokCrew(userDataDir);
+  const studio = seedGrokStudio(userDataDir);
   const app = await launchApp({
     scenarios: [gitStatus],
     userDataDir,
     withMockProvider: true,
-    ...crew,
-    env: { ...crew.env, ...SHORT_TICK },
+    ...studio,
+    env: { ...studio.env, ...SHORT_TICK },
   });
   let id: string | undefined;
   const detail = () => app.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id ?? "");
@@ -327,7 +327,7 @@ test("a new task in an Automatic project whose routing names no model starts on 
   // No allowance catalog: routing names no model and defers to the runtime
   // default, as it does for a person whose only model is a custom connection.
   // A project kept on This computer starts such a task on that default, and
-  // Automatic waited for a computer with room instead (FI3-1739).
+  // Automatic waited for a computer with room instead.
   const app = await launchApp({
     scenarios: [gitStatus],
     userDataDir,
@@ -357,22 +357,22 @@ test("a new task in an Automatic project whose routing names no model starts on 
   }
 });
 
-test("a premium ask in an Automatic project that no computer can serve waits on the premium reset, and Firstmate hears", async () => {
+test("a premium ask in an Automatic project that no computer can serve waits on the premium reset, and GM hears", async () => {
   test.setTimeout(180_000);
   const userDataDir = scratchDir("heygm-automatic-premium-");
   seedAutomaticProject(userDataDir);
-  // The only model is the crew's Grok, placed at medium: nothing here serves
+  // The only model is the studio's Grok, placed at medium: nothing here serves
   // premium. A project kept on This computer holds such an ask on the premium
-  // reset and tells Firstmate, which may offer to start it lower; Automatic
+  // reset and tells GM, which may offer to start it lower; Automatic
   // waited quietly instead, and with no premium model placed nothing ended
-  // that wait (FI3-1744).
-  const crew = seedGrokCrew(userDataDir);
+  // that wait.
+  const studio = seedGrokStudio(userDataDir);
   const app = await launchApp({
     scenarios: [gitStatus],
     userDataDir,
     withMockProvider: true,
-    ...crew,
-    env: { ...crew.env, ...SHORT_TICK },
+    ...studio,
+    env: { ...studio.env, ...SHORT_TICK },
   });
   const mock = app.mockProvider;
   if (!mock) throw new Error("Asking GM needs the mock provider");
@@ -380,14 +380,14 @@ test("a premium ask in an Automatic project that no computer can serve waits on 
   let id: string | undefined;
   const detail = () => app.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id ?? "");
   try {
-    // e2e-typed-words: the captain's own ask for a premium model
+    // e2e-typed-words: the person's own ask for a premium model
     const words = "Fix the ledger footer with a premium model.";
-    await waitForFirstmateIdle(app.page);
-    const answer = mock.scriptFirstmateTurn(
-      served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+    await waitForGmIdle(app.page);
+    const answer = mock.scriptGmTurn(
+      served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
       [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title,
             goal: "The footer is fixed.",
@@ -446,13 +446,13 @@ test("a premium ask in an Automatic project that no computer can serve waits on 
   }
 });
 
-test("a task in an Automatic project that requires a system no computer runs waits, and Firstmate hears at once", async () => {
+test("a task in an Automatic project that requires a system no computer runs waits, and GM hears at once", async () => {
   test.setTimeout(180_000);
   const userDataDir = scratchDir("heygm-automatic-system-");
   seedAutomaticProject(userDataDir);
-  // INF-720, the captain's Fix 4: INF-653 and INF-665 required Linux, which
+  // The person's Fix 4: Earlier tasks required Linux, which
   // no computer paired with his runs, and each waited hours on "different
-  // required system" until Firstmate happened to look. Nothing is paired
+  // required system" until GM happened to look. Nothing is paired
   // here, so this computer is the only one, and the task requires the
   // system it does not run, as its own facts read it.
   const here = process.platform === "linux" ? "linux" : "macos";
@@ -464,14 +464,14 @@ test("a task in an Automatic project that requires a system no computer runs wai
   let id: string | undefined;
   const detail = () => app.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id ?? "");
   try {
-    // e2e-typed-words: the captain's own ask for a comparison on the other system
+    // e2e-typed-words: the person's own ask for a comparison on the other system
     const words = "Compare the two test failures on main on the other system.";
-    await waitForFirstmateIdle(app.page);
-    const answer = mock.scriptFirstmateTurn(
-      served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+    await waitForGmIdle(app.page);
+    const answer = mock.scriptGmTurn(
+      served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
       [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title,
             goal: "Each failure is named a baseline failure or a flake.",
@@ -528,10 +528,10 @@ test("a task in an Automatic project that requires a system no computer runs wai
   }
 });
 
-// INF-1429: a task the captain asked to run on Fable started on a computer
+// A task the person asked to run on Fable started on a computer
 // with no Fable sign-in, on another model. A model no computer serves now
-// holds the task in a wait naming it, and Firstmate is told once to ask.
-test("a task in an Automatic project naming a model no computer serves waits, and Firstmate hears once", async () => {
+// holds the task in a wait naming it, and GM is told once to ask.
+test("a task in an Automatic project naming a model no computer serves waits, and GM hears once", async () => {
   test.setTimeout(180_000);
   const userDataDir = scratchDir("heygm-automatic-named-");
   seedAutomaticProject(userDataDir);
@@ -544,14 +544,14 @@ test("a task in an Automatic project naming a model no computer serves waits, an
   let id: string | undefined;
   const detail = () => app.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id ?? "");
   try {
-    // e2e-typed-words: the captain's own ask for the work on a model they name
+    // e2e-typed-words: the person's own ask for the work on a model they name
     const words = "Find why the phone hides the helpers, on mock-9.";
-    await waitForFirstmateIdle(app.page);
-    const answer = mock.scriptFirstmateTurn(
-      served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+    await waitForGmIdle(app.page);
+    const answer = mock.scriptGmTurn(
+      served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
       [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title,
             goal: "The reason the phone hides the helpers are found.",
@@ -603,17 +603,17 @@ test("a task in an Automatic project naming a model no computer serves waits, an
   }
 });
 
-// INF-1381: the captain confirmed the user's Dynamic routing switch is off.
+// The person confirmed the user's Dynamic routing switch is off.
 // Real services, account vault, routing and Pi must still reach a coding turn.
 // Only the provider endpoint and git-status response are disposable stand-ins.
 test("upgrading Dynamic routing off keeps work at home on its signed-in account and explicit model", async () => {
   const userDataDir = scratchDir("heygm-routing-off-");
   const beforeAlwaysRoute = MIGRATIONS.indexOf(migrateAlwaysRoute);
   seedAutomaticProject(userDataDir, beforeAlwaysRoute);
-  const crew = seedGrokCrew(userDataDir);
-  const modelsJson = crew.modelsJson;
+  const studio = seedGrokStudio(userDataDir);
+  const modelsJson = studio.modelsJson;
   if (typeof modelsJson !== "function")
-    throw new Error("The isolated crew needs its model catalog");
+    throw new Error("The isolated studio needs its model catalog");
   const db = openDatabase(userDataDir, beforeAlwaysRoute);
   db.prepare("INSERT INTO settings (key, value) VALUES ('routing', ?)").run(
     JSON.stringify({ dynamicRouting: false, pins: [{ provider: "xai", id: "alternate" }] }),
@@ -623,14 +623,14 @@ test("upgrading Dynamic routing off keeps work at home on its signed-in account 
     scenarios: [gitStatus],
     userDataDir,
     withMockProvider: true,
-    ...crew,
-    // No configured key on the model definition: only acct_crew can serve it.
+    ...studio,
+    // No configured key on the model definition: only acct_studio can serve it.
     modelsJson: (port) => {
       const config = JSON.parse(modelsJson(port));
       delete config.providers.xai.apiKey;
       return JSON.stringify(config);
     },
-    env: { ...crew.env, ...SHORT_TICK },
+    env: { ...studio.env, ...SHORT_TICK },
   });
   try {
     const { key, id } = await askForTask(app);
@@ -643,7 +643,7 @@ test("upgrading Dynamic routing off keeps work at home on its signed-in account 
       userDataDir,
       (saved) => new TaskStore(saved).get(id ?? "")?.accountId,
     );
-    expect(accountId).toBe("acct_crew");
+    expect(accountId).toBe("acct_studio");
     await app.page.getByRole("button", { name: "Settings", exact: true }).click();
     await openSettingsPlace(app.page, "models");
     const savedPins = app.page.locator("[data-dormant-pins]");

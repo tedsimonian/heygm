@@ -3,7 +3,7 @@ import { offForFocus, panelProjectsOf, panelShowsIn, withPanelProjects } from ".
 import { DEFAULT_LAYOUT, type Layout } from "./preferences";
 
 /**
- * The captain's ask (INF-12223): "when i use the project filter control at
+ * The person's ask: "when i use the project filter control at
  * the top, only related panels would show". The rule, from the approved
  * plan: under a filter on project P, a panel not hidden is on its rail when
  * it is on All projects or its Selected projects include P; with no filter,

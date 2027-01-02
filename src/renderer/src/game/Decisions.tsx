@@ -25,18 +25,18 @@ export function Decisions({ heading }: { heading: HeadingRef }) {
   };
   return (
     <>
-      <h1 ref={heading} tabIndex={-1} className="fm-game-title">
+      <h1 ref={heading} tabIndex={-1} className="gm-game-title">
         {m.gameDecisionsTitle()}
       </h1>
-      <p className="fm-game-why">{m.gameDecisionsWhy()}</p>
-      {shown?.length === 0 && <p className="fm-game-small">{m.gameDecisionsEmpty()}</p>}
+      <p className="gm-game-why">{m.gameDecisionsWhy()}</p>
+      {shown?.length === 0 && <p className="gm-game-small">{m.gameDecisionsEmpty()}</p>}
       {shown?.map(({ area, page }) => (
-        <section key={area} className="fm-game-memory" data-game-area={area}>
-          <h2 className="fm-game-subtitle fm-game-area">
+        <section key={area} className="gm-game-memory" data-game-area={area}>
+          <h2 className="gm-game-subtitle gm-game-area">
             <bdi>{area.replaceAll("-", " ")}</bdi>
           </h2>
           {page ? (
-            <ul className="fm-game-decisions">
+            <ul className="gm-game-decisions">
               {page.facts.map((fact) => {
                 const key = `${area}/${fact.id}`;
                 return (
@@ -55,7 +55,7 @@ export function Decisions({ heading }: { heading: HeadingRef }) {
               })}
             </ul>
           ) : (
-            <p className="fm-game-small">{m.gameDecisionsUnreadable()}</p>
+            <p className="gm-game-small">{m.gameDecisionsUnreadable()}</p>
           )}
         </section>
       ))}
@@ -103,9 +103,9 @@ function Decision({
         />
       ) : (
         <>
-          <div className="fm-game-decision-words">
+          <div className="gm-game-decision-words">
             <p dir="auto">{fact.says}</p>
-            <p className="fm-game-small">
+            <p className="gm-game-small">
               {fact.from === "person" ? m.gameDecisionYours() : m.gameDecisionHelpers()}
               {fact.why && <> {m.gameDecisionBecause({ why: fact.why })}</>}
             </p>
@@ -147,7 +147,7 @@ function DecisionForm({
   const ready = says.trim() !== "" && fits(says, max) && fits(why, max) && !talking;
   return (
     <form
-      className="fm-game-decision-form"
+      className="gm-game-decision-form"
       onSubmit={(event) => {
         event.preventDefault();
         const reason = why.trim();
@@ -160,7 +160,7 @@ function DecisionForm({
       }}
     >
       {fact.says !== from && (
-        <p className="fm-game-note" role="status">
+        <p className="gm-game-note" role="status">
           {m.gameDecisionNow({ words: fact.says })}
         </p>
       )}
@@ -183,14 +183,14 @@ function DecisionForm({
         value={why}
         onChange={setWhy}
       />
-      <div className="fm-game-row">
+      <div className="gm-game-row">
         <Button type="submit" size="sm" disabled={!ready} pending={busy}>
           {m.gameDecisionSave()}
         </Button>
         <Button type="button" variant="secondary" size="sm" onClick={onCancel}>
           {m.gameDecisionCancel()}
         </Button>
-        <span className="fm-game-grow" />
+        <span className="gm-game-grow" />
         <Button
           type="button"
           variant="secondary"

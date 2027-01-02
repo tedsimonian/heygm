@@ -1,7 +1,7 @@
 import { basename } from "node:path";
 import { type CaptureDevice, captureDeviceOf } from "@shared/captureDevices";
 import type { CaptureStop } from "@shared/load";
-import { inCrewShell } from "../placed/loopbackCaller";
+import { inStudioShell } from "../placed/loopbackCaller";
 import { ProcessAttribution, type ProcessReading, readProcesses } from "../placed/processResources";
 import { type ProcessGroupOwner, processRoots } from "../placed/processRoots";
 import type { ShellGroups } from "../placed/shellGroups";
@@ -16,8 +16,8 @@ import {
 } from "./appDataWatch";
 
 /**
- * Stops a crewmate's program that opens the microphone on a Mac, or asks macOS for it
- * (docs/macos-privacy.md, "A crewmate's program and the microphone"). macOS
+ * Stops a helper's program that opens the microphone on a Mac, or asks macOS for it
+ * (docs/macos-privacy.md, "A helper's program and the microphone"). macOS
  * gives a permission to a whole app and holds HeyGM responsible for
  * every program it starts, so the yes a person gave for dictation and calls
  * would let any of them record without a question.
@@ -45,7 +45,7 @@ export const NAMING_LIMIT_MS = 3_000;
 /**
  * Chromium's switch for a made-up microphone and camera, bare or with a value
  * (`=device-count=2`), which its audio helper carries too. macOS logs a real request for it all the same, though no
- * sound is taken in, so a crewmate's test of a voice feature would fail. A
+ * sound is taken in, so a helper's test of a voice feature would fail. A
  * program that carries the switch on purpose goes on as well.
  */
 const MADE_UP_DEVICE_SWITCH = /(?:^|\s)--use-fake-device-for-media-stream(?:=|\s|$)/;
@@ -163,7 +163,7 @@ export class CaptureWatch {
     const row = rows?.find((each) => each.pid === pid);
     const above = await this.above(pid, rows);
     const naming = this.options.taskOf(pid, rows ?? []).catch(() => undefined);
-    // The app's own helper is its direct child and no task's; a crewmate may run the same file.
+    // The app's own helper is its direct child and no task's; a helper may run the same file.
     if (bundled && (!above.length || (above[0] === this.options.self && !(await naming)))) return;
     if (bundled && !this.send(pid, "SIGSTOP")) return;
     if (rows && (!row || row.exited)) {
@@ -317,7 +317,7 @@ export function startCaptureWatch(options: {
 
 /**
  * The task a program was started for, by what the app itself started: the
- * program or one above it, its declared group, or the crewmate shell whose
+ * program or one above it, its declared group, or the helper shell whose
  * group it is still in after that shell ended. No working folder is needed,
  * so a program that moved elsewhere is still named.
  */
@@ -332,6 +332,6 @@ export function ownerIn(
   if (owner) return owner;
   const byPid = new Map(rows.map((row) => [row.pid, row]));
   const row = byPid.get(pid);
-  const inShell = row && inCrewShell(row, byPid, (group) => shells.of(group));
+  const inShell = row && inStudioShell(row, byPid, (group) => shells.of(group));
   return inShell ? shells.of(row.group)?.owner : undefined;
 }

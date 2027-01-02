@@ -40,10 +40,10 @@ import { DISPOSABLE_DESKTOP } from "./windowMenu";
 
 /**
  * The picture viewer, card pictures phase 3 of the locked plan: the binding
- * test. A crewmate names real files from its working copy in its card bodies
+ * test. A helper names real files from its working copy in its card bodies
  * - the real card path - and a click on any picture in the body's frame
  * reaches the host over the bridge's `image` message and opens the viewer on
- * every picture of that card, in reading order (INF-7148's approved plan).
+ * every picture of that card, in reading order (an approved plan).
  * Each set is read back off the viewer itself - its count, caption and
  * thumbnails - and the keys, 1:1 with pan, the three ways out, reduced motion
  * and both themes are driven for real.
@@ -134,9 +134,9 @@ test.beforeAll(async () => {
     await input.click();
     await input.fill(`${SPAWN_PROMPT_MARKER} ${marker}`);
     await input.press("Enter");
-    // The first mate's turn takes every captain message waiting once its
+    // The GM's turn takes every person message waiting once its
     // session is set up, which on a fresh profile can outlast the next
-    // prompt's typing, and the mock first mate commissions one crewmate per
+    // prompt's typing, and the mock GM commissions one helper per
     // turn. The task on the board says the turn that read this prompt has
     // begun, so the next prompt gets a turn of its own.
     await taskKey(page, marker);
@@ -243,7 +243,7 @@ test("a card's lone picture opens alone, and a body's own data: picture pages wi
   await closeWithEscape(page);
 });
 
-// INF-7148's approved plan: a merge card's saved story puts each Before and After in a cell of its
+// An approved plan: a merge card's saved story puts each Before and After in a cell of its
 // own, and a press pages every picture beside it in reading order, so a view's After is one key
 // from its Before, on the card and in Advanced information; the header names the column the
 // picture is in.
@@ -284,7 +284,7 @@ test("on a story's table → from a view's Before shows its After, and the heade
   await closeAdvanced(page);
 });
 
-// INF-7148's approved plan, part 3: at 1:1 a flip to a picture of the same size keeps 1:1 and its
+// An approved plan, part 3: at 1:1 a flip to a picture of the same size keeps 1:1 and its
 // place, so only what changed moves; a picture of another size opens fitted.
 test("at 1:1 a flip to a picture of the same size keeps 1:1 and its place", async () => {
   const { page } = launched;
@@ -437,7 +437,7 @@ test("a click, Z, Enter or Space toggles 1:1, and a drag or the wheel moves the 
   await closeWithEscape(page);
 });
 
-// INF-3107 (the captain's Approve and build): a diagram drawn in a card opens in the same viewer, as a drawing that
+// An earlier task (the person's Approve and build): a diagram drawn in a card opens in the same viewer, as a drawing that
 // fills the room there is, and Z goes to its own size.
 test("a click or Enter on a diagram opens it fitted and enlarged, and Z shows its own size", async () => {
   const { page } = launched;
@@ -472,7 +472,7 @@ test("a click or Enter on a diagram opens it fitted and enlarged, and Z shows it
   await closeAdvanced(page);
 });
 
-// INF-6347's approved plan: a right-click on the picture opens its menu, whose Copy puts the
+// An approved plan: a right-click on the picture opens its menu, whose Copy puts the
 // picture's own pixels on the clipboard and whose Save, or ⌘S, keeps its own file in Downloads.
 test("a right-click opens the picture's menu: Copy, Save to Downloads, and Esc closes only the menu", async () => {
   const { app, page, userDataDir } = launched;
@@ -521,7 +521,7 @@ test("a right-click opens the picture's menu: Copy, Save to Downloads, and Esc c
   const keptFile = parseCardPictureFileName(kept);
   if (!keptFile) throw new Error(`not a kept picture: ${opened.src}`);
   const own = readFileSync(
-    join(userDataDir, "crewmates", keptFile.taskId, "cards", keptFile.fileName),
+    join(userDataDir, "helpers", keptFile.taskId, "cards", keptFile.fileName),
   );
   const sha256 = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
   await page.mouse.click(inside.x, inside.y, { button: "right" });

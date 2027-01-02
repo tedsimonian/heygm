@@ -2,7 +2,7 @@ import type { CardFile } from "@shared/cardFiles";
 import type { Card } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { said, saidMark } from "@shared/i18n/said";
-import type { CaptainAction, RequiredAction } from "@shared/requiredActions";
+import type { PersonAction, RequiredAction } from "@shared/requiredActions";
 import {
   type RequiredActionTerminal,
   TERMINAL_STEP_OP,
@@ -36,7 +36,7 @@ export type RequiredActionProvenance = {
   /** A computer's name by the id a terminal step names it with; absent, the card shows the id. */
   computerName?: (id: string) => string;
   /**
-   * The files on the version of the card a requirement's offer recorded, as the captain saw
+   * The files on the version of the card a requirement's offer recorded, as the person saw
    * them (docs/required-actions.md, "The step's own card"); absent or undefined, none.
    */
   offerFiles?: (offerId: string) => readonly CardFile[] | undefined;
@@ -81,7 +81,7 @@ function apartLines([rest, ...apart]: ProjectShares) {
  * step goes up on a card of its own after the merge, so the files its words name must ride it.
  * A file's id locates its kept copy under the task that kept it, so the step's card serves it.
  */
-function stepFiles(action: CaptainAction, provenance?: RequiredActionProvenance): CardFile[] {
+function stepFiles(action: PersonAction, provenance?: RequiredActionProvenance): CardFile[] {
   const files = new Map<string, CardFile>();
   for (const { offer } of action.requirements)
     for (const file of provenance?.offerFiles?.(offer) ?? [])
@@ -92,7 +92,7 @@ function stepFiles(action: CaptainAction, provenance?: RequiredActionProvenance)
 /** Instructions stay inert; completion and deferral alone carry host lifecycle effects. */
 export function requiredActionCard(
   taskId: string,
-  action: CaptainAction,
+  action: PersonAction,
   now: number,
   provenance?: RequiredActionProvenance,
 ): Card {
@@ -101,12 +101,12 @@ export function requiredActionCard(
   if (!first) throw new Error("A required action has no requirements.");
   const e = escapeCardText;
   const ranCompletes = requirements.every((entry) => entry.action.completion.kind === "terminal");
-  // The captain's word finishes every step but one a device's version
+  // The person's word finishes every step but one a device's version
   // confirms, a command's step too (`completionAllowed`): someone who ran the
   // command by hand, or in a window Run in Terminal skips, finishes it there.
   const byHand = requirements.every((entry) => entry.action.completion.kind !== "device-version");
   const terminal = terminalOf(action);
-  const site = crewBrowserSite(action);
+  const site = studioBrowserSite(action);
   const confirm = {
     id: "confirm",
     // One button for every step that carries a command, whichever completes it.
@@ -116,7 +116,7 @@ export function requiredActionCard(
         ? first.action.completion.label
         : "I completed it",
     // Where its exit completes the step, Run in Terminal stays its default,
-    // and on a website step the crew's browser is.
+    // and on a website step the studio's browser is.
     variant: ranCompletes || site ? ("secondary" as const) : ("primary" as const),
     ...(ranCompletes || site ? {} : { default: true }),
     effect: {
@@ -131,7 +131,7 @@ export function requiredActionCard(
   return {
     id: action.cardId,
     taskId,
-    author: "firstmate",
+    author: "gm",
     priority: 40,
     title: first.action.title,
     meta: "Waiting on you",
@@ -173,15 +173,15 @@ export function requiredActionCard(
         effect: { kind: "host", op: "defer-required-action", arg: taskId },
       },
       { id: "failed", label: "It failed", variant: "secondary" },
-      // Like It failed, a choice with no effect: it reaches the first mate in
+      // Like It failed, a choice with no effect: it reaches the GM in
       // the card's thread, which starts the task that does the step
       // (docs/required-actions.md, "A step on a website"). It is the default,
-      // since website work is the crew's; the done button stays for a step
-      // the captain already did.
+      // since website work is the studio's; the done button stays for a step
+      // the person already did.
       ...(site
         ? [
             {
-              id: REQUIRED_ACTION_CREW_BROWSER,
+              id: REQUIRED_ACTION_STUDIO_BROWSER,
               label: site.label,
               default: true,
               variant: "primary" as const,
@@ -227,11 +227,11 @@ export function requiredActionCard(
   };
 }
 
-export const REQUIRED_ACTION_CREW_BROWSER = "crew-browser";
+export const REQUIRED_ACTION_STUDIO_BROWSER = "studio-browser";
 export const REQUIRED_ACTION_TERMINAL = "run-in-terminal";
 
 /** The step's terminal command: shared requirements of one step declare the same one. */
-export function terminalOf(action: CaptainAction | undefined): RequiredActionTerminal | undefined {
+export function terminalOf(action: PersonAction | undefined): RequiredActionTerminal | undefined {
   return action?.requirements.find((entry) => entry.action.terminal)?.action.terminal;
 }
 
@@ -248,8 +248,8 @@ function terminalBlock(
   const e = escapeCardText;
   const computers = terminal.on.map(name).join(", ");
   return (
-    `<figure data-inf-terminal-command aria-label="${e(terminal.command.split("\n")[0] ?? "")}">` +
-    `<pre class="inf-mono" data-inf-copy>${e(terminal.command)}</pre>` +
+    `<figure data-gm-terminal-command aria-label="${e(terminal.command.split("\n")[0] ?? "")}">` +
+    `<pre class="gm-mono" data-gm-copy>${e(terminal.command)}</pre>` +
     "</figure>" +
     saidMark(said("cardRequiredActionTerminalWhere", { computers }), "p") +
     (terminal.folder
@@ -259,29 +259,29 @@ function terminalBlock(
       ? saidMark(
           said("cardRequiredActionTerminalVersion", { version: terminal.version }),
           "p",
-          'class="inf-mono"',
+          'class="gm-mono"',
         )
       : "")
   );
 }
 
 /**
- * The website a step the captain confirms is done on, with the label of its
+ * The website a step the person confirms is done on, with the label of its
  * card's choice handing it to a task's browser: absent for a step on no
  * website, or one a device's version confirms.
  */
-export function crewBrowserSite(
-  action: CaptainAction | undefined,
+export function studioBrowserSite(
+  action: PersonAction | undefined,
 ): { site: string; label: string } | undefined {
   if (!action?.requirements.every((entry) => entry.action.completion.kind === "manual"))
     return undefined;
   const site = action.requirements.find((entry) => entry.action.site)?.action.site;
-  return site ? { site, label: m.cardRequiredActionCrewBrowser() } : undefined;
+  return site ? { site, label: m.cardRequiredActionStudioBrowser() } : undefined;
 }
 
 function provenanceLines(
   filedFrom: string,
-  corrections: NonNullable<CaptainAction["requirements"][number]["corrections"]>,
+  corrections: NonNullable<PersonAction["requirements"][number]["corrections"]>,
 ): string {
   const e = escapeCardText;
   const lines = [
@@ -290,5 +290,5 @@ function provenanceLines(
       (correction) => `Corrected by ${e(correction.label)}: ${e(correction.reason)}`,
     ),
   ];
-  return `<p class="inf-muted" data-inf-provenance>${lines.join("<br>")}</p>`;
+  return `<p class="gm-muted" data-gm-provenance>${lines.join("<br>")}</p>`;
 }

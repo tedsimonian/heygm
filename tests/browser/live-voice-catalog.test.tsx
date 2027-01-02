@@ -11,7 +11,7 @@ import { shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
 
 /**
- * INF-16350, from the captain's words: "the selection UX doesn't even tell
+ * From the person's words: "the selection UX doesn't even tell
  * them what providers we can work with, so it's a dead end. they thought we
  * only support grok bot". With only a Grok subscription, Live voice lists
  * every other provider with what it needs and one step to connect it
@@ -67,7 +67,7 @@ let root: Root;
 
 beforeEach(() => {
   bridge = fakeBridge(freshHome());
-  bridge.answer("inf:settings:live-voice", GROK_ONLY);
+  bridge.answer("gm:settings:live-voice", GROK_ONLY);
   Object.defineProperty(window, "heygm", { value: bridge.api, configurable: true });
   mount = document.createElement("div");
   document.body.append(mount);
@@ -110,7 +110,7 @@ test("a Grok subscription alone lists four more providers, each saying what it n
   ]);
   const openai = text('[data-live-voice-source="openai"]');
   expect(openai).toContain("GPT-Live 1.2");
-  // What it needs is its step's own description, shown on rest (INF-17677, candidate 23).
+  // What it needs is its step's own description, shown on rest (candidate 23).
   expect((await unlock("openai")).getAttribute("aria-description")).toBe(
     m.settingsLiveVoiceNeedOpenai({ address: OPENAI_VOICE_ADDRESS }),
   );
@@ -146,7 +146,7 @@ test("the OpenAI step opens a custom API form filled in with OpenAI's name and a
 
 test("the Gemini key dialog stays open with what went wrong until the key is kept", async () => {
   let refuse = true;
-  bridge.answer("inf:live-voice:key:set", () => {
+  bridge.answer("gm:live-voice:key:set", () => {
     if (refuse) throw new Error("not kept");
     return { ...GROK_ONLY, geminiKey: "kept" };
   });
@@ -174,14 +174,14 @@ test("the Gemini key dialog stays open with what went wrong until the key is kep
   refuse = false;
   save()?.click();
   await expect.poll(() => field.isConnected).toBe(false);
-  expect(bridge.requests("inf:live-voice:key:set")).toEqual([
+  expect(bridge.requests("gm:live-voice:key:set")).toEqual([
     ["made-up-gemini-key"],
     ["made-up-gemini-key"],
   ]);
 });
 
-test("a pick the first mate's computer refuses says so beside its row", async () => {
-  bridge.answer("inf:settings:live-voice:set", () => {
+test("a pick the GM's computer refuses says so beside its row", async () => {
+  bridge.answer("gm:settings:live-voice:set", () => {
     throw new Error("refused");
   });
   (await shown('[data-live-voice-voice="xai/grok-voice-latest"]')).click();
@@ -195,14 +195,14 @@ test("a pick the first mate's computer refuses says so beside its row", async ()
   );
 });
 
-// Review of INF-16364: a saved pick no row carries is still named, as it was before the list.
+// Review of an earlier task: a saved pick no row carries is still named, as it was before the list.
 test("a pick its ready provider no longer lists is named as unavailable", async () => {
   const kept = {
     source: "gemini",
     model: "gemini-3.8-live",
     name: "Gemini 3.8 Live",
   } as const;
-  bridge.answer("inf:settings:live-voice", {
+  bridge.answer("gm:settings:live-voice", {
     ...GROK_ONLY,
     pick: { source: "gemini", model: "gemini-2.5-flash-native-audio-latest" },
     state: "none",

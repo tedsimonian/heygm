@@ -36,18 +36,18 @@ class PhoneWordsTest {
             mapOf("kind" to "repo_runs_on", "at" to 1, "saidHere" to true,
                 "text" to "notes-app runs on this computer now. Its next task starts here.",
                 "said" to mapOf("m" to "feedRunsOnHere", "a" to mapOf("name" to "notes-app", "computer" to place("placeThisComputer"), "here" to place("placeHere")))),
-            mapOf("kind" to "firstmate_note", "at" to 2, "saidHere" to true, "text" to "Paused this computer's crew."),
-            mapOf("kind" to "task_event", "at" to 3, "taskKey" to "INF-61", "text" to "Merged PR #61", "said" to mapOf("m" to "noSuchMessage")),
+            mapOf("kind" to "gm_note", "at" to 2, "saidHere" to true, "text" to "Paused this computer's studio."),
+            mapOf("kind" to "task_event", "at" to 3, "taskKey" to "HGM-61", "text" to "Merged PR #61", "said" to mapOf("m" to "noSuchMessage")),
         )) as JsonArray
         assertEquals(listOf(
             "notes-app runs on Studio Mac now. Its next task starts on Studio Mac.",
-            "Paused Studio Mac's crew.",
+            "Paused Studio Mac's studio.",
             "Merged PR #61",
         ), lines.map { ActivityLine.read(it, "Studio Mac").text })
     }
 
     /**
-     * The captain's choice to translate a program part's On demand wait: the phone reads the wait's saved fact in its
+     * The person's choice to translate a program part's On demand wait: the phone reads the wait's saved fact in its
      * own language, whatever language the Mac wrote its line in, and an older wait as the Mac wrote it.
      */
     @Test fun wordsAPremiumWaitFromItsFact() {
@@ -66,10 +66,10 @@ class PhoneWordsTest {
     }
 
     /**
-     * INF-17447's goal: the phone reads where a task runs in the app's language from the place facts the Mac sends beside
+     * An earlier task's goal: the phone reads where a task runs in the app's language from the place facts the Mac sends beside
      * its English (`taskPlace`), and an older Mac's place with no facts, or facts this catalog cannot word, as the Mac
      * wrote it. The words beside the facts are German, as `wordsAPremiumWaitFromItsFact` does, to see which of the two it
-     * read. The scene's key is the Mac's own words, so changing the language regroups no crew.
+     * read. The scene's key is the Mac's own words, so changing the language regroups no studio.
      */
     @Test fun readsWhereATaskRunsFromItsFacts() {
         val places = (json(listOf(
@@ -88,13 +88,13 @@ class PhoneWordsTest {
     }
 
     /**
-     * INF-11056: a note's Done or Got it reads in the phone's language from the fact the Mac sends beside it, whatever
+     * A note's Done or Got it reads in the phone's language from the fact the Mac sends beside it, whatever
      * language the Mac wrote it in, and as the Mac wrote it when it sent no fact. The words beside the fact are French,
      * to see which of the two it read.
      */
     @Test fun wordsANotesButtonFromItsFact() {
         fun note(done: Map<String, Any>?) = PhoneCard.read(json(buildMap {
-            put("id", "card-note"); put("title", "Launch checklist read"); put("author", "crewmate")
+            put("id", "card-note"); put("title", "Launch checklist read"); put("author", "helper")
             put("body", "<p>The checklist has three open items.</p>"); put("actions", emptyList<Any>())
             if (done != null) put("noteDone", done)
         }))
@@ -106,7 +106,7 @@ class PhoneWordsTest {
     }
 
     /**
-     * INF-15160's goal: a task record's Cards row says how each closed card ended in the app's language, as the past
+     * An earlier task's goal: a task record's Cards row says how each closed card ended in the app's language, as the past
      * card's own line does, from the fact the Mac sends beside its English (`pastCardEndingSaid`), and an older Mac's
      * row with no fact, or a fact this catalog cannot word, as the Mac wrote it. The words beside the facts are German,
      * as `wordsAPremiumWaitFromItsFact` does, to see which of the two it read.

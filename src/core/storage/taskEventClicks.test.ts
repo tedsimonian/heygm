@@ -5,11 +5,11 @@ import { TaskService } from "../tasks/taskService";
 import { openDatabase } from "./db";
 import { TaskEventStore } from "./taskEventStore";
 
-// INF-2284, captain: "Fix the full check failures first". The freeze
-// journey found the captain-click read walking recent crewmate history.
+// Person: "Fix the full check failures first". The freeze
+// journey found the person-click read walking recent helper history.
 // Exercise its real statement and SQLite access path, not source text or
 // returned-row counts (a walk can return nothing).
-it("seeks the captain's recent clicks without walking other actors' history after reopening", () => {
+it("seeks the person's recent clicks without walking other actors' history after reopening", () => {
   const dir = scratchDir("heygm-task-event-clicks-");
   const before = openDatabase(dir);
   const tasks = new TaskService({ db: before, now: () => 1000 });
@@ -17,7 +17,7 @@ it("seeks the captain's recent clicks without walking other actors' history afte
   const events = new TaskEventStore(before);
   const click = {
     taskId: "panels",
-    actor: "captain",
+    actor: "person",
     kind: "steered",
     text: "Continue the work.",
     data: { via: "task-card" },
@@ -28,9 +28,9 @@ it("seeks the captain's recent clicks without walking other actors' history afte
   const second = events.insert({ ...click, at: 1001 });
   events.insert({ ...click, at: 1002, data: { via: "card" } });
   events.insert({ ...click, at: 1002, data: null });
-  // Real progress events beside the clicks, as in captainSizedRecord.ts.
+  // Real progress events beside the clicks, as in personSizedRecord.ts.
   tasks.noteProgress("panels", "Checked the panel's drawing.");
-  events.insert({ ...click, at: 1002, actor: "firstmate" });
+  events.insert({ ...click, at: 1002, actor: "gm" });
   // Upgrade a saved record from a build without the query index.
   before.exec("DROP INDEX IF EXISTS task_events_actor_at");
   before.close();
@@ -39,14 +39,14 @@ it("seeks the captain's recent clicks without walking other actors' history afte
   try {
     const reopened = new TaskEventStore(db);
     const prepare = vi.spyOn(db, "prepare");
-    const found = reopened.listByActorViaSince("captain", "task-card", 1000);
+    const found = reopened.listByActorViaSince("person", "task-card", 1000);
     const sql = prepare.mock.calls.at(-1)?.[0];
     prepare.mockRestore();
     expect(found.map(({ id }) => id)).toEqual([second, first, boundary]);
-    expect(reopened.listByActorViaSince("captain", "task-card", 1002)).toEqual([]);
-    if (!sql) throw new Error("The captain-click read prepared no statement.");
+    expect(reopened.listByActorViaSince("person", "task-card", 1002)).toEqual([]);
+    if (!sql) throw new Error("The person-click read prepared no statement.");
     const plan = (
-      db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(1000, "captain", "task-card") as {
+      db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(1000, "person", "task-card") as {
         detail: string;
       }[]
     )

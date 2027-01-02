@@ -22,16 +22,16 @@ type DropEffects = NonNullable<PanelTaskDetail["dropEffects"]>;
 
 /**
  * What the task board does with a tile moved onto a lane (docs/task-board.md,
- * "Moves"; FI3-979 piece 3). Pure, so a drag, the ⋯ menu and a unit test
+ * "Moves"). Pure, so a drag, the ⋯ menu and a unit test
  * read the same rules: every move is one of the six the panel API runs
  * (`tasks.run`: Start, Drop task, queue and unqueue, through the task
  * record's own path), or points at the task's card, and none changes
  * priority, order, project, parent or dependencies. Which of the record's
  * ends a drop takes is the row's own say (`moves`, from the record's rule).
  *
- * - Backlog takes never-started work at once: it waits for the captain's
+ * - Backlog takes never-started work at once: it waits for the person's
  *   word again, its blockers and holds kept. It takes started work at once
- *   too (INF-2062): its turn stops, its work stays, and nothing wakes it
+ *   too: its turn stops, its work stays, and nothing wakes it
  *   until Start, which asks once and picks it up in the same conversation.
  * - Queued takes never-started work with no parts: at once while a blocker
  *   or hold stands, and after asking once when it could start at once.
@@ -126,7 +126,7 @@ export const BOARD_SAID = {
   get dragStarted() {
     return m.nowPanelBoardDragStarted();
   },
-  /** A move the captain cancelled, or a drag he let go of with Esc. */
+  /** A move the person cancelled, or a drag he let go of with Esc. */
   get moveCancelled() {
     return m.nowPanelBoardMoveCancelled();
   },
@@ -272,7 +272,7 @@ export function boardMoveOf(
 }
 
 /**
- * Started work (INF-2062): Backlog stops its turn and keeps its work, at
+ * Started work: Backlog stops its turn and keeps its work, at
  * once; from the backlog, Working is Start, which asks once. Queued never
  * takes started work.
  */
@@ -401,8 +401,8 @@ export type BoardMenuEntry =
  * does: Open record; Show the card while a decision waits; Continue on
  * interrupted work that is not held after the app stopped under it twice; Queue it or Back to backlog and Start now on open work;
  * Back to backlog on started work, and Start now on started work in the
- * backlog (INF-2062); Pin or Unpin, which keeps the task at the top of
- * Tasks (INF-3127); then Drop task, last, in danger. An entry that cannot run stays listed,
+ * backlog; Pin or Unpin, which keeps the task at the top of
+ * Tasks; then Drop task, last, in danger. An entry that cannot run stays listed,
  * dim, with its reason. Done and Dropped tiles have no menu.
  */
 export function boardMenuOf(

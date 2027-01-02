@@ -52,7 +52,7 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class PhoneSettingsScreensTest : PhoneScreenFixture() {
-    /** INF-14041: the list opens on its First mate side with the computer; This phone holds Appearance and About's version. */
+    /** The list opens on its GM side with the computer; This phone holds Appearance and About's version. */
     @Test fun settingsOffersTheComputerAppearanceAndVersion() {
         inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)))
         compose.onNodeWithTag("settings-button").performClick()
@@ -72,7 +72,7 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-15150: Back on a Settings page starts with an arrow pointing toward the side it goes back to, as the iPhone's
+     * Back on a Settings page starts with an arrow pointing toward the side it goes back to, as the iPhone's
      * turned-over row chevron does: left in English, and in Arabic right.
      */
     private fun settingsBackPoints(way: Pointing, name: String) {
@@ -127,8 +127,8 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-13058: Google Play's Privacy policy declaration asks for a link to the policy within the app, and the iPhone's
-     * About ends with one (docs/ios.md, "Settings"). Android's About, on This phone's side (INF-14041), ends with Privacy
+     * Google Play's Privacy policy declaration asks for a link to the policy within the app, and the iPhone's
+     * About ends with one (docs/ios.md, "Settings"). Android's About, on This phone's side, ends with Privacy
      * policy too, under the version; Tab reaches it from the keyboard (docs/keyboard.md, "A new feature") and Enter opens
      * the published policy in the phone's browser.
      */
@@ -158,7 +158,7 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-14041: Secrets approvals sits on This phone's side while the computer offers them, and its page goes back to the
+     * Secrets approvals sits on This phone's side while the computer offers them, and its page goes back to the
      * list once the computer stops offering them, as Integrations and the computer's own pages do, never left blank.
      * The home stand-in answers as SecretsSettings.approvals does (src/core/secrets/settings.ts).
      */
@@ -246,7 +246,7 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
     @Test @Config(qualifiers = WIDE) fun settingsOnAWideTablet() = pictureSettings("wide")
 
     /**
-     * INF-13068: a Settings row's arrow points the way a line reads, as the iPhone's row chevron does: right in English,
+     * A Settings row's arrow points the way a line reads, as the iPhone's row chevron does: right in English,
      * and in Arabic left, toward the side the row opens. Each row's arrow is read from the pixels the sheet draws: the
      * computer's row, Your computer's rows, This phone's rows and Appearance's Language row.
      */
@@ -281,7 +281,7 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
     private class PageWords(val lead: String, val rule: String, val schedule: String, val next: String, val pause: String, val pauseAll: String)
 
     /**
-     * INF-13068: the computer's Projects and Automation pages, which the computer's own script builds, end each project's
+     * The computer's Projects and Automation pages, which the computer's own script builds, end each project's
      * row and each automation's row in the same arrow, read here from pages in the shape the script answers.
      */
     private fun pageArrowsPoint(way: Pointing, look: String, words: PageWords) {
@@ -328,8 +328,8 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * INF-16373's approved plan, from the captain's "can we create tabs to organize different machines here?":
-     * Intelligence picks one computer at a time, the first mate's first, and a computer out of reach reads why to
+     * An approved plan, from the person's "can we create tabs to organize different machines here?":
+     * Intelligence picks one computer at a time, the GM's first, and a computer out of reach reads why to
      * TalkBack, as its tab does on the computer. Fixture: the page the phone check's computer answers, with a second
      * computer still connecting (tests/helpers/phoneSettings.ts), as the Settings script words it, two of its four
      * accounts kept.
@@ -372,7 +372,7 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
     )
 
     /**
-     * INF-11905: Appearance's Language row names the language the app speaks in that language's own name, as the
+     * Appearance's Language row names the language the app speaks in that language's own name, as the
      * iPhone's Language row does, beside its way to Android's language page.
      */
     private fun languageRowNames(name: String, look: String) {
@@ -408,7 +408,7 @@ private val TWO_COMPUTERS = """
       "rows": [
         {
           "id": "acct_phone_personal", "provider": "Codex", "name": "Personal", "sub": "Plus · ada@example.com",
-          "dot": "ok", "dotLabel": "ready", "marks": ["firstmate"],
+          "dot": "ok", "dotLabel": "ready", "marks": ["gm"],
           "meters": [
             {"id": "session", "label": "session", "text": "74%", "fill": 74, "bar": "accent", "figure": "fg-1", "clock": 33, "stale": false, "reset": "resets in 2h"},
             {"id": "weekly", "label": "weekly", "text": "62%", "fill": 62, "bar": "accent", "figure": "fg-1", "clock": 43, "stale": false, "reset": "resets in 3d"}
@@ -433,7 +433,7 @@ private val TWO_COMPUTERS = """
       "rows": []
     }
   ],
-  "marks": [{"mark": "firstmate", "words": "Your first mate runs on this account"}],
+  "marks": [{"mark": "gm", "words": "Your GM runs on this account"}],
   "foot": "Sign-ins stay on Test Mac mini. Add, pause or remove an account there."
 }
 """

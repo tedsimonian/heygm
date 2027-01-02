@@ -4,7 +4,7 @@ import { hostEnv } from "@core/hostEnv";
 
 /**
  * Clicking HeyGM while only its command runs (docs/run.md, "Opened
- * while it runs"; INF-4113 reproduced it). A packaged Mac app's command runs
+ * while it runs"; an earlier task reproduced it). A packaged Mac app's command runs
  * from its own file inside the app (scripts/mac-app-launcher.m), where macOS
  * never hands it a click. One that runs from the app's main executable - a
  * development run, or one whose move to that file failed - is listed under

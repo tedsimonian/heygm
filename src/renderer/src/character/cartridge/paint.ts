@@ -2,7 +2,7 @@ import { drawFace } from "@shared/gmFace";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { WorkFamily } from "@shared/workAreas";
-import type { CanvasBox, Layer } from "../crew/crewCanvas";
+import type { CanvasBox, Layer } from "../studio/studioCanvas";
 import { picture, ready } from "./art";
 import { drawArriving, drawTable } from "./board";
 import { clamp01, see } from "./camera";
@@ -22,7 +22,7 @@ import {
 } from "./table";
 import { awayOf, drawBeads, drawCable, drawCircuitLight } from "./wires";
 
-// One frame of the table (./table.ts) on the crew's two canvases: the mats
+// One frame of the table (./table.ts) on the studio's two canvases: the mats
 // and the other computers behind the GM's console, the cartridges in front.
 
 /** The light for what a cartridge is doing, on the always-dark mat in every theme. */
@@ -53,26 +53,26 @@ const PEER_CONSOLE = { width: 4.8, height: 3, screen: { x: 0.36, y: 0.3392, w: 0
 
 export function jobPlaceName(place: JobPlace): string {
   return {
-    design: m.crewPlaceDesign,
-    ui: m.crewPlaceUi,
-    animation: m.crewPlaceAnimation,
-    release: m.crewPlaceRelease,
-    art: m.crewPlaceArt,
-    story: m.crewPlaceStory,
-    levels: m.crewPlaceLevels,
-    sound: m.crewPlaceSound,
-    code: m.crewPlaceCode,
-    tests: m.crewPlaceTests,
+    design: m.studioPlaceDesign,
+    ui: m.studioPlaceUi,
+    animation: m.studioPlaceAnimation,
+    release: m.studioPlaceRelease,
+    art: m.studioPlaceArt,
+    story: m.studioPlaceStory,
+    levels: m.studioPlaceLevels,
+    sound: m.studioPlaceSound,
+    code: m.studioPlaceCode,
+    tests: m.studioPlaceTests,
   }[place]();
 }
 
 /** A family of work, as All work names it; art and sound share their one area's word. */
 export function familyName(family: WorkFamily): string {
   return {
-    design: m.crewFamilyDesign,
-    sound: m.crewPlaceSound,
-    art: m.crewPlaceArt,
-    build: m.crewFamilyBuild,
+    design: m.studioFamilyDesign,
+    sound: m.studioPlaceSound,
+    art: m.studioPlaceArt,
+    build: m.studioFamilyBuild,
   }[family]();
 }
 
@@ -369,7 +369,7 @@ export function paintTable(
     ctx.save();
     ctx.translate(middle.x, middle.y);
   }
-  // The table's parts are placed from the world's middle, the crew from the scene's.
+  // The table's parts are placed from the world's middle, the studio from the scene's.
   far.ctx.translate(0, -table.lift);
   drawTable(far, table);
   drawArriving(far.ctx, table);

@@ -1,5 +1,5 @@
 /**
- * INF-17655: a release's crash showed in the store's vitals while the check
+ * A release's crash showed in the store's vitals while the check
  * that reads them had an accepted gap and no approval of its sign-in yet.
  * The failure could only be recorded as untested, so the gap outlived it and
  * the next build was refused a new question. The task's goal, as two rules
@@ -7,7 +7,7 @@
  *
  * 1. Once a run records a check failing, no gap accepted before then stands
  *    for that check, whatever approval its resources have, and a later run
- *    that leaves it untested is held until the captain is asked again.
+ *    that leaves it untested is held until the person is asked again.
  * 2. A check is recorded passing only under an approval that covers it. A
  *    failure recorded without one names none, and one approved action backs
  *    one live observation.
@@ -55,7 +55,7 @@ const MISSING = "A report for this build";
 const WHY = "The store shows nothing for this build yet.";
 
 const ctx = (version: number) => ({ head: headAt(version), deviceId: null, at: 1 });
-/** The yeses the task keeps, none taken back, which a check's approval rests on (INF-4446). */
+/** The yeses the task keeps, none taken back, which a check's approval rests on. */
 const kept = (state: LiveValidation) =>
   state.permissions.flatMap((item) =>
     item.yes ? [{ card: item.yes, words: item.answer?.label ?? "", at: item.answer?.at ?? 0 }] : [],
@@ -216,7 +216,7 @@ function vitalsGapAccepted(): LiveValidation {
   return approve(gapAsked(released(), 0, VITALS.id, "gap-vitals"), "gap-vitals", headAt(0));
 }
 
-describe("INF-17655: a check seen to fail ends its accepted gap, approved or not", () => {
+describe("a check seen to fail ends its accepted gap, approved or not", () => {
   it("records the crash with no approval of the check's sign-in, and asks again for the next build", () => {
     const crashed = ran(vitalsGapAccepted(), 1, "fail", "crash-seen");
     expect(crashed.runs.at(-1)).toMatchObject({ id: "crash-seen", verdict: "no-go" });
@@ -230,7 +230,7 @@ describe("INF-17655: a check seen to fail ends its accepted gap, approved or not
     expect(acceptedGap(asked, VITALS.id)).toBeUndefined();
   });
 
-  it("says how a failure ends the gap when a crewmate asks about it again", () => {
+  it("says how a failure ends the gap when a helper asks about it again", () => {
     const next = ran(vitalsGapAccepted(), 1, "untested", "next-build");
     expect(() => gapAsked(next, 1, VITALS.id, "gap-vitals-next")).toThrow(
       /store-vitals.*record a run with its result fail.*whatever approval/,
@@ -378,7 +378,7 @@ function taken(
   }
 }
 
-describe("INF-17655: both rules, over every order of steps", () => {
+describe("both rules, over every order of steps", () => {
   it("holds for every order of up to four commits, rewordings, approvals, actions, gaps and runs", () => {
     let orders = 0;
     const walk = (state: LiveValidation, facts: Facts, path: string[]) => {

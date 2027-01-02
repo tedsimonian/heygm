@@ -1,4 +1,4 @@
-/// INF-3851 piece 2: the scene pen's shaders, compiled when the renderer first starts (`ScenePenGPU`), so building the
+/// The scene pen's shaders, compiled when the renderer first starts (`ScenePenGPU`), so building the
 /// app needs no Metal toolchain of its own.
 enum ScenePenShaders {
     static let source = #"""

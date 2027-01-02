@@ -1,6 +1,6 @@
 import { type Card, type CardMessage, cardSchema } from "@shared/cards";
 import type { ChangePresentation } from "@shared/changePresentation";
-import { FIRST_CREWMATE_NOTE } from "@shared/firstCrewmateNote";
+import { FIRST_HELPER_NOTE } from "@shared/firstHelperNote";
 import * as m from "@shared/i18n/messages.generated";
 import { RISK_DIMENSIONS, type RiskDeclaration } from "@shared/risk";
 import { describe, expect, it, vi } from "vitest";
@@ -11,10 +11,10 @@ import { pendingMergeLine } from "./orchestrator/settleWords";
 
 function card(overrides: Partial<Card> & { id: string }): Card {
   return {
-    author: "firstmate",
+    author: "gm",
     priority: 15,
     title: "A note",
-    meta: "firstmate",
+    meta: "gm",
     body: "First line.\nSecond line.",
     actions: [],
     status: "ready",
@@ -44,7 +44,7 @@ function noticeOf(arriving: Card, facts?: (card: Card) => NoticeFacts) {
   return show.mock.calls[0]?.[0];
 }
 
-// The change behind the first notification of INF-5030's screenshot, as its
+// The change behind the first notification of an earlier task's screenshot, as its
 // saved story read: a pull request title in type(scope) form, a task title in
 // plain words, and a body the host opens with the heading Why.
 const TASK_TITLE = "Let standing directions approve check-only actions";
@@ -53,7 +53,7 @@ const WHAT_CHANGED =
 const HEAD = "c40687d8d4f738056e62db6ab98b90f7f7d17497";
 const STORY: ChangePresentation = {
   version: 2,
-  taskId: "inf-4968",
+  taskId: "hgm-4968",
   revision: 1,
   title: "feat(validation): honor existing standing directions for check-only actions",
   base: HEAD,
@@ -79,7 +79,7 @@ const STORY: ChangePresentation = {
 const STORY_FACTS = { project: "heygm", storyName: TASK_TITLE };
 
 describe("CardNotifier", () => {
-  it("INF-476 minimizing and restoring an open message never posts a notification", () => {
+  it("HGM-476 minimizing and restoring an open message never posts a notification", () => {
     const { instance, show } = notifier();
     const review = card({ id: "launch-review", title: "The launch review is ready" });
     instance.observe([review]);
@@ -115,7 +115,7 @@ describe("CardNotifier", () => {
     instance.observe([]);
     instance.observe([card({ id: "d1", title: "Pick a course" })]);
     expect(show).toHaveBeenCalledTimes(1);
-    // The card's id rides along, so a click on the notification opens that card (INF-4243's plan, piece 5).
+    // The card's id rides along, so a click on the notification opens that card (a plan, piece 5).
     expect(show).toHaveBeenCalledWith({
       kind: "card",
       title: m.uiCardKindNote(),
@@ -130,17 +130,17 @@ describe("CardNotifier", () => {
   it("notifies when a card reaches the stage, not while it awaits its author", () => {
     const { instance, show } = notifier();
     instance.observe([]);
-    // A crewmate's new card waits for its close-out: not there yet.
+    // A helper's new card waits for its close-out: not there yet.
     instance.observe([card({ id: "c1", title: "Pick a course", awaiting: "close-out" })]);
     expect(show).not.toHaveBeenCalled();
     instance.observe([card({ id: "c1", title: "Pick a course" })]);
     expect(show).toHaveBeenCalledTimes(1);
-    // The captain replied: off the stage. Its return is an arrival.
+    // The person replied: off the stage. Its return is an arrival.
     instance.observe([card({ id: "c1", title: "Pick a course", awaiting: "answer" })]);
     instance.observe([card({ id: "c1", title: "Pick a course, answered" })]);
     expect(show).toHaveBeenCalledTimes(2);
     // A card that arrives after awaiting its close-out is new; one that
-    // returns with its author's answer is a reply (INF-4774's plan, "New card or Reply").
+    // returns with its author's answer is a reply (a plan, "New card or Reply").
     expect(show).toHaveBeenNthCalledWith(1, expect.objectContaining({ kind: "card" }));
     expect(show).toHaveBeenLastCalledWith(
       expect.objectContaining({ kind: "reply", title: m.noticeReply() }),
@@ -150,7 +150,7 @@ describe("CardNotifier", () => {
   it("notifies when a replied-under card returns with its answer", () => {
     const { instance, show } = notifier();
     instance.observe([card({ id: "c1", title: "Pick a course" })]);
-    // The captain replied: off the stage, nothing to say yet.
+    // The person replied: off the stage, nothing to say yet.
     instance.observe([card({ id: "c1", title: "Pick a course", awaiting: "answer" })]);
     instance.observe([card({ id: "c1", title: "Pick a course", awaiting: "close-out" })]);
     expect(show).not.toHaveBeenCalled();
@@ -163,7 +163,7 @@ describe("CardNotifier", () => {
     expect(show).toHaveBeenCalledTimes(1);
   });
 
-  it("notifies once when a kept card the captain replied under returns answered", () => {
+  it("notifies once when a kept card the person replied under returns answered", () => {
     const { instance, show } = notifier();
     instance.observe([card({ id: "c1", title: "Pick a course" })]);
     // A reply never moves its card: it stays on the stage, stamped, while its author answers.
@@ -238,12 +238,12 @@ describe("CardNotifier", () => {
     expect(pushed.show).not.toHaveBeenCalled();
   });
 
-  describe("its words (INF-5030's plan, arrangement A)", () => {
+  describe("its words (HGM-5030's plan, arrangement A)", () => {
     it("a merge card asks to merge in its project, names its task and says what changed", () => {
       const notice = noticeOf(
         card({
           id: "merge-standing-directions",
-          author: "crewmate",
+          author: "helper",
           title: STORY.title,
           body: presentationCardBody(STORY),
           actions: [{ id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } }],
@@ -262,7 +262,7 @@ describe("CardNotifier", () => {
       const notice = noticeOf(
         card({
           id: "story-note",
-          author: "crewmate",
+          author: "helper",
           title: STORY.title,
           body: `${pendingMergeLine("project")}${presentationCardBody(STORY)}`,
           actions: [],
@@ -276,11 +276,11 @@ describe("CardNotifier", () => {
       expect(notice.body).toBe(`${TASK_TITLE}\n${WHAT_CHANGED}`);
     });
 
-    it("a crewmate's question is a decision, named by its own title, with its first sentence", () => {
+    it("a helper's question is a decision, named by its own title, with its first sentence", () => {
       const notice = noticeOf(
         card({
           id: "port-question",
-          author: "crewmate",
+          author: "helper",
           title: "Give each journey its own port",
           body: [
             "<p>Two journeys read the same port, so one fails when both run at once.</p>",
@@ -301,8 +301,8 @@ describe("CardNotifier", () => {
       );
     });
 
-    // INF-7341's approved plan, part 3: the app draws "When each part and step starts" in a plan
-    // card's body, after the author's words and questions (INF-7986's plan), and the notice
+    // An approved plan, part 3: the app draws "When each part and step starts" in a plan
+    // card's body, after the author's words and questions (a plan), and the notice
     // reads the author's first sentence, never the strip's or the steps' moved beside it, even
     // when the author's open part holds no sentence.
     it("a plan card shows the author's first sentence, past the app's strip of when each part starts", () => {
@@ -328,7 +328,7 @@ describe("CardNotifier", () => {
           ],
         },
       );
-      expect(strip).toContain("data-inf-plan-parts");
+      expect(strip).toContain("data-gm-plan-parts");
       const steps = planStepsPanel([
         {
           id: "google-request",
@@ -345,7 +345,7 @@ describe("CardNotifier", () => {
         noticeOf(
           card({
             id: "gemini-plan",
-            author: "crewmate",
+            author: "helper",
             title: "Build the Gemini sign-in in two parts",
             body: placePlanStrips(body, `${strip}${steps}`),
             actions: [{ id: "build", label: "Approve and build", default: true }],
@@ -388,7 +388,7 @@ describe("CardNotifier", () => {
       expect(notice.body).toBe("This week's usage");
     });
 
-    it("a reply shows the author's answer since the captain's reply", () => {
+    it("a reply shows the author's answer since the person's reply", () => {
       const at = Date.now();
       const message = (id: number, who: CardMessage["who"], text: string): CardMessage => ({
         id,
@@ -398,10 +398,10 @@ describe("CardNotifier", () => {
         at: at + id,
       });
       const thread = [
-        message(1, "crewmate", "I started on the port fix."),
-        message(2, "captain", "Does it also cover the Linux journeys?"),
+        message(1, "helper", "I started on the port fix."),
+        message(2, "person", "Does it also cover the Linux journeys?"),
         message(3, "host", "Revised the card."),
-        message(4, "crewmate", "Yes: each Linux journey takes its own port too."),
+        message(4, "helper", "Yes: each Linux journey takes its own port too."),
       ];
       expect(authorAnswer(thread)).toBe("Yes: each Linux journey takes its own port too.");
       // Answered only by a revision, or not replied under at all: no answer.
@@ -415,7 +415,7 @@ describe("CardNotifier", () => {
       const instance = new CardNotifier({ enabled: () => true, focused: () => false, show, facts });
       const question = card({
         id: "c1",
-        author: "crewmate",
+        author: "helper",
         title: "Give each journey its own port",
       });
       instance.observe([question]);
@@ -446,18 +446,18 @@ describe("CardNotifier", () => {
 // note HeyGM writes from its own copy asks nothing of the person, so it
 // makes no notification when it arrives, while every card about their work still does.
 describe("CardNotifier and HeyGM's own notes (#656)", () => {
-  /** The first crewmate's note as `CardService.addRecordedFirstmateNote` puts it up. */
+  /** The first helper's note as `CardService.addRecordedGmNote` puts it up. */
   const appNote = (): Card =>
     card({
-      id: "firstmate-card-8f2c41d0",
-      title: FIRST_CREWMATE_NOTE.title,
-      body: FIRST_CREWMATE_NOTE.body,
+      id: "gm-card-8f2c41d0",
+      title: FIRST_HELPER_NOTE.title,
+      body: FIRST_HELPER_NOTE.body,
       width: "regular",
       appNote: true,
     });
   const decisionCard = (): Card =>
     card({
-      id: "firstmate-card-3-a1b2c3",
+      id: "gm-card-3-a1b2c3",
       priority: 30,
       title: "Which account should the nightly backup use?",
       body: "<p>The backup needs one account to sign in with.</p>",
@@ -476,12 +476,12 @@ describe("CardNotifier and HeyGM's own notes (#656)", () => {
     expect(show).toHaveBeenCalledTimes(1);
     expect(show.mock.calls[0]?.[0]).toMatchObject({
       kind: "card",
-      cardId: "firstmate-card-3-a1b2c3",
+      cardId: "gm-card-3-a1b2c3",
       title: m.uiCardKindDecision(),
     });
   });
 
-  it("#656 still notifies for the first mate's answer to a reply under the note", () => {
+  it("#656 still notifies for the GM's answer to a reply under the note", () => {
     const { instance, show } = notifier();
     instance.observe([]);
     instance.observe([appNote()]);
@@ -491,7 +491,7 @@ describe("CardNotifier and HeyGM's own notes (#656)", () => {
     expect(show).toHaveBeenCalledTimes(1);
     expect(show.mock.calls[0]?.[0]).toMatchObject({
       kind: "reply",
-      cardId: "firstmate-card-8f2c41d0",
+      cardId: "gm-card-8f2c41d0",
     });
   });
 
@@ -560,7 +560,7 @@ describe("CardNotifier and HeyGM's own notes (#656)", () => {
         away: fresh("awayAfterStage"),
       },
     };
-    const ENDED = { by: "firstmate" as const, at: 5, line: "The GM ended this card." };
+    const ENDED = { by: "gm" as const, at: 5, line: "The GM ended this card." };
     const inState = (base: Card, state: State): Card[] => {
       if (state === "absent") return [];
       if (state === "ready") return [base];

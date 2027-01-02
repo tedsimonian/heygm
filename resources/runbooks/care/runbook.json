@@ -2,9 +2,9 @@
   "id": "care",
   "name": "Rigor levels",
   "description": "What each rigor level asks of a change: Quick, Default and Careful.",
-  "firstmate": "guide.md",
-  "firstmateWhen": "before you start, review or steer work by its rigor (Quick, Default or Careful), on a Careful builder's or reviewer's report or handoff, and on a report naming a standing direction that reads the risk radar.",
-  "crew": [
+  "gm": "guide.md",
+  "gmWhen": "before you start, review or steer work by its rigor (Quick, Default or Careful), on a Careful builder's or reviewer's report or handoff, and on a report naming a standing direction that reads the risk radar.",
+  "studio": [
     {
       "file": "quick.json",
       "when": {

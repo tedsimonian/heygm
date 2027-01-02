@@ -51,7 +51,7 @@ function builtFixtures(root: string) {
   return { fixtures, digests };
 }
 
-// INF-8488: the build job keeps its signed copies for a reuse only after its
+// The build job keeps its signed copies for a reuse only after its
 // own installed check failed, and that check makes the tampered copy first.
 // A reuse accepts only the build's exact inventory and digests, so the check
 // must leave the kept folder as built: alpha run 47006533527 kept ten files,
@@ -59,7 +59,7 @@ function builtFixtures(root: string) {
 it.runIf(process.platform === "darwin")(
   "makes the tampered copy for the feed and leaves the kept signed copies as built",
   async () => {
-    const root = scratchDir("inf-installer-tampered-");
+    const root = scratchDir("gm-installer-tampered-");
     const work = join(root, "installed-updates");
     mkdirSync(work);
     const { fixtures, digests } = builtFixtures(root);

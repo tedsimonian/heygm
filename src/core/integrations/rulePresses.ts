@@ -11,7 +11,7 @@ import { IntegrationRefusal } from "./serviceTypes";
 import type { IntegrationSettingsStore } from "./store";
 
 /**
- * The captain's presses on a connection's rules in Settings: one action's
+ * The person's presses on a connection's rules in Settings: one action's
  * own rule or switch, and one group line (docs/integrations.md, "The rules"
  * and "Group rules"). Each writes the approvals and rule marks through
  * `writeRules`, once however many actions it sets.
@@ -21,7 +21,7 @@ import type { IntegrationSettingsStore } from "./store";
  * One action's own rule: its approval bound to its words now, a place's
  * own question chosen off when allowed, and the action set apart from its
  * group's standing rule. Any change of the rule or the switch ends Allow
- * for the rest of this task (INF-2993).
+ * for the rest of this task.
  */
 export function grantRule(
   store: IntegrationSettingsStore,

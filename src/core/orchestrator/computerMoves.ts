@@ -13,11 +13,11 @@ import type { MoveEnding, StayHold } from "@shared/workStay";
 import { seatTool } from "../axi/appToolWords";
 import { computerBehind } from "../connection/contractChanges";
 import {
-  crewmateCardBodiesDir,
-  crewmateEvidenceDir,
-  crewmateSessionsDir,
-  crewmateSourceCardsDir,
-  crewmateTempDir,
+  helperCardBodiesDir,
+  helperEvidenceDir,
+  helperSessionsDir,
+  helperSourceCardsDir,
+  helperTempDir,
 } from "../paths";
 import { errorText } from "../personal/errorText";
 import { type ComputerSaid, hoursMoveAskedLine, hoursMovedLine } from "../placed/hoursEnd";
@@ -34,17 +34,17 @@ import { defaultTaskBranch } from "../workspace/taskBranches";
 import { type MovedFolders, packHomeCopy, packWork, unpackWork } from "../workspace/workMove";
 import type { DependencyInstall } from "../workspace/workspaceService";
 import { ANSWER_BOUND, ComputerMoveEligibility } from "./computerMoveEligibility";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { type MovePath, outcomeKind } from "./moveCrossing";
 import { ModelWaitError } from "./moveErrors";
 import { tellAwayCopies, tellHandedOver, tellLeftComputer } from "./moveTellings";
 import { SourceConfirmations } from "./sourceConfirmations";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 import { whoAsked } from "./switchLines";
 import type { TaskMovesHost } from "./taskMoves";
 
 /** A move step that threw past its own handling; the next tick tries it again. */
 function warnMove(caught: unknown): void {
-  console.warn("[crew] a move to another computer could not go on yet:", caught);
+  console.warn("[studio] a move to another computer could not go on yet:", caught);
 }
 
 /** A destination as `readMoveOptions` reads it: `unanswered` when its refusal is that it did not answer. */
@@ -57,7 +57,7 @@ export type ReadMoveOptions =
     });
 
 /**
- * A started task's moves to another computer (docs/helper.md, "Moving a
+ * A started task's moves to another computer (docs/work-mode.md, "Moving a
  * started task"): at a safe pause, with its key, branch, working copy and
  * record kept, and each standing move driven one step further on the shared
  * tick. Callers reach it through `TaskMoves`, which builds it and keeps
@@ -81,11 +81,11 @@ export class ComputerMoves {
   readonly eligibility: ComputerMoveEligibility;
   /** Set once the resource readings it needs are attached (`waitingMovesOf`); until then a move for a wait waits. */
   appMoveCheck: AppMoveCheck | undefined;
-  /** Where heavy runs that left a line for a move go when it ends, and the crewmate's word of it. */
+  /** Where heavy runs that left a line for a move go when it ends, and the helper's word of it. */
   private readonly movedPlaces: MovedPlaces;
 
   constructor(
-    private readonly options: CrewSupervisorOptions,
+    private readonly options: StudioSupervisorOptions,
     private readonly host: TaskMovesHost,
     /** `TaskMoves`' own moves to another model, which a move to another computer waits for. */
     private readonly models: {
@@ -140,7 +140,7 @@ export class ComputerMoves {
   }
 
   /**
-   * Where a started task could move now (docs/helper.md, "Moving a started
+   * Where a started task could move now (docs/work-mode.md, "Moving a started
    * task"): the computer it runs on, and each other computer with why it
    * cannot take the task, when it cannot. A refusal is text.
    */
@@ -216,20 +216,20 @@ export class ComputerMoves {
   }
 
   /**
-   * Move a started task to another computer (docs/helper.md, "Moving a
+   * Move a started task to another computer (docs/work-mode.md, "Moving a
    * started task"): the record's Move to a computer, or move_task. It keeps
    * its key, branch, working copy, files and record. It moves at a safe
-   * pause - its crewmate's turn over and nothing it started still running.
-   * Its crewmate keeps working until then; the lane is held only once the
+   * pause - its helper's turn over and nothing it started still running.
+   * Its helper keeps working until then; the lane is held only once the
    * work starts crossing (`moveHoldsLane`). A refusal is text and changes nothing.
    */
   async requestComputerMove(
     taskId: string,
     ask: string,
-    by: "captain" | "firstmate",
+    by: "person" | "gm",
     keep: readonly string[] = [],
     leaveBehind = false,
-    /** The card whose captain choice asked it (`ComputerMove.card`). */
+    /** The card whose person choice asked it (`ComputerMove.card`). */
     card?: string,
     /**
      * Why the app asks it itself: the work hours of the computer it runs on
@@ -269,7 +269,7 @@ export class ComputerMoves {
     if (unavailable) return cannotMove(handle, unavailable.text);
     const fromName = this.computerName(from);
     const toName = this.computerName(to);
-    // The captain's yes to leaving work behind asks that computer first: one
+    // The person's yes to leaving work behind asks that computer first: one
     // that is connected but refuses every order is as out of reach as one gone.
     if (leaveBehind && from !== RUNS_ON_THIS_MAC && !this.eligibility.isAway(from, record.id))
       await this.options.machines?.answers?.(from);
@@ -296,7 +296,7 @@ export class ComputerMoves {
     } catch (caught) {
       return cannotMove(
         handle,
-        englishOf(said("crewmateMoveNoAnswer", { computer: toName, error: errorText(caught) })),
+        englishOf(said("helperMoveNoAnswer", { computer: toName, error: errorText(caught) })),
       );
     }
     if (refusal) return cannotMove(handle, refusal.text);
@@ -347,7 +347,7 @@ export class ComputerMoves {
             actor: by,
           },
     );
-    this.host.broadcastCrewCounts();
+    this.host.broadcastStudioCounts();
     if (!(await this.confirmations.move(record.id, from, at)))
       return { ok: true, text: SourceConfirmations.unconfirmedMove(handle, toName, fromName) };
     const waiting = this.eligibility.pauseBlockers(record.id);
@@ -363,12 +363,12 @@ export class ComputerMoves {
   }
 
   /**
-   * The crew line's word on a started task whose computer is out of reach
-   * (docs/helper.md, "Moving a task off a computer that is out of reach"):
-   * what this Mac holds of it, and that a move on the captain's yes
+   * The studio line's word on a started task whose computer is out of reach
+   * (docs/work-mode.md, "Moving a task off a computer that is out of reach"):
+   * what this Mac holds of it, and that a move on the person's yes
    * continues it elsewhere. Undefined while its computer is in reach, or
-   * it cannot move at all. Never a wake: the first mate reads it when
-   * the captain asks about the task.
+   * it cannot move at all. Never a wake: the GM reads it when
+   * the person asks about the task.
    */
   awayFact(record: TaskRecord): string | undefined {
     const from = this.computerOf(record);
@@ -396,7 +396,7 @@ export class ComputerMoves {
 
   async cancelComputerMove(
     taskId: string,
-    by: "captain" | "firstmate",
+    by: "person" | "gm",
   ): Promise<{ ok: boolean; text: string }> {
     const record = this.options.tasks.get(taskId) ?? this.options.tasks.resolve(taskId);
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
@@ -440,11 +440,11 @@ export class ComputerMoves {
   private localMoveFolders(taskId: string): MovedFolders {
     const paths = this.options.paths;
     return {
-      evidence: crewmateEvidenceDir(paths, taskId),
-      "card-bodies": crewmateCardBodiesDir(paths, taskId),
-      "source-cards": crewmateSourceCardsDir(paths, taskId),
-      sessions: crewmateSessionsDir(paths, taskId),
-      handover: join(crewmateTempDir(paths, taskId), HANDOVER_IN_DIR_NAME),
+      evidence: helperEvidenceDir(paths, taskId),
+      "card-bodies": helperCardBodiesDir(paths, taskId),
+      "source-cards": helperSourceCardsDir(paths, taskId),
+      sessions: helperSessionsDir(paths, taskId),
+      handover: join(helperTempDir(paths, taskId), HANDOVER_IN_DIR_NAME),
     };
   }
 
@@ -529,7 +529,7 @@ export class ComputerMoves {
     if (!record || current?.phase !== "waiting" || current.at !== move.at || current.away)
       return false;
     if (this.computerMoving.has(taskId)) return false;
-    const fact = said("crewmateMoveSourceSilent", { computer: this.computerName(move.from) });
+    const fact = said("helperMoveSourceSilent", { computer: this.computerName(move.from) });
     const notice = englishOf(fact);
     // Out of reach, the move's own footer already says so.
     const silent =
@@ -558,12 +558,12 @@ export class ComputerMoves {
   }
 
   /**
-   * The move itself, at a safe pause: the crewmate's conversation is let
+   * The move itself, at a safe pause: the helper's conversation is let
    * go, the work is packed where it runs - the branch's commits, what is
    * staged and what is not, the files git does not track and the task's own
    * folders - and unpacked on the destination, checked against what left.
    * Then the record names the destination once, which begins the task's
-   * next stay (docs/helper.md, "A task's stay"), a new conversation opens there with the
+   * next stay (docs/work-mode.md, "A task's stay"), a new conversation opens there with the
    * brief and where the earlier conversation is, and the old working copy
    * goes. A failure before that commit leaves the task where it was.
    */
@@ -579,7 +579,8 @@ export class ComputerMoves {
 
   /** Gives back open the stay this task's move took, when it holds one; the same stay. */
   private giveBackTaken(taskId: string): void {
-    if (this.options.tasks.placement.giveStayBack(taskId, "move")) this.host.broadcastCrewCounts();
+    if (this.options.tasks.placement.giveStayBack(taskId, "move"))
+      this.host.broadcastStudioCounts();
   }
 
   /** Resolves true once the move started carrying the work, false when it stays put for now. */
@@ -602,7 +603,7 @@ export class ComputerMoves {
     }
     const away = move.away;
     if ((await this.sourceSilent(move, taskId)) || this.eligibility.pauseBlockers(taskId).length) {
-      this.host.broadcastCrewCounts();
+      this.host.broadcastStudioCounts();
       return false;
     }
     // The ask above waited: a move another call started or changed meanwhile is that call's.
@@ -612,7 +613,7 @@ export class ComputerMoves {
     this.sourceAsked.delete(taskId);
     // The safe pause: the move takes the task's stay, so every other actor
     // waits behind it or is refused at its door until the move gives it back
-    // (docs/helper/stay-holder.md). A stay a close or a discard took,
+    // (docs/work-mode/stay-holder.md). A stay a close or a discard took,
     // or one that ended, is not the move's to take.
     if (!this.options.tasks.stays.take(taskId, "move")) return false;
     // Held through its rehearsal too, so no other look starts it and no cancel lands mid-read.
@@ -641,7 +642,7 @@ export class ComputerMoves {
     }
     const machines = this.options.machines;
     const attempt = String(this.host.now());
-    const pack = join(this.options.paths.crewmatesDir, taskId, "move", `move-${attempt}.pack`);
+    const pack = join(this.options.paths.helpersDir, taskId, "move", `move-${attempt}.pack`);
     let committed = false;
     try {
       const runtime = this.host.runtime(taskId);
@@ -673,7 +674,7 @@ export class ComputerMoves {
         phase: "moving",
         problem: undefined,
       });
-      this.host.broadcastCrewCounts();
+      this.host.broadcastStudioCounts();
       mkdirSync(dirname(pack), { recursive: true, mode: 0o700 });
       let out: { head: string; branch: string; repoDir: string };
       try {
@@ -802,7 +803,7 @@ export class ComputerMoves {
       committed = true;
       // A computer that runs work binds its own account there again.
       this.options.tasks.placement.setAccountId(taskId, accountId ?? null);
-      this.host.broadcastCrewCounts();
+      this.host.broadcastStudioCounts();
       await rm(pack, { force: true });
       // Still held: nothing on its lane starts a turn before it reopened there.
       await this.reopenMovedTask(taskId, true);
@@ -814,7 +815,7 @@ export class ComputerMoves {
         // Its record names the destination: the next tick reopens it there.
         this.options.tasks.note(
           taskId,
-          said("recordNoteCrewMovedNotReopened", { error: errorText(caught) }),
+          said("recordNoteStudioMovedNotReopened", { error: errorText(caught) }),
           { news: true },
         );
       }
@@ -823,7 +824,7 @@ export class ComputerMoves {
       this.computerMoving.delete(taskId);
       // Whatever ended it before its commit, the stay it took opens again.
       if (!committed) this.giveBackTaken(taskId);
-      this.host.broadcastCrewCounts();
+      this.host.broadcastStudioCounts();
     }
     if (committed) {
       this.goOnAfterMove(taskId);
@@ -833,10 +834,10 @@ export class ComputerMoves {
   }
 
   /**
-   * A moved task's crewmate goes on at once where it runs now, as one
+   * A moved task's helper goes on at once where it runs now, as one
    * after a model switch does (`carryOn`): its new conversation's restart
    * words ride the next full turn and never start one of their own
-   * (`CrewFacts.served`), so with nothing else on its lane it would sit
+   * (`StudioFacts.served`), so with nothing else on its lane it would sit
    * idle until something woke it. A task in the backlog or stopped takes
    * only the words sent to it, and a held lane nothing, a lane stuck at its
    * provider or held after the app stopped under its turn included: a
@@ -852,7 +853,7 @@ export class ComputerMoves {
     else this.host.deliverLane(taskId);
   }
 
-  /** Whether its crewmate goes on once its move ends; a conversation let go goes on too, as `deliverLane` reopens it. */
+  /** Whether its helper goes on once its move ends; a conversation let go goes on too, as `deliverLane` reopens it. */
   private goesOn(taskId: string): boolean {
     return (
       this.options.tasks.get(taskId)?.backlogSince == null &&
@@ -932,7 +933,7 @@ export class ComputerMoves {
         });
         return;
       }
-      const fact = said("recordNoteCrewMovedNotReopened", { error: errorText(caught) });
+      const fact = said("recordNoteStudioMovedNotReopened", { error: errorText(caught) });
       const problem = englishOf(fact);
       const move = this.options.tasks.get(taskId)?.shape?.computer_move;
       if (move && move.problem !== problem) {
@@ -948,7 +949,7 @@ export class ComputerMoves {
     await this.retireMovedSource(taskId);
   }
 
-  /** Whether a move the app asked itself may still land, by the rule it was asked by; the captain's always may. */
+  /** Whether a move the app asked itself may still land, by the rule it was asked by; the person's always may. */
   private async appMoveStands(
     taskId: string,
     move: ComputerMove,
@@ -962,8 +963,8 @@ export class ComputerMoves {
       kind: "placement",
       text: englishOf(
         stopped === "kept"
-          ? said("crewmateMoveRefusedKept", { computer: this.computerName(move.from) })
-          : said("crewmateMoveRefusedNoLonger", { computer: this.computerName(move.to) }),
+          ? said("helperMoveRefusedKept", { computer: this.computerName(move.from) })
+          : said("helperMoveRefusedNoLonger", { computer: this.computerName(move.to) }),
       ),
     };
   }
@@ -973,20 +974,20 @@ export class ComputerMoves {
     this.computerMoving.delete(taskId);
     this.giveBackTaken(taskId);
     const problem = englishOf(
-      said("crewmateMoveNoAnswerWaiting", { computer: this.computerName(move.to), error }),
+      said("helperMoveNoAnswerWaiting", { computer: this.computerName(move.to), error }),
     );
     const now = this.options.tasks.get(taskId)?.shape?.computer_move;
     if (now && this.sameMove(taskId, move) && now.problem !== problem)
       this.options.tasks.placement.setComputerMove(taskId, { ...now, problem });
-    this.host.broadcastCrewCounts();
+    this.host.broadcastStudioCounts();
   }
 
   /**
-   * A move its rehearsal refused at the safe pause (docs/helper.md, "A
+   * A move its rehearsal refused at the safe pause (docs/work-mode.md, "A
    * move's rehearsal"): nothing was let go, so the task stays where it is
    * with its conversation open, its runs keep their place in its computer's
    * line, and nothing was made on the computer it was to move to. Its
-   * timeline and the feed say why, and the first mate hears it once as the
+   * timeline and the feed say why, and the GM hears it once as the
    * typed fact a move that did not finish sends, with the refusal's words
    * as its reason.
    */
@@ -999,24 +1000,24 @@ export class ComputerMoves {
       next: null,
       ending: endingOf(move, "stayed", refusal.text),
       line: {
-        ...saidLine(said("crewmateMoveNotStarted", { to, reason: refusal.text, from })),
+        ...saidLine(said("helperMoveNotStarted", { to, reason: refusal.text, from })),
         actor: "host",
         feed: true,
       },
     });
     if (wrote) this.tellEnding(taskId, "stayed");
-    this.host.broadcastCrewCounts();
+    this.host.broadcastStudioCounts();
     this.host.deliverLane(taskId);
   }
 
   /**
    * Tells the move's one ending (`TaskPlacement.moveEnding`) to those who
-   * read it, once each: the crewmate's notice and the line's places
+   * read it, once each: the helper's notice and the line's places
    * (`MovedPlaces.moveEnded`, once by the move), and, for a move that
-   * stayed with a reason, the first mate's wake. Only the step that wrote the
-   * ending tells the first mate, so it hears it at most once. A landed move
+   * stayed with a reason, the GM's wake. Only the step that wrote the
+   * ending tells the GM, so it hears it at most once. A landed move
    * with no ending of its own - one an older build committed, or one a
-   * first mate arriving here took over (`TaskPlacement.takeOverHere`) -
+   * GM arriving here took over (`TaskPlacement.takeOverHere`) -
    * writes it now from the move on record, so it is told all the same.
    */
   private tellEnding(taskId: string, expected: MoveEnding["outcome"]): void {
@@ -1029,7 +1030,7 @@ export class ComputerMoves {
     }
     if (!record || ending?.outcome !== expected) return;
     if (ending.outcome === "stayed" && ending.reason !== undefined && ending.by !== undefined)
-      this.host.tellFirstmate(taskId, {
+      this.host.tellGm(taskId, {
         facts: {
           kind: "computer-move-unfinished",
           task: { id: record.id, key: record.key || record.id, title: record.title },
@@ -1049,7 +1050,7 @@ export class ComputerMoves {
   /**
    * A move that did not finish before its commit: the task stays where it
    * was, with its work and conversation there untouched, and its timeline
-   * and the feed say why. The first mate hears it as a typed fact, so it
+   * and the feed say why. The GM hears it as a typed fact, so it
    * answers where the move was asked. What the move made on the destination
    * is removed next (`undoing`).
    */
@@ -1072,7 +1073,7 @@ export class ComputerMoves {
     });
     // Told before the undo: a quit during it leaves phase undoing, whose boot path tells nothing.
     if (wrote) this.tellEnding(taskId, "stayed");
-    this.host.broadcastCrewCounts();
+    this.host.broadcastStudioCounts();
     await this.undoMovedDestination(taskId);
     this.host.deliverLane(taskId);
   }
@@ -1108,7 +1109,7 @@ export class ComputerMoves {
       if (this.sameMove(taskId, move)) this.options.tasks.placement.setComputerMove(taskId, null);
     } catch (caught) {
       // Kept, and tried again on the next tick.
-      console.warn("[crew] a moved copy could not be removed yet:", caught);
+      console.warn("[studio] a moved copy could not be removed yet:", caught);
     } finally {
       this.clearingMoves.delete(taskId);
     }
@@ -1168,7 +1169,7 @@ export class ComputerMoves {
         this.options.tasks.placement.setComputerMove(taskId, { ...move, problem });
     } finally {
       this.clearingMoves.delete(taskId);
-      this.host.broadcastCrewCounts();
+      this.host.broadcastStudioCounts();
     }
   }
 }

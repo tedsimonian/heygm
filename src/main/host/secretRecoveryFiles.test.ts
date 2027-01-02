@@ -5,7 +5,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { openRecovery, sealRecovery } from "../../core/secrets/recoveryArchive";
 import { readSecretRecoveryFiles, saveSecretRecoveryFiles } from "./secretRecoveryFiles";
 
-// Intent: INF-1109 recovery keeps an earlier working archive/key intact, saves
+// Intent: An earlier task recovery keeps an earlier working archive/key intact, saves
 // separate private files and reports a partial save without deleting either file.
 function files() {
   return sealRecovery({

@@ -9,7 +9,7 @@ import { buildDownloadUrl, buildUpdateTarget } from "../src/core/update/updateCh
 import { createUpdateChecker } from "../src/core/update/updateChecker";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-1613's approved Homebrew/Linux-only unblock must work even before the R2 domain exists.
+// An earlier task's approved Homebrew/Linux-only unblock must work even before the R2 domain exists.
 const version = "0.6.0";
 const sha256 = createHash("sha256")
   .update(readFileSync(new URL("../packaging/build/icon.png", import.meta.url)))

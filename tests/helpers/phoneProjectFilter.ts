@@ -3,8 +3,8 @@ import { seedTask } from "@core/tasks/seedTask";
 import { PHONE_PANEL_ID, PHONE_RUNBOOK_PANEL_ID } from "./phonePanels";
 
 /**
- * INF-2820 piece 2's project-filter part: three projects, each with its own tasks, a tag and an Activity line, and one
- * task waiting on the captain in the second project, so a focus on the first narrows Tasks, the tag row and Activity
+ * An earlier task's project-filter part: three projects, each with its own tasks, a tag and an Activity line, and one
+ * task waiting on the person in the second project, so a focus on the first narrows Tasks, the tag row and Activity
  * and counts one waiting elsewhere.
  */
 const PROJECTS = [
@@ -25,7 +25,7 @@ const MESSAGES = {
 } as const;
 
 /**
- * INF-2820 piece 3's project-filter-cards part: south-pier's later decisions, each arriving while the phone is focused
+ * An earlier task's project-filter-cards part: south-pier's later decisions, each arriving while the phone is focused
  * on north-pier, so Home holds it back until All projects or a tap on its notice.
  */
 const LATER_CARDS = {
@@ -57,7 +57,7 @@ export async function projectFilterCommand(
       const text = command === "project-filter-sent" ? MESSAGES.focused : MESSAGES.all;
       const sent = () =>
         writes
-          .filter((write) => write.channel === "inf:converse")
+          .filter((write) => write.channel === "gm:converse")
           .map((write) => write.args[0] as { text?: string } | undefined)
           .find((payload) => payload?.text === text);
       await until(() => sent() !== undefined);
@@ -69,7 +69,7 @@ export async function projectFilterCommand(
       const task = core.services.tasks.get(SOUTH_PIER_TASK);
       if (!task) throw new Error("The project-filter fixture is not seeded");
       const cards = core.services.supervisor.cards;
-      cards.emitCrewmateCard(
+      cards.emitHelperCard(
         task.id,
         {
           id,
@@ -80,12 +80,12 @@ export async function projectFilterCommand(
             { id: "second", label: "The second" },
           ],
         },
-        "crew",
+        "studio",
       );
-      cards.closeOut({ kind: "crewmate", taskId: task.id }, "idle");
+      cards.closeOut({ kind: "helper", taskId: task.id }, "idle");
       return { title };
     }
-    // INF-12223's phone piece: the panels' projects, set on the computer as its Settings → Panels saves them. The
+    // An earlier task's phone piece: the panels' projects, set on the computer as its Settings → Panels saves them. The
     // reading panel shows only in south-pier and the tally panel stays on All projects; then both show only there.
     case "project-filter-panels-south":
     case "project-filter-panels-all-south": {
@@ -106,7 +106,7 @@ export async function projectFilterCommand(
   }
 }
 
-/** South-pier's one task, whose decision waits on the captain (`seedProjects`). */
+/** South-pier's one task, whose decision waits on the person (`seedProjects`). */
 const SOUTH_PIER_TASK = "project-filter-spr-0";
 
 /** Added through the setup a person uses, once per home: a later call finds each project by name. */
@@ -116,13 +116,13 @@ async function seedProjects(core: Core) {
   for (const { name, key, tag, tasks: titles } of PROJECTS) {
     const repoId =
       core.services.repos.list().find((repo) => repo.name === name)?.id ??
-      (await core.dispatch("inf:repos:setup", [{ kind: "init", name, key }])).repo.id;
+      (await core.dispatch("gm:repos:setup", [{ kind: "init", name, key }])).repo.id;
     const ids = titles.map(
       (title, index) =>
         seedTask(tasks, {
           id: `project-filter-${key.toLowerCase()}-${index}`,
           title,
-          // The waiting task is a crewmate's, idle on its decision, as a started task waits on the captain.
+          // The waiting task is a helper's, idle on its decision, as a started task waits on the person.
           status: key === "SPR" ? "idle" : "queued",
           startPolicy: "on-request",
           repoId,
@@ -138,12 +138,12 @@ async function seedProjects(core: Core) {
       name: tag,
       description: `Work on the ${words}.`,
     });
-    tasks.replaceTags(first, { names: [tag] }, "captain");
+    tasks.replaceTags(first, { names: [tag] }, "person");
     const line = `Checked the ${words} readings`;
     tasks.turns.recordReport(first, { text: line, summary: line });
     if (key === "SPR") {
       const cards = core.services.supervisor.cards;
-      cards.emitCrewmateCard(
+      cards.emitHelperCard(
         first,
         {
           id: "south-pier-lamp",
@@ -154,9 +154,9 @@ async function seedProjects(core: Core) {
             { id: "sodium", label: "The sodium lamp" },
           ],
         },
-        "crew",
+        "studio",
       );
-      cards.closeOut({ kind: "crewmate", taskId: first }, "idle");
+      cards.closeOut({ kind: "helper", taskId: first }, "idle");
     }
     projects.push({ id: projectId, name, key, tag, line });
   }

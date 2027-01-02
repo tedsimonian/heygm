@@ -68,11 +68,11 @@ test("a batch whose checks wait in its CI's queue reads as waiting there", async
   }
 });
 
-// The captain's ask for manual control of their batches - "stop current batch, start the waiting
+// The person's ask for manual control of their batches - "stop current batch, start the waiting
 // batch, hold the waiting batch (past the scheduled gap)" - on the Batches panel, and their answer
 // on Stop: "Close it: changes go back in line, paused". The approved plan's done-when list: Pause
 // holds the waiting batch, Resume lets it go, Stop closes the pull request, its changes wait
-// paused, and the last day shows it stopped by the captain, and Start now forms the next batch at
+// paused, and the last day shows it stopped by the person, and Start now forms the next batch at
 // once. Its part 2: a running workflow on a disposable GitHub reads cancelled after Stop. Every
 // feature works from the keyboard (docs/keyboard.md), so the panel is driven by keys.
 test("the Batches panel pauses, resumes, stops and starts batches by keys", async () => {
@@ -87,7 +87,7 @@ test("the Batches panel pauses, resumes, stops and starts batches by keys", asyn
     const body = panelBody(page, PANEL);
     const at = (stop: string) => body.locator(`[data-batches-stop="${stop}:${REPO}"]`);
 
-    await test.step("Pause holds new batches in the captain's own words, and Resume lets them form", async () => {
+    await test.step("Pause holds new batches in the person's own words, and Resume lets them form", async () => {
       // A batch is open, so Start now waits for it to end; End reaches the waiting row's Pause.
       const first = at("open").locator("button").first();
       await focusOn(first);
@@ -171,7 +171,7 @@ test("the Batches panel pauses, resumes, stops and starts batches by keys", asyn
   }
 });
 
-// A Stop whose close GitHub takes but cannot read back still pauses new batches, as the captain's
+// A Stop whose close GitHub takes but cannot read back still pauses new batches, as the person's
 // answer on Stop has it ("Close it: changes go back in line, paused"), and says so in the app's
 // words. It keeps the keyboard in the panel (docs/keyboard.md): the pressed button was disabled
 // while it ran, and a refused Stop's confirm is gone, so focus goes back to Stop.
@@ -208,8 +208,8 @@ test("a Stop the app cannot finish says why, pauses new batches and keeps the ke
   }
 });
 
-// The captain's ask "why there's "1 not checked yet" for a long time? why is that one not
-// checked?" (INF-11415's answer): a part whose base was sent back from its batch is held out of
+// The person's ask "why there's "1 not checked yet" for a long time? why is that one not
+// checked?" (an answer): a part whose base was sent back from its batch is held out of
 // practice until its base is back in line, and the panel counted it as not checked yet. It now
 // says which change the part waits for, in the counts line and in the details card.
 test("a waiting part whose base is out of line reads as waiting for that change", async () => {
@@ -258,7 +258,7 @@ test("a waiting part whose base is out of line reads as waiting for that change"
   }
 });
 
-// The captain's ask "what is this guy that's not checked?" (INF-15989's answer): a pull request
+// The person's ask "what is this guy that's not checked?" (an answer): a pull request
 // stacked on another approved change's branch, approved before that change, stood ahead of it
 // in line, so practice left it out untried and the panel counted it as not checked yet. It now
 // goes right behind the change it is stacked on, practice reads it as fitting there, and its
@@ -308,7 +308,7 @@ test("a stacked change approved before the change it is stacked on fits right be
   }
 });
 
-// The same ask's follow-up (INF-15998): a pull request stacked on the branch of a task that is not
+// The same ask's follow-up: a pull request stacked on the branch of a task that is not
 // approved yet has no change in line or in a batch to go behind, so practice left it out untried
 // and the panel counted it as not checked yet. It now reads as waiting for that task by its key,
 // in the counts line and in the details card.
@@ -363,8 +363,8 @@ test("a stacked change whose base task is out of line reads as waiting for that 
   }
 });
 
-// The captain pressed Start now in a paused Batches panel with their own mouse and was told "Only
-// your own click or key press in this panel changes a setting" (INF-8674): after the app had put
+// The person pressed Start now in a paused Batches panel with their own mouse and was told "Only
+// your own click or key press in this panel changes a setting": after the app had put
 // focus back into a card's frame itself, closing command search, the window's page went on naming
 // that card while Chromium had moved focus into the panel. Start now and Resume share one path, so
 // both are pressed from that state; a script's click there still changes nothing.
@@ -382,7 +382,7 @@ test("a mouse press on Resume or Start now counts after command search closes ba
     const paused = body.locator("[data-batches-paused]");
     const refused = body.locator("[data-batches-refused]");
     await expect(paused).toBeVisible({ timeout: 30_000 });
-    // The captain's ask to see how the waiting changes fit (INF-11002's answer): the waiting row
+    // The person's ask to see how the waiting changes fit (an answer): the waiting row
     // counts them, and once the app's first passes try all three in the next batch, all fit.
     await expect(body.locator("[data-batches-line-practice]")).toHaveText(
       words.batchesPanelPracticeFits({ count: 3 }),
@@ -408,12 +408,12 @@ test("a mouse press on Resume or Start now counts after command search closes ba
           document.activeElement instanceof HTMLIFrameElement &&
           document.activeElement.closest("[data-panel-card-page]") !== null,
       );
-    // The captain's own press in the card, then command search opened and closed back into it.
+    // The person's own press in the card, then command search opened and closed back into it.
     // The press is aimed once the host has given the card's frame the height its page draws and
-    // the stage has centred the card at it, as the captain clicks a card that has come to rest:
+    // the stage has centred the card at it, as the person clicks a card that has come to rest:
     // after Resume the card's page drops its paused heading, the host shortens the card a few
     // frames later and the stage moves it down, so a press aimed in between lands on the card's
-    // title row in the window's own page and focus never goes into the card's frame (INF-9563).
+    // title row in the window's own page and focus never goes into the card's frame.
     // Command search opens only once the press has put focus in the card: the card's page handles
     // the press in its own process, and command search opened before it has gives focus back to
     // what held it before the press.
@@ -461,7 +461,7 @@ test("a mouse press on Resume or Start now counts after command search closes ba
       await expect(paused).toBeVisible();
     });
 
-    await test.step("the captain's own press on Resume lets new batches form", async () => {
+    await test.step("the person's own press on Resume lets new batches form", async () => {
       await closeSearchIntoCard();
       await pressInPanel(at("resume"));
       await expect(paused).toHaveCount(0);
@@ -471,7 +471,7 @@ test("a mouse press on Resume or Start now counts after command search closes ba
       await expect(details.locator("[data-batches-details-paused]")).toHaveCount(0);
     });
 
-    await test.step("the captain's own press on Start now forms the next batch at once", async () => {
+    await test.step("the person's own press on Start now forms the next batch at once", async () => {
       await closeSearchIntoCard();
       await pressInPanel(at("start-now"));
       await expect.poll(() => github.pulls().length, { timeout: 30_000 }).toBe(1);

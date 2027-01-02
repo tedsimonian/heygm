@@ -66,7 +66,7 @@ export function UpdateCommand({ command }: { command: string }) {
 
 /**
  * The line, with the version it offers as a link that opens that version's
- * release page (INF-3405, the captain's direction B: View release became
+ * release page (the person's direction B: View release became
  * this link, so Check for updates fits beside the next step).
  */
 function StepLine({

@@ -1,5 +1,5 @@
-import type { PanelProps, StoreValue } from "@firstmate/contracts";
-import { Badge } from "@firstmate/ui";
+import type { PanelProps, StoreValue } from "@gm/contracts";
+import { Badge } from "@gm/ui";
 import { useEffect, useState } from "react";
 import { asItems } from "./items";
 

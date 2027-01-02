@@ -21,7 +21,7 @@ export function ruleWords(rule: IntegrationActionView["rule"], asker?: string): 
 export function AskerLine({ integration }: { integration: IntegrationView }) {
   if (!integration.asker) return null;
   return (
-    <p className="fm-integrations-asker-line" data-integration-asker-line={integration.id}>
+    <p className="gm-integrations-asker-line" data-integration-asker-line={integration.id}>
       {m.settingsIntegrationsAskerLine({ asker: integration.asker })}
     </p>
   );
@@ -42,7 +42,7 @@ export function ActionRule({
     <Button
       variant="ghost"
       size="sm"
-      className="fm-forges-state fm-integration-rule"
+      className="gm-forges-state gm-integration-rule"
       data-integration-rule={action.rule}
       aria-label={`${action.label}: ${words}`}
       off={!action.enabled || action.paid === true}

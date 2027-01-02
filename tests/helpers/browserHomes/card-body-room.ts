@@ -12,7 +12,7 @@ const CARD_ID = "card-intake-round";
 const TASK_ID = "task-intake-round";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 /** What the card-body-room test's story reads back. */
 type Input = {
@@ -21,21 +21,21 @@ type Input = {
   body: string;
   files: { name: string; bytes: number }[];
   actions: { id: string; label: string; default?: boolean }[];
-  /** The captain's reply and the crewmate's answer under the card, which open its thread beside it. */
+  /** The person's reply and the helper's answer under the card, which open its thread beside it. */
   thread?: [string, string];
 };
 
 /**
- * The card from issue #627: a crewmate's wide decision on an outside intake
+ * The card from issue #627: a helper's wide decision on an outside intake
  * round, with three questions, three small notes files and three choices,
- * about the captain's message that held only a picture. The core adds the
+ * about the person's message that held only a picture. The core adds the
  * app's Decline when it shows the card. The card keeps only references to
  * its files; nothing here saves one.
  */
 export default function seed(userDataDir: string, input: Input): void {
   const db = openDatabase(userDataDir);
   try {
-    const worktreeDir = join(userDataDir, "crew", "intake-round");
+    const worktreeDir = join(userDataDir, "studio", "intake-round");
     mkdirSync(worktreeDir, { recursive: true });
     const tasks = new TaskService({ db, strict: true });
     seedTask(tasks, { id: TASK_ID, title: input.taskTitle, status: "idle", worktreeDir });
@@ -44,13 +44,13 @@ export default function seed(userDataDir: string, input: Input): void {
       text: "",
       images: [{ mimeType: "image/png" }],
     });
-    tasks.capture.attachAsk("ask-intake-round", TASK_ID, "tool:spawn_crewmate", true);
+    tasks.capture.attachAsk("ask-intake-round", TASK_ID, "tool:spawn_helper", true);
     tasks.capture.closeAsk("ask-intake-round", "closed");
     const cards = new CardStore(db);
     cards.upsert({
       id: CARD_ID,
       taskId: TASK_ID,
-      author: "crewmate",
+      author: "helper",
       meta: input.taskTitle,
       model: "claude-opus-5-5",
       priority: 30,
@@ -67,8 +67,8 @@ export default function seed(userDataDir: string, input: Input): void {
       }),
     });
     if (input.thread) {
-      cards.appendMessage({ cardId: CARD_ID, who: "captain", text: input.thread[0] });
-      cards.appendMessage({ cardId: CARD_ID, who: "crewmate", text: input.thread[1] });
+      cards.appendMessage({ cardId: CARD_ID, who: "person", text: input.thread[0] });
+      cards.appendMessage({ cardId: CARD_ID, who: "helper", text: input.thread[1] });
     }
   } finally {
     db.close();

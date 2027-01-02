@@ -1,5 +1,5 @@
 /**
- * A started task's switch to another model asked while its crewmate's turn
+ * A started task's switch to another model asked while its helper's turn
  * runs (docs/task-record.md, "Switching a started task to another model"):
  * saved on the record, shown, ended by Keep, replaced by a new ask, and run
  * once at the turn's end or, after a quit, before the interrupted turn goes
@@ -12,22 +12,22 @@ import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it, vi } from "vitest";
 import {
-  type FakeCrewmate,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  type FakeHelper,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reboot,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { effectiveReasoning } from "../routing/modelSlots";
 import type { Router } from "../routing/router";
 import { TaskService } from "../tasks/taskService";
-import { CONTEXT_CONTINUE_TEXT } from "./crewRenewals";
-import type { CrewSupervisor } from "./crewSupervisor";
 import { persistentBefore } from "./effortSwitches";
+import { CONTEXT_CONTINUE_TEXT } from "./studioRenewals";
+import type { StudioSupervisor } from "./studioSupervisor";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const GROK = { provider: "xai", id: "grok-5" };
 const CODEX = { provider: "openai-codex", id: "gpt-6.1-sol" };
@@ -54,28 +54,28 @@ function movePick(shape: WorkShape) {
 }
 
 /**
- * A task whose crewmate runs a turn that has not ended, on Grok 5. Every
- * crewmate the host opens answers on the model its spec asked for, and is
+ * A task whose helper runs a turn that has not ended, on Grok 5. Every
+ * helper the host opens answers on the model its spec asked for, and is
  * kept in `opened`, the first one the task started with.
  */
 async function busyTask(
   extras: Pick<NonNullable<Parameters<typeof setup>[1]>, "servedReasoning"> = {},
 ) {
-  const opened: FakeCrewmate[] = [];
+  const opened: FakeHelper[] = [];
   let sessions = 0;
   const open = vi.fn(async (spec: SessionSpec) => {
     sessions += 1;
     // Each session serves the effort its spec asked for, as a reasoning model does.
-    const crewmate = fakeCrewmate({
+    const helper = fakeHelper({
       model: spec.model ?? GROK,
       sessionId: `s-${sessions}`,
       resume: { backend: "pi", sessionFile: `/tmp/s-${sessions}.jsonl` },
       reasoning: { level: spec.thinking.level },
     });
-    opened.push(crewmate);
-    return crewmate as ModelSession;
+    opened.push(helper);
+    return helper as ModelSession;
   });
-  const h = setup(fakeCrewmate(), {
+  const h = setup(fakeHelper(), {
     routedModel: GROK,
     movePick,
     modelName: (model) => NAMES[key(model)] ?? model.id,
@@ -106,7 +106,7 @@ describe("a switch to another model asked mid-turn", () => {
   it("waits on the record, shows, and runs once the turn ends, with a line when asked and when switched", async () => {
     const h = await busyTask();
     const asked = await h.supervisor.moves.requestMove(h.taskId, {
-      by: "captain",
+      by: "person",
       model: key(CODEX),
     });
     expect(asked).toEqual({
@@ -114,7 +114,7 @@ describe("a switch to another model asked mid-turn", () => {
       text: `${h.tasks.get(h.taskId)?.key} "Fix the header" moves to GPT-6.1 Sol on Codex once its helper's turn ends.`,
     });
     expect(h.tasks.get(h.taskId)?.shape?.model_switch).toMatchObject({
-      by: "captain",
+      by: "person",
       model: key(CODEX),
       to: key(CODEX),
       running: key(GROK),
@@ -130,7 +130,7 @@ describe("a switch to another model asked mid-turn", () => {
     h.opened[0]?.finishPrompt();
     await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.model).toBe(key(CODEX)));
     await tick();
-    expect(h.opened.map((crewmate) => key(crewmate.modelRef() as never))).toEqual([
+    expect(h.opened.map((helper) => key(helper.modelRef() as never))).toEqual([
       key(GROK),
       key(CODEX),
     ]);
@@ -147,19 +147,19 @@ describe("a switch to another model asked mid-turn", () => {
     expect(notes.map((event) => event.data)).toEqual([
       expect.objectContaining({
         news: false,
-        said: expect.objectContaining({ m: "crewmateModelSwitchAskedCaptain" }),
+        said: expect.objectContaining({ m: "helperModelSwitchAskedPerson" }),
       }),
       expect.objectContaining({
         news: true,
-        said: expect.objectContaining({ m: "crewmateModelSwitchedProviderCaptain" }),
+        said: expect.objectContaining({ m: "helperModelSwitchedProviderPerson" }),
       }),
     ]);
   });
 
   it("ends with Keep, and the turn's end then keeps the model it runs on", async () => {
     const h = await busyTask();
-    await h.supervisor.moves.requestMove(h.taskId, { by: "captain", model: key(CODEX) });
-    expect(h.supervisor.moves.keepModel(h.taskId, "captain")).toEqual({
+    await h.supervisor.moves.requestMove(h.taskId, { by: "person", model: key(CODEX) });
+    expect(h.supervisor.moves.keepModel(h.taskId, "person")).toEqual({
       ok: true,
       text: `${h.tasks.get(h.taskId)?.key} "Fix the header" keeps Grok 5; its switch to another model ended.`,
     });
@@ -180,9 +180,9 @@ describe("a switch to another model asked mid-turn", () => {
 
   it("ends when asked for the model it already runs on, as Keep does", async () => {
     const h = await busyTask();
-    await h.supervisor.moves.requestMove(h.taskId, { by: "firstmate", model: key(CODEX) });
+    await h.supervisor.moves.requestMove(h.taskId, { by: "gm", model: key(CODEX) });
     const kept = await h.supervisor.moves.requestMove(h.taskId, {
-      by: "firstmate",
+      by: "gm",
       model: key(GROK),
     });
     expect(kept.ok).toBe(true);
@@ -194,8 +194,8 @@ describe("a switch to another model asked mid-turn", () => {
   // repair or reopen routes the same way"; "A new ask replaces a waiting one."
   it("is replaced by a new ask, and a level's switch keeps the level on the task's shape", async () => {
     const h = await busyTask();
-    await h.supervisor.moves.requestMove(h.taskId, { by: "captain", model: key(CODEX) });
-    const level = await h.supervisor.moves.requestMove(h.taskId, { by: "captain", level: "low" });
+    await h.supervisor.moves.requestMove(h.taskId, { by: "person", model: key(CODEX) });
+    const level = await h.supervisor.moves.requestMove(h.taskId, { by: "person", level: "low" });
     expect(level.ok).toBe(true);
     expect(h.tasks.get(h.taskId)?.shape?.model_switch).toMatchObject({
       level: "low",
@@ -212,25 +212,25 @@ describe("a switch to another model asked mid-turn", () => {
 
   it("keeps On demand as a premium ask in place of a level, which a named model then clears", async () => {
     const h = await busyTask();
-    await h.supervisor.moves.requestMove(h.taskId, { by: "captain", level: "premium" });
+    await h.supervisor.moves.requestMove(h.taskId, { by: "person", level: "premium" });
     h.opened[0]?.finishPrompt();
     await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.shape?.premium_ask).toBe(true));
     expect(h.tasks.get(h.taskId)?.shape?.level_ask).toBeUndefined();
     await vi.waitFor(() => expect(h.opened[1]?.isStreaming()).toBe(false));
-    await h.supervisor.steer.steerCrewmate(h.taskId, "next turn");
+    await h.supervisor.steer.steerHelper(h.taskId, "next turn");
     await vi.waitFor(() => expect(h.opened[1]?.isStreaming()).toBe(true));
-    await h.supervisor.moves.requestMove(h.taskId, { by: "captain", model: key(LOW) });
+    await h.supervisor.moves.requestMove(h.taskId, { by: "person", model: key(LOW) });
     h.opened[1]?.finishPrompt();
     await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.model).toBe(key(LOW)));
     expect(h.tasks.get(h.taskId)?.shape).toMatchObject({ override_model_id: key(LOW) });
     expect(h.tasks.get(h.taskId)?.shape?.premium_ask).toBeUndefined();
   });
 
-  // The captain's choice on this change's review: "The new model carries on
+  // The person's choice on this change's review: "The new model carries on
   // the work; your merge approval stays".
   it("Switch now ends the turn, switches, and carries the work on, keeping a merge approval", async () => {
     const h = await busyTask();
-    await h.supervisor.moves.requestMove(h.taskId, { by: "captain", model: key(CODEX) });
+    await h.supervisor.moves.requestMove(h.taskId, { by: "person", model: key(CODEX) });
     const revoke = vi.spyOn(h.supervisor.settling.approvals, "revokeMergeAuthorization");
     expect((await h.supervisor.moves.switchModel(h.taskId, "now")).ok).toBe(true);
     expect(h.opened[0]?.aborts).toHaveLength(1);
@@ -243,7 +243,7 @@ describe("a switch to another model asked mid-turn", () => {
 
   it("Switch now with no turn running and nothing waiting on its lane, after a quit, switches at once and carries the work on", async () => {
     const h = await busyTask();
-    await h.supervisor.moves.requestMove(h.taskId, { by: "captain", model: key(CODEX) });
+    await h.supervisor.moves.requestMove(h.taskId, { by: "person", model: key(CODEX) });
     await h.supervisor.disposeAll();
     h.inbox.ack(h.inbox.allFor(h.taskId).map((row) => row.id));
     const after = restart(h);
@@ -258,7 +258,7 @@ describe("a switch to another model asked mid-turn", () => {
   // docs/usage.md, "The cost limit": a hold "holds their lanes so nothing new is delivered".
   it("Switch now on a held lane switches but starts no turn", async () => {
     const h = await busyTask();
-    await h.supervisor.moves.requestMove(h.taskId, { by: "captain", model: key(CODEX) });
+    await h.supervisor.moves.requestMove(h.taskId, { by: "person", model: key(CODEX) });
     await h.supervisor.disposeAll();
     h.inbox.ack(h.inbox.allFor(h.taskId).map((row) => row.id));
     const after = restart(h);
@@ -273,15 +273,15 @@ describe("a switch to another model asked mid-turn", () => {
   // The task's goal: "...or on restart before the interrupted turn resumes."
   it("survives a quit and runs before the interrupted turn goes on", async () => {
     const h = await busyTask();
-    await h.supervisor.moves.requestMove(h.taskId, { by: "captain", model: key(CODEX) });
+    await h.supervisor.moves.requestMove(h.taskId, { by: "person", model: key(CODEX) });
     await h.supervisor.disposeAll();
     h.inbox.resetInFlight();
     expect(h.tasks.get(h.taskId)?.shape?.model_switch).toMatchObject({ model: key(CODEX) });
     const after = restart(h);
-    await after.steer.steerCrewmate(h.taskId, "carry on");
+    await after.steer.steerHelper(h.taskId, "carry on");
     await vi.waitFor(() => expect(h.opened.at(-1)?.promptCalls.length).toBeGreaterThan(0));
-    // The first crewmate the new launch opened is on the new model.
-    expect(h.opened.slice(1).map((crewmate) => key(crewmate.modelRef() as never))).toEqual([
+    // The first helper the new launch opened is on the new model.
+    expect(h.opened.slice(1).map((helper) => key(helper.modelRef() as never))).toEqual([
       key(CODEX),
     ]);
     expect(h.opened.at(-1)?.promptCalls.join("\n")).toContain("carry on");
@@ -289,12 +289,12 @@ describe("a switch to another model asked mid-turn", () => {
     await after.disposeAll();
   });
 
-  // Review finding keep-choice-during-switch: a captain's choice that lands
+  // Review finding keep-choice-during-switch: a person's choice that lands
   // on the running model ends a waiting switch as Keep does, and Keep leaves
   // a switch under way alone.
-  it("leaves a switch under way alone when the captain then picks the running model", async () => {
+  it("leaves a switch under way alone when the person then picks the running model", async () => {
     const h = await busyTask();
-    await h.supervisor.moves.requestMove(h.taskId, { by: "captain", model: key(CODEX) });
+    await h.supervisor.moves.requestMove(h.taskId, { by: "person", model: key(CODEX) });
     // The switch holds where it picks an account: under way, the record still on Grok 5.
     const moves = h.supervisor.moves as unknown as Record<
       "accountWhere",
@@ -316,7 +316,7 @@ describe("a switch to another model asked mid-turn", () => {
     expect(h.tasks.get(h.taskId)?.model).toBe(key(GROK));
 
     const pin = await h.supervisor.moves.requestMove(h.taskId, {
-      by: "captain",
+      by: "person",
       model: key(GROK),
     });
     expect(pin.ok).toBe(false);
@@ -328,7 +328,7 @@ describe("a switch to another model asked mid-turn", () => {
 
   it("reads Switching model while it runs", async () => {
     const h = await busyTask();
-    await h.supervisor.moves.requestMove(h.taskId, { by: "captain", model: key(CODEX) });
+    await h.supervisor.moves.requestMove(h.taskId, { by: "person", model: key(CODEX) });
     let seen: unknown;
     const moves = h.supervisor.moves;
     const run = moves.runWaitingSwitch.bind(moves);
@@ -354,14 +354,14 @@ describe("a switch beside a move to another computer", () => {
   const move = (phase: "waiting" | "moving") => ({
     from: RUNS_ON_THIS_MAC,
     to: "mini-device",
-    by: "captain" as const,
+    by: "person" as const,
     at: 1,
     phase,
   });
 
   it("holds a waiting computer move while the switch waits and runs, and goes first at the turn's end", async () => {
     const h = await busyTask();
-    await h.supervisor.moves.requestMove(h.taskId, { by: "captain", model: key(CODEX) });
+    await h.supervisor.moves.requestMove(h.taskId, { by: "person", model: key(CODEX) });
     h.tasks.placement.setComputerMove(h.taskId, move("waiting"));
     const waitingFor = () =>
       h.supervisor.moves.computerMoveFacts(h.tasks.get(h.taskId) as never).computerMove?.waitingFor;
@@ -388,7 +388,7 @@ describe("a switch beside a move to another computer", () => {
     expect(h.tasks.stays.take(h.taskId, "move")).toBe(true);
     h.tasks.placement.setComputerMove(h.taskId, move("moving"));
     const asked = await h.supervisor.moves.requestMove(h.taskId, {
-      by: "captain",
+      by: "person",
       model: key(CODEX),
     });
     expect(asked).toEqual({
@@ -409,15 +409,15 @@ function effortLines(h: Busy): string[] {
 }
 
 /**
- * `update_task reasoning` by `by`, as the first mate's tool sends it
- * (`firstmateTaskTools.ts`): the task's own effort changes, then a change
+ * `update_task reasoning` by `by`, as the GM's tool sends it
+ * (`gmTaskTools.ts`): the task's own effort changes, then a change
  * that moved it is handed to the open conversation.
  */
 function askEffort(
-  supervisor: CrewSupervisor,
+  supervisor: StudioSupervisor,
   h: Busy,
   level: ReasoningPick | null,
-  by: "captain" | "firstmate" = "firstmate",
+  by: "person" | "gm" = "gm",
 ) {
   const shape = h.tasks.get(h.taskId)?.shape;
   const before = shape?.override_reasoning;
@@ -445,10 +445,10 @@ function holdNextOpen(h: Busy): () => void {
 const effortsCappedAtExtraHigh = (requested: ReasoningChoice, quick: boolean) =>
   effectiveReasoning({ levels: ["low", "medium", "high", "xhigh"] }, requested, quick);
 
-/** The effort the task's newest crewmate serves. */
+/** The effort the task's newest helper serves. */
 const servedNow = (h: Busy) => h.opened.at(-1)?.reasoning()?.level;
 
-// Outside request #1964, part 2, with the captain's pick: a bare change
+// Outside request #1964, part 2, with the person's pick: a bare change
 // "Apply when the current turn ends, reopening the same conversation".
 describe("a change of effort asked mid-turn", () => {
   it("waits on the record, shows, and reopens the same conversation on the same model at the turn's end", async () => {
@@ -460,7 +460,7 @@ describe("a change of effort asked mid-turn", () => {
     });
     expect(h.tasks.get(h.taskId)?.shape).toMatchObject({
       override_reasoning: "low",
-      effort_switch: { by: "firstmate", running: "xhigh" },
+      effort_switch: { by: "gm", running: "xhigh" },
     });
     expect(h.supervisor.moves.modelSwitchFacts(h.tasks.get(h.taskId) as never)).toMatchObject({
       effortSwitch: { to: "low", running: "xhigh", state: "waiting" },
@@ -489,11 +489,11 @@ describe("a change of effort asked mid-turn", () => {
     expect(notes.map((event) => event.data)).toEqual([
       expect.objectContaining({
         news: false,
-        said: expect.objectContaining({ m: "crewmateEffortAskedFirstmate" }),
+        said: expect.objectContaining({ m: "helperEffortAskedGm" }),
       }),
       expect.objectContaining({
         news: true,
-        said: expect.objectContaining({ m: "crewmateEffortChangedFirstmate" }),
+        said: expect.objectContaining({ m: "helperEffortChangedGm" }),
         effortOpened: { model: key(GROK), reasoning: { level: "low" } },
       }),
     ]);
@@ -503,7 +503,7 @@ describe("a change of effort asked mid-turn", () => {
     const h = await busyTask();
     askEffort(h.supervisor, h, "low");
     askEffort(h.supervisor, h, "medium");
-    expect(h.supervisor.moves.efforts.keep(h.taskId, "captain")).toEqual({
+    expect(h.supervisor.moves.efforts.keep(h.taskId, "person")).toEqual({
       ok: true,
       text: `${h.tasks.get(h.taskId)?.key} "Fix the header" keeps extra high effort; its change of effort ended.`,
     });
@@ -521,15 +521,15 @@ describe("a change of effort asked mid-turn", () => {
     ]);
   });
 
-  // INF-16723 review finding F3: Keep puts back the effort before, Persistent included.
+  // An earlier task review finding F3: Keep puts back the effort before, Persistent included.
   it("puts back Persistent with its time budget's start when Keep ends a change from it", async () => {
     const h = await busyTask();
-    h.tasks.updateFields(h.taskId, { reasoning: "persistent" }, "captain");
+    h.tasks.updateFields(h.taskId, { reasoning: "persistent" }, "person");
     h.tasks.placement.persistentSince(h.taskId, 5_000);
     askEffort(h.supervisor, h, "low");
     expect(h.tasks.get(h.taskId)?.shape).toMatchObject({ override_reasoning: "low" });
     expect(h.tasks.get(h.taskId)?.shape?.override_persistent).toBeUndefined();
-    expect(h.supervisor.moves.efforts.keep(h.taskId, "captain").ok).toBe(true);
+    expect(h.supervisor.moves.efforts.keep(h.taskId, "person").ok).toBe(true);
     expect(h.tasks.get(h.taskId)?.shape).toMatchObject({
       override_reasoning: "max",
       override_persistent: true,
@@ -539,10 +539,10 @@ describe("a change of effort asked mid-turn", () => {
 
   it("clears the Persistent mark when Keep puts back an effort that was not Persistent", async () => {
     const h = await busyTask();
-    h.tasks.updateFields(h.taskId, { reasoning: "high" }, "captain");
+    h.tasks.updateFields(h.taskId, { reasoning: "high" }, "person");
     askEffort(h.supervisor, h, "persistent");
     expect(h.tasks.get(h.taskId)?.shape?.override_persistent).toBe(true);
-    expect(h.supervisor.moves.efforts.keep(h.taskId, "captain").ok).toBe(true);
+    expect(h.supervisor.moves.efforts.keep(h.taskId, "person").ok).toBe(true);
     const shape = h.tasks.get(h.taskId)?.shape;
     expect(shape?.override_reasoning).toBe("high");
     expect(shape?.override_persistent).toBeUndefined();
@@ -585,9 +585,9 @@ describe("a change of effort asked mid-turn", () => {
     });
 
     // Keep puts back the effort the open began at, which the conversation runs at.
-    expect(h.supervisor.moves.efforts.keep(h.taskId, "captain").ok).toBe(true);
+    expect(h.supervisor.moves.efforts.keep(h.taskId, "person").ok).toBe(true);
     expect(h.tasks.get(h.taskId)?.shape?.override_reasoning).toBe("low");
-    await nextTurn(h, () => h.supervisor.steer.steerCrewmate(h.taskId, "next turn"));
+    await nextTurn(h, () => h.supervisor.steer.steerHelper(h.taskId, "next turn"));
     askEffort(h.supervisor, h, "medium");
     h.opened.at(-1)?.finishPrompt();
     await vi.waitFor(() => expect(h.open).toHaveBeenCalledTimes(3));
@@ -608,7 +608,7 @@ describe("a change of effort asked mid-turn", () => {
     await vi.waitFor(() => expect(h.supervisor.moves.efforts.isRunning(h.taskId)).toBe(false));
     await tick();
     expect(h.tasks.get(h.taskId)?.shape?.effort_switch).toMatchObject({ running: "low" });
-    await nextTurn(h, () => h.supervisor.steer.steerCrewmate(h.taskId, "next turn"));
+    await nextTurn(h, () => h.supervisor.steer.steerHelper(h.taskId, "next turn"));
     h.opened.at(-1)?.finishPrompt();
     await vi.waitFor(() => expect(h.open).toHaveBeenCalledTimes(3));
     await vi.waitFor(() => expect(h.supervisor.moves.efforts.isRunning(h.taskId)).toBe(false));
@@ -653,7 +653,7 @@ describe("a change of effort asked mid-turn", () => {
     h.inbox.resetInFlight();
     expect(h.tasks.get(h.taskId)?.shape?.effort_switch).toMatchObject({ running: "xhigh" });
     const after = restart(h);
-    await after.steer.steerCrewmate(h.taskId, "carry on");
+    await after.steer.steerHelper(h.taskId, "carry on");
     await vi.waitFor(() => expect(h.opened.at(-1)?.promptCalls.length).toBeGreaterThan(0));
     expect(h.open).toHaveBeenCalledTimes(2);
     expect(servedNow(h)).toBe("low");
@@ -665,23 +665,23 @@ describe("a change of effort asked mid-turn", () => {
   // "A start whose conversation has not opened opens at it; an edit landing
   // after the start's read applies at the end of the first turn."
   it("asked after the start read the record but before its conversation opened, reopens at the first turn's end", async () => {
-    const opened: FakeCrewmate[] = [];
+    const opened: FakeHelper[] = [];
     let release = () => {};
     const gate = new Promise<void>((resolve) => {
       release = resolve;
     });
     const open = vi.fn(async (spec: SessionSpec) => {
       if (opened.length === 0) await gate;
-      const crewmate = fakeCrewmate({
+      const helper = fakeHelper({
         model: spec.model ?? GROK,
         sessionId: `s-${opened.length + 1}`,
         resume: { backend: "pi", sessionFile: "/tmp/s-1.jsonl" },
         reasoning: { level: spec.thinking.level },
       });
-      opened.push(crewmate);
-      return crewmate as ModelSession;
+      opened.push(helper);
+      return helper as ModelSession;
     });
-    const h0 = setup(fakeCrewmate(), {
+    const h0 = setup(fakeHelper(), {
       routedModel: GROK,
       movePick,
       modelName: (model) => NAMES[key(model)] ?? model.id,
@@ -711,7 +711,7 @@ describe("a change of effort asked mid-turn", () => {
   it("goes with a model switch asked beside it in one reopen", async () => {
     const h = await busyTask();
     askEffort(h.supervisor, h, "low");
-    await h.supervisor.moves.requestMove(h.taskId, { by: "firstmate", model: key(CODEX) });
+    await h.supervisor.moves.requestMove(h.taskId, { by: "gm", model: key(CODEX) });
     h.opened[0]?.finishPrompt();
     await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.model).toBe(key(CODEX)));
     await tick();
@@ -724,15 +724,15 @@ describe("a change of effort asked mid-turn", () => {
 
   it("switches once at the effort asked in the same update_task call, in the tool's order", async () => {
     const h = await busyTask();
-    // As `firstmateTaskTools.ts` runs one call: the edit, the switch, then the effort's hand-off.
+    // As `gmTaskTools.ts` runs one call: the edit, the switch, then the effort's hand-off.
     const before = h.tasks.get(h.taskId)?.shape?.override_reasoning;
-    h.tasks.updateFields(h.taskId, { reasoning: "low" }, "firstmate");
+    h.tasks.updateFields(h.taskId, { reasoning: "low" }, "gm");
     const move = await h.supervisor.moves.requestMove(h.taskId, {
-      by: "firstmate",
+      by: "gm",
       model: key(CODEX),
     });
     expect(move.ok).toBe(true);
-    h.supervisor.moves.efforts.asked(h.taskId, "firstmate", before);
+    h.supervisor.moves.efforts.asked(h.taskId, "gm", before);
     h.opened[0]?.finishPrompt();
     await vi.waitFor(() => expect(h.tasks.get(h.taskId)?.model).toBe(key(CODEX)));
     await tick();
@@ -744,8 +744,8 @@ describe("a change of effort asked mid-turn", () => {
   });
 });
 
-/** The next launch over what this one left, opening crewmates as `busyTask` does. */
-function restart(h: Busy): CrewSupervisor {
+/** The next launch over what this one left, opening helpers as `busyTask` does. */
+function restart(h: Busy): StudioSupervisor {
   return reboot(h, h.open as never, {
     // The launch opens the record again, which marks the turn the quit cut
     // interrupted, as the app's does.
@@ -757,7 +757,7 @@ function restart(h: Busy): CrewSupervisor {
 
 /*
  * Formal verification, bounded check. The rule: a model switch asked while
- * a crewmate's turn runs runs once at a turn's end, or never after Keep,
+ * a helper's turn runs runs once at a turn's end, or never after Keep,
  * and never cuts a turn short, across a quit; only Switch now stops a turn,
  * only while a switch waits, and the new model then carries the work on.
  *
@@ -806,19 +806,19 @@ async function play(order: Event[]): Promise<void> {
     waiting = undefined;
     switches += 1;
   };
-  const live = () => h.opened.at(-1) as FakeCrewmate;
+  const live = () => h.opened.at(-1) as FakeHelper;
   const where = (step: number) => `${order.join(" ")} (after event ${step + 1})`;
   for (const [step, event] of order.entries()) {
     if (event === "ask") {
       const target = waiting ? (waiting === key(GROK) ? key(CODEX) : key(GROK)) : other();
-      await supervisor.moves.requestMove(h.taskId, { by: "captain", model: target });
+      await supervisor.moves.requestMove(h.taskId, { by: "person", model: target });
       // Asking for the model it runs on ends a waiting switch, as Keep does.
       waiting = target === running ? undefined : target;
     } else if (event === "keep") {
-      supervisor.moves.keepModel(h.taskId, "captain");
+      supervisor.moves.keepModel(h.taskId, "person");
       waiting = undefined;
     } else if (event === "end" || event === "now") {
-      const crewmate = live();
+      const helper = live();
       if (event === "now") {
         // Switch now asks the turn to end only for a waiting switch; the backend ends it.
         const answer = await supervisor.moves.switchModel(h.taskId, "now");
@@ -826,19 +826,19 @@ async function play(order: Event[]): Promise<void> {
         if (waiting !== undefined) stops += 1;
       }
       const carries = event === "now" && waiting !== undefined;
-      crewmate.finishPrompt();
+      helper.finishPrompt();
       await settled(h, supervisor);
       turnEnds();
       if (carries)
         await vi.waitFor(() =>
           expect(h.opened.at(-1)?.promptCalls.length, where(step)).toBeGreaterThan(0),
         );
-      await nextTurn(h, () => supervisor.steer.steerCrewmate(h.taskId, "next turn"));
+      await nextTurn(h, () => supervisor.steer.steerHelper(h.taskId, "next turn"));
     } else {
       await supervisor.disposeAll();
       h.inbox.resetInFlight();
       supervisor = restart(h);
-      await nextTurn(h, () => supervisor.steer.steerCrewmate(h.taskId, "carry on"));
+      await nextTurn(h, () => supervisor.steer.steerHelper(h.taskId, "carry on"));
       turnEnds();
     }
     await tick();
@@ -846,32 +846,32 @@ async function play(order: Event[]): Promise<void> {
     expect(record?.model, where(step)).toBe(running);
     expect(record?.shape?.model_switch?.model, where(step)).toBe(waiting);
     const moved = h.opened.filter(
-      (crewmate, i) =>
-        i > 0 && key(crewmate.modelRef() as never) !== key(h.opened[i - 1]?.modelRef() as never),
+      (helper, i) =>
+        i > 0 && key(helper.modelRef() as never) !== key(h.opened[i - 1]?.modelRef() as never),
     ).length;
     expect(moved, where(step)).toBe(switches);
-    const stopped = h.opened.reduce((sum, crewmate) => sum + crewmate.aborts.length, 0);
+    const stopped = h.opened.reduce((sum, helper) => sum + helper.aborts.length, 0);
     expect(stopped, where(step)).toBe(stops);
   }
   await supervisor.disposeAll();
 }
 
 /**
- * Starts the task's next turn and waits until its live crewmate runs one. A
+ * Starts the task's next turn and waits until its live helper runs one. A
  * switch delivers its own turn, so the message may land in that turn as a
  * steer rather than start another prompt.
  */
 async function nextTurn(h: Busy, start: () => Promise<unknown>): Promise<void> {
   await start();
   await vi.waitFor(() => {
-    const crewmate = h.opened.at(-1);
-    expect(crewmate?.disposed).toBe(false);
-    expect(crewmate?.isStreaming()).toBe(true);
+    const helper = h.opened.at(-1);
+    expect(helper?.disposed).toBe(false);
+    expect(helper?.isStreaming()).toBe(true);
   });
 }
 
 /** Waits until no switch runs and the task's turn has ended. */
-async function settled(h: Busy, supervisor: CrewSupervisor): Promise<void> {
+async function settled(h: Busy, supervisor: StudioSupervisor): Promise<void> {
   await vi.waitFor(() => {
     expect(supervisor.moves.isMoving(h.taskId)).toBe(false);
     expect(supervisor.moves.modelSwitchFacts(h.tasks.get(h.taskId) as never)).not.toMatchObject({
@@ -884,7 +884,7 @@ async function settled(h: Busy, supervisor: CrewSupervisor): Promise<void> {
 /*
  * Formal verification, bounded check of a change of effort (outside request
  * #1964, part 2). The rule: a change of a started task's effort asked while
- * its crewmate's turn runs reopens the conversation once, at that turn's end
+ * its helper's turn runs reopens the conversation once, at that turn's end
  * or at the first open after a quit, at the newest effort asked; never after
  * Keep or an ask for the effort it runs at; it never cuts a turn short but
  * by Change now; and a model switch waiting beside it carries it in that one
@@ -947,7 +947,7 @@ async function playEffort(order: EffortEvent[]): Promise<void> {
     if (event === "effort") {
       const next: ReasoningChoice = target() === "low" ? "xhigh" : "low";
       const was = named;
-      askEffort(supervisor, h, next, "captain");
+      askEffort(supervisor, h, next, "person");
       named = next;
       if (next === runningEffort) effortWaits = false;
       else {
@@ -955,7 +955,7 @@ async function playEffort(order: EffortEvent[]): Promise<void> {
         effortWaits = true;
       }
     } else if (event === "keep") {
-      const answer = supervisor.moves.efforts.keep(h.taskId, "captain");
+      const answer = supervisor.moves.efforts.keep(h.taskId, "person");
       expect(answer.ok, where(step)).toBe(effortWaits);
       if (effortWaits) named = before;
       effortWaits = false;
@@ -963,22 +963,22 @@ async function playEffort(order: EffortEvent[]): Promise<void> {
       const other = runningModel === key(GROK) ? key(CODEX) : key(GROK);
       const target = modelWaits ? undefined : other;
       await supervisor.moves.requestMove(h.taskId, {
-        by: "captain",
+        by: "person",
         model: target ?? runningModel,
       });
       modelWaits = target;
     } else if (event === "opening") {
-      const crewmate = h.opened.at(-1) as FakeCrewmate;
+      const helper = h.opened.at(-1) as FakeHelper;
       const opensBefore = h.open.mock.calls.length;
       const release = modelWaits !== undefined || effortWaits ? holdNextOpen(h) : undefined;
-      crewmate.finishPrompt();
+      helper.finishPrompt();
       if (release) {
         await vi.waitFor(() => expect(h.open.mock.calls.length).toBe(opensBefore + 1));
         // The open began at the effort named before the ask lands.
         reopens();
         const next: ReasoningChoice = target() === "low" ? "xhigh" : "low";
         const was = named;
-        askEffort(supervisor, h, next, "captain");
+        askEffort(supervisor, h, next, "person");
         named = next;
         if (next === runningEffort) effortWaits = false;
         else {
@@ -992,9 +992,9 @@ async function playEffort(order: EffortEvent[]): Promise<void> {
         expect(supervisor.moves.efforts.isRunning(h.taskId)).toBe(false);
       });
       await tick();
-      await nextTurn(h, () => supervisor.steer.steerCrewmate(h.taskId, "next turn"));
+      await nextTurn(h, () => supervisor.steer.steerHelper(h.taskId, "next turn"));
     } else if (event === "end" || event === "now") {
-      const crewmate = h.opened.at(-1) as FakeCrewmate;
+      const helper = h.opened.at(-1) as FakeHelper;
       let carries = false;
       if (event === "now") {
         const answer = await supervisor.moves.switchEffort(h.taskId, "now");
@@ -1003,7 +1003,7 @@ async function playEffort(order: EffortEvent[]): Promise<void> {
         stops += 1;
         carries = true;
       }
-      crewmate.finishPrompt();
+      helper.finishPrompt();
       await vi.waitFor(() => {
         expect(supervisor.moves.isMoving(h.taskId)).toBe(false);
         expect(supervisor.moves.efforts.isRunning(h.taskId)).toBe(false);
@@ -1014,12 +1014,12 @@ async function playEffort(order: EffortEvent[]): Promise<void> {
         await vi.waitFor(() =>
           expect(h.opened.at(-1)?.promptCalls.length, where(step)).toBeGreaterThan(0),
         );
-      await nextTurn(h, () => supervisor.steer.steerCrewmate(h.taskId, "next turn"));
+      await nextTurn(h, () => supervisor.steer.steerHelper(h.taskId, "next turn"));
     } else {
       await supervisor.disposeAll();
       h.inbox.resetInFlight();
       supervisor = restart(h);
-      await nextTurn(h, () => supervisor.steer.steerCrewmate(h.taskId, "carry on"));
+      await nextTurn(h, () => supervisor.steer.steerHelper(h.taskId, "carry on"));
       if (modelWaits === undefined && !effortWaits) opens += 1;
       reopens();
     }
@@ -1030,7 +1030,7 @@ async function playEffort(order: EffortEvent[]): Promise<void> {
     expect(servedNow(h), where(step)).toBe(runningEffort);
     expect(record?.model, where(step)).toBe(runningModel);
     expect(h.open.mock.calls.length - 1, where(step)).toBe(opens);
-    const stopped = h.opened.reduce((sum, crewmate) => sum + crewmate.aborts.length, 0);
+    const stopped = h.opened.reduce((sum, helper) => sum + helper.aborts.length, 0);
     expect(stopped, where(step)).toBe(stops);
   }
   await supervisor.disposeAll();

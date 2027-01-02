@@ -13,7 +13,7 @@ export type RecordJoin = (typeof RECORD_JOINS)[number];
 /**
  * Appends to the Pi record at `file` the turns its other copy at `other`
  * gained and it lacks, so the conversation resumes from every turn, in the
- * order they were taken (docs/helper.md, "Holding a conversation"). The two
+ * order they were taken (docs/work-mode.md, "Holding a conversation"). The two
  * are one conversation when they begin with the same header; they part at the
  * first line that differs. Pi's record is an append-only tree whose current
  * entry is the file's last, so the other copy's later entries are appended as

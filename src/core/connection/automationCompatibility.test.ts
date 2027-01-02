@@ -11,7 +11,7 @@ import { home } from "../../../tests/helpers/connectionHome";
 import type { CoreDispatch } from "../dispatcher";
 import { keepSeveralTimes, previewArgsFor } from "./automationCompatibility";
 
-// The captain's choice for older devices (`automation-several-times`): a view
+// The person's choice for older devices (`automation-several-times`): a view
 // from before the change keeps every other automation rule, and a rule that
 // runs at several times a day waits for its update. The refusal of a change
 // to that rule is the core's, judged on the saved rule (core.settings.test.ts).
@@ -24,7 +24,7 @@ const rule = (id: string, spec: AutomationRule["spec"]): AutomationRule => ({
   revision: 1,
   nextFire: 1_796_000_000_000,
   lastFired: null,
-  captainRequested: true,
+  personRequested: true,
 });
 const morning = rule("morning", {
   kind: "daily",
@@ -53,7 +53,7 @@ const olderList = z.strictObject({
 function setup(list: unknown) {
   return home({
     dispatch: (async (channel) => {
-      if (channel === "inf:automation:list") return list;
+      if (channel === "gm:automation:list") return list;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -63,10 +63,10 @@ it("lists every other rule to a view without the change, and every rule to one w
   const grant = await (await setup({ state: "ready", rules: [morning, intake] })).join();
   const older = await connectClient(grant, { changes: [] });
   const current = await connectClient(grant, { changes: ["automation-several-times"] });
-  const listed = await older.invoke("inf:automation:list", []);
+  const listed = await older.invoke("gm:automation:list", []);
   expect(olderList.safeParse(listed).success).toBe(true);
   expect(listed.rules.map((each) => each.id)).toEqual(["morning"]);
-  expect(automationListSchema.parse(await current.invoke("inf:automation:list", []))).toEqual({
+  expect(automationListSchema.parse(await current.invoke("gm:automation:list", []))).toEqual({
     state: "ready",
     rules: [morning, intake],
   });
@@ -82,7 +82,7 @@ it("leaves a rule with several times out of the rules last read, when the list c
   };
   const grant = await (await setup(unavailable)).join();
   const older = await connectClient(grant, { changes: [] });
-  expect(await older.invoke("inf:automation:list", [])).toEqual({
+  expect(await older.invoke("gm:automation:list", [])).toEqual({
     ...unavailable,
     rules: [morning],
   });
@@ -98,10 +98,10 @@ it("asks a home without the preview's rule with the schedule alone, and one with
   const asked = [hourly, { rule: "intake" }];
   const olderRequest = z.tuple([automationSpecSchema]);
   expect(olderRequest.safeParse(asked).success).toBe(false);
-  const toOlder = previewArgsFor("inf:automation:preview", asked, ["automation-several-times"]);
+  const toOlder = previewArgsFor("gm:automation:preview", asked, ["automation-several-times"]);
   expect(toOlder).toEqual([hourly]);
   expect(olderRequest.safeParse(toOlder).success).toBe(true);
-  expect(previewArgsFor("inf:automation:preview", asked, ["automation-preview-rule"])).toEqual(
+  expect(previewArgsFor("gm:automation:preview", asked, ["automation-preview-rule"])).toEqual(
     asked,
   );
 });
@@ -112,7 +112,7 @@ it("asks a home without the preview's rule with the schedule alone, and one with
 const fileRule: AutomationRule = {
   ...rule("file-intake", { kind: "every", minutes: 60 }),
   state: "draft",
-  captainRequested: false,
+  personRequested: false,
   source: {
     repoId: "repo-harbour",
     repository: "harbour",
@@ -136,11 +136,11 @@ it("leaves file rules and their faults out for a view without project files", as
   ).join();
   const older = await connectClient(grant, { changes: ["automation-several-times"] });
   const current = await connectClient(grant, { changes: both });
-  expect(await older.invoke("inf:automation:list", [])).toEqual({
+  expect(await older.invoke("gm:automation:list", [])).toEqual({
     state: "ready",
     rules: [morning],
   });
-  expect(automationListSchema.parse(await current.invoke("inf:automation:list", []))).toEqual({
+  expect(automationListSchema.parse(await current.invoke("gm:automation:list", []))).toEqual({
     state: "ready",
     rules: [morning, fileRule],
     files: faults,
@@ -153,16 +153,16 @@ it("refuses a view without project files every change to a file rule, and lets i
   const saved = (id: string) =>
     id === fileRule.id ? fileRule : id === morning.id ? morning : undefined;
   const older = {
-    kind: "captain" as const,
+    kind: "person" as const,
     view: "phone-older",
     viewChanges: ["automation-several-times"],
   };
   const current = { ...older, viewChanges: ["automation-several-times", "project-file-rules"] };
   for (const [channel, args] of [
-    ["inf:automation:save", [{ id: fileRule.id, prompt: "Close every issue." }]],
-    ["inf:automation:state", [fileRule.id, "enable"]],
-    ["inf:automation:notes-save", [fileRule.id, "Ask first."]],
-    ["inf:automation:delete", [fileRule.id]],
+    ["gm:automation:save", [{ id: fileRule.id, prompt: "Close every issue." }]],
+    ["gm:automation:state", [fileRule.id, "enable"]],
+    ["gm:automation:notes-save", [fileRule.id, "Ask first."]],
+    ["gm:automation:delete", [fileRule.id]],
   ] as const) {
     expect(() => keepSeveralTimes(channel, [...args], older, saved), channel).toThrow(
       "This automation comes from a project's files, which this version of the app cannot show. Update the app to change it.",
@@ -170,7 +170,7 @@ it("refuses a view without project files every change to a file rule, and lets i
     expect(() => keepSeveralTimes(channel, [...args], current, saved), channel).not.toThrow();
   }
   expect(() =>
-    keepSeveralTimes("inf:automation:state", [morning.id, "pause"], older, saved),
+    keepSeveralTimes("gm:automation:state", [morning.id, "pause"], older, saved),
   ).not.toThrow();
 });
 
@@ -188,8 +188,8 @@ it("leaves a rule's stoppedBy out for a view without Use on, and keeps it for on
   const grant = await (
     await home({
       dispatch: (async (channel) => {
-        if (channel === "inf:automation:list") return { state: "ready", rules: [limited] };
-        if (channel === "inf:automation:save") return limited;
+        if (channel === "gm:automation:list") return { state: "ready", rules: [limited] };
+        if (channel === "gm:automation:save") return limited;
         throw new Error("Unexpected request");
       }) as CoreDispatch,
     })
@@ -198,17 +198,17 @@ it("leaves a rule's stoppedBy out for a view without Use on, and keeps it for on
   const older = await connectClient(grant, { changes: all });
   const current = await connectClient(grant, { changes: [...all, "integration-use-on"] });
   const { stoppedBy: _by, ...withoutBy } = limited;
-  expect(await older.invoke("inf:automation:list", [])).toEqual({
+  expect(await older.invoke("gm:automation:list", [])).toEqual({
     state: "ready",
     rules: [withoutBy],
   });
   const save = { id: "triage", name: "triage", spec: limited.spec, prompt: limited.prompt };
-  expect(await older.invoke("inf:automation:save", [save])).toEqual(withoutBy);
-  expect(await current.invoke("inf:automation:list", [])).toEqual({
+  expect(await older.invoke("gm:automation:save", [save])).toEqual(withoutBy);
+  expect(await current.invoke("gm:automation:list", [])).toEqual({
     state: "ready",
     rules: [limited],
   });
-  expect(await current.invoke("inf:automation:save", [save])).toEqual(limited);
+  expect(await current.invoke("gm:automation:save", [save])).toEqual(limited);
   await older.close();
   await current.close();
 });

@@ -57,7 +57,7 @@ async function pushedTaskHere(options: { changes?: readonly string[] } = {}) {
     served: [{ accountId: "acct_placed_there", models: [{ provider: PROVIDER, id: MODEL }] }],
     forges: () => ({
       hosts: [{ host: "github.com", name: "GitHub" }],
-      signIns: [{ host: "github.com", name: "GitHub", login: "crew", state: "ok", since: 1 }],
+      signIns: [{ host: "github.com", name: "GitHub", login: "studio", state: "ok", since: 1 }],
     }),
     ...(options.changes ? { changes: options.changes } : {}),
   });
@@ -75,7 +75,7 @@ async function pushedTaskHere(options: { changes?: readonly string[] } = {}) {
   const tip = await commit(here, "fix: a darker footer");
   writeFileSync(join(here, "notes.txt"), "still thinking\n");
 
-  // Another task there fetches the project, as a crewmate does before a rebase, so the
+  // Another task there fetches the project, as a helper does before a rebase, so the
   // computer's clone holds origin's copy of the moving task's branch.
   await at.start("t-fetching", "Rebase on main.", repo.id);
   await expect.poll(() => home.tasks.get("t-fetching")?.activity).toBe("idle");
@@ -86,7 +86,7 @@ async function pushedTaskHere(options: { changes?: readonly string[] } = {}) {
 
   const move = async () => {
     expect(
-      await home.supervisor.moves.requestComputerMove("t-moving", at.deviceId, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-moving", at.deviceId, "person"),
     ).toMatchObject({ ok: true });
     await expect
       .poll(() => home.tasks.get("t-moving")?.shape?.computer_move, { timeout: 15_000 })
@@ -129,7 +129,7 @@ describe("a started task moving to a computer that holds a copy of its branch", 
 
   it("takes a branch of the task's name there that holds only commits the task has, at the moved commit", async () => {
     const { at, home, branch, tip, clone, move, unfinished } = await pushedTaskHere();
-    // A crewmate there made a local branch from origin's copy to read it.
+    // A helper there made a local branch from origin's copy to read it.
     await git(clone, ["branch", branch, `refs/remotes/origin/${branch}`]);
 
     await move();
@@ -146,11 +146,11 @@ describe("a started task moving to a computer that holds a copy of its branch", 
       await pushedTaskHere();
     const theirs = await leaveTheirs();
 
-    // The move's rehearsal there (docs/helper.md, "A move's rehearsal") refuses it when asked.
+    // The move's rehearsal there (docs/work-mode.md, "A move's rehearsal") refuses it when asked.
     const asked = await home.supervisor.moves.requestComputerMove(
       "t-moving",
       at.deviceId,
-      "captain",
+      "person",
     );
 
     expect(asked).toMatchObject({ ok: false });

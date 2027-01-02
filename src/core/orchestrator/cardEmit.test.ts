@@ -1,13 +1,13 @@
 import { NOTE_DONE_ACTION_ID } from "@shared/cardLeave";
 import { type Card, SETTLE_FACTS_OPEN } from "@shared/cards";
-import { FIRST_CREWMATE_NOTE } from "@shared/firstCrewmateNote";
+import { FIRST_HELPER_NOTE } from "@shared/firstHelperNote";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setup } from "../../../tests/helpers/cardServiceHarness";
 import { freshDatabase as openInMemoryDatabase } from "../../../tests/helpers/database";
 import { CardStore } from "../storage/cardStore";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { seedTask } from "../tasks/seedTask";
-import { FIRSTMATE_CARD_PREFIX } from "./cardEmit";
+import { GM_CARD_PREFIX } from "./cardEmit";
 import { CardService } from "./cardService";
 
 const decision = {
@@ -27,7 +27,7 @@ describe("CardService", () => {
     vi.useRealTimers();
   });
 
-  // INF-63 accepted direction B: attribution comes from the linked review, not body wording.
+  // Attribution comes from the linked review, not body wording.
   it("validates and persists review attribution, names the task, and refreshes its facts", () => {
     const { tasks, cardStore, make } = setup();
     seedTask(tasks, { id: "builder", title: "Fix the footer", status: "idle" });
@@ -47,14 +47,14 @@ describe("CardService", () => {
       { reviewTaskId: "review" },
       { reviewTaskId: "builder", taskId: "builder" },
     ]) {
-      expect(() => cards.addFirstmateCard({ ...decision, ...input })).toThrow(
+      expect(() => cards.addGmCard({ ...decision, ...input })).toThrow(
         "independent review of task_id",
       );
     }
     expect([...cards.values()]).toHaveLength(0);
-    const id = cards.addFirstmateCard({ ...decision, taskId: "builder", reviewTaskId: "review" });
-    // INF-2714: the first mate's card heads itself first mate, on a task too.
-    expect(cardStore.get(id)).toMatchObject({ reviewTaskId: "review", meta: "firstmate" });
+    const id = cards.addGmCard({ ...decision, taskId: "builder", reviewTaskId: "review" });
+    // The GM's card heads itself GM, on a task too.
+    expect(cardStore.get(id)).toMatchObject({ reviewTaskId: "review", meta: "gm" });
     expect(cards.get(id)?.body).toContain(verdict);
     verdict = "findings def5678 · risk medium";
     cards.refreshSettleFacts();
@@ -62,25 +62,25 @@ describe("CardService", () => {
     expect(cards.get(id)?.body).not.toContain("abc1234");
     const restored = make();
     expect(restored.get(id)?.reviewTaskId).toBe("review");
-    const ordinary = cards.addFirstmateCard({ ...decision, taskId: "builder" });
-    expect(cards.get(ordinary)).toMatchObject({ meta: "firstmate", taskId: "builder" });
+    const ordinary = cards.addGmCard({ ...decision, taskId: "builder" });
+    expect(cards.get(ordinary)).toMatchObject({ meta: "gm", taskId: "builder" });
     expect(cards.get(ordinary)?.reviewTaskId).toBeUndefined();
-    const alone = cards.addFirstmateCard(decision);
-    expect(cards.get(alone)?.meta).toBe("firstmate");
+    const alone = cards.addGmCard(decision);
+    expect(cards.get(alone)?.meta).toBe("gm");
   });
 
-  it("puts a crewmate's card up once and revises it in place under its id", () => {
+  it("puts a helper's card up once and revises it in place under its id", () => {
     const { tasks, gates, pushes, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const id = cards.emitCrewmateCard("t1", decision, "Build it", "GPT-6 Sol");
+    const id = cards.emitHelperCard("t1", decision, "Build it", "GPT-6 Sol");
     expect(id).toBe("card-t1-1");
     expect(gates).toEqual(["t1"]);
     // The model rides as its own field, for the chrome's chip, and survives a restart.
     expect(cards.get(id)).toMatchObject({ meta: "Build it", model: "GPT-6 Sol" });
     expect(cards.stored(id)).toMatchObject({ meta: "Build it", model: "GPT-6 Sol" });
 
-    const again = cards.emitCrewmateCard(
+    const again = cards.emitHelperCard(
       "t1",
       { ...decision, id, body: "<p>Revised.</p>" },
       "m",
@@ -97,11 +97,11 @@ describe("CardService", () => {
     expect(pushes.at(-1)?.map((card) => card.id)).toEqual([id]);
   });
 
-  it("names where a crewmate card's task runs beside its meta line, through a revision, a restart and its offer", () => {
+  it("names where a helper card's task runs beside its meta line, through a revision, a restart and its offer", () => {
     const { db, tasks, cardStore, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const id = cards.emitCrewmateCard("t1", decision, "Build it", "GPT-6 Sol", "on Mac mini");
+    const id = cards.emitHelperCard("t1", decision, "Build it", "GPT-6 Sol", "on Mac mini");
     // The place rides as its own field, never inside the meta line, so a
     // long title can give way while the place stays whole.
     expect(cards.get(id)).toMatchObject({
@@ -109,7 +109,7 @@ describe("CardService", () => {
       model: "GPT-6 Sol",
       place: "on Mac mini",
     });
-    cards.emitCrewmateCard(
+    cards.emitHelperCard(
       "t1",
       { ...decision, id, body: "<p>Revised.</p>" },
       "Build it",
@@ -117,12 +117,12 @@ describe("CardService", () => {
       "on Mac mini",
     );
     expect(new CardStore(db).get(id)).toMatchObject({ meta: "Build it", place: "on Mac mini" });
-    // The offer the captain was shown keeps it too.
+    // The offer the person was shown keeps it too.
     const offers = cardStore.observations(id).filter((observation) => observation.kind === "offer");
     expect(offers.at(-1)?.payload).toMatchObject({ meta: "Build it", place: "on Mac mini" });
     // A card from a task that runs here names no place.
     seedTask(tasks, { id: "t2", title: "Stay here", status: "idle" });
-    const here = cards.emitCrewmateCard("t2", decision, "Stay here", "GPT-6 Sol");
+    const here = cards.emitHelperCard("t2", decision, "Stay here", "GPT-6 Sol");
     expect(cards.get(here)).not.toHaveProperty("place");
   });
 
@@ -131,7 +131,7 @@ describe("CardService", () => {
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
     const fiveColumns = `<table><tr>${"<td>c</td>".repeat(5)}</tr></table>`;
-    const id = cards.emitCrewmateCard(
+    const id = cards.emitHelperCard(
       "t1",
       { ...decision, body: `<p>The costs, side by side.</p>${fiveColumns}` },
       "m",
@@ -139,15 +139,15 @@ describe("CardService", () => {
     expect(cards.get(id)?.width).toBe("wide");
 
     // A revision is decided afresh: the table is gone, so the short note is narrow.
-    cards.emitCrewmateCard("t1", { ...decision, id, body: "<p>One number now.</p>" }, "m");
+    cards.emitHelperCard("t1", { ...decision, id, body: "<p>One number now.</p>" }, "m");
     expect(cards.get(id)?.width).toBe("regular");
-    cards.emitCrewmateCard("t1", { ...decision, id, body: `<p>${"x".repeat(600)}</p>` }, "m");
+    cards.emitHelperCard("t1", { ...decision, id, body: `<p>${"x".repeat(600)}</p>` }, "m");
     expect(cards.get(id)?.width).toBeUndefined();
 
     // The author's hint widens a plain body; it cannot narrow a wide one.
-    cards.emitCrewmateCard("t1", { ...decision, id, width: "full" }, "m");
+    cards.emitHelperCard("t1", { ...decision, id, width: "full" }, "m");
     expect(cards.get(id)?.width).toBe("full");
-    const narrowed = cards.emitCrewmateCard(
+    const narrowed = cards.emitHelperCard(
       "t1",
       {
         ...decision,
@@ -164,64 +164,62 @@ describe("CardService", () => {
     expect(restored.stored(narrowed)?.width).toBe("full");
   });
 
-  it("holds a new crewmate card for its close-out and a revision of a shown one on the old version", () => {
+  it("holds a new helper card for its close-out and a revision of a shown one on the old version", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const id = cards.emitCrewmateCard("t1", decision, "m");
+    const id = cards.emitHelperCard("t1", decision, "m");
     expect(cards.snapshot()[0]?.awaiting).toBe("close-out");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
     expect(cards.snapshot()[0]?.awaiting).toBeUndefined();
 
     // A revision lands on the record; the stage keeps what it showed.
-    cards.emitCrewmateCard("t1", { ...decision, id, body: "<p>Revised.</p>" }, "m");
+    cards.emitHelperCard("t1", { ...decision, id, body: "<p>Revised.</p>" }, "m");
     expect(cards.get(id)?.body).toBe("<p>Revised.</p>");
     expect(cards.snapshot()[0]).toMatchObject({ body: decision.body });
     expect(cards.snapshot()[0]?.awaiting).toBeUndefined();
     // Another task's close-out is not this author's, and a report is not
-    // its turn's end: the card the captain already has redraws only then.
-    cards.closeOut({ kind: "crewmate", taskId: "t2" }, "idle");
+    // its turn's end: the card the person already has redraws only then.
+    cards.closeOut({ kind: "helper", taskId: "t2" }, "idle");
     expect(cards.snapshot()[0]?.body).toBe(decision.body);
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     expect(cards.snapshot()[0]?.body).toBe(decision.body);
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
     expect(cards.snapshot()[0]?.body).toBe("<p>Revised.</p>");
   });
 
-  it("puts the Firstmate's own cards up at once and holds one only for the captain's reply", () => {
+  it("puts the GM's own cards up at once and holds one only for the person's reply", () => {
     const { make } = setup();
     const cards = make();
-    const id = cards.addFirstmateCard(decision);
+    const id = cards.addGmCard(decision);
     expect(cards.snapshot()[0]?.awaiting).toBeUndefined();
-    cards.addFirstmateCard({ ...decision, id, body: "<p>Now three ways.</p>" });
+    cards.addGmCard({ ...decision, id, body: "<p>Now three ways.</p>" });
     expect(cards.snapshot()[0]?.body).toBe("<p>Now three ways.</p>");
 
-    const fourth = cards.addMessage(id, "captain", "and the fourth?");
+    const fourth = cards.addMessage(id, "person", "and the fourth?");
     expect(cards.snapshot()[0]?.awaiting).toBe("answer");
     // A turn that ends without answering leaves it held.
-    cards.closeOut({ kind: "firstmate" }, "turn-end");
+    cards.closeOut({ kind: "gm" }, "turn-end");
     expect(cards.snapshot()[0]?.awaiting).toBe("answer");
-    cards.addFirstmateCard({
+    cards.addGmCard({
       ...decision,
       id,
       body: "<p>Now three ways.</p>",
       reply: "There is no fourth.",
       answersMessage: fourth.id,
     });
-    cards.closeOut({ kind: "firstmate" }, "turn-end");
+    cards.closeOut({ kind: "gm" }, "turn-end");
     expect(cards.snapshot()[0]?.awaiting).toBeUndefined();
   });
 
   it("puts up no choice on a closed task, whose click would refuse it, but keeps its notes", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Prototype it", status: "idle" });
-    tasks.close("t1", { status: "done", reason: "answered", actor: "captain" });
+    tasks.close("t1", { status: "done", reason: "answered", actor: "person" });
     const cards = make();
-    expect(() => cards.addFirstmateCard({ ...decision, taskId: "t1" })).toThrow(
-      /Task t1 is closed/,
-    );
+    expect(() => cards.addGmCard({ ...decision, taskId: "t1" })).toThrow(/Task t1 is closed/);
     expect(cards.snapshot()).toHaveLength(0);
-    cards.addFirstmateCard({
+    cards.addGmCard({
       title: "It closed",
       body: "<p>Answered.</p>",
       actions: [],
@@ -230,20 +228,20 @@ describe("CardService", () => {
     expect(cards.snapshot()).toHaveLength(1);
   });
 
-  it("lets a crewmate revise a card the captain closed when no reply of his waited on it", () => {
+  it("lets a helper revise a card the person closed when no reply of his waited on it", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const id = cards.emitCrewmateCard("t1", decision, "m");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    const id = cards.emitHelperCard("t1", decision, "m");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     cards.dismiss(cards.shown(id) as Card);
-    cards.emitCrewmateCard("t1", { ...decision, id, body: "<p>Again.</p>" }, "m");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    cards.emitHelperCard("t1", { ...decision, id, body: "<p>Again.</p>" }, "m");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     expect(cards.snapshot().map((card) => card.id)).toEqual([id]);
   });
 
-  // INF-1389 friction 1, the captain's "Start now": a card the captain answered came back as a new question.
-  describe("a card the captain answered", () => {
+  // The person's "Start now": a card the person answered came back as a new question.
+  describe("a card the person answered", () => {
     function answered() {
       const { db, tasks, cardStore } = setup();
       const inbox = new InboxStore(db, { now: () => 1000 });
@@ -251,48 +249,48 @@ describe("CardService", () => {
         now: () => 1000,
         tasks,
         cardStore,
-        syncCaptainGate: () => {},
+        syncPersonGate: () => {},
         closeAnsweredTask: () => false,
         settleFacts: () => undefined,
         followupNotice: () => undefined,
         choiceUnheard: (card) =>
           inbox.holdsUndeliveredChoice(
-            card.id.startsWith(FIRSTMATE_CARD_PREFIX) ? FIRSTMATE_RECIPIENT : (card.taskId ?? ""),
+            card.id.startsWith(GM_CARD_PREFIX) ? GM_RECIPIENT : (card.taskId ?? ""),
             card.id,
           ),
-        broadcastCrewCounts: () => {},
+        broadcastStudioCounts: () => {},
         broadcastEvent: () => {},
         broadcastCards: () => {},
       });
-      // The 1:48 PM card: the first mate asked, the captain chose, and the
-      // choice went on the first mate's lane while its turn still ran.
+      // The 1:48 PM card: the GM asked, the person chose, and the
+      // choice went on the GM's lane while its turn still ran.
       const question = {
-        id: "inf-1320-next",
-        title: "INF-1320 closed: what next?",
+        id: "hgm-1320-next",
+        title: "HGM-1320 closed: what next?",
         body: "<p>The fix merged, but the bug it names may still be there.</p>",
         actions: [
           { id: "investigate", label: "Investigate the bug", default: true },
           { id: "leave", label: "Leave it" },
         ],
       };
-      const id = cards.addFirstmateCard(question);
+      const id = cards.addGmCard(question);
       const answers = [
         { name: "scope", values: ["cards"], labels: ["Only the cards"], changed: true },
       ];
       cards.resolve(cards.shown(id) as Card, "investigate", "investigate", answers);
       const row = inbox.enqueue(
-        FIRSTMATE_RECIPIENT,
+        GM_RECIPIENT,
         {
           facts: {
             kind: "card-choice",
-            to: "firstmate",
+            to: "gm",
             source: "chrome",
             card: { id, title: question.title },
             choice: { id: "investigate", label: "Investigate the bug", answers },
           },
         },
         undefined,
-        "captain",
+        "person",
       );
       return { cards, cardStore, inbox, question, id, row };
     }
@@ -300,7 +298,7 @@ describe("CardService", () => {
     it("refuses any revision written before the choice reached its author, carrying the choice", () => {
       const { cards, cardStore, question, id } = answered();
       for (const revision of [question, { ...question, actions: [] }]) {
-        expect(() => cards.addFirstmateCard(revision)).toThrow(
+        expect(() => cards.addGmCard(revision)).toThrow(
           /already answered card .* by choosing "Investigate the bug", and that answer has not reached you yet[\s\S]*scope: "Only the cards" \(cards\)/,
         );
       }
@@ -311,20 +309,20 @@ describe("CardService", () => {
     it("once heard, refuses a revision that still asks and shows one that only tells as a note", () => {
       const { cards, cardStore, inbox, question, id, row } = answered();
       inbox.markDelivered([row]);
-      expect(() => cards.addFirstmateCard(question)).toThrow(
+      expect(() => cards.addGmCard(question)).toThrow(
         /would ask them that question again\. Ask a new question on a new card/,
       );
       expect(cardStore.chosenAction(id)).toBe("investigate");
-      const told = cards.addFirstmateCard({
+      const told = cards.addGmCard({
         ...question,
-        title: "Investigating the bug INF-1320 names",
+        title: "Investigating the bug HGM-1320 names",
         actions: [],
       });
       expect(told).toBe(id);
       expect(cards.get(id)).toMatchObject({ actions: [] });
     });
 
-    it("refuses a crewmate's revision while its choice waits on the task's lane", () => {
+    it("refuses a helper's revision while its choice waits on the task's lane", () => {
       const { tasks, cardStore, db } = setup();
       seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
       const inbox = new InboxStore(db, { now: () => 1000 });
@@ -332,51 +330,51 @@ describe("CardService", () => {
         now: () => 1000,
         tasks,
         cardStore,
-        syncCaptainGate: () => {},
+        syncPersonGate: () => {},
         closeAnsweredTask: () => false,
         settleFacts: () => undefined,
         followupNotice: () => undefined,
         choiceUnheard: (card) => inbox.holdsUndeliveredChoice(card.taskId ?? "", card.id),
-        broadcastCrewCounts: () => {},
+        broadcastStudioCounts: () => {},
         broadcastEvent: () => {},
         broadcastCards: () => {},
       });
-      const id = cards.emitCrewmateCard("t1", decision, "m");
-      cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+      const id = cards.emitHelperCard("t1", decision, "m");
+      cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
       cards.resolve(cards.shown(id) as Card, "left", "left");
       const row = inbox.enqueue("t1", {
         facts: {
           kind: "card-choice",
-          to: "crewmate",
+          to: "helper",
           source: "chrome",
           card: { id, title: decision.title },
           choice: { id: "left", label: "Left" },
         },
       });
       const note = { ...decision, id, actions: [] };
-      expect(() => cards.emitCrewmateCard("t1", note, "m")).toThrow(/by choosing "Left"/);
+      expect(() => cards.emitHelperCard("t1", note, "m")).toThrow(/by choosing "Left"/);
       inbox.markDelivered([row]);
-      expect(cards.emitCrewmateCard("t1", note, "m")).toBe(id);
+      expect(cards.emitHelperCard("t1", note, "m")).toBe(id);
     });
   });
 
-  // INF-2718, from the captain's pick "Refuse re-showing a closed note":
-  // after an update, INF-2662's crewmate woke in a fresh conversation and
-  // raised the answer note the captain had just closed under its same id.
-  it("refuses every emit under the id of a note the captain closed, and shows nothing", () => {
+  // From the person's pick "Refuse re-showing a closed note":
+  // after an update, an earlier task's helper woke in a fresh conversation and
+  // raised the answer note the person had just closed under its same id.
+  it("refuses every emit under the id of a note the person closed, and shows nothing", () => {
     const { tasks, cardStore, db } = setup();
     seedTask(tasks, { id: "t1", title: "Find the orange helper", status: "idle" });
     const cards = new CardService({
       now: () => 1000,
       tasks,
       cardStore,
-      syncCaptainGate: () => {},
+      syncPersonGate: () => {},
       closeAnsweredTask: () => false,
       settleFacts: () => undefined,
       followupNotice: () => undefined,
       choiceUnheard: (card) =>
         new InboxStore(db, { now: () => 1000 }).holdsUndeliveredChoice(card.taskId ?? "", card.id),
-      broadcastCrewCounts: () => {},
+      broadcastStudioCounts: () => {},
       broadcastEvent: () => {},
       broadcastCards: () => {},
     });
@@ -386,41 +384,38 @@ describe("CardService", () => {
       actions: [],
       answering: true,
     };
-    const id = cards.emitCrewmateCard("t1", answer, "m");
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    const id = cards.emitHelperCard("t1", answer, "m");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     expect(cards.pressNote(cards.shown(id) as Card)).toBe("got-it");
     expect(cards.shown(id)).toBeUndefined();
     for (const again of [
       { ...answer, id },
       { ...decision, id },
     ]) {
-      expect(() => cards.emitCrewmateCard("t1", again, "m")).toThrow(
+      expect(() => cards.emitHelperCard("t1", again, "m")).toThrow(
         /the user closed your note .* so it stays closed and nothing was shown/,
       );
     }
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
     expect(cards.snapshot().filter((card) => card.taskId === "t1")).toEqual([]);
     expect(cardStore.past(id)?.ending).toMatchObject({
       how: "chose",
       actionId: NOTE_DONE_ACTION_ID,
-      by: "captain",
+      by: "person",
     });
   });
 
   it("keeps a recorded note that takes no reply that way across a restart, and every other card as it was", () => {
     const { make } = setup();
     const cards = make();
-    const quiet = cards.addRecordedFirstmateNote(
+    const quiet = cards.addRecordedGmNote(
       { title: "Welcome aboard", body: "<p>A.</p>" },
       () => {},
       {
         replies: false,
       },
     );
-    const plain = cards.addRecordedFirstmateNote(
-      { title: "Plain note", body: "<p>B.</p>" },
-      () => {},
-    );
+    const plain = cards.addRecordedGmNote({ title: "Plain note", body: "<p>B.</p>" }, () => {});
     const restored = make().snapshot();
     expect(restored.find((card) => card.id === quiet)?.replies).toBe(false);
     expect(restored.find((card) => card.id === plain)).not.toHaveProperty("replies");
@@ -429,14 +424,14 @@ describe("CardService", () => {
   // #656: the arrival of a note HeyGM writes from its own copy makes no
   // notification, so the host marks every recorded note, keeps the mark with the card,
   // and no author's card can claim it.
-  it("#656 marks the first crewmate's note as HeyGM's own across a restart, and never an author's card", () => {
+  it("#656 marks the first helper's note as HeyGM's own across a restart, and never an author's card", () => {
     const { make } = setup();
     const cards = make();
-    const note = cards.addRecordedFirstmateNote(FIRST_CREWMATE_NOTE, () => {}, {
+    const note = cards.addRecordedGmNote(FIRST_HELPER_NOTE, () => {}, {
       width: "regular",
     });
     const claimed = { ...decision, title: "A decision", appNote: true };
-    const authored = cards.addFirstmateCard(claimed);
+    const authored = cards.addGmCard(claimed);
     expect(cards.get(note)?.appNote).toBe(true);
     expect(cards.get(authored)).not.toHaveProperty("appNote");
     const restored = make().snapshot();
@@ -448,8 +443,8 @@ describe("CardService", () => {
     let clock = 1000;
     const { make } = setup(openInMemoryDatabase(), () => (clock += 1));
     const cards = make();
-    cards.addRecordedFirstmateNote({ title: "Plain note", body: "<p>A.</p>" }, () => {});
-    cards.addFirstmateCard({ ...decision, title: "A decision" });
+    cards.addRecordedGmNote({ title: "Plain note", body: "<p>A.</p>" }, () => {});
+    cards.addGmCard({ ...decision, title: "A decision" });
     cards.hostCards.raiseHostCard({
       id: "card-host-attention",
       title: "Host attention",
@@ -460,10 +455,10 @@ describe("CardService", () => {
     const order = () => cards.snapshot().map((card) => card.title);
     // An ordinary note sorts behind every decision and older note.
     expect(order()).toEqual(["Host attention", "A decision", "Plain note"]);
-    cards.addRecordedFirstmateNote({ title: "First on top", body: "<p>B.</p>" }, () => {}, {
+    cards.addRecordedGmNote({ title: "First on top", body: "<p>B.</p>" }, () => {}, {
       onTop: true,
     });
-    cards.addRecordedFirstmateNote({ title: "Second on top", body: "<p>C.</p>" }, () => {}, {
+    cards.addRecordedGmNote({ title: "Second on top", body: "<p>C.</p>" }, () => {}, {
       onTop: true,
     });
     expect(order()).toEqual([
@@ -474,7 +469,7 @@ describe("CardService", () => {
       "Plain note",
     ]);
     // Placement is where it goes now: a card arriving later sorts as it always does.
-    cards.addFirstmateCard({ ...decision, title: "A later decision" });
+    cards.addGmCard({ ...decision, title: "A later decision" });
     expect(order().slice(0, 2)).toEqual(["Second on top", "First on top"]);
     expect(
       make()

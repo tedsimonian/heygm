@@ -5,11 +5,11 @@ import { afterEach, describe, expect, it } from "vitest";
 import { buildFolderWatchHelper } from "../../scripts/build-load-supervisor";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { FOLDER_WATCH_HELPER, type FolderWatcher, FolderWatchProgram } from "./folderWatch";
-import { RUN_FORCE_DIR, RUN_FORCE_WATCH_SOURCE } from "./helper/runForce";
 import { loadBinProgram } from "./loadBin";
+import { RUN_FORCE_DIR, RUN_FORCE_WATCH_SOURCE } from "./workMode/runForce";
 
 /**
- * INF-18705: the app must keep answering while a Mac's file change service
+ * The app must keep answering while a Mac's file change service
  * restarts, so the program the app ships watches its folders for it. These
  * run that program on real folders; no test here restarts the service, which
  * every program on the computer shares (docs/fseventsd.md).

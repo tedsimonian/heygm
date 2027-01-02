@@ -16,7 +16,7 @@ import {
 import { RUN_REFUSED_EXIT, RUN_SETTINGS_EXIT, RUN_UPDATED_EXIT } from "./runCommand";
 import type { RunStatus } from "./runStatus";
 
-// INF-3660's plan, the captain's answer restart=wait-for-entry: "Wait for the start entry
+// A plan, the person's answer restart=wait-for-entry: "Wait for the start entry
 // when one is in place, then offer it; offer it at once when none will restart the run"
 // (docs/run.md, "When the command stops").
 describe("what a window says once its command stops", () => {
@@ -82,7 +82,7 @@ describe("what a window says once its command stops", () => {
     expect(entryRestarts("mac-daemon", end(RUN_REFUSED_EXIT))).toBe(true);
     expect(entryRestarts(null, end(RUN_UPDATED_EXIT))).toBe(false);
     // Windows' Task Scheduler starts the run at sign-in and when asked, never again after it ends
-    // (INF-4243's plan, piece 5), so the window offers Start it here at once.
+    // (a plan, piece 5), so the window offers Start it here at once.
     expect(entryRestarts("windows-task", end(RUN_UPDATED_EXIT))).toBe(false);
     expect(entryRestarts("windows-task", end(null))).toBe(false);
   });
@@ -124,7 +124,7 @@ describe("what a window says once its command stops", () => {
   });
 
   // The same rule at a launch: an entry that had its time since the recorded
-  // stop will not start the command, so the app opens as its own first mate.
+  // stop will not start the command, so the app opens as its own GM.
   it("does not wait at a launch for an entry that already had its time", () => {
     const updated = recorded("updated", RUN_UPDATED_EXIT);
     const at = (now: number) => ({ now, waitMs, startedHere: null });
@@ -176,11 +176,11 @@ describe("whether the window beside a command starts over once it ended", () => 
   const none = () => false;
   const waiting = () => true;
 
-  it("never on a plain stop or crash: the first mate stays stopped and the window says so", () => {
+  it("never on a plain stop or crash: the GM stays stopped and the window says so", () => {
     expect(startsOverOnStop({ running: false }, { moved: false, resetWaiting: none })).toBe(false);
   });
 
-  it("once the first mate moved away, or a reset another program took waits for the next start", () => {
+  it("once the GM moved away, or a reset another program took waits for the next start", () => {
     expect(startsOverOnStop({ running: false }, { moved: true, resetWaiting: none })).toBe(true);
     expect(startsOverOnStop({ running: false }, { moved: false, resetWaiting: waiting })).toBe(
       true,

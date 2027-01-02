@@ -12,9 +12,9 @@ import type {
 import { READER_WORDS } from "./readerReach";
 
 /**
- * The asks a call keeps for the captain (docs/integrations.md, "Approval"):
+ * The asks a call keeps for the person (docs/integrations.md, "Approval"):
  * the exact call, kept where its caller's asks wait, and the card the host
- * presents for it - an approval for a call the captain's rules hold, or a
+ * presents for it - an approval for a call the person's rules hold, or a
  * place's own question about a call they let run. `IntegrationsService`
  * decides when a call waits; this is how it waits.
  */
@@ -25,7 +25,7 @@ export type AskedCall = {
   /** The connection's id and its reference (`IntegrationAsk.integration`, `.connection`). */
   integration: string;
   connection: string;
-  /** The row's name, which the crew calls it by. */
+  /** The row's name, which the studio calls it by. */
   name: string;
   /** Who it is signed in as, while another row reaches the same service (`IntegrationAsk.account`). */
   account?: string;
@@ -33,12 +33,12 @@ export type AskedCall = {
   input: unknown;
   reason: string | undefined;
   /**
-   * Words a crewmate's github_write offered to make standing with the yes
+   * Words a helper's github_write offered to make standing with the yes
    * (`IntegrationAsk.standing`).
    */
   standing?: string;
   /**
-   * Why the crew's mode kept it (the one check's step 3): under Ask first
+   * Why the studio's mode kept it (the one check's step 3): under Ask first
    * its card offers Only this time alone (`IntegrationAsk.once`).
    */
   mode?: ModeKeep;
@@ -48,8 +48,8 @@ export type AskedCall = {
   signature: string;
   /**
    * What an allowance for the rest of the task would cover, or a place
-   * Always allow here would keep; none for a reader, nor for the first
-   * mate's or a panel's call whose kind names no place.
+   * Always allow here would keep; none for a reader, nor for the
+   * GM's or a panel's call whose kind names no place.
    */
   scope?: IntegrationScope;
   /** What Always allow saves on its card (`IntegrationAsk.always`); absent, the whole action. */
@@ -57,7 +57,7 @@ export type AskedCall = {
   now: () => number;
 };
 
-/** A kept ask's id, as the crewmate and its card name it. */
+/** A kept ask's id, as the helper and its card name it. */
 export function newAskId(): string {
   return `ia${randomUUID().replace(/-/g, "").slice(0, 12)}`;
 }
@@ -72,18 +72,14 @@ function panelLater(always: IntegrationAsk["always"]): string {
 }
 
 /**
- * The host keeps the exact call and presents its own card (INF-950): on
- * the caller's task, or for the first mate or a panel on the row the host
- * files for that card (INF-1108). A panel's reason is its manifest's why.
+ * The host keeps the exact call and presents its own card: on
+ * the caller's task, or for the GM or a panel on the row the host
+ * files for that card. A panel's reason is its manifest's why.
  */
 export function keepAsk(call: AskedCall, asks: IntegrationAskStore | undefined): IntegrationAnswer {
   const { caller, name, spec, reason, reader } = call;
-  const firstmate = caller.kind === "firstmate";
-  if (
-    !asks ||
-    (firstmate && !asks.keepForFirstmate) ||
-    (caller.kind === "panel" && !asks.keepForPanel)
-  )
+  const gm = caller.kind === "gm";
+  if (!asks || (gm && !asks.keepForGm) || (caller.kind === "panel" && !asks.keepForPanel))
     return {
       text:
         caller.kind === "panel"
@@ -93,7 +89,7 @@ export function keepAsk(call: AskedCall, asks: IntegrationAskStore | undefined):
     };
   if (typeof reason !== "string" || !reason.trim())
     return {
-      text: `Not run: ${name}'s ${spec.name} asks the user. Call again with ${firstmate || reader ? "reason" : "--reason"} explaining why this action is needed.`,
+      text: `Not run: ${name}'s ${spec.name} asks the user. Call again with ${gm || reader ? "reason" : "--reason"} explaining why this action is needed.`,
       refused: "invalid",
     };
   const ask = askOf(call);
@@ -118,7 +114,7 @@ export function keepAsk(call: AskedCall, asks: IntegrationAskStore | undefined):
         refused: "refused",
       };
     } else {
-      card = asks.keepForFirstmate?.(ask);
+      card = asks.keepForGm?.(ask);
     }
   } catch (error) {
     return {
@@ -141,13 +137,13 @@ export function keepAsk(call: AskedCall, asks: IntegrationAskStore | undefined):
   };
 }
 
-/** The ask a call keeps for the captain, as `keepAsk`, `keepConfirm` and asking ahead keep it. */
+/** The ask a call keeps for the person, as `keepAsk`, `keepConfirm` and asking ahead keep it. */
 export function askOf(call: AskedCall): IntegrationAsk {
   const { caller, spec, input } = call;
   return {
     id: newAskId(),
     kind: "integration",
-    ...(caller.kind === "firstmate" ? { by: "firstmate" as const } : {}),
+    ...(caller.kind === "gm" ? { by: "gm" as const } : {}),
     ...(caller.kind === "panel"
       ? {
           by: "panel" as const,
@@ -176,8 +172,8 @@ export function askOf(call: AskedCall): IntegrationAsk {
 }
 
 /**
- * The place stopped a call the captain's rules let run, to ask the
- * captain first (`IntegrationAnswer.confirm`): its question is kept as an
+ * The place stopped a call the person's rules let run, to ask the
+ * person first (`IntegrationAnswer.confirm`): its question is kept as an
  * ask on a card of its own, and the caller hears it waits, as a held call
  * does. Nothing ran, unless the place asked partway through an action
  * (`IntegrationConfirm.ran`), which the caller then hears.
@@ -193,7 +189,7 @@ export function keepConfirm(
   const kept = presentConfirm(asks, caller.kind === "task" ? caller.taskId : undefined, ask);
   if ("refused" in kept) return { text: kept.refused, refused: "refused" };
   return {
-    // i18n-exempt: words served to the crew, which stay English
+    // i18n-exempt: words served to the studio, which stay English
     text: `${confirm.ran ? `Partly run: ${confirm.ran} The rest waits:` : "Not run yet:"} ${name} asks the user to confirm ${spec.name} first. The app raised a card with ${name}'s question for ask ${ask.id}.${caller.kind === "panel" ? "" : " Do not emit another card or repeat the call. You will hear the outcome once through write-answered."}`,
     refused: "refused",
     ...(kept.card ? { card: kept.card } : {}),
@@ -201,7 +197,7 @@ export function keepConfirm(
 }
 
 /**
- * The place asked again about a call the captain answered: the same call
+ * The place asked again about a call the person answered: the same call
  * is kept as a new ask with the new question, on a new card. It answers why
  * the answered ask ran nothing, for that ask's outcome, and the new ask
  * once it is kept.
@@ -235,7 +231,7 @@ export function confirmAgain(
   return "refused" in kept
     ? { why: kept.refused }
     : {
-        // i18n-exempt: words served to the crew, which stay English
+        // i18n-exempt: words served to the studio, which stay English
         why: `${answered.place} asked the user to confirm it first, on a new card (ask ${again.id}). ${ran ? `${ran} The rest has not run` : "Nothing ran yet"}; you hear that ask's outcome once through write-answered.`,
         confirming: again.id,
       };
@@ -244,7 +240,7 @@ export function confirmAgain(
 /**
  * An outcome of a question the place asked partway through an action
  * (`IntegrationConfirm.ran`): a refusal or an unknown outcome also names what
- * already ran, so a question that never runs still tells the crew.
+ * already ran, so a question that never runs still tells the studio.
  */
 export function withRan(ask: WriteAsk, outcome: WriteAskOutcome): WriteAskOutcome {
   const ran = ask.kind === "integration" ? ask.confirm?.ran : undefined;
@@ -254,7 +250,7 @@ export function withRan(ask: WriteAsk, outcome: WriteAskOutcome): WriteAskOutcom
 
 /**
  * Keep a confirmation's ask where its asker's asks wait - the task's,
- * the first mate's row or the panel's - and put up its card, which no
+ * the GM's row or the panel's - and put up its card, which no
  * other ask joins. It answers the card when a new row holds it, or why it
  * could not be kept.
  */
@@ -263,13 +259,13 @@ function presentConfirm(
   taskId: string | undefined,
   ask: IntegrationAsk,
 ): { card?: string } | { refused: string } {
-  // i18n-exempt: words served to the crew, which stay English
+  // i18n-exempt: words served to the studio, which stay English
   const ran = ask.confirm?.ran ? ` ${ask.confirm.ran}` : "";
-  // i18n-exempt: words served to the crew, which stay English
+  // i18n-exempt: words served to the studio, which stay English
   const cannot = `Not run: ${ask.place} asks the user to confirm ${ask.action} first, and the app cannot put its question to the user here.${ran}`;
   try {
-    if (ask.by === "firstmate") {
-      const card = asks?.keepForFirstmate?.(ask);
+    if (ask.by === "gm") {
+      const card = asks?.keepForGm?.(ask);
       return card ? { card } : { refused: cannot };
     }
     if (ask.by === "panel") {
@@ -277,7 +273,7 @@ function presentConfirm(
       if (!kept) return { refused: cannot };
       if ("held" in kept)
         return {
-          // i18n-exempt: words served to the crew, which stay English
+          // i18n-exempt: words served to the studio, which stay English
           refused: `Not run: ${ask.place} asks the user to confirm ${ask.action} first, and the panel's ask for it already waits or was declined.${ran}`,
         };
       return { card: kept.card };
@@ -288,7 +284,7 @@ function presentConfirm(
     return {};
   } catch (error) {
     return {
-      // i18n-exempt: words served to the crew, which stay English
+      // i18n-exempt: words served to the studio, which stay English
       refused: `Not run: ${ask.place} asks the user to confirm ${ask.action} first, and the app could not keep the question: ${error instanceof Error ? error.message : String(error)}.${ran}`,
     };
   }

@@ -119,7 +119,7 @@ export type RoomRetryFacts = {
  * The room to start the task again on, or undefined to leave it waiting.
  * Only a start that failed for a typed want of room on this computer is
  * started again, only while nothing has moved it since that failure - the
- * captain's or the first mate's stop, a Start, a queue or a drop all write a
+ * person's or the GM's stop, a Start, a queue or a drop all write a
  * newer stop line - only on a go someone already gave, and once per room.
  */
 export function roomRetryDue(facts: RoomRetryFacts): string | undefined {

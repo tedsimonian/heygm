@@ -1,6 +1,6 @@
 name: Update from the last published alpha
 
-# INF-1900 direction D (docs/alpha.md, "The update check"): on Apple silicon,
+# An earlier task (docs/alpha.md, "The update check"): on Apple silicon,
 # a disposable virtual Mac installs the version alpha subscribers have now from its
 # public disk image and updates it through a local alpha feed. Once the
 # signing job uploaded its checked zip, the release calls it with that
@@ -8,7 +8,7 @@ name: Update from the last published alpha
 # restart it as the new version and keep its saved work. It builds, signs and
 # sends nothing.
 # Intel is a best-effort side effect of the universal build, never a hosted
-# Mac run (the captain, INF-1900).
+# Mac run (the person).
 
 on:
   workflow_call:

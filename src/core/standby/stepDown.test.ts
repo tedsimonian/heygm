@@ -18,7 +18,7 @@ import {
 } from "./stepDown";
 
 /**
- * An old home that returns, and two homes with one number (INF-4207 piece
+ * An old home that returns, and two homes with one number (an earlier task piece
  * 8; docs/devices.md, "An old home that returns" and "Two homes with one
  * number"): the home's real record and data folder, with the welcome each
  * copy's address answers given here, as the dial would hear it.
@@ -180,7 +180,7 @@ describe("an old home that returns", () => {
 });
 
 describe("two homes with one number", () => {
-  it("holds every act until the captain keeps this one, which takes the next number", async () => {
+  it("holds every act until the person keeps this one, which takes the next number", async () => {
     const home = setUp({
       homeNumber: 3,
       takeOver: "take-here",
@@ -208,7 +208,7 @@ describe("two homes with one number", () => {
     expect(home.steppedDown).toEqual([]);
   });
 
-  it("steps down to the other when the captain keeps it, and its acts stay held", async () => {
+  it("steps down to the other when the person keeps it, and its acts stay held", async () => {
     const home = setUp({
       homeNumber: 3,
       takeOver: "take-here",
@@ -253,7 +253,7 @@ describe("two homes with one number", () => {
     expect(home.steppedDown).toEqual([]);
   });
 
-  it("holds every act and asks when a window tells it of a second home it cannot reach, and steps down there if the captain keeps that one", async () => {
+  it("holds every act and asks when a window tells it of a second home it cannot reach, and steps down there if the person keeps that one", async () => {
     // Mac Studio is out of this home's reach: nothing answers its dial. Mac
     // mini, a copy both homes keep, is in reach here.
     const mini = studio({

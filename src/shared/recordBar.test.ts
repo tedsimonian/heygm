@@ -27,9 +27,9 @@ const active = (overrides: Partial<RecordBarInput> = {}) =>
   task({ status: "active", activity: "idle", startedAt: 5, ...overrides });
 
 describe("the record's action bar, from typed state only", () => {
-  // INF-2062: a started task back in the backlog offers Start, whatever it waits on.
+  // A started task back in the backlog offers Start, whatever it waits on.
   it("offers Start on started work back in the backlog, never blocked", () => {
-    expect(recordBarOf(active({ backlogSince: 9, ...blockedOn("FI3-6") }))).toEqual({
+    expect(recordBarOf(active({ backlogSince: 9, ...blockedOn("PI3-6") }))).toEqual({
       end: "stop-task",
       next: "start",
       blocked: false,
@@ -38,7 +38,7 @@ describe("the record's action bar, from typed state only", () => {
   it("gives every open status the bar as drawn: Drop task, then its one next step", () => {
     const bars = {
       planned: recordBarOf(task()),
-      blocked: recordBarOf(task(blockedOn("FI3-6"))),
+      blocked: recordBarOf(task(blockedOn("PI3-6"))),
       queued: recordBarOf(task({ startPolicy: "when-ready" })),
       working: recordBarOf(active({ activity: "running" })),
       idle: recordBarOf(active()),
@@ -76,7 +76,7 @@ describe("the record's action bar, from typed state only", () => {
     });
   });
 
-  // INF-16580, the captain's "dismiss the plan card and let it come back when critique is done";
+  // The person's "dismiss the plan card and let it come back when critique is done";
   // its plan: opening the card early from its task shows it with its running line.
   it("offers Show the card while the task's plan is away for its critique", () => {
     expect(
@@ -98,7 +98,7 @@ describe("the record's action bar, from typed state only", () => {
     ).toBeNull();
   });
 
-  // The captain's choice on INF-9997's review (card-c5184a71-review-finding-crash-hold):
+  // The person's choice on a review (card-c5184a71-review-finding-crash-hold):
   // "Hide Continue while the turn is held".
   it("offers no Continue on a turn held after the app stopped under it twice, and keeps Stop", () => {
     expect(
@@ -111,16 +111,16 @@ describe("the record's action bar, from typed state only", () => {
     ).toEqual({ end: "stop-task", next: null, blocked: false });
   });
 
-  // The captain's choice on INF-8452's review (card-b7110f58-review-8452-r1):
-  // a task handed to the first mate shows "Start off"; before the hand-off,
-  // Start is what hands it over (the captain's message 7874).
-  it("offers no Start on a task handed to the first mate, and Start before it is handed", () => {
-    expect(recordBarOf(task({ firstmate: "handed" }))).toEqual({
+  // The person's choice on a review (card-b7110f58-review-8452-r1):
+  // a task handed to the GM shows "Start off"; before the hand-off,
+  // Start is what hands it over (the person's message 7874).
+  it("offers no Start on a task handed to the GM, and Start before it is handed", () => {
+    expect(recordBarOf(task({ gm: "handed" }))).toEqual({
       end: "drop-task",
       next: null,
       blocked: false,
     });
-    expect(recordBarOf(task({ firstmate: "assigned" }))?.next).toBe("start");
+    expect(recordBarOf(task({ gm: "assigned" }))?.next).toBe("start");
   });
   it("has no bar on Done work, but offers Start again on dropped work", () => {
     expect(recordBarOf(task({ status: "done", closedReason: "merged" }))).toBeNull();
@@ -130,7 +130,7 @@ describe("the record's action bar, from typed state only", () => {
       blocked: false,
     });
     for (const extra of [
-      { replacedBy: "FI3-9" },
+      { replacedBy: "PI3-9" },
       { children: { total: 1, closed: 1 } },
       { kind: "decision" as const },
     ])
@@ -145,7 +145,7 @@ describe("the record's action bar, from typed state only", () => {
     expect(recordBarOf(active())?.end).toBe("stop-task");
     // Work returned to the queue after it started has no host op that ends it.
     expect(recordBarOf(task({ startedAt: 5 }))?.end).toBeNull();
-    // The Firstmate's own decision and operation rows end on their cards.
+    // The GM's own decision and operation rows end on their cards.
     expect(recordBarOf(task({ kind: "decision", waitingCardId: "card-1" }))).toEqual({
       end: "dismiss-question",
       next: "show-card",
@@ -167,11 +167,11 @@ describe("the record's action bar, from typed state only", () => {
       blocked: true,
     });
     // Blocked when-ready work reads Planned, with its Start disabled.
-    expect(recordBarOf(task({ startPolicy: "when-ready", ...blockedOn("FI3-6") }))).toMatchObject({
+    expect(recordBarOf(task({ startPolicy: "when-ready", ...blockedOn("PI3-6") }))).toMatchObject({
       next: "start",
       blocked: true,
     });
-    // Held work on request still starts on the captain's word: Start clears
+    // Held work on request still starts on the person's word: Start clears
     // the hold, as start_now does.
     const held = { blocked: false, held: true, needsYou: false, ready: false };
     expect(recordBarOf(task({ flags: held }))).toMatchObject({ next: "start", blocked: false });
@@ -189,12 +189,12 @@ describe("the record's action bar, from typed state only", () => {
       blocked: false,
     });
     // A blocked parent still gets no Start: its parts start, not it.
-    expect(recordBarOf(task({ ...blockedOn("FI3-6"), children: { total: 1, closed: 0 } }))).toEqual(
+    expect(recordBarOf(task({ ...blockedOn("PI3-6"), children: { total: 1, closed: 0 } }))).toEqual(
       { end: "drop-task", next: null, blocked: false },
     );
   });
 
-  // INF-6805's plan, piece 2: a parent's word follows its parts, but a part's card or
+  // A plan, piece 2: a parent's word follows its parts, but a part's card or
   // interruption is that part's own record's to answer.
   it("keeps a parent's bar its own while its word follows its parts", () => {
     const parent = { children: { total: 3, closed: 1 } };
@@ -210,17 +210,17 @@ describe("the record's action bar, from typed state only", () => {
     expect(recordBarOf(active({ activity: "interrupted", waitingCardId: "card-1" }))).toMatchObject(
       { next: "show-card" },
     );
-    expect(recordBarOf(task({ ...blockedOn("FI3-6"), waitingCardId: "card-1" }))).toMatchObject({
+    expect(recordBarOf(task({ ...blockedOn("PI3-6"), waitingCardId: "card-1" }))).toMatchObject({
       next: "show-card",
       blocked: false,
     });
-    // A wait the crewmate declared with no card to show leaves the slot empty.
-    expect(recordBarOf(active({ captainWait: true }))).toMatchObject({
+    // A wait the helper declared with no card to show leaves the slot empty.
+    expect(recordBarOf(active({ personWait: true }))).toMatchObject({
       next: null,
     });
   });
 
-  it("reads background work as Working, with nothing for the captain to do", () => {
+  it("reads background work as Working, with nothing for the person to do", () => {
     expect(recordBarOf(active({ workPosture: { state: "active", reason: "job" } }))).toMatchObject({
       next: null,
       end: "stop-task",

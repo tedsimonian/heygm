@@ -33,7 +33,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/HeyGM/HeyGMApp/PhoneWaitingPhotos.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhonePictureBudget.swift",
     "ios/HeyGM/HeyGMApp/PhoneConversationSheet.swift",
-    // The rows under the captain's words in the conversation every part's strip opens, and on its cards.
+    // The rows under the person's words in the conversation every part's strip opens, and on its cards.
     "ios/HeyGM/HeyGMApp/PhoneSentRows.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneSent.swift",
     // The conversation's rounds every part's strip reads (ReadOnlySession.swift).
@@ -48,7 +48,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/ReadOnlySession+Dial.swift",
     "ios/HeyGM/HeyGMApp/LibtailscaleBackend.swift",
     "ios/HeyGM/HeyGMApp/PhoneAppearance.swift",
-    // INF-6888's part 3: the chosen color theme every part's window carries.
+    // The chosen color theme every part's window carries.
     "ios/HeyGM/HeyGMApp/PhoneColorTheme.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneColorThemes.generated.swift",
     // The person's own themes the computer sends, kept for Yours, and the rule cards and panels draw them with.
@@ -56,7 +56,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/HeyGM/CardRuntime/themeRule.ts",
     "ios/HeyGM/HeyGMApp/PhoneCardBodies.swift",
     "ios/HeyGM/HeyGMApp/PhoneCardRow.swift",
-    // INF-5408: how far and after what rest a finger went on the card row and the deck (PhoneCardRow.swift).
+    // How far and after what rest a finger went on the card row and the deck (PhoneCardRow.swift).
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneTouchTrail.swift",
     "ios/HeyGM/HeyGMApp/PhoneCardDeck.swift",
     // The Maximize card control in every card head beside a side panel (PhoneCardHead.swift).
@@ -88,7 +88,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     // The computer's own update under every part's message box and in Settings (MessageComposer.swift).
     "ios/HeyGM/HeyGMApp/PhoneHomeUpdateViews.swift",
     "ios/HeyGM/HeyGMApp/PhoneModel.swift",
-    // INF-5265: the kept computers every part's model restores.
+    // The kept computers every part's model restores.
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneKeptMacs.swift",
     // Home's pages and the one-row bar every tab and sheet asks for (PhoneWorkspace.swift, PhoneStyle.swift).
     "ios/HeyGM/HeyGMApp/PhonePages.swift",
@@ -99,10 +99,10 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     // The Apple Pencil watch and placement under every part's Home and message box (PhoneWorkspace.swift).
     "ios/HeyGM/HeyGMApp/PhonePencilWatch.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhonePencil.swift",
-    // INF-2820 piece 2: Filter in every part's top bar, and the focus every tab and the crew read.
+    // Filter in every part's top bar, and the focus every tab and the studio read.
     "ios/HeyGM/HeyGMApp/PhoneProjectFilter.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneProjectFocus.swift",
-    // INF-8811: what the bar, Home and the Filter read of the board, which every part's Home draws.
+    // What the bar, Home and the Filter read of the board, which every part's Home draws.
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneHomeReadings.swift",
     "ios/HeyGM/HeyGMApp/PhoneQuestionBubble.swift",
     "ios/HeyGM/HeyGMApp/PhoneStyle.swift",
@@ -131,7 +131,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneIntents.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneLook.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneSwipeToDecide.swift",
-    "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneCrewGrouping.swift",
+    "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneStudioGrouping.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneCardDeckOrder.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneCardDraw.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneCardWorded.swift",
@@ -144,7 +144,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/ReadOnlySession.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/ReadOnlySession+CardPresentation.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/ReadOnlySession+Changes.swift",
-    // INF-5445 piece 2: every card's draft, which the session reads at each welcome and every card on Home writes.
+    // Every card's draft, which the session reads at each welcome and every card on Home writes.
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneCardDrafts.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneDraftSync.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/Resources/",
@@ -155,10 +155,10 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/HeyGM/PhoneLoadClock/PhoneWaitDeadline.swift",
     "ios/HeyGM/Simulator.entitlements",
     "ios/HeyGM/SimulatorTests.xcconfig",
-    // INF-4794: the app's delegate owns the model every part drives, and its entitlements sign every build.
+    // The app's delegate owns the model every part drives, and its entitlements sign every build.
     "ios/HeyGM/HeyGMApp/PhonePushApp.swift",
     "ios/HeyGM/HeyGM.entitlements",
-    // INF-7417: the Home Screen widget's record, which every connected window writes.
+    // The Home Screen widget's record, which every connected window writes.
     "ios/HeyGM/HeyGMApp/PhoneGlanceWriter.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMGlance/",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneGlanceFacts.swift",
@@ -201,7 +201,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/HeyGM/HeyGMApp/PhoneSettingsSheet.swift",
     "ios/HeyGM/HeyGMApp/PhoneThemeTiles.swift",
   ] },
-  // INF-4794: card pushes, their Settings row and the notification part that opens each one.
+  // Card pushes, their Settings row and the notification part that opens each one.
   { parts: family("push"), files: [
     "ios/HeyGM/HeyGMApp/PhonePushSection.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhonePush.swift",
@@ -212,38 +212,38 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/HeyGM/SimulatorNotifications.entitlements",
     "tests/helpers/phonePushRelay.ts",
   ] },
-  // INF-5265: the kept computers, Settings' Your computer page that switches them and the second computer beside the test home.
+  // The kept computers, Settings' Your computer page that switches them and the second computer beside the test home.
   { parts: family("homes"), files: [
     "tests/helpers/phoneSecondHome.ts",
     "tests/helpers/phoneSecondHomeProcess.ts",
   ] },
-  // INF-5608's plan, piece 2: the cards-carried part's card on the test home.
+  // A plan, piece 2: the cards-carried part's card on the test home.
   { parts: ["cards-carried"], files: ["tests/helpers/phoneCarried.ts"] },
-  // INF-1183: the Mac's own sshd beside the test home, which joining by address signs in to.
+  // The Mac's own sshd beside the test home, which joining by address signs in to.
   { parts: ["address"], files: ["tests/helpers/phoneSsh.ts"] },
   // The made-up computer the first screen offers, which only the sample part opens.
   { parts: ["sample"], files: ["ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneSample.swift"] },
-  // INF-9620 part 2: embedded Tailscale UI section, build script, tests, and stand-in journey.
+  // Embedded Tailscale UI section, build script, tests, and stand-in journey.
   { parts: ["tailscale"], files: [
     "ios/HeyGM/HeyGMApp/PhoneTailscaleSection.swift",
     "ios/HeyGM/HeyGMUITests/PhoneJourney+Tailscale.swift",
     "ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/PhoneTailscaleTests.swift",
     "scripts/build-phone-tailscale.sh",
   ] },
-  // INF-7521's plan, parts 2 and 3: the sent-rows part's pictures and pastes on the test home.
+  // A plan, parts 2 and 3: the sent-rows part's pictures and pastes on the test home.
   { parts: ["sent-rows"], files: ["tests/helpers/phoneSentRows.ts"] },
-  // INF-2820 pieces 2 and 3: the project-filter parts' three projects on the test home, and south-pier's later cards.
+  // The project-filter parts' three projects on the test home, and south-pier's later cards.
   { parts: ["project-filter", "project-filter-cards"], files: ["tests/helpers/phoneProjectFilter.ts"] },
-  // INF-7282's plan: the cards-secret-bring part's brings on the test home, and the rest part's Secrets approvals
+  // A plan: the cards-secret-bring part's brings on the test home, and the rest part's Secrets approvals
   // journey's bring that gives a kept key to its program (part 2).
   { parts: ["cards-secret-bring", "rest"], files: ["tests/helpers/phoneSecretBrings.ts"] },
-  // INF-7344: the tasks-rest part's resting tasks on the test home.
+  // The tasks-rest part's resting tasks on the test home.
   { parts: ["tasks-rest"], files: ["tests/helpers/phoneTasksRest.ts"] },
-  // INF-4541 and INF-7399: the new cards "N new" walks on the test home, in the pager ring and the new cards walk.
+  // The new cards "N new" walks on the test home, in the pager ring and the new cards walk.
   { parts: ["cards-merge", "cards-new"], files: ["tests/helpers/phoneNewCards.ts"] },
-  // INF-6865: the cards-revised-scroll part's long card on the test home.
+  // The cards-revised-scroll part's long card on the test home.
   { parts: ["cards-revised-scroll"], files: ["tests/helpers/phoneRevisedCard.ts"] },
-  // INF-7472: the scene-drift part's crew and cards on the test home.
+  // The scene-drift part's studio and cards on the test home.
   { parts: ["scene-drift"], files: ["tests/helpers/phoneSceneDrift.ts"] },
   // The cards-run part's automation run card on the test home.
   { parts: ["cards-run"], files: ["tests/helpers/phoneRunCard.ts"] },
@@ -296,13 +296,13 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneSecretAsk.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneSecretBring.swift",
   ] },
-  // INF-5531 piece 2: the reads a card's page and a panel's page run, and the test home's live card.
+  // The reads a card's page and a panel's page run, and the test home's live card.
   { parts: [...family("cards"), ...family("panels")], files: ["ios/HeyGM/CardRuntime/phoneReads.ts"] },
-  // INF-6926: the reveal that keeps a typing text box in view, in a card's body (the body-field part) and in a panel's
+  // The reveal that keeps a typing text box in view, in a card's body (the body-field part) and in a panel's
   // card on Home.
   { parts: [...family("cards"), ...family("panels"), "body-field"], files: ["ios/HeyGM/HeyGMApp/PhoneTypingWebView.swift"] },
   { parts: ["cards-reads"], files: ["tests/helpers/phoneCardReads.ts"] },
-  // INF-14427's share-phones part: the test home's card to share and the person who votes on its link.
+  // An earlier task's share-phones part: the test home's card to share and the person who votes on its link.
   { parts: ["cards-share"], files: [
     "tests/helpers/phoneShareCard.ts", "tests/helpers/shareViewer.ts",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneCardLinks.swift",
@@ -312,7 +312,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   { parts: ["cards-share", "cards-top-bar"], files: ["ios/HeyGM/HeyGMApp/PhoneCardShare.swift"] },
   // A card's sound strip: the cards-media part plays, pauses and leaves a clip, and task-files plays one from a record.
   { parts: ["cards-media", "task-files"], files: ["ios/HeyGM/HeyGMApp/CardSoundStrip.swift"] },
-  // INF-7850 part 2: a card's file rows and their Open, read, checks and copy, which the cards-files part opens and a
+  // A card's file rows and their Open, read, checks and copy, which the cards-files part opens and a
   // task record's Files tab (task-files) lists.
   { parts: ["cards-files", "task-files"], files: [
     "ios/HeyGM/HeyGMApp/PhoneCardFileRows.swift",
@@ -339,12 +339,12 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/HeyGM/HeyGMApp/CharacterWarp.swift",
     "ios/HeyGM/HeyGMApp/PenBatch.swift",
     "ios/HeyGM/HeyGMApp/PhoneCharacter.swift",
-    "ios/HeyGM/HeyGMApp/PhoneCrewGroups.swift",
-    "ios/HeyGM/HeyGMApp/PhoneCrewPainter.swift",
-    "ios/HeyGM/HeyGMApp/PhoneCrewScene.swift",
-    "ios/HeyGM/HeyGMApp/PhoneCrewSummary.swift",
-    "ios/HeyGM/HeyGMApp/PhoneCrewWeb.swift",
-    "ios/HeyGM/HeyGMApp/PhoneCrewWebPaint.swift",
+    "ios/HeyGM/HeyGMApp/PhoneStudioGroups.swift",
+    "ios/HeyGM/HeyGMApp/PhoneStudioPainter.swift",
+    "ios/HeyGM/HeyGMApp/PhoneStudioScene.swift",
+    "ios/HeyGM/HeyGMApp/PhoneStudioSummary.swift",
+    "ios/HeyGM/HeyGMApp/PhoneStudioWeb.swift",
+    "ios/HeyGM/HeyGMApp/PhoneStudioWebPaint.swift",
     "ios/HeyGM/HeyGMApp/PhoneFixedStars.swift",
     "ios/HeyGM/HeyGMApp/PhoneFocusLight.swift",
     "ios/HeyGM/HeyGMApp/PhoneLargeFleet.swift",
@@ -364,7 +364,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     // Secrets setup, exact approvals and damaged-key recovery, plus ApprovalKeyTests, run in rest.
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/ApprovalKey.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneSecrets.swift",
-    // INF-7418: the Shortcuts actions, which no journey drives; PhoneShortcutSendTests, app-hosted, runs in rest.
+    // The Shortcuts actions, which no journey drives; PhoneShortcutSendTests, app-hosted, runs in rest.
     "ios/HeyGM/HeyGMApp/PhoneShortcuts.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneShortcuts.swift",
   ] },
@@ -376,9 +376,9 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/JoinText.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneIdentity.swift",
   ] },
-  // INF-4207 piece 9: Take over on Settings' Your computer page, the link to a computer that keeps a copy and the test
+  // Take over on Settings' Your computer page, the link to a computer that keeps a copy and the test
   // home's computer that keeps a copy beside it; join-activity draws the page out of reach, without a copy kept.
-  // INF-5265: the homes part lists the other kept computers on it and adds one; the sample part leaves the sample from it.
+  // The homes part lists the other kept computers on it and adds one; the sample part leaves the sample from it.
   { parts: [...family("take"), ...family("join"), ...family("homes"), ...family("move"), "sample"], files: [
     "ios/HeyGM/HeyGMApp/PhoneComputerPage.swift",
     "ios/HeyGM/HeyGMApp/PhoneTakeOverSection.swift",
@@ -407,8 +407,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneGoogle.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneSignInReturn.swift",
   ] },
-  // INF-3830 pieces 2 and 3: the Panels tab, its frames and the panel order; a panel's title-row buttons and its cards on Home;
-  // where a panel's point.openSettings opens Settings; the status mark by a panel's title. INF-2820 piece 2: the
+  // The Panels tab, its frames and the panel order; a panel's title-row buttons and its cards on Home;
+  // where a panel's point.openSettings opens Settings; the status mark by a panel's title. The
   // project-filter part reads the phone's focus in a panel. The languages part opens the Batches panel and its card in
   // each language and reads their words, which the panel page takes from the language handed it at mount.
   { parts: [...family("panels"), "project-filter", "languages"], files: [
@@ -426,7 +426,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhonePanels.swift",
     "ios/HeyGM/HeyGMKit/Sources/HeyGMKit/PhoneSettingsPlace.swift",
   ] },
-  // INF-3563: the Settings list reads its five computer rows in the join-read part too, so what answers them is
+  // The Settings list reads its five computer rows in the join-read part too, so what answers them is
   // both parts'; each page's own drawing is the settings part's.
   { parts: [...family("settings"), "join-read"], files: [
     "ios/HeyGM/HeyGMApp/SettingsWords.generated.js",
@@ -447,7 +447,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   ] },
   // The Files tab journey reads its own fixture, never the task list's.
   { parts: family("task").filter((part) => part !== "task-files"), files: ["tests/helpers/phoneTaskFixtures.ts"] },
-  // INF-9315 part files-place-phone: a task record's Files tab and the list it draws. The same record's Timeline tab
+  // An earlier task part files-place-phone: a task record's Files tab and the list it draws. The same record's Timeline tab
   // is pictured and pressed there too.
   { parts: ["task-files"], files: [
     "ios/HeyGM/HeyGMApp/PhoneTaskFiles.swift",
@@ -482,7 +482,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/HeyGM/CardRuntime/textSize.ts",
     "ios/HeyGM/HeyGMApp/PhoneTextSize.swift",
   ] },
-  // A call with the first mate: its sound, its controls, the stand-in voice the test home opens for it, and the
+  // A call with the GM: its sound, its controls, the stand-in voice the test home opens for it, and the
   // voice's moves through Home's cards and the record's tabs (PhoneCards.swift), which run only in a call.
   { parts: ["call"], files: [
     "ios/HeyGM/HeyGMApp/PhoneVoiceMoves.swift",
@@ -497,16 +497,16 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   ] },
   { parts: family("settings"), files: ["scripts/generate-phone-settings.ts"] },
   // The test home's appearance commands sit with its settings seeds: the panels part turns the music on, and the
-  // join-read part saves and removes an own theme (INF-7024).
+  // join-read part saves and removes an own theme.
   { parts: [...family("settings"), ...family("panels"), "join-read"], files: ["tests/helpers/phoneSettings.ts"] },
   // Every native gate runs the Swift package tests before its part. One smoke part owns their inputs; the weak-link
-  // part's own package target (INF-4326) is its test code, read in affected-phone.
+  // part's own package target is its test code, read in affected-phone.
   { parts: ["join-read"], files: ["ios/HeyGM/HeyGMKit/Tests/HeyGMKitTests/"] },
   // The test phone's identity kept in memory is shared by the package tests and the weak-link part's target.
   { parts: ["join-read", "weak-link"], files: ["ios/HeyGM/HeyGMKit/Tests/PhoneTestIdentity/"] },
   // Parts whose journeys press or read another feature's views by their identifiers
   // (scripts/phone-owner-witnesses.ts): a finished recording and a message's removal, a computer's address, a note
-  // over the keyboard, the crew scene and its first mate, Settings' computer, Google, push and Tailscale rows, a
+  // over the keyboard, the studio scene and its GM, Settings' computer, Google, push and Tailscale rows, a
   // task's record, and the Tasks list, its search and a minimized card.
   { parts: ["task-files", "talk-compose"], files: ["ios/HeyGM/HeyGMApp/CardMediaView.swift"] },
   { parts: ["move-reach"], files: ["ios/HeyGM/HeyGMApp/PhoneAddressSheet.swift"] },
@@ -514,7 +514,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   { parts: ["keyboard-pinned", "keyboard-scrolling"], files: ["ios/HeyGM/HeyGMApp/PhoneCardNotes.swift"] },
   { parts: ["join-activity", "cards-merge", "scene-drift", "call", "talk-compose"], files: [
     "ios/HeyGM/HeyGMApp/PhoneCharacter.swift",
-    "ios/HeyGM/HeyGMApp/PhoneCrewScene.swift",
+    "ios/HeyGM/HeyGMApp/PhoneStudioScene.swift",
   ] },
   { parts: ["talk-drafts", "panels"], files: ["ios/HeyGM/HeyGMApp/PhoneComputerPage.swift"] },
   { parts: ["join-read"], files: ["ios/HeyGM/HeyGMApp/PhoneGoogleSection.swift"] },
@@ -527,7 +527,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
 export const PART_OWNERS: Record<string, readonly string[]> = Object.fromEntries(
   ALL.map((part) => [part, GROUPS.filter((group) => group.parts.includes(part)).flatMap((group) => group.files)]),
 );
-// INF-16773's fix 2 (the captain's "a change to the words fixture runs the Swift word test alone, with no app build or
+// An earlier task (the person's "a change to the words fixture runs the Swift word test alone, with no app build or
 // simulator part"): a package test fixture no part reads, with the package tests (target/suite) that read it. A change to
 // one reaches no part; with only generated files that reach no part beside it, a request runs only those tests, on a
 // phone Mac (affected-phone's `packageTestsAlone`). Every other request's first job runs every package test.

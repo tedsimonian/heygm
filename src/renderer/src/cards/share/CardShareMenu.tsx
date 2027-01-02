@@ -13,7 +13,7 @@ export const SHOWN_CARD_SHARE = '[data-stage-entry="shown"] [data-card-share]';
 let saysWhy = false;
 
 /**
- * The `cards.share` command's run: opens the Share panel for the card the shown card's menu names once the first mate's
+ * The `cards.share` command's run: opens the Share panel for the card the shown card's menu names once the GM's
  * computer says the card offers Share now, and otherwise opens that menu, whose disabled row says why - the service is
  * closed, or the card offers no Share - since only this read knows it and command search cannot wait for it.
  */

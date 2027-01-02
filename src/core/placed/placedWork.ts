@@ -2,7 +2,7 @@ import type { InvokeRequest, InvokeResponse, WorkInvokeChannel } from "@shared/i
 
 /**
  * The home's side of the work requests (src/shared/work.ts): what a
- * computer that runs work asks about a crewmate's conversation it holds for
+ * computer that runs work asks about a helper's conversation it holds for
  * this home - a tool's callback, a card picture, a job's end, the numbered
  * events. The dispatcher hands each one here with the device that asked
  * (docs/connection.md, "Requests"); `PlacedSessions` answers them

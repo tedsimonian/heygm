@@ -14,13 +14,13 @@ import {
   world,
 } from "../../../tests/helpers/placedWorld";
 import { CONTRACT_CHANGES, changesWithout } from "../connection/contractChanges";
-import { CONTEXT_CONTINUE_TEXT } from "../orchestrator/crewRenewals";
+import { CONTEXT_CONTINUE_TEXT } from "../orchestrator/studioRenewals";
 import { seedTask } from "../tasks/seedTask";
 import { git } from "../workspace/git";
 
 /**
  * Every order a computer refuses as behind waits for its update, as a turn
- * it refuses does (docs/helper.md, "Waiting for its update"): a start's
+ * it refuses does (docs/work-mode.md, "Waiting for its update"): a start's
  * working copy, a start's conversation, an underway task's reopen and a
  * move's reopen each keep the task open, say once in the feed that it waits
  * for HeyGM on that computer to be updated, bring back that computer's
@@ -158,7 +158,7 @@ describe("an order a computer refuses until it is updated", () => {
     fresh.on.device = at.deviceId;
     const home = at.home();
     await at.inReach("t-reopen");
-    await home.supervisor.steer.steerCrewmate("t-reopen", "Make it blue.");
+    await home.supervisor.steer.steerHelper("t-reopen", "Make it blue.");
     await expect.poll(() => feed(home)).toContain(WAITS);
     await expect
       .poll(() => home.supervisor.facts.laneHold("t-reopen"))
@@ -207,17 +207,17 @@ describe("an order a computer refuses until it is updated", () => {
         .toBeUndefined();
     };
     expect(
-      await home.supervisor.moves.requestComputerMove("t-move", RUNS_ON_THIS_MAC, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-move", RUNS_ON_THIS_MAC, "person"),
     ).toMatchObject({ ok: true });
     await settled();
-    // Its crewmate goes on at once where it landed (INF-14952 part A).
+    // Its helper goes on at once where it landed.
     await expect.poll(() => home.tasks.get("t-move")?.outcome).toBe("Carried on here.");
 
     await at.restartComputer({ changes: changesWithout("fresh-open") });
     await at.inReach("t-move");
     fresh.on.device = at.deviceId;
     expect(
-      await home.supervisor.moves.requestComputerMove("t-move", at.deviceId, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-move", at.deviceId, "person"),
     ).toMatchObject({ ok: true });
     await expect.poll(() => feed(home), { timeout: 10_000 }).toContain(WAITS);
     expect(home.tasks.get("t-move")).toMatchObject({ status: "active", deviceId: at.deviceId });
@@ -235,7 +235,7 @@ describe("an order a computer refuses until it is updated", () => {
     expect(home.tasks.get("t-move")?.deviceId).toBe(at.deviceId);
     await expect.poll(() => home.tasks.get("t-move")?.outcome).toBe("Carried on there.");
     expect(said(api.requests.at(-1))).toContain(CONTEXT_CONTINUE_TEXT);
-    await home.supervisor.steer.steerCrewmate("t-move", "Make it blue.");
+    await home.supervisor.steer.steerHelper("t-move", "Make it blue.");
     await expect.poll(() => home.tasks.get("t-move")?.outcome).toBe("Made the footer blue.");
     expect(said(api.requests.at(-1))).toContain("Make it blue.");
     expect(feed(home).filter((line) => line === WAITS)).toHaveLength(1);

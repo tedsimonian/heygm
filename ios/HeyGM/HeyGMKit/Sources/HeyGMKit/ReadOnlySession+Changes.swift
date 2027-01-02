@@ -1,8 +1,8 @@
 import Foundation
 
-/// The captain's own changes: each shows at once and is accepted, refused or left unconfirmed (docs/ios.md).
+/// The person's own changes: each shows at once and is accepted, refused or left unconfirmed (docs/ios.md).
 extension ReadOnlySession {
-    // MARK: INF-2553, the captain's direction B: every tap shows at once and settles on the home's evidence.
+    // MARK: The person's direction B: every tap shows at once and settles on the home's evidence.
 
     /// Sends a card change and shows it at once. A refusal takes it back with the home's words in `changeNotice` and
     /// runs `restore`; a lost result keeps it shown until a snapshot read after reconnecting settles it. Nothing is
@@ -35,7 +35,7 @@ extension ReadOnlySession {
         } catch { settle(id, after: error); throw error }
     }
 
-    /// Takes back the newest message (INF-6763's plan, part 3): the strip reads it Reverted at the tap, and settles on
+    /// Takes back the newest message (a plan, part 3): the strip reads it Reverted at the tap, and settles on
     /// the last turn the computer sends next. A refusal takes the mark back with the phone's words for it.
     public func takeBack(ask: String) async {
         guard canTakeBack else { return }
@@ -48,7 +48,7 @@ extension ReadOnlySession {
         } catch { settle(id, after: error) }
     }
 
-    /// A message that replaces the newest one (`replaces` on `inf:converse`): the computer takes that one back as it
+    /// A message that replaces the newest one (`replaces` on `gm:converse`): the computer takes that one back as it
     /// keeps this one, so the strip shows both at the tap, and a refusal takes both back.
     public func replace(_ ask: String, with send: PhoneIntent.Kind, args: [Any],
                         restore: (@MainActor () -> Void)? = nil) async throws {
@@ -68,9 +68,9 @@ extension ReadOnlySession {
 
     /// A record's task or transcript as the screens show it, with the pending intents drawn over it.
     public func shown(_ task: PhoneTask) -> PhoneTask { PhoneIntentFold.task(task, ledger.intents) }
-    public func shown(_ crew: PhoneCrew) -> PhoneCrew { PhoneIntentFold.crew(crew, ledger.intents) }
+    public func shown(_ studio: PhoneStudio) -> PhoneStudio { PhoneIntentFold.studio(studio, ledger.intents) }
 
-    /// A message to the first mate is on its way: the last turn shows it, marked sending.
+    /// A message to the GM is on its way: the last turn shows it, marked sending.
     public var messageSending: Bool { ledger.intents.contains { if case .send = $0.kind { true } else { false } } }
 
     /// How long an accepted change may wait for the snapshot that shows it.

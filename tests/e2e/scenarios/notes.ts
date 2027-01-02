@@ -1,6 +1,6 @@
 import type { Scenario } from "../mockProvider";
 
-/** The note the mock Firstmate remembers on REMEMBER_PROMPT_MARKER and retires on FORGET_PROMPT_MARKER. */
+/** The note the mock GM remembers on REMEMBER_PROMPT_MARKER and retires on FORGET_PROMPT_MARKER. */
 export const MOCK_NOTE = { id: "squash-merges", content: "Always squash-merge when landing work." };
 
 export const REMEMBER_PROMPT_MARKER = "remember that I always squash-merge";
@@ -9,8 +9,8 @@ export const FORGET_PROMPT_MARKER = "forget the squash-merge note";
 
 export const notes: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream) return undefined;
     if (!hasToolResults && latestUserTail.includes(REMEMBER_PROMPT_MARKER)) {
       return {
         calls: [

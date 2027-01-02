@@ -7,11 +7,11 @@ const CARD_IDS = ["maximize-plan", "maximize-window"] as const;
 type Input = { titles: [string, string] };
 
 /** Each card's thread, read when it shows or is prepared. */
-export const asked: HomeRead[] = CARD_IDS.map((id) => ["inf:cards:thread", [id]]);
+export const asked: HomeRead[] = CARD_IDS.map((id) => ["gm:cards:thread", [id]]);
 
 /**
- * Two of the first mate's decisions, as its turn writes them, so the stack
- * has a pager: the captain maximizes the first, goes round it by Tab and
+ * Two of the GM's decisions, as its turn writes them, so the stack
+ * has a pager: the person maximizes the first, goes round it by Tab and
  * moves its edge by keys.
  */
 export default function seed(userDataDir: string, { titles }: Input): void {
@@ -21,8 +21,8 @@ export default function seed(userDataDir: string, { titles }: Input): void {
     for (const [n, id] of CARD_IDS.entries())
       cards.upsert({
         id,
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority: 30 - n,
         title: titles[n] as string,
         body: "<p>I recommend the second plan: it keeps billing and login in one release.</p>",

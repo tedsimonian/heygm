@@ -5,7 +5,7 @@ import { HERE } from "@shared/deviceNames";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { describe, expect, it, vi } from "vitest";
 import { computerMoveHome, MINI, REAL_GIT_WAIT } from "../../../tests/helpers/computerMoveHome";
-import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
+import { fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
 import { keptLoadRunOf } from "../tasks/keptLoadRuns";
 import { git } from "../workspace/git";
 import type { LandingCheck } from "../workspace/landingRehearsal";
@@ -16,18 +16,18 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// Intent: INF-15289's approved plan, part 2 (landing rehearsal): the computer a task moves
+// Intent: An approved plan, part 2 (landing rehearsal): the computer a task moves
 // to is asked again at the safe pause, before this Mac lets anything go. A refusal then
-// leaves the conversation, the working copy and the task where they were, and the first
-// mate hears the reason once. What that computer answers is placedMoveRehearsal.test.ts's;
+// leaves the conversation, the working copy and the task where they were, and the
+// GM hears the reason once. What that computer answers is placedMoveRehearsal.test.ts's;
 // here it stands in as the order's answer. Keep the real-Git integration budget
 // (docs/test-cohorts.md).
 describe("a move whose rehearsal refuses at the safe pause (real git)", { timeout: 10_000 }, () => {
   const { startedHere } = computerMoveHome();
 
-  it("lets nothing go, keeps the conversation here and wakes the first mate once with the reason", async () => {
+  it("lets nothing go, keeps the conversation here and wakes the GM once with the reason", async () => {
     const rehearsal: { current: LandingCheck | Error } = { current: {} };
     const h = await startedHere({ rehearsal });
     const record = h.tasks.get(h.taskId);
@@ -37,7 +37,7 @@ describe("a move whose rehearsal refuses at the safe pause (real git)", { timeou
         await h.supervisor.moves.requestComputerMove(
           h.taskId,
           MINI,
-          "firstmate",
+          "gm",
           [],
           false,
           "card-move-meter",
@@ -69,7 +69,7 @@ describe("a move whose rehearsal refuses at the safe pause (real git)", { timeou
       },
     ]);
 
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(
       () => expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined(),
       REAL_GIT_WAIT,
@@ -105,14 +105,14 @@ describe("a move whose rehearsal refuses at the safe pause (real git)", { timeou
       }),
     ]);
     // The conversation it kept here takes the next words.
-    expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.")).toBe(
+    expect(await h.supervisor.steer.steerHelper(h.taskId, "Check the header too.")).toBe(
       "mid-turn",
     );
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
     await h.supervisor.disposeAll();
   });
 
-  // Intent: INF-15289's part 2 review: a computer that does not answer the rehearsal never
+  // Intent: An earlier task review: a computer that does not answer the rehearsal never
   // stands for a refusal. Asked, the asker hears it did not answer; at the pause the move
   // keeps waiting with nothing let go, and goes once that computer answers.
   const silent = () => new Error("Kun's Mac mini did not answer within 30 seconds");
@@ -121,7 +121,7 @@ describe("a move whose rehearsal refuses at the safe pause (real git)", { timeou
     const rehearsal: { current: LandingCheck | Error } = { current: silent() };
     const h = await startedHere({ rehearsal });
 
-    const asked = await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "firstmate");
+    const asked = await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "gm");
 
     expect(asked).toMatchObject({ ok: false });
     expect(asked.text).toContain(
@@ -138,12 +138,10 @@ describe("a move whose rehearsal refuses at the safe pause (real git)", { timeou
     const rehearsal: { current: LandingCheck | Error } = { current: {} };
     const h = await startedHere({ rehearsal });
     const head = await git(h.cwd, ["rev-parse", "HEAD"]);
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "firstmate")).ok).toBe(
-      true,
-    );
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "gm")).ok).toBe(true);
     rehearsal.current = silent();
 
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(
       () =>
         expect(h.tasks.get(h.taskId)?.shape?.computer_move).toMatchObject({
@@ -171,12 +169,10 @@ describe("a move whose rehearsal refuses at the safe pause (real git)", { timeou
   it("keeps the move waiting at the pause when that computer does not answer what it serves, never refusing it for want of an account", async () => {
     const servedFresh: { fails?: Error } = {};
     const h = await startedHere({ rehearsal: { current: {} }, servedFresh });
-    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "firstmate")).ok).toBe(
-      true,
-    );
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "gm")).ok).toBe(true);
     servedFresh.fails = silent();
 
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(
       () =>
         expect(h.tasks.get(h.taskId)?.shape?.computer_move).toMatchObject({

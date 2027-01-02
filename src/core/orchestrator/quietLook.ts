@@ -10,16 +10,16 @@ import type { KindWords, TypedWake } from "./wakes";
 
 /**
  * The quiet look (docs/report-sort.md, "The quiet look"): while a Claude
- * crewmate waits for a wake the app already times, the host sends it one
+ * helper waits for a wake the app already times, the host sends it one
  * short turn inside its prompt cache's hour, so the wake that comes later
  * reads the conversation from the cache instead of writing it again. The
- * first mate's quiet beat does the same for its own conversation
+ * GM's quiet beat does the same for its own conversation
  * (`heartbeat.ts`); both read the window and the cold share from
  * `cacheHour.ts`.
  *
  * Everything it decides on is a typed fact: the wait the record holds, the
  * usage ledger's newest rows of the task's own conversation, and what holds
- * the task's lane. A look leaves the task as it was (`CrewTurns.beginTurn`,
+ * the task's lane. A look leaves the task as it was (`StudioTurns.beginTurn`,
  * `endTurn`).
  */
 
@@ -33,7 +33,7 @@ export const LOOKS_IN_A_ROW = 4;
  */
 export const LOOK_READINGS = 40;
 
-/** The wake a crewmate waits for that the app times, read off its record. */
+/** The wake a helper waits for that the app times, read off its record. */
 export type QuietLookWait =
   /** Its change's checks, which the check watch reads (`checksFollowed`). */
   | { kind: "checks" }
@@ -41,7 +41,7 @@ export type QuietLookWait =
   | { kind: "run"; name: string; runId: number; replaced?: number }
   /** Its own check-back, whose time the at-time gate keeps. */
   | { kind: "check-back"; waitingFor: string; until: number }
-  /** The first mate's hold on it until a time. */
+  /** The GM's hold on it until a time. */
   | { kind: "hold"; reason?: string; until: number };
 
 export type QuietLookFacts = {
@@ -118,7 +118,7 @@ function lookRun(readings: readonly CacheReading[]): "rest" | "go" {
 /**
  * The wait a record holds whose wake the app times, if any: its change's
  * watched checks, a workflow run it watches, or an at-time gate - its
- * crewmate's check-back or the first mate's hold. A gate with no time
+ * helper's check-back or the GM's hold. A gate with no time
  * waits on an event, which the app cannot time.
  */
 export function quietLookWait(record: TaskRecord): QuietLookWait | undefined {
@@ -156,21 +156,21 @@ export type QuietLookFactsKind = {
 
 /**
  * The look's opening words, which only the host writes: the task's kept
- * session tells a look's prompt by them (`CrewActions`).
+ * session tells a look's prompt by them (`StudioActions`).
  */
-// i18n-exempt: served to the crewmate's model, never shown to a person
+// i18n-exempt: served to the helper's model, never shown to a person
 export const QUIET_LOOK_OPENING =
   "Nothing new has arrived; this message only keeps your conversation ready.";
 
 /**
  * The look's words, the ones the try-quiet-look check found a real Claude
- * crewmate answers in one request with no tool call (INF-11333): what it
+ * helper answers in one request with no tool call: what it
  * still waits for and when the app wakes it.
  */
 export const QUIET_LOOK_WORDS: KindWords<QuietLookFactsKind> = {
   "quiet-look": (facts) => {
     const { what, when } = lookFills(facts);
-    // i18n-exempt: served to the crewmate's model
+    // i18n-exempt: served to the helper's model
     return `${QUIET_LOOK_OPENING} You still wait for ${what}, and the app wakes you ${when}. End this turn now with no tool call.`;
   },
 };
@@ -178,7 +178,7 @@ export const QUIET_LOOK_WORDS: KindWords<QuietLookFactsKind> = {
 function lookFills(facts: QuietLookFactsKind): { what: string; when: string } {
   const minutes = Math.max(1, Math.round((facts.dueMs ?? 0) / 60_000));
   const wait = facts.wait;
-  // i18n-exempt: served to the crewmate's model, as the look's words are
+  // i18n-exempt: served to the helper's model, as the look's words are
   switch (wait.kind) {
     case "checks":
       return { what: "the checks on your change, which the app watches", when: "when they finish" };
@@ -226,7 +226,7 @@ export type QuietLookHost = {
    */
   laneHeld(taskId: string): boolean;
   /**
-   * Its approved builder rests with no conversation open (`CrewFacts.laneRest`):
+   * Its approved builder rests with no conversation open (`StudioFacts.laneRest`):
    * the checks' clean end goes to its timeline, never to a conversation, so
    * no wake is coming that a look could keep the cache for.
    */
@@ -284,7 +284,7 @@ export function sendQuietLooks(host: QuietLookHost): void {
     };
     void host.steer(record.id, wake).catch((caught: unknown) => {
       // No conversation to resume: the next wake reads the cache or not, as before.
-      console.warn("[crew] quiet look not delivered:", caught);
+      console.warn("[studio] quiet look not delivered:", caught);
     });
   }
 }

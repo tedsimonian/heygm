@@ -23,7 +23,7 @@ test("v starts on the current find match whole, w b e 0 $ o move its moving end,
   await expect.poll(caretDrawn).toBe(true);
   await expect.poll(strip).not.toBeNull();
 
-  // A key the mode takes still counts as a press the captain began (app/presses.ts), so a card
+  // A key the mode takes still counts as a press the person began (app/presses.ts), so a card
   // they pointed at cannot take focus in the middle of it.
   const { pressesSoFar } = await import("../../src/renderer/src/app/presses");
   const before = pressesSoFar();
@@ -43,7 +43,7 @@ test("v starts on the current find match whole, w b e 0 $ o move its moving end,
   await userEvent.keyboard("$");
   await expect.poll(selected).toBe("k.");
 
-  // INF-9440 (leave-visual=cursor): first Esc leaves visual to the cursor, second hides the cursor, third closes find.
+  // An earlier task (leave-visual=cursor): first Esc leaves visual to the cursor, second hides the cursor, third closes find.
   await userEvent.keyboard("{Escape}");
   await expect.poll(selected).toBe("");
   await expect.poll(caretDrawn).toBe(false);

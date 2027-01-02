@@ -9,7 +9,7 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
- * The captain's picks on INF-17677 for Settings' page list and its Keyboard page
+ * The person's picks on an earlier task for Settings' page list and its Keyboard page
  * (candidates 14 and 16), read from the drawn window.
  */
 beforeAll(async () => {

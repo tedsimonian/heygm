@@ -7,7 +7,7 @@ import {
   type Card,
   type CardMutation,
   type CardWidth,
-  FIRSTMATE_CARD_META,
+  GM_CARD_META,
   MERGE_HELD_MARK,
   mergeEffectOf,
   onStage,
@@ -19,7 +19,7 @@ import { mergeActionsOf, withoutHeldMark } from "@shared/mergeHeld";
 import { PANEL_READ_NAMES } from "@shared/personal/manifest";
 import { isPublishedView } from "@shared/sql";
 import { appTool, seatTool } from "../axi/appToolWords";
-import { parseStableCardId, resolveFirstmateCardId } from "../pi/cardTool";
+import { parseStableCardId, resolveGmCardId } from "../pi/cardTool";
 import { decidedCardWidth } from "../pi/cardWidth";
 import type { WritingModel } from "../session/session";
 import type { EmittedCardInput } from "../session/tools";
@@ -27,7 +27,7 @@ import { TaskService } from "../tasks/taskService";
 import { LocalMergeConflict } from "../workspace/localLand";
 import { answeredQuestionRefusal } from "./answeredQuestion";
 import { withRevisionWriter } from "./cardEvidence";
-import { FIRSTMATE_CARD_PREFIX } from "./cardIds";
+import { GM_CARD_PREFIX } from "./cardIds";
 import { revisionLinks } from "./cardNavigation";
 import type { CardServiceHost, CardStack } from "./cardStackTypes";
 import type { CardThreads } from "./cardThreads";
@@ -38,28 +38,28 @@ import { revisionLine } from "./revisionLine";
 import { emittedSettleFacts, settleFactsTargetOf } from "./settleCardFacts";
 
 /**
- * A card an agent emits (docs/card-threads.md): the first mate's through its
- * emit_card tool, a crewmate's once its supervisor passed it. One path
+ * A card an agent emits (docs/card-threads.md): the GM's through its
+ * emit_card tool, a helper's once its supervisor passed it. One path
  * creates a card or revises its author's own card in place; someone else's
  * card is written through `CardThreads.contribute`, never here.
  */
 
-export { cardEmitter, FIRSTMATE_CARD_PREFIX } from "./cardIds";
+export { cardEmitter, GM_CARD_PREFIX } from "./cardIds";
 
 /** A decision (a card with actions) shows before a note; the host's own cards sit above both. */
 function cardPriority(input: Pick<EmittedCardInput, "actions">): number {
   return input.actions.length > 0 ? 30 : 15;
 }
 
-/** A closed card the captain answered with a choice; a record from before `by` was kept counts as theirs. */
-function chosenByCaptain(past: PastCard | undefined): past is PastCard {
-  return past?.ending.how === "chose" && (past.ending.by ?? "captain") === "captain";
+/** A closed card the person answered with a choice; a record from before `by` was kept counts as theirs. */
+function chosenByPerson(past: PastCard | undefined): past is PastCard {
+  return past?.ending.how === "chose" && (past.ending.by ?? "person") === "person";
 }
 
 /**
- * What the first mate's write on its own card did beyond showing it
- * (docs/card-threads.md, "First mate card threads (phase 2)"): whether it changed the
- * card the captain sees, the thread line it wrote, and the captain message
+ * What the GM's write on its own card did beyond showing it
+ * (docs/card-threads.md, "GM card threads (phase 2)"): whether it changed the
+ * card the person sees, the thread line it wrote, and the person message
  * the card still waits on after it. The emit fills it in as it writes.
  */
 export type OwnCardWrite = {
@@ -73,7 +73,7 @@ type EmitContext = {
   taskId?: string;
   /** The task whose facts a review's card draws: the builder it reviews. */
   factsOf?: string;
-  author: "crewmate" | "firstmate";
+  author: "helper" | "gm";
   meta: string;
   model?: string;
   modelEffort?: WritingModel["modelEffort"];
@@ -99,11 +99,11 @@ export class CardEmits {
   ) {}
 
   /**
-   * A card emitted by a crewmate through its emit_card tool (D-9, Q3), once
+   * A card emitted by a helper through its emit_card tool (D-9, Q3), once
    * the supervisor's holds, completion actions, lint and CI gate passed it.
    * `place` is where its task runs when that is a computer that runs work.
    */
-  emitCrewmateCard(
+  emitHelperCard(
     taskId: string,
     input: EmittedCardInput,
     meta: string,
@@ -111,8 +111,8 @@ export class CardEmits {
     place?: string,
     asksAgain = true,
   ): string {
-    // An independent reviewer's decision is its Review finding card
-    // (INF-4338's direction D): the app labels it and draws the builder's
+    // An independent reviewer's decision is its Review finding card:
+    // the app labels it and draws the builder's
     // facts on it, and its choice goes to the builder (`CardActions.act`).
     const review = this.host.tasks.get(taskId);
     const builderId =
@@ -124,7 +124,7 @@ export class CardEmits {
     return this.upsertEmitted(builderId ? { ...input, reviewTaskId: taskId } : input, {
       taskId,
       ...(builderId ? { factsOf: builderId } : {}),
-      author: "crewmate",
+      author: "helper",
       meta,
       ...(model ? { model } : {}),
       ...(place ? { place } : {}),
@@ -133,12 +133,12 @@ export class CardEmits {
         this.cardSeq += 1;
         return `card-${taskId}-${this.cardSeq}`;
       },
-      resolveId: (stableId) => crewmateCardId(taskId, stableId),
+      resolveId: (stableId) => helperCardId(taskId, stableId),
     });
   }
 
   /**
-   * The open completion card a crewmate's emit would revise in place: the
+   * The open completion card a helper's emit would revise in place: the
    * card its declared id names on this task's stack, still carrying a merge.
    * Undefined for a new card, another task's card or one already answered.
    */
@@ -150,42 +150,42 @@ export class CardEmits {
       return undefined;
     }
     if (!stableId) return undefined;
-    const card = this.stack.cards.get(crewmateCardId(taskId, stableId));
-    if (card?.taskId !== taskId || card.author !== "crewmate") return undefined;
-    // A card whose Merge the app holds is still the open merge card (INF-4031).
+    const card = this.stack.cards.get(helperCardId(taskId, stableId));
+    if (card?.taskId !== taskId || card.author !== "helper") return undefined;
+    // A card whose Merge the app holds is still the open merge card.
     return mergeActionsOf(card).length > 0 ? card : undefined;
   }
 
   /**
-   * A card emitted by the Firstmate agent - its only user-facing output
+   * A card emitted by the GM agent - its only user-facing output
    * channel (report section 4a). Decision answers route back to the agent
-   * as [fm-op] messages through `CardActions.act`.
+   * as [gm-op] messages through `CardActions.act`.
    */
-  addFirstmateCard(input: EmittedCardInput, written?: OwnCardWrite, writer?: WritingModel): string {
+  addGmCard(input: EmittedCardInput, written?: OwnCardWrite, writer?: WritingModel): string {
     return this.upsertEmitted(
       input,
       {
         ...(input.taskId ? { taskId: input.taskId } : {}),
-        author: "firstmate",
+        author: "gm",
         ...writer,
-        // The first mate's card is its own (INF-2714): its head names no
+        // The GM's card is its own: its head names no
         // task. The app's own note about a task heads with that task.
         meta:
           (input.aboutTask && input.taskId
             ? this.host.tasks.get(input.taskId)?.title
-            : undefined) ?? FIRSTMATE_CARD_META,
+            : undefined) ?? GM_CARD_META,
         mintId: () => {
           this.cardSeq += 1;
-          return `${FIRSTMATE_CARD_PREFIX}${this.cardSeq}-${randomUUID().slice(0, 6)}`;
+          return `${GM_CARD_PREFIX}${this.cardSeq}-${randomUUID().slice(0, 6)}`;
         },
-        resolveId: resolveFirstmateCardId,
+        resolveId: resolveGmCardId,
       },
       written,
     );
   }
 
   /**
-   * A host-presented Firstmate note with its completed answer and caller's
+   * A host-presented GM note with its completed answer and caller's
    * durable record in the same commit. No model turn or close-out hold.
    * The stack changes only after all writers have committed successfully.
    * `onTop` places it above every card on the stack now, where a note
@@ -195,7 +195,7 @@ export class CardEmits {
    * Every note made here is HeyGM's own (`Card.appNote`), so its
    * arrival makes no notification on any surface.
    */
-  addRecordedFirstmateNote(
+  addRecordedGmNote(
     input: Pick<EmittedCardInput, "title" | "body" | "pictures"> & {
       /** What the record keeps as its answer when the body is more than words (the welcome). */
       answer?: string;
@@ -203,7 +203,7 @@ export class CardEmits {
     record: (cardId: string) => void,
     presentation: { onTop?: boolean; replies?: false; width?: CardWidth } = {},
   ): string {
-    const id = `${FIRSTMATE_CARD_PREFIX}${randomUUID()}`;
+    const id = `${GM_CARD_PREFIX}${randomUUID()}`;
     const emitted = buildEmittedCard(
       id,
       {
@@ -212,7 +212,7 @@ export class CardEmits {
         actions: [],
         ...(input.pictures ? { pictures: input.pictures } : {}),
       },
-      { author: "firstmate", meta: FIRSTMATE_CARD_META },
+      { author: "gm", meta: GM_CARD_META },
       this.host.now(),
     );
     const built = {
@@ -248,7 +248,7 @@ export class CardEmits {
   }
 
   /**
-   * A put-off choice ("Not until…", INF-3846 piece 3) names what an
+   * A put-off choice ("Not until…") names what an
    * Automation rule can wait for: a task's close by key, kept as the task's
    * id, a time still to come, or an event something connected tells. One it
    * could never see come true is refused with its fix (`checkPutOffUntil`),
@@ -287,7 +287,7 @@ export class CardEmits {
     context: EmitContext,
     written: OwnCardWrite = {},
   ): string {
-    // Only the host writes a merge card's held line (INF-4031); an authored body never carries one.
+    // Only the host writes a merge card's held line; an authored body never carries one.
     let input = raw.body.includes(MERGE_HELD_MARK)
       ? { ...raw, body: withoutHeldMark(raw.body) }
       : raw;
@@ -301,9 +301,9 @@ export class CardEmits {
         `Action "${hostEffect.id}" carries a host effect, which only the app's own cards may.`,
       );
     }
-    // A kept write is its crewmate's to ask about, on its own task (FI3-1571 piece 4).
+    // A kept write is its helper's to ask about, on its own task.
     const write = input.actions.find((action) => action.effect?.kind === "request_write");
-    if (write && (context.author !== "crewmate" || !context.taskId)) {
+    if (write && (context.author !== "helper" || !context.taskId)) {
       throw new Error(
         `Action "${write.id}" asks to send a helper's write, which only that helper's card may.`,
       );
@@ -323,9 +323,9 @@ export class CardEmits {
         `Task ${task.id} is closed, so a choice on a card about it cannot be taken; a card with actions needs an open task.`,
       );
     }
-    // A first-mate settle button on a task with a saved story carries that
-    // story once it is published (INF-2490, lifting INF-1364): the host binds
-    // the card to it (`CrewSupervisor.addFirstmateCard`). Before then the
+    // A gm settle button on a task with a saved story carries that
+    // story once it is published (lifting an earlier task): the host binds
+    // the card to it (`StudioSupervisor.addGmCard`). Before then the
     // click gate could not pass, so the card is refused before it is written.
     const ownMerge = input.actions.some((action) => {
       const merge = mergeEffectOf(action);
@@ -340,14 +340,14 @@ export class CardEmits {
       (!ready || ready.head === clash.head)
     )
       throw new LocalMergeConflict(clash);
-    if (context.author === "firstmate" && task?.delivery?.presentation && !ready && ownMerge) {
+    if (context.author === "gm" && task?.delivery?.presentation && !ready && ownMerge) {
       throw new Error(
         `Task ${task.id}'s saved change story is not published at its newest revision, so a merge button cannot carry it yet. Steer the helper to publish its story, or to emit its own merge card. The card is unchanged.`,
       );
     }
-    // A crewmate's review link is the host's own (`emitCrewmateCard`); the
-    // first mate's names a review it must check.
-    if (input.reviewTaskId && context.author === "firstmate") {
+    // A helper's review link is the host's own (`emitHelperCard`); the
+    // GM's names a review it must check.
+    if (input.reviewTaskId && context.author === "gm") {
       const review = this.host.tasks.resolve(input.reviewTaskId);
       if (
         !task ||
@@ -362,7 +362,7 @@ export class CardEmits {
       input = { ...input, reviewTaskId: review.id };
     }
     // A settle card carries the facts the host holds about its task, and a
-    // merge card what the crew filed under its name (`emittedSettleFacts`).
+    // merge card what the studio filed under its name (`emittedSettleFacts`).
     const taskId = context.factsOf ?? context.taskId;
     if (taskId) {
       const target = settleFactsTargetOf(input, this.host.tasks.get(taskId));
@@ -376,9 +376,7 @@ export class CardEmits {
     // the record lacks is an unknown target, never a new card. Someone
     // else's card is written through `contribute`, never here.
     const target = this.threads.targetOf(
-      context.author === "firstmate"
-        ? { actor: "firstmate" }
-        : { actor: "crewmate", taskId: context.taskId ?? "" },
+      context.author === "gm" ? { actor: "gm" } : { actor: "helper", taskId: context.taskId ?? "" },
       input.id,
     );
     if (target.kind === "unknown") {
@@ -402,17 +400,14 @@ export class CardEmits {
     const existing = resolved ? this.stack.cards.get(resolved) : undefined;
     const owner =
       existing?.taskId ?? (resolved ? this.host.cardStore.get(resolved)?.taskId : undefined);
-    if (
-      [owner, input.taskId].some((id) => id && this.host.tasks.get(id)?.delivery?.captainAction)
-    ) {
-      // INF-1137 friction 2: the required-action card keeps the app's
-      // instructions, generation and completion controls, so the first mate
+    if ([owner, input.taskId].some((id) => id && this.host.tasks.get(id)?.delivery?.personAction)) {
+      // The required-action card keeps the app's
+      // instructions, generation and completion controls, so the GM
       // answers on it with a reply alone (`onReplyAlone`, no body). A body
       // beside a reply is refused whole, since writing only the reply would
-      // let the first mate tell the captain the card says what it does not
-      // (INF-16311).
-      if (context.author === "firstmate") {
-        // i18n-exempt: a refusal served only to the first mate's model
+      // let the GM tell the person the card says what it does not.
+      if (context.author === "gm") {
+        // i18n-exempt: a refusal served only to the GM's model
         const replied = input.reply?.trim() ? " Nothing was written, your reply included." : "";
         throw new Error(
           `This required-action card keeps its app-owned instructions and confirmation, so a body sent to it is refused.${replied} To answer here, ${seatTool("emit_card")} with this same id and reply, leaving body out; the host writes only the thread line. To change the step's words, such as naming a wait its thread revealed, use ${seatTool("update_task")} revise_required_action; record that wait itself with ${seatTool("link_tasks")} blocks from the task that does or watches the work, or ${seatTool("update_task")} hold with on_event for an outside event still to come. Use ${seatTool("update_task")} drop with a reason to cancel.`,
@@ -426,7 +421,7 @@ export class CardEmits {
     if (!existing && resolved) this.refuseAnsweredRevision(resolved, input);
     this.refuseAnsweredQuestion(resolved, input, context);
     if (existing && resolved) {
-      // An update is never the whole answer: while the captain's reply waits
+      // An update is never the whole answer: while the person's reply waits
       // on its author, the revision carries the author's short answer too.
       const answer = input.reply?.trim();
       const waiting = this.host.cardStore.awaitingAuthor(resolved);
@@ -440,21 +435,21 @@ export class CardEmits {
           `Card refused: reply is at most ${CARD_REPLY_MAX_CHARS} characters; say it shorter. The card and its thread are unchanged.`,
         );
       }
-      // The reply ends the captain's question only when it names it.
+      // The reply ends the person's question only when it names it.
       const named = this.threads.answerFacts(existing, answer ? input.answersMessage : undefined);
       if ("refusal" in named) {
         throw new Error(`Card refused: ${named.refusal} The card and its thread are unchanged.`);
       }
-      // A crewmate's answer that names no captain message leaves it
+      // A helper's answer that names no person message leaves it
       // waiting, and its revision with it, so the card would keep showing
-      // the old version after the answer (INF-2884, the captain's "refuse a
+      // the old version after the answer (the person's "refuse a
       // revision whose answer neither names your message nor is marked as
       // a progress note"). Writing nothing, the half-done state never shows.
-      const asked = waiting ? this.host.cardStore.newestCaptainMessage(resolved) : undefined;
+      const asked = waiting ? this.host.cardStore.newestPersonMessage(resolved) : undefined;
       if (
         asked &&
         answer &&
-        context.author === "crewmate" &&
+        context.author === "helper" &&
         input.interim !== true &&
         named.facts.answersMessage !== asked.id
       ) {
@@ -471,8 +466,8 @@ export class CardEmits {
         JSON.stringify(existing.risk) !== JSON.stringify(revised.risk) ||
         JSON.stringify(existing.requiredActions) !== JSON.stringify(revised.requiredActions) ||
         JSON.stringify(existing.afterMerge) !== JSON.stringify(revised.afterMerge);
-      // Every revision made while answering the captain carries its own
-      // answer (INF-1623, the captain's "every"): one after the turn's
+      // Every revision made while answering the person carries its own
+      // answer (the person's "every"): one after the turn's
       // answer would otherwise follow it with no word on what it changed.
       if (changed && !answer && this.stack.stage.of(existing).answering) {
         throw new Error(
@@ -480,17 +475,17 @@ export class CardEmits {
         );
       }
       // A card off the stage stays off it; one on it keeps showing what it
-      // showed until its crewmate author's turn ends (the one rule), and so
-      // does one still waiting on its author after the captain's reply,
-      // whoever its author is. The Firstmate's own revision of any other
-      // card on the stage redraws at once. One the captain put aside stays
-      // aside while its reply leaves their question waiting (INF-1623), and
+      // showed until its helper author's turn ends (the one rule), and so
+      // does one still waiting on its author after the person's reply,
+      // whoever its author is. The GM's own revision of any other
+      // card on the stage redraws at once. One the person put aside stays
+      // aside while its reply leaves their question waiting, and
       // through a revision that asks what the stage last showed, with no
-      // answer (INF-11335). A write that changes nothing is its author
+      // answer. A write that changes nothing is its author
       // showing the card again, so it brings it back.
       const stillAsked =
         waiting &&
-        named.facts.answersMessage !== this.host.cardStore.newestCaptainMessage(resolved)?.id;
+        named.facts.answersMessage !== this.host.cardStore.newestPersonMessage(resolved)?.id;
       const quiet =
         changed &&
         !answer &&
@@ -498,7 +493,7 @@ export class CardEmits {
         this.host.cardStore.quiet.next(resolved, existing.lifecycleId, withAppDecline(revised));
       const aside = existing.minimized === true && (stillAsked || quiet);
       const stamped = this.stack.evidence.stamp({
-        ...(context.author === "firstmate" ? withRevisionWriter(existing, revised) : revised),
+        ...(context.author === "gm" ? withRevisionWriter(existing, revised) : revised),
         ...(aside ? { minimized: true as const } : {}),
         ...(existing.awaiting ? { awaiting: existing.awaiting } : {}),
         ...(existing.sentBackAt !== undefined ? { sentBackAt: existing.sentBackAt } : {}),
@@ -506,7 +501,7 @@ export class CardEmits {
       const updated = stamped.card;
       const staged =
         this.stack.stage.of(existing).shown ??
-        (onStage(existing) && (context.author === "crewmate" || existing.awaiting !== undefined)
+        (onStage(existing) && (context.author === "helper" || existing.awaiting !== undefined)
           ? existing
           : undefined);
       this.host.cardStore.transaction(() => {
@@ -521,15 +516,15 @@ export class CardEmits {
       });
       if (staged) this.stack.stage.hold(updated, { shown: staged });
       this.stack.cards.set(resolved, updated);
-      // A crewmate's revision of a card the captain put aside brings it back
-      // when that crewmate's turn ends, never mid-turn (INF-926).
-      if (existing.minimized && !aside && context.author === "crewmate")
+      // A helper's revision of a card the person put aside brings it back
+      // when that helper's turn ends, never mid-turn.
+      if (existing.minimized && !aside && context.author === "helper")
         this.stack.stage.hold(updated, { aside: true });
       this.stack.placed(updated);
       // The preferred answer to a thread message is a revision of the head
       // (cards-as-threads phase 1): the card re-renders above, and the
       // thread says so in one host line, so a small change is never
-      // invisible - the captain's own "it's not clear where the update is".
+      // invisible - the person's own "it's not clear where the update is".
       if (changed && this.host.cardStore.messages(resolved).length > 0) {
         const line = revisionLine(existing, updated);
         this.stack.addMessage(
@@ -544,7 +539,7 @@ export class CardEmits {
         );
       }
       // The answer lands right after the revised line, whether or not the
-      // captain's reply still waits (INF-1623): an earlier line that ended
+      // person's reply still waits: an earlier line that ended
       // the wait never makes the answer vanish.
       let line: OwnCardWrite["line"];
       if (answer && (waiting || this.host.cardStore.messages(resolved).length > 0)) {
@@ -555,7 +550,7 @@ export class CardEmits {
           undefined,
           undefined,
           undefined,
-          context.author === "crewmate" && input.interim === true,
+          context.author === "helper" && input.interim === true,
           named.facts,
         );
         line = this.threads.lineResult(added, named);
@@ -564,11 +559,11 @@ export class CardEmits {
       this.stack.scheduleBroadcast();
       return resolved;
     }
-    // A reply rides a revision of the card the captain wrote under. A new
+    // A reply rides a revision of the card the person wrote under. A new
     // card carrying one would drop it and leave that card waiting on an
-    // answer nobody gives (INF-990 friction 4), so it names that card.
+    // answer nobody gives, so it names that card.
     const waiting =
-      input.reply?.trim() && context.author === "crewmate" && context.taskId
+      input.reply?.trim() && context.author === "helper" && context.taskId
         ? this.threads.threadsAwaitingAuthor(context.taskId)
         : [];
     if (waiting.length > 0) {
@@ -578,13 +573,13 @@ export class CardEmits {
     }
     const id = resolved && !this.stack.cards.has(resolved) ? resolved : context.mintId();
     const built = buildEmittedCard(id, input, context, this.host.now());
-    // A crewmate's new card waits for its close-out, and lands on its
+    // A helper's new card waits for its close-out, and lands on its
     // task's timeline (P1) when it reaches the stage (`release`). The
-    // Firstmate's own cards go up at once - its emits end a short turn -
+    // GM's own cards go up at once - its emits end a short turn -
     // and are recorded by the agent at its emit_card boundary, where it
     // also knows which task a task-less card files.
     const stamped = this.stack.evidence.stamp(
-      context.author === "crewmate" ? { ...built, awaiting: "close-out" } : built,
+      context.author === "helper" ? { ...built, awaiting: "close-out" } : built,
     );
     const card = stamped.card;
     this.host.cardStore.transaction(() => {
@@ -605,23 +600,23 @@ export class CardEmits {
     written.changed = changed;
     if (line) written.line = line;
     const open = this.host.cardStore.awaitingAuthor(cardId)
-      ? this.host.cardStore.newestCaptainMessage(cardId)?.id
+      ? this.host.cardStore.newestPersonMessage(cardId)?.id
       : undefined;
     if (open !== undefined) written.stillOpen = open;
   }
 
   /**
-   * The id the host's own offer card for the first mate's `app_change` goes
-   * up under (`HandoverOffer`, firstmateTools' handover). The offer's id
+   * The id the host's own offer card for the GM's `app_change` goes
+   * up under (`HandoverOffer`, gmTools' handover). The offer's id
    * while its card is up, or never answered, so asking again revises it.
-   * Once the captain answered that card with a choice, the next ask is a
+   * Once the person answered that card with a choice, the next ask is a
    * new question: it goes up under the next id in the series, so adding a
    * second computer is never refused as the first one's answered card.
    */
   offerCardId(stableId: string): string {
     let id = stableId;
     let next = 2;
-    while (chosenByCaptain(this.host.cardStore.past(resolveFirstmateCardId(id)))) {
+    while (chosenByPerson(this.host.cardStore.past(resolveGmCardId(id)))) {
       id = `${stableId}-${next}`;
       next += 1;
     }
@@ -629,9 +624,9 @@ export class CardEmits {
   }
 
   /**
-   * INF-6250 finding 2: a validation question whose click came too late is
-   * left as a note while its crewmate asks again, and the app tells that
-   * crewmate to revise the same card. The captain closing that note is not
+   * A validation question whose click came too late is
+   * left as a note while its helper asks again, and the app tells that
+   * helper to revise the same card. The person closing that note is not
    * their read of a finished answer, so the renewed question may come back
    * under its id. It is that note while the newest request bound to the card
    * expired with no answer (`TaskDeliveries.expireValidationDecision`).
@@ -644,8 +639,8 @@ export class CardEmits {
   }
 
   /**
-   * A decision asking a question the captain already answered or declined on
-   * another closed card (INF-6523 part 4, INF-9684 part 3,
+   * A decision asking a question the person already answered or declined on
+   * another closed card (an earlier task,
    * `answeredQuestionRefusal`): read on the emitting task's cards and, for a
    * builder or any independent review of it, across the builder and every
    * review in that chain, matching `asksAbout`. `asks_again` names the
@@ -665,7 +660,7 @@ export class CardEmits {
     const store = this.host.cardStore;
     const earlier = () =>
       [...scope].flatMap((id) =>
-        store.closedByCaptain(id, true).flatMap((card) => store.past(card.id) ?? []),
+        store.closedByPerson(id, true).flatMap((card) => store.past(card.id) ?? []),
       );
     const refusal = answeredQuestionRefusal(
       input.body,
@@ -683,7 +678,7 @@ export class CardEmits {
    * A put-off card waits for its moment (docs/card-authoring.md "Not
    * until"): its rule raises the same card with its own body and choices,
    * so an emit under its id would bring it back early, against the
-   * captain's click or words that put it off.
+   * person's click or words that put it off.
    */
   private refusePutOff(id: string, author: EmitContext["author"]): void {
     const putOff = this.putOffs.kept(id);
@@ -691,9 +686,9 @@ export class CardEmits {
     const title = this.host.cardStore.get(id)?.title ?? id;
     // i18n-exempt: part of a refusal served only to the author's model
     const now =
-      author === "firstmate"
+      author === "gm"
         ? `${seatTool("update_task")} raise_put_off on its task brings it back now`
-        : "report their words with needs_firstmate and the GM brings it back now";
+        : "report their words with needs_gm and the GM brings it back now";
     // i18n-exempt: a refusal served only to the author's model
     throw new Error(
       `Card refused: card "${id}" ("${title}") is put off, and it comes back by itself at its moment with its own body and choices. Nothing was shown. Only when the user asks to see it sooner, ${now}; anything new for them goes on a card of its own, with an id and title of its own.`,
@@ -701,31 +696,31 @@ export class CardEmits {
   }
 
   /**
-   * A card the captain answered with a choice stays answered (INF-1389
+   * A card the person answered with a choice stays answered (an earlier task
    * friction 1): an emit under its id is refused while the choice has not
    * reached its author, the refusal carrying the choice, since that
    * revision was written without it. Once the author has heard it, a
    * revision with actions would ask the same question again, so a new
-   * question is a new card; one without actions only tells the captain
-   * something and shows as a note. A note the captain closed stays closed
-   * (INF-2718, from INF-2662's answer raised again after the captain's
+   * question is a new card; one without actions only tells the person
+   * something and shows as a note. A note the person closed stays closed
+   * (from an answer raised again after the person's
    * close): no emit under its id shows it again. A decision closed without
    * a choice, or a card its author or the host closed, can come back.
    */
   private refuseAnsweredRevision(id: string, input: EmittedCardInput): void {
     const past = this.host.cardStore.past(id);
-    // The captain's read of a note is its Got it or Done (INF-2794), kept as
+    // The person's read of a note is its Got it or Done, kept as
     // that button's choice; a record from before it kept the corner's close.
     const read =
       past?.ending.how === "dismissed" ||
       (past?.ending.how === "chose" && past.ending.actionId === NOTE_DONE_ACTION_ID);
-    if (read && past.actions.length === 0 && (past.ending.by ?? "captain") === "captain") {
+    if (read && past.actions.length === 0 && (past.ending.by ?? "person") === "person") {
       if (this.renewingValidationQuestion(past)) return;
       throw new Error(
         `Card refused: the user closed your note "${id}" ("${past.title}"), so it stays closed and nothing was shown. Their close is their read of it, and a closed note is never raised again. When nothing is left, ${appTool("report")} finished. Only something new that they must see goes on a new card, with an id and title of its own.`,
       );
     }
-    if (!chosenByCaptain(past)) return;
+    if (!chosenByPerson(past)) return;
     const stored = this.host.cardStore.get(id);
     const choice = `"${past.ending.label ?? past.ending.actionId ?? "an action"}"`;
     if (stored && this.host.choiceUnheard?.(stored)) {
@@ -745,7 +740,7 @@ export class CardEmits {
 }
 
 /**
- * Uniform chrome for agent-emitted cards (crewmate and firstmate alike). A
+ * Uniform chrome for agent-emitted cards (helper and gm alike). A
  * card carries exactly the actions its author declared (cards/tasks/agents
  * P0, WI-1): the host prepends, appends, and arranges nothing - an agent
  * that wants "ask me tomorrow" declares that as an ordinary action.
@@ -755,7 +750,7 @@ export function buildEmittedCard(
   input: EmittedCardInput,
   context: {
     taskId?: string;
-    author: "crewmate" | "firstmate";
+    author: "helper" | "gm";
     meta: string;
     model?: string;
     modelEffort?: WritingModel["modelEffort"];
@@ -812,14 +807,14 @@ export function buildEmittedCard(
     // A revision's list replaces the card's: one without files takes them away.
     ...(input.files?.length ? { files: input.files } : {}),
     // Facts first, then the author's hint, which only widens (the
-    // captain's Q5 A); decided again on every revision, since a revised
+    // person's Q5 A); decided again on every revision, since a revised
     // body can hold a different table or picture.
     ...(width ? { width } : {}),
     // The host resolved it from the author's label (docs/task-browser.md,
     // "From a card"); a revision without one takes it away.
     ...(input.attachment ? { attachment: input.attachment } : {}),
-    // Live reads (docs/ui-plugins.md "A card's reads"), the first mate's
-    // as a crewmate's, held to this home's own lists whichever computer's
+    // Live reads (docs/ui-plugins.md "A card's reads"), the GM's
+    // as a helper's, held to this home's own lists whichever computer's
     // tool checked them; a revision without them takes them away.
     ...liveReadsOf(input),
     // The host keeps the author's declaration alone
@@ -836,24 +831,24 @@ export function buildEmittedCard(
 }
 
 /**
- * A crewmate card's id on its task. Idempotent, like resolveFirstmateCardId:
- * emit_card hands the model back the resolved id, so a crewmate revising its
+ * A helper card's id on its task. Idempotent, like resolveGmCardId:
+ * emit_card hands the model back the resolved id, so a helper revising its
  * own card resends that id. Prefixing it again would mint a duplicate instead.
  * A report naming its card reads the id the same way (`ReportIntake`).
  */
-export function crewmateCardId(taskId: string, stableId: string): string {
+export function helperCardId(taskId: string, stableId: string): string {
   return stableId.startsWith(`card-${taskId}-`) ? stableId : `card-${taskId}-${stableId}`;
 }
 
 /**
  * The id a write of a task's own card names, such as its merge card's
- * (`CrewmateCards.showMergeCard`). `targetOf` reads an unused id starting
+ * (`HelperCards.showMergeCard`). `targetOf` reads an unused id starting
  * card- as another task's card, so such a stable id goes as its full own id.
  * Any other goes as it is: a full id past 64 characters parses as no card id
  * (`parseStableCardId`), and the card would go up under a minted one.
  */
 export function ownCardId(taskId: string, stableId: string): string {
-  return stableId.startsWith("card-") ? crewmateCardId(taskId, stableId) : stableId;
+  return stableId.startsWith("card-") ? helperCardId(taskId, stableId) : stableId;
 }
 
 /**

@@ -29,7 +29,7 @@ export function OneActiveStop({
   if (lit)
     return (
       <span
-        className="fm-subs-stop"
+        className="gm-subs-stop"
         data-lit=""
         data-one-active-stop={accountId}
         role="img"
@@ -43,7 +43,7 @@ export function OneActiveStop({
   if (!onArm)
     return (
       <span
-        className="fm-subs-stop"
+        className="gm-subs-stop"
         data-one-active-stop={accountId}
         role="img"
         aria-label={name}
@@ -52,7 +52,7 @@ export function OneActiveStop({
   return (
     <button
       type="button"
-      className="fm-subs-stop"
+      className="gm-subs-stop"
       data-one-active-stop={accountId}
       aria-label={name}
       aria-description={makeWords}
@@ -88,7 +88,7 @@ export function OneActiveConfirm({
   }, []);
   return (
     <fieldset
-      className="fm-subs-switch"
+      className="gm-subs-switch"
       aria-label={m.settingsSubscriptionsSwitchGroup({ provider })}
       data-one-active-confirm=""
       onKeyDown={(event) => {
@@ -99,7 +99,7 @@ export function OneActiveConfirm({
         onCancel();
       }}
     >
-      <p className="fm-subs-switch-words">
+      <p className="gm-subs-switch-words">
         {m.cardAccountSwitchActiveTitle({ to, provider })}
         <span>
           {from === undefined

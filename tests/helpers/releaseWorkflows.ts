@@ -11,7 +11,7 @@ import { hostEnv } from "../../src/core/hostEnv";
 import { scratchDir } from "./scratchDirs";
 
 /**
- * INF-2267: shared by the workflow contract tests (tests/workflow-*.test.ts)
+ * Shared by the workflow contract tests (tests/workflow-*.test.ts)
  * and behavioral alpha-handoff tests. The packaging, signing, and release
  * files ARE the shipping contract, so their invariants are asserted from
  * the real files; a failed check is the gate working. Each contract test
@@ -105,7 +105,7 @@ export function githubScript(
   }) as (...args: unknown[]) => Promise<unknown>;
 }
 
-/** INF-2259: execute the real dispatch shell, recording only its expensive command. */
+/** Execute the real dispatch shell, recording only its expensive command. */
 export function recordedWorkflowCall(
   command: string,
   environment: Record<string, string>,

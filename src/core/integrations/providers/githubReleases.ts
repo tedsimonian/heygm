@@ -15,7 +15,7 @@ import {
 /**
  * GitHub's release event (docs/integrations.md, "GitHub's events"): a
  * release published in one repository, such as another project's that work
- * here builds on, read on the app's tick through the captain's GitHub
+ * here builds on, read on the app's tick through the person's GitHub
  * sign-in. Each item is one release by its id, with its typed facts in its
  * summary.
  */
@@ -130,7 +130,7 @@ function told(repository: string, release: Release): IntegrationEventItem {
       : "";
   return {
     id: String(release.id),
-    // i18n-exempt: the event's summary, read by the first mate in English
+    // i18n-exempt: the event's summary, read by the GM in English
     summary: `Release ${release.tag_name}${name} of ${repository}${release.prerelease ? ", a prerelease," : ""} published at ${release.published_at}.${release.html_url ? ` ${release.html_url}` : ""}`,
   };
 }

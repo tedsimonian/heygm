@@ -25,11 +25,11 @@ import type { SharingService } from "./sharingService";
 /** The computer's records a report reads, each by id; none returns words. */
 export type OutputReportReads = {
   /** A live or closed card's author and task, or null for a card this computer never kept. */
-  card: (cardId: string) => { author: "firstmate" | "crewmate" | "host"; taskId?: string } | null;
+  card: (cardId: string) => { author: "gm" | "helper" | "host"; taskId?: string } | null;
   /** The provider id of the newest session a task ran, or null when it ran none. */
   taskProvider: (taskId: string) => string | null;
-  /** The provider id the first mate runs on now, or null before it has a model. */
-  firstmateProvider: () => string | null;
+  /** The provider id the GM runs on now, or null before it has a model. */
+  gmProvider: () => string | null;
 };
 
 /** The provider of a task's newest session by its last turn, or null when it ran none or named none. */
@@ -61,15 +61,13 @@ function writerOf(
   target: OutputReportTarget,
   reads: OutputReportReads,
 ): { writer: OutputReportWriter; providerId: string | null } {
-  if (target.place === "reply")
-    return { writer: "firstmate", providerId: reads.firstmateProvider() };
+  if (target.place === "reply") return { writer: "gm", providerId: reads.gmProvider() };
   const card = reads.card(target.cardId);
   if (!card) throw new Error(m.settingsSharingReportNoCard());
   if (card.author === "host") throw new Error(m.settingsSharingReportAppCard());
-  if (card.author === "firstmate")
-    return { writer: "firstmate", providerId: reads.firstmateProvider() };
+  if (card.author === "gm") return { writer: "gm", providerId: reads.gmProvider() };
   return {
-    writer: "crewmate",
+    writer: "helper",
     providerId: card.taskId ? reads.taskProvider(card.taskId) : null,
   };
 }

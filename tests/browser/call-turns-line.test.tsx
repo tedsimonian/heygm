@@ -17,7 +17,7 @@ import {
 } from "./callTurnLine";
 
 /**
- * Intent: INF-15922's approved plan, "Open turns: one bubble and one line
+ * Intent: An approved plan, "Open turns: one bubble and one line
  * per exchange", rules 1 to 6, 8 and 10 (docs/live-voice/the-words.md).
  * Fixture: one exchange of a call as the page holding it tells the window -
  * a request too long for its line, said in growing and corrected pieces, sent,
@@ -53,14 +53,13 @@ function readOut(): { texts: string[]; stop: () => void } {
 test("a call's turn is one bubble and one line from its first sound to its answer, on the strip and in the conversation", async () => {
   let rounds: ConversationRound[] = [];
   const bridge = await openFollowing((window) =>
-    window.answer("inf:conversation:thread", (request?: ConversationPageRequest) => ({
+    window.answer("gm:conversation:thread", (request?: ConversationPageRequest) => ({
       rounds: rounds.slice(0, request?.limit ?? rounds.length),
       more: false,
     })),
   );
   const heard = readOut();
-  const tell = (turn: CallTurn, said?: string) =>
-    bridge.push("inf:call:shared", shared(turn, said));
+  const tell = (turn: CallTurn, said?: string) => bridge.push("gm:call:shared", shared(turn, said));
 
   // Section: the bubble opens with the spoken mark alone.
   tell(turnOf({ hearing: true }));
@@ -92,7 +91,7 @@ test("a call's turn is one bubble and one line from its first sound to its answe
   expect(inSight(line("you") as HTMLElement, "first"), "the first word is in sight").toBe(true);
   expect(line("you")?.querySelector("[data-dim]")).toBeNull();
   expect(inkOf(line("you")?.firstElementChild)).not.toBe(dim);
-  await expect.poll(() => text("firstmate")).toBe(m.shellLastTurnWorking());
+  await expect.poll(() => text("gm")).toBe(m.shellLastTurnWorking());
 
   // Section: the message is recorded; it is the same round.
   const at = Date.now();
@@ -107,7 +106,7 @@ test("a call's turn is one bubble and one line from its first sound to its answe
   });
   rounds = [asked(1, `${REQUEST}.`, null)];
   const recorded = (n: number, said: string) =>
-    bridge.push("inf:event", {
+    bridge.push("gm:event", {
       type: "user_turn",
       text: said,
       askId: `ask-${n}`,
@@ -116,7 +115,7 @@ test("a call's turn is one bubble and one line from its first sound to its answe
       callTurn: KEY,
     });
   recorded(1, `${REQUEST}.`);
-  await expect.poll(() => bridge.requests("inf:conversation:thread").length).toBeGreaterThan(1);
+  await expect.poll(() => bridge.requests("gm:conversation:thread").length).toBeGreaterThan(1);
   expect(document.querySelectorAll(strip)).toHaveLength(1);
   expect(you()).toBe(bubble);
 
@@ -124,7 +123,7 @@ test("a call's turn is one bubble and one line from its first sound to its answe
   tell({ ...sent, words: [...sent.words, words(ADDED, { id: "i2" })] });
   await expect.poll(() => text("you")).toBe(`${REQUEST}. ${ADDED}`);
   expect(line("you")?.querySelector("[data-dim]")?.textContent).toBe(` ${ADDED}`);
-  expect(text("firstmate")).toBe(m.shellLastTurnWorking());
+  expect(text("gm")).toBe(m.shellLastTurnWorking());
   const both = turnOf({
     words: [...sent.words, words(ADDED, { id: "i2", sent: true })],
     requests: [...requests, { id: "r2", ask: "ask-2", text: `${ADDED}.`, open: true }],
@@ -137,8 +136,8 @@ test("a call's turn is one bubble and one line from its first sound to its answe
 
   // Section: the answer lands on the same line, and nothing was replaced on the way.
   rounds = [asked(2, `${ADDED}.`, REPLY), asked(1, `${REQUEST}.`, null)];
-  bridge.push("inf:event", {
-    type: "firstmate_reply",
+  bridge.push("gm:event", {
+    type: "gm_reply",
     askId: "ask-2",
     text: REPLY,
     eligibility: "completed",
@@ -150,7 +149,7 @@ test("a call's turn is one bubble and one line from its first sound to its answe
     answer: REPLY,
     closed: "answered",
   });
-  await expect.poll(() => text("firstmate")).toBe(REPLY);
+  await expect.poll(() => text("gm")).toBe(REPLY);
   expect(document.querySelectorAll(strip)).toHaveLength(1);
   expect(you()).toBe(bubble);
 
@@ -159,8 +158,8 @@ test("a call's turn is one bubble and one line from its first sound to its answe
   heard.stop();
 
   // Section: the call ends; the conversation, opened by keyboard, holds one bubble for the turn.
-  bridge.push("inf:call:shared", null);
-  const reply = find(`${strip} button[data-last-turn-bubble="firstmate"]`);
+  bridge.push("gm:call:shared", null);
+  const reply = find(`${strip} button[data-last-turn-bubble="gm"]`);
   reply?.focus();
   expect(document.activeElement).toBe(reply);
   await userEvent.keyboard("{Enter}");

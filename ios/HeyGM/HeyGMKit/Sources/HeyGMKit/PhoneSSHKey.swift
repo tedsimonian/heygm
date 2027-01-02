@@ -3,7 +3,7 @@ import Foundation
 import NIOSSH
 import Security
 
-/// INF-1183: the key this phone signs in to its home with over SSH. It is made on this phone and
+/// The key this phone signs in to its home with over SSH. It is made on this phone and
 /// never leaves it: in the Secure Enclave where the phone has one, otherwise (a simulator) a P-256
 /// key in this phone's own Keychain, this device only, never synchronized. Only its public line
 /// is ever shown or sent.

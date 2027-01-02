@@ -12,7 +12,7 @@ import { expectNoCard, pager, shownCard, stageAtRest } from "./stack";
 import { MAC_ONLY_TAG } from "./tags";
 import { focusOn, pressWindowKey, regionAfter, runFromSearch } from "./windowKeys";
 
-// The card list view (the captain's ask: "switch between the stack view and
+// The card list view (the person's ask: "switch between the stack view and
 // the list view ... jump straight to a card i want to handle - once i dealt
 // with that card, it comes back to the list view"), through the window's own
 // controls and keys: open a row, go back, handle a card, and the list again.
@@ -54,8 +54,8 @@ function seed(userDataDir: string, items: readonly SeedRow[] = seeds): void {
       id: row.id,
       title: row.title,
       body: `<p>${row.title}</p>`,
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       taskId: task.id,
       priority: 20,
       status: "ready",
@@ -152,7 +152,7 @@ test("the card list opens a card, goes back, and returns once the card is handle
     await expect(list(second.page).getByRole("listbox")).toBeFocused();
 
     // The title bar's minus puts every card aside, clearing the stage, and
-    // ⌥⇧⌘M brings every put-aside card back into the list (INF-9496).
+    // ⌥⇧⌘M brings every put-aside card back into the list.
     await expect(list(second.page).locator("[data-card-list-title]")).toHaveText(
       m.uiCardListTitle(),
     );
@@ -179,7 +179,7 @@ test("the card list opens a card, goes back, and returns once the card is handle
   }
 });
 
-// The captain's report (INF-9431/INF-9432): using a row's hover button to put
+// The person's report: using a row's hover button to put
 // aside or close a row shifts the next row under the stationary pointer, and
 // its hover buttons must appear immediately without leaving and re-entering.
 // Runs with Chromium's shipped BoundaryEventDispatchTracksNodeRemoval enabled,
@@ -241,7 +241,7 @@ test("a row that shifts under the stationary pointer shows its hover buttons imm
   }
 });
 
-// INF-10197's approved plan: the conversation is a third view beside the list
+// An approved plan: the conversation is a third view beside the list
 // and the stack; the switch lights where you are, ⌥⌘← and ⌥⌘→ walk the row,
 // the pager counts cards only, and Esc returns the way you came.
 // biome-ignore lint/correctness/noEmptyPattern: Playwright fixture signature.

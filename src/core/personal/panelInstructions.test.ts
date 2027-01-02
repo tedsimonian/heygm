@@ -13,25 +13,25 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 /**
- * INF-1054, option A ("One store, one way in: panel instructions are
- * ordinary directions"), from INF-1051's checks: existing instructions
+ * Option A ("One store, one way in: panel instructions are
+ * ordinary directions"), from an earlier task's checks: existing instructions
  * survive, a repeat carry adds nothing, and no second store remains.
  */
 
 const PERSONAL = { id: "p3rs0nal", name: "personal", path: "/personal" };
-const CREWMATE = { kind: "crewmate", taskId: "t-panel", repoId: PERSONAL.id } as const;
+const HELPER = { kind: "helper", taskId: "t-panel", repoId: PERSONAL.id } as const;
 
-/** The captain skill exactly as the older build's `personalize instruction` wrote it, then one hand edit. */
+/** The person skill exactly as the older build's `personalize instruction` wrote it, then one hand edit. */
 const OLD_FILE = `---
-name: captain
-description: Standing instructions from the captain for every panel built in this workspace. Follow them before any other preference.
+name: person
+description: Standing instructions from the person for every panel built in this workspace. Follow them before any other preference.
 ---
 
-# Captain's standing instructions
+# Person's standing instructions
 
-Each line below is something the captain asked for once and wants every time.
+Each line below is something the person asked for once and wants every time.
 Apply them to every panel you build or revise here; when one conflicts with a
-skill's default, the captain's line wins.
+skill's default, the person's line wins.
 
 - Always use compact rows in my panels.
 - Prefer mono for numbers.
@@ -51,7 +51,7 @@ async function workspaceWithOldFile(): Promise<string> {
   await git(dir, ["init", "-q"]);
   writeOld(dir);
   await git(dir, ["add", "--", OLD_PANEL_INSTRUCTIONS_PATH]);
-  await git(dir, [...APP_GIT_IDENTITY, "commit", "-q", "-m", "chore: add captain instruction"]);
+  await git(dir, [...APP_GIT_IDENTITY, "commit", "-q", "-m", "chore: add person instruction"]);
   return dir;
 }
 
@@ -63,7 +63,7 @@ function writeOld(dir: string): void {
 
 const texts = (knowledge: KnowledgeService) =>
   knowledge.directions
-    .standing(CREWMATE)
+    .standing(HELPER)
     .map((row) => row.text)
     .sort();
 
@@ -82,8 +82,8 @@ describe("carryPanelInstructions", () => {
       "Prefer mono for numbers.",
       "Weather panels show Celsius first.",
     ]);
-    // The captain's own words, so the captain's authority, in the personal workspace's scope.
-    const rows = knowledge.directions.standing(CREWMATE);
+    // The person's own words, so the person's authority, in the personal workspace's scope.
+    const rows = knowledge.directions.standing(HELPER);
     expect(rows.every((row) => row.authority === "instruction" && row.scope === PERSONAL.id)).toBe(
       true,
     );
@@ -100,12 +100,12 @@ describe("carryPanelInstructions", () => {
       await carryPanelInstructions({ workspaceDir: dir, scope: PERSONAL.id, knowledge }),
     ).toEqual({ state: "absent" });
     const compact = knowledge.directions
-      .standing(CREWMATE)
+      .standing(HELPER)
       .find((row) => row.text.startsWith("Always"));
     knowledge.directions.change({
       op: "retire",
       id: compact?.id ?? "",
-      reason: "The captain retired it.",
+      reason: "The person retired it.",
     });
     // The file is back, as if the app quit between the carry and the removal.
     writeOld(dir);

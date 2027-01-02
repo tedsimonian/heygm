@@ -5,7 +5,7 @@ The two lines above the message box draw each turn of a call (`docs/live-voice.m
 the person's words in its bubble,
 with the mark that says they were spoken,
 and one line for what comes back.
-The window reads the turns the first mate's computer sends and decides only how they draw (`src/renderer/src/call/callTurns.ts`,
+The window reads the turns the GM's computer sends and decides only how they draw (`src/renderer/src/call/callTurns.ts`,
 `docs/composer.md`,
 "The last turn");
 the conversation draws the same turns whole,
@@ -30,7 +30,7 @@ so while Everything is on screen the lines above the box are not drawn.
   A request the person takes back leaves the bubble, and its reverted line is not the turn's answer, while another request of the turn stands;
   a turn whose every request was taken back shows as any reverted message.
 - **The line.**
-  It shows the first mate's answer, else Working while a request is open, with the first mate's words so far once it writes them, else the voice's own words.
+  It shows the GM's answer, else Working while a request is open, with the GM's words so far once it writes them, else the voice's own words.
   The voice's words show once their sound has played (`wordsPlayed`),
   read a few times a word against the speakers (`CallPlayback.played`),
   and stop at the last whole word heard when the person cuts in.
@@ -47,9 +47,9 @@ so while Everything is on screen the lines above the box are not drawn.
 - **For a screen reader.**
   Each line is read out once, when it settles, and a line that grew says only what is new (`turnReadOut.ts`).
 
-A first mate's computer that sends no turns is drawn from its `words` pushes, one exchange at a time, until a recorded round takes the exchange's place (`turnsFromWords`).
+A GM's computer that sends no turns is drawn from its `words` pushes, one exchange at a time, until a recorded round takes the exchange's place (`turnsFromWords`).
 
-`tests/call-turn-rounds.bounded.test.ts` runs the first mate's computer's turn rule and the window's placing together over every order of up to five steps,
+`tests/call-turn-rounds.bounded.test.ts` runs the GM's computer's turn rule and the window's placing together over every order of up to five steps,
 from a call's start and after a sound no words came of,
 from speech,
 words,

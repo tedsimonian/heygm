@@ -35,14 +35,14 @@ function standInWrapper(dir: string, claim: string): string {
 }
 
 /**
- * INF-10643: job control moves the wrapper's waiting child into a group of its own from both
+ * Job control moves the wrapper's waiting child into a group of its own from both
  * sides of the fork, and on macOS the child's side can lose that race, about one run in 75 on
  * a Mac mini, so bash printed "child setpgid (N to N): Operation not permitted" on the caller's
  * error output. Fixture: the real wrapper and native supervisor, behind a launcher stand-in
  * that admits every claim at once, since the race is in the fork before any claim. At that
  * rate 400 runs let the old fork pass about once in 190 runs of this test on a Mac.
  * The program ends at once, so a run whose started signal is still pending as bash reaps it,
- * which would end 255 or 127 (INF-10840), fails here too.
+ * which would end 255 or 127, fails here too.
  * Failure: any run whose error output is not the program's own, whose program loses the
  * caller's descriptor 3 or gains the wrapper's spare descriptor 4, or whose exit status is not
  * the program's own 0.
@@ -111,7 +111,7 @@ describe("the load wrapper's fork into a group of its own", () => {
 });
 
 /**
- * INF-10840: the outer wrapper takes its group's started signal in bash's wait builtin, which
+ * The outer wrapper takes its group's started signal in bash's wait builtin, which
  * runs a trap by jumping out of its child bookkeeping, so a signal still pending as that wait
  * reaps a quick run lost the program's status: one of 400 runs on a hosted Linux runner ended
  * 255. So the group starts its program only once the outer wrapper has answered the signal.
@@ -175,7 +175,7 @@ describe("the load wrapper's started signal", () => {
 });
 
 /**
- * INF-17029: a run ended by pkill on its command text ended 255, with no line saying a signal
+ * A run ended by pkill on its command text ended 255, with no line saying a signal
  * ended it, in one batch run's Linux tests. The signal reaches the outer wrapper and the run
  * together, and on Linux bash's wait can collect the ended run and then jump out to its trap
  * before it saves the status. So such a run ends with the signal's own status, and any other

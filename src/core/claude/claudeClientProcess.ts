@@ -10,7 +10,7 @@ import { asTaskProgram } from "../taskPrograms";
  * close ends the client's input and sends SIGTERM only 2 s on, but ends its
  * message stream after at most 2 s, whether the client has gone or not; a
  * session that let go of its store there could leave a client still running
- * on it (INF-3500).
+ * on it.
  */
 
 /** Where a session learns when the clients its query spawned have exited. */
@@ -48,7 +48,7 @@ const CLAUDE_CLIENT_LABEL = "Claude Code";
  * The hook: the executable, arguments, already-filtered environment and late
  * abort signal the SDK names, unchanged, on piped streams without a terminal.
  * The client's stderr goes to the host log. With an owner, the client's PID
- * is that task's process root until it exits (docs/helper.md, "Running
+ * is that task's process root until it exits (docs/work-mode.md, "Running
  * tasks' resource use"), and it starts as a task's program, which Linux's
  * out-of-memory killer picks before the app (`asTaskProgram`).
  */

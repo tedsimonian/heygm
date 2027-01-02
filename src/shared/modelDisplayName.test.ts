@@ -45,7 +45,7 @@ describe("modelNames, the one model-name lookup", () => {
   });
   it("falls back to the bare id, never the provider-prefixed key", () => {
     const name = modelNames(rows);
-    expect(name("fm-mock/mock-1")).toBe("mock-1");
+    expect(name("gm-mock/mock-1")).toBe("mock-1");
     expect(name("openrouter/anthropic/claude-new")).toBe("anthropic/claude-new");
     expect(modelNames([])("openai-codex/gpt-6-sol")).toBe("gpt-6-sol");
   });

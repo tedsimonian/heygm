@@ -20,9 +20,9 @@ import { seedProject } from "../../../workspace/seedProject";
 import { GitHubForge } from "./githubForge";
 
 /**
- * INF-688, filed from INF-621: a crewmate read verify run 39510653486's
+ * Filed from an earlier task: a helper read verify run 39510653486's
  * failed linux-checks job with read_workflow, had comparison evidence and
- * the captain's word for the one flake rerun, and check_change refused the
+ * the person's word for the one flake rerun, and check_change refused the
  * diagnosis because no failing head/check was observed: the task had no
  * pull request yet. The run and its jobs are GitHub's own answers for that
  * run, read on Oct 20 (actors, repository, links and passing steps
@@ -36,7 +36,7 @@ const LINUX_CHECKS = 118930546406;
 const run = (attempt: 1 | 2, ended: boolean) => ({
   id: RUN_ID,
   name: "verify",
-  head_branch: "fm/task-438d43ea",
+  head_branch: "heygm/task-438d43ea",
   head_sha: HEAD,
   path: ".github/workflows/verify.yml",
   run_number: 21,
@@ -137,7 +137,7 @@ async function setup(delivery: "direct-pr" | "local-only" = "direct-pr", operati
     server.closeAllConnections();
     return new Promise<void>((resolve) => server.close(() => resolve()));
   });
-  const dir = scratchDir("fm-run-diagnosis-");
+  const dir = scratchDir("gm-run-diagnosis-");
   const forge = new GitHubForge(
     { kind: "github", host: "github.com", owner: "tedsimonian", name: "heygm", dir },
     {
@@ -168,7 +168,7 @@ async function setup(delivery: "direct-pr" | "local-only" = "direct-pr", operati
     repoId: "r1",
     status: "running",
     worktreeDir: dir,
-    branch: "fm/task-438d43ea",
+    branch: "heygm/task-438d43ea",
     ...(operation
       ? { shape: { kind: "unclear" as const, deliverable: "operation" as const } }
       : {}),
@@ -185,7 +185,7 @@ async function setup(delivery: "direct-pr" | "local-only" = "direct-pr", operati
     tasks,
     repos,
     forgeFor: () => forge,
-    readChecks: (taskId) => changeDelivery.checkTool.checkForCrew(taskId),
+    readChecks: (taskId) => changeDelivery.checkTool.checkForStudio(taskId),
     watchRun: (taskId, runId) => evidence.watchStarted(taskId, runId),
     now: clock,
     sleep: async () => {},
@@ -199,12 +199,12 @@ async function setup(delivery: "direct-pr" | "local-only" = "direct-pr", operati
   const readWorkflow = bindTool(READ_WORKFLOW_TOOL, {
     onReadWorkflow: (input) => evidence.read("proof", input),
   });
-  // An operation's session binds check_change to the run's own record (INF-2146).
+  // An operation's session binds check_change to the run's own record.
   const checkChange = bindTool(CHECK_CHANGE_TOOL, {
     onCheckChange: async (input) =>
       operation
         ? declareRunCheck(tasks, "proof", input ?? {}, clock())
-        : changeDelivery.checkTool.checkForCrew("proof", input),
+        : changeDelivery.checkTool.checkForStudio("proof", input),
   });
   const githubWrite = bindTool(GITHUB_WRITE_TOOL, {
     onGithubWrite: (input) => gateway.write("proof", input),
@@ -222,7 +222,7 @@ async function setup(delivery: "direct-pr" | "local-only" = "direct-pr", operati
       now = Date.parse(at);
       await watcher.poll(now);
     },
-    /** GitHub moved the run on: the crewmate's next read sees `next`. */
+    /** GitHub moved the run on: the helper's next read sees `next`. */
     githubShows: (next: typeof answer) => {
       answer = next;
     },
@@ -235,7 +235,7 @@ const FLAKE = {
   check: "linux-checks",
   classification: "suspected-flake" as const,
   evidence:
-    "Run pnpm test timed out in claudeSession.contract.integration.test.ts while 9,083 other tests passed; INF-653's untouched-main comparison passed the same case",
+    "Run pnpm test timed out in claudeSession.contract.integration.test.ts while 9,083 other tests passed; HGM-653's untouched-main comparison passed the same case",
   changedTest: false,
 };
 const RESERVE = {
@@ -244,7 +244,7 @@ const RESERVE = {
   evidence: "One rerun of the timed-out Linux checks job, as the user asked",
 };
 
-describe("a workflow run read without a pull request (INF-688)", () => {
+describe("a workflow run read without a pull request", () => {
   it.each(["direct-pr", "local-only"] as const)(
     "takes the read job's flake diagnosis and one rerun on a %s project, dated by that job's rerun",
     async (delivery) => {
@@ -285,7 +285,7 @@ describe("a workflow run read without a pull request (INF-688)", () => {
     },
   );
 
-  // INF-2146 piece 2: alpha 44's fix tasks were operations, whose sessions had no
+  // Alpha 44's fix tasks were operations, whose sessions had no
   // check_change, so their one flake rerun of a red full run was never reserved.
   it("takes an operation's diagnosis and one reserved rerun, dated by that job's rerun", async () => {
     const f = await setup("direct-pr", true);
@@ -306,7 +306,7 @@ describe("a workflow run read without a pull request (INF-688)", () => {
     expect(await f.checkChange({})).toContain("this task has no pull request");
   });
 
-  it("records an evidenced diagnosis without deciding its attribution (INF-1177)", async () => {
+  it("records an evidenced diagnosis without deciding its attribution", async () => {
     const f = await setup();
     await f.readWorkflow(RUN_ID);
     expect(
@@ -314,11 +314,11 @@ describe("a workflow run read without a pull request (INF-688)", () => {
     ).toContain("Diagnosis recorded with evidence.");
   });
 
-  it("records a new rerun judgment without imposing a host allowance (INF-1177)", async () => {
+  it("records a new rerun judgment without imposing a host allowance", async () => {
     const f = await setup();
     await f.readWorkflow(RUN_ID);
     await f.checkChange({ diagnosis: FLAKE });
-    // Someone else already started the rerun; the crewmate's next read shows it running.
+    // Someone else already started the rerun; the helper's next read shows it running.
     f.githubShows({ run: run(2, false), jobs: attempt2(false) });
     expect(await f.readWorkflow(RUN_ID)).toContain("linux-checks — in_progress");
     expect(await f.checkChange({ rerun: RESERVE })).toContain(
@@ -346,7 +346,7 @@ describe("a workflow run read without a pull request (INF-688)", () => {
       repoId: "r1",
       status: "running",
       worktreeDir: "/unused",
-      branch: "fm/task-linux-baseline",
+      branch: "heygm/task-linux-baseline",
     });
     await f.readWorkflow(RUN_ID);
     const answer = await f.checkChange({
@@ -357,7 +357,7 @@ describe("a workflow run read without a pull request (INF-688)", () => {
         dependencyTask: owner.id,
       },
     });
-    // The answer's promise to resume the crewmate holds: the wait stands.
+    // The answer's promise to resume the helper holds: the wait stands.
     expect(answer).toContain("is underway: report the wait once and end your turn");
     const waits = () =>
       standingDependencyWaits(f.tasks, f.tasks.get("proof")?.delivery).map((w) => w.task.id);
@@ -374,7 +374,7 @@ describe("a workflow run read without a pull request (INF-688)", () => {
   });
 
   it("ends what the run showed once the change has a newer pull request version", async () => {
-    // The crewmate brought the branch up to date with main and opened its pull request there.
+    // The helper brought the branch up to date with main and opened its pull request there.
     const moveOn = (f: Awaited<ReturnType<typeof setup>>) =>
       seedDelivery(f.tasks, "proof", {
         prNumber: 774,

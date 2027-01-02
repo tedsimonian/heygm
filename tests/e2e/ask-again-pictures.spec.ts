@@ -11,7 +11,7 @@ import {
 } from "./scenarios/pictureRetry";
 
 /**
- * INF-1433: Ask again sends the original retained picture, not just the words.
+ * Ask again sends the original retained picture, not just the words.
  * Real pasted PNG bytes go through the composer, saved message, host notice,
  * and session into the local provider's newest input (not its history).
  * The picture-only case restarts the isolated app before the click.

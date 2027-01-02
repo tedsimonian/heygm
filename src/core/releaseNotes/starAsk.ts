@@ -9,9 +9,9 @@ import type { TrackingStore } from "../releaseTracking";
 
 /**
  * The What's new note's ask to star the project (docs/release-notes.md "The
- * star ask"; the captain's choices on INF-6429): a panel after the
+ * star ask"; the person's choices on an earlier task): a panel after the
  * highlights, at most three times, 30 or more days apart, once the person's
- * crew has finished three tasks, and never again once their github.com
+ * studio has finished three tasks, and never again once their github.com
  * sign-in shows a star or they opened the page. The app only
  * reads the star (`StarRead`, ../forge/starRead.ts), never adds one: GitHub's
  * rules forbid automated starring.
@@ -20,8 +20,8 @@ import type { TrackingStore } from "../releaseTracking";
 export type StarAskFacts = {
   /** The note lists changes: not one saying nothing is new or the notes could not be read. */
   listsChanges: boolean;
-  /** `firstRun.thirdCrewmateDoneAt`: the person's crew has finished three tasks. */
-  thirdCrewmateDoneAt: number | undefined;
+  /** `firstRun.thirdHelperDoneAt`: the person's studio has finished three tasks. */
+  thirdHelperDoneAt: number | undefined;
   /** A github.com sign-in is on file. */
   githubSignedIn: boolean;
   ask: StarAskRecord;
@@ -35,7 +35,7 @@ export type StarAskFacts = {
  */
 export function starAskDue(facts: StarAskFacts): boolean {
   const { ask, now } = facts;
-  if (!facts.listsChanges || facts.thirdCrewmateDoneAt === undefined) return false;
+  if (!facts.listsChanges || facts.thirdHelperDoneAt === undefined) return false;
   if (!starAskOpen(ask)) return false;
   const last = ask.shownAt.at(-1);
   if (last !== undefined && now - last < STAR_ASK_SPACING_MS) return false;

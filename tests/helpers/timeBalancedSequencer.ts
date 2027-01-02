@@ -7,14 +7,14 @@ import {
 } from "../../scripts/shard-balance.ts";
 
 /**
- * vitest's --shard, balanced by each file's measured time (INF-2674).
+ * vitest's --shard, balanced by each file's measured time.
  *
  * A run with measured files (the unit groups) gives each group about the same
  * time; a file missing from the record weighs a typical file until
  * scripts/shard-timings.ts measures it. A run of browser files alone (the
  * branch check's three browser groups) is balanced by their times in the
  * reach record, since a split by path hash left one group twice another's
- * measured time (INF-9365). A run whose files have no measured time at all
+ * measured time. A run whose files have no measured time at all
  * (the integration and probe groups) keeps vitest's own split by path hash.
  */
 export default class TimeBalancedSequencer extends BaseSequencer {

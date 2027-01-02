@@ -10,11 +10,11 @@ import { scratchDir } from "./helpers/scratchDirs";
 const outcomes = { success: 0, failure: 42, stall: 124 } as const;
 const names = Object.keys(outcomes) as (keyof typeof outcomes)[];
 
-// INF-11501: after a stalled package download, allow one fresh attempt, not an unbounded wait.
+// After a stalled package download, allow one fresh attempt, not an unbounded wait.
 it.for(names.flatMap((first) => names.map((second) => [first, second] as const)))(
   "bounds the package command when its first outcome is %s and the next would be %s",
   ([first, second]) => {
-    const marker = join(scratchDir("inf-package-attempt-"), "first-attempt");
+    const marker = join(scratchDir("gm-package-attempt-"), "first-attempt");
     const result = spawnSync(
       "bash",
       [
@@ -55,7 +55,7 @@ it.for(names.flatMap((first) => names.map((second) => [first, second] as const))
 // seconds later met the same mirror. A zypper retry reads openSUSE's files from
 // the host that serves them itself.
 it("retries a failed zypper call from the host that serves openSUSE's files itself", () => {
-  const root = scratchDir("inf-package-attempt-zypper-");
+  const root = scratchDir("gm-package-attempt-zypper-");
   const bin = join(root, "bin");
   const repos = join(root, "etc", "zypp", "repos.d");
   const service = join(root, "usr", "share", "zypp", "local", "service", "openSUSE", "repo");
@@ -151,7 +151,7 @@ it("retries a failed zypper call from the host that serves openSUSE's files itse
 // taken. A pacman retry after the limit takes the lock the ended attempt left,
 // both for the sync that comes first in a -U call's retry and for the call.
 it("retries a pacman call the limit ended past the database lock it left", () => {
-  const root = scratchDir("inf-package-attempt-pacman-");
+  const root = scratchDir("gm-package-attempt-pacman-");
   const bin = join(root, "bin");
   const lock = join(root, "var", "lib", "pacman", "db.lck");
   const readings = join(root, "readings");
@@ -215,7 +215,7 @@ it("retries a pacman call the limit ended past the database lock it left", () =>
 // for the dropped file, as did its retry from the same databases. A retry of a
 // pacman call that does not sync the databases itself syncs them first.
 it("retries a pacman call after syncing the databases a replaced package left stale", () => {
-  const root = scratchDir("inf-package-attempt-pacman-stale-");
+  const root = scratchDir("gm-package-attempt-pacman-stale-");
   const bin = join(root, "bin");
   const readings = join(root, "readings");
   mkdirSync(bin);
@@ -306,7 +306,7 @@ it("retries a pacman call the limit ended from the fastest listed mirror", async
     const forwarder = await serve((response) =>
       response.writeHead(302, { location: `${slow}/aarch64/extra/extra.db` }).end(),
     );
-    const root = scratchDir("inf-package-attempt-mirror-");
+    const root = scratchDir("gm-package-attempt-mirror-");
     const bin = join(root, "bin");
     const readings = join(root, "readings");
     mkdirSync(bin);
@@ -373,7 +373,7 @@ it("retries a pacman call the limit ended from the fastest listed mirror", async
 // floor of 1000 bytes a second never did. A dnf retry fails a download slower
 // than 256 KiB a second, so librepo takes it from the next mirror.
 it("retries a dnf call with a floor that moves a slow download to the next mirror", () => {
-  const root = scratchDir("inf-package-attempt-dnf-");
+  const root = scratchDir("gm-package-attempt-dnf-");
   const bin = join(root, "bin");
   const readings = join(root, "readings");
   mkdirSync(bin);

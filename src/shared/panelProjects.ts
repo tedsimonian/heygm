@@ -30,7 +30,7 @@ export function panelShowsIn(facts: {
 }
 
 /**
- * Whether the focus alone keeps a panel off its rail: one the captain's
+ * Whether the focus alone keeps a panel off its rail: one the person's
  * Hide already keeps off is hidden, not off for the focus.
  */
 export function offForFocus(layout: Layout, panelId: string, focus: string | null): boolean {

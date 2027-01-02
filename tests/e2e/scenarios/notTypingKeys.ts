@@ -13,8 +13,8 @@ export const NOT_TYPING_BODY =
 
 export const notTypingKeys: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, hasToolResults }) => {
-    if (isFirstmate || !wantsStream || !body.includes(NOT_TYPING_MARKER)) return undefined;
+  ({ body, isGm, wantsStream, hasToolResults }) => {
+    if (isGm || !wantsStream || !body.includes(NOT_TYPING_MARKER)) return undefined;
     if (calledTool(body, "report")) return undefined;
     if (!hasToolResults) {
       const url = body.match(/check keys outside typing at (http:\/\/127\.0\.0\.1:\d+\/)/)?.[1];
@@ -40,7 +40,7 @@ export const notTypingKeys: Scenario =
     };
   };
 
-/** Disposable answer and note for the captain's non-blocking risky-key warning rule. */
+/** Disposable answer and note for the person's non-blocking risky-key warning rule. */
 export const RISKY_KEYS_MARKER = "check warned card keys";
 export const RISKY_KEYS_TITLES = {
   question: "Choose the project note",
@@ -49,8 +49,8 @@ export const RISKY_KEYS_TITLES = {
 
 export const riskyKeys: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, hasToolResults }) => {
-    if (isFirstmate || !wantsStream || !body.includes(RISKY_KEYS_MARKER)) return undefined;
+  ({ body, isGm, wantsStream, hasToolResults }) => {
+    if (isGm || !wantsStream || !body.includes(RISKY_KEYS_MARKER)) return undefined;
     if (calledTool(body, "report")) return undefined;
     if (!hasToolResults)
       return {
@@ -84,8 +84,8 @@ export const riskyKeys: Scenario =
 export const TYPING_MARK_NOTE = "Review the project note";
 export const typingMarkNote: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, hasToolResults }) => {
-    if (isFirstmate || !wantsStream || !body.includes(TYPING_MARK_NOTE)) return undefined;
+  ({ body, isGm, wantsStream, hasToolResults }) => {
+    if (isGm || !wantsStream || !body.includes(TYPING_MARK_NOTE)) return undefined;
     if (calledTool(body, "report")) return undefined;
     if (!hasToolResults)
       return {

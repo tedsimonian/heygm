@@ -41,7 +41,7 @@ const CLAUDE = {
   LS: "LS",
 } as const;
 
-// i18n-exempt: served to the crewmate model with the stopped or failed call.
+// i18n-exempt: served to the helper model with the stopped or failed call.
 const NO_REASON = "no reason given";
 
 /** Pi's coding tools as Claude Code's. */
@@ -230,13 +230,13 @@ function parsed(stdout: string): Json | undefined {
 const said = (end: { stdout: string; stderr: string }) =>
   end.stderr.trim() || end.stdout.trim() || NO_REASON;
 
-/** Why a hook that never finished stopped its call, in the words the crewmate reads. */
+/** Why a hook that never finished stopped its call, in the words the helper reads. */
 function unfinished(end: Extract<HookEnd, { ran: false }>): string {
-  // i18n-exempt: served to the crewmate's model, never shown
+  // i18n-exempt: served to the helper's model, never shown
   if (end.why === "timeout") return `it ran past its time limit (${end.detail})`;
-  // i18n-exempt: served to the crewmate's model, never shown
+  // i18n-exempt: served to the helper's model, never shown
   if (end.why === "copy") return `its approved copy is not on this computer (${end.detail})`;
-  // i18n-exempt: served to the crewmate's model, never shown
+  // i18n-exempt: served to the helper's model, never shown
   return `it could not start (${end.detail})`;
 }
 

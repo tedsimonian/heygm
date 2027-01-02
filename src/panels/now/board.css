@@ -6,7 +6,7 @@
    live line. The card fills the stage's height, so the board's own rows
    and its foot stay while its body scrolls; a page bounds what it draws. */
 
-.fm-board {
+.gm-board {
   width: 100%;
   height: 100%;
   box-sizing: border-box;
@@ -16,7 +16,7 @@
   color: var(--fg-2);
 }
 
-.fm-board-chrome {
+.gm-board-chrome {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -26,13 +26,13 @@
   min-width: 0;
 }
 
-.fm-board-n {
+.gm-board-n {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--fg-3);
 }
 
-.fm-board-chips {
+.gm-board-chips {
   display: flex;
   gap: var(--space-1);
   min-width: 0;
@@ -40,7 +40,7 @@
   scrollbar-width: none;
 }
 
-.fm-board-chip {
+.gm-board-chip {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--fg-3);
@@ -52,11 +52,11 @@
   cursor: pointer;
 }
 
-.fm-board-chip:hover {
+.gm-board-chip:hover {
   color: var(--fg-2);
 }
 
-.fm-board-chip[aria-pressed="true"] {
+.gm-board-chip[aria-pressed="true"] {
   color: var(--fg-1);
   background: var(--accent-dim);
   border-color: var(--accent);
@@ -64,7 +64,7 @@
 
 /* Find, and the key of Find on task board at its far end while it is empty
    and has no focus, as a card's empty reply field shows its key. */
-.fm-board-find-field {
+.gm-board-find-field {
   position: relative;
   display: flex;
   flex: 0 1 220px;
@@ -72,7 +72,7 @@
   margin-inline-start: auto;
 }
 
-.fm-board-find {
+.gm-board-find {
   flex: 1;
   min-width: 0;
   font-family: var(--font-ui);
@@ -85,12 +85,12 @@
   outline: none;
 }
 
-.fm-board-find:focus {
+.gm-board-find:focus {
   border-color: var(--line-2);
   box-shadow: var(--focus-ring);
 }
 
-.fm-board-find-field > .fm-board-key {
+.gm-board-find-field > .gm-board-key {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -101,14 +101,14 @@
   pointer-events: none;
 }
 
-.fm-board-find:focus + .fm-board-key,
-.fm-board-find:not(:placeholder-shown) + .fm-board-key {
+.gm-board-find:focus + .gm-board-key,
+.gm-board-find:not(:placeholder-shown) + .gm-board-key {
   display: none;
 }
 
 /* A command's key inside a control, after its words: quiet mono in the
    control's own color at six tenths, as a text button's key is. */
-.fm-board-key {
+.gm-board-key {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-weight: 500;
@@ -118,7 +118,7 @@
 
 /* The views: Board, Backlog, Done · 7d, and Earlier matches while Find has
    words, each with its whole count; the pressed one is the view shown. */
-.fm-board-views {
+.gm-board-views {
   display: flex;
   align-items: center;
   gap: var(--space-1);
@@ -129,7 +129,7 @@
   scrollbar-width: none;
 }
 
-.fm-board-view {
+.gm-board-view {
   display: inline-flex;
   align-items: baseline;
   gap: var(--space-2);
@@ -144,12 +144,12 @@
   cursor: pointer;
 }
 
-.fm-board-view:hover {
+.gm-board-view:hover {
   color: var(--fg-1);
   background: var(--bg-3);
 }
 
-.fm-board-view[aria-pressed="true"] {
+.gm-board-view[aria-pressed="true"] {
   color: var(--fg-1);
   background: var(--accent-dim);
   border-color: var(--accent);
@@ -158,7 +158,7 @@
 /* The body scrolls as one, never past a page of tiles: down for Waiting on
    you and the view, sideways once the columns reach their narrowest. Text
    never shrinks. */
-.fm-board-body {
+.gm-board-body {
   flex: 1;
   min-height: 0;
   overflow: auto;
@@ -168,14 +168,14 @@
   gap: var(--space-3);
 }
 
-.fm-board-lane-head {
+.gm-board-lane-head {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   min-height: 24px;
 }
 
-.fm-board-lane-label {
+.gm-board-lane-label {
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-label);
@@ -184,34 +184,34 @@
   white-space: nowrap;
 }
 
-.fm-board-lane-note {
+.gm-board-lane-note {
   margin-inline-start: auto;
   font-size: var(--text-sm);
   color: var(--fg-3);
   white-space: nowrap;
 }
 
-.fm-board-empty {
+.gm-board-empty {
   font-size: var(--text-sm);
   color: var(--fg-3);
   padding: var(--space-1) 0;
 }
 
-.fm-board-rule {
+.gm-board-rule {
   border: none;
   border-top: 1px solid var(--line-1);
   margin: 0;
 }
 
 /* The Board's three columns of work not yet done: Backlog, Queued and Working. */
-.fm-board-columns {
+.gm-board-columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(min-content, 1fr));
   gap: var(--space-3);
 }
 
 /* A column's foot: where its page sits and Previous and Next. */
-.fm-board-column-foot {
+.gm-board-column-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -220,18 +220,18 @@
   border-top: 1px solid var(--line-1);
 }
 
-.fm-board-column-foot > .fm-board-n {
+.gm-board-column-foot > .gm-board-n {
   margin-inline-end: auto;
 }
 
 /* Previous, Next and Show all: quiet text buttons. One at a lane's end
    stays, dim, so focus stays on it. */
-.fm-board-pager {
+.gm-board-pager {
   display: inline-flex;
   gap: var(--space-1);
 }
 
-.fm-board-page {
+.gm-board-page {
   padding: 2px var(--space-2);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
@@ -243,19 +243,19 @@
   cursor: pointer;
 }
 
-.fm-board-page:hover {
+.gm-board-page:hover {
   color: var(--fg-1);
   background: var(--bg-3);
 }
 
-.fm-board-page[aria-disabled="true"] {
+.gm-board-page[aria-disabled="true"] {
   color: var(--fg-3);
   background: transparent;
   opacity: 0.5;
   cursor: default;
 }
 
-.fm-board-page[aria-pressed="true"] {
+.gm-board-page[aria-pressed="true"] {
   color: var(--fg-1);
   background: var(--accent-dim);
   border-color: var(--accent);
@@ -263,7 +263,7 @@
 
 /* A lane as a list: its head and foot stay while a page of rows scrolls
    between them, the list filling what Waiting on you leaves of the body. */
-.fm-board-list {
+.gm-board-list {
   flex: 1 0 200px;
   min-height: 200px;
   display: flex;
@@ -271,30 +271,30 @@
   gap: var(--space-2);
 }
 
-.fm-board-list-head .fm-board-pager,
-.fm-board-list-head .fm-board-lane-note {
+.gm-board-list-head .gm-board-pager,
+.gm-board-list-head .gm-board-lane-note {
   margin-inline-start: auto;
 }
 
-.fm-board-list-head .fm-board-lane-note + .fm-board-pager {
+.gm-board-list-head .gm-board-lane-note + .gm-board-pager {
   margin-inline-start: var(--space-2);
 }
 
-.fm-board-list-note {
+.gm-board-list-note {
   margin: 0;
   font-size: var(--text-sm);
   line-height: var(--leading-body);
   color: var(--fg-3);
 }
 
-.fm-board-list-rows {
+.gm-board-list-rows {
   flex: 1 1 0;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
-.fm-board-list-foot {
+.gm-board-list-foot {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -303,11 +303,11 @@
   flex-shrink: 0;
 }
 
-.fm-board-list-foot > .fm-board-n {
+.gm-board-list-foot > .gm-board-n {
   margin-inline-end: auto;
 }
 
-.fm-board-column {
+.gm-board-column {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -315,18 +315,18 @@
   min-width: 156px;
 }
 
-.fm-board-column + .fm-board-column {
+.gm-board-column + .gm-board-column {
   border-inline-start: 1px solid var(--line-1);
   padding-inline-start: var(--space-3);
 }
 
 /* A tile and what rides with it: its ⋯ menu and a move's confirmation. */
-.fm-board-card {
+.gm-board-card {
   position: relative;
   min-width: 0;
 }
 
-.fm-board-tile {
+.gm-board-tile {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -345,18 +345,18 @@
   transition: background var(--dur-fast) var(--ease-out);
 }
 
-.fm-board-tile:hover,
-.fm-board-tile[data-board-lit] {
+.gm-board-tile:hover,
+.gm-board-tile[data-board-lit] {
   background: var(--bg-3);
 }
 
-.fm-board-tile[data-board-movable] {
+.gm-board-tile[data-board-movable] {
   cursor: grab;
 }
 
 /* The ⋯ menu shows on hover or focus, over the head's right end, and
    stays while it is open. */
-.fm-board-more {
+.gm-board-more {
   position: absolute;
   top: var(--space-1);
   inset-inline-end: var(--space-1);
@@ -366,20 +366,20 @@
   transition: opacity var(--dur-fast) var(--ease-out);
 }
 
-.fm-board-card:hover .fm-board-more,
-.fm-board-card:focus-within .fm-board-more,
-.fm-board-more:has([aria-expanded="true"]) {
+.gm-board-card:hover .gm-board-more,
+.gm-board-card:focus-within .gm-board-more,
+.gm-board-more:has([aria-expanded="true"]) {
   opacity: 1;
 }
 
 /* The selected tile: the turn's hint, tinted as an open row is. Focus is
    the ring drawn over it, never the tint. */
-.fm-board-tile[data-board-selected] {
+.gm-board-tile[data-board-selected] {
   background: var(--accent-dim);
   border-color: var(--line-2);
 }
 
-.fm-board-tile-head {
+.gm-board-tile-head {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -389,19 +389,19 @@
   color: var(--fg-3);
 }
 
-.fm-board-tile-key {
+.gm-board-tile-key {
   color: var(--fg-2);
   white-space: nowrap;
 }
 
-.fm-board-tile-word {
+.gm-board-tile-word {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   min-width: 0;
 }
 
-.fm-board-tile-project {
+.gm-board-tile-project {
   margin-inline-start: auto;
   white-space: nowrap;
   overflow: hidden;
@@ -411,12 +411,12 @@
 }
 
 @container (max-width: 199px) {
-  .fm-board-tile-project {
+  .gm-board-tile-project {
     display: none;
   }
 }
 
-.fm-board-tile-title {
+.gm-board-tile-title {
   font-size: var(--text-base);
   line-height: var(--leading-body);
   color: var(--fg-1);
@@ -427,7 +427,7 @@
   overflow-wrap: anywhere;
 }
 
-.fm-board-tile-status {
+.gm-board-tile-status {
   font-size: var(--text-sm);
   line-height: var(--leading-body);
   color: var(--fg-3);
@@ -437,12 +437,12 @@
   overflow: hidden;
 }
 
-.fm-board-tile:hover .fm-board-tile-status,
-.fm-board-tile:focus-visible .fm-board-tile-status {
+.gm-board-tile:hover .gm-board-tile-status,
+.gm-board-tile:focus-visible .gm-board-tile-status {
   -webkit-line-clamp: unset;
 }
 
-.fm-board-tile-since {
+.gm-board-tile-since {
   font-size: var(--text-xs);
   line-height: var(--leading-body);
   color: var(--fg-3);
@@ -450,7 +450,7 @@
 
 /* A verdict of any length never widens its lane: it takes the tile's width
    and adds nothing to the tile's intrinsic minimum. */
-.fm-board-tile-verdict {
+.gm-board-tile-verdict {
   display: block;
   inline-size: 0;
   min-inline-size: 100%;
@@ -462,18 +462,18 @@
   white-space: nowrap;
 }
 
-.fm-board-tile-status[data-board-failed] {
+.gm-board-tile-status[data-board-failed] {
   color: var(--warn);
 }
 
-.fm-board-tile-word-status {
+.gm-board-tile-word-status {
   color: var(--fg-2);
 }
 
 /* A row of a list or of Waiting on you: the same face on one line - the
    head, the title, the status - with no card around it; stacked when the
    rows are narrow. */
-.fm-board-rows {
+.gm-board-rows {
   container: board-rows / inline-size;
   display: flex;
   flex-direction: column;
@@ -481,11 +481,11 @@
 }
 
 /* Waiting on you: up to three rows above the view. */
-.fm-board-band .fm-board-rows {
+.gm-board-band .gm-board-rows {
   margin-top: var(--space-1);
 }
 
-.fm-board-tile[data-board-row] {
+.gm-board-tile[data-board-row] {
   display: grid;
   grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) minmax(0, 14rem);
   align-items: center;
@@ -496,39 +496,39 @@
   border-color: transparent;
 }
 
-.fm-board-tile[data-board-row]:hover,
-.fm-board-tile[data-board-row][data-board-lit] {
+.gm-board-tile[data-board-row]:hover,
+.gm-board-tile[data-board-row][data-board-lit] {
   background: var(--bg-3);
 }
 
-.fm-board-tile[data-board-row][data-board-selected] {
+.gm-board-tile[data-board-row][data-board-selected] {
   background: var(--accent-dim);
   border-color: var(--line-2);
 }
 
-.fm-board-tile[data-board-row] .fm-board-tile-project {
+.gm-board-tile[data-board-row] .gm-board-tile-project {
   margin-inline-start: 0;
 }
 
-.fm-board-tile[data-board-row] .fm-board-tile-title,
-.fm-board-tile[data-board-row] .fm-board-tile-status,
-.fm-board-tile[data-board-row]:hover .fm-board-tile-status,
-.fm-board-tile[data-board-row]:focus-visible .fm-board-tile-status {
+.gm-board-tile[data-board-row] .gm-board-tile-title,
+.gm-board-tile[data-board-row] .gm-board-tile-status,
+.gm-board-tile[data-board-row]:hover .gm-board-tile-status,
+.gm-board-tile[data-board-row]:focus-visible .gm-board-tile-status {
   -webkit-line-clamp: 1;
 }
 
-.fm-board-rows .fm-board-more {
+.gm-board-rows .gm-board-more {
   top: 50%;
   transform: translateY(-50%);
 }
 
 @container board-rows (max-width: 559px) {
-  .fm-board-tile[data-board-row] {
+  .gm-board-tile[data-board-row] {
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--space-1);
   }
 
-  .fm-board-rows .fm-board-more {
+  .gm-board-rows .gm-board-more {
     top: var(--space-1);
     transform: none;
   }
@@ -536,7 +536,7 @@
 
 /* A move asking once on the tile where it landed: dashed, its status
    unchanged, the sentence, Cancel, then the confirm. */
-.fm-board-card[data-board-pending] .fm-board-tile {
+.gm-board-card[data-board-pending] .gm-board-tile {
   border-style: dashed;
   border-color: var(--line-2);
   border-bottom: none;
@@ -544,7 +544,7 @@
   cursor: default;
 }
 
-.fm-board-confirm {
+.gm-board-confirm {
   padding: var(--space-2) var(--space-3);
   background: var(--bg-1);
   border: 1px dashed var(--line-2);
@@ -552,7 +552,7 @@
   border-radius: 0 0 var(--radius-m) var(--radius-m);
 }
 
-.fm-board-confirm-text {
+.gm-board-confirm-text {
   margin: 0 0 var(--space-2);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
@@ -560,13 +560,13 @@
 }
 
 /* Cancel, then the confirm: side by side, or stacked in a narrow column. */
-.fm-board-confirm-acts {
+.gm-board-confirm-acts {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
 
-.fm-board-confirm-acts > span {
+.gm-board-confirm-acts > span {
   display: flex;
   flex: 1 1 auto;
 }
@@ -575,21 +575,21 @@
    pointer, and each lane says whether it takes the tile - accepting lanes
    tinted, the one under the pointer an accent hairline, or a warn hairline
    when it refuses. */
-.fm-board[data-board-dragging] {
+.gm-board[data-board-dragging] {
   cursor: grabbing;
   user-select: none;
 }
 
-.fm-board-card[data-board-lifted] {
+.gm-board-card[data-board-lifted] {
   opacity: 0.4;
 }
 
-.fm-board-lane {
+.gm-board-lane {
   position: relative;
   isolation: isolate;
 }
 
-.fm-board-lane::before {
+.gm-board-lane::before {
   content: "";
   position: absolute;
   inset: calc(-1 * var(--space-1));
@@ -601,24 +601,24 @@
     box-shadow var(--dur-fast) var(--ease-out);
 }
 
-.fm-board-column + .fm-board-column::before {
+.gm-board-column + .gm-board-column::before {
   inset-inline-start: calc(var(--space-3) / 2);
 }
 
-.fm-board-lane[data-board-accepts="yes"]::before {
+.gm-board-lane[data-board-accepts="yes"]::before {
   background: var(--accent-dim);
   box-shadow: inset 0 0 0 1px var(--line-2);
 }
 
-.fm-board-lane[data-board-accepts="yes"][data-board-over]::before {
+.gm-board-lane[data-board-accepts="yes"][data-board-over]::before {
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 
-.fm-board-lane[data-board-accepts="no"][data-board-over]::before {
+.gm-board-lane[data-board-accepts="no"][data-board-over]::before {
   box-shadow: inset 0 0 0 1px var(--warn);
 }
 
-.fm-board-ghost {
+.gm-board-ghost {
   position: fixed;
   z-index: 1000;
   margin: 0;
@@ -630,7 +630,7 @@
 }
 
 /* The Drop task tray, in the foot only while a tile is in the air. */
-.fm-board-tray {
+.gm-board-tray {
   padding: 2px var(--space-3);
   border: 1px dashed var(--line-2);
   border-radius: var(--radius-m);
@@ -642,17 +642,17 @@
     color var(--dur-fast) var(--ease-out);
 }
 
-.fm-board-tray[data-board-accepts="yes"][data-board-over] {
+.gm-board-tray[data-board-accepts="yes"][data-board-over] {
   border-color: var(--danger);
   color: var(--danger);
   background: var(--danger-dim);
 }
 
-.fm-board-tray[data-board-accepts="no"][data-board-over] {
+.gm-board-tray[data-board-accepts="no"][data-board-over] {
   border-color: var(--warn);
 }
 
-.fm-board-foot {
+.gm-board-foot {
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -663,7 +663,7 @@
   color: var(--fg-3);
 }
 
-.fm-board-dropped-toggle {
+.gm-board-dropped-toggle {
   display: inline-flex;
   align-items: baseline;
   gap: var(--space-2);
@@ -676,12 +676,12 @@
   white-space: nowrap;
 }
 
-.fm-board-dropped-toggle:hover,
-.fm-board-dropped-toggle[aria-pressed="true"] {
+.gm-board-dropped-toggle:hover,
+.gm-board-dropped-toggle[aria-pressed="true"] {
   color: var(--fg-1);
 }
 
-.fm-board-hint {
+.gm-board-hint {
   margin-inline-start: auto;
   display: inline-flex;
   align-items: center;
@@ -690,7 +690,7 @@
 }
 
 /* The live line: what each move did, or why it was refused, read once. */
-.fm-board-live {
+.gm-board-live {
   margin: 0;
   padding: 0 var(--space-4) var(--space-2);
   font-size: var(--text-sm);
@@ -699,130 +699,130 @@
   flex-shrink: 0;
 }
 
-.fm-board-live:empty {
+.gm-board-live:empty {
   padding: 0;
 }
 
-.fm-board-live[data-board-live="refused"] {
+.gm-board-live[data-board-live="refused"] {
   color: var(--warn);
 }
 
 /* Start waits are complete facts, not a preview that needs a hover. */
-.fm-board-tile-status[data-board-queue-wait] {
+.gm-board-tile-status[data-board-queue-wait] {
   display: block;
   overflow: visible;
   overflow-wrap: anywhere;
 }
 
 /* Group only kanban names; the recorded event keeps its room at narrow widths. */
-.fm-board-wait {
+.gm-board-wait {
   display: block;
   min-width: 0;
 }
-.fm-board-wait-head {
+.gm-board-wait-head {
   contain: inline-size;
   display: flex;
   min-width: 0;
 }
-.fm-board-wait-names {
+.gm-board-wait-names {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   min-width: 0;
   flex: 1;
 }
-/* A crew filing's wait is the reason it sits in Backlog, so it reads whole
+/* A studio filing's wait is the reason it sits in Backlog, so it reads whole
    at a glance, wrapping onto the status area's free second line from its start. */
-.fm-board-wait[data-board-filing-wait] .fm-board-wait-head {
+.gm-board-wait[data-board-filing-wait] .gm-board-wait-head {
   display: block;
 }
-.fm-board-wait[data-board-filing-wait] .fm-board-wait-names {
+.gm-board-wait[data-board-filing-wait] .gm-board-wait-names {
   white-space: normal;
 }
-.fm-board-wait-event {
+.gm-board-wait-event {
   display: block;
   white-space: nowrap;
 }
-/* Where a line of waits stops wraps: a long key never widens the column (INF-5578 finding 4). */
-.fm-board-wait-event[data-board-wait-chain] {
+/* Where a line of waits stops wraps: a long key never widens the column. */
+.gm-board-wait-event[data-board-wait-chain] {
   white-space: normal;
 }
-.fm-board-tile:not([data-board-row]) .fm-board-tile-status[data-board-structured-wait] {
+.gm-board-tile:not([data-board-row]) .gm-board-tile-status[data-board-structured-wait] {
   -webkit-line-clamp: 2;
 }
 
 /* The dated event, not an unbounded wait name, owns a kanban tile's intrinsic minimum.
    Keep the existing project-label query inside its full-width head; list rows keep their owner. */
-.fm-board-tile:has([data-board-structured-wait]) {
+.gm-board-tile:has([data-board-structured-wait]) {
   container-type: normal;
   min-width: min-content;
 }
-.fm-board-tile:has([data-board-structured-wait]) > .fm-board-tile-head {
+.gm-board-tile:has([data-board-structured-wait]) > .gm-board-tile-head {
   container-type: inline-size;
   width: 100%;
 }
 
 /* The board's tag row, under the project chips and Find inside the same
    hairline: the chips' look, each tag's count after it. */
-.fm-board-chrome:has(+ .fm-board-tags) {
+.gm-board-chrome:has(+ .gm-board-tags) {
   border-bottom: none;
   padding-bottom: var(--space-1);
 }
 
-.fm-board-tags {
+.gm-board-tags {
   padding: 0 var(--space-4) var(--space-2);
   border-bottom: 1px solid var(--line-1);
   flex-shrink: 0;
 }
 
-.fm-board-tag-n {
+.gm-board-tag-n {
   margin-inline-start: var(--space-1);
   color: var(--fg-3);
 }
 
 /* By tag: each tag and No tag against the five lanes, whole counts. */
-.fm-board-tag-table {
+.gm-board-tag-table {
   width: 100%;
   border-collapse: collapse;
 }
 
-.fm-board-tag-table th,
-.fm-board-tag-table td {
+.gm-board-tag-table th,
+.gm-board-tag-table td {
   padding: var(--space-1) var(--space-2);
   text-align: end;
   border-bottom: 1px solid var(--line-1);
 }
 
-.fm-board-tag-table th:first-child {
+.gm-board-tag-table th:first-child {
   text-align: start;
 }
 
-.fm-board-tag-table td {
+.gm-board-tag-table td {
   font-size: var(--text-base);
   font-variant-numeric: tabular-nums;
   color: var(--fg-1);
 }
 
-.fm-board-tag-table td[data-board-zero] {
+.gm-board-tag-table td[data-board-zero] {
   color: var(--fg-3);
 }
 
-.fm-board-tag-table tbody tr {
+.gm-board-tag-table tbody tr {
   cursor: pointer;
 }
 
-.fm-board-tag-table tbody tr:hover {
+.gm-board-tag-table tbody tr:hover {
   background: var(--bg-3);
 }
 
 /* The row draws the ring for its name button, inside its own edge as a
    Tasks row does, so the button draws none of its own. */
-.fm-board-tag-table tbody tr:has(.fm-board-tag-name:focus-visible) {
+.gm-board-tag-table tbody tr:has(.gm-board-tag-name:focus-visible) {
   box-shadow: var(--focus-ring-inset);
   background: var(--bg-3);
 }
 
-.fm-board-tag-name {
+.gm-board-tag-name {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: 400;
@@ -838,7 +838,7 @@
 /* Your asks (docs/task-board.md, "Your asks"): each of your messages that
    started work, its words on two lines, then its tasks as list rows and the
    fold its done work sits in. */
-.fm-board-asks-rows {
+.gm-board-asks-rows {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -846,7 +846,7 @@
   padding-inline-end: var(--space-3);
 }
 
-.fm-board-ask {
+.gm-board-ask {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -854,26 +854,26 @@
   border-bottom: 1px solid var(--line-1);
 }
 
-.fm-board-ask:last-child {
+.gm-board-ask:last-child {
   border-bottom: none;
 }
 
-.fm-board-ask-head {
+.gm-board-ask-head {
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
 }
 
-.fm-board-ask-when {
+.gm-board-ask-when {
   font-size: var(--text-sm);
   color: var(--fg-2);
 }
 
-.fm-board-ask-head > .fm-board-n {
+.gm-board-ask-head > .gm-board-n {
   margin-inline-start: auto;
 }
 
-.fm-board-ask-words {
+.gm-board-ask-words {
   margin: 0;
   font-size: var(--text-sm);
   line-height: var(--leading-body);
@@ -885,16 +885,16 @@
   overflow-wrap: anywhere;
 }
 
-.fm-board-ask-lines {
+.gm-board-ask-lines {
   margin-top: var(--space-1);
 }
 
 /* A task line's release and where its wait line stops, under its status. */
-.fm-board-tile.fm-board-ask-task {
+.gm-board-tile.gm-board-ask-task {
   padding-inline-end: var(--space-3);
 }
 
-.fm-board-ask-note {
+.gm-board-ask-note {
   grid-column: 2 / -1;
   font-size: var(--text-sm);
   color: var(--fg-3);
@@ -904,12 +904,12 @@
 }
 
 @container board-rows (max-width: 559px) {
-  .fm-board-ask-note {
+  .gm-board-ask-note {
     grid-column: 1;
   }
 }
 
-.fm-board-ask-fold {
+.gm-board-ask-fold {
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
@@ -927,15 +927,15 @@
   cursor: pointer;
 }
 
-.fm-board-ask-fold:hover {
+.gm-board-ask-fold:hover {
   background: var(--bg-3);
 }
 
-.fm-board-ask-fold-count {
+.gm-board-ask-fold-count {
   flex-shrink: 0;
 }
 
-.fm-board-ask-fold-keys {
+.gm-board-ask-fold-keys {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -943,6 +943,6 @@
   color: var(--fg-3);
 }
 
-.fm-board-tile[data-board-ask-folded] {
+.gm-board-tile[data-board-ask-folded] {
   opacity: 0.8;
 }

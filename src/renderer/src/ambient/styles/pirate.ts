@@ -1,6 +1,6 @@
 // The pirate styles (docs/ambient-music.md): Quiet cove, Tavern embers and
 // Moonlit deck, each with the sea's soft wash under it, Tavern embers with
-// soft rain outside and Moonlit deck with a soft night wind (INF-5569).
+// soft rain outside and Moonlit deck with a soft night wind.
 // Each layer's level in dB was measured by rendering every style one layer
 // at a time, so every style plays as loud.
 
@@ -25,7 +25,7 @@ import {
 const CHIME = ["mallet", "cue", { ...MALLET.musicbox, amp: 1.4 }] as const;
 const SPARK = ["pluck", "cue", { ...PLUCK.harp, amp: 0.6 }] as const;
 
-/** A slow rocking rhythm: a concertina, a plucked lute, and a whistle tune when the crew is busy. */
+/** A slow rocking rhythm: a concertina, a plucked lute, and a whistle tune when the studio is busy. */
 export const QUIET_COVE: Style = {
   bpm: 46,
   beats: 2,
@@ -170,7 +170,7 @@ export const QUIET_COVE: Style = {
   },
 };
 
-/** A quiet minor-key waltz: plucked strings, an accordion, and a fiddle tune when the crew is busy. */
+/** A quiet minor-key waltz: plucked strings, an accordion, and a fiddle tune when the studio is busy. */
 export const TAVERN_EMBERS: Style = {
   bpm: 84,
   beats: 3,

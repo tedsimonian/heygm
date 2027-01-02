@@ -21,7 +21,7 @@ import { pressKey } from "./windowKeys";
 // asks once and takes the row away.
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture argument before testInfo.
 test("add a plugin from Settings, read what it brings, and remove it", async ({}, testInfo) => {
-  const source = join(scratchDir("inf-plugin-source-"), "sprite-kit");
+  const source = join(scratchDir("gm-plugin-source-"), "sprite-kit");
   const write = (file: string, text: string) => {
     mkdirSync(join(source, file, ".."), { recursive: true });
     writeFileSync(join(source, file), text);

@@ -11,11 +11,11 @@ import { closeSite } from "./taskBrowser";
 import { pageOfPairs, typedIn, typedNamePairs } from "./typedNamePairs";
 
 /**
- * Once the captain has held a page, text typed into a field never reads back
+ * Once the person has held a page, text typed into a field never reads back
  * through the name of what holds or is labelled by that field
  * (docs/task-browser.md, "A signed-in page"), for every pairing of a control,
  * a way the browser names it and a kind of field (`typedNamePairs`).
- * INF-17734: a radio labelled `Other: [box]` read to the crewmate as what was
+ * A radio labelled `Other: [box]` read to the helper as what was
  * typed in the box. The engine builds each name by rules of its own, a new
  * version's included, so the engine draws every pairing here; what each line
  * then reads is `taskBrowsers.typedNames.test.ts`'s, over a recorded page.
@@ -38,7 +38,7 @@ const REPEATED = [
   "heading, holding a named list",
 ];
 
-test("no name reads back what was typed on a page the captain handed back, however a control is named", async ({
+test("no name reads back what was typed on a page the person handed back, however a control is named", async ({
   browserName,
 }, info) => {
   void browserName;
@@ -70,7 +70,7 @@ test("no name reads back what was typed on a page the captain handed back, howev
   await new Promise<void>((done) => site.listen(0, "127.0.0.1", done));
   const siteUrl = `http://127.0.0.1:${(site.address() as AddressInfo).port}/`;
   const launched = await launchApp();
-  /** What the crewmate and Point at read of one page before the captain holds it, and once they hand it back. */
+  /** What the helper and Point at read of one page before the person holds it, and once they hand it back. */
   const readPage = (at: number) =>
     launched.app.evaluate(
       async ({ app }, input) => {
@@ -82,13 +82,13 @@ test("no name reads back what was typed on a page the captain handed back, howev
           evidenceDir: () => input.dir,
         });
         try {
-          const crewmate = browsers.forTask("pairs");
-          await crewmate.navigate({ url: input.url });
-          const before = (await crewmate.inspect({ full: true })).text;
+          const helper = browsers.forTask("pairs");
+          await helper.navigate({ url: input.url });
+          const before = (await helper.inspect({ full: true })).text;
           const handle = { session: browsers.session, generation: 1 };
           const held = await browsers.takeControl("pairs", handle);
           const returned = await browsers.returnControl("pairs", handle);
-          const after = (await crewmate.inspect({ full: true })).text;
+          const after = (await helper.inspect({ full: true })).text;
           const places = await browsers.places("pairs");
           const pointed = places.ok ? places.places.map((place) => place.name) : [];
           return { before, after, pointed, handedBack: held.ok && returned.ok };

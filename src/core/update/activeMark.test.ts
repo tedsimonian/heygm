@@ -4,13 +4,13 @@ import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ACTIVE_MARK_FILE, createActiveMarks, pacificDay } from "./activeMark";
 
-// INF-4956's approved plan, piece 3: a copy's first answered feed read of each
+// An approved plan, piece 3: a copy's first answered feed read of each
 // Pacific day carries "day", the first of a Pacific month "day, month", and
 // the copy keeps only the last day and month it marked, written once the
 // server answered.
 
 /** A copy's marks with a clock the test moves. */
-function copy(dataRoot = scratchDir("inf-active-mark-")) {
+function copy(dataRoot = scratchDir("gm-active-mark-")) {
   const clock = { at: 0 };
   return { marks: createActiveMarks(dataRoot, () => clock.at), clock, dataRoot };
 }

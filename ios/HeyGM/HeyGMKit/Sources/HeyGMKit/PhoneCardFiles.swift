@@ -1,7 +1,7 @@
 import CryptoKit
 import Foundation
 
-/// A file for the captain a card carries (docs/card-authoring.md, "Files for the captain"), as the phone reads the
+/// A file for the person a card carries (docs/card-authoring.md, "Files for the person"), as the phone reads the
 /// card's reference: never the bytes, which move only when Open is pressed (docs/ios.md, "Files on a card").
 public struct PhoneCardFile: Equatable, Sendable, Identifiable {
     public let id: String
@@ -25,7 +25,7 @@ public struct PhoneCardFile: Equatable, Sendable, Identifiable {
     public static func list(_ value: PhoneJSON) -> [PhoneCardFile] { value.list.compactMap(PhoneCardFile.init) }
 }
 
-/// A file the captain's own panel's background work kept for its pages to show (docs/personal-panels.md, "Files a panel
+/// A file the person's own panel's background work kept for its pages to show (docs/personal-panels.md, "Files a panel
 /// shows"), which the panel names only by its id: the computer's first piece of it says its name, size and sha256, which
 /// every later piece and the whole file must then match (docs/ios.md, "Files a panel shows").
 public enum PhonePanelKeptFile {
@@ -55,7 +55,7 @@ public enum PhoneFileSize {
 }
 
 /// Where an opened file's copy waits while its viewer shows it: one folder per open inside `root`, in the app's
-/// temporary folder (the captain's while-open answer on INF-7850). Nothing else is ever written there, so a start
+/// temporary folder (the person's while-open answer on an earlier task). Nothing else is ever written there, so a start
 /// removes the whole of it, a copy the app was closed over included.
 public struct PhoneCardFileStore: Sendable {
     public let root: URL
@@ -107,10 +107,10 @@ public enum PhoneCardFileRefusal: LocalizedError, Equatable, Sendable {
     }
 }
 
-/// Opening a card's file: it is read from the computer a piece of 1 MB at a time (`inf:cards:file`, the read the
+/// Opening a card's file: it is read from the computer a piece of 1 MB at a time (`gm:cards:file`, the read the
 /// desktop's Save makes), each piece checked against the card's reference, into a part file in a folder of its own;
 /// only once its sha256 matches does it take its name. A refusal, a mismatch or Cancel leaves nothing behind. A panel's
-/// kept file comes the same way through `inf:plugins:kept-file`, checked against the size and sha256 its first piece
+/// kept file comes the same way through `gm:plugins:kept-file`, checked against the size and sha256 its first piece
 /// names.
 public enum PhoneCardFileFetch {
     /// `CARD_FILE_PIECE_BYTES` (src/shared/cardFiles.ts): the most one answer carries.
@@ -206,13 +206,13 @@ public enum PhoneCardFileFetch {
     /// The running read, for a test to await.
     var pending: Task<Void, Never>? { leftovers.fetch }
 
-    /// `read` asks the computer for the piece of `file` at an offset (`inf:cards:file`).
+    /// `read` asks the computer for the piece of `file` at an offset (`gm:cards:file`).
     public func start(_ file: PhoneCardFile, read: @escaping @Sendable (Int) async throws -> PhoneJSON) {
         begin(file.id, words: { $0.localizedDescription }) { (file, read) }
     }
 
     /// A panel's `files.show` (docs/ios.md, "Files a panel shows"): `read` asks the computer for the piece of the kept
-    /// file `id` at an offset (`inf:plugins:kept-file`). From the press the strip waits with Cancel, since a read waits
+    /// file `id` at an offset (`gm:plugins:kept-file`). From the press the strip waits with Cancel, since a read waits
     /// for the computer to be in reach; the first piece names the file, and the read goes on from it as a card's does.
     /// `answer` hears true once that piece names the file asked for, and false when one already reads or shows, or
     /// Cancel, the page going, a refusal or a piece that is not that file stopped it first. It is a callback, never an

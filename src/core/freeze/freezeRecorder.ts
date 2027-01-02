@@ -14,8 +14,8 @@ import { type SystemMemory, systemMemorySchema } from "./systemMemory";
 import { takeWatchdog } from "./watchdog";
 
 /**
- * The freeze recorder (docs/freeze-recorder.md; INF-2061's plan, built as
- * INF-2066). A watchdog thread beside the app's main thread notices when the
+ * The freeze recorder (docs/freeze-recorder.md; a plan, built as
+ * an earlier task). A watchdog thread beside the app's main thread notices when the
  * main thread misses its heartbeat, asks V8 once for the JavaScript call path
  * the main thread is running. It persists a start before replies, then
  * completes the same incident in a bounded local record: when, how long
@@ -30,7 +30,7 @@ import { takeWatchdog } from "./watchdog";
  */
 export const HEARTBEAT_MS = 10;
 /**
- * A main thread silent this long is frozen: INF-2078's plan, the stall a
+ * A main thread silent this long is frozen: A plan, the stall a
  * person feels as a missed frame or two while typing or scrolling.
  */
 export const FREEZE_THRESHOLD_MS = 50;
@@ -305,9 +305,9 @@ export const freezeIncidentSchema = z.union([
 export type FreezeIncident = z.infer<typeof freezeIncidentSchema>;
 
 /**
- * The captain's project that is HeyGM's own source, by where it lives,
- * or undefined: the first mate offers a fix task only when there is one
- * (the captain's answer on INF-2061).
+ * The person's project that is HeyGM's own source, by where it lives,
+ * or undefined: the GM offers a fix task only when there is one
+ * (the person's answer on an earlier task).
  */
 export function heygmProject<T extends { id: string; name: string; origin: string | null }>(
   projects: readonly T[],
@@ -327,8 +327,8 @@ export function heygmProject<T extends { id: string; name: string; origin: strin
 /**
  * The alpha recorder's automatic summary of one installed version's stalls,
  * every run of it on this computer, sent when the app first starts on the
- * next version (INF-3044's plan), once per version through the durable
- * inbox, independent of call path, restart or dismissal (INF-2205).
+ * next version (a plan), once per version through the durable
+ * inbox, independent of call path, restart or dismissal.
  */
 export function freezeWake(
   summary: VersionSummary,
@@ -395,7 +395,7 @@ function koffiEntry(): string | undefined {
  * this run and each stall in the per-version tally, has its thread write it every
  * `TALLY_WRITE_MS` and on stop, and once the record's thread has recovered
  * the previous runs' unfinished stalls hands every earlier version's summary
- * to `onVersionsEnded` (INF-3044). A watchdog that fails
+ * to `onVersionsEnded`. A watchdog that fails
  * stops the recorder and never the app. With `memory`, it also keeps the
  * memory reading (`./memoryRecorder.ts`), which needs no watchdog.
  */

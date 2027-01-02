@@ -42,8 +42,8 @@ function setup() {
 }
 
 describe("refusing newly accepted circular waits", () => {
-  // INF-2186: a board row's baseline waits must not search its entire diagnosis
-  // history again for every diagnosis (the captain's 693 ms freeze sample).
+  // A board row's baseline waits must not search its entire diagnosis
+  // history again for every diagnosis (the person's 693 ms freeze sample).
   it("derives standing waits with linear diagnosis reads and keeps latest-diagnosis semantics", () => {
     const { db, tasks } = setup();
     try {
@@ -98,7 +98,7 @@ describe("refusing newly accepted circular waits", () => {
           ]);
         console.info(
           JSON.stringify({
-            intent: "INF-2186 shared dependency facts",
+            intent: "HGM-2186 shared dependency facts",
             firstRead,
             repeatedReads: reads,
           }),
@@ -116,7 +116,7 @@ describe("refusing newly accepted circular waits", () => {
       expect(reads).toBeGreaterThan(beforeNextRead);
       console.info(
         JSON.stringify({
-          intent: "INF-2186 baseline history",
+          intent: "HGM-2186 baseline history",
           diagnoses: history.length,
           reads: linearReads,
           waits: waits.map((wait) => wait.task.id),
@@ -148,7 +148,7 @@ describe("refusing newly accepted circular waits", () => {
   it("refuses a baseline wait that closes an ordinary-blocker loop", () => {
     const { db, tasks, diagnose, path, state } = setup();
     try {
-      tasks.graph.link("b", "a", "blocks", "firstmate");
+      tasks.graph.link("b", "a", "blocks", "gm");
       const before = state();
       expect(diagnose("b", "a").text).toContain(path("b", "a", "b"));
       expect(state()).toEqual(before);
@@ -162,8 +162,8 @@ describe("refusing newly accepted circular waits", () => {
     try {
       expect(diagnose("a", "b").text).toContain("Diagnosis recorded");
       const before = state();
-      expect(() => tasks.graph.link("a", "b", "blocks", "firstmate")).toThrow(TaskGraphRefusal);
-      expect(() => tasks.graph.link("a", "b", "blocks", "firstmate")).toThrow(path("b", "a", "b"));
+      expect(() => tasks.graph.link("a", "b", "blocks", "gm")).toThrow(TaskGraphRefusal);
+      expect(() => tasks.graph.link("a", "b", "blocks", "gm")).toThrow(path("b", "a", "b"));
       expect(state()).toEqual(before);
     } finally {
       db.close();

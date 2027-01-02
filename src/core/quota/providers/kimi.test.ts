@@ -3,7 +3,7 @@ import type { QuotaHttp, QuotaRequest } from "../http";
 import { fetchKimiQuota, KIMI_NO_WINDOW_DETAIL, KIMI_USAGE_URL, parseKimiUsage } from "./kimi";
 
 /**
- * The Kimi Code meter (INF-560: "It has an allowance meter"). No live
+ * The Kimi Code meter ("It has an allowance meter"). No live
  * capture exists yet - nobody here holds a Kimi Code plan - so the answers
  * are constructed in the two shapes the endpoint is known to return: the
  * ratio pools (`usages`, each `{ used_ratio, reset_time }`) with the

@@ -1,18 +1,18 @@
 /**
- * Where a standing direction was heard from the captain (INF-6987's approved
- * plan, piece P; docs/knowledge.md, "Heard from the captain"): each revision
- * records whether the captain's own words for it were heard and from where,
+ * Where a standing direction was heard from the person (an earlier task's approved
+ * plan, piece P; docs/knowledge.md, "Heard from the person"): each revision
+ * records whether the person's own words for it were heard and from where,
  * only a heard current revision is a yes, and the directions saved before
- * these marks are confirmed once, on one card (the captain's pick: "Confirm
- * today's directions once, on one card"). Each case drives the first mate's
- * own app_change with the real card stack and Crewmate tab, and reads the
+ * these marks are confirmed once, on one card (the person's pick: "Confirm
+ * today's directions once, on one card"). Each case drives the GM's
+ * own app_change with the real card stack and Helper tab, and reads the
  * saved direction back from Knowledge.
  */
 
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { ACTIONS } from "@shared/actions";
-import { CREWMATE_TAB_VIA } from "@shared/provenance";
+import { HELPER_TAB_VIA } from "@shared/provenance";
 import Database from "better-sqlite3";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -22,7 +22,7 @@ import {
   setup,
   tick,
   toolsOf,
-} from "../../../tests/helpers/firstmateHarness";
+} from "../../../tests/helpers/gmHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { KnowledgeService } from "../knowledge/knowledgeService";
 import { openInMemoryDatabase } from "../storage/db";
@@ -30,14 +30,14 @@ import { InboxStore } from "../storage/inboxStore";
 import { keptYeses } from "../tasks/alreadyAllowed";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { DIRECTION_REFUSED } from "./captainOverrides";
 import { askToConfirmDirections, DIRECTIONS_TO_CONFIRM_ONCE } from "./directionsToConfirm";
+import { DIRECTION_REFUSED } from "./personOverrides";
 
 fakeClockEachTest();
 
 type Harness = ReturnType<typeof setup>;
 
-/** The first mate's app_change on the direction line, answering its text. */
+/** The GM's app_change on the direction line, answering its text. */
 async function direction(h: Harness, value: Record<string, unknown>, evidence: string) {
   const result = await toolsOf(h.specs)
     .get("app_change")
@@ -55,7 +55,7 @@ function readDirection(knowledge: KnowledgeService, id: string) {
   return read.direction;
 }
 
-/** The directions still waiting for the captain's confirmation, by id. */
+/** The directions still waiting for the person's confirmation, by id. */
 function unmarkedIds(knowledge: KnowledgeService): string[] {
   const rows = knowledge.directions.unmarked();
   if (!Array.isArray(rows)) throw new Error(`Knowledge is unavailable: ${rows.reason}`);
@@ -63,7 +63,7 @@ function unmarkedIds(knowledge: KnowledgeService): string[] {
 }
 
 function card(h: Harness, title: string, body = "<p>Shall I keep this as a rule?</p>") {
-  return h.supervisor.addFirstmateCard({
+  return h.supervisor.addGmCard({
     title,
     body,
     actions: [
@@ -73,8 +73,8 @@ function card(h: Harness, title: string, body = "<p>Shall I keep this as a rule?
   });
 }
 
-describe("where the captain's words for a direction were heard", () => {
-  it("marks each revision heard where its cited words are: this turn, a card and a task's Crewmate tab", async () => {
+describe("where the person's words for a direction were heard", () => {
+  it("marks each revision heard where its cited words are: this turn, a card and a task's Helper tab", async () => {
     const h = setup({
       silent: true,
       seedTasks: [
@@ -91,7 +91,7 @@ describe("where the captain's words for a direction were heard", () => {
     const key = h.tasks.get("t-journeys")?.key ?? "t-journeys";
     expect(
       (
-        await h.supervisor.steer.steerFromCrewmateTab(
+        await h.supervisor.steer.steerFromHelperTab(
           "t-journeys",
           "From now on run every journey before a merge.",
         )
@@ -120,7 +120,7 @@ describe("where the captain's words for a direction were heard", () => {
         op: "add",
         id: "journeys",
         text: "Run every journey before a merge.",
-        from: CREWMATE_TAB_VIA,
+        from: HELPER_TAB_VIA,
         task: key,
       },
       "The user typed it in the task's Helper tab.",
@@ -135,7 +135,7 @@ describe("where the captain's words for a direction were heard", () => {
       history: [{ heard: { from: "card", card: releases } }],
     });
     expect(readDirection(knowledge, "journeys")).toMatchObject({
-      heard: { from: "crewmate-tab", task: key },
+      heard: { from: "helper-tab", task: key },
     });
   });
 
@@ -158,10 +158,10 @@ describe("where the captain's words for a direction were heard", () => {
         `${DIRECTION_REFUSED} The record holds no words of the user's on card "Keep the rule?"`,
       ],
       [
-        { from: CREWMATE_TAB_VIA, task: key },
+        { from: HELPER_TAB_VIA, task: key },
         `${DIRECTION_REFUSED} The record holds no words the user typed in ${key}'s Helper tab.`,
       ],
-      [{ from: CREWMATE_TAB_VIA }, `${DIRECTION_REFUSED} crewmate-tab names a task's words`],
+      [{ from: HELPER_TAB_VIA }, `${DIRECTION_REFUSED} helper-tab names a task's words`],
       [{ task: key }, `${DIRECTION_REFUSED} task names a task only beside from.`],
     ] as const;
     for (const [citation, refusal] of attempts) {
@@ -198,7 +198,7 @@ describe("where the captain's words for a direction were heard", () => {
       "The GM's own judgment on a scheduled check.",
     );
     expect(weekly).not.toContain(DIRECTION_REFUSED);
-    // A scheduled wake carries no words of the captain's, so nothing could have been cited.
+    // A scheduled wake carries no words of the person's, so nothing could have been cited.
     expect(weekly).not.toContain("Not heard:");
     const saved = readDirection(knowledge, "weekly");
     expect(saved.heard).toBeUndefined();
@@ -216,8 +216,8 @@ describe("where the captain's words for a direction were heard", () => {
 });
 
 describe("what a change that cites none of the turn's words is told first", () => {
-  // INF-9366 finding 1, the captain's pick "Start a task now to build it": a
-  // direction widened after the captain's click was saved unheard, and only
+  // The person's pick "Start a task now to build it": a
+  // direction widened after the person's click was saved unheard, and only
   // a list field said so, which ended the yes it already gave.
 
   it("says first that a revision with no citation in a typed turn is not heard and ended the heard yes", async () => {
@@ -241,14 +241,14 @@ describe("what a change that cites none of the turn's words is told first", () =
         "It replaced revision 1, heard from words the user typed, so the yes that revision gave has ended. " +
         'To save it heard, revise d:squash again with the same text and from "turn".',
     );
-    // The change still saves on the first mate's judgment, as built.
+    // The change still saves on the GM's judgment, as built.
     expect(readDirection(knowledge, "squash")).toMatchObject({ revision: 2 });
     expect(readDirection(knowledge, "squash").heard).toBeUndefined();
   });
 
-  // INF-13678's approved call plan: the actions that need the captain's own
+  // An earlier task's approved call plan: the actions that need the person's own
   // typed words stay on cards on a call; docs/knowledge.md says `turn` is
-  // for words the captain typed this turn.
+  // for words the person typed this turn.
   it("refuses turn for words spoken on a call, and offers no turn citation when it saves unheard", async () => {
     const h = setup({ silent: true });
     const knowledge = h.knowledge as KnowledgeService;
@@ -287,7 +287,7 @@ describe("what a change that cites none of the turn's words is told first", () =
     const text = "Run checks on self-hosted and hosted runners without asking.";
     const answer = await direction(
       h,
-      { op: "add", id: "runners", scope: "captain", text },
+      { op: "add", id: "runners", scope: "person", text },
       "The user chose Keep it.",
     );
     expect(JSON.parse(answer).notice).toBe(
@@ -309,12 +309,12 @@ describe("what a change that cites none of the turn's words is told first", () =
   });
 });
 
-// INF-11646's approved plan, part keep-reach: a correction offer's Keep
-// saves at the reach its button names, so the captain's click there hears a
+// An approved plan, part keep-reach: a correction offer's Keep
+// saves at the reach its button names, so the person's click there hears a
 // direction only at that reach. The offer's owner answers each Keep's reach.
 describe("a Keep click on a correction offer hears only its own reach", () => {
   function offerCard(h: Harness) {
-    const id = h.supervisor.addFirstmateCard({
+    const id = h.supervisor.addGmCard({
       title: "Keep this for future work?",
       body: "<p>Keep this instruction for your GM only?</p>",
       actions: [
@@ -323,7 +323,7 @@ describe("a Keep click on a correction offer hears only its own reach", () => {
         { id: "keep", label: "Keep for your GM only", default: true },
       ],
     });
-    const reaches: Record<string, string> = { keep: "captain", "keep-other": "everywhere" };
+    const reaches: Record<string, string> = { keep: "person", "keep-other": "everywhere" };
     h.supervisor.cards.setKeepReach((cardId, actionId) =>
       cardId === id ? (reaches[actionId] ?? null) : undefined,
     );
@@ -345,16 +345,16 @@ describe("a Keep click on a correction offer hears only its own reach", () => {
         "The user pressed Keep.",
       ),
     ).toContain(
-      `${DIRECTION_REFUSED} The user's Keep on card "Keep this for future work?" kept the instruction at scope captain, not everywhere`,
+      `${DIRECTION_REFUSED} The user's Keep on card "Keep this for future work?" kept the instruction at scope person, not everywhere`,
     );
     expect(knowledge.directions.read({ id: "reviews" })).toEqual({ state: "missing" });
     await direction(
       h,
-      { op: "add", id: "reviews", scope: "captain", text, from: offer },
+      { op: "add", id: "reviews", scope: "person", text, from: offer },
       "The user pressed Keep.",
     );
     expect(readDirection(knowledge, "reviews")).toMatchObject({
-      scope: "captain",
+      scope: "person",
       heard: { from: "card", card: offer },
     });
   });
@@ -381,7 +381,7 @@ describe("a Keep click on a correction offer hears only its own reach", () => {
     expect(
       await direction(
         h,
-        { op: "add", id: "declined-rule", scope: "captain", text, from: declined },
+        { op: "add", id: "declined-rule", scope: "person", text, from: declined },
         "The user pressed Just this time.",
       ),
     ).toContain(
@@ -452,7 +452,7 @@ describe("confirming the directions saved before heard marks", () => {
     const projects = { get: () => undefined, list: () => [] };
     const earlier = new KnowledgeService({ dir, projects });
     for (const [id, text] of Object.entries(texts))
-      earlier.directions.change({ op: "add", id, scope: "captain", text, reason: "Kept." });
+      earlier.directions.change({ op: "add", id, scope: "person", text, reason: "Kept." });
     earlier.close();
     const db = new Database(join(dir, "knowledge.db"));
     db.exec("DROP TABLE direction_heard; DELETE FROM schema_migrations WHERE version = 5;");
@@ -489,7 +489,7 @@ describe("confirming the directions saved before heard marks", () => {
 
     const box = (id: string) =>
       `<label><input type="checkbox" name="directions" value="d:${id}"> ${id}</label>`;
-    const confirm = h.supervisor.addFirstmateCard({
+    const confirm = h.supervisor.addGmCard({
       title: "Which of these directions are yours?",
       body: `<fieldset><legend>Directions</legend>${["mornings", "squash", "quiet"].map(box).join("")}</fieldset>`,
       actions: [{ id: "confirm", label: "Confirm the ticked ones", default: true }],
@@ -545,7 +545,7 @@ describe("confirming the directions saved before heard marks", () => {
     await tick();
 
     // A click that ticks none hears none of the directions it offered.
-    const none = h.supervisor.addFirstmateCard({
+    const none = h.supervisor.addGmCard({
       title: "Is this one yours?",
       body: `<fieldset><legend>Directions</legend>${box("quiet")}</fieldset>`,
       actions: [{ id: "confirm", label: "Confirm the ticked ones", default: true }],
@@ -579,7 +579,7 @@ describe("confirming the directions saved before heard marks", () => {
     knowledge.directions.change({
       op: "add",
       id: "mornings",
-      scope: "captain",
+      scope: "person",
       text: "Plan reviews for the morning.",
       reason: "The GM's own judgment, saved by this build.",
     });
@@ -591,8 +591,8 @@ describe("confirming the directions saved before heard marks", () => {
   });
 
   it("refuses a mirrored heard field by naming from and all four citations, and saves nothing", async () => {
-    // Intent: issue #612 / INF-9628 gap (a) - passing the read-side `heard`
-    // field must point the first mate at `from` and its four citations.
+    // Intent: issue #612 / an earlier task gap (a) - passing the read-side `heard`
+    // field must point the GM at `from` and its four citations.
     const h = setup({ silent: true });
     const knowledge = h.knowledge as KnowledgeService;
     bindDirections(h.agent, knowledge);
@@ -616,13 +616,13 @@ describe("confirming the directions saved before heard marks", () => {
     expect(refused).toMatch(/\bfrom\b/);
     expect(refused).toContain("turn");
     expect(refused).toContain("card's id");
-    expect(refused).toContain(CREWMATE_TAB_VIA);
+    expect(refused).toContain(HELPER_TAB_VIA);
     expect(refused).toContain("standing");
     expect(knowledge.directions.read({ id: "quiet-builds" })).toEqual({ state: "missing" });
   });
 
   it("answers uncited saves and revisions in words, and names heard changes in Activity lines", async () => {
-    // Intent: issue #612 / INF-9628 gaps (b) and (d) - uncited saves/revisions
+    // Intent: issue #612 / an earlier task gaps (b) and (d) - uncited saves/revisions
     // state in words that they are not heard and pass no hold (and when they
     // dropped heard), and Activity lines surface heard status and changes.
     const h = setup({ silent: true });

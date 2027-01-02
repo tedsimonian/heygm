@@ -33,7 +33,7 @@ import type { TaskFiles } from "./taskFiles";
 export type FileComputer = {
   /** Its device id. */
   id: string;
-  /** Its name, as the crewmate's computers paragraph gives it. */
+  /** Its name, as the helper's computers paragraph gives it. */
   name: string;
   /** Its own name while the person chose another (`name`): the command answers to both. */
   ownName?: string;
@@ -43,7 +43,7 @@ export type FileComputer = {
   /**
    * It runs as another macOS user on the home's own Mac: a home file its
    * tasks copy is read there, as that user, so they reach only what that
-   * user can read itself, never the captain's private folders (`reader`).
+   * user can read itself, never the person's private folders (`reader`).
    */
   onThisMac: boolean;
 };
@@ -79,7 +79,7 @@ type Source = { id: string; name: string };
 
 type Reader = { machine: string; path: string; asAnotherUser: boolean };
 
-/** Words a crewmate reads as the command's refusal. */
+/** Words a helper reads as the command's refusal. */
 class Refused extends Error {}
 
 /** A copy set aside on another computer: its size and sha256. */
@@ -186,8 +186,8 @@ export class FileRouter {
 
   /**
    * Sets one file on a computer that runs work aside there, for the home to
-   * read piece by piece (a card's file for the captain's Save,
-   * docs/card-authoring.md "Files for the captain"). Refused in words when
+   * read piece by piece (a card's file for the person's Save,
+   * docs/card-authoring.md "Files for the person"). Refused in words when
    * that computer is out of reach or must be updated first.
    */
   async setAsideThere(machine: string, path: string): Promise<FileSnapshot> {
@@ -200,20 +200,20 @@ export class FileRouter {
     if (!computer.answers)
       throw new Refused(`HeyGM on ${computer.name} must be updated before this file can be saved.`);
     return fileSnapshotSchema.parse(
-      await this.options.ask(machine, "inf:files:snapshot", [{ path }]),
+      await this.options.ask(machine, "gm:files:snapshot", [{ path }]),
     );
   }
 
   async readThere(machine: string, id: string, offset: number): Promise<Buffer> {
-    const piece = fileOrders["inf:files:read"].response.parse(
-      await this.options.ask(machine, "inf:files:read", [{ id, offset }]),
+    const piece = fileOrders["gm:files:read"].response.parse(
+      await this.options.ask(machine, "gm:files:read", [{ id, offset }]),
     );
     if (piece.offset !== offset) throw new Refused("The copy stopped short; save it again.");
     return Buffer.from(piece.data, "base64");
   }
 
   async releaseThere(machine: string, id: string): Promise<void> {
-    await this.options.ask(machine, "inf:files:release", [{ id }]).catch(() => undefined);
+    await this.options.ask(machine, "gm:files:release", [{ id }]).catch(() => undefined);
   }
 
   private async answer(run: () => Promise<FilesAnswer>): Promise<FilesAnswer> {
@@ -257,7 +257,7 @@ export class FileRouter {
       reader.machine === LOCAL_MACHINE_ID
         ? await this.options.here.list(reader.path)
         : fileListingSchema.parse(
-            await this.options.ask(reader.machine, "inf:files:list", [{ path: reader.path }]),
+            await this.options.ask(reader.machine, "gm:files:list", [{ path: reader.path }]),
           );
     if (reader.asAnotherUser) {
       // As that user resolved it, links followed; what it may not copy shows as protected.
@@ -291,7 +291,7 @@ export class FileRouter {
     const snapshot: FileSnapshot = local
       ? await this.options.here.snapshot(reader.path)
       : fileSnapshotSchema.parse(
-          await this.options.ask(reader.machine, "inf:files:snapshot", [{ path: reader.path }]),
+          await this.options.ask(reader.machine, "gm:files:snapshot", [{ path: reader.path }]),
         );
     let fetched: string | undefined;
     try {
@@ -328,7 +328,7 @@ export class FileRouter {
       if (local) await this.options.here.release(snapshot.id).catch(() => undefined);
       else
         await this.options
-          .ask(reader.machine, "inf:files:release", [{ id: snapshot.id }])
+          .ask(reader.machine, "gm:files:release", [{ id: snapshot.id }])
           .catch(() => undefined);
     }
   }
@@ -338,7 +338,7 @@ export class FileRouter {
    * home file for a task on a computer that runs as another macOS user on
    * the home's own Mac (`FileComputer.onThisMac`). That computer reads it as
    * its own user, so the task reaches only what that user can read itself,
-   * and the home refuses it the captain's private folders and the app's
+   * and the home refuses it the person's private folders and the app's
    * closed places (`FileReach.closedToAnotherUser`) - the reach the
    * words for adding that user promise. `~` is the home's own home folder.
    */
@@ -357,8 +357,8 @@ export class FileRouter {
   private fetch(source: Source, snapshot: FileSnapshot): Promise<string> {
     return this.fetchCopy(
       async (offset) =>
-        fileOrders["inf:files:read"].response.parse(
-          await this.options.ask(source.id, "inf:files:read", [{ id: snapshot.id, offset }]),
+        fileOrders["gm:files:read"].response.parse(
+          await this.options.ask(source.id, "gm:files:read", [{ id: snapshot.id, offset }]),
         ),
       snapshot,
       source.name,
@@ -400,7 +400,7 @@ export class FileRouter {
     return { source, path: split.path };
   }
 
-  /** The computer a crewmate named: by its name in any case and spacing, or `home`. */
+  /** The computer a helper named: by its name in any case and spacing, or `home`. */
   private source(named: string): Source {
     const homeName = this.options.homeName();
     const home = { id: LOCAL_MACHINE_ID, name: homeName ?? HOME_ALIAS };

@@ -3,7 +3,7 @@ import { lookup } from "node:dns/promises";
 import { join } from "node:path";
 import { assertInstallerEnvironment } from "./installer-environment.ts";
 
-// INF-2759, INF-2946. The installed-update checks send production download names to
+// The installed-update checks send production download names to
 // their local feed through the hosts file. macOS's resolver (mDNSResponder) takes in a
 // changed hosts file only when its watch on the file reports the write, and a HUP
 // empties its cache without rereading the file, so when that report does not apply it

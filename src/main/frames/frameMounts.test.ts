@@ -59,7 +59,7 @@ describe("FrameMountRegistry", () => {
     const mount = mounts.mount(request(script));
     expect(mount).toEqual({ mountId: "first", url: "app-frame://mount/first" });
     const served = mounts.document("first");
-    // INF-14701: the template's script runs behind the frame's WebRTC guard.
+    // The template's script runs behind the frame's WebRTC guard.
     const guarded = `${CLASSIC_WEBRTC_GUARD}${script}`;
     expect(served?.csp).toBe(
       `default-src 'none'; style-src 'unsafe-inline'; font-src app-frame:; img-src data: app-frame:; script-src '${FRAME_BRIDGE_SHA256}' '${scriptHash(guarded)}'`,
@@ -83,7 +83,7 @@ describe("FrameMountRegistry", () => {
 
   it("pins each inline script the markup carries, in place, and drops a script with src", () => {
     // A card body is served verbatim (there is no sanitizer) but for the
-    // WebRTC guard opening each script it runs (INF-14701), so its own
+    // WebRTC guard opening each script it runs, so its own
     // scripts stay where their author put them and the host is what makes
     // them run: one hash each, deduped, and nothing else.
     const mounts = new FrameMountRegistry({ newId: () => "card" });
@@ -124,7 +124,7 @@ describe("FrameMountRegistry", () => {
     expect(served?.csp).not.toContain(scriptHash(data));
   });
 
-  // INF-17658's plan, section 3: the host "keeps it by its content, opens it with the WebRTC guard
+  // A plan, section 3: the host "keeps it by its content, opens it with the WebRTC guard
   // and pins its hash", so a kept copy that is no longer those bytes never runs.
   it("mounts no card whose kept library is missing or is not the bytes its name was minted from", async () => {
     const name = keptLibraryName("t1", HARBOUR_LIBRARY, "js");
@@ -151,7 +151,7 @@ describe("FrameMountRegistry", () => {
 
   // The same plan: a window on another computer reads the home's copy, a piece at a time.
   it("reads a kept library from its task's folder, or whole from another computer's pieces", async () => {
-    const root = scratchDir("fm-card-library-");
+    const root = scratchDir("gm-card-library-");
     const bytes = Buffer.alloc(CARD_MEDIA_PIECE_BYTES + 5, "tide();\n");
     const name = keptLibraryName("t1", bytes, "js");
     await mkdir(join(root, "t1", "cards"), { recursive: true });
@@ -257,9 +257,9 @@ describe("FrameMountRegistry", () => {
     const guarded = `${CLASSIC_WEBRTC_GUARD}${script}`;
     expect(mounts.cardDocument("c1")?.csp).toBe(frameCsp([scriptHash(guarded)]));
     expect(mounts.cardDocument("c1")?.body).toContain(`<script>${guarded}</script>`);
-    // Its page is born held: its own script waits until the card is shown (FI3-871).
+    // Its page is born held: its own script waits until the card is shown.
     expect(mounts.cardDocument("c1")?.body).toContain(
-      `<html lang="en" dir="ltr" ${FRAME_COPY_WORD_ATTRIBUTE}="Copy" ${FRAME_COPIED_WORD_ATTRIBUTE}="Copied" ${compareWordsAttribute("en")} data-theme="dark" data-inf-held ${FRAME_PRIVATE_ATTRIBUTE}>`,
+      `<html lang="en" dir="ltr" ${FRAME_COPY_WORD_ATTRIBUTE}="Copy" ${FRAME_COPIED_WORD_ATTRIBUTE}="Copied" ${compareWordsAttribute("en")} data-theme="dark" data-gm-held ${FRAME_PRIVATE_ATTRIBUTE}>`,
     );
     // The bridge is the only script the host adds.
     expect(mounts.cardDocument("c1")?.body.match(/<script>/g)).toHaveLength(2);
@@ -301,7 +301,7 @@ describe("FrameMountRegistry", () => {
 describe("the frame scheme handler", () => {
   const fontFile = join("/fonts", "ui-latin.woff2");
   const fonts = { "ui-latin.woff2": fontFile };
-  const picturesRoot = join("/user", "crewmates");
+  const picturesRoot = join("/user", "helpers");
   const pictures = () => ({ root: picturesRoot });
   const picture = "t1-0123456789abcdef0123456789abcdef";
   const files: Record<string, Uint8Array> = {
@@ -412,7 +412,7 @@ describe("the frame scheme handler", () => {
   });
 });
 
-// INF-128's plan, approved by the captain: the typefaces host serves only the
+// A plan, approved by the person: the typefaces host serves only the
 // host's kept copies of project fonts, with CORS for opaque-origin frames.
 describe("the frame scheme's project fonts", () => {
   const typeface = "t1-0123456789abcdef0123456789abcdef";
@@ -423,7 +423,7 @@ describe("the frame scheme's project fonts", () => {
   });
 
   it("serves a kept font by its minted name, typed by its kind, to GET alone", async () => {
-    const root = scratchDir("fm-frame-typefaces-");
+    const root = scratchDir("gm-frame-typefaces-");
     await mkdir(join(root, "t1", "cards"), { recursive: true });
     const bytes = projectFontBytes();
     await writeFile(join(root, "t1", "cards", `${typeface}.woff2`), bytes);
@@ -501,7 +501,7 @@ describe("the frame scheme's demo recordings", () => {
   });
 
   async function localRoot(): Promise<string> {
-    const root = scratchDir("fm-frame-media-");
+    const root = scratchDir("gm-frame-media-");
     await mkdir(join(root, "t1", "cards"), { recursive: true });
     await writeFile(join(root, "t1", "cards", `${recording}.mp4`), bytes);
     return root;

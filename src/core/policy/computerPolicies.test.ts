@@ -14,9 +14,9 @@ import { LIST_RULES } from "../../../tests/fixtures/policyListRules";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { SaidPolicies, taskPolicy } from "./computerPolicies";
-import { crewApprovals } from "./crewApprovals";
 import { createManagedPolicy } from "./managedPolicy";
 import { policyForHome, reportPolicy } from "./reportPolicy";
+import { studioApprovals } from "./studioApprovals";
 
 // The approved enterprise controls plan (docs/managed-policy.md, "On every
 // computer"): a computer that runs work says its policy to the home when it
@@ -196,7 +196,7 @@ describe("a policy report across versions", () => {
 // The approval-modes-policy part of the approved enterprise controls plan
 // (docs/managed-policy.md, "Approval modes"): a task's mode is the person's
 // pick within the strictest of its home's and its computer's policy.
-describe("the crew's approval mode on each computer", () => {
+describe("the studio's approval mode on each computer", () => {
   const RULES = {
     environment: [],
     allow: [],
@@ -209,7 +209,7 @@ describe("the crew's approval mode on each computer", () => {
     const said = new SaidPolicies();
     said.heard("mini", fileSays({ allowedApprovalModes: ["auto", "ask"] }));
     said.heard("studio", fileSays({ allowedApprovalModes: ["ask"] }));
-    const modeOn = crewApprovals({
+    const modeOn = studioApprovals({
       homePolicy: () => home,
       saidPolicy: (deviceId) => said.of(deviceId),
       pick: () => "full",

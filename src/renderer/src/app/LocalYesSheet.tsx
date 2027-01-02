@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ConsentDialog } from "../design/core/ConsentDialog";
 import { useLocalYes } from "./useLocalYes";
 
-/** Which run an ask came from: this computer's own first mate, or the work it runs for another. */
+/** Which run an ask came from: this computer's own GM, or the work it runs for another. */
 type Source = "home" | "work";
 
 /**
@@ -13,7 +13,7 @@ type Source = "home" | "work";
  * ask over everything, naming the device, what it asks to do and for how
  * long. Focus starts on Not now and Tab reaches Allow, so the keyboard
  * answers it as the pointer does; Escape and Not now both refuse the ask.
- * Its own first mate's asks come first, then the work's it runs for another.
+ * Its own GM's asks come first, then the work's it runs for another.
  */
 export function LocalYesSheet() {
   const { home, work, setHome, setWork } = useLocalYes();

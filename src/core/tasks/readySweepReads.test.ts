@@ -38,7 +38,7 @@ function approve(tasks: TaskService, id: string) {
       version: 1,
       id: `approval-${id}`,
       generation: 1,
-      issuer: "captain",
+      issuer: "person",
       at: 1,
       card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
       target: {

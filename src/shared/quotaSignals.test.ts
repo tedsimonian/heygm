@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import type { QuotaProviderView, QuotaWindowView } from "./quota";
 import {
   bandOf,
-  CREW_NEAR_FLOOR_PERCENT,
   classifyProviderWindows,
   compareBandRank,
   formatDurationShort,
   providerScopes,
+  STUDIO_NEAR_FLOOR_PERCENT,
   scopeSignals,
   spendBand,
   windowSignals,
@@ -329,19 +329,19 @@ describe("formatDurationShort", () => {
   });
 });
 
-// INF-1714 (the captain approved floor 10% and "A · Balance inside the band"):
+// An earlier task (the person approved floor 10% and "A · Balance inside the band"):
 // the band decides first, then spend priority inside it.
-describe("spendBand / compareBandRank (crew allowance bands)", () => {
+describe("spendBand / compareBandRank (studio allowance bands)", () => {
   it("reads the near-floor from the headroom at or below the floor, before the score", () => {
-    const at = { effectivePercentRemaining: CREW_NEAR_FLOOR_PERCENT, spendPriority: 2 };
+    const at = { effectivePercentRemaining: STUDIO_NEAR_FLOOR_PERCENT, spendPriority: 2 };
     expect(spendBand({ ...at, lastsThroughReset: true })).toBe("near_floor");
-    expect(spendBand({ ...at, effectivePercentRemaining: CREW_NEAR_FLOOR_PERCENT + 0.5 })).toBe(
+    expect(spendBand({ ...at, effectivePercentRemaining: STUDIO_NEAR_FLOOR_PERCENT + 0.5 })).toBe(
       "conserve",
     );
     expect(
       spendBand({
         ...at,
-        effectivePercentRemaining: CREW_NEAR_FLOOR_PERCENT + 0.5,
+        effectivePercentRemaining: STUDIO_NEAR_FLOOR_PERCENT + 0.5,
         lastsThroughReset: true,
       }),
     ).toBe("room");

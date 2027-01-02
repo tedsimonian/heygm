@@ -23,7 +23,7 @@ it("distinguishes an answered control from refusal, missing and interrupted repl
     expect(() => decodeFixtureReply(reply)).toThrow();
 });
 
-// Intent: INF-1109's approved app-owned fixture controls must not broaden desktop
+// Intent: An earlier task's approved app-owned fixture controls must not broaden desktop
 // access or automate a person's native confirmation. Only the surface stands in.
 it("refuses evaluation, secret entry, arbitrary clicks and authentication controls", async () => {
   const perform = vi.fn();

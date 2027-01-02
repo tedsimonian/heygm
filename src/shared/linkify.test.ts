@@ -70,7 +70,7 @@ describe("splitCardBodyUrls", () => {
     ]);
   });
 
-  // INF-7046's review: a Chinese or Japanese card writes its punctuation right after an address.
+  // A review: a Chinese or Japanese card writes its punctuation right after an address.
   it("ends an address at full-width and CJK punctuation", () => {
     expect(
       splitCardBodyUrls(
@@ -162,12 +162,12 @@ describe("an address longer than its path can open stays words (issue #699)", ()
       if (threadLinked) expect(thread).toEqual([{ type: "url", value: address }]);
       else expect(thread).toEqual([{ type: "text", value: address }]);
       const link = frameMessageSchema.safeParse({
-        fm: FRAME_BRIDGE_VERSION,
+        gm: FRAME_BRIDGE_VERSION,
         type: "link",
         href: address,
       }).success;
       expect(link, `bridge ${length}`).toBe(length <= bodyCap);
-      const open = shellChannels["inf:app:open-external"].request.safeParse([address]).success;
+      const open = shellChannels["gm:app:open-external"].request.safeParse([address]).success;
       expect(open, `opener ${length}`).toBe(length <= threadCap);
     }
   });
