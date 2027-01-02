@@ -147,7 +147,7 @@ describe("the load wrapper's started signal", () => {
     child.stderr.on("data", (chunk) => {
       errors += chunk;
     });
-    const ended = once(child, "exit").then(([code]) => code as number | null);
+    const ended = once(child, "close").then(([code]) => code as number | null);
     const pid = child.pid;
     if (pid === undefined) throw new Error("the wrapper did not start");
     let stopped = false;

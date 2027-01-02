@@ -8,7 +8,7 @@
       "title": "Only a direction about merging can approve a merge",
       "body": "HeyGM now reads what each of your standing directions itself says about merging. A direction about how work is done, such as the order of your screenshots, no longer approves a merge. One that forbids a merge, such as “never merge billing changes yourself”, leaves that merge to you, also in a project that merges on its own. Some changes that used to merge by themselves will wait for your click, and the merge card says why.",
       "noPicture": "No screen looks different; the merge card’s usual line says that no direction covers the merge, or names the one that leaves it to you.",
-      "docsSite": ["projects"],
+      "noDocsSite": "No page describes how standing directions approve a merge, so none says otherwise.",
       "provenance": {
         "origin": "change"
       }
