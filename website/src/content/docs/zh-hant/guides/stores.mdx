@@ -1,0 +1,56 @@
+---
+title: 選擇商店
+description: 每家商店要多少錢、留下多少，又讓你等多久。
+---
+
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+你可以在不止一個地方賣遊戲，很多人就是這麼做的。重要的是先去哪裡。
+
+<Pick
+	title="哪家適合你？"
+	answers={[
+		{ pick: '這是我的第一款遊戲', name: '從 itch.io 開始', text: '不花錢，在瀏覽器裡就能玩，今天就能把頁面建好。' },
+		{ pick: '我想在 PC 上賣', name: 'Steam，而且要趁早', text: '一有值得展示的東西，就把頁面放上去。等待時間很長，而願望清單從第一天就開始累積。' },
+		{ pick: '我想多分一點', name: '再加上 Epic Games Store', text: '每年的前 $1,000,000，它一分不留。' },
+		{ pick: '是手機遊戲', name: 'Google Play', text: '早點找好測試者。新的個人帳號需要 12 名測試者，為期 14 天。' },
+		{ pick: '我有自己的粉絲', name: '你自己的網站', text: '除了支付手續費，全都歸你。' },
+	]}
+/>
+
+第一款 PC 遊戲有條好路線：在 itch.io 上放免費試玩版，同時讓 Steam 頁面累積願望清單。
+
+## 你能留下多少
+
+<Try
+	scene="share"
+	alt="三疊硬幣，每家商店一疊。紅色部分是商店留下的。"
+	slide={{ key: 'copies', label: '以 $10 售出的份數', from: 100, to: 5000, at: 1000, low: '100', high: '5,000' }}
+	under={['itch.io', 'Steam', 'Epic Games Store']}
+/>
+
+遊戲賺得多了以後，有些[引擎也會要分成](../engines/#what-engines-cost)。
+
+## 並排比較
+
+| | itch.io | Steam | Epic Games Store | Google Play |
+| --- | --- | --- | --- | --- |
+| **最適合** | 試玩版、Game Jam、小型遊戲和網頁遊戲 | PC 遊戲 | PC 遊戲 | Android 遊戲 |
+| **起步費用** | [沒有](https://itch.io/docs/creators/faq) | [每款遊戲 $100](https://partner.steamgames.com/doc/gettingstarted/appfee)，銷售額達到 $1,000 後退還 | [每款遊戲 $100](https://dev.epicgames.com/docs/epic-games-store/get-started/get-started-steps/onboarding) | [$25，只付一次](https://support.google.com/googleplay/android-developer/answer/6112435) |
+| **商店留下多少** | [你來定，不改就是 10%](https://itch.io/docs/creators/payments) | [30%，超過 $10,000,000 後更少](https://techcrunch.com/?p=1753729) | [每年前 $1,000,000 不留，之後 12%](https://store.epicgames.com/distribution) | [取決於國家和付款方式](https://support.google.com/googleplay/android-developer/answer/16954621) |
+| **預留時間** | 一個下午 | 付費後 [30 天](https://partner.steamgames.com/doc/gettingstarted/onboarding) | 大約三週 | 新的個人帳號要 [14 天加 12 名測試者](https://support.google.com/googleplay/android-developer/answer/14151465) |
+| **能在瀏覽器裡玩** | [能](https://itch.io/docs/creators/html5) | 不能 | 不能 | 不能 |
+
+可能還要另加刷卡手續費。價格和規則核對於 2026 年 12 月，每一條都連結到來源。
+
+## 清單在 HeyGM 裡
+
+在「發行」這一步選好你的商店，HeyGM 就會按順序告訴你每家要什麼：帳號、費用、表格、頁面、年齡分級、上傳和最後檢查。每一步都直接連結到商店自己的頁面，發行按鈕由你親手來按。
+
+[準備上市](../../features/launch/)
+
+## 接下來
+
+- [支援更多語言](../languages/)，讓更多人能買
+- [規劃上市之後](../../features/after-launch/)

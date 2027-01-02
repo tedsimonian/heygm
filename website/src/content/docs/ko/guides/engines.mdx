@@ -1,0 +1,47 @@
+---
+title: 엔진 고르기
+description: 게임이 정하게 하세요. HeyGM은 모든 엔진과 작동해요.
+---
+import Pick from '../../../../components/Pick.astro';
+
+어떤 엔진을 쓸지 인터넷에 물어보면 일주일은 읽게 돼요. 답은 게임에 달려 있으니 거기서 시작하세요.
+
+<Pick
+	title="무엇을 만들고 있나요?"
+	answers={[
+		{ pick: '선택이 있는 이야기', name: "Ren'Py 또는 Twine", text: '갈라지는 이야기를 위해 만들어졌어요.' },
+		{ pick: '2D 게임', name: 'Godot 또는 GameMaker', text: '2D 도구가 강하고 빨리 시험할 수 있어요. 플랫포머, 로그라이크, 생존 게임에 좋은 집이에요.' },
+		{ pick: '브라우저 게임', name: 'Phaser 또는 Godot', text: 'Phaser는 웹을 위해 만들어졌고, Godot은 웹으로 내보낼 수 있어요.' },
+		{ pick: '코드 없이 만드는 2D', name: 'GDevelop 또는 Construct 3', text: '이벤트와 블록으로 만들어요.' },
+		{ pick: '정통 RPG', name: 'RPG Maker MZ', text: '맵, 전투, 대화가 처음부터 들어 있어요.' },
+		{ pick: '작은 3D 게임', name: 'Godot 또는 Unity', text: '커다란 3D 환경보다 가볍게 시작할 수 있어요.' },
+		{ pick: '수많은 유닛', name: 'Unity 또는 Unreal Engine', text: '둘 다 움직이는 게 아주 많아도 잘 다뤄요.' },
+		{ pick: '진짜 같은 3D 세계', name: 'Unreal Engine 또는 Unity', text: '그래픽 도구가 가장 강력해요.' },
+	]}
+/>
+
+HeyGM은 편애하는 엔진이 없어요. ‘프로토타입’ 단계에서 장르, 모습, 기능, 기기를 보고 이유와 함께 엔진 두 개를 제안해요. 가격과 라이선스는 여기에 영향을 주지 않아요. 하나를 받아들이거나, 다른 걸 고르거나, HeyGM이 들어 본 적 없는 엔진을 말하세요.
+
+## 엔진이 꼭 필요할까요?
+
+아닐 때가 많아요. 브라우저용 작은 2D 게임은 엔진 없이도 잘 돌아가고, 첫 프로토타입도 그렇게 만들어져요. 글과 선택으로 된 이야기는 [Twine](https://twinery.org/)에 담을 수 있어요. 게임에 필요해지면 언제든 엔진으로 옮길 수 있어요.
+
+## 엔진에 드는 비용
+
+대부분의 게임은 엔진에 한 푼도 낼 일이 없어요. 그래도 내 게임이 크게 잘되면 어떻게 되는지는 알아 둘 만해요.
+
+| 엔진 | 내는 돈 |
+| --- | --- |
+| **Godot** | 언제나 무료. 게임에 [라이선스 글](https://godotengine.org/license/)을 함께 넣으세요 |
+| **Unity** | Personal은 무료. 1년 매출이나 투자금이 $200,000를 넘으면 [유료 요금제](https://unity.com/products/pricing-updates)가 필요해요 |
+| **Unreal Engine** | 게임의 첫 $1,000,000까지는 무료. 그 뒤로는 Epic Games Store 판매를 뺀 [수익의 5%](https://www.unrealengine.com/license), 또는 [Epic의 Launch Everywhere 프로그램에 참여한 게임은 3.5%](https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9) |
+
+Unreal로 만든 게임이 Steam에서 $1,200,000를 벌었다고 해 봐요. 첫 $1,000,000는 내 몫이에요. 나머지 $200,000의 5%, 즉 $10,000를 내요.
+
+가격은 2026년 12월 26일에 확인했어요. 팔기 전에 엔진의 공식 페이지를 읽어 보세요.
+
+## 다음 단계
+
+- [엔진 준비하기](../../features/engine-setup/)
+- [스튜디오에 연결하기](../../features/game-tools/)
+- [상점 고르기](../stores/), 상점에도 저마다의 비용이 있어요

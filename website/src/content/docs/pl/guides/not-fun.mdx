@@ -1,0 +1,51 @@
+---
+title: Napraw grę, która nie bawi
+description: Powiedz, co czujesz. HeyGM pomoże dojść do przyczyny.
+---
+import Try from '../../../../components/Try.astro';
+import Pick from '../../../../components/Pick.astro';
+
+„Nudne” to jedna z najbardziej przydatnych rzeczy, jakie można powiedzieć o grze, i jedna z tych, z którymi najtrudniej coś zrobić. HeyGM bierze to, co czujesz, szuka prawdopodobnej przyczyny i daje ci do wyboru konkretne zmiany.
+
+Powiedzmy, że twoja uwaga brzmi: **„Długo nic się nie działo”.**
+
+<Try
+	scene="walk"
+	title="Ta sama chwila, trzy poprawki"
+	alt="Mały bohater idzie nocą długą, pustą ścieżką. Każda poprawka zmienia ten spacer: robi się krótszy, pojawiają się gwiazdy albo zachodzi księżyc."
+	pick={{ key: 'fix', options: ['Tak jak jest', 'Skróć drogę', 'Dodaj coś do znalezienia', 'Zrób z tego wyścig'] }}
+/>
+
+## 1. Powiedz, co się stało
+
+Gdy wracasz po graniu, HeyGM pyta **Czy było fajnie?** Wybierz **Nie, nuda** i opisz tę chwilę własnymi słowami. Jeśli nie wiesz, o co dokładnie chodzi, naciśnij **Nie umiem powiedzieć dlaczego**, a GM zacznie od samej gry.
+
+## 2. Wybierz poprawkę
+
+GM nazywa najbardziej prawdopodobną przyczynę i pokazuje dwa lub trzy sposoby naprawy, razem z tym, jak każdy by wyglądał. Wybierz jeden, opisz własny albo odrzuć wszystkie. Dopóki nie wybierzesz, w grze nic się nie zmienia.
+
+## 3. Zagraj i poczuj różnicę
+
+Właściwy spec robi zmianę, HeyGM sprawdza nową wersję, a ty w nią grasz. Zatrzymaj ją, poproś o kolejne podejście albo wyrzuć.
+
+## Co czujesz?
+
+<Pick
+	title="Znajdź miejsce na początek"
+	answers={[
+		{ pick: 'Nudę', name: 'Nie ma o czym decydować', text: 'Poszukaj długich odcinków bez wyboru, niespodzianki lub ryzyka. <a href="../../learn/kinds-of-fun/">Jakiej zabawy brakuje?</a>' },
+		{ pick: 'Frustrację', name: 'Koniec gry i nie wiem dlaczego', text: 'Często gracz nie mógł dostrzec zagrożenia. <a href="../../learn/art-direction/">Zrób to czytelniej</a>' },
+		{ pick: 'Ciągle to samo', name: 'Jeden wybór jest po prostu lepszy', text: 'Wtedy innych równie dobrze mogłoby nie być. <a href="../../learn/balance/">Daj każdemu wyborowi powód</a>' },
+		{ pick: 'Ktoś mi to powiedział', name: 'Mówi to ktoś inny', text: 'Wierz w odczucie, wątp w rozwiązanie. <a href="../../learn/feedback/">Słuchanie graczy</a>' },
+	]}
+/>
+
+:::tip[Opisz chwilę, nie rozwiązanie]
+„Przy drugiej jaskini przestało mnie to obchodzić” daje HeyGM więcej niż „zmniejsz jaskinię”.
+:::
+
+## Następne kroki
+
+- [Osiem rodzajów zabawy](../../learn/kinds-of-fun/), żeby nazwać uczucie, o które ci chodzi
+- [Wypróbuj, zanim powstanie](../../features/try-first/), dla wyborów, które trzeba poczuć
+- [Edytory systemów](../../features/editors/), żeby samodzielnie dostroić liczby

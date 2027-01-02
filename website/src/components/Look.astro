@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import { screens, type Screen } from '../look';
 import Moves from './Moves.astro';
+import PlayButton from './PlayButton.astro';
 
 interface Props {
 	alt: string;
@@ -27,7 +28,7 @@ const sizes = '(max-width: 50rem) 190vw, 92rem';
 			))}
 			<span class="look-mark"></span>
 		</div>
-		<button type="button" class="play-button" data-play hidden></button>
+		<PlayButton />
 	</div>
 	<div class="play-steps">
 		{stops.map((stop, i) => <button type="button" data-step data-on={stop.screen} data-area={stop.area ?? '0 0 100 100'}><i>{i + 1}</i><span>{stop.name}</span></button>)}

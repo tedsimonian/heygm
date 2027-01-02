@@ -1,0 +1,75 @@
+---
+title: Trình chỉnh sửa hệ thống
+description: Trình chỉnh sửa làm riêng cho trò chơi của bạn, để bạn tự tay nặn từng hệ thống.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Các studio lớn tự làm công cụ: trình sửa cây kỹ năng, trình sửa đồ rơi, trình sửa nhiệm vụ, tất cả chỉ cho một trò chơi. HeyGM làm điều đó cho trò chơi của bạn.
+
+Nói “tôi muốn tự chỉnh tỉ lệ rơi”, và nó dựng một trình chỉnh sửa quanh đúng bảng rơi đồ của bạn. Đây là lý do nó đáng có:
+
+<Try
+	scene="loot"
+	title="Bao lâu thì một chiếc rương nên có đèn?"
+	alt="Từng hàng rương báu lần lượt mở ra. Những chiếc có đèn thì sáng lên."
+	slide={{ key: 'chance', label: 'Cơ hội có đèn', from: 2, to: 60, at: 20, low: 'Hiếm', high: 'Thường gặp' }}
+/>
+
+Một con số, và trò chơi khác hẳn. Bạn cảm nhận ngay khi kéo nó, hơn hẳn việc tranh cãi trên bảng tính.
+
+## Đổi, thử, lưu
+
+<Look
+	alt="Trình chỉnh sửa cú nhảy của trò chơi mẫu. Một khoảng trống được thu hẹp, và bài thử cho thấy 59 trên 100 người chơi sẽ nhảy qua được, trước đó là 16."
+	stops={[
+		{ screen: 'editor', area: '18 25 41 27', name: 'Chọn', text: 'Mọi thứ trong hệ thống, dạng thẻ hoặc dạng bảng. Trình này dành cho các khoảng trống trong Moon Hop.' },
+		{ screen: 'editor', area: '18 53 31 46', name: 'Đổi', text: 'Nhấn, kéo hoặc gõ. Hoàn tác nhớ 200 bước gần nhất của bạn.' },
+		{ screen: 'editor', area: '57 17 42 58', name: 'Thử', text: 'Thử thay đổi bằng chính luật chơi của bạn. Khoảng trống hẹp hơn đưa cú nhảy này từ 16 lên 59 trên 100 người chơi.' },
+		{ screen: 'editor', area: '54 7 45 10', name: 'Lưu', text: 'Các tệp của trò chơi tự cập nhật theo.' },
+	]}
+/>
+
+## Trò chơi có gì, bạn chỉnh được nấy
+
+Không có danh sách cố định, vì trình chỉnh sửa sinh ra từ trò chơi của bạn.
+
+<Pick
+	title="Bạn muốn nặn thứ gì?"
+	answers={[
+		{ pick: 'Đồ rơi', name: 'Chiến lợi phẩm và đồ rơi', text: 'Cái gì rơi, bao lâu một lần, và cơ hội thật của từng món.' },
+		{ pick: 'Kỹ năng', name: 'Kỹ năng và sức mạnh', text: 'Sát thương, chi phí, thời gian hồi và hiệu ứng.' },
+		{ pick: 'Cây nội tại', name: 'Cây nội tại', text: 'Điểm, liên kết và lối build, vẽ thành một cái cây bạn kéo đi kéo lại được.' },
+		{ pick: 'Màn chơi', name: 'Màn chơi và bản đồ', text: 'Một tấm lưới để bạn tô, từng ô một.' },
+		{ pick: 'Kẻ địch', name: 'Kẻ địch và các đợt', text: 'Ai xuất hiện, khi nào, và mạnh đến đâu.' },
+		{ pick: 'Cửa hàng', name: 'Chế tạo và cửa hàng', text: 'Công thức, giá và phần thưởng.' },
+		{ pick: 'Độ khó', name: 'Đường cong độ khó', text: 'Một con số bất kỳ tăng thế nào từ cấp 1 đến cuối.' },
+		{ pick: 'Thứ khác', name: 'Bất cứ thứ gì làm nên trò chơi của bạn', text: 'Thẻ bài, bộ bài, nhiệm vụ, lốp xe, cá, phép thuật. Có trong trò chơi thì cứ xin một trình chỉnh sửa.' },
+	]}
+/>
+
+Trình chỉnh sửa làm việc trên các tệp JSON mà trò chơi đọc số từ đó. Nếu số của bạn nằm lẫn trong mã, một anh có thể tách chúng ra trước.
+
+## Xem mọi thứ liên kết ra sao
+
+Một thanh kiếm rơi ra từ trùm, cần cho một nhiệm vụ và được một kỹ năng tăng sức. Mở **Mọi thứ liên kết ra sao**, và HeyGM vẽ tấm lưới đó từ dữ liệu của chính bạn. Nhấn vào thanh kiếm để thấy mọi thứ một thay đổi sẽ chạm tới, cùng những đầu dây còn hở, như một vũ khí chẳng bao giờ rơi ra từ đâu cả.
+
+## Mâu thuẫn, bắt được từ sớm
+
+Hai hệ thống hay vẫn có thể phá nhau. Thử xem:
+
+<Try
+	scene="clash"
+	title="Một con cá bán được bao nhiêu?"
+	alt="Một cánh đồng giữa cái ao và hai con quái vật. Một đám nhân vật nhỏ đi về phía nào trả nhiều hơn."
+	slide={{ key: 'fish', label: 'Số xu cho một con cá, khi một trận đánh được 10', from: 2, to: 20, at: 10, low: 'Tiền lẻ', high: 'Cả gia tài' }}
+/>
+
+Trước khi làm một hệ thống mới, HeyGM xem nó dùng chung gì với những hệ thống bạn đang có, cho bạn biết chúng có thể kéo ngược nhau ở đâu, và gợi ý cách gỡ. Quyết định của bạn được ghi lại, nên tháng sau câu hỏi đó không quay lại.
+
+## Bước tiếp theo
+
+- [Học cách các hệ thống ăn khớp](../../learn/parts-together/)
+- [Cân bằng trò chơi](../../learn/balance/) để lựa chọn nào cũng đáng chọn
+- [Giữ các quyết định ở một nơi](../one-record/)

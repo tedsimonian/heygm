@@ -1,0 +1,40 @@
+---
+title: Vyvážení
+description: Vyvážené neznamená stejné. Znamená to, že se vyplatí každá volba.
+---
+import Drawing from '../../../../components/LessonDrawing.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Když vždycky nejvíc vynáší salát, vaše farmářská hra už není o farmaření. Je o salátu.
+
+Hráči to nedělají naschvál. Designér Soren Johnson to řekl takhle: [„když hráčům dáte příležitost, vyoptimalizují ze hry všechnu zábavu.“](https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/) Pracoval na Civilization III, kde kácet lesy a zase je sázet byla nuda, která dobře vynášela, a tak to lidé dělali hodiny.
+
+## Každá silná věc potřebuje odpověď
+
+<Drawing name="balance" labels={['Útok', 'Blok', 'Hod']} alt="Tři kruhy dokola. Útok porazí hod, hod porazí blok a blok porazí útok." />
+
+<Pick
+	title="Bojujete s někým, kdo hodně blokuje. Co uděláte?"
+	answers={[
+		{ pick: 'Útok', name: 'Zablokováno', text: 'To se dalo čekat. Ale teď ví, že rádi útočíte.' },
+		{ pick: 'Blok', name: 'Oba tam stojíte', text: 'Nic se neděje a někdo v publiku si odkašle.' },
+		{ pick: 'Hod', name: 'Máte ho', text: 'Hod porazí blok. Příště na to bude soupeř připravený, tak co uděláte potom?' },
+	]}
+/>
+
+Žádná volba není správná vždycky, takže musíte hádat, co udělá ten druhý, a v tom hádání hra žije. Designér David Sirlin takové odpovědi říká [counter](https://www.sirlin.net/articles/balancing-multiplayer-games-part-2-viable-options) a tah, který žádný nemá, je nejhorší problém s vyvážením, jaký můžete mít.
+
+## Zkontrolujte vlastní hru
+
+1. **Hrajte schválně nudně.** Dělejte celou hru jednu věc. Když to vyhrává, do úterka na to někdo přijde.
+2. **Dívejte se, co si nikdo nevybírá.** Tvůrci Slay the Spire sledují, jak často si hráči berou kterou kartu. Když je to číslo moc nízké, [„vlastně to není karta“](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder).
+3. **Dejte slabým věcem práci,** než jim dáte větší čísla.
+4. **Nevěřte šťastné sérii.** Sedm výher z deseti může být snadno náhoda.
+
+## Měňte to dobře
+
+Měňte vždy jednu věc, a dost na to, aby to bylo znát. Pak hrajte znovu.
+
+:::tip[Zkuste to]
+Ke každé zbrani, kartě nebo plodině ve své hře dokončete větu: *„Vyber si mě, když ___.“* Když to nejde, potřebuje ta věc práci. Vaše [editory](../../features/editors/) umí ukázat, co změna udělá, ještě než ji uložíte.
+:::

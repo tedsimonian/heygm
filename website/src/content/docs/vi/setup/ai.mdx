@@ -1,0 +1,49 @@
+---
+title: AI và mô hình của bạn
+description: Vận hành studio bằng AI bạn vốn đã trả tiền.
+---
+import Pick from '../../../../components/Pick.astro';
+
+HeyGM không bán thêm cho bạn gói đăng ký nào. Kết nối gói bạn đang có, và cả studio chạy bằng nó.
+
+<Pick
+	title="Bạn đang có gì?"
+	answers={[
+		{ pick: 'Một gói đăng ký', name: 'Đăng nhập là chạy', text: 'Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code hoặc OpenCode Go. Antigravity dùng được cho các anh, còn GM của bạn chạy bằng một trong những cái kia.' },
+		{ pick: 'Một tài khoản API', name: 'Dùng bao nhiêu trả bấy nhiêu', text: 'Kết nối OpenRouter hoặc Amazon Bedrock, và trả nhà cung cấp cho phần bạn dùng.' },
+		{ pick: 'Máy chủ của tôi', name: 'Mang mô hình của bạn đến', text: 'Máy chủ nào nói được một API AI phổ biến đều dùng được, kể cả mô hình trên máy tính của chính bạn.' },
+		{ pick: 'Vài thứ trong số này', name: 'Dùng chung tất cả', text: 'Khi một cái hết hạn mức, HeyGM chuyển việc đang chờ sang cái khác, hoặc hỏi bạn trước.' },
+	]}
+/>
+
+Mở **Cài đặt > AI và chi tiêu > Tài khoản AI** để thêm, tạm dừng hoặc gỡ một tài khoản.
+
+## Đúng mô hình cho từng việc
+
+Đổi tên một cái nút không cần bộ não như khi viết netcode. HeyGM xếp các mô hình theo cấp độ, nên việc dễ thì nhanh và rẻ, còn những mô hình mạnh nhất được để dành sức.
+
+<Pick
+	title="Mô hình nào nhận việc?"
+	answers={[
+		{ pick: 'Đổi tên một cái nút', name: 'Một mô hình Đơn giản', text: 'Sửa vài chữ, vài con số, xong trong chốc lát.' },
+		{ pick: 'Thêm màn hình bản đồ', name: 'Một mô hình Thường', text: 'Hầu hết tính năng và bản sửa đều rơi vào đây.' },
+		{ pick: 'Viết netcode', name: 'Một mô hình Khó', text: 'Hệ thống lớn, bug hóc búa và những lần xem xét kỹ.' },
+		{ pick: 'Việc tưởng như không thể', name: 'Theo yêu cầu', text: 'Mô hình mạnh nhất của bạn. Các anh chỉ dùng nó khi bạn bảo.' },
+	]}
+/>
+
+Kéo một mô hình sang cấp độ khác trong **Mô hình cho công việc**, hoặc nói thẳng bạn muốn cái nào: “Để Opus viết cảnh này.”
+
+## Ý kiến thứ hai từ một mô hình khác
+
+Khi cần xem xét một phần việc, HeyGM ưu tiên mô hình của một công ty khác với công ty có mô hình đã làm ra nó. Hai mô hình có thói quen khác nhau bắt được nhiều lỗi hơn một mô hình tự kiểm tra mình. [Giám khảo](../../features/playtesting/#the-judge) so từng phiên bản với tầm nhìn của bạn cũng là một trong các mô hình của bạn, và không bao giờ là cái đã làm ra phiên bản đó, nếu bạn có một cái khác đủ mạnh.
+
+## Một cây bút bạn chọn khi nhắm mắt
+
+Câu chuyện là chuyện của gu, nên nó có cài đặt riêng. [Bài đọc giấu tên](../../features/story/) cho vài mô hình cùng viết một khoảnh khắc, và bạn chọn cái mình thích trước khi thấy tên.
+
+## Bước tiếp theo
+
+- [Đặt giới hạn](../costs/) cho số tiền một việc được tiêu
+- [Dùng nhiều máy tính](../computers/)
+- [Gặp studio](../../features/studio/)

@@ -1,0 +1,73 @@
+---
+title: Das Studio
+description: Ein GM, mit dem du redest, und so viele KI-Agenten, wie dein Spiel braucht.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+HeyGM ist eine Software-Fabrik für Spiele, und in einer Fabrik arbeiten viele KI-Agenten auf einmal. Du könntest sie alle selbst managen. Oder du redest mit einem.
+
+Dieser eine ist dein **GM**. Am Spieltisch hört der Game Master den Spielern zu und leitet das ganze Abenteuer. Deiner hört dir zu und leitet das Studio.
+
+<Look
+	alt="Das Studio: eine rote Handheld-Konsole in der Mitte einer Platine, mit Modulen bei der Arbeit an Plätzen namens Game Design, Story, Levels, UI, Sound, Grafik, Animation, Code, Tests und Veröffentlichung."
+	stops={[
+		{ screen: 'studio', name: 'Die Platine', text: 'Dein Studio bei der Arbeit. Du spürst, wie viel los ist, ohne mitzulesen.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'Der GM', text: 'Er macht aus dem, was du sagst, Jobs, verteilt sie und bringt dir die Ergebnisse.' },
+		{ screen: 'studio', area: '9 45 52 24', name: 'Die Typen', text: 'Ein leuchtendes Modul arbeitet. Springt eins hoch, braucht es dich. Drück darauf, um zu sehen, was sein Auftrag ist, welches Modell es nutzt und was es ausgegeben hat.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Die Jobs', text: 'Jeder Job hat einen klaren Namen, und du kannst ihn jederzeit öffnen.' },
+	]}
+/>
+
+## So viele Typen, wie der Job braucht
+
+Drei Programmierer, vier Grafiker und ein Tester im selben Moment? Dein GM startet sie alle. Grenzen setzen nur dein Computer und dein KI-Tarif, und du kannst [einen weiteren Computer hinzufügen](../../setup/computers/).
+
+<Try
+	scene="fleet"
+	title="Wie groß ist der Job?"
+	alt="Der GM in der Mitte einer großen Platine. Je größer der Job wird, desto mehr Module rasten rund um ihn ein."
+	slide={{ key: 'much', label: 'Größe des Jobs', from: 0, to: 100, at: 35, low: 'Eine kleine Korrektur', high: 'Die ganze Demo' }}
+/>
+
+## Lern die Typen kennen
+
+Für jeden Teil des Spielemachens gibt es einen eigenen Typ.
+
+<Pick
+	title="Wer macht was?"
+	answers={[
+		{ pick: 'Game Design', name: 'Game-Design-Typ', text: 'Regeln, Systeme und wie sich das Spiel selbst erklärt, ohne eine Wand aus Tutorial-Text.' },
+		{ pick: 'Story', name: 'Story-Typ', text: 'Figuren, Szenen, Entscheidungen und Dialoge. <a href="../story/">Sieh dir das Storyboard an</a>' },
+		{ pick: 'Levels', name: 'Level-Typ', text: 'Karten, Pacing und wo das erste Gruselige hingehört.' },
+		{ pick: 'UI', name: 'UI-Typ', text: 'Menüs, HUD und alles, was Spieler lesen.' },
+		{ pick: 'Sound', name: 'Sound-Typ', text: 'Effekte, Musik und Stimmen.' },
+		{ pick: 'Grafik', name: 'Grafik-Typ', text: 'Bilder, Sprites, Modelle und ein Stil, der alles zusammenhält. <a href="../art-and-sound/">Grafik und Sound</a>' },
+		{ pick: 'Animation', name: 'Animations-Typ', text: 'Bewegung, Timing und Gefühl. Der Grund, warum sich ein Sprung gut anfühlt.' },
+		{ pick: 'Code', name: 'Code-Typ', text: 'Der Code, der alles zum Laufen bringt.' },
+		{ pick: 'Tests', name: 'Test-Typ', text: 'Spielt Builds und prüft die Arbeit der anderen. <a href="../playtesting/">So funktioniert das Playtesting</a>' },
+		{ pick: 'Veröffentlichung', name: 'Release-Typ', text: 'Builds, Shops und Updates.' },
+	]}
+/>
+
+Du musst nie selbst wählen. Sag „mach den Boss gruseliger“, und der GM findet heraus, ob das Sound, Animation oder beides ist.
+
+## Was passiert, wenn du um etwas bittest
+
+1. **Du sagst, was du willst,** getippt oder [gesprochen](../../setup/voice-and-shortcuts/).
+2. **Der GM teilt es auf.** Jobs, die nicht voneinander abhängen, laufen gleichzeitig.
+3. **Jeder Typ arbeitet in seiner eigenen Kopie** deines Spiels, damit niemand über den anderen stolpert.
+4. **HeyGM [prüft das Ergebnis](../playtesting/).** Es öffnet das Spiel, spielt es und lässt eine Jury es mit deiner Vision vergleichen. Eine Version, die durchfällt, geht zurück.
+5. **Du spielst es.** Behalt es, lass es noch mal überarbeiten oder verwirf es.
+
+:::tip[Rede wie ein Regisseur]
+Sag, was der Spieler fühlen soll. Mit „Die Höhle soll sich anfühlen, als hielte man die Luft an“ kommst du weiter als mit „Umgebungslicht um 20 % senken“. Willst du genau 20 %, dann sag das, und du bekommst genau 20 %.
+:::
+
+## Nächste Schritte
+
+- [Das Studio weiterbauen lassen](../keep-building/), während du etwas anderes machst
+- [Mit Bildern antworten](../questions/), wenn Worte nicht reichen
+- [Sehen, wie sich das Studio einen Stand teilt](../one-record/)
+- [Auswählen, welche Modelle welche Jobs machen](../../setup/ai/)

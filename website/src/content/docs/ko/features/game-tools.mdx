@@ -1,0 +1,65 @@
+---
+title: 게임 도구 연결하기
+description: 엔진, 아트 도구, 계정을 가져오세요. HeyGM이 그걸로 일해요.
+---
+import Pick from '../../../../components/Pick.astro';
+import Shot from '../../../../components/Shot.astro';
+
+스튜디오는 맨바닥에서 시작하지 않아요. HeyGM은 게임 개발자들이 이미 쓰는 도구에 연결돼요. 알맞은 장인이 Godot 장면을 열고, Blender에서 모델을 정리하고, 내 ElevenLabs 계정으로 대사를 녹음할 수 있어요.
+
+<Pick
+	title="어떤 도구를 쓰나요?"
+	answers={[
+		{ pick: 'Unity', name: 'Unity', text: '장인들이 Unity 자체 도구로 프로젝트 안에서 일해요. Unity 6 이상이 필요해요.' },
+		{ pick: 'Unreal Engine', name: 'Unreal Engine', text: '에디터에 열어 둔 프로젝트에서 일해요. Unreal Engine 5.8 이상이 필요해요.' },
+		{ pick: 'Godot', name: 'Godot', text: '장면, 노드, 스크립트를 만들고 바꿔요. Godot 4.7 이상이 필요해요.' },
+		{ pick: 'Blender', name: 'Blender', text: '3D 장면과 모델을 만들고 편집해요. Blender 5.1 이상이 필요해요.' },
+		{ pick: 'PixelLab', name: 'PixelLab', text: '픽셀 아트와 스프라이트. 계정의 키를 붙여 넣으세요.' },
+		{ pick: 'Tripo', name: 'Tripo', text: '글이나 그림을 3D 모델로 바꿔요. 브라우저에서 로그인하세요.' },
+		{ pick: 'Meshy', name: 'Meshy', text: '3D 모델과 텍스처. 브라우저에서 로그인하세요.' },
+		{ pick: 'ElevenLabs', name: 'ElevenLabs', text: '목소리, 효과음, 음악. 계정의 키를 붙여 넣으세요.' },
+		{ pick: '다른 것', name: 'MCP로 통하는 무엇이든', text: '주소나 명령을 붙여 넣으세요. 다른 AI 도구용으로 만든 <a href="../../setup/plugins/">스킬과 플러그인</a>도 넣을 수 있어요.' },
+	]}
+/>
+
+## 연결하는 법
+
+1. **설정 > 게임과 도구**를 여세요.
+2. Blender와 아트, 사운드 계정은 **아트와 사운드 도구**에, 엔진은 **다른 연결**에 있어요.
+3. 원하는 도구를 누르세요. 내 컴퓨터에 있는 도구라면 HeyGM이 세부 사항을 채우고 무엇을 준비할지 보여 줘요.
+
+## 플레이어 소식 듣기
+
+플레이어들은 이미 어딘가에서 게임 이야기를 하고 있어요. 그곳을 한 번 연결하면 HeyGM이 [하는 말을 모아](../after-launch/#hear-what-players-said) 정리해 줘요.
+
+<Pick
+	title="플레이어들은 어디서 이야기하나요?"
+	answers={[
+		{ pick: 'Discord', name: 'Discord', text: '채널이나 #bugs 같은 포럼을 고르세요.' },
+		{ pick: 'Slack', name: 'Slack', text: '테스트 그룹이나 스튜디오의 채널.' },
+		{ pick: 'Gmail', name: 'Gmail', text: '플레이어가 보내는 메일. 어떤 메일을 볼지는 직접 골라요.' },
+		{ pick: 'Steam 평가', name: 'Steam 평가', text: '상점 페이지 주소를 붙여 넣으면 끝이에요. 로그인은 필요 없어요.' },
+		{ pick: 'Sentry', name: 'Sentry', text: '컴퓨터, 휴대폰, 웹 게임의 충돌과 오류.' },
+		{ pick: 'BugSplat', name: 'BugSplat', text: 'Unity와 Unreal 같은 엔진으로 만든 게임의 충돌.' },
+		{ pick: 'Firebase Crashlytics', name: 'Firebase Crashlytics', text: '이미 Firebase를 쓰는 휴대폰 게임의 충돌.' },
+		{ pick: '다른 곳', name: '다른 도구', text: '내 버그 추적기처럼 MCP 서버가 있는 도구라면 무엇이든.' },
+	]}
+/>
+
+<Shot screen="connections" alt="HeyGM 설정의 연결 화면. 플레이어 메시지와 충돌 보고서라는 줄에 Discord, Slack, Gmail, Sentry, BugSplat, Firebase Crashlytics, 다른 도구 버튼이 있어요." caption="설정 > 게임과 도구 > 다른 연결" />
+
+그런 다음 로드맵의 **New Game+** 단계에서 게임마다 장소를 고르세요.
+
+## 코드가 사는 곳
+
+HeyGM은 GitHub, GitHub Enterprise, GitLab, Bitbucket과 함께 작동해요. 그래서 게임의 기록, 검토, 릴리스는 있던 곳에 그대로 둬도 돼요. Google, Notion, Linear 등도 연결해서 거기서 무슨 일이 생기면 스튜디오가 반응하게 할 수 있어요.
+
+## 지출은 내가 다스려요
+
+모두 내 계정이라 HeyGM이 조심스럽게 다뤄요. 작은 작업은 한도 안에서 바로 진행돼요. 한도는 $1에서 시작해요. 그보다 비싸거나 HeyGM이 가격을 알 수 없는 건 허락을 기다려요. 목소리 복제 같은 몇몇 동작은 마음을 정할 때까지 꺼져 있어요.
+
+## 다음 단계
+
+- [엔진 설치하기](../engine-setup/), 아직 없다면
+- [모든 에셋을 라이선스와 함께 보관하기](../art-and-sound/), 라이브러리 하나에
+- [한도 정하기](../../setup/costs/)

@@ -1,0 +1,54 @@
+---
+title: Jedno źródło prawdy
+description: Każda decyzja o twojej grze w jednym miejscu, czytana przez wszystkich, którzy ją budują.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Poproś AI, żeby budowała grę przez kilka tygodni, a prędzej czy później coś zapomni. Wraca podwójny skok, który miał zniknąć. Trzeci boss nigdy nie słyszał o dwóch pierwszych.
+
+HeyGM prowadzi zapis twojej gry, który przetrwa każdą rozmowę. Zmień w nim jedną linijkę i zobacz, dokąd pójdzie:
+
+<Try
+	scene="ripple"
+	title="Jak długi ma być skok?"
+	alt="Notes na środku wysyła zmianę przewodami do czterech kartridży: poziomów, historii, kodu i testów. Każdy dostaje ptaszek."
+	slide={{ key: 'long', label: 'Długość skoku, w blokach', from: 3, to: 12, at: 6, low: 'Podskok', high: 'Wielki skok' }}
+/>
+
+## Każda decyzja ze swoim powodem
+
+<Look
+	alt="Lista decyzji o przykładowej grze. Przy każdej jest napisane, kto ją podjął i dlaczego, oraz przycisk Zmień."
+	stops={[
+		{ screen: 'decisions', area: '1 44 62 30', name: 'Co', text: 'Każda decyzja w prostych słowach. „Upadek kosztuje trzy sekundy, nigdy życie”.' },
+		{ screen: 'decisions', area: '1 44 40 10', name: 'Kto i dlaczego', text: 'Widać, czy decyzja jest twoja, czy speca, i jaki był powód. Za pół roku ten powód oszczędzi ci całe popołudnie.' },
+		{ screen: 'decisions', area: '60 44 39 30', name: 'Zmień', text: 'Naciśnij <b>Zmień</b> i powiedz to po swojemu. Każdy, kto pracuje nad tą częścią gry, dowie się, co było, co jest teraz i dlaczego. Spec, który skończył godzinę temu, też.' },
+	]}
+/>
+
+Co postanowisz, to zostaje. Specy zapisują, czego się nauczyli przy budowaniu, a zmiana twojej linijki wymaga twojego słowa.
+
+## Co pamięta
+
+<Pick
+	title="Co jest w zapisie?"
+	answers={[
+		{ pick: 'Wizja', name: 'Wizja', text: 'Czym jest twoja gra i co ma się w niej czuć, twoimi własnymi słowami. <a href="../playtesting/#the-judge">Sędzia</a> czyta obok niej każdą nową wersję.' },
+		{ pick: 'Decyzje', name: 'Decyzje', text: '„Miecz zadaje 14 obrażeń, bo walki wydawały się powolne”.' },
+		{ pick: 'Historia', name: 'Historia', text: 'Każda zatwierdzona scena, postać, miejsce i tajemnica. <a href="../story/">Zobacz storyboard</a>' },
+		{ pick: 'Twoje systemy', name: 'Twoje systemy', text: 'Łupy, umiejętności, poziomy i reszta, prosto z plików gry. <a href="../editors/">Zobacz edytory</a>' },
+		{ pick: 'Grafika i dźwięk', name: 'Grafika i dźwięk', text: 'Twoje zasady stylu i pochodzenie każdego pliku. <a href="../art-and-sound/">Zobacz bibliotekę</a>' },
+	]}
+/>
+
+## Mieszka razem z grą
+
+Decyzje, odpowiedzi i zapisy o grafice leżą w folderze twojej gry, w zwykłych plikach. Dodaj je do commita razem z projektem, a powody stojące za grą pójdą wszędzie tam, gdzie ona. Historia jest bezpiecznie przechowywana w samym HeyGM.
+
+## Następne kroki
+
+- [Zatwierdź historię](../story/), strona po stronie
+- [Kształtuj liczby](../editors/) we własnych edytorach
+- [Spisz filary](../../learn/pillars/), czyli decyzje, które rozstrzygają wszystkie inne

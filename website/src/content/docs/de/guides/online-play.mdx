@@ -1,0 +1,57 @@
+---
+title: Online-Spiel hinzufügen
+description: Zwei Kästchen, ein Raum, eine furchtbare Verbindung. Fang dort an.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Auf deinem eigenen Computer sieht dein Spiel perfekt aus. Dann kommt deine Freundin aus dem Zug dazu.
+
+<Try
+	scene="net"
+	title="Wie gut ist die Verbindung?"
+	alt="Zwei Bildschirme zeigen denselben Helden. Links, was du siehst. Rechts, was deine Freundin sieht, immer später, je schlechter die Verbindung wird."
+	pick={{ key: 'net', options: ['Internet zu Hause', 'Ein Handy im Zug', 'Hotel-WLAN'] }}
+	under={['Was du siehst', 'Was sie sieht']}
+/>
+
+Online-Spiel verändert, wie ein ganzes Spiel gebaut wird. Deshalb tut es so weh, es am Ende einzubauen. Braucht dein Spiel andere Leute, sag es HeyGM früh, und zwei Spieler zu verbinden kommt vor allem anderen.
+
+## 1. Nimm die kleinste Art, die funktioniert
+
+<Pick
+	title="Was machen deine Spieler miteinander?"
+	answers={[
+		{ pick: 'Auf einem Sofa sitzen', name: 'Derselbe Bildschirm', text: 'Partyspiele und Couch-Koop. Du brauchst gar keine Server.' },
+		{ pick: 'Sich abwechseln', name: 'Sich abwechseln', text: 'Karten, Rätsel oder ein Rennen gegen den Geist eines Freundes. Du brauchst einen einfachen Ort, an dem Züge gespeichert werden.' },
+		{ pick: 'Mit Freunden spielen', name: 'Freunde online', text: 'Koop-, Survival- und Partyspiele. Ein Spieler ist der Host, also musst du keine Spielserver mieten.' },
+		{ pick: 'Gegen Fremde kämpfen', name: 'Fremde online', text: 'Shooter, Kampfspiele und Sport. Du brauchst Server, Matchmaking, Schutz vor Cheatern und viele Leute.' },
+	]}
+/>
+
+HeyGM schlägt eine Art für dein Spiel vor und sagt, warum. Für ein Spiel zwischen Fremden plant es auch etwas, das man tun kann, wenn sonst niemand online ist.
+
+## 2. Verbinde zwei Kästchen
+
+Vor jeder Grafik baut HeyGM das kleinste Online-Spiel, das es gibt: zwei Spieler, ein Raum, je ein Kästchen und ein Ding, das beide schnappen wollen. Beide Bildschirme müssen sich einig sein, wer es hat. Fühlt sich das gut an, hat alles eine Chance, was du darauf baust.
+
+## 3. Mach die Verbindung schlechter
+
+HeyGM jagt dein Spiel durch die Art Internet, die Leute wirklich haben. Auf **Home** soll es Spaß machen und auf **Phone** fair sein. Auf **Bad** soll niemand seine Gegenstände verlieren. HeyGM kann die Verbindung auch für ein paar Sekunden kappen, um zu sehen, ob dein Spiel zurückkommt.
+
+## 4. Bau es so, als würde geschummelt
+
+- **Ein Computer entscheidet,** was passiert ist.
+- **Spieler schicken, was sie gedrückt haben,** nie, was sie getroffen haben.
+- **Verstecktes bleibt versteckt.**
+- **Zwei verschiedene Versionen** deines Spiels landen nie heimlich im selben Match.
+
+:::tip[Sag es deinem GM]
+„Vier Freunde, Koop, einer ist der Host, und es ist okay, wenn das Spiel endet, sobald der Host geht.“ Ein Satz wie dieser spart dir Wochen.
+:::
+
+## Nächste Schritte
+
+- [Prüfen, ob dein neues System passt](../../learn/parts-together/), zu den alten
+- [Dein Spiel ausbalancieren](../../learn/balance/), bevor Leute gegeneinander antreten
+- [Es testen](../../features/playtesting/)

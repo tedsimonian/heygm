@@ -1,0 +1,73 @@
+---
+title: Studio
+description: Một GM để trò chuyện, và bao nhiêu tác nhân AI tùy trò chơi của bạn cần.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+HeyGM là nhà máy phần mềm cho game, và nhà máy chạy bằng rất nhiều tác nhân AI cùng lúc. Bạn có thể tự quản lý tất cả. Hoặc chỉ nói chuyện với một người.
+
+Người đó là **GM** của bạn. Trong trò chơi trên bàn, game master lắng nghe người chơi và dẫn dắt cả cuộc phiêu lưu. GM của bạn lắng nghe bạn và điều hành studio.
+
+<Look
+	alt="Studio: một máy chơi game cầm tay màu đỏ ở giữa bo mạch, với các băng game đang làm việc ở những chỗ tên là Thiết kế game, Câu chuyện, Màn chơi, Giao diện, Âm thanh, Hình ảnh, Hoạt ảnh, Mã, Kiểm thử và Phát hành."
+	stops={[
+		{ screen: 'studio', name: 'Bo mạch', text: 'Studio của bạn đang làm việc. Bạn cảm nhận được nó bận đến đâu mà không cần đọc từng dòng.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'GM', text: 'GM biến lời bạn nói thành công việc, giao đi và mang kết quả về cho bạn.' },
+		{ screen: 'studio', area: '9 45 52 24', name: 'Các anh', text: 'Băng game sáng đèn là đang làm việc. Băng nào nhô lên là đang cần bạn. Nhấn vào để xem nó được giao gì, dùng mô hình nào và đã tốn bao nhiêu.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Các công việc', text: 'Việc nào cũng có một cái tên dễ hiểu, và bạn có thể mở ra bất cứ lúc nào.' },
+	]}
+/>
+
+## Việc cần bao nhiêu anh, có bấy nhiêu
+
+Ba anh lập trình, bốn anh vẽ và một anh kiểm thử cùng một lúc? GM cho tất cả bắt đầu. Giới hạn chỉ là máy tính và gói AI của bạn, và bạn có thể [thêm một máy tính nữa](../../setup/computers/).
+
+<Try
+	scene="fleet"
+	title="Việc này lớn cỡ nào?"
+	alt="GM ở giữa một bo mạch lớn. Việc càng lớn, càng nhiều băng game cắm vào chỗ xung quanh."
+	slide={{ key: 'much', label: 'Độ lớn của công việc', from: 0, to: 100, at: 35, low: 'Một chỗ sửa nhỏ', high: 'Cả bản demo' }}
+/>
+
+## Gặp các anh
+
+Phần nào của việc làm game cũng có một anh chuyên về nó.
+
+<Pick
+	title="Ai làm gì?"
+	answers={[
+		{ pick: 'Thiết kế game', name: 'Anh thiết kế game', text: 'Luật chơi, hệ thống, và cách trò chơi tự dạy người chơi mà không cần cả trang hướng dẫn.' },
+		{ pick: 'Câu chuyện', name: 'Anh câu chuyện', text: 'Nhân vật, cảnh, lựa chọn và lời thoại. <a href="../story/">Xem bảng phân cảnh</a>' },
+		{ pick: 'Màn chơi', name: 'Anh màn chơi', text: 'Bản đồ, nhịp độ, và chỗ thứ đáng sợ đầu tiên nên xuất hiện.' },
+		{ pick: 'Giao diện', name: 'Anh giao diện', text: 'Menu, HUD và mọi thứ người chơi đọc.' },
+		{ pick: 'Âm thanh', name: 'Anh âm thanh', text: 'Hiệu ứng, nhạc và giọng nói.' },
+		{ pick: 'Hình ảnh', name: 'Anh mỹ thuật', text: 'Tranh, sprite, mô hình và một phong cách gắn kết tất cả. <a href="../art-and-sound/">Hình ảnh và âm thanh</a>' },
+		{ pick: 'Hoạt ảnh', name: 'Anh hoạt ảnh', text: 'Chuyển động, thời điểm và cảm giác. Nhờ anh mà cú nhảy thấy sướng.' },
+		{ pick: 'Mã', name: 'Anh lập trình', text: 'Phần mã làm mọi thứ chạy được.' },
+		{ pick: 'Kiểm thử', name: 'Anh kiểm thử', text: 'Chơi các bản dựng và kiểm tra việc của người khác. <a href="../playtesting/">Chơi thử diễn ra thế nào</a>' },
+		{ pick: 'Phát hành', name: 'Anh phát hành', text: 'Bản dựng, cửa hàng và bản cập nhật.' },
+	]}
+/>
+
+Bạn không bao giờ phải tự chọn. Cứ nói “làm con trùm đáng sợ hơn”, GM sẽ tự biết đó là chuyện âm thanh, hoạt ảnh hay cả hai.
+
+## Điều gì xảy ra khi bạn nhờ
+
+1. **Bạn nói điều bạn muốn,** bằng cách gõ hoặc [nói thành lời](../../setup/voice-and-shortcuts/).
+2. **GM chia nhỏ ra.** Những việc không phụ thuộc nhau chạy cùng lúc.
+3. **Mỗi anh làm trong bản sao riêng** của trò chơi, nên không ai vướng chân ai.
+4. **HeyGM [kiểm tra kết quả](../playtesting/).** Nó mở trò chơi, chơi thử, và để một giám khảo so với tầm nhìn của bạn. Phiên bản không đạt sẽ quay về.
+5. **Bạn chơi.** Giữ lại, nhờ làm thêm lượt nữa, hoặc bỏ đi.
+
+:::tip[Nói như một đạo diễn]
+Nói người chơi nên cảm thấy gì. “Hang động phải có cảm giác như đang nín thở” giúp bạn đi xa hơn “giảm ánh sáng môi trường 20%”. Nếu bạn muốn đúng 20%, cứ nói vậy, và bạn sẽ có đúng 20%.
+:::
+
+## Bước tiếp theo
+
+- [Để studio làm tiếp liên tục](../keep-building/) trong lúc bạn làm việc khác
+- [Trả lời bằng hình](../questions/) khi lời nói không đủ
+- [Xem cả studio dùng chung một bản ghi](../one-record/) về trò chơi của bạn
+- [Chọn mô hình nào làm việc nào](../../setup/ai/)

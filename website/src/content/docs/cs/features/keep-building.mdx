@@ -1,0 +1,59 @@
+---
+title: Stavět dál
+description: Schvalte plán, zavřete dveře a vraťte se k větší hře.
+---
+import Pick from '../../../../components/Pick.astro';
+import PlanChoice from '../../../../components/PlanChoice.astro';
+import RoundCard from '../../../../components/RoundCard.astro';
+import Try from '../../../../components/Try.astro';
+
+V pátek večer schválíte plán se šesti částmi. V sobotu ráno máte jednu. Studio ji dokončilo v 11 večer a od té doby na vás čeká.
+
+Když zapnete **Stavět dál**, jdou schválené části jedna za druhou.
+
+<Try
+	scene="keep"
+	title="Jak daleko se dostane bez vás?"
+	alt="Šest míst na desce. S vámi zacvakne jedna cartridge a GM vás požádá, abyste si ji zahráli. Se Stavět dál zacvakne všech šest jedna po druhé."
+	pick={{ key: 'on', options: ['Hrát každou část se mnou', 'Stavět dál'] }}
+/>
+
+## Vybíráte při schválení plánu
+
+Je to vypnuté, dokud to nechcete, a HeyGM se zeptá ve chvíli, kdy na tom záleží: když je plán hotový a vidíte, co v něm je.
+
+<PlanChoice />
+
+V půlce jste si to rozmysleli? Zapněte nebo vypněte to na stránce Stavba. Výchozí volba pro nové hry je v Nastavení.
+
+Jak části přibývají, dostáváte obrázky a kdykoli si můžete zahrát, co už tam je. Každá část projde stejnými [kontrolami a stejnou porotou](../playtesting/) jako vždycky.
+
+## Ví, kdy přestat
+
+Pustit to z ruky jde jen tehdy, když víte, co vás zavolá zpátky.
+
+<Pick
+	title="Co ho zastaví?"
+	answers={[
+		{ pick: 'Kontrola', name: 'Kontrola neprojde dvakrát za sebou', text: 'Poprvé se věc vrací na opravu. Podruhé vám HeyGM ukáže, co se děje.' },
+		{ pick: 'Vaše vize', name: 'Porota najde porušený řádek', text: 'Když část odporuje něčemu, co jste napsali, dozvíte se to dřív, než se na ní postaví další.' },
+		{ pick: 'Peníze', name: 'Dosáhnete limitu nákladů', text: 'Stejný limit jako vždycky. <a href="../../setup/costs/">Nastavte si limity</a>' },
+		{ pick: 'Volba', name: 'Volba je na vás', text: 'Příběh a styl na vás počkají. Nikdo nepojmenuje padoucha, zatímco spíte.' },
+		{ pick: 'Placený úkol', name: 'Něco stojí navíc', text: '3D model, hlas, cokoli, co se účtuje na některý z vašich účtů.' },
+		{ pick: 'Konec', name: 'Plán je postavený', text: 'Všechny části jsou na místě. Je čas hrát.' },
+	]}
+/>
+
+## Karta po každém kole
+
+Stavět rychle je fajn. Stavět pokaždé o něco lépe je způsob, jak malé studio dožene velké. Když je tedy kolo hotové, HeyGM se za ním ohlédne a přinese vám jednu věc ke zlepšení.
+
+<RoundCard />
+
+Řekněte ano a stane se z ní kontrola, takže stejná chyba se příště zachytí sama. Všechna čísla jsou vedle nákladů, v části **Co jste využili**.
+
+## Další kroky
+
+- [Podívejte se, jak se kontroluje každá verze](../playtesting/)
+- [Nastavte si limity](../../setup/costs/), než ho necháte běžet přes noc
+- [Jděte podle plánu cesty](../roadmap/) od plánu k vydání

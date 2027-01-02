@@ -1,0 +1,47 @@
+---
+title: Voz, atajos y horarios
+description: Habla con tu estudio, muévete por él a toda velocidad o deja que trabaje mientras no estás.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Algunas notas son más fáciles de dar con las manos en un mando.
+
+<Try scene="voice" alt="Una voz se convierte en líneas de texto, y el texto se convierte en un trabajo para uno de los cracks." />
+
+## Dilo en voz alta
+
+Pulsa la tecla de dictado, a la derecha de tu teclado, y habla. HeyGM convierte tus palabras en texto en tu propia computadora, así que nada de lo que dices tiene que salir de ella. Funciona en el cuadro de mensajes, en tus respuestas y en toda la hoja de ruta, en una computadora con una tarjeta gráfica que tenga unos 2,5 GB de memoria libre.
+
+## Llama a tu GM
+
+Llama a tu GM como llamarías a alguien del equipo. Comenta un diseño, repasa los resultados que te esperan y contesta en voz alta. Elige una voz en **Configuración > IA y gastos > Voz en vivo**. Las llamadas usan un modelo de voz de tu propia cuenta.
+
+## Llega a todo desde el teclado
+
+Pulsa `Ctrl+K`, o `⌘K` en una Mac, para buscar cualquier comando, tarjeta y ajuste. Escribe lo que quieres y pulsa Enter. Cada comando puede tener su propia tecla, en **Configuración > Teclado y voz > Atajos de teclado**.
+
+## Deja que trabaje mientras duermes
+
+¿Quieres que tu juego crezca durante la noche? Activa [Seguir construyendo](../../features/keep-building/). Para todo lo demás que deba pasar solo, pídeselo a tu GM.
+
+<Pick
+	title="¿Qué te gustaría encontrar al despertar?"
+	answers={[
+		{ pick: 'Un informe de bugs', name: '«Cada noche, repasa la versión más nueva y dime qué se ha roto».', text: 'Lo sabrás antes que tus jugadores.' },
+		{ pick: 'Un devlog', name: '«Los viernes, escribe un devlog corto con lo que cambió esta semana».', text: 'Listo para editar y publicar mientras todavía te llena de orgullo.' },
+		{ pick: 'Una bandeja de entrada ordenada', name: '«Cuando alguien abra una issue en GitHub, comprueba si ya la habíamos visto».', text: 'Los trabajos pueden empezar a una hora, o cuando pasa algo.' },
+	]}
+/>
+
+Se llaman tareas automáticas. Deja HeyGM abierto y tu computadora despierta; si se pierde alguna, se hace una vez cuando vuelves. Puedes leer, cambiar, pausar o borrar cada una en **Configuración > GM y ayudantes > Tareas automáticas**.
+
+## Hazlo tuyo
+
+Elige un tema o diseña uno, escoge la música que suena en tu estudio mientras trabaja, y pon HeyGM en tu idioma.
+
+## Siguientes pasos
+
+- [Construye un panel propio](../plugins/#build-your-own-panel)
+- [Conoce el estudio](../../features/studio/)
+- [Pon tus límites](../costs/), antes de dejarlo trabajando toda la noche

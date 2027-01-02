@@ -1,0 +1,51 @@
+---
+title: Corriger un jeu qui n’est pas amusant
+description: Dites ce que vous avez ressenti. HeyGM vous aide à trouver pourquoi.
+---
+import Try from '../../../../components/Try.astro';
+import Pick from '../../../../components/Pick.astro';
+
+« C’est ennuyeux » est une des choses les plus utiles que l’on puisse dire d’un jeu, et une des plus dures à traduire en actes. HeyGM part de ce que vous avez ressenti, cherche la cause probable et vous donne des changements concrets au choix.
+
+Disons que vous avez écrit : **« J’ai attendu longtemps et il ne s’est rien passé. »**
+
+<Try
+	scene="walk"
+	title="Le même moment, trois corrections"
+	alt="Un petit héros marche la nuit sur un long chemin vide. Chaque correction change la marche : elle raccourcit, des étoiles apparaissent ou la lune descend."
+	pick={{ key: 'fix', options: ['Tel quel', 'Raccourcir la marche', 'Ajouter quelque chose à trouver', 'En faire une course'] }}
+/>
+
+## 1. Dites ce qui s’est passé
+
+Quand vous revenez de jouer, HeyGM demande **C’était amusant ?** Choisissez **Non, je me suis ennuyé** et décrivez le moment avec vos propres mots. Si vous n’arrivez pas à mettre le doigt dessus, appuyez sur **Je ne sais pas dire pourquoi**, et le GM part du jeu lui-même.
+
+## 2. Choisissez une correction
+
+Le GM nomme la cause la plus probable et vous montre deux ou trois façons de la corriger, avec l’allure de chacune. Prenez-en une, décrivez la vôtre ou refusez-les toutes. Rien ne change dans votre jeu avant votre choix.
+
+## 3. Jouez la différence
+
+Le bon gars fait le changement, HeyGM vérifie la nouvelle version, et vous y jouez. Gardez-la, demandez une autre passe ou jetez-la.
+
+## Qu’avez-vous ressenti ?
+
+<Pick
+	title="Trouvez par où commencer"
+	answers={[
+		{ pick: 'De l’ennui', name: 'Rien à décider', text: 'Cherchez les longs passages sans choix, sans surprise et sans risque. <a href="../../learn/kinds-of-fun/">Quel type de plaisir manque ?</a>' },
+		{ pick: 'De la frustration', name: 'Je suis mort, et je ne sais pas pourquoi', text: 'Souvent, le joueur ne pouvait pas voir le danger. <a href="../../learn/art-direction/">Rendez-le plus lisible</a>' },
+		{ pick: 'Toujours pareil', name: 'Un choix est tout simplement meilleur', text: 'Alors les autres pourraient aussi bien ne pas exister. <a href="../../learn/balance/">Donnez une raison à chaque choix</a>' },
+		{ pick: 'On me l’a dit', name: 'Quelqu’un d’autre l’a dit', text: 'Croyez le ressenti, questionnez la solution. <a href="../../learn/feedback/">Écouter les joueurs</a>' },
+	]}
+/>
+
+:::tip[Décrivez le moment, pas la solution]
+« J’ai décroché à la deuxième grotte » aide plus HeyGM que « rends la grotte plus petite ».
+:::
+
+## Et ensuite
+
+- [Huit types de plaisir](../../learn/kinds-of-fun/), pour nommer la sensation que vous cherchez
+- [Essayez avant que ce soit construit](../../features/try-first/), pour les choix qui doivent se ressentir
+- [Les éditeurs de systèmes](../../features/editors/), pour régler les nombres vous-même

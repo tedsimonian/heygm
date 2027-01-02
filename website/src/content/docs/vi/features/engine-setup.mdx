@@ -1,0 +1,37 @@
+---
+title: Cài đặt engine
+description: Cài engine của bạn và cho nó chạy, từng bước một.
+---
+import Pick from '../../../../components/Pick.astro';
+
+Cài một engine lần đầu có khi lâu hơn cả việc làm cho thứ gì đó chuyển động. Phiên bản nào? Đánh dấu ô nào trong mười một ô này? Sao nó lại đòi SDK? HeyGM dẫn bạn qua từng bước.
+
+<Pick
+	title="Bạn có engine chưa?"
+	answers={[
+		{ pick: 'Chắc là rồi', name: 'Nhấn Tìm nó', text: 'HeyGM kiểm tra máy tính của bạn. Nếu có, thế là xong.' },
+		{ pick: 'Nó nằm ở một chỗ lạ', name: 'Nhấn Chọn thư mục', text: 'Chỉ cho HeyGM chỗ bạn để nó.' },
+		{ pick: 'Chưa có', name: 'Làm theo các bước trên màn hình', text: 'Trên Windows và Linux, bạn có trang tải về của hãng, tệp cần chọn, những tùy chọn quan trọng và những cái nên để yên. Trên Mac, nhấn <b>Chỉ tôi cách cài</b>, và GM dẫn bạn qua từng bước.' },
+		{ pick: 'Tôi bị kẹt', name: 'Nhấn Tôi bị kẹt, giúp tôi với', text: 'Nói với GM trên màn hình đang có gì, và cùng nhau gỡ.' },
+	]}
+/>
+
+Bạn là người cài, nên không có gì vào máy mà bạn không biết. Khi xong, nhấn **Tìm lại** để xem đã được chưa.
+
+## Các engine HeyGM biết
+
+| | |
+| --- | --- |
+| **2D và 3D** | Godot, Unity, Unreal Engine, Defold |
+| **Làm cho 2D** | GameMaker, GDevelop, Construct 3, RPG Maker MZ, LÖVE |
+| **Làm cho web** | Phaser, Babylon.js, PlayCanvas |
+| **Làm cho kể chuyện** | Ren'Py, Twine |
+| **Cho người sống trong mã** | MonoGame, Bevy |
+
+Không thấy engine của bạn? Cứ gõ tên. HeyGM làm việc với engine nào cũng được, kể cả engine bạn tự viết, và cả khi không có engine.
+
+## Bước tiếp theo
+
+- [Chọn engine](../../guides/engines/) hợp với trò chơi của bạn
+- [Kết nối nó với studio](../game-tools/)
+- [Làm trò chơi đầu tiên](../../start/first-game/), không cần engine nào

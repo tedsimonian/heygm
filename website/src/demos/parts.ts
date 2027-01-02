@@ -1,6 +1,6 @@
 // Everything on a docs page that moves or can be pressed. A page still reads well without it.
 import type { Rect } from './px.ts';
-import { SCENE, type Scene, type SceneName, type Values } from './scenes.ts';
+import { SCENE, write, type Scene, type SceneName, type Values } from './scenes.ts';
 import { H, SCENES, W } from './story.ts';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -74,7 +74,8 @@ abstract class Moving extends HTMLElement {
 	show(end = false) {
 		const button = this.querySelector<HTMLButtonElement>('[data-play]');
 		if (!button) return;
-		const word = end ? 'Watch again' : this.playing ? 'Pause' : 'Play';
+		const { againWord, pauseWord, playWord } = button.dataset;
+		const word = (end ? againWord : this.playing ? pauseWord : playWord)!;
 		if (button.getAttribute('aria-label') === word) return;
 		button.setAttribute('aria-label', word);
 		button.dataset.play = end ? 'again' : this.playing ? 'pause' : 'play';
@@ -85,11 +86,13 @@ abstract class Moving extends HTMLElement {
 class PixelScene extends Moving {
 	#scene!: Scene;
 	#values: Values = {};
+	#lines: string[] = [];
 	#time = 0;
 	#canvas!: HTMLCanvasElement;
 	start() {
 		this.#scene = SCENE[this.dataset.scene as SceneName];
 		this.#canvas = this.querySelector('canvas')!;
+		if (this.dataset.lines) this.#lines = JSON.parse(this.dataset.lines);
 		if (this.dataset.values) this.#values = JSON.parse(this.dataset.values);
 		if (this.dataset.hover !== undefined) {
 			const link = this.closest('a') ?? this;
@@ -104,7 +107,7 @@ class PixelScene extends Moving {
 		const read = () => {
 			for (const one of inputs) if (one.type === 'range' || one.checked) this.#values[one.dataset.key!] = Number(one.value);
 			const say = this.querySelector('[data-say]');
-			if (say && this.#scene.say) say.textContent = this.#scene.say(this.#values);
+			if (say && this.#scene.say) say.textContent = write(this.#lines, this.#scene.say(this.#values), document.documentElement.lang);
 		};
 		read();
 		for (const one of inputs)
@@ -228,7 +231,7 @@ class TickList extends HTMLElement {
 		const count = () => {
 			const done = boxes.filter((one) => one.checked).length;
 			this.style.setProperty('--done', String(done / boxes.length));
-			this.querySelector('[data-say]')!.textContent = done === boxes.length ? (this.dataset.end ?? 'All done.') : `${done} of ${boxes.length} done`;
+			this.querySelector('[data-say]')!.textContent = done === boxes.length ? this.dataset.end! : this.dataset.count!.replace('{done}', String(done)).replace('{all}', String(boxes.length));
 		};
 		for (const one of boxes) one.onchange = count;
 		count();

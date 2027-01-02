@@ -1,0 +1,51 @@
+---
+title: Płynnie czy z zacięciami
+description: Kiedy się zawiesza, mówi ci dlaczego.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Płynna gra rysuje nowy obraz 60 razy na sekundę, więc na każdy ma około 17 tysięcznych sekundy. Gdy jeden obraz trwa dłużej, gracz czuje szarpnięcie, zwykle w najgorszej możliwej chwili.
+
+<Try
+	scene="stutter"
+	alt="Mały bohater biegnie obok drzew. Pod spodem rząd słupków pokazuje, ile trwał każdy obraz. Gdy gra szarpie, pojawiają się wysokie czerwone słupki."
+	pick={{ key: 'bad', options: ['Płynnie', 'Z zacięciami'] }}
+/>
+
+Kusi, żeby wszystko uprościć. Najpierw zapytaj, *kiedy* to się dzieje.
+
+## Dopasuj chwilę do przyczyny
+
+<Pick
+	title="Kiedy zawiesza się twoja gra?"
+	answers={[
+		{ pick: 'Przy pierwszym wybuchu lub czarze', name: 'Efekt dopiero się przygotowuje', text: 'Przygotuj go na ekranie ładowania.' },
+		{ pick: 'Przy wejściu na nowy obszar', name: 'Cały obszar ładuje się naraz', text: 'Zacznij ładować, zanim gracz tam dotrze.' },
+		{ pick: 'Gdy nadchodzi duża fala', name: 'W jednej chwili powstaje za dużo', text: 'Twórz po kilka naraz.' },
+		{ pick: 'Krótkie zacięcia, w kółko', name: 'Gra staje, żeby posprzątać pamięć', text: 'Mniej wyrzucaj, więcej używaj ponownie.' },
+		{ pick: 'Im dłużej gram, tym wolniej', name: 'Coś się piętrzy i nigdy nie znika', text: 'Znajdź to, co wciąż rośnie.' },
+		{ pick: 'Telefon ją zamyka', name: 'Zużywa za dużo pamięci', text: 'Zwolnij to, co jest daleko.' },
+	]}
+/>
+
+Jedno zacięcie może mieć dwie przyczyny, więc traktuj to jako tropy.
+
+- **Przygotowanie efektów:** Epic mówi, że jeden efekt w Unreal może za pierwszym razem trwać [„dziesiątki milisekund albo więcej”](https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem). To dłużej, niż wolno trwać całemu obrazowi.
+- **Po kilka naraz:** przykład samego Epic tworzy [5 wrogów na obraz zamiast 30 naraz](https://dev.epicgames.com/documentation/en-us/unreal-engine/common-memory-and-cpu-performance-considerations-in-unreal-engine).
+- **Sprzątanie:** Unity wyjaśnia, jak może to [zatrzymać całą grę](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/performance-memory/managed-memory/incremental-garbage-collection) i jak rozłożyć to w czasie.
+- **Telefony:** Android [zamyka gry, które trzymają za dużo pamięci](https://developer.android.com/games/optimize/memory-overview), często wtedy, gdy jesteś w innej aplikacji.
+
+## To, co obwiniasz, może być niewinne
+
+Wyobraź sobie małą strzelankę, która zwalnia z każdą rundą. Jest pełna iskier, więc iskry wyglądają na winne. Prawdziwa przyczyna jest taka, że każda nowa runda zaczyna rysować grę od nowa i nie zatrzymuje poprzedniej. Po piętnastu rundach wszystko jest rysowane szesnaście razy. Napraw to, a możesz zachować wszystkie iskry.
+
+## Zmierz, zmień jedną rzecz, zmierz jeszcze raz
+
+Inżynier League of Legends z Riot opisuje tę pracę w [trzech krokach](https://www.riotgames.com/en/news/random-acts-optimization): znajdź najwolniejszą część, zrozum, dlaczego jest wolna, a potem ją zmień i zmierz jeszcze raz. Do testów zapełnili mecz dziewięcioma graczami sterowanymi przez komputer i rozpętali ogromną walkę.
+
+Testuj więc swoją najgorszą chwilę, nie tę spokojną, na najsłabszym komputerze lub telefonie, na którym gra ma działać.
+
+:::tip[Wypróbuj]
+Zagraj ten sam fragment dziesięć razy, nie zamykając gry. Jeśli dziesiąty raz jest wolniejszy od pierwszego, coś się piętrzy. Powiedz GM, co się działo i kiedy gra się zawiesiła. HeyGM [pilnuje szybkości i pamięci](../../features/playtesting/) w każdym teście.
+:::

@@ -1,0 +1,74 @@
+---
+title: Was ist HeyGM?
+description: Eine Software-Fabrik zum Entwerfen und Bauen von Spielen, direkt auf deinem Desktop.
+---
+import Film from '../../../../components/Film.astro';
+import Look from '../../../../components/Look.astro';
+import Tiles from '../../../../components/Tiles.astro';
+
+Du bringst die Idee mit. HeyGM bringt das Studio mit: KI-Agenten, die dein Spiel entwerfen, zeichnen, programmieren und testen, angeführt von einem, mit dem du reden kannst: dem GM (kurz für Game Master).
+
+HeyGM ist eine kostenlose Open-Source-App für den Desktop, gemacht für Game Design und Spieleentwicklung und für sonst nichts.
+
+<Film
+	alt="Eine animierte Geschichte in sechs Szenen. Eine kleine Idee geht an den GM, der GM verteilt die Arbeit, Agenten füllen die ganze Platine, ein Level wird von grauen Formen zu einem nächtlichen Tal, ein Testlauf fällt in eine Lücke, die dann behoben wird, und das fertige Spiel läuft auf einem Handheld."
+	scenes={[
+		{ name: 'Sag es', text: '„Ein kleiner Held muss nach Hause, bevor der Mond untergeht.“ Eine Zeile reicht.' },
+		{ name: 'Teil es auf', text: 'Dein GM macht aus der Idee einzelne Jobs und gibt jeden an den richtigen Typ.' },
+		{ name: 'Skalier es', text: 'Zwei Typen für eine kleine Korrektur, eine ganze Etage voll für eine neue Welt. Eine feste Teamgröße gibt es nicht.' },
+		{ name: 'Bau es', text: 'Levels, Grafik, Animation und Code entstehen gleichzeitig, aus derselben Geschichte und nach denselben Regeln.' },
+		{ name: 'Spiel es', text: 'HeyGM spielt die neue Version zuerst. Schafft der Held den Sprung nicht, geht sie zurück zum Reparieren.' },
+		{ name: 'Behalt es', text: 'Du bekommst ein Spiel, das du in die Hand nehmen und spielen kannst. Dann sagst du, was anders werden soll.' },
+	]}
+/>
+
+## Eine Fabrik, gebaut für Spiele
+
+Ein Coding-Agent gibt dir einen Arbeiter und ein Chatfenster. **Eine Software-Fabrik gibt dir das ganze Fließband**, mit vielen Agenten, die gleichzeitig planen, bauen und prüfen.
+
+HeyGM ist der Harness, der dieses Fließband steuert. Seine Agenten kennen sich mit Core Loops, Level-Pacing und Bosskämpfen aus, und sie prüfen ihre Arbeit, indem sie sie spielen.
+
+<Look
+	alt="Das Studio in HeyGM: eine rote Handheld-Konsole in der Mitte einer Platine, um sie herum Module bei der Arbeit."
+	stops={[
+		{ screen: 'studio', name: 'Das Studio', text: 'Das ist HeyGM bei der Arbeit. Jedes Modul ist ein Agent, der an einem Teil deines Spiels sitzt.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'Dein GM', text: 'Mit ihm redest du. Er plant die Arbeit, verteilt sie und ruft dich, wenn er eine Entscheidung braucht.' },
+		{ screen: 'studio', area: '10 6 82 20', name: 'Die Typen', text: 'Game Design, Story, Levels, UI und Sound sitzen oben. Grafik, Animation, Code, Tests und Veröffentlichung sind unten. <a href="../../features/studio/">Lern sie alle kennen</a>' },
+		{ screen: 'studio', area: '34 78 32 16', name: 'Du', text: 'Drück auf <b>Mit deinem GM sprechen</b> und sag, was du als Nächstes willst. Das ist schon der ganze Job.' },
+	]}
+/>
+
+## Was du damit machen kannst
+
+<Tiles
+	tiles={[
+		{ href: '../first-game/', scene: 'playtest', values: { step: 1 }, title: 'Mit einer Zeile anfangen', text: 'Hol dir eine erste Version, die du im Browser spielen kannst.' },
+		{ href: '../../features/questions/', screen: 'picked', area: '19 33 61 26', title: 'Zeigen, was du meinst', text: 'HeyGM zeichnet die Antworten, und du nimmst die, die richtig aussieht.' },
+		{ href: '../../features/story/', scene: 'branch', values: { pick: 0 }, title: 'Ein Storyboard bauen', text: 'Szenen, Figuren und Entscheidungen an einem Ort.' },
+		{ href: '../../features/editors/', screen: 'editor', area: '57 17 42 48', title: 'Jedes System einstellen', text: 'Editoren, gemacht für deinen Loot, deine Skills, Levels und mehr.' },
+		{ href: '../../features/one-record/', scene: 'ripple', values: { long: 8 }, title: 'Alles auf einem Stand halten', text: 'Ändere eine Entscheidung, und das ganze Studio weiß Bescheid.' },
+		{ href: '../../features/game-tools/', scene: 'swap', values: { wipe: 55 }, title: 'Deine eigenen Tools nutzen', text: 'Unity, Unreal, Godot, Blender, ElevenLabs und andere.' },
+		{ href: '../../features/roadmap/', screen: 'roadmap', area: '2 13 42 60', title: 'Bis zur Veröffentlichung gehen', text: 'Acht Schritte, mit einer Checkliste für deinen Shop.' },
+		{ href: '../../features/playtesting/', screen: 'judge-card', area: '18 11 64 67', title: 'Jede Version prüfen', text: 'Sie muss sich öffnen, laufen und zu deiner Vision passen, bevor du sie bekommst.' },
+		{ href: '../../features/keep-building/', scene: 'keep', values: { on: 1 }, title: 'Es weiterbauen lassen', text: 'Gib den Plan frei und komm zu einem größeren Spiel zurück.' },
+		{ href: '../../features/after-launch/', screen: 'said', area: '45 28 53 57', title: 'Deine Spieler hören', text: 'Discord, Steam-Rezensionen und Absturzberichte, sortiert zu einer kurzen Liste.' },
+		{ href: '../../guides/not-fun/', scene: 'clash', values: { fish: 15 }, title: 'Beheben, was keinen Spaß macht', text: 'Sag „Auf halber Strecke wurde mir langweilig“ und komm der Ursache auf die Spur.' },
+	]}
+/>
+
+## Du leitest das Studio
+
+HeyGM fragt, bevor es deinem Spiel eine Änderung hinzufügt, außer du hast ihm gesagt, dass es [weiterbauen](../../features/keep-building/) soll. Es fragt auch, bevor ein bezahlter Job über deine Grenze geht. Dein Spiel liegt in einem Ordner auf deinem eigenen Computer, und auf Veröffentlichen drückst du.
+
+| | |
+| --- | --- |
+| **Spiele** | 2D und 3D, für Web, Handy, Computer und Konsole |
+| **Engines** | Jede Engine, oder gar keine |
+| **KI** | Das Abo, das du schon hast, oder dein eigener Server |
+| **Läuft auf** | Windows, Mac und Linux |
+| **Preis** | Kostenlos und Open Source. Du zahlst nur für die KI und die Tools, die du anschließt |
+
+## Nächste Schritte
+
+- [HeyGM installieren](../install/) und deine KI anschließen
+- [Dein erstes Spiel machen](../first-game/), von einer Zeile zu etwas, das du spielen kannst

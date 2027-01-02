@@ -1,0 +1,50 @@
+---
+title: Kosten und Grenzen
+description: HeyGM ist kostenlos. Was der Rest kosten darf, entscheidest du.
+---
+import Try from '../../../../components/Try.astro';
+import Look from '../../../../components/Look.astro';
+
+HeyGM ist kostenlos und Open Source. Es gibt kein HeyGM-Abo, keine Credits zu kaufen und keinen Anteil an deinem Spiel. Du zahlst nur für die KI und die Tools, die du anschließen willst.
+
+<Try
+	scene="budget"
+	title="Wo soll es anhalten?"
+	alt="Münzen füllen eine Linie, bis sie eine Fahne erreichen. Dann hält der GM an und fragt."
+	slide={{ key: 'limit', label: 'Deine Kostengrenze für einen Job', from: 5, to: 50, at: 20, low: '5 $', high: '50 $' }}
+/>
+
+## Zwei Grenzen, beide deine
+
+- **Die Kostengrenze** ist der Punkt, an dem ein Job an einer sicheren Stelle anhält und dich fragt, bevor er mehr ausgibt. Sie beginnt bei 50 $. Setz sie hoch oder runter, schalte sie aus oder leg für jedes Spiel eine andere fest.
+- **Die Grenze für bezahlte Grafik und Sounds** gilt für Tools, die dein Konto belasten, etwa für eine Stimme oder ein 3D-Modell. Sie beginnt bei 1 $, und kleine Jobs werden dafür zusammengezählt. Neue 3D-Modelle fragen immer zuerst, bis du das änderst.
+
+Beide findest du unter **Einstellungen > KI und Kosten**.
+
+## Du siehst es kommen
+
+<Look
+	alt="Das Startblatt eines neuen Spiels. Es zeigt die Idee, was eine kleine erste Version normalerweise kostet und wo das Ausgeben aufhört."
+	stops={[
+		{ screen: 'cost', area: '18 40 64 28', name: 'Vorher', text: 'Jedes neue Spiel zeigt, was eine erste Version mit deinem KI-Konto normalerweise kostet und wo Schluss ist.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Währenddessen', text: 'Öffne einen Job, um zu sehen, was er bisher ausgegeben hat.' },
+	]}
+/>
+
+Danach zeigt **Was du verbraucht hast** deine Tokens und die geschätzten Kosten nach Tag, Modell, Spiel und Job. Mit denselben Zahlen schlägt dir HeyGM vor, wie du weniger ausgeben kannst, zum Beispiel, indem einfache Jobs an ein kleineres Modell gehen. Es zählt auch, wie oft eine Arbeit beim ersten Mal besteht und [was ein fertiger Teil kostet](../../features/keep-building/#a-card-after-every-round).
+
+## Was wie viel kostet
+
+| Was du nutzt | Was es kostet |
+| --- | --- |
+| **HeyGM** | Nichts |
+| **Ein KI-Abo, das du schon hast** | Nichts extra. Die Arbeit zählt zu den Grenzen deines Tarifs |
+| **Eine KI, bei der du nach Nutzung zahlst** | Was der Anbieter pro Nutzung berechnet |
+| **Ein Modell auf deinem eigenen Computer** | Strom |
+| **Bezahlte Tools für Grafik und Sound** | Was das Tool deinem Konto berechnet |
+| **Kostenlose Pakete für Grafik und Sound** | Nichts, solange du dich an die Lizenz hältst |
+
+Shops und manche Engines haben eigene Kosten. Es lohnt sich, beide zu kennen, bevor du wählst.
+
+- [Die Shops vergleichen](../../guides/stores/)
+- [Die Kosten der Engines vergleichen](../../guides/engines/#what-engines-cost)

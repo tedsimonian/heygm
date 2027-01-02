@@ -1,0 +1,50 @@
+---
+title: Chi phí và giới hạn
+description: HeyGM miễn phí. Phần còn lại được tốn bao nhiêu là do bạn quyết định.
+---
+import Try from '../../../../components/Try.astro';
+import Look from '../../../../components/Look.astro';
+
+HeyGM miễn phí và là mã nguồn mở. Không có gói đăng ký HeyGM, không phải mua điểm, không lấy phần trăm nào từ trò chơi của bạn. Bạn chỉ trả tiền cho AI và những công cụ bạn chọn kết nối.
+
+<Try
+	scene="budget"
+	title="Nó nên dừng ở đâu?"
+	alt="Những đồng xu lấp đầy một đường kẻ cho đến khi chạm lá cờ. Lúc đó GM dừng lại và hỏi."
+	slide={{ key: 'limit', label: 'Giới hạn chi phí cho một việc', from: 5, to: 50, at: 20, low: '5 USD', high: '50 USD' }}
+/>
+
+## Hai giới hạn, cả hai đều của bạn
+
+- **Giới hạn chi phí** là mức mà một việc dừng lại ở điểm an toàn và hỏi bạn trước khi tiêu thêm. Ban đầu là 50 USD. Tăng, giảm, tắt đi, hoặc đặt mức riêng cho từng trò chơi.
+- **Giới hạn cho hình ảnh và âm thanh trả phí** áp dụng cho những công cụ trừ tiền vào tài khoản của bạn, như một giọng nói hay một mô hình 3D. Ban đầu là 1 USD, và các việc nhỏ được cộng dồn vào đó. Mô hình 3D mới luôn hỏi trước cho đến khi bạn đổi.
+
+Cả hai nằm trong **Cài đặt > AI và chi tiêu**.
+
+## Bạn thấy trước mọi khoản
+
+<Look
+	alt="Tờ bắt đầu của một trò chơi mới. Nó ghi ý tưởng, một phiên bản đầu nho nhỏ thường tốn bao nhiêu, và chi đến đâu thì dừng."
+	stops={[
+		{ screen: 'cost', area: '18 40 64 28', name: 'Trước khi làm', text: 'Trò chơi mới nào cũng cho thấy phiên bản đầu thường tốn bao nhiêu trên tài khoản AI của bạn, và dừng ở đâu.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Trong khi làm', text: 'Mở một công việc bất kỳ để xem đến giờ nó đã tiêu bao nhiêu.' },
+	]}
+/>
+
+Sau đó, **Bạn đã dùng bao nhiêu** cho thấy số token và chi phí ước tính theo ngày, mô hình, trò chơi và công việc. HeyGM dùng chính những con số đó để gợi ý cách tiêu ít hơn, như chuyển việc đơn giản sang mô hình nhỏ hơn. Nó cũng đếm xem bao nhiêu lần công việc đạt ngay lần đầu, và [một phần hoàn chỉnh tốn bao nhiêu](../../features/keep-building/#a-card-after-every-round).
+
+## Cái gì tốn bao nhiêu
+
+| Bạn dùng gì | Tốn bao nhiêu |
+| --- | --- |
+| **HeyGM** | Không tốn gì |
+| **Gói AI bạn đang có** | Không tốn thêm. Công việc tính vào hạn mức của chính gói đó |
+| **AI trả theo mức dùng** | Mức nhà cung cấp tính cho mỗi lần dùng |
+| **Mô hình trên máy tính của bạn** | Tiền điện |
+| **Công cụ hình ảnh và âm thanh trả phí** | Mức công cụ đó trừ vào tài khoản của bạn |
+| **Gói hình ảnh và âm thanh miễn phí** | Không tốn gì, miễn là bạn làm đúng giấy phép |
+
+Các cửa hàng và vài engine có chi phí riêng. Nên biết cả hai trước khi chọn.
+
+- [So sánh các cửa hàng](../../guides/stores/)
+- [So sánh phí engine](../../guides/engines/#what-engines-cost)

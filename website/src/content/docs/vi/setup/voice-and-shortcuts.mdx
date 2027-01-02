@@ -1,0 +1,47 @@
+---
+title: Giọng nói, phím tắt và lịch
+description: Nói chuyện với studio, lướt qua nó bằng bàn phím, hoặc để nó làm việc khi bạn đi vắng.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Có những góp ý dễ nói hơn khi tay bạn đang cầm tay cầm.
+
+<Try scene="voice" alt="Một giọng nói biến thành những dòng chữ, và chữ biến thành công việc cho một anh." />
+
+## Nói thành lời
+
+Nhấn phím đọc chính tả, ở bên phải bàn phím, rồi nói. HeyGM biến lời bạn thành chữ ngay trên máy tính của bạn, nên không điều gì bạn nói phải rời khỏi đó. Nó dùng được trong ô tin nhắn, trong câu trả lời và dọc theo lộ trình, trên máy tính có card đồ họa còn trống khoảng 2,5 GB bộ nhớ.
+
+## Gọi cho GM
+
+Gọi cho GM như gọi một đồng nghiệp. Bàn về một thiết kế, điểm qua những kết quả đang chờ bạn, và trả lời ngay bằng lời. Chọn giọng trong **Cài đặt > AI và chi tiêu > Giọng nói trực tiếp**. Cuộc gọi chạy bằng một mô hình giọng nói từ tài khoản của chính bạn.
+
+## Với tới mọi thứ từ bàn phím
+
+Nhấn `Ctrl+K`, hoặc `⌘K` trên Mac, để tìm mọi lệnh, thẻ và cài đặt. Gõ điều bạn muốn rồi nhấn Enter. Lệnh nào cũng có thể có phím riêng, trong **Cài đặt > Bàn phím và giọng nói > Phím tắt**.
+
+## Để nó chạy khi bạn ngủ
+
+Muốn trò chơi lớn lên qua đêm? Bật [Làm tiếp liên tục](../../features/keep-building/). Còn mọi thứ khác nên tự diễn ra, hãy nhờ GM.
+
+<Pick
+	title="Bạn muốn thức dậy và thấy gì?"
+	answers={[
+		{ pick: 'Một báo cáo bug', name: '“Mỗi đêm, xem qua phiên bản mới nhất và cho tôi biết cái gì hỏng.”', text: 'Bạn biết trước người chơi của mình.' },
+		{ pick: 'Một bài nhật ký phát triển', name: '“Thứ Sáu hằng tuần, viết một bài nhật ký phát triển ngắn từ những gì đã đổi trong tuần.”', text: 'Sẵn sàng để sửa và đăng khi bạn vẫn còn thấy tự hào.' },
+		{ pick: 'Một hộp thư gọn gàng', name: '“Khi có người mở issue trên GitHub, xem chúng ta đã gặp nó chưa.”', text: 'Công việc có thể bắt đầu theo giờ, hoặc khi có chuyện gì đó xảy ra.' },
+	]}
+/>
+
+Chúng được gọi là việc tự động. Cứ để HeyGM mở và máy tính thức, còn việc nào bị lỡ sẽ chạy một lần khi bạn quay lại. Bạn có thể đọc, sửa, tạm dừng hoặc xóa từng việc trong **Cài đặt > GM và trợ thủ > Việc tự động**.
+
+## Biến nó thành của bạn
+
+Chọn một giao diện màu hoặc tự thiết kế, chọn nhạc studio bật trong lúc làm việc, và chuyển HeyGM sang ngôn ngữ của bạn.
+
+## Bước tiếp theo
+
+- [Dựng bảng của riêng bạn](../plugins/#build-your-own-panel)
+- [Gặp studio](../../features/studio/)
+- [Đặt giới hạn](../costs/), trước khi để nó chạy qua đêm

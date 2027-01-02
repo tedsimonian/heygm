@@ -1,0 +1,45 @@
+---
+title: 対応する言語を増やす
+description: 準備は初日に、翻訳は最後に。
+---
+import Pick from '../../../../components/Pick.astro';
+
+英語に合わせて描いたボタンと、伸びるように作ったボタンを見比べてみましょう。
+
+<Pick
+	title="どの言語？"
+	answers={[
+		{ pick: '英語', name: 'どちらにも収まる', text: '<span class="sample-word tight">Settings</span> <span class="sample-word">Settings</span>' },
+		{ pick: 'ドイツ語', name: '場所が足りない', text: '<span class="sample-word tight" lang="de">Einstellungen</span> <span class="sample-word" lang="de">Einstellungen</span>' },
+		{ pick: 'フランス語', name: '少し長すぎる', text: '<span class="sample-word tight" lang="fr">Paramètres</span> <span class="sample-word" lang="fr">Paramètres</span>' },
+		{ pick: '日本語', name: '短い。フォントに文字があれば', text: '<span class="sample-word tight" lang="ja">設定</span> <span class="sample-word" lang="ja">設定</span>' },
+		{ pick: 'アラビア語', name: '右から左へ読む', text: '<span class="sample-word tight" lang="ar" dir="rtl">الإعدادات</span> <span class="sample-word" lang="ar" dir="rtl">الإعدادات</span>' },
+		{ pick: '架空の言語', name: '翻訳する前に問題が見つかる', text: '<span class="sample-word tight">[Šéţţîñĝš ~~~]</span> <span class="sample-word">[Šéţţîñĝš ~~~]</span>' },
+	]}
+/>
+
+英語の短い単語が、別の言語では [2 倍から 3 倍の幅](https://www.w3.org/International/articles/article-text-size) を必要とすることがあります。HeyGM は、ひとつの言語でしか出さないつもりのゲームでも、最初からそれに備えます。
+
+## 初日から準備完了
+
+- **言葉はすべて言語ファイルの中に**。コードに埋めたり、画像に描き込んだりしません。
+- **文字の枠には伸びる余裕を**。
+- **複数形、日付、名前** は、それぞれの言語の決まりに従います。
+- **フォントとエンジンは、選んだ言語で確かめます**。日本語、アラビア語、タイ語には、早めに知っておきたい事情があります。
+
+## 架空の言語で試す
+
+1 行も翻訳しないうちから、HeyGM は存在しない言語でゲームを動かせます。上の最後のボタンのように。普通の英語のまま残っている言葉は、見落としです。かっこが切れていたら、枠が小さすぎます。
+
+## 翻訳は、言葉が決まってから
+
+ゲームの一部が確定すると、HeyGM はまず用語集を作り、名前がどこでも同じになるようにします。それから、誰が話していて、どこに出る行かのメモをつけて翻訳します。出す前に、その言語を母語とする人に遊んでもらいましょう。生き残れなかった冗談を見つけてくれます。
+
+## どの言語も、毎回チェック
+
+文章が変わるたびに、HeyGM はすべての言語を調べ、抜けた行、壊れた差し込み記号、足りない複数形、長すぎそうな行を探します。それから各言語でゲームを開き、崩れやすい画面を撮影します。
+
+## 次のステップ
+
+- まず [物語を承認する](../../features/story/)
+- [ストアページを用意する](../../features/launch/)。同じ言語で

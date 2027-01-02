@@ -1,0 +1,57 @@
+---
+title: Adicione jogo online
+description: Duas caixas, uma sala, uma conexão terrível. Comece por aí.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Seu jogo parece perfeito no seu próprio computador. Aí a sua amiga entra de dentro de um trem.
+
+<Try
+	scene="net"
+	title="Como está a conexão dela?"
+	alt="Duas telas mostram o mesmo herói. À esquerda, o que você vê. À direita, o que a sua amiga vê, cada vez mais tarde conforme a conexão piora."
+	pick={{ key: 'net', options: ['Internet de casa', 'Um celular no trem', 'Wi-Fi de hotel'] }}
+	under={['O que você vê', 'O que a sua amiga vê']}
+/>
+
+Jogar online muda como um jogo inteiro é construído, e é por isso que dói tanto adicionar no fim. Se o seu jogo precisa de outras pessoas, conte cedo ao HeyGM, e conectar dois jogadores vem antes de todo o resto.
+
+## 1. Escolha o menor tipo que funciona
+
+<Pick
+	title="O que os seus jogadores fazem uns com os outros?"
+	answers={[
+		{ pick: 'Dividir um sofá', name: 'A mesma tela', text: 'Jogos de festa e co-op de sofá. Você não precisa de servidor nenhum.' },
+		{ pick: 'Jogar por turnos', name: 'Um de cada vez', text: 'Cartas, quebra-cabeças ou correr contra o fantasma de um amigo. Você precisa de um lugar simples para guardar as jogadas.' },
+		{ pick: 'Jogar com amigos', name: 'Amigos online', text: 'Co-op, sobrevivência e jogos de festa. Um jogador é o anfitrião, então não há servidores de jogo para alugar.' },
+		{ pick: 'Enfrentar desconhecidos', name: 'Desconhecidos online', text: 'Shooters, jogos de luta e esportes. Você precisa de servidores, matchmaking, proteção contra trapaceiros e uma multidão.' },
+	]}
+/>
+
+O HeyGM sugere um para o seu jogo e diz por quê. Para um jogo entre desconhecidos, ele também planeja algo para fazer quando não há mais ninguém online.
+
+## 2. Conecte duas caixas
+
+Antes de qualquer arte, o HeyGM constrói o menor jogo online que existe: dois jogadores, uma sala, uma caixa para cada um e uma coisa que os dois querem pegar. As duas telas precisam concordar sobre quem pegou. Se isso for gostoso, tudo o que você puser em cima tem chance.
+
+## 3. Piore a conexão
+
+O HeyGM passa o seu jogo pelo tipo de internet que as pessoas têm de verdade. Ele deve ser divertido em **Home** e justo em **Phone**. Em **Bad**, ninguém deve perder os itens. O HeyGM também pode cortar a conexão por alguns segundos, para ver se o seu jogo volta.
+
+## 4. Construa como se fossem trapacear
+
+- **Um só computador decide** o que aconteceu.
+- **Os jogadores enviam o que apertaram,** nunca o que acertaram.
+- **O que é escondido continua escondido.**
+- **Duas versões diferentes** do seu jogo nunca acabam caladas na mesma partida.
+
+:::tip[Conte ao seu GM]
+“Quatro amigos, co-op, um deles é o anfitrião, e tudo bem se a partida acabar quando ele sair.” Uma frase assim economiza semanas.
+:::
+
+## Próximos passos
+
+- [Confirme que o sistema novo combina](../../learn/parts-together/) com os antigos
+- [Equilibre seu jogo](../../learn/balance/) antes de deixar as pessoas competirem
+- [Teste](../../features/playtesting/)

@@ -1,0 +1,65 @@
+---
+title: Podłącz narzędzia do gier
+description: Przynieś swój silnik, narzędzia graficzne i konta. HeyGM z nimi pracuje.
+---
+import Pick from '../../../../components/Pick.astro';
+import Shot from '../../../../components/Shot.astro';
+
+Twoje studio nie zaczyna od zera. HeyGM łączy się z narzędziami, których twórcy gier już używają, więc właściwy spec może otworzyć twoją scenę w Godot, posprzątać model w Blenderze albo nagrać kwestię dialogową przez twoje konto ElevenLabs.
+
+<Pick
+	title="Jakiego narzędzia używasz?"
+	answers={[
+		{ pick: 'Unity', name: 'Unity', text: 'Specy pracują w twoim projekcie narzędziami samego Unity. Potrzebujesz Unity 6 lub nowszego.' },
+		{ pick: 'Unreal Engine', name: 'Unreal Engine', text: 'Pracują na projekcie, który masz otwarty w edytorze. Potrzebujesz Unreal Engine 5.8 lub nowszego.' },
+		{ pick: 'Godot', name: 'Godot', text: 'Budują i zmieniają sceny, węzły i skrypty. Potrzebujesz Godot 4.7 lub nowszego.' },
+		{ pick: 'Blender', name: 'Blender', text: 'Budują i edytują sceny i modele 3D. Potrzebujesz Blendera 5.1 lub nowszego.' },
+		{ pick: 'PixelLab', name: 'PixelLab', text: 'Pixel art i sprite’y. Wklej klucz ze swojego konta.' },
+		{ pick: 'Tripo', name: 'Tripo', text: 'Zamienia słowa albo obrazki w modele 3D. Zaloguj się w przeglądarce.' },
+		{ pick: 'Meshy', name: 'Meshy', text: 'Modele 3D i tekstury. Zaloguj się w przeglądarce.' },
+		{ pick: 'ElevenLabs', name: 'ElevenLabs', text: 'Głosy, efekty dźwiękowe i muzyka. Wklej klucz ze swojego konta.' },
+		{ pick: 'Coś innego', name: 'Wszystko, co mówi w MCP', text: 'Wklej adres albo polecenie. Możesz też dodać <a href="../../setup/plugins/">umiejętności i wtyczki</a> zrobione dla innych narzędzi AI.' },
+	]}
+/>
+
+## Podłącz narzędzie
+
+1. Otwórz **Ustawienia > Gry i narzędzia**.
+2. W sekcji **Narzędzia do grafiki i dźwięku** znajdziesz Blendera i swoje konta do grafiki i dźwięku, a w sekcji **Inne połączenia** silniki.
+3. Naciśnij narzędzie, którego chcesz. Przy narzędziach na twoim własnym komputerze HeyGM uzupełnia szczegóły i pokazuje, co ma być gotowe.
+
+## Usłysz swoich graczy
+
+Gracze już gdzieś rozmawiają o twojej grze. Podłącz to miejsce raz, a HeyGM może [zbierać, co mówią](../after-launch/#hear-what-players-said), i porządkować to za ciebie.
+
+<Pick
+	title="Gdzie rozmawiają twoi gracze?"
+	answers={[
+		{ pick: 'Discord', name: 'Discord', text: 'Wybierz kanał albo forum, na przykład #bugs.' },
+		{ pick: 'Slack', name: 'Slack', text: 'Kanał grupy testowej albo twojego studia.' },
+		{ pick: 'Gmail', name: 'Gmail', text: 'Maile, które piszą do ciebie gracze. Ty wybierasz, które się liczą.' },
+		{ pick: 'Recenzje na Steam', name: 'Recenzje na Steam', text: 'Wklej adres swojej strony w sklepie i gotowe. Bez logowania.' },
+		{ pick: 'Sentry', name: 'Sentry', text: 'Awarie i błędy gier na komputerach, telefonach i w przeglądarce.' },
+		{ pick: 'BugSplat', name: 'BugSplat', text: 'Awarie gier zrobionych na silnikach takich jak Unity i Unreal.' },
+		{ pick: 'Firebase Crashlytics', name: 'Firebase Crashlytics', text: 'Awarie gier na telefon, które już używają Firebase.' },
+		{ pick: 'Gdzie indziej', name: 'Inne narzędzie', text: 'Dowolne narzędzie z serwerem MCP, na przykład twój własny system zgłaszania błędów.' },
+	]}
+/>
+
+<Shot screen="connections" alt="Połączenia w ustawieniach HeyGM. Wiersz o nazwie Wiadomości graczy i raporty o awariach ma przyciski dla Discord, Slack, Gmail, Sentry, BugSplat, Firebase Crashlytics i Inne narzędzie." caption="Ustawienia > Gry i narzędzia > Inne połączenia" />
+
+Potem wybierz miejsca dla każdej gry na mapie drogi, przy **New Game+**.
+
+## Gdzie mieszka twój kod
+
+HeyGM współpracuje z GitHub, GitHub Enterprise, GitLab i Bitbucket, więc historia, przeglądy i wydania gry mogą zostać tam, gdzie są. Możesz też podłączyć Google, Notion, Linear i inne i pozwolić studiu reagować, gdy coś się tam dzieje.
+
+## Ty kontrolujesz wydatki
+
+To twoje własne konta, więc HeyGM obchodzi się z nimi ostrożnie. Małe zadanie może ruszyć poniżej twojego limitu, który zaczyna się od 1 $. Wszystko powyżej, albo o cenie, której HeyGM nie może znać, czeka na twoje „tak”. Niektóre działania są na początku wyłączone, na przykład klonowanie głosu, dopóki nie postanowisz inaczej.
+
+## Następne kroki
+
+- [Zainstaluj silnik](../engine-setup/), jeśli jeszcze go nie masz
+- [Trzymaj każdy zasób razem z licencją](../art-and-sound/) w jednej bibliotece
+- [Ustaw swoje limity](../../setup/costs/)

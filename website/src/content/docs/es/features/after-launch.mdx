@@ -1,0 +1,77 @@
+---
+title: Después del lanzamiento
+description: Escucha, arregla, actualiza. Tu juego vuelve con más fuerza cada vez.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+El primer día es un día extraño. Gente que no conoces está jugando tu juego, la mitad está atascada en el mismo sitio, y alguien ha encontrado cómo atravesar la pared. HeyGM sigue contigo para lo que viene después.
+
+## Rastrea los fallos
+
+<Try
+	scene="crash"
+	title="Cuarenta y dos informes de fallos antes del desayuno"
+	alt="Informes de fallos esparcidos sobre una mesa. Al agruparlos, caen en tres montones, y el más grande queda marcado."
+	pick={{ key: 'group', options: ['Tal como llegan', 'Agrúpalos'] }}
+/>
+
+Conecta Sentry, BugSplat o Firebase Crashlytics, y los informes llegan solos. Los que comparten una causa se convierten en una nota, con el número de jugadores afectados, así que puedes empezar por el fallo que más duele. Si uno ya arreglado vuelve alguna vez, recibes una nota nueva.
+
+¿Alguien te mandó un informe a mano? Pulsa **Arreglar un fallo** y dáselo a tu GM.
+
+## Escucha lo que dijeron los jugadores
+
+Algunos escriben en Discord. Otros dejan una reseña en Steam, o te mandan un correo larguísimo a las 2 de la mañana. HeyGM lee todos esos lugares por ti y los convierte en una lista corta.
+
+<Look
+	alt="El paso New Game+ de la hoja de ruta en HeyGM, con un cuadro llamado Lo que dijeron los jugadores."
+	stops={[
+		{ screen: 'places', area: '45 0 53 64', name: 'Elige los lugares', text: 'En la hoja de ruta, en <b>New Game+</b>, elige dónde hablan tus jugadores y adónde van tus informes de fallos. Cada juego tiene su propia lista.' },
+		{ screen: 'said', area: '45 0 53 24', name: 'Reunido', text: 'HeyGM mira una o dos veces al día, o todos los lunes. ¿Tienes prisa? Pulsa <b>Recoger ahora</b>.' },
+		{ screen: 'said', area: '45 28 53 57', name: 'Ordenado', text: 'Fallos, bugs, preguntas, deseos y elogios. Tres jugadores con el mismo problema hacen una nota, no tres.' },
+		{ screen: 'said-card', area: '27 9 46 74', name: 'En tu mesa', text: 'Cuando llega algo nuevo, tu GM te trae <b>Lo que dijeron hoy los jugadores</b>, con la nota que más importa arriba del todo.' },
+	]}
+/>
+
+HeyGM solo lee ahí. Nunca le contesta a un jugador, y los nombres, direcciones y otros datos privados quedan fuera de tus notas. [Mira todos los lugares que puedes conectar](../game-tools/#hear-from-your-players)
+
+Tú decides qué pasa con cada nota, también con las que pegas tú.
+
+<Pick
+	title={'"The river level is way too long."'}
+	answers={[
+		{ pick: 'Arreglar', name: 'Un crack empieza enseguida', text: 'La nota se convierte en un trabajo, y la versión nueva vuelve para que la juegues.' },
+		{ pick: 'Próxima ronda', name: 'Espera a tu próxima actualización', text: 'Guardada con las demás, para que nada se pierda hasta entonces.' },
+		{ pick: 'Dejarlo así', name: 'Algunos deseos son para otro juego', text: 'Un no amable es una buena respuesta. <a href="../../learn/feedback/">Cómo distinguirlos</a>' },
+	]}
+/>
+
+Un fallo puede ir directo a un crack desde aquí. Un deseo tiene **Crearlo** en su lugar, y los elogios están solo para disfrutarlos.
+
+## Publica actualizaciones que la gente espere con ganas
+
+Pulsa **Hacer una actualización** y tu GM la planea contigo:
+
+- **Las partidas antiguas** se siguen abriendo.
+- **La versión anterior** se conserva, por si tienes que volver.
+- **Las notas del parche** se escriben para personas, con la longitud que permite tu tienda.
+
+Más abajo en la misma página, cada una de tus tiendas tiene su propia lista corta: cómo probar primero la actualización, enviarla, publicar las notas del parche y volver atrás si algo se rompe. En Google Play empiezas con unos pocos jugadores, y en Steam puedes volver a activar la versión anterior.
+
+Tú la compruebas, y tú la publicas.
+
+## Construye la siguiente parte
+
+Cuando quieras algo más que arreglos, elige **Construir una parte nueva**. Tu juego vuelve a recorrer el [bucle de Construir y Demo](../roadmap/#5-demo), con todo lo que aprendiste de jugadores de verdad a la vista.
+
+## Saber cuándo está terminado
+
+No todos los juegos tienen que vivir para siempre. Un último parche, una nota de agradecimiento y un cierre limpio son una buena forma de acabar. Después HeyGM te pregunta qué quieres hacer ahora.
+
+## Siguientes pasos
+
+- [Escucha a tus jugadores](../../learn/feedback/)
+- [Equilibra tu juego](../../learn/balance/) con lo que has aprendido
+- [Decide qué dejar fuera](../../learn/what-to-leave-out/), otra vez

@@ -1,0 +1,57 @@
+---
+title: Prepare-se para o lançamento
+description: Páginas de loja, versões, verificações e os textos que vão junto.
+---
+import Pick from '../../../../components/Pick.astro';
+import Ticks from '../../../../components/Ticks.astro';
+
+Terminar um jogo e lançar um jogo são dois trabalhos diferentes. O segundo tem formulários, tempos de espera e onze tamanhos da mesma imagem. O HeyGM transforma isso em uma lista que você vai cumprindo.
+
+<Ticks
+	title="Você poderia lançar seu jogo hoje?"
+	items={[
+		'Uma versão que abre em um computador que não é o seu',
+		'Uma página de loja que diz o que é o jogo na primeira linha',
+		'Capturas de tela e um trailer',
+		'<b>Relatórios de travamento</b> que perguntam ao jogador antes de enviar qualquer coisa',
+		'<b>Um só lugar para as opiniões</b>, para não acabarem espalhadas em cinco aplicativos',
+		'<b>Números de versão</b>, com uma cópia de cada versão que você já lançou',
+		'<b>O direito de usar tudo</b> o que está no seu jogo, até a última fonte',
+	]}
+	end="Então, o que está esperando? Aperte o botão."
+/>
+
+Os quatro últimos são fáceis de colocar antes do lançamento e doloridos depois. O cara do lançamento prepara tudo com você, e depois do lançamento o HeyGM pode [ler as opiniões e os relatórios de travamento](../after-launch/) para você.
+
+## Uma lista para a sua loja
+
+Escolha onde as pessoas vão pegar seu jogo, e o HeyGM mostra os passos daquela loja em ordem, com links para as páginas certas. Ele cobre itch.io, Steam, Epic Games Store, Google Play e o seu próprio site. Comece cedo: algumas lojas fazem você esperar um mês. [Compare as lojas](../../guides/stores/)
+
+## Espalhe a notícia
+
+Seu GM conhece seu jogo melhor do que qualquer redator que você pudesse contratar, porque ele tem o registro inteiro.
+
+<Pick
+	title="Do que você precisa?"
+	answers={[
+		{ pick: 'Um texto para a loja', name: 'Uma descrição para a loja', text: 'Uma que diga o que é o jogo antes que alguém passe direto.' },
+		{ pick: 'Imagens para a loja', name: 'Imagens para a loja', text: 'Feitas para combinar com o seu jogo, nos tamanhos que a própria página da sua loja indica.' },
+		{ pick: 'Capturas de tela', name: 'Capturas de tela', text: 'Os momentos que mostram o melhor do seu jogo.' },
+		{ pick: 'Um trailer', name: 'Uma lista de tomadas para o trailer', text: 'O que mostrar, em que ordem, e o que deixar para o jogador descobrir.' },
+		{ pick: 'Imprensa e posts', name: 'Um texto para a imprensa e posts de lançamento', text: 'Prontos para sair com o seu próprio nome.' },
+	]}
+/>
+
+Tudo chega a você como rascunho. Você escolhe o que vai a público, e quem publica é você.
+
+## Uma última olhada
+
+Antes do grande dia, o HeyGM [joga a versão final](../playtesting/), revisa as licenças dos seus itens, escreve seus créditos e lista o que foi feito com IA para as lojas que perguntam. Depois disso, baixe o seu próprio jogo como um jogador faria, e jogue.
+
+Aí aperte você mesmo o botão de publicar da loja. Esse momento é seu.
+
+## Próximos passos
+
+- [Escolha uma loja](../../guides/stores/)
+- [Fale mais idiomas](../../guides/languages/) antes do lançamento
+- [Planeje o que vem depois do lançamento](../after-launch/)

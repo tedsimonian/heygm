@@ -352,6 +352,12 @@ export function startHomeStudio({
       ...(host.recordProcess ? { rowsAhead: (input) => recordReader.mergeQuestion(input) } : {}),
       wordsAhead: (record) => studioRecords.studioTranscripts.readAhead(record.id),
       directions: (repo) => knowledge.directions.applying(repo),
+      mergingLogin: (project) => {
+        const key =
+          project.host?.name &&
+          forgeSignIns.keyServing({ host: project.host.name, account: project.forgeAccount });
+        return key ? (forgeSignIns.signInOn(key)?.login ?? undefined) : undefined;
+      },
       onUnreadable: (direction) =>
         broadcastEvent({
           type: "gm_note",
@@ -364,6 +370,7 @@ export function startHomeStudio({
         knowledge.held()
           ? knowledge.directions.standing({ kind: "gm", origin: "agent", canCreate: false })
           : [],
+      onUsesChanged: (listener) => settings.onDecisionsChanged(listener),
     },
     readerCheck: cardReader(decisions),
     reviewerChooser: reviewerChooser(decisions, knowledge.directions),

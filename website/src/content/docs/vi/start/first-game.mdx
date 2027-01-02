@@ -1,0 +1,46 @@
+---
+title: Làm trò chơi đầu tiên
+description: Từ một câu đến thứ chơi được.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Bạn chỉ cần một câu. Không cần tài liệu thiết kế, không cần engine, không cần bảng vẽ. Đây là cả hành trình với một trò chơi mẫu tên là Moon Hop.
+
+<Look
+	alt="Năm cửa sổ của HeyGM, từ câu hỏi đầu tiên đến một trò chơi chạy được."
+	stops={[
+		{ screen: 'start', area: '20 46 60 34', name: 'Nói ra', text: 'Gõ bất cứ gì bạn có, từ một câu đến nửa trang. Bạn cũng có thể thêm bản phác và ảnh chụp màn hình.' },
+		{ screen: 'cost', area: '16 22 68 60', name: 'Bắt đầu', text: 'Một tờ ghi ý tưởng của bạn, phiên bản đầu thường tốn bao nhiêu trên tài khoản AI của bạn, và chi đến đâu thì dừng.' },
+		{ screen: 'question', area: '18 30 63 30', name: 'Chọn', text: 'HeyGM hỏi vài câu ngắn về đúng trò chơi này và vẽ các câu trả lời. Chỉ vào cái đúng ý bạn.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Xem', text: 'Các anh bắt tay làm phiên bản đầu của bạn. Ở lại xem, hoặc đi đâu đó cũng được. GM sẽ gọi khi cần bạn.' },
+		{ screen: 'runs', area: '19 8 63 62', name: 'Chơi', text: 'Ngay khi có gì để xem, nhấn <b>Chơi ngay</b> và thử.' },
+	]}
+/>
+
+:::tip[Chưa có ý tưởng?]
+Nhấn **Giúp tôi tìm ý tưởng**. HeyGM cho bạn xem ba trò chơi nhỏ kèm hình, và tiếp tục cho đến khi có một cái khiến bạn thích mê.
+:::
+
+## Có vui không?
+
+Phiên bản đầu chỉ là trái tim của trò chơi: những hình khối đơn giản và một vòng chơi. Sau khi bạn chơi, HeyGM hỏi câu duy nhất quan trọng lúc này.
+
+<Pick
+	title="Có vui không?"
+	answers={[
+		{ pick: 'Có, chơi lại nào!', name: 'Vậy thì làm nó lớn hơn', text: 'Đến lúc lên kế hoạch cho phần còn lại. <a href="../../features/roadmap/#3-plan">Đến bước Kế hoạch</a>' },
+		{ pick: 'Gần được rồi', name: 'Nói bạn muốn đổi gì', text: '“Cú nhảy lơ lửng quá” là đủ. Một phiên bản mới quay lại, và bạn chơi tiếp.' },
+		{ pick: 'Tôi thấy chán', name: 'Tốt, bạn phát hiện sớm', text: 'Nói chuyện gì đã xảy ra, và GM tìm lý do trước khi có ai phải vẽ một cái cây nào. <a href="../../guides/not-fun/">Sửa một trò chơi chưa vui</a>' },
+	]}
+/>
+
+:::tip[Cố ý bắt đầu nhỏ]
+Chơi được trong một phút, giải thích được trong một câu. Năm phút với một bản thử xấu xí dạy bạn nhiều hơn một tháng lên kế hoạch.
+:::
+
+## Bước tiếp theo
+
+- [Đi theo lộ trình](../../features/roadmap/) từ bản thử đến phát hành
+- [Chọn engine](../../guides/engines/), nếu trò chơi của bạn cần
+- [Tìm các trụ cột của trò chơi](../../learn/pillars/) trước khi nó lớn lên

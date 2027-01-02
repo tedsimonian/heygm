@@ -4,30 +4,27 @@ import { Image } from 'astro:assets';
 import { pictures } from '../look';
 import Moves from './Moves.astro';
 
-const numbers = [
-	{ big: '5 of 6', text: 'passed the first time' },
-	{ big: '1', text: 'sent back by the judge' },
-	{ big: '$2.10', text: 'for each finished part, down from $2.60' },
-];
+const { t } = Astro.locals;
+const numbers = (['passed', 'judge', 'cost'] as const).map((one) => ({ big: t(`demo.round.${one}`), text: t(`demo.round.${one}.text`) }));
 ---
 
 <Moves />
 <div class="play round-card not-content">
 	<div class="head">
 		<Image src={pictures.gm} alt="" width={144} />
-		<p class="title">Round 2 is done</p>
+		<p class="title">{t('demo.round.title')}</p>
 	</div>
 	<ul>
 		{numbers.map((one) => <li><b>{one.big}</b> {one.text}</li>)}
 	</ul>
-	<p class="fix"><strong>One thing to fix</strong> Trees were drawn at the wrong size twice. I can add a check that measures every new picture.</p>
-	<div class="try-picks" role="radiogroup" aria-label="Add the check?">
-		<label><input type="radio" name="round-card" value="add" /><span>Add the check</span></label>
-		<label><input type="radio" name="round-card" value="later" /><span>Not now</span></label>
+	<p class="fix"><strong>{t('demo.round.fix')}</strong> {t('demo.round.fix.text')}</p>
+	<div class="try-picks" role="radiogroup" aria-label={t('demo.round.fix')}>
+		<label><input type="radio" name="round-card" value="add" /><span>{t('demo.round.add')}</span></label>
+		<label><input type="radio" name="round-card" value="later" /><span>{t('demo.round.later')}</span></label>
 	</div>
-	<p class="answer" data-for="none">What would you say?</p>
-	<p class="answer" data-for="add">From now on, a tree at the wrong size goes back before you see it.</p>
-	<p class="answer" data-for="later">Fine. Your next round builds the way this one did.</p>
+	<p class="answer" data-for="none">{t('demo.round.ask')}</p>
+	<p class="answer" data-for="add">{t('demo.round.add.answer')}</p>
+	<p class="answer" data-for="later">{t('demo.round.later.answer')}</p>
 </div>
 
 <style>

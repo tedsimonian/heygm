@@ -1,0 +1,47 @@
+---
+title: Wybierz silnik
+description: Niech zdecyduje gra. HeyGM pracuje ze wszystkimi.
+---
+import Pick from '../../../../components/Pick.astro';
+
+Zapytaj internet, którego silnika użyć, a będziesz czytać przez tydzień. To zależy od gry, więc zacznij od niej.
+
+<Pick
+	title="Co robisz?"
+	answers={[
+		{ pick: 'Historia z wyborami', name: "Ren'Py lub Twine", text: 'Powstały dla historii z rozgałęzieniami.' },
+		{ pick: 'Gra 2D', name: 'Godot lub GameMaker', text: 'Mocne narzędzia 2D i szybkie testowanie. Dobry dom dla platformówek, roguelike’ów i gier o przetrwaniu.' },
+		{ pick: 'Gra w przeglądarce', name: 'Phaser lub Godot', text: 'Phaser powstał dla przeglądarek, a Godot potrafi do nich eksportować.' },
+		{ pick: '2D bez kodu', name: 'GDevelop lub Construct 3', text: 'Budujesz ze zdarzeń i bloczków.' },
+		{ pick: 'Klasyczne RPG', name: 'RPG Maker MZ', text: 'Mapy, walki i dialogi są od razu w środku.' },
+		{ pick: 'Mała gra 3D', name: 'Godot lub Unity', text: 'Lżejszy start niż przy dużym projekcie 3D.' },
+		{ pick: 'Tłumy jednostek', name: 'Unity lub Unreal Engine', text: 'Oba radzą sobie z wieloma ruchomymi częściami.' },
+		{ pick: 'Świat 3D, który wygląda jak prawdziwy', name: 'Unreal Engine lub Unity', text: 'Najmocniejsze narzędzia graficzne.' },
+	]}
+/>
+
+HeyGM nie ma ulubionego. W kroku Prototyp patrzy na twój gatunek, wygląd, funkcje i urządzenia i proponuje dwa silniki, z uzasadnieniem. Cena i licencje nigdy na to nie wpływają. Weź jeden z nich, wybierz inny albo podaj silnik, o którym HeyGM nigdy nie słyszał.
+
+## Czy w ogóle go potrzebujesz?
+
+Często nie. Mała gra 2D w przeglądarce świetnie działa bez silnika i tak właśnie powstaje twój pierwszy prototyp. Historia z tekstu i wyborów może mieszkać w [Twine](https://twinery.org/). Na silnik zawsze możesz się przenieść, gdy gra o to poprosi.
+
+## Ile kosztują silniki
+
+Większość gier nigdy nie jest nic winna żadnemu silnikowi. Mimo to warto wiedzieć, co się stanie, gdy twoja wystrzeli.
+
+| Silnik | Ile płacisz |
+| --- | --- |
+| **Godot** | Nic, nigdy. Dołącz do gry [tekst licencji](https://godotengine.org/license/) |
+| **Unity** | Personal jest za darmo. Powyżej 200 000 $ rocznie przychodów lub finansowania potrzebujesz [płatnego planu](https://unity.com/products/pricing-updates) |
+| **Unreal Engine** | Nic od pierwszego 1 miliona $ z gry. Potem [5% tego, co zarobi](https://www.unrealengine.com/license), bez sprzedaży w Epic Games Store, albo [3,5% dla gier w programie Launch Everywhere firmy Epic](https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9) |
+
+Powiedzmy, że twoja gra na Unreal zarabia 1 200 000 $ na Steam. Pierwszy milion jest twój. Od pozostałych 200 000 $ należy się 5%, czyli 10 000 $.
+
+Ceny sprawdzono 26 grudnia 2026. Zanim zaczniesz sprzedawać, przeczytaj stronę samego silnika.
+
+## Następne kroki
+
+- [Zainstaluj silnik](../../features/engine-setup/)
+- [Podłącz go do studia](../../features/game-tools/)
+- [Wybierz sklep](../stores/), który ma własne koszty

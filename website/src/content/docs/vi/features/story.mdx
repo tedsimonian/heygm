@@ -1,0 +1,58 @@
+---
+title: Dựng bảng phân cảnh cho trò chơi
+description: Viết câu chuyện, bày các cảnh, và để cả studio làm theo đó.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Câu chuyện trong game hay trôi lệch. Một cái tên đổi cách viết, một nhân vật biết bí mật sớm hai chương, và một đoạn cắt cảnh vẫn nhắc đến thanh kiếm bạn đã bỏ từ mùa xuân. HeyGM giữ câu chuyện ở một nơi, và ai làm trò chơi cũng đọc từ đó.
+
+<Try
+	scene="branch"
+	title="Con cú đưa ra lời đề nghị với Pip"
+	alt="Một bản đồ câu chuyện nhỏ. Đường đi sáng lên từ con cú đến Pip, rồi đến chiếc đèn và ngôi nhà, hoặc đến khu rừng và chiếc rương."
+	pick={{ key: 'pick', options: ['Nhận chiếc đèn', 'Tin khu rừng'] }}
+/>
+
+## Cả câu chuyện trong một cái nhìn
+
+<Look
+	alt="Màn hình Câu chuyện: bốn thẻ cảnh trong hai chương tên là Lost và The way back. Hai thẻ ghi Đã duyệt và hai thẻ ghi Đang chờ bạn."
+	stops={[
+		{ screen: 'story', area: '9 23 42 54', name: 'Các cảnh', text: 'Trò chơi của bạn theo từng cảnh, từng chương. Di chuyển một thẻ, hoặc mở ra để viết kịch bản và các nhánh.' },
+		{ screen: 'story', area: '9 24 42 24', name: 'Đã duyệt', text: 'Studio chỉ làm theo những trang bạn đã duyệt, nên một ý tưởng bạn còn đang nghĩ dở không bao giờ lẻn vào trò chơi.' },
+		{ screen: 'story', area: '9 52 42 25', name: 'Đang chờ', text: 'Bản nháp thì bạn cứ thoải mái nghịch. Nếu bạn đổi một trang đã duyệt, HeyGM cho thấy việc nào đã xong dựa trên trang cũ.' },
+		{ screen: 'story', area: '8 7 40 8', name: 'Viết và Thế giới', text: 'Viết là chỗ cho câu chữ. Thế giới giữ nhân vật, địa điểm, vật phẩm và bí mật của bạn, mỗi thứ một trang.' },
+	]}
+/>
+
+## Một thế giới biết tự nhớ
+
+Nhắc đến một nhân vật ở bất cứ đâu, HeyGM gạch chân tên đó. Liếc qua là biết đó là ai, xuất hiện lần đầu ở đâu và liên quan đến điều gì. Viết sai tên, nó cũng bắt được.
+
+Nó cũng tìm những chỗ mâu thuẫn, như một nhân vật chết ở chương hai mà lại mở cửa hàng ở chương bốn, và đặt hai dòng cạnh nhau cho bạn xem.
+
+## Được giúp mà không mất giọng của bạn
+
+Xin gợi ý ở bất cứ trang nào, rồi dùng, sửa hoặc bỏ qua. Chưa biết nên để AI nào viết? **Thử bài đọc giấu tên:** cho vài mô hình cùng viết một khoảnh khắc, đọc khi tên đã che, rồi chọn cái nghe giống trò chơi của bạn.
+
+## Cho mọi kiểu trò chơi
+
+<Pick
+	title="Câu chuyện của bạn cần gì?"
+	answers={[
+		{ pick: 'Cảnh', name: 'Cảnh', text: 'Chương, đoạn cắt cảnh, lựa chọn và nhánh rẽ.' },
+		{ pick: 'Thứ để tìm', name: 'Thứ để tìm', text: 'Ghi chép, manh mối và bí mật để người chơi tự ghép lại.' },
+		{ pick: 'Lời thoại', name: 'Lời thoại', text: 'Đối thoại thay đổi theo những gì người chơi đã làm.' },
+		{ pick: 'Người tưởng tượng', name: 'Người tưởng tượng', text: 'Đám đông, khách hàng và dân làng, tạo ra từ những luật bạn đặt.' },
+	]}
+/>
+
+Game kể chuyện có thể dùng hết. Game đi cảnh có khi chỉ cần bốn cảnh và một nhân vật.
+
+## Bước tiếp theo
+
+- [Nặn những hệ thống khác của trò chơi](../editors/) trong trình chỉnh sửa
+- [Cho nhân vật một giọng nói](../game-tools/) với ElevenLabs
+- [Dịch câu chuyện](../../guides/languages/) khi câu chữ đã chốt

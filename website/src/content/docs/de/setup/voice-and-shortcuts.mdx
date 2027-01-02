@@ -1,0 +1,47 @@
+---
+title: Stimme, Tastenkürzel und Zeitpläne
+description: Rede mit deinem Studio, flieg hindurch oder lass es arbeiten, während du weg bist.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Manche Notizen gibt man leichter, wenn man den Controller in der Hand hat.
+
+<Try scene="voice" alt="Eine Stimme wird zu Textzeilen, und der Text wird zu einem Job für einen der Typen." />
+
+## Sprich es laut aus
+
+Drück die Diktiertaste rechts auf deiner Tastatur und rede. HeyGM macht aus deinen Worten Text, auf deinem eigenen Computer, also muss nichts davon ihn verlassen. Das klappt im Nachrichtenfeld, in deinen Antworten und entlang der ganzen Roadmap, auf einem Computer mit einer Grafikkarte, die etwa 2,5 GB Speicher frei hat.
+
+## Ruf deinen GM an
+
+Ruf deinen GM an, wie du jemanden aus dem Team anrufen würdest. Besprecht einen Entwurf, geht die Ergebnisse durch, die auf dich warten, und antworte laut. Eine Stimme wählst du unter **Einstellungen > KI und Kosten > Live-Stimme**. Anrufe laufen über ein Sprachmodell aus deinem eigenen Konto.
+
+## Erreich alles über die Tastatur
+
+Drück `Ctrl+K`, oder `⌘K` auf einem Mac, um jeden Befehl, jede Karte und jede Einstellung zu durchsuchen. Tipp ein, was du willst, und drück Enter. Jeder Befehl kann eine eigene Taste haben, unter **Einstellungen > Tastatur und Stimme > Tastenkürzel**.
+
+## Lass es laufen, während du schläfst
+
+Soll dein Spiel über Nacht wachsen? Schalte [Weiterbauen](../../features/keep-building/) ein. Alles andere, was von selbst passieren soll, sagst du deinem GM.
+
+<Pick
+	title="Womit würdest du gern aufwachen?"
+	answers={[
+		{ pick: 'Ein Bug-Bericht', name: '„Geh jede Nacht die neueste Version durch und sag mir, was kaputtgegangen ist.“', text: 'Du weißt es, bevor deine Spieler es merken.' },
+		{ pick: 'Ein Devlog', name: '„Schreib freitags ein kurzes Devlog aus dem, was sich diese Woche geändert hat.“', text: 'Bereit zum Bearbeiten und Posten, solange du noch stolz darauf bist.' },
+		{ pick: 'Ein sortierter Posteingang', name: '„Wenn jemand auf GitHub ein Issue öffnet, prüf, ob wir das schon mal hatten.“', text: 'Jobs können zu einer Uhrzeit starten oder wenn etwas passiert.' },
+	]}
+/>
+
+Das sind automatische Aufgaben. Lass HeyGM offen und deinen Computer wach. Eine verpasste Aufgabe läuft einmal nach, wenn du zurück bist. Unter **Einstellungen > GM und Helfer > Automatische Aufgaben** kannst du jede lesen, ändern, pausieren oder löschen.
+
+## Mach es zu deinem
+
+Such dir ein Theme aus oder entwirf eins, wähl die Musik, die dein Studio bei der Arbeit spielt, und stell HeyGM auf deine Sprache um.
+
+## Nächste Schritte
+
+- [Ein eigenes Panel bauen](../plugins/#build-your-own-panel)
+- [Das Studio kennenlernen](../../features/studio/)
+- [Deine Grenzen festlegen](../costs/), bevor du es über Nacht laufen lässt

@@ -1,0 +1,57 @@
+---
+title: Připravte se na vydání
+description: Stránky v obchodech, verze, kontroly a slova, která k nim patří.
+---
+import Pick from '../../../../components/Pick.astro';
+import Ticks from '../../../../components/Ticks.astro';
+
+Dokončit hru a vydat hru jsou dvě různé práce. Ta druhá má formuláře, čekání a jedenáct velikostí téhož obrázku. HeyGM z ní udělá seznam, který můžete postupně odškrtávat.
+
+<Ticks
+	title="Mohli byste svou hru vydat dnes?"
+	items={[
+		'Verze, která se spustí na počítači, který není váš',
+		'Stránka v obchodě, která v prvním řádku řekne, co je to za hru',
+		'Snímky obrazovky a trailer',
+		'<b>Hlášení o pádech</b>, která se hráče zeptají, než se cokoli odešle',
+		'<b>Jedno místo na ohlasy</b>, aby se neroztrousily po pěti aplikacích',
+		'<b>Čísla verzí</b>, s kopií každé verze, kterou jste vydali',
+		'<b>Právo použít všechno</b>, co ve hře je, až po poslední písmo',
+	]}
+	end="Tak na co čekáte? Stiskněte tlačítko."
+/>
+
+Poslední čtyři se před vydáním přidávají snadno a po něm bolestivě. Borec přes vydání je s vámi nastaví a po vydání může HeyGM [číst ohlasy a hlášení o pádech](../after-launch/) za vás.
+
+## Seznam pro váš obchod
+
+Vyberte, kde lidé vaši hru získají, a HeyGM ukáže kroky toho obchodu v pořadí, s odkazy na správné stránky. Zahrnuje itch.io, Steam, Epic Games Store, Google Play i váš vlastní web. Začněte brzy: v některých obchodech čekáte měsíc. [Porovnejte obchody](../../guides/stores/)
+
+## Dejte o sobě vědět
+
+Váš GM zná vaši hru lépe než jakýkoli najatý textař, protože má celý záznam.
+
+<Pick
+	title="Co potřebujete?"
+	answers={[
+		{ pick: 'Text do obchodu', name: 'Popis do obchodu', text: 'Takový, který řekne, co je to za hru, než lidé odrolují pryč.' },
+		{ pick: 'Obrázky do obchodu', name: 'Obrázky do obchodu', text: 'Udělané tak, aby ladily s hrou, ve velikostech ze stránky vašeho obchodu.' },
+		{ pick: 'Snímky obrazovky', name: 'Snímky obrazovky', text: 'Chvíle, které ukazují vaši hru v nejlepším světle.' },
+		{ pick: 'Trailer', name: 'Seznam záběrů pro trailer', text: 'Co ukázat, v jakém pořadí a co nechat na hráči, ať objeví sám.' },
+		{ pick: 'Tisk a příspěvky', name: 'Text pro tisk a příspěvky k vydání', text: 'Připravené k odeslání pod vaším vlastním jménem.' },
+	]}
+/>
+
+Všechno k vám přijde jako koncept. Vy vyberete, co půjde ven, a zveřejníte to vy.
+
+## Poslední pohled
+
+Před velkým dnem HeyGM [zahraje finální verzi](../playtesting/), projde licence assetů, napíše titulky a vypíše, co vzniklo s AI, pro obchody, které se na to ptají. Potom si svou hru stáhněte tak, jak by to udělal hráč, a zahrajte si ji.
+
+Pak v obchodě sami stiskněte tlačítko zveřejnění. Ta chvíle patří vám.
+
+## Další kroky
+
+- [Vyberte obchod](../../guides/stores/)
+- [Mluvte více jazyky](../../guides/languages/), než hru vydáte
+- [Naplánujte si dobu po vydání](../after-launch/)

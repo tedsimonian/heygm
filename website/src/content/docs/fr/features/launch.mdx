@@ -1,0 +1,57 @@
+---
+title: Se préparer au lancement
+description: Pages de boutique, versions, vérifications et les mots qui vont avec.
+---
+import Pick from '../../../../components/Pick.astro';
+import Ticks from '../../../../components/Ticks.astro';
+
+Finir un jeu et sortir un jeu sont deux métiers différents. Dans le second, il y a des formulaires, des temps d’attente et onze tailles de la même image. HeyGM en fait une liste que vous pouvez suivre.
+
+<Ticks
+	title="Pourriez-vous sortir votre jeu aujourd’hui ?"
+	items={[
+		'Une version qui démarre sur un ordinateur qui n’est pas le vôtre',
+		'Une page de boutique qui dit ce qu’est le jeu dès la première ligne',
+		'Des captures d’écran et une bande-annonce',
+		'<b>Des rapports de plantage</b> qui demandent au joueur avant d’envoyer quoi que ce soit',
+		'<b>Un seul endroit pour les retours</b>, pour qu’ils ne finissent pas éparpillés dans cinq applications',
+		'<b>Des numéros de version</b>, avec une copie de chaque version que vous avez sortie',
+		'<b>Le droit d’utiliser tout</b> ce que contient votre jeu, jusqu’à la dernière police',
+	]}
+	end="Alors, qu’attendez-vous ? Appuyez sur le bouton."
+/>
+
+Les quatre dernières sont faciles à ajouter avant la sortie et pénibles après. Le gars de la sortie les met en place avec vous, et après le lancement HeyGM peut [lire les retours et les rapports de plantage](../after-launch/) pour vous.
+
+## Une liste pour votre boutique
+
+Choisissez où les gens trouveront votre jeu, et HeyGM montre les étapes de cette boutique dans l’ordre, avec des liens vers les bonnes pages. Il couvre itch.io, Steam, l’Epic Games Store, Google Play et votre propre site. Commencez tôt : certaines boutiques vous font attendre un mois. [Comparez les boutiques](../../guides/stores/)
+
+## Faites passer le mot
+
+Votre GM connaît votre jeu mieux que n’importe quel rédacteur que vous pourriez engager, car il a tout le registre.
+
+<Pick
+	title="De quoi avez-vous besoin ?"
+	answers={[
+		{ pick: 'Un texte de boutique', name: 'Une description pour la boutique', text: 'Une qui dit ce qu’est le jeu avant que les gens passent leur chemin.' },
+		{ pick: 'Des images de boutique', name: 'Des images de boutique', text: 'Assorties à votre jeu, dans les tailles indiquées sur la page de votre boutique.' },
+		{ pick: 'Des captures d’écran', name: 'Des captures d’écran', text: 'Les moments qui montrent votre jeu sous son meilleur jour.' },
+		{ pick: 'Une bande-annonce', name: 'Une liste de plans pour votre bande-annonce', text: 'Quoi montrer, dans quel ordre, et quoi laisser découvrir au joueur.' },
+		{ pick: 'Presse et messages', name: 'Un texte de presse et des messages de lancement', text: 'Prêts à partir sous votre propre nom.' },
+	]}
+/>
+
+Tout vous arrive sous forme de brouillon. Vous choisissez ce qui devient public, et c’est vous qui publiez.
+
+## Un dernier coup d’œil
+
+Avant le grand jour, HeyGM [joue à la version finale](../playtesting/), passe en revue les licences de vos éléments, écrit vos crédits et liste ce qui a été fait avec l’IA pour les boutiques qui le demandent. Ensuite, téléchargez votre propre jeu comme le ferait un joueur, et jouez-y.
+
+Puis appuyez vous-même sur le bouton de publication de la boutique. Ce moment est à vous.
+
+## Et ensuite
+
+- [Choisissez une boutique](../../guides/stores/)
+- [Parlez plus de langues](../../guides/languages/) avant le lancement
+- [Prévoyez l’après-lancement](../after-launch/)

@@ -1,0 +1,33 @@
+---
+title: Plugins y skills
+description: Enséñale trucos nuevos a tu estudio, y construye los paneles que te gustaría que tuviera.
+---
+import Pick from '../../../../components/Pick.astro';
+
+HeyGM llega sabiendo mucho de hacer juegos. Aun así, puedes enseñarle más.
+
+<Pick
+	title="¿Qué quieres añadir?"
+	answers={[
+		{ pick: 'Una skill nueva', name: 'Añade una skill o un plugin', text: 'Los hechos para otras herramientas de IA también sirven aquí. Pega una dirección web, un repositorio de GitHub o una carpeta, y HeyGM te muestra lo que trae. Nada entra en el estudio hasta que dices que sí.' },
+		{ pick: 'Otra herramienta', name: 'Conéctala con MCP', text: 'Abre <b>Configuración > Juegos y herramientas > Otras conexiones</b>, pega su dirección o su comando, y elige qué pueden hacer los cracks por su cuenta. <a href="../../features/game-tools/">Conecta tus herramientas de juego</a>' },
+		{ pick: 'Mi propia forma de trabajar', name: 'Cambia una guía', text: 'Pídele a tu GM una copia de cualquier guía, y edítala hasta que encaje con tu forma de trabajar.' },
+		{ pick: 'Un panel', name: 'Descríbeselo a tu GM', text: 'Las estadísticas de todos los enemigos en una pared. Una cuenta atrás para tu demo. Los diez niveles que todavía necesitan música. Se queda junto a tu estudio y parece que siempre estuvo ahí.' },
+	]}
+/>
+
+## Guías que vienen incluidas
+
+El estudio sigue un conjunto de guías, y cada una cubre un oficio: equilibrio, juego en línea, guardado, construcción de niveles, suerte, enemigos, código limpio, idiomas, consolas, arte y sonido. Cada una enlaza las fuentes de las que salió. [Mira de dónde salen nuestros consejos](../../about/sources/)
+
+Vienen en dos grupos, **Creación de juegos** y **Arte y sonido del juego**. Activa o desactiva cualquiera en **Configuración > GM y ayudantes > Guías**.
+
+## Construye tu propio panel
+
+Di lo que quieres ver, y el GM lo construye. Puedes compartir un panel con otras personas como plugin, y un solo interruptor los quita todos.
+
+## Siguientes pasos
+
+- [Haz editores para tu juego](../../features/editors/)
+- [Programa trabajos automáticos](../voice-and-shortcuts/#let-it-run-while-you-sleep)
+- [Colabora con HeyGM](../../about/help-out/)

@@ -1,0 +1,54 @@
+---
+title: Une seule source de vérité
+description: Chaque décision sur votre jeu au même endroit, lue par tous ceux qui le construisent.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Demandez à une IA de construire un jeu pendant quelques semaines, et tôt ou tard elle oublie quelque chose. Le double saut que vous aviez retiré revient. Le troisième boss n’a jamais entendu parler des deux premiers.
+
+HeyGM tient un registre de votre jeu qui survit à toutes les conversations. Changez-en une ligne, et regardez où elle va :
+
+<Try
+	scene="ripple"
+	title="Quelle longueur doit faire le saut ?"
+	alt="Un carnet au milieu envoie un changement le long de fils vers quatre cartouches : niveaux, histoire, code et tests. Chacune reçoit une coche."
+	slide={{ key: 'long', label: 'Longueur du saut, en blocs', from: 3, to: 12, at: 6, low: 'Un petit bond', high: 'Un grand saut' }}
+/>
+
+## Chaque décision, avec sa raison
+
+<Look
+	alt="Une liste de décisions sur le jeu d’exemple. Chacune dit qui l’a prise et pourquoi, et possède un bouton Modifier."
+	stops={[
+		{ screen: 'decisions', area: '1 44 62 30', name: 'Quoi', text: 'Chaque décision en mots simples. « Une chute coûte trois secondes, jamais une vie. »' },
+		{ screen: 'decisions', area: '1 44 40 10', name: 'Qui et pourquoi', text: 'Vous voyez si c’est vous ou un gars qui a décidé, et la raison. Dans six mois, cette raison vous fera gagner un après-midi.' },
+		{ screen: 'decisions', area: '60 44 39 30', name: 'La changer', text: 'Appuyez sur <b>Modifier</b> et dites-le à votre façon. Tous ceux qui travaillent sur cette partie du jeu apprennent ce que c’était, ce que c’est maintenant et pourquoi. Le gars qui a fini il y a une heure aussi.' },
+	]}
+/>
+
+Ce que vous décidez reste décidé. Les gars notent ce qu’ils apprennent en construisant, et changer une de vos lignes demande votre accord.
+
+## Ce qu’il retient
+
+<Pick
+	title="Que contient le registre ?"
+	answers={[
+		{ pick: 'La vision', name: 'La vision', text: 'Ce qu’est votre jeu et ce qu’il doit faire ressentir, avec vos propres mots. <a href="../playtesting/#the-judge">Le juge</a> lit chaque nouvelle version à côté.' },
+		{ pick: 'Décisions', name: 'Décisions', text: '« L’épée fait 14 dégâts, parce que les combats semblaient lents. »' },
+		{ pick: 'L’histoire', name: 'L’histoire', text: 'Chaque scène, personnage, lieu et secret approuvé. <a href="../story/">Voir le storyboard</a>' },
+		{ pick: 'Vos systèmes', name: 'Vos systèmes', text: 'Butin, compétences, niveaux et le reste, directement depuis les fichiers de votre jeu. <a href="../editors/">Voir les éditeurs</a>' },
+		{ pick: 'Graphismes et son', name: 'Graphismes et son', text: 'Vos règles de style, et l’origine de chaque fichier. <a href="../art-and-sound/">Voir la bibliothèque</a>' },
+	]}
+/>
+
+## Il vit avec votre jeu
+
+Vos décisions, vos réponses et les fiches des graphismes se trouvent dans le dossier de votre jeu, en fichiers ordinaires. Faites-en un commit avec votre projet, et les raisons derrière votre jeu le suivront partout. Votre histoire, elle, est gardée à l’abri dans HeyGM.
+
+## Et ensuite
+
+- [Approuvez votre histoire](../story/), page par page
+- [Façonnez les nombres](../editors/) dans vos propres éditeurs
+- [Écrivez vos piliers](../../learn/pillars/), les décisions qui tranchent toutes les autres

@@ -1,0 +1,51 @@
+---
+title: Pruébalo antes de que esté construido
+description: Mira las opciones, o juega con ellas, antes de quedarte con una.
+---
+import Try from '../../../../components/Try.astro';
+import Pick from '../../../../components/Pick.astro';
+
+«¿Quieres pura suerte, un contador de garantía o una bolsa mezclada?» es una pregunta horrible. Esta es mejor:
+
+<Try
+	scene="luck"
+	title="¿Qué tipo de suerte se siente bien?"
+	alt="Cuarenta cofres en dos filas. Los que tienen una lámpara se iluminan. La forma de crear la suerte cambia cómo se reparten."
+	pick={{ key: 'way', options: ['Pura suerte', 'Contador de garantía', 'Bolsa mezclada'] }}
+	slide={{ key: 'seed', label: 'Arrastra para probarlo como si fueras otra persona', from: 1, to: 24, at: 1 }}
+/>
+
+Algunas decisiones solo tienen sentido cuando puedes verlas o sentirlas. Para esas, HeyGM hace algo pequeño con lo que jugar antes de que empiece el trabajo de verdad.
+
+## Demos diminutas, para lo que hay que sentir
+
+La suerte, los saltos, los tiempos del combate y el precio de morir se ven bien sobre el papel. HeyGM construye un juguete en su lugar: dos o tres opciones, unos controles deslizantes y un botón grande. Sabrás cuál quieres mucho antes de que alguien construya el sistema entero.
+
+## Imágenes, para lo que se puede ver
+
+¿Los niveles deben hacerse a mano, montarse con salas en un orden nuevo o excavarse como cuevas? HeyGM dibuja un boceto de cada uno. Lo mismo vale para el estilo: antes de que un aspecto nuevo llegue a cuarenta sprites, recibes una imagen de uno.
+
+## Las técnicas que hay detrás
+
+Tú eliges lo que recibe el jugador, y HeyGM elige una forma sólida de construirlo. Trae guías para los sistemas que necesitan casi todos los juegos.
+
+<Pick
+	title="¿Qué estás construyendo?"
+	answers={[
+		{ pick: 'Niveles', name: 'Niveles y mundos', text: 'Hechos a mano, generados o una mezcla de ambos.' },
+		{ pick: 'Guardado', name: 'Guardado', text: 'Puntos de control, guardado automático, partidas en la nube y partidas antiguas que siguen abriéndose después de una actualización.' },
+		{ pick: 'Suerte', name: 'Suerte', text: 'Drops justos, semillas y mezclas.' },
+		{ pick: 'Enemigos', name: 'Enemigos', text: 'Cómo piensan, y cómo encuentran el camino hasta el jugador.' },
+		{ pick: 'Datos', name: 'Datos', text: 'Dónde viven los objetos, los récords y las cuentas de los jugadores.' },
+	]}
+/>
+
+:::tip[Solo pregunta]
+Di «enséñamelo» sobre cualquier cosa que no logres imaginar. El GM la dibuja o la hace jugable, según lo que te diga más.
+:::
+
+## Siguientes pasos
+
+- [Arregla un juego que no es divertido](../../guides/not-fun/)
+- [¿Funcionará este juego?](../../learn/will-it-work/)
+- [Ajusta el resultado](../editors/) en un editor

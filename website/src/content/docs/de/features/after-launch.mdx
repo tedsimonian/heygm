@@ -1,0 +1,77 @@
+---
+title: Nach dem Launch
+description: Zuhören, beheben, aktualisieren. Dein Spiel kommt jedes Mal stärker zurück.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Der erste Tag ist ein seltsamer Tag. Leute, die du nie getroffen hast, spielen dein Spiel, die Hälfte steckt an derselben Stelle fest, und jemand hat einen Weg durch die Wand gefunden. HeyGM bleibt auch für das, was danach kommt.
+
+## Abstürze aufspüren
+
+<Try
+	scene="crash"
+	title="Zweiundvierzig Absturzberichte vor dem Frühstück"
+	alt="Absturzberichte liegen verstreut auf einem Tisch. Gruppiert fallen sie in drei Stapel, und der größte ist markiert."
+	pick={{ key: 'group', options: ['So, wie sie kommen', 'Gruppieren'] }}
+/>
+
+Verbinde Sentry, BugSplat oder Firebase Crashlytics, und die Berichte kommen von selbst. Alle mit derselben Ursache werden zu einer Notiz, mit der Zahl der betroffenen Spieler. So kannst du mit dem Absturz anfangen, der am meisten wehtut. Kommt ein behobener je zurück, bekommst du eine neue Notiz.
+
+Jemand hat dir einen Bericht von Hand geschickt? Drück auf **Einen Absturz beheben** und gib ihn deinem GM.
+
+## Hör, was Spieler sagten
+
+Manche schreiben auf Discord. Andere hinterlassen eine Steam-Rezension oder schicken dir um 2 Uhr nachts eine lange E-Mail. HeyGM liest all diese Orte für dich und macht daraus eine kurze Liste.
+
+<Look
+	alt="Der Schritt New Game+ der Roadmap in HeyGM, mit einem Feld namens „Was Spieler sagten“."
+	stops={[
+		{ screen: 'places', area: '45 0 53 64', name: 'Wähl die Orte', text: 'Wähl auf der Roadmap bei <b>New Game+</b>, wo deine Spieler reden und wohin deine Absturzberichte gehen. Jedes Spiel hat seine eigene Liste.' },
+		{ screen: 'said', area: '45 0 53 24', name: 'Gesammelt', text: 'HeyGM schaut ein- oder zweimal am Tag nach, oder jeden Montag. Eilig? Drück auf <b>Jetzt sammeln</b>.' },
+		{ screen: 'said', area: '45 28 53 57', name: 'Sortiert', text: 'Abstürze, Bugs, Fragen, Wünsche und Lob. Drei Spieler mit demselben Problem ergeben eine Notiz, nicht drei.' },
+		{ screen: 'said-card', area: '27 9 46 74', name: 'Auf deinem Tisch', text: 'Gibt es etwas Neues, bringt dir dein GM <b>Was Spieler heute sagten</b>, mit der wichtigsten Notiz ganz oben.' },
+	]}
+/>
+
+HeyGM liest dort nur. Es antwortet nie einem Spieler, und Namen, Adressen und andere private Angaben bleiben aus deinen Notizen heraus. [Sieh alle Orte, die du verbinden kannst](../game-tools/#hear-from-your-players)
+
+Du entscheidest, was mit jeder Notiz passiert, auch mit denen, die du selbst einfügst.
+
+<Pick
+	title={'"The river level is way too long."'}
+	answers={[
+		{ pick: 'Beheben', name: 'Ein Typ legt sofort los', text: 'Aus der Notiz wird ein Job, und die neue Version kommt zum Spielen zu dir zurück.' },
+		{ pick: 'Nächste Runde', name: 'Sie wartet auf dein nächstes Update', text: 'Aufgehoben bei den anderen, damit bis dahin nichts verloren geht.' },
+		{ pick: 'So lassen', name: 'Manche Wünsche gehören in ein anderes Spiel', text: 'Ein freundliches Nein ist eine gute Antwort. <a href="../../learn/feedback/">So erkennst du, was was ist</a>' },
+	]}
+/>
+
+Ein Absturz kann von hier direkt an einen Typ gehen. Bei einem Wunsch steht stattdessen **Bauen**, und Lob ist einfach zum Freuen da.
+
+## Bring Updates, auf die Leute sich freuen
+
+Drück auf **Ein Update machen**, und dein GM plant es mit dir:
+
+- **Alte Spielstände** lassen sich noch öffnen.
+- **Die alte Version** bleibt erhalten, falls du zurückmusst.
+- **Patchnotes** werden für Menschen geschrieben, in der Länge, die dein Shop erlaubt.
+
+Weiter unten auf derselben Seite hat jeder deiner Shops eine eigene kurze Liste: wie du das Update erst ausprobierst, es rausschickst, die Patchnotes postest und zurückgehst, falls etwas kaputtgeht. Bei Google Play beginnst du mit wenigen Spielern, und auf Steam kannst du die alte Version wieder live schalten.
+
+Du prüfst es, und du veröffentlichst es.
+
+## Bau den nächsten Teil
+
+Wenn du bereit für mehr als Korrekturen bist, wähl **Einen neuen Teil bauen**. Dein Spiel dreht noch eine Runde durch [Bauen und Demo](../roadmap/#5-demo), mit allem im Blick, was du von echten Spielern gelernt hast.
+
+## Wissen, wann Schluss ist
+
+Nicht jedes Spiel muss ewig leben. Ein letzter Patch, ein Dankeschön und ein sauberes Ende sind ein guter Abschluss. Dann fragt HeyGM, was du als Nächstes machen willst.
+
+## Nächste Schritte
+
+- [Deinen Spielern zuhören](../../learn/feedback/)
+- [Dein Spiel ausbalancieren](../../learn/balance/), mit dem, was du gelernt hast
+- [Entscheiden, was draußen bleibt](../../learn/what-to-leave-out/), noch einmal

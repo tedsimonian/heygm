@@ -30,7 +30,7 @@ import {
   standingApprovals,
   standingAuthorization,
 } from "./mergeAuthorization";
-import { approvalOwner, NEW_MERGE_OFFER, offerHead } from "./mergeIssuerWords";
+import { approvalOwner, askedHead, NEW_MERGE_OFFER, offerHead } from "./mergeIssuerWords";
 import type { PullComments } from "./pullComments";
 import { approvedWhere, stackReplayFor } from "./stackApproval";
 import { TICK_PERIOD_MS, type Ticker } from "./ticker";
@@ -124,9 +124,9 @@ export function createOwnBatches(owners: {
   // The approvals whose run was started to ask their question again, by approval and answer row.
   const rechecking = new Set<string>();
   const covers = (record: TaskRecord | undefined, kept: MergeAuthorization, head: string) => {
+    if (!askedHead(kept)) return true;
     const pinned = offerHead(kept);
-    if (!pinned) return true;
-    if (!record || pinned !== head) return false;
+    if (!record || (pinned && pinned !== head)) return false;
     const reading = owners.mergeDecision?.(record, kept.review?.id, head);
     if (reading === "checking") return reading;
     if (kept.issuer !== "direction") return !(reading && answerAsks(reading));

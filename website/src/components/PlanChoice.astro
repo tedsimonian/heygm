@@ -2,15 +2,16 @@
 // The question HeyGM asks when a plan is approved, drawn for this page. Press one to see what it does.
 import Moves from './Moves.astro';
 
+const { t } = Astro.locals;
 const ways = [
-	{ name: 'Play each part with me', tag: 'Suggested', text: 'HeyGM stops after every part so you can play it and change your mind.' },
-	{ name: 'Keep building', text: 'Parts follow each other. You get pictures as they land, and it stops when something needs you.' },
+	{ name: t('demo.plan.with'), tag: t('demo.plan.suggested'), text: t('demo.plan.with.text') },
+	{ name: t('demo.plan.keep'), text: t('demo.plan.keep.text') },
 ];
 ---
 
 <Moves />
 <fieldset class="play plan-choice not-content">
-	<legend>How do you want to build these 6 parts?</legend>
+	<legend>{t('demo.plan.ask')}</legend>
 	{ways.map((way, i) => (
 		<label>
 			<input type="radio" name="plan-choice" checked={i === 0} />

@@ -1,0 +1,59 @@
+---
+title: Seguir construyendo
+description: Aprueba el plan, cierra la puerta y vuelve a un juego más grande.
+---
+import Pick from '../../../../components/Pick.astro';
+import PlanChoice from '../../../../components/PlanChoice.astro';
+import RoundCard from '../../../../components/RoundCard.astro';
+import Try from '../../../../components/Try.astro';
+
+El viernes por la noche apruebas un plan con seis partes. El sábado por la mañana tienes una. El estudio la terminó a las 11 de la noche, y lleva esperándote desde entonces.
+
+Con **Seguir construyendo**, las partes que aprobaste van una detrás de otra.
+
+<Try
+	scene="keep"
+	title="¿Hasta dónde llega sin ti?"
+	alt="Seis lugares en una placa. Contigo, encaja un cartucho y el GM te pide que lo juegues. Con Seguir construyendo, los seis encajan uno tras otro."
+	pick={{ key: 'on', options: ['Jugar cada parte conmigo', 'Seguir construyendo'] }}
+/>
+
+## Tú eliges al aprobar el plan
+
+Está apagado hasta que lo quieras, y HeyGM pregunta en el momento que importa: cuando el plan está listo y puedes ver qué contiene.
+
+<PlanChoice />
+
+¿Cambiaste de idea a la mitad? Actívalo o desactívalo en la página Construir. El valor inicial para los juegos nuevos está en Configuración.
+
+Recibes imágenes a medida que llegan las partes, y puedes jugar lo que haya en cualquier momento. Cada parte pasa por las mismas [comprobaciones y el mismo juez](../playtesting/) de siempre.
+
+## Sabe cuándo parar
+
+Soltar las riendas solo funciona si sabes qué te las devuelve.
+
+<Pick
+	title="¿Qué hace que pare?"
+	answers={[
+		{ pick: 'Una comprobación', name: 'Una comprobación falla dos veces seguidas', text: 'El primer fallo vuelve para que lo arreglen. Después del segundo, HeyGM te muestra qué está pasando.' },
+		{ pick: 'Tu visión', name: 'El juez encuentra una línea rota', text: 'Si una parte va en contra de algo que escribiste, te enteras antes de que se construya la siguiente encima.' },
+		{ pick: 'El dinero', name: 'Llegas a tu límite de gasto', text: 'El mismo límite de siempre. <a href="../../setup/costs/">Pon tus límites</a>' },
+		{ pick: 'Una decisión', name: 'La decisión es tuya', text: 'La historia y el estilo te esperan. Nadie le pone nombre al villano mientras duermes.' },
+		{ pick: 'Un trabajo de pago', name: 'Algo cuesta extra', text: 'Un modelo 3D, una voz, cualquier cosa que cobre a una de tus cuentas.' },
+		{ pick: 'El final', name: 'El plan está construido', text: 'Todas las partes están dentro. Hora de jugar.' },
+	]}
+/>
+
+## Una tarjeta después de cada ronda
+
+Construir rápido está bien. Construir mejor cada vez es como un estudio pequeño alcanza a uno grande. Por eso, cuando termina una ronda, HeyGM la repasa y te trae una cosa por mejorar.
+
+<RoundCard />
+
+Di que sí y se convierte en una comprobación, así que la próxima vez el mismo error se detecta solo. Todos los números están junto a tus gastos, en **Lo que usaste**.
+
+## Siguientes pasos
+
+- [Mira cómo se comprueba cada versión](../playtesting/)
+- [Pon tus límites](../../setup/costs/), antes de dejarlo trabajando toda la noche
+- [Sigue la hoja de ruta](../roadmap/), del plan al lanzamiento

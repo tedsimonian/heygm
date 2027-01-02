@@ -58,6 +58,7 @@ import type { WebReadInput } from "../web/publicPage";
 import type { CommitName } from "../workspace/commitName";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { WorkspaceService } from "../workspace/workspaceService";
+import type { ProjectBranch } from "./changeBase";
 import type { PrCiOverall } from "./changeChecks";
 import type { MergeGuard, PrOutcome } from "./changeMerge";
 import type { CheckWatcherHost } from "./checkWatch";
@@ -429,6 +430,8 @@ export type StudioSupervisorOptions = {
    * computer port (`../computers/copies.ts`).
    */
   copiesOf?: (deviceId: string | null) => ComputerCopiesSide;
+  /** Reads the branch a project's changes merge into; its Git folder answers when absent (`changeBase.ts`). */
+  projectBranch?: ProjectBranch;
   /**
    * Whether a computer is connected on an older GM and takes no new
    * work until it is updated (`Computers.takesNoWorkUntilUpdated`): a task

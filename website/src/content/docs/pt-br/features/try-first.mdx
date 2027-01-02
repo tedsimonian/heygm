@@ -1,0 +1,51 @@
+---
+title: Experimente antes de construir
+description: Veja as opções, ou brinque com elas, antes de se comprometer com uma.
+---
+import Try from '../../../../components/Try.astro';
+import Pick from '../../../../components/Pick.astro';
+
+“Você quer pura sorte, um contador de garantia ou um saco embaralhado?” é uma pergunta terrível. Esta é melhor:
+
+<Try
+	scene="luck"
+	title="Que tipo de sorte parece certo?"
+	alt="Quarenta baús em duas fileiras. Os que têm uma lâmpada se acendem. O jeito de criar a sorte muda como eles se espalham."
+	pick={{ key: 'way', options: ['Pura sorte', 'Contador de garantia', 'Saco embaralhado'] }}
+	slide={{ key: 'seed', label: 'Arraste para experimentar como outra pessoa', from: 1, to: 24, at: 1 }}
+/>
+
+Algumas escolhas só fazem sentido depois que você vê ou sente. Para essas, o HeyGM faz algo pequeno para você brincar antes que o trabalho de verdade comece.
+
+## Demos minúsculas, para o que é preciso sentir
+
+Sorte, pulos, timing de combate e o preço de morrer parecem bons no papel. Em vez disso, o HeyGM constrói um brinquedo: duas ou três opções, alguns controles deslizantes e um botão grande. Você vai saber qual quer muito antes de alguém construir o sistema inteiro.
+
+## Imagens, para o que dá para ver
+
+As fases devem ser feitas à mão, montadas com salas em uma ordem nova ou escavadas como cavernas? O HeyGM desenha um esboço de cada. Vale o mesmo para o estilo: antes que um visual novo chegue a quarenta sprites, você recebe a imagem de um.
+
+## As técnicas por trás
+
+Você escolhe o que o jogador recebe, e o HeyGM escolhe um jeito sólido de construir. Ele vem com guias para os sistemas de que a maioria dos jogos precisa.
+
+<Pick
+	title="O que você está construindo?"
+	answers={[
+		{ pick: 'Fases', name: 'Fases e mundos', text: 'Feitos à mão, gerados ou uma mistura dos dois.' },
+		{ pick: 'Saves', name: 'Saves', text: 'Checkpoints, salvamento automático, saves na nuvem e saves antigos que ainda abrem depois de uma atualização.' },
+		{ pick: 'Sorte', name: 'Sorte', text: 'Drops justos, seeds e embaralhamentos.' },
+		{ pick: 'Inimigos', name: 'Inimigos', text: 'Como eles pensam, e como acham o caminho até o jogador.' },
+		{ pick: 'Dados', name: 'Dados', text: 'Onde moram itens, recordes e contas de jogadores.' },
+	]}
+/>
+
+:::tip[É só pedir]
+Diga “me mostra” sobre qualquer coisa que não consiga imaginar. O GM desenha ou torna jogável, o que disser mais.
+:::
+
+## Próximos passos
+
+- [Conserte um jogo que não é divertido](../../guides/not-fun/)
+- [Este jogo vai funcionar?](../../learn/will-it-work/)
+- [Ajuste o resultado](../editors/) em um editor

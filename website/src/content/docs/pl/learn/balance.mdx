@@ -1,0 +1,40 @@
+---
+title: Balans
+description: Wyważone nie znaczy równe. Znaczy, że każdy wybór jest coś wart.
+---
+import Drawing from '../../../../components/LessonDrawing.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Jeśli na sałacie zawsze zarabia się najwięcej, twoja gra o farmie nie jest już o farmie. Jest o sałacie.
+
+Gracze nie robią tego złośliwie. Jak ujął to projektant Soren Johnson: [„jeśli dać im okazję, gracze zoptymalizują grę tak, że nie zostanie w niej żadna zabawa”.](https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/) Pracował nad Civilization III, gdzie wycinanie lasów i sadzenie ich od nowa było nudne i dobrze płatne, więc ludzie robili to godzinami.
+
+## Każda silna rzecz potrzebuje odpowiedzi
+
+<Drawing name="balance" labels={['Atak', 'Blok', 'Rzut']} alt="Trzy koła w kręgu. Atak wygrywa z rzutem, rzut z blokiem, a blok z atakiem." />
+
+<Pick
+	title="Walczysz z kimś, kto dużo blokuje. Co robisz?"
+	answers={[
+		{ pick: 'Atak', name: 'Zablokowane', text: 'Ten ruch był do przewidzenia. Ale teraz druga strona wie, że lubisz atakować.' },
+		{ pick: 'Blok', name: 'Oboje stoicie', text: 'Nic się nie dzieje, a ktoś na widowni kaszle.' },
+		{ pick: 'Rzut', name: 'Jest!', text: 'Rzut wygrywa z blokiem. Następnym razem druga strona będzie gotowa, więc co wtedy zrobisz?' },
+	]}
+/>
+
+Żaden wybór nie jest zawsze słuszny, więc trzeba zgadywać, co zrobi drugi gracz, a w tym zgadywaniu mieszka gra. Projektant David Sirlin nazywa taką odpowiedź [kontrą](https://www.sirlin.net/articles/balancing-multiplayer-games-part-2-viable-options), a ruch bez kontry to najgorszy problem z balansem, jaki można mieć.
+
+## Sprawdź własną grę
+
+1. **Celowo graj w nudny sposób.** Rób jedno i to samo przez całą grę. Jeśli to wygrywa, do wtorku ktoś to odkryje.
+2. **Patrz, czego nikt nie wybiera.** Twórcy Slay the Spire śledzą, jak często brana jest każda karta. Gdy ta liczba jest za niska, to [„w zasadzie nie jest karta”](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder).
+3. **Daj słabym rzeczom zadanie,** zanim dasz im większe liczby.
+4. **Nie ufaj dobrej passie.** Siedem wygranych na dziesięć to łatwo może być przypadek.
+
+## Zmieniaj z głową
+
+Zmieniaj jedną rzecz naraz, i na tyle, żeby było to czuć. Potem zagraj jeszcze raz.
+
+:::tip[Wypróbuj]
+Dla każdej broni, karty lub uprawy w swojej grze dokończ to zdanie: *„Wybierz to, gdy ___”.* Jeśli nie umiesz, ta rzecz potrzebuje zadania. Twoje [edytory](../../features/editors/) potrafią pokazać, co robi zmiana, zanim ją zapiszesz.
+:::
